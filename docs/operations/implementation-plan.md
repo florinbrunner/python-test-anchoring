@@ -8,10 +8,10 @@ No research implementation is represented as complete at setup.
 1. **Milestone vertical path:** T001 data contract; T002 full collection/execution
    isolation; T003 generation adapter; T004 compute preflight; T005 scoring/statistics;
    T006 genuine development pilot; T007 one-page milestone. T009/T010 prepare all
-   feedback in parallel. At hour6 choose the feasible evidence ladder, at hour20
-   stop waiting on missing infrastructure, at hour26 freeze milestone evidence.
-2. **Dataset and protocol:** T008 verifies literature/licenses; T011 curates20 dev;
-   T012 curates100 eval plus balanced two-variant panel; T013 freezes the protocol under
+   feedback in parallel. At hour 6 choose the feasible evidence ladder, at hour 20
+   stop waiting on missing infrastructure, at hour 26 freeze milestone evidence.
+2. **Dataset and protocol:** T008 verifies literature/licenses; T011 curates 20 dev;
+   T012 curates 100 eval plus balanced two-variant panel; T013 freezes the protocol under
    lead approval, retaining required human data validation. Existing raw tasks are not automatically valid specifications.
 3. **Experiments:** T014 primary Llama A/B/C/D; T015 all-feedback panel; T016 Mistral
    replication and separate real-defect runs; T017 freezes hidden mutants/BugsInPy
@@ -27,15 +27,15 @@ include report, video, reproducible code and access—not just experiments. Do n
 quietly move unfinished requirements into the buffer.
 
 | Date (ET) | Required progress |
-|---|---|
-|Nov6–8|Milestone path and honest preliminary evidence within Florin's stated extension|
-|Nov9–10|Reviewed development path, data/review feasibility and frozen protocol|
-|Nov11–14|Primary, all-feedback panel and planned replication; score as artifacts finish|
-|Nov15–16|Analysis, complete report and clean reproduction; video once other deliverables are finished|
-|Nov17–19|Resolve blocking findings; verify report, video, code and grader access; submission-ready package|
-|Nov20–26|Contingency only: recover remaining blockers; November26 is latest internal readiness|
-|Nov27–Dec2|Protected buffer; no speculative expansion; preserve verified artifacts|
-|Dec3,23:59 ET|Official external deadline|
+| --- | --- |
+| Nov 6–8 | Milestone path and honest preliminary evidence within Florin's stated extension |
+| Nov 9–10 | Reviewed development path, data/review feasibility and frozen protocol |
+| Nov 11–14 | Primary, all-feedback panel and planned replication; score as artifacts finish |
+| Nov 15–16 | Analysis, complete report and clean reproduction; video once other deliverables are finished |
+| Nov 17–19 | Resolve blocking findings; verify report, video, code and grader access; submission-ready package |
+| Nov 20–26 | Contingency only: recover remaining blockers; November 26 is latest internal readiness |
+| Nov 27–Dec 2 | Protected buffer; no speculative expansion; preserve verified artifacts |
+| Dec 3, 23:59 ET | Official external deadline |
 
 The lead reviews progress against the critical path each normal integration pass.
 If a target slips by a day, narrow implementation, parallelize independent work or
@@ -44,7 +44,7 @@ amendment; deadline pressure does not justify weaker evidence. Start the report 
 after the other deliverables are finished, as Florin requested. No extra status meeting or report.
 
 Critical bottlenecks are human domain review, safe test execution, GPU queue delays,
-protocol freeze and integration. The two-reviewer commitment for120 tasks requires
+protocol freeze and integration. The two-reviewer commitment for 120 tasks requires
 240 review passes before additional mutants. Agents prepare packets to reduce review
 time; they do not remove this obligation. If scope is infeasible, decide before
 held-out generation and state the deviation rather than selecting favorable cases.
@@ -56,7 +56,7 @@ condition, seed, model/revision, protocol/prompt/environment hash, timestamp and
 commit. Write atomic artifacts and reject duplicate/missing cells. Use stable IDs,
 not filenames alone, for completion. An interrupted attempt is not a new sample.
 
-Keep the engineering stack small: Python3.11+ stdlib coordination now, pinned research
+Keep the engineering stack small: Python 3.11+ stdlib coordination now, pinned research
 dependencies per environment later; offline vLLM for generation; pytest in the
 verified isolated runner; deterministic analysis and static scientific figures.
 Do not build a custom resident agent service, Kubernetes, or a database merely for

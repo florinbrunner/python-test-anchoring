@@ -1,7 +1,7 @@
 # Owners and decisions
 
 | Lane | Accountable human | Cross-review / responsibilities |
-|---|---|---|
+| --- | --- | --- |
 | Data and scientific validity | Aarnav Parikshat Sawant | Florin domains/defects; Christopher generation packaging |
 | Inference and compute | Christopher Blanchard Linder Jr. | Florin protocol parity; Aarnav task mapping |
 | Execution, metrics and statistics | Florin Dominik Brunner | Aarnav defect attribution; Christopher clean reproduction |
@@ -15,18 +15,18 @@ workers handle narrow assignments; agent review never substitutes for the two hu
 Resolved in this setup: private `florinbrunner/python-test-anchoring`; all feedback
 prioritized including multiple buggy context; starting from scratch; milestone
 extended with about 32 hours remaining; PACE access exists and was checked; Qwen
-removed by user instruction, Llama3.1-8B primary and Mistral7B-v0.3 replication.
+removed by user instruction, Llama 3.1-8B primary and Mistral 7B-v0.3 replication.
 
 Owner decisions and remaining checkpoints are mirrored as `owner-inbox` Issues.
 Clear owner answers are accepted without asking for receipts or repeating the question.
 The November 6 replies resolve or narrow the following items:
 
 | ID | Recorded decision / remaining work | Next action / owner |
-|---|---|---|
+| --- | --- | --- |
 | [O001](https://github.com/florinbrunner/python-test-anchoring/issues/24#issuecomment-6696660350) | Accept Florin's one-week extension and approximately 32-hour window as stated | No deadline-verification request; T007/T022 coordinate a single submitter |
 | [O002](https://github.com/florinbrunner/python-test-anchoring/issues/25#issuecomment-6696847257) | Aarnav: `AarnavSawant`; Christopher: `clinder2`; availability unknown | T023 uses these supplied handles after setup; agent work need not wait for schedules |
 | [O003](https://github.com/florinbrunner/python-test-anchoring/issues/26#issuecomment-6696926353) | Small measured development pilot authorized | Lead sets first-pilot cap at one GPU-hour, one GPU; Florin's Codex operates after T002/T004 and a run manifest; no launch in setup |
-| [O004](https://github.com/florinbrunner/python-test-anchoring/issues/27) | Storage walkthrough supplied; choice of Drive, existing Storage Box or defer pending | Florin chooses store/account; prepare ownership, hashes, access and retention before upload |
+| [O004](https://github.com/florinbrunner/python-test-anchoring/issues/27) | Google Drive selected for durable artifacts; walkthrough supplied | Confirm Drive account/access and team sharing identities; register ownership, hashes and retention before upload |
 | [O005](https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380) | Agents prepare and provisionally review when humans are unavailable; video comes after other deliverables are finished | Track genuinely required human checks here; lead rechecks them all before submission |
 | [O006](https://github.com/florinbrunner/python-test-anchoring/issues/29) | Existing confined OpenConnect PACE route vs independent Mac gateway remains open | Prefer existing route if its owner approves shared use; no restart/firewall/service changes |
 

@@ -62,12 +62,12 @@ The Mac's GlobalProtect session routed both PACE and ordinary internet through G
 including default DNS. It was used only for the bounded read-only PACE preflight;
 GitHub publishing paused until disconnection. The ordinary route returned to Wi-Fi.
 
-T+ID's solved route uses OpenConnect9.12 in the `tid-pace` Linux network namespace on
+T+ID's solved route uses OpenConnect 9.12 in the `tid-pace` Linux network namespace on
 `factcheck-hetzner`. Default-deny rules allow only VPN portal/gateway control and
 PACE SSH through its tunnel; DNS, other destinations/ports and IPv6 are blocked.
 Host routing is unchanged and a dropped tunnel cannot fall back to direct PACE.
 Local source: T+ID `docs/infrastructure/hetzner_primary_database.md`, section
-“VPN and PACE access”, reviewed November6. This is historical design evidence, not
+“VPN and PACE access”, reviewed November 6. This is historical design evidence, not
 a claim the service was revalidated or authorized for sharing during setup.
 
 Preferred future route: reuse that already confined gateway after its owner's
@@ -80,13 +80,13 @@ DNS and tunnel-loss behavior; no generic GT-network exception or direct fallback
 
 ## Compute and model choice
 
-User approved replacing Qwen. Effective models are Llama3.1-8B primary and
-Mistral7B-Instruct-v0.3 replication. Original proposal stays intact; amendment records
+User approved replacing Qwen. Effective models are Llama 3.1-8B primary and
+Mistral 7B-Instruct-v0.3 replication. Original proposal stays intact; amendment records
 why the models changed before any project outputs. Both had historical T+ID serving
 validation and cache presence was checked for this setup. A new environment must
 still verify actual load, hardware compatibility, tokenizer/template and throughput.
 
-Use one GPU at a time, target40 and ceiling60 GPU-hours inclusive of development,
+Use one GPU at a time, target 40 and ceiling 60 GPU-hours inclusive of development,
 model loading, failed jobs and replay. These are planning bounds, not blanket launch
 authorization or a reserved allocation. Florin authorized the small development
 pilot in O003; the lead bounds its first run to one GPU-hour on one GPU, operated by
@@ -100,9 +100,9 @@ project namespace. Existing caches may be read only under agreed access; never p
 modify, upgrade or chmod shared assets. Transfer private source with a reviewed
 bundle if that avoids placing GitHub credentials on PACE. No global pip installs.
 
-A full proposed program is3,180 calls including one full development pass and the
-all-feedback panel, before extra trials/replays. Max output13,025,280 tokens implies
-roughly18.1–36.2 output-only GPU-hours at the old unmeasured100–200tokens/s assumption.
+A full proposed program is 3,180 calls including one full development pass and the
+all-feedback panel, before extra trials/replays. Max output 13,025,280 tokens implies
+roughly 18.1–36.2 output-only GPU-hours at the old unmeasured 100–200 tokens/s assumption.
 The replacement models need a measured pilot; prefill/queues/startup are additional.
 
 ## Untrusted generated Python
@@ -111,7 +111,7 @@ Full collection/import/fixtures/execution are untrusted. Use disposable isolatio
 no network, credentials, home/repo/model-cache/Docker-socket mounts or sibling runs;
 expose only the current suite and one neutral-named implementation. Disable pytest
 plugin autoload and untrusted configuration. Bound CPU, memory, processes, disk,
-stdout and10s wall time; kill all children. Fresh environment for reference and each
+stdout and 10 s wall time; kill all children. Fresh environment for reference and each
 bug/mutant prevents state leakage. Validate collection and trusted outer completion;
 `exit(0)` is not evidence of passing tests. AST checks cannot guarantee safety.
 

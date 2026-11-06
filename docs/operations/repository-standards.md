@@ -71,6 +71,13 @@ only H1 exception. Prose line length is flexible. Update commands/contracts and 
 documentation in the same PR. Explain purpose, usage, assumptions, failure/recovery
 behavior and the evidence's status; avoid duplicate roadmaps or automatic status prose.
 
+Proofread prose as well as Markdown syntax. Separate words from numbers, numbers
+from units, and dates or list items after punctuation (for example, November 6,
+32 hours, 500 MB and Python 3.12). Preserve exact code, task IDs, model identifiers,
+hashes, URLs and supplied quotations. Inspect titles, link labels, table cells and
+human-readable JSON fields too. Markdown lint does not check these prose conventions;
+the PR reviewer must check them. Do not run an indiscriminate letter/number splitter.
+
 Test public behavior, scientific invariants and failure/retry boundaries. Meaningful
 bug fixes get a regression case. Prefer small deterministic fixtures over mocks of
 every implementation detail. External/GPU integration evidence belongs in the task,

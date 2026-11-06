@@ -55,7 +55,7 @@ pin the new head and rerun current-head governance. Never reuse an op for new in
 Lead acceptance binds to a SHA; every new commit needs a new review of that head.
 
 | Event | Required response |
-|---|---|
+| --- | --- |
 | Two workers race | One remote ref update wins; loser rereads and selects another task |
 | Network response lost | Stop side effects; retry exact command with same op; inspect current authority |
 | Crash, lease still live | Reconcile saved intent and remote state before resuming the same session |

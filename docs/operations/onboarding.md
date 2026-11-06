@@ -19,7 +19,7 @@ Use each person's existing Codex/Claude subscription, with no assumed API credit
 Suggested opening work, after existing assignments are finished:
 
 | Human | First two bounded workers | Human responsibility |
-|---|---|---|
+| --- | --- | --- |
 | Aarnav | T001 data contract; T010 assertion rubric | Specification/defect validation |
 | Christopher | T003 inference adapter; T009 all-feedback design | Model/runtime/Slurm |
 | Florin | T002 execution; T005 scoring/analysis | Safety/metrics and integration |

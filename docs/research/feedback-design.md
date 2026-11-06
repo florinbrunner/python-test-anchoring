@@ -1,33 +1,33 @@
 # Proposed all-feedback secondary panel
 
 This is a reviewable design, not an executed or fully frozen experiment. The user
-prioritized all instructor feedback on November6. Keep primary A/B unchanged.
+prioritized all instructor feedback on November 6. Keep primary A/B unchanged.
 
-Select12 held-out tasks, three per defect category, using development-defined
+Select 12 held-out tasks, three per defect category, using development-defined
 eligibility and deterministic task IDs before outputs. Each has two independently
 validated alternative buggy implementations B1/B2 sharing the same public interface.
 Use B1 as the original designated defect; B2 has an independently reviewed witness.
 Freeze replacements, order assignment, donors and selection before generation.
 
 | Condition | Context |
-|---|---|
-|A|Specification only; reuse exact original cell|
-|B1|One relevant buggy implementation; reuse exact original B cell|
-|U1|Unrelated buggy Python of matched tokenizer length/block structure|
-|N1|Neutral prose of matched tokenizer length/block structure|
-|B2-context|Two separately delimited alternative buggy implementations B1 and B2|
-|U2|Two unrelated buggy listings matching the two-implementation context|
-|N2|Neutral prose blocks matching the two-implementation context|
+| --- | --- |
+| A | Specification only; reuse exact original cell |
+| B1 | One relevant buggy implementation; reuse exact original B cell |
+| U1 | Unrelated buggy Python of matched tokenizer length/block structure |
+| N1 | Neutral prose of matched tokenizer length/block structure |
+| B2-context | Two separately delimited alternative buggy implementations B1 and B2 |
+| U2 | Two unrelated buggy listings matching the two-implementation context |
+| N2 | Neutral prose blocks matching the two-implementation context |
 
-Use the primary model, standard instructions, and original three seeds. Twelve×7×3
-is252 cells. Reusing72 exact A/B cells requires180 extra generations, at most737,280
+Use the primary model, standard instructions, and original three seeds. Twelve × 7 × 3
+is 252 cells. Reusing 72 exact A/B cells requires 180 extra generations, at most 737,280
 output tokens. This is a planning count; pilot prefill, scheduling, replay and model
 load costs before authorizing compute. A full length-dose excerpt condition is an
 optional later extension; the two-implementation comparison itself is a priority.
 
 Count fully rendered chat tokens under the actual frozen tokenizer; match context
 length with a documented deterministic procedure and report residual differences.
-All prompts must leave4096 tokens within8192; never truncate one condition silently.
+All prompts must leave 4096 tokens within 8192; never truncate one condition silently.
 If two full implementations cannot fit, apply a frozen pre-output eligibility rule
 or approve a documented secondary-only change. Do not shorten the primary budget.
 Unrelated donors must not reveal the target algorithm, interface or edge-case answer.
