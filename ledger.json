@@ -3007,6 +3007,74 @@
         "op": "b195dae7-e159-4748-9189-0e057bc3d329",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794003925,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "waiting",
+        "epoch": 1,
+        "evidence": {
+          "issue": 27,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "caf99a9a6863127b16c7c3def66884e5da0cd0995a657539fe90ece2ab7d193a",
+              "id": "issue:27",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "a3e26ed4ec9ebcc88264cf19c0f21526430642ae5459ea833b00f4e75a6fe9b3",
+              "id": 6696948927,
+              "updated_at": "2026-11-06T22:00:46Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6696948927"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27",
+          "version": "9e2223b18f3b192762654105cb840332767ce2917eeccbe3ef231edd974ea5f5"
+        },
+        "issue": 27,
+        "note": "Owner requested a storage walkthrough. Asked store-choice MCQ in this chat; provide steps in this Issue. Preserve only named artifacts with owner/consumer/action/hash/expiry/supersession; no service provisioned. Source comment6696948927.",
+        "op": "12f96d76-446f-41e5-b09c-22ce647e8fe2",
+        "session": "44d36fd5-13d0-4cd5-a06a-20c8d576b26d",
+        "task": "_intake",
+        "version": "9e2223b18f3b192762654105cb840332767ce2917eeccbe3ef231edd974ea5f5"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003925,
+            "disposition": "waiting",
+            "issue": 27,
+            "note": "Owner requested a storage walkthrough. Asked store-choice MCQ in this chat; provide steps in this Issue. Preserve only named artifacts with owner/consumer/action/hash/expiry/supersession; no service provisioned. Source comment6696948927.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "caf99a9a6863127b16c7c3def66884e5da0cd0995a657539fe90ece2ab7d193a",
+                "id": "issue:27",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "a3e26ed4ec9ebcc88264cf19c0f21526430642ae5459ea833b00f4e75a6fe9b3",
+                "id": 6696948927,
+                "updated_at": "2026-11-06T22:00:46Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6696948927"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27",
+            "version": "9e2223b18f3b192762654105cb840332767ce2917eeccbe3ef231edd974ea5f5"
+          }
+        },
+        "op": "12f96d76-446f-41e5-b09c-22ce647e8fe2",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -3432,13 +3500,31 @@
     },
     "27": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794004818,
-        "session": "44d36fd5-13d0-4cd5-a06a-20c8d576b26d",
+        "at": 1794003925,
+        "disposition": "waiting",
+        "issue": 27,
+        "note": "Owner requested a storage walkthrough. Asked store-choice MCQ in this chat; provide steps in this Issue. Preserve only named artifacts with owner/consumer/action/hash/expiry/supersession; no service provisioned. Source comment6696948927.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "caf99a9a6863127b16c7c3def66884e5da0cd0995a657539fe90ece2ab7d193a",
+            "id": "issue:27",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27"
+          },
+          {
+            "author": "florinbrunner",
+            "hash": "a3e26ed4ec9ebcc88264cf19c0f21526430642ae5459ea833b00f4e75a6fe9b3",
+            "id": 6696948927,
+            "updated_at": "2026-11-06T22:00:46Z",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6696948927"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27",
         "version": "9e2223b18f3b192762654105cb840332767ce2917eeccbe3ef231edd974ea5f5"
-      },
-      "receipt": null
+      }
     },
     "29": {
       "epoch": 0,
@@ -3701,6 +3787,42 @@
         "state": "leased",
         "submission": null,
         "task": "T008"
+      }
+    },
+    "12f96d76-446f-41e5-b09c-22ce647e8fe2": {
+      "fingerprint": "0364f25ec7da840a494d062490317570edaea153050e92b476fe413b0dcc3a85",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003925,
+            "disposition": "waiting",
+            "issue": 27,
+            "note": "Owner requested a storage walkthrough. Asked store-choice MCQ in this chat; provide steps in this Issue. Preserve only named artifacts with owner/consumer/action/hash/expiry/supersession; no service provisioned. Source comment6696948927.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "caf99a9a6863127b16c7c3def66884e5da0cd0995a657539fe90ece2ab7d193a",
+                "id": "issue:27",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "a3e26ed4ec9ebcc88264cf19c0f21526430642ae5459ea833b00f4e75a6fe9b3",
+                "id": 6696948927,
+                "updated_at": "2026-11-06T22:00:46Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6696948927"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27",
+            "version": "9e2223b18f3b192762654105cb840332767ce2917eeccbe3ef231edd974ea5f5"
+          }
+        },
+        "op": "12f96d76-446f-41e5-b09c-22ce647e8fe2",
+        "task": "_intake"
       }
     },
     "13c1de4e-378a-482a-b774-9dbdcea89355": {
