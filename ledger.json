@@ -8787,6 +8787,33 @@
         "submission": null,
         "task": "T005"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794008505,
+      "command": {
+        "action": "renew",
+        "epoch": 1,
+        "note": "Implemented exact-byte preparation and outcome contract; live Docker inspection found Desktop 4.38.0 and vulnerable runc 1.1.12, so execution remains fail-closed while adding preflight/tests",
+        "op": "584baaae-83cb-4580-9912-3c240f8ab0a3",
+        "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+        "task": "T002"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794012105,
+          "progress": "Implemented exact-byte preparation and outcome contract; live Docker inspection found Desktop 4.38.0 and vulnerable runc 1.1.12, so execution remains fail-closed while adding preflight/tests",
+          "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+          "started_at": 1794008303
+        },
+        "op": "584baaae-83cb-4580-9912-3c240f8ab0a3",
+        "state": "leased",
+        "submission": null,
+        "task": "T002"
+      }
     }
   ],
   "intake": {
@@ -10563,6 +10590,24 @@
         "task_count": 23
       }
     },
+    "584baaae-83cb-4580-9912-3c240f8ab0a3": {
+      "fingerprint": "4be39799fe56c00175db6edcad7b96f9b117181a25ab6aa402cc6b6fc1d326f1",
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794012105,
+          "progress": "Implemented exact-byte preparation and outcome contract; live Docker inspection found Desktop 4.38.0 and vulnerable runc 1.1.12, so execution remains fail-closed while adding preflight/tests",
+          "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+          "started_at": 1794008303
+        },
+        "op": "584baaae-83cb-4580-9912-3c240f8ab0a3",
+        "state": "leased",
+        "submission": null,
+        "task": "T002"
+      }
+    },
     "598428d6-7e30-441d-8730-57c243349c27": {
       "fingerprint": "9a219a2c3eb2e937bb33e6731f34eeec3f0e4ed64f38d96849e199532ff0ef8e",
       "result": {
@@ -12249,8 +12294,8 @@
       "lane": "evaluation",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794011903,
-        "progress": "claimed",
+        "expires_at": 1794012105,
+        "progress": "Implemented exact-byte preparation and outcome contract; live Docker inspection found Desktop 4.38.0 and vulnerable runc 1.1.12, so execution remains fail-closed while adding preflight/tests",
         "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
         "started_at": 1794008303
       },
