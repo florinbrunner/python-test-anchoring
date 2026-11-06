@@ -1,0 +1,16 @@
+name: Proposed task
+description: Propose bounded work for review before adding it to the ledger.
+title: "[Proposal] "
+labels: ["proposal"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome and acceptance evidence
+      description: Include lane, human owner, dependencies, allowed paths, and stop conditions.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Scientific, compute, and coordination risks

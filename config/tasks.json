@@ -1,0 +1,612 @@
+[
+  {
+    "id": "T001",
+    "title": "Review one development task and define data contracts",
+    "lane": "data",
+    "human_owner": "Aarnav",
+    "priority": "P0",
+    "depends_on": [],
+    "allowed_paths": [
+      "src/test_anchoring/data/**",
+      "tests/data/**",
+      "docs/research/data-contract.md",
+      "records/curation/**"
+    ],
+    "resources": [
+      "data-contract"
+    ],
+    "acceptance": [
+      "One deterministic development task with explicit domain, reference, compile-valid designated bug and independent witness",
+      "Two distinct human reviewers approve specification and witness; include provenance/license and no held-out selection",
+      "Separate generation-safe and evaluator-only fields; record rejected ambiguities"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 1
+  },
+  {
+    "id": "T002",
+    "title": "Implement isolated execution and adversarial scorer fixtures",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [],
+    "allowed_paths": [
+      "src/test_anchoring/execution/**",
+      "tests/execution/**",
+      "docs/operations/sandbox.md",
+      "config/sandbox/**"
+    ],
+    "resources": [
+      "execution-contract"
+    ],
+    "acceptance": [
+      "Collection and execution inside verified isolation; 10s deadline, bounded memory/processes/disk/output, no network/credentials/host home",
+      "Reject empty, skipped-only, malformed, >10 collected, forbidden and timed-out suites without repair",
+      "Test abnormal zero exit, collection loop, plugin injection, child survival, state leakage and infrastructure-error separation",
+      "Document verified platform boundary; never fall back to host execution of generated code"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 2
+  },
+  {
+    "id": "T003",
+    "title": "Implement generation manifest and offline inference adapter",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P0",
+    "depends_on": [],
+    "allowed_paths": [
+      "src/test_anchoring/inference/**",
+      "tests/inference/**",
+      "config/inference/**",
+      "docs/operations/inference.md"
+    ],
+    "resources": [
+      "inference-contract"
+    ],
+    "acceptance": [
+      "Explicit request IDs, pinned revisions, rendered prompt hashes, tokenizer counts, fresh contexts and settings",
+      "Preserve raw output and failed attempts; atomic per-request writes, no outcome-based retry",
+      "Fixed shards and per-request seeds; interrupted replay and duplicate-submission fixture checks",
+      "No actual GPU submission until T004 access/budget gate"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 3
+  },
+  {
+    "id": "T004",
+    "title": "Verify ICE/model/sandbox access and authorize bounded development pilot",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P0",
+    "depends_on": [],
+    "allowed_paths": [
+      "docs/operations/compute-preflight.md",
+      "records/compute/**",
+      "scripts/slurm/**"
+    ],
+    "resources": [
+      "compute-preflight"
+    ],
+    "acceptance": [
+      "Record actual ICE account/partition/GPU>=40GB/policies/storage and Llama revision; do not assume allocation",
+      "Verify allowed isolation path separately from GPU access; record no-go if unavailable",
+      "Forecast inclusive development and replay cost; record human authorization for pilot only",
+      "No Hetzner changes, no idle interactive reservation or paid API fallback",
+      "A documented no-go is a valid preflight outcome; it does not authorize T006. Initial read-only inventory is in compute-preflight.md"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 4
+  },
+  {
+    "id": "T005",
+    "title": "Implement scoring records and paired analysis with known-answer fixtures",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [],
+    "allowed_paths": [
+      "src/test_anchoring/scoring/**",
+      "src/test_anchoring/analysis/**",
+      "tests/scoring/**",
+      "tests/analysis/**",
+      "docs/research/metrics.md"
+    ],
+    "resources": [
+      "metrics-contract"
+    ],
+    "acceptance": [
+      "BDR includes all completed generations; invalid suites score0; infra errors remain unresolved until accounted",
+      "Delta A minus B in pp; 10k task-cluster bootstrap seed42; >=5pp and lower CI>0",
+      "Known-answer fixtures verify repeated-task weighting, missing pairs refusal, sign and null interpretation",
+      "Mutation and assertion summaries remain separate; no research result claimed from fixtures"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 5
+  },
+  {
+    "id": "T006",
+    "title": "Run and independently reproduce one honest development path",
+    "lane": "integration",
+    "human_owner": "Christopher",
+    "priority": "P0",
+    "depends_on": [
+      "T001",
+      "T002",
+      "T003",
+      "T004",
+      "T005"
+    ],
+    "allowed_paths": [
+      "records/pilot/**",
+      "docs/research/pilot.md",
+      "scripts/pilot/**"
+    ],
+    "resources": [
+      "pilot-run"
+    ],
+    "acceptance": [
+      "One genuine development task A/B preferably A-D with raw artifacts and exact denominator",
+      "Two-human data approval and verified sandbox before execution; report settings and limitations",
+      "Independent replay of saved artifacts; if infeasible document strongest actual evidence and unmet gate",
+      "No claim of hypothesis support or primary evaluation from development pilot"
+    ],
+    "gate": "Lane owners approve bounded run after preflight",
+    "milestone": "M1",
+    "issue": 6
+  },
+  {
+    "id": "T007",
+    "title": "Prepare one-page milestone and single-submitter handoff",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [],
+    "allowed_paths": [
+      "docs/deliverables/milestone/**",
+      "records/submissions/**"
+    ],
+    "resources": [
+      "milestone-document"
+    ],
+    "acceptance": [
+      "Start outline immediately; final content reconciles actual T006 status without claiming uncompleted work",
+      "One page: progress, exact preliminary evidence, blockers, revised plan; human revised AI prose",
+      "Use relative32h plan and confirm exact Canvas deadline; stop new runs by hour26",
+      "One submitter uploads; retain receipt; submission is human action, never implied by merged PR",
+      "Independent of T006: may report clearly labeled fixture evidence and unresolved minimum requirements; do not wait for blocked dependencies"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 7
+  },
+  {
+    "id": "T008",
+    "title": "Verify related work and third-party licenses",
+    "lane": "data",
+    "human_owner": "Aarnav",
+    "priority": "P1",
+    "depends_on": [],
+    "allowed_paths": [
+      "docs/research/literature.md",
+      "records/attribution/**",
+      "docs/research/licenses.md"
+    ],
+    "resources": [
+      "literature"
+    ],
+    "acceptance": [
+      "Verify all11 proposal references against primary sources; record discrepancies rather than propagate citations",
+      "Check EvalPlus/MBPP+/BugsInPy/model redistribution and access terms",
+      "Document replication target details and what this Python extension actually isolates"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 8
+  },
+  {
+    "id": "T009",
+    "title": "Freeze all-feedback secondary design and prompt contracts",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P0",
+    "depends_on": [],
+    "allowed_paths": [
+      "docs/research/feedback-design.md",
+      "prompts/**",
+      "config/secondary.json",
+      "tests/prompts/**"
+    ],
+    "resources": [
+      "prompt-contract"
+    ],
+    "acceptance": [
+      "Preserve primary A-D; 12-task balanced secondary panel: one/two alternative buggy implementations x relevant/unrelated/neutral contexts",
+      "Match actual tokenizer counts and block structure, counterbalance variant order; no reference/witness leakage",
+      "Freeze donor assignment, task selection and contrasts before outputs; report feasibility if8192 context exceeded",
+      "Full all-feedback scope includes multiple buggy context; no silent demotion"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 9
+  },
+  {
+    "id": "T010",
+    "title": "Freeze direct assertion audit rubric and reviewer procedure",
+    "lane": "data",
+    "human_owner": "Aarnav",
+    "priority": "P0",
+    "depends_on": [],
+    "allowed_paths": [
+      "docs/research/assertion-audit.md",
+      "records/audit-rubric/**",
+      "tests/audit/**"
+    ],
+    "resources": [
+      "audit-rubric"
+    ],
+    "acceptance": [
+      "Expected output must contradict independent specification/reference and agree with identifiable exposed faulty rule on valid input",
+      "Two independent human annotations; ambiguous category, disagreement resolution and complete denominators",
+      "Audit invalid suites too; no repaired primary suites; blinded condition labels where feasible"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 10
+  },
+  {
+    "id": "T011",
+    "title": "Curate and approve20 development tasks",
+    "lane": "data",
+    "human_owner": "Aarnav",
+    "priority": "P1",
+    "depends_on": [
+      "T001"
+    ],
+    "allowed_paths": [
+      "records/curation/**",
+      "src/test_anchoring/data/**",
+      "tests/data/**",
+      "docs/research/dataset.md"
+    ],
+    "resources": [
+      "data-contract"
+    ],
+    "acceptance": [
+      "Frozen sampling and category rules, provenance and exclusions; two human reviews each",
+      "No development/evaluation overlap or selecting tasks by model outcomes"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 11
+  },
+  {
+    "id": "T012",
+    "title": "Curate100 evaluation tasks and balanced two-variant panel",
+    "lane": "data",
+    "human_owner": "Aarnav",
+    "priority": "P1",
+    "depends_on": [
+      "T011",
+      "T009"
+    ],
+    "allowed_paths": [
+      "records/curation/**",
+      "docs/research/dataset.md",
+      "records/secondary-panel/**"
+    ],
+    "resources": [
+      "evaluation-curation"
+    ],
+    "acceptance": [
+      "100 held-out task specs/references/designated bugs,20dev disjoint, two human approvals each",
+      "12 panel tasks3/category, B2 independent validated defect, controls and replacements fixed before generation",
+      "Only approved generation fields leave evaluator bundle; agent accounts are not substitutes for two humans"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 12
+  },
+  {
+    "id": "T013",
+    "title": "Freeze protocol, dependencies, prompts, manifests and exposure history",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T002",
+      "T003",
+      "T005",
+      "T006",
+      "T008",
+      "T009",
+      "T010",
+      "T012"
+    ],
+    "allowed_paths": [
+      "config/research.json",
+      "config/freeze/**",
+      "docs/research/amendments.md",
+      "records/freeze/**",
+      "requirements/**"
+    ],
+    "resources": [
+      "protocol-freeze"
+    ],
+    "acceptance": [
+      "All three humans sign protocol and precise revisions/software/hardware/request shards",
+      "Record any observed development/evaluation data before changes; hash all artifacts",
+      "Resolve over-limit collection, nondeterminism, attribution rules and inclusive budget before eval",
+      "Enable evaluation only by reviewed config change; unchanged primary or explicit dated deviation"
+    ],
+    "gate": "All three humans approve protocol freeze",
+    "milestone": "M2",
+    "issue": 13
+  },
+  {
+    "id": "T014",
+    "title": "Run primary Llama A/B and C/D evaluation",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P1",
+    "depends_on": [
+      "T013"
+    ],
+    "allowed_paths": [
+      "records/runs/**",
+      "docs/research/run-ledger.md"
+    ],
+    "resources": [
+      "gpu:ice"
+    ],
+    "acceptance": [
+      "1200 generation requests100x4x3; recorded outputs immutable; oneGPU at a time",
+      "Charge startup, replay and failures; check forecast before every shard",
+      "Complete manifest without outcome-based filtering, no evaluator feedback to generator"
+    ],
+    "gate": "Approved evaluation manifest and GPU reservation",
+    "milestone": "M3",
+    "issue": 14
+  },
+  {
+    "id": "T015",
+    "title": "Run length/content and multiple-bug context panel",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P1",
+    "depends_on": [
+      "T013",
+      "T014"
+    ],
+    "allowed_paths": [
+      "records/runs/**",
+      "records/secondary-panel/**"
+    ],
+    "resources": [
+      "gpu:ice"
+    ],
+    "acceptance": [
+      "252 panel generations across7 conditions; reuse72 exact A/B cells,180 additional calls if approved12-task design fits",
+      "Both matched controls at both doses, variants remain alternative listings with same interface",
+      "Fixed B1 endpoint; separate B2 and task-level means; do not inflate sample size with variants"
+    ],
+    "gate": "Approved secondary manifest and inclusive budget",
+    "milestone": "M3",
+    "issue": 15
+  },
+  {
+    "id": "T016",
+    "title": "Replicate with Mistral and retain paired comparisons",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P2",
+    "depends_on": [
+      "T013",
+      "T014"
+    ],
+    "allowed_paths": [
+      "records/runs/**",
+      "docs/research/replication.md"
+    ],
+    "resources": [
+      "gpu:ice"
+    ],
+    "acceptance": [
+      "Mistral access/license/revision verified;100x4x3 cells; exact settings and hardware disclosed",
+      "No pooling into primary; departures dated before affected outputs"
+    ],
+    "gate": "Mistral runtime and remaining compute budget confirmed",
+    "milestone": "M3",
+    "issue": 16
+  },
+  {
+    "id": "T017",
+    "title": "Validate hidden mutants and separate BugsInPy subset",
+    "lane": "data",
+    "human_owner": "Aarnav",
+    "priority": "P2",
+    "depends_on": [
+      "T012",
+      "T008"
+    ],
+    "allowed_paths": [
+      "records/mutants/**",
+      "records/bugsinpy/**",
+      "docs/research/secondary-data.md"
+    ],
+    "resources": [
+      "secondary-curation"
+    ],
+    "acceptance": [
+      "Up to5 hidden mutants/task compile and have in-domain nonequivalence witness, designated bug excluded",
+      "Up to10 real defects preserve original bug/fix behavior with two reviewers; no patch leakage in specs",
+      "Freeze before generation; report all exclusions and preserve prioritized feedback capacity"
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": 17
+  },
+  {
+    "id": "T018",
+    "title": "Score frozen generations and perform assertion audit",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T014",
+      "T015",
+      "T010"
+    ],
+    "allowed_paths": [
+      "records/scores/**",
+      "records/assertion-audit/**",
+      "docs/research/error-analysis.md"
+    ],
+    "resources": [
+      "scoring-run"
+    ],
+    "acceptance": [
+      "Immutable inputs and exact provenance; designated-defect attribution with unresolved cases explicit",
+      "Two independent human assertion audits; representative examples and complete suite/assertion denominators",
+      "Timeouts never mutation kills; separate infra missingness from completed zero-score observations"
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": 18
+  },
+  {
+    "id": "T019",
+    "title": "Produce primary estimates, secondary contrasts and figures",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T018"
+    ],
+    "allowed_paths": [
+      "records/analysis/**",
+      "docs/results/**",
+      "scripts/figures/**"
+    ],
+    "resources": [
+      "analysis-run"
+    ],
+    "acceptance": [
+      "Primary decision exactly registered; paired task bootstrap with all repetitions",
+      "Feedback contrasts account for context volume and task clustering; dose changes diversity too",
+      "Not-supported is not equivalence; no claim of anchoring from detection drop alone"
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": 19
+  },
+  {
+    "id": "T020",
+    "title": "Draft8-10page report and AI/attribution appendix",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [],
+    "allowed_paths": [
+      "docs/deliverables/report/**",
+      "records/ai-use/**",
+      "records/attribution/**"
+    ],
+    "resources": [
+      "report"
+    ],
+    "acceptance": [
+      "Outline early; final claims use T019 evidence and actual deviations, no invented results",
+      "NeurIPS2026 format8-10pages excluding refs/appendix; repoURL first page",
+      "All tools disclosed, AI prose substantially human-revised, code understood/tested/attributed"
+    ],
+    "gate": null,
+    "milestone": "M4",
+    "issue": 20
+  },
+  {
+    "id": "T021",
+    "title": "Clean reproduction and artifact release candidate",
+    "lane": "integration",
+    "human_owner": "Christopher",
+    "priority": "P1",
+    "depends_on": [
+      "T019"
+    ],
+    "allowed_paths": [
+      "docs/operations/reproduction.md",
+      "records/reproduction/**",
+      "scripts/reproduce/**",
+      "README.md"
+    ],
+    "resources": [
+      "reproduction"
+    ],
+    "acceptance": [
+      "Fresh clone produces headline number from retained immutable outputs with exact commands",
+      "Generation reproduction path separate from inexpensive scoring reproduction; manifests and licenses verified",
+      "Human verifier not original implementation author; checksummed private artifact access available to graders"
+    ],
+    "gate": null,
+    "milestone": "M4",
+    "issue": 21
+  },
+  {
+    "id": "T022",
+    "title": "Record10minute video and final Canvas handoff",
+    "lane": "integration",
+    "human_owner": "Aarnav",
+    "priority": "P1",
+    "depends_on": [
+      "T019",
+      "T020",
+      "T021"
+    ],
+    "allowed_paths": [
+      "docs/deliverables/video/**",
+      "docs/deliverables/submission.md",
+      "records/submissions/**"
+    ],
+    "resources": [
+      "final-submission"
+    ],
+    "acceptance": [
+      "All three members appear and speak, MP4<=500MB, claims match report",
+      "One designated submitter per deliverable, Dec2 internal deadline and Dec3 23:59ET final",
+      "Verify reportPDF, video and repository grader access; preserve upload receipt"
+    ],
+    "gate": null,
+    "milestone": "M4",
+    "issue": 22
+  },
+  {
+    "id": "T023",
+    "title": "Enroll teammates and validate first independent review",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [],
+    "allowed_paths": [
+      "config/coordination.json",
+      ".github/CODEOWNERS",
+      "docs/operations/owners.md",
+      "records/onboarding/**"
+    ],
+    "resources": [
+      "membership"
+    ],
+    "acceptance": [
+      "Collect verified GitHub handles; owner sends invitations only after setup handoff",
+      "Each human uses own credentials, accepts access, joins member list and learns lease protocol",
+      "Independent PR review and protected-branch checks exercised; no shared account approval"
+    ],
+    "gate": "Owner provides teammate handles and invites them after setup",
+    "milestone": "M1",
+    "issue": 23
+  }
+]

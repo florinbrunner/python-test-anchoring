@@ -1,0 +1,74 @@
+# Coordination and recovery
+
+Use GitHub Issues for discovery, discussion, milestones and the owner inbox. A
+small JSON ledger on the separate `coordination` branch owns claims and task state.
+An Issue assignee or `state:*` label is a view, never a lock. This avoids races when
+agents from three accounts poll at different times, without an always-on server.
+
+Each mutation reads head H, validates the entire transition against current state
+and protected-main policy, creates a commit with **only H as parent**, and updates
+the ref with `force:false`. Competing children of H cannot both fast-forward.
+On a rejected/uncertain update, reread and recompute with the same operation ID;
+never merge/rebase a stale JSON decision. GitHub's [ref API](https://docs.github.com/en/rest/git/refs#update-a-reference)
+provides the non-force update. Operations and events preserve receipts and intent;
+volatile PR observations are excluded from retry fingerprints.
+
+States are ready, leased, review, done and cancelled. A ready task is claimable only
+when its gate is cleared, dependencies are done, resources unreserved and budgets
+available. Expired leases can be reclaimed with a higher epoch. A gate is an owner
+decision, not elapsed time. Review has no automatic expiry: close an unmerged PR
+before reopening/cancelling its task. The client verifies this closure. Escalate
+reviews waiting over 24 hours; do not quietly reassign them.
+
+Every lease belongs to authenticated GitHub principal + session UUID + epoch. Client
+commands reject old epochs, wrong principals, expired leases and cycles. Queue time
+comes from GitHub's Date header; local clocks over two minutes out fail closed.
+Publication uses a bounded freshness window and a 30-second lease margin, then
+rereads authority. GitHub offers no atomic wall-clock-and-ref transaction: a delayed
+network operation can cross a time boundary. Epoch CAS and fresh acceptance checks,
+not an assumption that expiry kills a worker, provide the practical guarantee.
+
+A task completes only after a maintainer verifies its submitted PR merged into main
+at the pinned head. Close/reopen/cancel cannot silently overwrite completed scope.
+Human integration is serialized: check task epoch, submission/head, current checks,
+independent approval and main freshness in one sitting; merge by exact head; then
+run `complete --pr N --op UUID`. If completion crashes after merge, repeat the same
+operation; dependencies remain blocked until reconciliation. Never auto-merge a PR
+whose ledger reservation was released. CI cannot atomically lock the ledger through
+GitHub merge, so this final human check is essential.
+
+PR CI validates task/session/epoch/author, pinned head, same-repository main target,
+and allowed paths (including both sides of renames). Governance runs trusted base
+code, reads metadata only, and rejects stale workflow heads or changing ledger/file
+inventories. Opening a PR before registration can make governance red: submit the
+head, then rerun the failed **current-head** workflow. Never push a dummy code change
+to clear it. Tests run PR code on hosted ephemeral runners with no persisted git
+credentials, no external secrets and a read-only token; no self-hosted runners.
+
+Repository writers are trusted teammates: someone who bypasses the CLI can fabricate
+ledger state, and a workflow edit is not magically safe. Protected main, required
+human review, no force/deletion, scope checks and a small maintainer set limit mistakes.
+This system is not a hostile multi-tenant authorization service. Do not describe it
+as cryptographically proving agent identity or preventing a stale local process.
+
+Issue status synchronization is manual/on-demand:
+`python3 scripts/sync_issues.py`. Failure to update an Issue never rolls back a claim.
+The script repairs managed state labels and open/closed state from the ledger. Keep
+non-state labels. No notification comments are emitted on every heartbeat.
+
+To add/change task scope: propose it in an Issue, review the catalog change on main,
+then reconcile the ledger using the maintainer `sync-catalog` command. New tasks and
+unstarted ready tasks may update; active/review/completed records must stay unchanged.
+Do not reuse IDs or delete ledger history. Download periodic ledger snapshots through
+`gh api` to a private backup; preserve ref history and original source hashes. A
+recovery restores a reviewed descendant, never force-pushes or resets ongoing work.
+
+## Administrative maintenance
+
+Queue/policy maintenance must remain possible even when every research task is done.
+An enrolled human maintainer may use `Task: ADMIN`, `Decision: #N`, and `AI-Tools:`
+in a PR body for the narrow `administrative_paths` allowlist. This path has no lease;
+it still requires the same CI and independent human approval. Link the concrete owner
+decision Issue. It cannot change research modules, generated results or research.json.
+Ephemeral workers never self-authorize this route. Normal research work always uses
+a leased task. This prevents circular enrollment/catalog-update dependencies.

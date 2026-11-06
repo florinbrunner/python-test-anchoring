@@ -1,0 +1,41 @@
+# Invitation and first work
+
+Setup stops before invitations. Florin owns the private repository. Obtain Aarnav's
+and Christopher's GitHub handles, verify them directly, and invite them with write
+access. Do not grant admin or share tokens. No public release or course-material
+redistribution is implied.
+
+Before agent claims, Florin enables T023, claims it, and opens an enrollment PR
+adding both verified handles to `config/coordination.json` and updating CODEOWNERS.
+An invited teammate can review this PR without already being an enrolled worker.
+Required independent approval remains in place; do not disable it for enrollment.
+After merge, reconcile T023. Teammates then authenticate their own `gh` locally,
+clone, run `make check`, read AGENTS.md and test `status`. Fine-grained access needs
+this repository's contents and pull requests read/write, Issues read/write, and
+Actions read/write if rerunning failed jobs; no organization/admin permissions.
+Use each person's existing Codex/Claude subscription, with no assumed API credits.
+
+Suggested opening work, after existing assignments are finished:
+
+| Human | First two bounded workers | Human responsibility |
+|---|---|---|
+| Aarnav | T001 data contract; T010 assertion rubric | Specification/defect validation |
+| Christopher | T003 inference adapter; T009 all-feedback design | Model/runtime/Slurm |
+| Florin | T002 execution; T005 scoring/analysis | Safety/metrics and integration |
+
+T007 milestone outline starts immediately in another available session or human
+work slot. Cross-lane help is allowed with the accountable lane owner's agreement;
+`human_owner` names accountability, not exclusive claim authorization. Confirm
+teammates' existing assignments before taking their intended task. `status` includes
+owner/dependencies/scope/acceptance. Start with two or fewer workers per person and
+expand toward four only if reviews and resources keep up.
+
+No infrastructure bootstrap is required on Hetzner. PACE access was checked read-only
+at setup; first actual run still verifies cache, GPU, new project environment and
+safe execution. Keep external projects' services, databases, environments, caches
+and job IDs unchanged. Read the infrastructure/preflight documents before using PACE.
+
+A first worker produces a small meaningful PR. Its independent human reviewer
+checks exact task acceptance, tests, attribution, epoch/head and the required checks.
+After merge, verify completion unlocks the next task. Test crash/reclaim on a narrow
+administrative task before leaving a member-controlled polling loop unattended.

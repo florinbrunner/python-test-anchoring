@@ -1,0 +1,12 @@
+name: Owner decision
+description: Record a non-blocking owner inbox item with concrete choices.
+title: "[Owner] "
+labels: ["owner-inbox"]
+body:
+  - type: textarea
+    id: choice
+    attributes:
+      label: Decision and choices
+      description: Give the recommendation, alternatives, impact, deadline, and safe action while waiting. Silence is never approval.
+    validations:
+      required: true

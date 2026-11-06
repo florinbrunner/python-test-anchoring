@@ -1,0 +1,43 @@
+{
+  "protocol": 1,
+  "members": [
+    "florinbrunner"
+  ],
+  "maintainers": [
+    "florinbrunner"
+  ],
+  "max_active": 12,
+  "max_per_member": 4,
+  "max_review_backlog": 6,
+  "lease_seconds": 3600,
+  "heartbeat_seconds": 900,
+  "max_attempt_seconds": 21600,
+  "paid_api_usd_authorized": 0,
+  "gpu_hours_target": 40,
+  "gpu_hours_ceiling": 60,
+  "max_concurrent_gpus": 1,
+  "administrative_paths": [
+    ".github/**",
+    "coordination/**",
+    "scripts/check_repo.py",
+    "scripts/pr_policy.py",
+    "scripts/sync_issues.py",
+    "tests/test_coordination.py",
+    "tests/test_pr_policy.py",
+    "config/coordination.json",
+    "config/tasks.json",
+    "config/repository.json",
+    "docs/operations/**",
+    "records/onboarding/**",
+    "records/setup-verification.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "README.md",
+    "Makefile",
+    "pyproject.toml",
+    ".gitignore",
+    ".gitattributes"
+  ]
+}

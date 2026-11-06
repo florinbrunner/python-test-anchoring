@@ -1,0 +1,88 @@
+"""GitHub REST transport using the caller's own gh authentication; never prints tokens."""
+import base64
+import email.utils
+import json
+import subprocess
+import time
+from datetime import datetime, timezone
+from .core import Rejected, transition
+
+class GitHub:
+    def __init__(self, repo):
+        self.repo = repo
+        self.prefix = f"repos/{repo}"
+
+    def api(self, endpoint, method="GET", payload=None):
+        args = ["gh", "api", "--method", method, "--include", endpoint]
+        if payload is not None:
+            args += ["--input", "-"]
+        p = subprocess.run(args, input=None if payload is None else json.dumps(payload),
+                           text=True, capture_output=True, timeout=60)
+        if p.returncode:
+            raise RuntimeError(p.stderr.strip() or "GitHub API failed")
+        raw = p.stdout.replace("\r\n", "\n")
+        headers, body = raw.split("\n\n", 1)
+        date = next((line.split(":", 1)[1].strip() for line in headers.splitlines()
+                     if line.lower().startswith("date:")), None)
+        if date is None:
+            raise RuntimeError("GitHub server Date missing; cannot safely lease")
+        now = int(email.utils.parsedate_to_datetime(date).timestamp())
+        # Prevent wildly skewed local clocks from causing misleading operator displays.
+        if abs(datetime.now(timezone.utc).timestamp() - now) > 120:
+            raise RuntimeError("Local clock differs from GitHub by over two minutes")
+        return json.loads(body) if body.strip() else None, now
+
+    def read_file(self, path, ref):
+        obj, now = self.api(f"{self.prefix}/contents/{path}?ref={ref}")
+        return json.loads(base64.b64decode(obj["content"])), now
+
+    def read(self):
+        ref, now = self.api(f"{self.prefix}/git/ref/heads/coordination")
+        head = ref["object"]["sha"]
+        state, _ = self.read_file("ledger.json", head)
+        return head, state, now
+
+    def commit(self, parent, state, message, valid_before):
+        # Single-parent sibling commits plus non-force FF update provide optimistic CAS.
+        commit, _ = self.api(f"{self.prefix}/git/commits/{parent}")
+        tree, _ = self.api(f"{self.prefix}/git/trees", "POST", {
+            "base_tree": commit["tree"]["sha"], "tree": [{"path": "ledger.json", "mode": "100644",
+            "type": "blob", "content": json.dumps(state, indent=2, sort_keys=True) + "\n"}]})
+        new, _ = self.api(f"{self.prefix}/git/commits", "POST", {
+            "message": message, "tree": tree["sha"], "parents": [parent]})
+        latest, server_now = self.api(f"{self.prefix}/git/ref/heads/coordination")
+        if latest["object"]["sha"] != parent or server_now >= valid_before - 30:
+            raise RuntimeError("Ref changed or lease publication window closed; recompute")
+        self.api(f"{self.prefix}/git/refs/heads/coordination", "PATCH", {"sha": new["sha"], "force": False})
+        return new["sha"]
+
+    def transact(self, command):
+        actor, _ = self.api("user")
+        for attempt in range(6):
+            head, state, now = self.read()
+            policy, now = self.read_file("config/coordination.json", "main")
+            updated, result = transition(state, command, actor["login"], now, policy)
+            if result.get("replayed"):
+                # A historical success is not fresh authority. Caller must check current lease.
+                return dict(result, ledger_head=head, current_task=state["tasks"].get(command["task"]))
+            valid_before = now + 120
+            if command["action"] in {"renew", "release", "submit"} and state["tasks"][command["task"]]["state"] == "leased":
+                valid_before = min(valid_before, state["tasks"][command["task"]]["lease"]["expires_at"])
+            try:
+                new_head = self.commit(head, updated, f"{command['action']} {command['task']} ({command['op']})", valid_before)
+                verified_head, verified, verified_now = self.read()
+                return dict(result, ledger_head=verified_head, committed_head=new_head,
+                            server_time=verified_now, current_task=verified["tasks"].get(command["task"]))
+            except (RuntimeError, subprocess.TimeoutExpired):
+                # Even a lost response may mean success. Re-read and recompute with the SAME op.
+                if attempt == 5:
+                    raise RuntimeError(f"Uncertain transaction; retry with the same --op {command['op']}")
+                time.sleep(min(2 ** attempt, 8))
+        raise AssertionError("unreachable")
+
+    def pr(self, number):
+        pr, _ = self.api(f"{self.prefix}/pulls/{number}")
+        return {"pr": number, "author": pr["user"]["login"], "state": pr["state"],
+                "base": pr["base"]["ref"], "head": pr["head"]["sha"],
+                "same_repository": (pr["head"].get("repo") or {}).get("full_name") == self.repo,
+                "merged": pr["merged"], "merge_commit": pr["merge_commit_sha"]}
