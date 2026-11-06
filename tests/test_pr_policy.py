@@ -1,6 +1,6 @@
 import copy
 import unittest
-from scripts.pr_policy import check
+from scripts.pr_policy import check, relevant
 
 class PRPolicyTests(unittest.TestCase):
     def setUp(self):
@@ -11,7 +11,8 @@ class PRPolicyTests(unittest.TestCase):
             "lease": {"actor": "alice", "session": "session-00000001"},
             "submission": {"pr": 7, "head": "a"*40}, "allowed_paths": ["src/data/**"]}}}
     def runcheck(self, files=None):
-        return check({"pull_request": self.pr}, self.state, files or [{"filename": "src/data/schema.py"}])
+        self.state.setdefault("reviews", {"7":{"verdict":"accept","head":"a"*40,"actor":"lead"}})
+        return check({"pull_request": self.pr}, self.state, files or [{"filename": "src/data/schema.py"}], {"maintainers":["lead"]})
     def test_valid(self): self.assertEqual(self.runcheck(), "T001")
     def test_stale_head(self):
         self.pr["head"]["sha"] = "b"*40
@@ -30,14 +31,33 @@ class PRPolicyTests(unittest.TestCase):
 
 class AdministrativePolicyTests(unittest.TestCase):
     def setUp(self):
-        self.event={"pull_request":{"number":7,"body":"Task: ADMIN\nDecision: #25\nAI-Tools: Codex\n",
+        self.event={"pull_request":{"number":7,"body":"Task: ADMIN\nDecision: #25\nSession: author-session0001\nAI-Tools: Codex\n",
             "user":{"login":"alice"},"head":{"sha":"a"*40,"repo":{"full_name":"x/y"}},
             "base":{"ref":"main","repo":{"full_name":"x/y"}}}}
         self.policy={"maintainers":["alice"],"administrative_paths":["config/tasks.json"]}
+        self.state={"reviews":{"7":{"verdict":"accept","head":"a"*40,"actor":"alice","session":"reviewer-session01"}}}
     def test_maintainer_can_fix_catalog_without_circular_task(self):
-        self.assertEqual(check(self.event,{},[{"filename":"config/tasks.json"}],self.policy),"ADMIN")
+        self.assertEqual(check(self.event,self.state,[{"filename":"config/tasks.json"}],self.policy),"ADMIN")
     def test_admin_cannot_change_research(self):
-        with self.assertRaises(AssertionError):check(self.event,{},[{"filename":"config/research.json"}],self.policy)
+        with self.assertRaises(AssertionError):check(self.event,self.state,[{"filename":"config/research.json"}],self.policy)
     def test_nonmaintainer_rejected(self):
         self.event["pull_request"]["user"]["login"]="bob"
-        with self.assertRaises(AssertionError):check(self.event,{},[{"filename":"config/tasks.json"}],self.policy)
+        with self.assertRaises(AssertionError):check(self.event,self.state,[{"filename":"config/tasks.json"}],self.policy)
+
+class LeadReviewPolicyTests(unittest.TestCase):
+    setUp = PRPolicyTests.setUp
+    runcheck = PRPolicyTests.runcheck
+    def test_acceptance_for_old_head_does_not_pass(self):
+        self.state['reviews']={'7':{'verdict':'accept','head':'b'*40,'actor':'lead'}}
+        with self.assertRaises(AssertionError):self.runcheck()
+    def test_recovery_blocks_governance(self):
+        self.state['reviews']={'7':{'verdict':'recovery','head':'a'*40,'actor':'lead'}}
+        with self.assertRaises(AssertionError):self.runcheck()
+    def test_unrelated_heartbeat_is_not_relevant_to_this_pr(self):
+        before=copy.deepcopy(self.state)
+        self.state['tasks']['T999']={'lease':{'progress':'different worker'}}
+        self.assertEqual(relevant(before,'T001',7),relevant(self.state,'T001',7))
+    def test_this_task_reassignment_is_relevant(self):
+        before=copy.deepcopy(self.state)
+        self.state['tasks']['T001']['epoch']=3
+        self.assertNotEqual(relevant(before,'T001',7),relevant(self.state,'T001',7))

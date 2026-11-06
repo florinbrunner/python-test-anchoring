@@ -132,6 +132,7 @@ class QueueTests(unittest.TestCase):
         with self.assertRaises(Rejected): self.apply(c, "bob")
         with self.assertRaises(Rejected): self.apply(dict(c, evidence=self.evidence(merged=False)))
         with self.assertRaises(Rejected): self.apply(dict(c, evidence=self.evidence(merged=True, head="b" * 40)))
+        self.state["reviews"] = {"7": {"verdict":"accept", "head":"a"*40}}
         self.apply(c)
         self.assertEqual(self.state["tasks"]["T000"]["state"], "done")
     def test_completed_task_cannot_reopen(self):
@@ -193,14 +194,15 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(Rejected): transition(initial(catalog(2)), cmd, "bob", 100, POLICY)
 
 class ReviewCapacityTests(unittest.TestCase):
-    def test_already_claimed_worker_cannot_exceed_review_cap(self):
+    def test_already_claimed_worker_can_submit_despite_backlog(self):
         state = initial(catalog(8))
         cmd = {"action":"claim", "task":"T000", "op":"review-cap-claim001", "session":"session-00000001"}
         state, _ = transition(state, cmd, "alice", 100, POLICY)
         for i in range(1,7): state["tasks"][f"T{i:03}"]["state"] = "review"
         cmd = dict(cmd, action="submit", op="review-cap-submit01", epoch=1, pr=7,
                    evidence={"pr":7,"author":"alice","base":"main","state":"open","same_repository":True,"head":"a"*40})
-        with self.assertRaisesRegex(Rejected,"backlog"): transition(state, cmd,"alice",101,POLICY)
+        state, _ = transition(state, cmd,"alice",101,POLICY)
+        self.assertEqual(state["tasks"]["T000"]["state"], "review")
     def test_cannot_reassign_mergeable_review(self):
         state = initial(catalog(1))
         state["tasks"]["T000"].update(state="review",submission={"pr":7,"head":"a"*40})
@@ -215,3 +217,74 @@ class LedgerTransportSizeTests(unittest.TestCase):
         self.assertEqual(state, {'events': []})
         self.assertEqual(now, 123)
         self.assertEqual(api.call_args.kwargs['accept'], 'application/vnd.github.raw+json')
+
+class LeadReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.state = initial(catalog(2))
+        self.state['tasks']['T000'].update(state='review', epoch=1,
+            lease={'actor':'bob','session':'author-session0001'},
+            submission={'pr':7,'head':'a'*40,'submitted_at':100})
+        self.count=0
+    def command(self, verdict='accept', head='a'*40):
+        self.count+=1
+        return {'action':'review','task':'_review','pr':7,'head':head,
+            'session':'reviewer-session01','verdict':verdict,'note':'Verified scoped diff and regression evidence',
+            'op':f'review-operation-{self.count:04}',
+            'evidence':{'pr':7,'head':head,'base':'main','state':'open','same_repository':True,
+                        'task':'T000','epoch':1,'author':'bob'}}
+    def apply(self, command, actor='alice'):
+        self.state,r=transition(self.state,command,actor,100,POLICY)
+        return r['review']
+    def test_lead_can_refresh_teammate_head_without_stealing_identity(self):
+        original=copy.deepcopy(self.state['tasks']['T000']['lease'])
+        self.apply(self.command(head='b'*40))
+        self.assertEqual(self.state['tasks']['T000']['submission']['head'],'b'*40)
+        self.assertEqual(self.state['tasks']['T000']['lease'],original)
+    def test_nonlead_cannot_record_review(self):
+        with self.assertRaises(Rejected):self.apply(self.command(),'bob')
+    def test_author_session_cannot_self_review(self):
+        c=self.command();c['session']='author-session0001'
+        with self.assertRaises(Rejected):self.apply(c)
+    def test_moved_head_and_wrong_epoch_rejected(self):
+        c=self.command();c['evidence']['head']='b'*40
+        with self.assertRaises(Rejected):self.apply(c)
+        c=self.command();c['evidence']['epoch']=2
+        with self.assertRaises(Rejected):self.apply(c)
+    def test_two_author_fix_rounds_then_recovery(self):
+        self.assertEqual(self.apply(self.command('changes'))['fix_rounds'],1)
+        self.assertEqual(self.apply(self.command('changes','b'*40))['fix_rounds'],2)
+        self.assertEqual(self.apply(self.command('changes','c'*40))['verdict'],'recovery')
+        with self.assertRaisesRegex(Rejected,'Recovery required'):self.apply(self.command('accept','c'*40))
+    def test_same_head_and_duplicate_operation_do_not_consume_rounds(self):
+        c=self.command('changes');self.apply(c)
+        self.apply(c)
+        self.assertEqual(self.apply(self.command('changes'))['fix_rounds'],1)
+    def test_one_diagnosed_recovery_then_replace_instead_of_looping(self):
+        self.apply(self.command('recovery'))
+        self.assertEqual(self.apply(self.command('resume'))['recoveries'],1)
+        self.apply(self.command('recovery'))
+        with self.assertRaisesRegex(Rejected,'split or replace'):self.apply(self.command('resume'))
+    def test_accept_after_second_fix_response_allowed(self):
+        self.apply(self.command('changes'))
+        self.apply(self.command('changes','b'*40))
+        self.assertEqual(self.apply(self.command('accept','c'*40))['verdict'],'accept')
+    def test_admin_review_still_needs_distinct_session(self):
+        c=self.command();c['evidence'].update(task='ADMIN',author='alice',author_session=c['session'])
+        with self.assertRaises(Rejected):self.apply(c)
+        c['session']='fresh-reviewer-0001'
+        self.assertEqual(self.apply(c)['verdict'],'accept')
+
+class RecoveryBoundTests(unittest.TestCase):
+    setUp = LeadReviewTests.setUp
+    command = LeadReviewTests.command
+    apply = LeadReviewTests.apply
+    def test_recovery_does_not_grant_another_fix_round(self):
+        self.apply(self.command('changes'))
+        self.apply(self.command('changes','b'*40))
+        self.apply(self.command('changes','c'*40))
+        r=self.apply(self.command('resume','c'*40))
+        self.assertEqual(r['fix_rounds'],2)
+        self.assertEqual(self.apply(self.command('changes','d'*40))['verdict'],'recovery')
+    def test_admin_missing_author_session_rejected(self):
+        c=self.command();c['evidence'].update(task='ADMIN',author='alice')
+        with self.assertRaisesRegex(Rejected,'implementation Session'):self.apply(c)

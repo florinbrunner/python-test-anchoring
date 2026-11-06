@@ -1,6 +1,7 @@
 """GitHub REST transport using the caller's own gh authentication; never prints tokens."""
 import email.utils
 import json
+import re
 import subprocess
 import time
 from datetime import datetime, timezone
@@ -83,7 +84,14 @@ class GitHub:
 
     def pr(self, number):
         pr, _ = self.api(f"{self.prefix}/pulls/{number}")
-        return {"pr": number, "author": pr["user"]["login"], "state": pr["state"],
+        body = pr.get("body") or ""
+        def field(name, pattern):
+            match = re.search(rf"^{name}:\s*({pattern})\s*$", body, re.MULTILINE)
+            return match.group(1) if match else None
+        epoch = field("Epoch", r"\d+")
+        return {"task": field("Task", r"T\d{3}|ADMIN"),
+                "author_session": field("Session", r"[A-Za-z0-9-]{16,80}"),
+                "epoch": int(epoch) if epoch else None, "pr": number, "author": pr["user"]["login"], "state": pr["state"],
                 "base": pr["base"]["ref"], "head": pr["head"]["sha"],
                 "same_repository": (pr["head"].get("repo") or {}).get("full_name") == self.repo,
                 "merged": pr["merged"], "merge_commit": pr["merge_commit_sha"]}

@@ -24,6 +24,13 @@ def main():
             s.add_argument("--note", required=True)
         if action in {"submit", "complete"}:
             s.add_argument("--pr", type=int, required=True)
+    review = sub.add_parser("review")
+    review.add_argument("--pr", type=int, required=True)
+    review.add_argument("--head", required=True)
+    review.add_argument("--session", required=True)
+    review.add_argument("--verdict", choices=["accept", "changes", "recovery", "resume"], required=True)
+    review.add_argument("--note", required=True)
+    review.add_argument("--op", required=True)
     sync = sub.add_parser("sync-catalog")
     sync.add_argument("--op", required=True)
     sub.add_parser("uuid")
@@ -33,13 +40,16 @@ def main():
     github = GitHub(a.pop("repo"))
     if a["action"] == "status":
         head, state, now = github.read()
-        print(json.dumps({"ledger_head": head, "server_time": now, "tasks": [
+        print(json.dumps({"ledger_head": head, "server_time": now, "reviews": state.get("reviews", {}), "tasks": [
             {"id": k, "title": t["title"], "lane": t["lane"], "priority": t["priority"],
              "state": t["state"], "claimable": eligible(state, t, now), "gate": t.get("gate"),
              "human_owner": t["human_owner"], "depends_on": t["depends_on"],
              "allowed_paths": t["allowed_paths"], "acceptance": t["acceptance"],
              "issue": t.get("issue"), "epoch": t["epoch"], "lease": t["lease"],
-             "submission": t["submission"]} for k, t in state["tasks"].items()]}, indent=2)); return
+             "submission": t["submission"],
+             "review": state.get("reviews", {}).get(str((t["submission"] or {}).get("pr")))} for k, t in state["tasks"].items()]}, indent=2)); return
+    if a["action"] == "review":
+        a["task"] = "_review"
     if a["action"] == "sync-catalog":
         catalog, _ = github.read_file("config/tasks.json", "main")
         a["task"] = "_catalog"

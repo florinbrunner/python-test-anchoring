@@ -326,7 +326,8 @@
       "T008",
       "T009",
       "T010",
-      "T012"
+      "T012",
+      "T017"
     ],
     "allowed_paths": [
       "config/research.json",
@@ -339,12 +340,12 @@
       "protocol-freeze"
     ],
     "acceptance": [
-      "All three humans sign protocol and precise revisions/software/hardware/request shards",
+      "Lead approves frozen protocol and precise revisions/software/hardware/request shards; preserve required two-human data validation",
       "Record any observed development/evaluation data before changes; hash all artifacts",
       "Resolve over-limit collection, nondeterminism, attribution rules and inclusive budget before eval",
       "Enable evaluation only by reviewed config change; unchanged primary or explicit dated deviation"
     ],
-    "gate": "All three humans approve protocol freeze",
+    "gate": "Lead approves protocol freeze after required data/scoring evidence",
     "milestone": "M2",
     "issue": 13
   },
@@ -418,7 +419,8 @@
     ],
     "acceptance": [
       "Mistral access/license/revision verified;100x4x3 cells; exact settings and hardware disclosed",
-      "No pooling into primary; departures dated before affected outputs"
+      "No pooling into primary; departures dated before affected outputs",
+      "Run the separately frozen BugsInPy A/B comparison on both models with three seeds (up to120calls); preserve exclusions and do not pool into primary"
     ],
     "gate": "Mistral runtime and remaining compute budget confirmed",
     "milestone": "M3",
@@ -460,7 +462,9 @@
     "depends_on": [
       "T014",
       "T015",
-      "T010"
+      "T010",
+      "T016",
+      "T017"
     ],
     "allowed_paths": [
       "records/scores/**",
@@ -473,7 +477,8 @@
     "acceptance": [
       "Immutable inputs and exact provenance; designated-defect attribution with unresolved cases explicit",
       "Two independent human assertion audits; representative examples and complete suite/assertion denominators",
-      "Timeouts never mutation kills; separate infra missingness from completed zero-score observations"
+      "Timeouts never mutation kills; separate infra missingness from completed zero-score observations",
+      "Include planned second-family, hidden-mutant and real-defect results or an explicit dated scope amendment; final readiness cannot silently omit them"
     ],
     "gate": null,
     "milestone": "M3",
@@ -577,7 +582,7 @@
     ],
     "acceptance": [
       "All three members appear and speak, MP4<=500MB, claims match report",
-      "One designated submitter per deliverable, Dec2 internal deadline and Dec3 23:59ET final",
+      "One designated submitter per deliverable, Nov19 submission-ready target, Nov26 latest recovery target, Dec3 23:59ET external deadline",
       "Verify reportPDF, video and repository grader access; preserve upload receipt"
     ],
     "gate": null,
@@ -603,7 +608,7 @@
     "acceptance": [
       "Collect verified GitHub handles; owner sends invitations only after setup handoff",
       "Each human uses own credentials, accepts access, joins member list and learns lease protocol",
-      "Independent PR review and protected-branch checks exercised; no shared account approval"
+      "Fresh-session lead Codex review and protected-branch checks exercised; no impersonated human approval"
     ],
     "gate": "Owner provides teammate handles and invites them after setup",
     "milestone": "M1",

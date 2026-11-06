@@ -98,6 +98,57 @@ def transition(original, command, actor, now, policy):
         state["events"].append({"at": now, "actor": actor, "command": copy.deepcopy(command), "result": copy.deepcopy(result)})
         state["operations"][op] = {"fingerprint": fingerprint, "result": copy.deepcopy(result)}
         return state, result
+    if action == "review":
+        require(owner, "Only the lead integration principal records review decisions")
+        evidence = command.get("evidence", {})
+        require(evidence.get("pr") == command.get("pr"), "Review PR mismatch")
+        require(evidence.get("head") == command.get("head"), "PR moved since review; inspect the new head")
+        require(evidence.get("state") == "open" and evidence.get("base") == "main" and evidence.get("same_repository"), "Review needs an open same-repository PR into main")
+        require(bool(re.fullmatch(r"[0-9a-f]{40}", command.get("head", ""))), "Invalid reviewed head")
+        session = command.get("session", "")
+        require(bool(re.fullmatch(r"[A-Za-z0-9-]{16,80}", session)), "Use a reviewer session UUID")
+        require(len(command.get("note", "").strip()) >= 10, "Record the finding or validation, not ceremony")
+        task_id = evidence.get("task")
+        if task_id == "ADMIN":
+            require(evidence.get("author") in policy["maintainers"], "Administrative PR must belong to a maintainer")
+            author_session = evidence.get("author_session")
+            require(bool(re.fullmatch(r"[A-Za-z0-9-]{16,80}", author_session or "")), "Administrative PR must name its implementation Session")
+        else:
+            require(task_id in state["tasks"], "Unknown reviewed task")
+            task = state["tasks"][task_id]
+            require(task["state"] == "review" and task["submission"]["pr"] == command["pr"], "PR is not the task's current submitted attempt")
+            require(task["epoch"] == evidence.get("epoch"), "PR body has a stale task epoch")
+            require(task["lease"]["actor"] == evidence.get("author"), "Preserve the original PR author")
+            author_session = task["lease"]["session"]
+        require(not author_session or session != author_session, "Use a fresh reviewer session, not the implementation session")
+        reviews = state.setdefault("reviews", {})
+        previous = reviews.get(str(command["pr"]), {})
+        rounds = previous.get("fix_rounds", 0)
+        recoveries = previous.get("recoveries", 0)
+        verdict = command.get("verdict")
+        require(verdict in {"accept", "changes", "recovery", "resume"}, "Unknown review verdict")
+        if verdict == "resume":
+            require(previous.get("verdict") == "recovery", "Resume only after diagnosing recovery")
+            require(recoveries < 1, "Recovery already attempted; split or replace this PR instead of another loop")
+            recoveries += 1
+        else:
+            require(previous.get("verdict") != "recovery", "Recovery required before another review/fix loop")
+            if verdict == "changes" and not (previous.get("verdict") == "changes" and previous.get("head") == command["head"]):
+                if recoveries or rounds >= policy.get("max_fix_rounds", 2):
+                    verdict = "recovery"
+                else:
+                    rounds += 1
+        if task_id != "ADMIN":
+            # Lead may patch a minor defect, then review the new head without stealing authorship.
+            task["submission"]["head"] = command["head"]
+        review = {"pr": command["pr"], "task": task_id, "head": command["head"],
+                  "actor": actor, "session": session, "verdict": verdict, "fix_rounds": rounds,
+                  "recoveries": recoveries, "note": command["note"], "at": now}
+        reviews[str(command["pr"])] = review
+        result = {"task": key, "action": action, "op": op, "review": copy.deepcopy(review)}
+        state["events"].append({"at": now, "actor": actor, "command": copy.deepcopy(command), "result": copy.deepcopy(result)})
+        state["operations"][op] = {"fingerprint": fingerprint, "result": copy.deepcopy(result)}
+        return state, result
     require(key in state["tasks"], "Unknown task")
     t = state["tasks"][key]
     if action == "claim":
@@ -134,8 +185,6 @@ def transition(original, command, actor, now, policy):
         else:
             evidence = command.get("evidence", {})
             require(evidence.get("pr") == command.get("pr"), "Evidence PR differs from command")
-            if not refreshing:
-                require(sum(v["state"] == "review" for v in state["tasks"].values()) < policy["max_review_backlog"], "Review backlog full; preserve branch and hand off")
             require(evidence.get("author") == actor, "PR must be authored by the lease principal")
             require(evidence.get("base") == "main" and evidence.get("same_repository"), "Use a same-repository PR into main")
             require(evidence.get("state") == "open", "PR must be open")
@@ -151,6 +200,8 @@ def transition(original, command, actor, now, policy):
         require(evidence.get("merged") is True and evidence.get("base") == "main", "Completion needs a merged PR into main")
         require(evidence.get("pr") == t["submission"]["pr"] and evidence.get("head") == t["submission"]["head"], "Merged PR/head differs from submission")
         require(bool(evidence.get("merge_commit")), "Missing merge commit")
+        review = state.get("reviews", {}).get(str(evidence["pr"]), {})
+        require(review.get("verdict") == "accept" and review.get("head") == evidence["head"], "Completion needs lead acceptance of the merged head")
         t["state"] = "done"
         t["merge_commit"] = evidence["merge_commit"]
     elif action in {"enable", "cancel", "reopen"}:

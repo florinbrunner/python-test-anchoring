@@ -30,24 +30,24 @@ not an assumption that expiry kills a worker, provide the practical guarantee.
 
 A task completes only after a maintainer verifies its submitted PR merged into main
 at the pinned head. Close/reopen/cancel cannot silently overwrite completed scope.
-Human integration is serialized: check task epoch, submission/head, current checks,
-independent approval and main freshness in one sitting; merge by exact head; then
+Lead Codex integration is serialized: check task epoch, submission/head, current checks,
+exact-head lead acceptance and main freshness in one sitting; merge by exact head; then
 run `complete --pr N --op UUID`. If completion crashes after merge, repeat the same
 operation; dependencies remain blocked until reconciliation. Never auto-merge a PR
 whose ledger reservation was released. CI cannot atomically lock the ledger through
-GitHub merge, so this final human check is essential.
+GitHub merge, so this final lead check is essential.
 
 PR CI validates task/session/epoch/author, pinned head, same-repository main target,
-and allowed paths (including both sides of renames). Governance runs trusted base
-code, reads metadata only, and rejects stale workflow heads or changing ledger/file
-inventories. Opening a PR before registration can make governance red: submit the
-head, then rerun the failed **current-head** workflow. Never push a dummy code change
+and allowed paths (including both sides of renames), plus exact-head lead acceptance. Governance runs trusted base
+code, reads metadata only, and rejects stale workflow heads or changes to this task/review or file
+inventory. Unrelated heartbeats do not invalidate a review. Opening a PR before registration can make governance red: submit the
+head; the lead then records acceptance and reruns the failed **current-head** job. Never push a dummy code change
 to clear it. Tests run PR code on hosted ephemeral runners with no persisted git
 credentials, no external secrets and a read-only token; no self-hosted runners.
 
 Repository writers are trusted teammates: someone who bypasses the CLI can fabricate
 ledger state, and a workflow edit is not magically safe. Protected main, required
-human review, no force/deletion, scope checks and a small maintainer set limit mistakes.
+lead review, no force/deletion, scope checks and a small maintainer set limit mistakes.
 This system is not a hostile multi-tenant authorization service. Do not describe it
 as cryptographically proving agent identity or preventing a stale local process.
 
@@ -66,9 +66,9 @@ recovery restores a reviewed descendant, never force-pushes or resets ongoing wo
 ## Administrative maintenance
 
 Queue/policy maintenance must remain possible even when every research task is done.
-An enrolled human maintainer may use `Task: ADMIN`, `Decision: #N`, and `AI-Tools:`
+The authorized Codex lead or an enrolled maintainer may use `Task: ADMIN`, `Decision: #N`, `Session: IMPLEMENTER_UUID`, and `AI-Tools:`
 in a PR body for the narrow `administrative_paths` allowlist. This path has no lease;
-it still requires the same CI and independent human approval. Link the concrete owner
+it still requires the same CI and exact-head lead review. Link the concrete owner
 decision Issue. It cannot change research modules, generated results or research.json.
 Ephemeral workers never self-authorize this route. Normal research work always uses
 a leased task. This prevents circular enrollment/catalog-update dependencies.
@@ -77,3 +77,7 @@ The ledger reader uses the raw JSON media type so accumulated events do not hit
 GitHub Contents API's inline-base641MB limit. Keep operation IDs/history intact;
 if the ledger approaches5MB, schedule reviewed archival/checkpoint work before
 scale grows further, preserving idempotency evidence. No automatic pruning occurs.
+
+See [lead review and recovery](review-and-integration.md) for the two-round cap,
+minor-fix ownership, exact-head review command and session-health checks. Six pending
+reviews stop new claims, not already assigned submissions.
