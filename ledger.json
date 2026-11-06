@@ -4616,6 +4616,60 @@
         "op": "f366377b-6a24-40a0-b416-943d0727d252",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794004350,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 37,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "472da7c04c643b436e3c817043c6b6f0bd0d97925276db05fd5b83a8fe87bfb4",
+              "id": "issue:37",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/37"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/37",
+          "version": "f9b9919e8d8b7bee14bf7b487d96ecfb4e630a13e0d37228b95599ea948c3755"
+        },
+        "issue": 37,
+        "note": "Setup completed in merged PR38/PR39; active15minute heartbeat, event hint and hosted fallback verified,76tests and requiredCI pass. Decision Issue closed; no research launches/invitations.",
+        "op": "9a8084f4-de90-4004-8839-e583c85ef21c",
+        "session": "7c84385d-5ed1-4ace-b88f-95234a58d1c1",
+        "task": "_intake",
+        "version": "f9b9919e8d8b7bee14bf7b487d96ecfb4e630a13e0d37228b95599ea948c3755"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794004350,
+            "disposition": "handled",
+            "issue": 37,
+            "note": "Setup completed in merged PR38/PR39; active15minute heartbeat, event hint and hosted fallback verified,76tests and requiredCI pass. Decision Issue closed; no research launches/invitations.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "472da7c04c643b436e3c817043c6b6f0bd0d97925276db05fd5b83a8fe87bfb4",
+                "id": "issue:37",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/37"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/37",
+            "version": "f9b9919e8d8b7bee14bf7b487d96ecfb4e630a13e0d37228b95599ea948c3755"
+          }
+        },
+        "op": "9a8084f4-de90-4004-8839-e583c85ef21c",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -5181,28 +5235,23 @@
     },
     "37": {
       "epoch": 1,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794005244,
-        "session": "7c84385d-5ed1-4ace-b88f-95234a58d1c1",
-        "version": "f9b9919e8d8b7bee14bf7b487d96ecfb4e630a13e0d37228b95599ea948c3755"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794003869,
-        "disposition": "baseline",
+        "at": 1794004350,
+        "disposition": "handled",
         "issue": 37,
-        "note": "Existing setup issue; future comments remain pending",
+        "note": "Setup completed in merged PR38/PR39; active15minute heartbeat, event hint and hosted fallback verified,76tests and requiredCI pass. Decision Issue closed; no research launches/invitations.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "315f758bdd9dae52374813a0767ebedb4995fb34bbcf5daa21c7fb8d2638bfc5",
+            "hash": "472da7c04c643b436e3c817043c6b6f0bd0d97925276db05fd5b83a8fe87bfb4",
             "id": "issue:37",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/37"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/37",
-        "version": "bb0d341635c8e2da2baeb0a9b276ad7f2e55442a08a32ba510c5fbce685a7769"
+        "version": "f9b9919e8d8b7bee14bf7b487d96ecfb4e630a13e0d37228b95599ea948c3755"
       }
     },
     "4": {
@@ -5993,6 +6042,35 @@
           }
         },
         "op": "9894f534-7327-4aab-bcad-1c1e4c776d2a",
+        "task": "_intake"
+      }
+    },
+    "9a8084f4-de90-4004-8839-e583c85ef21c": {
+      "fingerprint": "fea5c3e5c9b8435957075939d2007c57e59f34b3cac7e4029cee2fae5146aa38",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794004350,
+            "disposition": "handled",
+            "issue": 37,
+            "note": "Setup completed in merged PR38/PR39; active15minute heartbeat, event hint and hosted fallback verified,76tests and requiredCI pass. Decision Issue closed; no research launches/invitations.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "472da7c04c643b436e3c817043c6b6f0bd0d97925276db05fd5b83a8fe87bfb4",
+                "id": "issue:37",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/37"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/37",
+            "version": "f9b9919e8d8b7bee14bf7b487d96ecfb4e630a13e0d37228b95599ea948c3755"
+          }
+        },
+        "op": "9a8084f4-de90-4004-8839-e583c85ef21c",
         "task": "_intake"
       }
     },
