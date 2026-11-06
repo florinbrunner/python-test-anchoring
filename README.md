@@ -1,21 +1,21 @@
 # Buggy Implementation Context in Python LLM Test Generation
 
-Private Georgia Tech CSE8803 project, Team18: Aarnav Parikshat Sawant,
+Private Georgia Tech CSE 8803 project, Team 18: Aarnav Parikshat Sawant,
 Christopher Blanchard Linder Jr., and Florin Dominik Brunner.
 
 We study whether showing an LLM a buggy Python implementation changes the quality
 of its generated tests. The original A/B comparison and decision rule remain the
-primary study, with the approved replacement of Qwen by Llama3.1-8B and Mistral7B-v0.3 as the second family. Length/content controls, multiple buggy implementations, and direct
+primary study, with the approved replacement of Qwen by Llama 3.1-8B and Mistral 7B-v0.3 as the second family. Length/content controls, multiple buggy implementations, and direct
 assertion evidence address the instructor's feedback as secondary analyses.
 
 **Status:** repository and coordination setup; no research results yet. The user
-reported on November6 that this is the starting point and about32h remain before
-the extended milestone. The exact Canvas timestamp still needs confirmation.
+reported on November 6 that this is the starting point, with about 32 hours remaining
+before the extended milestone. That extension is accepted as stated.
 
 ## Start here
 
 1. Read [the source review](docs/research/requirements.md),
-   [the32-hour milestone plan](docs/operations/milestone-plan.md), and
+   [the 32-hour milestone plan](docs/operations/milestone-plan.md), and
    [the implementation plan](docs/operations/implementation-plan.md).
 2. Follow [team onboarding](docs/operations/onboarding.md) and
    [the agent contract](AGENTS.md). Codex uses AGENTS.md; Claude Code imports it
@@ -25,9 +25,10 @@ the extended milestone. The exact Canvas timestamp still needs confirmation.
    Claims always use the atomic ledger, not Issue assignment or labels.
 
 ```sh
-# Python3.11+, git, and authenticated GitHub CLI are the only setup dependencies.
+# Development requires Python 3.12, Git, and authenticated GitHub CLI.
 git clone https://github.com/florinbrunner/python-test-anchoring.git
 cd python-test-anchoring
+make bootstrap
 make check
 python3 -m coordination.cli status
 ```
@@ -45,7 +46,7 @@ target before the December 3 deadline.
 ## Work and evidence
 
 | Area | Entry point |
-|---|---|
+| --- | --- |
 | Primary protocol and amendments | [Research protocol](docs/research/protocol.md) |
 | All-feedback design | [Secondary design](docs/research/feedback-design.md) |
 | Accountable humans and decisions | [Owner register](docs/operations/owners.md) |

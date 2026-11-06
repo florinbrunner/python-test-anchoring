@@ -12,6 +12,8 @@ Follow [repository standards](docs/operations/repository-standards.md). Every fi
 and branch has an owner; use the registered branch convention. Run `make check`
 and `make audit` before integration. The lead runs housekeeping after merges,
 disposes of redundant work and keeps local storage below 10 GB where possible.
+Proofread prose spacing, especially around numbers and units; passing Markdown lint
+does not establish editorial quality. Preserve machine identifiers and quoted sources.
 
 - Finish prior assignments before opportunistic work. Use your own human principal's
   credentials, one session UUID and isolated worktree/branch per active task.
@@ -19,7 +21,7 @@ disposes of redundant work and keeps local storage below 10 GB where possible.
   Issues and labels are views. Honor dependencies and scope; do not claim busy work.
 - Limits are 12 active workers, four/person; pause new claims at six pending reviews.
   Already assigned work may submit. Prefer finishing/reviewing work to more spawning.
-- Renew a 60-minute lease with progress every 15 minutes; attempts last at most 6h.
+- Renew a 60-minute lease with progress every 15 minutes; attempts last at most 6 h.
   On expiry, cancellation or uncertain ownership, stop side effects and reconcile.
   Never force-push, reset another worker's checkout or edit the ledger by hand.
 - Workers submit a PR and exact head. The lead consolidates blockers, patches small

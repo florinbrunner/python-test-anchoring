@@ -1,23 +1,23 @@
 # What is enforced, and where
 
 | Rule | Enforcement / limitation |
-|---|---|
-|Private repository|GitHub visibility setting, verified during setup|
-|No direct/force main pushes; review and checks|GitHub PR/CI checks, lead acceptance of exact head, conversations resolved; admin enforcement; no extra human approval count|
-|No force/deletion of ledger|GitHub coordination branch protection; normal appends permitted|
-|Atomic claims / global and per-human budgets|Single-parent non-force ref update + core state machine; trusted collaborators can bypass client|
-|Expiry, stale epoch, session identity|Server-time transition checks and latest epoch; does not kill stale processes|
-|Dependency DAG, resources, gated work|Core transition checks; lead enables gated work after the relevant decision|
-|Review backlog backpressure|Six pending reviews pause new claims; assigned work can always submit|
-|Review reservation reassignment|Requires observed closed/unmerged PR; lead rechecks immediately before merge|
-|PR current head, owner, task and paths|Trusted-base governance check, current-head equality before/after file inventory, pinned ledger|
-|Lead review / bounded repair|Maintainer-only exact-head review; author-session self-review rejected; two fix rounds then recovery; one recovery per PR|
-|Task/source/primary constants and obvious credentials|Hygiene CI with hashes, DAG, baseline constants and pattern scan; not comprehensive secret detection|
-|No untrusted PR privileges|Hosted runner, read-only workflow permissions, no repository secrets, no persisted checkout credential|
-|Scientific protocol and leakage|Research config starts evaluation-disabled; T002/T003/T005/T013 implement runtime gates; human freeze required|
-|No hidden compute spend or unsafe execution|Launch approval task and future runner checks; no launcher/job is installed during setup|
-|AI disclosure / academic authorship|PR template, attribution records and human signoff; text checker cannot establish understanding|
-|No Hetzner interference|No changes during setup; separate future gateway-use decision and project namespaces|
+| --- | --- |
+| Private repository | GitHub visibility setting, verified during setup |
+| No direct/force main pushes; review and checks | GitHub PR/CI checks, lead acceptance of exact head, conversations resolved; admin enforcement; no extra human approval count |
+| No force/deletion of ledger | GitHub coordination branch protection; normal appends permitted |
+| Atomic claims / global and per-human budgets | Single-parent non-force ref update + core state machine; trusted collaborators can bypass client |
+| Expiry, stale epoch, session identity | Server-time transition checks and latest epoch; does not kill stale processes |
+| Dependency DAG, resources, gated work | Core transition checks; lead enables gated work after the relevant decision |
+| Review backlog backpressure | Six pending reviews pause new claims; assigned work can always submit |
+| Review reservation reassignment | Requires observed closed/unmerged PR; lead rechecks immediately before merge |
+| PR current head, owner, task and paths | Trusted-base governance check, current-head equality before/after file inventory, pinned ledger |
+| Lead review / bounded repair | Maintainer-only exact-head review; author-session self-review rejected; two fix rounds then recovery; one recovery per PR |
+| Task/source/primary constants and obvious credentials | Hygiene CI with hashes, DAG, baseline constants and pattern scan; not comprehensive secret detection |
+| No untrusted PR privileges | Hosted runner, read-only workflow permissions, no repository secrets, no persisted checkout credential |
+| Scientific protocol and leakage | Research config starts evaluation-disabled; T002/T003/T005/T013 implement runtime gates; human freeze required |
+| No hidden compute spend or unsafe execution | Launch approval task and future runner checks; no launcher/job is installed during setup |
+| AI disclosure / academic authorship | PR template, attribution records and human signoff; text checker cannot establish understanding |
+| No Hetzner interference | No changes during setup; separate future gateway-use decision and project namespaces |
 
 CODEOWNERS currently names Florin as routing contact. Code-owner approval is advisory
 until the other humans are enrolled; required lead acceptance still applies.

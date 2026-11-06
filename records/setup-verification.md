@@ -7,7 +7,7 @@
 - A real PR was registered to its exact head; tests, hygiene and governance passed in GitHub Actions run 42296132445.
 - Governance initially rejected the unregistered PR, then passed after registration and a failed-job rerun, exercising the documented normal recovery path.
 - Attempted reassignment while the review PR was open was rejected.
-- [Smoke PR30](https://github.com/florinbrunner/python-test-anchoring/pull/30) was closed without merging; T008 was returned to ready. No research work is marked done.
+- [Smoke PR 30](https://github.com/florinbrunner/python-test-anchoring/pull/30) was closed without merging; T008 was returned to ready. No research work is marked done.
 - The final raw-JSON ledger reader and current governance script also passed against the live repository, avoiding GitHub's inline-content size limit.
 - PACE preflight was metadata-only; model cache revisions and GPU inventory were observed. No jobs, downloads, model loads, untrusted tests or environment changes.
 - No Hetzner changes, team invitations, background loops or paid inference.

@@ -60,6 +60,9 @@ non-state labels. No notification comments are emitted on every heartbeat.
 To add/change task scope: propose it in an Issue, review the catalog change on main,
 then reconcile the ledger using the maintainer `sync-catalog` command. New tasks and
 unstarted ready tasks may update; active/review/completed records must stay unchanged.
+A ready task with prior attempts and no reservation may receive whitespace-only
+corrections to its title or acceptance text, preserving item count/order and every
+non-whitespace character. This cannot alter scope, gates, epochs or prior receipts.
 Do not reuse IDs or delete ledger history. Preserve Git ref history and source hashes.
 No automatic snapshot copies are required. Any intentional recovery copy follows the
 owner/purpose/consumer/expiry/supersession rules in [repository standards](repository-standards.md).
@@ -76,8 +79,8 @@ Ephemeral workers never self-authorize this route. Normal research work always u
 a leased task. This prevents circular enrollment/catalog-update dependencies.
 
 The ledger reader uses the raw JSON media type so accumulated events do not hit
-GitHub Contents API's inline-base641MB limit. Keep operation IDs/history intact;
-if the ledger approaches5MB, schedule reviewed archival/checkpoint work before
+GitHub Contents API's inline-base64 1 MB limit. Keep operation IDs/history intact;
+if the ledger approaches 5 MB, schedule reviewed archival/checkpoint work before
 scale grows further, preserving idempotency evidence. No automatic pruning occurs.
 
 See [lead review and recovery](review-and-integration.md) for the two-round cap,

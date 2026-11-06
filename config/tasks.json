@@ -41,7 +41,7 @@
       "execution-contract"
     ],
     "acceptance": [
-      "Collection and execution inside verified isolation; 10s deadline, bounded memory/processes/disk/output, no network/credentials/host home",
+      "Collection and execution inside verified isolation; 10 s deadline, bounded memory/processes/disk/output, no network/credentials/host home",
       "Reject empty, skipped-only, malformed, >10 collected, forbidden and timed-out suites without repair",
       "Test abnormal zero exit, collection loop, plugin injection, child survival, state leakage and infrastructure-error separation",
       "Document verified platform boundary; never fall back to host execution of generated code"
@@ -92,7 +92,7 @@
       "compute-preflight"
     ],
     "acceptance": [
-      "Record actual ICE account/partition/GPU>=40GB/policies/storage and Llama revision; do not assume allocation",
+      "Record actual ICE account/partition/GPU >= 40 GB/policies/storage and Llama revision; do not assume allocation",
       "Verify allowed isolation path separately from GPU access; record no-go if unavailable",
       "Forecast inclusive development and replay cost; record human authorization for pilot only",
       "No Hetzner changes, no idle interactive reservation or paid API fallback",
@@ -120,8 +120,8 @@
       "metrics-contract"
     ],
     "acceptance": [
-      "BDR includes all completed generations; invalid suites score0; infra errors remain unresolved until accounted",
-      "Delta A minus B in pp; 10k task-cluster bootstrap seed42; >=5pp and lower CI>0",
+      "BDR includes all completed generations; invalid suites score 0; infra errors remain unresolved until accounted",
+      "Delta A minus B in pp; 10,000 task-cluster bootstrap seed 42; >= 5 pp and lower CI > 0",
       "Known-answer fixtures verify repeated-task weighting, missing pairs refusal, sign and null interpretation",
       "Mutation and assertion summaries remain separate; no research result claimed from fixtures"
     ],
@@ -177,7 +177,7 @@
     "acceptance": [
       "Start outline immediately; final content reconciles actual T006 status without claiming uncompleted work",
       "One page: progress, exact preliminary evidence, blockers, revised plan; human revised AI prose",
-      "Use Florin's stated extension and relative32h plan without another verification request; stop new runs by hour26",
+      "Use Florin's stated extension and relative 32-hour plan without another verification request; stop new runs by hour 26",
       "One submitter uploads; retain receipt; submission is human action, never implied by merged PR",
       "Independent of T006: may report clearly labeled fixture evidence and unresolved minimum requirements; do not wait for blocked dependencies"
     ],
@@ -201,7 +201,7 @@
       "literature"
     ],
     "acceptance": [
-      "Verify all11 proposal references against primary sources; record discrepancies rather than propagate citations",
+      "Verify all 11 proposal references against primary sources; record discrepancies rather than propagate citations",
       "Check EvalPlus/MBPP+/BugsInPy/model redistribution and access terms",
       "Document replication target details and what this Python extension actually isolates"
     ],
@@ -228,7 +228,7 @@
     "acceptance": [
       "Preserve primary A-D; 12-task balanced secondary panel: one/two alternative buggy implementations x relevant/unrelated/neutral contexts",
       "Match actual tokenizer counts and block structure, counterbalance variant order; no reference/witness leakage",
-      "Freeze donor assignment, task selection and contrasts before outputs; report feasibility if8192 context exceeded",
+      "Freeze donor assignment, task selection and contrasts before outputs; report feasibility if 8192 context exceeded",
       "Full all-feedback scope includes multiple buggy context; no silent demotion"
     ],
     "gate": null,
@@ -261,7 +261,7 @@
   },
   {
     "id": "T011",
-    "title": "Curate and approve20 development tasks",
+    "title": "Curate and approve 20 development tasks",
     "lane": "data",
     "human_owner": "Aarnav",
     "priority": "P1",
@@ -287,7 +287,7 @@
   },
   {
     "id": "T012",
-    "title": "Curate100 evaluation tasks and balanced two-variant panel",
+    "title": "Curate 100 evaluation tasks and balanced two-variant panel",
     "lane": "data",
     "human_owner": "Aarnav",
     "priority": "P1",
@@ -304,8 +304,8 @@
       "evaluation-curation"
     ],
     "acceptance": [
-      "100 held-out task specs/references/designated bugs,20dev disjoint, two human approvals each",
-      "12 panel tasks3/category, B2 independent validated defect, controls and replacements fixed before generation",
+      "100 held-out task specs/references/designated bugs, 20 dev disjoint, two human approvals each",
+      "12 panel tasks 3/category, B2 independent validated defect, controls and replacements fixed before generation",
       "Only approved generation fields leave evaluator bundle; agent accounts are not substitutes for two humans"
     ],
     "gate": null,
@@ -366,7 +366,7 @@
       "gpu:ice"
     ],
     "acceptance": [
-      "1200 generation requests100x4x3; recorded outputs immutable; oneGPU at a time",
+      "1200 generation requests (100 x 4 x 3); recorded outputs immutable; one GPU at a time",
       "Charge startup, replay and failures; check forecast before every shard",
       "Complete manifest without outcome-based filtering, no evaluator feedback to generator"
     ],
@@ -392,7 +392,7 @@
       "gpu:ice"
     ],
     "acceptance": [
-      "252 panel generations across7 conditions; reuse72 exact A/B cells,180 additional calls if approved12-task design fits",
+      "252 panel generations across 7 conditions; reuse 72 exact A/B cells, 180 additional calls if approved 12-task design fits",
       "Both matched controls at both doses, variants remain alternative listings with same interface",
       "Fixed B1 endpoint; separate B2 and task-level means; do not inflate sample size with variants"
     ],
@@ -418,9 +418,9 @@
       "gpu:ice"
     ],
     "acceptance": [
-      "Mistral access/license/revision verified;100x4x3 cells; exact settings and hardware disclosed",
+      "Mistral access/license/revision verified; 100 x 4 x 3 cells; exact settings and hardware disclosed",
       "No pooling into primary; departures dated before affected outputs",
-      "Run the separately frozen BugsInPy A/B comparison on both models with three seeds (up to120calls); preserve exclusions and do not pool into primary"
+      "Run the separately frozen BugsInPy A/B comparison on both models with three seeds (up to 120 calls); preserve exclusions and do not pool into primary"
     ],
     "gate": "Mistral runtime and remaining compute budget confirmed",
     "milestone": "M3",
@@ -445,8 +445,8 @@
       "secondary-curation"
     ],
     "acceptance": [
-      "Up to5 hidden mutants/task compile and have in-domain nonequivalence witness, designated bug excluded",
-      "Up to10 real defects preserve original bug/fix behavior with two reviewers; no patch leakage in specs",
+      "Up to 5 hidden mutants/task compile and have in-domain nonequivalence witness, designated bug excluded",
+      "Up to 10 real defects preserve original bug/fix behavior with two reviewers; no patch leakage in specs",
       "Freeze before generation; report all exclusions and preserve prioritized feedback capacity"
     ],
     "gate": null,
@@ -512,7 +512,7 @@
   },
   {
     "id": "T020",
-    "title": "Draft8-10page report and AI/attribution appendix",
+    "title": "Draft 8-10-page report and AI/attribution appendix",
     "lane": "integration",
     "human_owner": "Florin",
     "priority": "P1",
@@ -527,7 +527,7 @@
     ],
     "acceptance": [
       "Outline early; final claims use T019 evidence and actual deviations, no invented results",
-      "NeurIPS2026 format8-10pages excluding refs/appendix; repoURL first page",
+      "NeurIPS 2026 format, 8-10 pages excluding refs/appendix; repo URL first page",
       "All tools disclosed, AI prose substantially human-revised, code understood/tested/attributed"
     ],
     "gate": null,
@@ -563,7 +563,7 @@
   },
   {
     "id": "T022",
-    "title": "Record10minute video and final Canvas handoff",
+    "title": "Record 10-minute video and final Canvas handoff",
     "lane": "integration",
     "human_owner": "Aarnav",
     "priority": "P1",
@@ -581,9 +581,9 @@
       "final-submission"
     ],
     "acceptance": [
-      "All three members appear and speak, MP4<=500MB, claims match report",
-      "One designated submitter per deliverable, Nov19 submission-ready target, Nov26 latest recovery target, Dec3 23:59ET external deadline",
-      "Verify reportPDF, video and repository grader access; preserve upload receipt"
+      "All three members appear and speak, MP4 <= 500 MB, claims match report",
+      "One designated submitter per deliverable, Nov 19 submission-ready target, Nov 26 latest recovery target, Dec 3 23:59 ET external deadline",
+      "Verify report PDF, video and repository grader access; preserve upload receipt"
     ],
     "gate": null,
     "milestone": "M4",

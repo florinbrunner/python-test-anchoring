@@ -79,6 +79,18 @@ def token_matches(t: Record, command: Record, actor: str) -> None:
     require(t["epoch"] == command.get("epoch"), "Stale fencing epoch")
 
 
+def same_prose_spacing(before: Any, after: Any) -> bool:
+    """Compare display text only, preserving acceptance-item count and order."""
+    if isinstance(before, str) and isinstance(after, str):
+        return "".join(before.split()) == "".join(after.split())
+    if isinstance(before, list) and isinstance(after, list):
+        return len(before) == len(after) and all(
+            isinstance(a, str) and isinstance(b, str) and same_prose_spacing(a, b)
+            for a, b in zip(before, after, strict=True)
+        )
+    return False
+
+
 def transition(
     original: Record, command: Record, actor: str, now: int, policy: Record
 ) -> tuple[Record, Record]:
@@ -186,11 +198,20 @@ def transition(
             # An enabled gate stays enabled; removing a gate still needs enable.
             if current.get("gate") and item.get("gate"):
                 fields.append("gate")
-            changed = any(current.get(k) != item[k] for k in fields)
+            changed = [k for k in fields if current.get(k) != item[k]]
             if changed:
+                spacing_fix = (
+                    current.get("lease") is None
+                    and current.get("submission") is None
+                    and all(
+                        k in {"title", "acceptance"} and same_prose_spacing(current.get(k), item[k])
+                        for k in changed
+                    )
+                )
                 require(
-                    current["state"] == "ready" and current["epoch"] == 0,
-                    "Only unstarted ready task scope may change; create follow-up work",
+                    current["state"] == "ready" and (current["epoch"] == 0 or spacing_fix),
+                    "Previously attempted tasks allow only ready, unreserved prose-spacing fixes; "
+                    "scope changes need unstarted ready tasks or follow-up work",
                 )
                 for field in fields:
                     current[field] = copy.deepcopy(item[field])

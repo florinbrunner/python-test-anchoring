@@ -371,6 +371,97 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaises(Rejected):
             transition(state, cmd, "alice", 100, POLICY)
 
+    def test_ready_retry_allows_spacing_only_and_preserves_history(self):
+        specs = catalog(1)
+        specs[0].update(title="Review20 tasks", acceptance=["Use2 reviewers", "Keep seeds11/22/33"])
+        state = initial(specs)
+        state, _ = transition(
+            state,
+            dict(action="claim", task="T000", op="spacing-claim00001", session="spacing-session001"),
+            "alice",
+            100,
+            POLICY,
+        )
+        state, _ = transition(
+            state,
+            dict(
+                action="release",
+                task="T000",
+                op="spacing-release01",
+                session="spacing-session001",
+                epoch=1,
+                note="Setup smoke complete; no research work performed",
+            ),
+            "alice",
+            101,
+            POLICY,
+        )
+        original = copy.deepcopy(state)
+        specs[0].update(title="Review 20 tasks", acceptance=["Use 2 reviewers", "Keep seeds 11/22/33"])
+        cmd = dict(
+            action="sync-catalog", task="_catalog", op="spacing-catalog01", evidence={"catalog": specs}
+        )
+        updated, _ = transition(state, cmd, "alice", 102, POLICY)
+        self.assertEqual(state, original)
+        self.assertEqual(updated["events"][:-1], original["events"])
+        self.assertEqual(updated["tasks"]["T000"]["epoch"], 1)
+        self.assertEqual(updated["tasks"]["T000"]["acceptance"], specs[0]["acceptance"])
+        self.assertIsNone(updated["tasks"]["T000"]["lease"])
+        again, result = transition(updated, cmd, "alice", 103, POLICY)
+        self.assertTrue(result["replayed"])
+        self.assertEqual(again, updated)
+
+    def test_spacing_exception_rejects_semantic_structure_and_gate_edits(self):
+        specs = catalog(1)
+        specs[0].update(
+            title="Review20 tasks", acceptance=["Use2 reviewers", "Keep seeds11/22/33"], gate="Wait1 approval"
+        )
+        state = initial(specs)
+        state["tasks"]["T000"]["epoch"] = 2
+        edits = [
+            {"title": "Review 21 tasks"},
+            {"acceptance": ["Use 3 reviewers", "Keep seeds 11/22/33"]},
+            {"acceptance": ["Use2 reviewers Keep seeds11/22/33"]},
+            {"acceptance": ["Keep seeds11/22/33", "Use2 reviewers"]},
+            {"acceptance": [["Use2 reviewers"], "Keep seeds11/22/33"]},
+            {"gate": "Wait 1 approval"},
+            {"resources": ["other-resource"]},
+        ]
+        for edit in edits:
+            with self.subTest(edit=edit):
+                proposed = copy.deepcopy(specs)
+                proposed[0].update(edit)
+                cmd = dict(
+                    action="sync-catalog",
+                    task="_catalog",
+                    op="spacing-reject001",
+                    evidence={"catalog": proposed},
+                )
+                with self.assertRaises(Rejected):
+                    transition(state, cmd, "alice", 100, POLICY)
+
+    def test_spacing_exception_rejects_active_completed_or_reserved_tasks(self):
+        specs = catalog(1)
+        specs[0]["title"] = "Review20 tasks"
+        original = initial(specs)
+        specs[0]["title"] = "Review 20 tasks"
+        cmd = dict(
+            action="sync-catalog", task="_catalog", op="spacing-reject002", evidence={"catalog": specs}
+        )
+        for fields in (
+            {"state": "leased"},
+            {"state": "review"},
+            {"state": "done"},
+            {"state": "cancelled"},
+            {"lease": {"actor": "bob"}},
+            {"submission": {"pr": 7}},
+        ):
+            with self.subTest(fields=fields):
+                state = copy.deepcopy(original)
+                state["tasks"]["T000"].update(epoch=2, **fields)
+                with self.assertRaises(Rejected):
+                    transition(state, cmd, "alice", 100, POLICY)
+
     def test_member_cannot_edit_catalog(self):
         cmd: dict[str, Any] = {
             "action": "sync-catalog",
