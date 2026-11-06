@@ -8762,6 +8762,31 @@
         "submission": null,
         "task": "T002"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794008319,
+      "command": {
+        "action": "claim",
+        "op": "e41e8471-a25b-46a1-9154-2d21a21226ad",
+        "session": "ec46ea68-0d3b-4f43-aa28-fd5ba2f54e12",
+        "task": "T005"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794011919,
+          "progress": "claimed",
+          "session": "ec46ea68-0d3b-4f43-aa28-fd5ba2f54e12",
+          "started_at": 1794008319
+        },
+        "op": "e41e8471-a25b-46a1-9154-2d21a21226ad",
+        "state": "leased",
+        "submission": null,
+        "task": "T005"
+      }
     }
   ],
   "intake": {
@@ -11723,6 +11748,24 @@
         "task": "T024"
       }
     },
+    "e41e8471-a25b-46a1-9154-2d21a21226ad": {
+      "fingerprint": "a02e7bdbf78057f168d954ce15a8691c6cd2d4a461a8f8f5cf38e3c1dca6d452",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794011919,
+          "progress": "claimed",
+          "session": "ec46ea68-0d3b-4f43-aa28-fd5ba2f54e12",
+          "started_at": 1794008319
+        },
+        "op": "e41e8471-a25b-46a1-9154-2d21a21226ad",
+        "state": "leased",
+        "submission": null,
+        "task": "T005"
+      }
+    },
     "e56485d3-4dbd-41b8-ad65-e2d9bb62feb1": {
       "fingerprint": "3aa01294105f6870bfd5986d3bc92b7ad93ca1a06e716268fff3903fbca6f48c",
       "result": {
@@ -12295,19 +12338,25 @@
         "docs/research/metrics.md"
       ],
       "depends_on": [],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T005",
       "issue": 5,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794011919,
+        "progress": "claimed",
+        "session": "ec46ea68-0d3b-4f43-aa28-fd5ba2f54e12",
+        "started_at": 1794008319
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "metrics-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Implement scoring records and paired analysis with known-answer fixtures"
     },
