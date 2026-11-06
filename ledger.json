@@ -121,6 +121,50 @@
         "submission": null,
         "task": "T008"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794001280,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "95ca6e1f-1714-4d5b-ab22-2b7472443bb8",
+          "base": "main",
+          "epoch": null,
+          "head": "e1769775396319205ac3558ac014377ac09f85bc",
+          "merge_commit": "853e50a947bd2530cb6063ff4f9d63d79ea1eb28",
+          "merged": false,
+          "pr": 32,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "e1769775396319205ac3558ac014377ac09f85bc",
+        "note": "Fresh-context reviewer /root/verify_lean_diff accepted exact head e1769775396319205ac3558ac014377ac09f85bc with no substantive blockers; 58 tests and source/DAG/hygiene checks passed. Commit diff SHA256 519133ffa9841892935f759605b624ff25016e5c806625d52d17f705a273cf1f.",
+        "op": "59a68f15-6562-4b93-8048-ee8e845e77a9",
+        "pr": 32,
+        "session": "05f8d868-9d04-44f7-995a-ef931f7318ca",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "59a68f15-6562-4b93-8048-ee8e845e77a9",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794001280,
+          "fix_rounds": 0,
+          "head": "e1769775396319205ac3558ac014377ac09f85bc",
+          "note": "Fresh-context reviewer /root/verify_lean_diff accepted exact head e1769775396319205ac3558ac014377ac09f85bc with no substantive blockers; 58 tests and source/DAG/hygiene checks passed. Commit diff SHA256 519133ffa9841892935f759605b624ff25016e5c806625d52d17f705a273cf1f.",
+          "pr": 32,
+          "recoveries": 0,
+          "session": "05f8d868-9d04-44f7-995a-ef931f7318ca",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "operations": {
@@ -152,6 +196,26 @@
         "state": "leased",
         "submission": null,
         "task": "T008"
+      }
+    },
+    "59a68f15-6562-4b93-8048-ee8e845e77a9": {
+      "fingerprint": "ffbc6965ea8ef15c2432dfb4615abc251a2706c5ec884f973b69b85e2b6f6722",
+      "result": {
+        "action": "review",
+        "op": "59a68f15-6562-4b93-8048-ee8e845e77a9",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794001280,
+          "fix_rounds": 0,
+          "head": "e1769775396319205ac3558ac014377ac09f85bc",
+          "note": "Fresh-context reviewer /root/verify_lean_diff accepted exact head e1769775396319205ac3558ac014377ac09f85bc with no substantive blockers; 58 tests and source/DAG/hygiene checks passed. Commit diff SHA256 519133ffa9841892935f759605b624ff25016e5c806625d52d17f705a273cf1f.",
+          "pr": 32,
+          "recoveries": 0,
+          "session": "05f8d868-9d04-44f7-995a-ef931f7318ca",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "d7a0108a-effb-451f-9df2-a33a783fe31a": {
@@ -196,6 +260,20 @@
     }
   },
   "protocol": 1,
+  "reviews": {
+    "32": {
+      "actor": "florinbrunner",
+      "at": 1794001280,
+      "fix_rounds": 0,
+      "head": "e1769775396319205ac3558ac014377ac09f85bc",
+      "note": "Fresh-context reviewer /root/verify_lean_diff accepted exact head e1769775396319205ac3558ac014377ac09f85bc with no substantive blockers; 58 tests and source/DAG/hygiene checks passed. Commit diff SHA256 519133ffa9841892935f759605b624ff25016e5c806625d52d17f705a273cf1f.",
+      "pr": 32,
+      "recoveries": 0,
+      "session": "05f8d868-9d04-44f7-995a-ef931f7318ca",
+      "task": "ADMIN",
+      "verdict": "accept"
+    }
+  },
   "tasks": {
     "T001": {
       "acceptance": [
