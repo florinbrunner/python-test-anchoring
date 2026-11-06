@@ -8047,6 +8047,76 @@
         "op": "a1604cdf-d093-4e14-b454-4a28f652c259",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794005730,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 27,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "e9e1ce23e8bbac25e108e59ad5f6685b0cb1b483a94481bfaeb541793368382c",
+              "id": "issue:27",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "a3e26ed4ec9ebcc88264cf19c0f21526430642ae5459ea833b00f4e75a6fe9b3",
+              "id": 6696948927,
+              "updated_at": "2026-11-06T22:00:46Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6696948927"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27",
+          "version": "6411663443b4f19a0fd214c2aeb445e8fc2a05eda73925dc37c5940a289c1c50"
+        },
+        "issue": 27,
+        "op": "32078802-5121-44ed-9f9f-757118f501a0",
+        "session": "e676f469-2c33-461c-a27b-138b41965489",
+        "task": "_intake",
+        "version": "6411663443b4f19a0fd214c2aeb445e8fc2a05eda73925dc37c5940a289c1c50"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794006630,
+            "session": "e676f469-2c33-461c-a27b-138b41965489",
+            "version": "6411663443b4f19a0fd214c2aeb445e8fc2a05eda73925dc37c5940a289c1c50"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794004321,
+            "disposition": "waiting",
+            "issue": 27,
+            "note": "Storage walkthrough supplied in Issue body; Florin chooses durable store/account via pending MCQ or Issue reply. No service created. Source: https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6696948927",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "ab16bd5f8ba02116348ef20b8915f0ea432e1bfc1328ef9af5ae555765078145",
+                "id": "issue:27",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "a3e26ed4ec9ebcc88264cf19c0f21526430642ae5459ea833b00f4e75a6fe9b3",
+                "id": 6696948927,
+                "updated_at": "2026-11-06T22:00:46Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6696948927"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27",
+            "version": "8d22dcd06e5a0df2db0543c1dc55b8a9252c50ddb6bb6b814a3e010a019f32c0"
+          }
+        },
+        "op": "32078802-5121-44ed-9f9f-757118f501a0",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -8471,8 +8541,13 @@
       }
     },
     "27": {
-      "epoch": 2,
-      "lease": null,
+      "epoch": 3,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794006630,
+        "session": "e676f469-2c33-461c-a27b-138b41965489",
+        "version": "6411663443b4f19a0fd214c2aeb445e8fc2a05eda73925dc37c5940a289c1c50"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794004321,
@@ -9320,6 +9395,47 @@
           }
         },
         "op": "2e0f3263-9b3e-4fb2-9db6-941811e67bc0",
+        "task": "_intake"
+      }
+    },
+    "32078802-5121-44ed-9f9f-757118f501a0": {
+      "fingerprint": "b6fe6b33686aafba80b442f0c78b01a0cf200631579fea003116a3c50ff994c2",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794006630,
+            "session": "e676f469-2c33-461c-a27b-138b41965489",
+            "version": "6411663443b4f19a0fd214c2aeb445e8fc2a05eda73925dc37c5940a289c1c50"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794004321,
+            "disposition": "waiting",
+            "issue": 27,
+            "note": "Storage walkthrough supplied in Issue body; Florin chooses durable store/account via pending MCQ or Issue reply. No service created. Source: https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6696948927",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "ab16bd5f8ba02116348ef20b8915f0ea432e1bfc1328ef9af5ae555765078145",
+                "id": "issue:27",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "a3e26ed4ec9ebcc88264cf19c0f21526430642ae5459ea833b00f4e75a6fe9b3",
+                "id": 6696948927,
+                "updated_at": "2026-11-06T22:00:46Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6696948927"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27",
+            "version": "8d22dcd06e5a0df2db0543c1dc55b8a9252c50ddb6bb6b814a3e010a019f32c0"
+          }
+        },
+        "op": "32078802-5121-44ed-9f9f-757118f501a0",
         "task": "_intake"
       }
     },
