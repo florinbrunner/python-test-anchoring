@@ -1,6 +1,51 @@
 {
-  "events": [],
-  "operations": {},
+  "events": [
+    {
+      "actor": "florinbrunner",
+      "at": 1794000086,
+      "command": {
+        "action": "claim",
+        "op": "0dd8b79d-d153-458c-9fd1-9de6cc771051",
+        "session": "ceaf319d-ee26-455d-be97-1734bb8851ce",
+        "task": "T008"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794003686,
+          "progress": "claimed",
+          "session": "ceaf319d-ee26-455d-be97-1734bb8851ce",
+          "started_at": 1794000086
+        },
+        "op": "0dd8b79d-d153-458c-9fd1-9de6cc771051",
+        "state": "leased",
+        "submission": null,
+        "task": "T008"
+      }
+    }
+  ],
+  "operations": {
+    "0dd8b79d-d153-458c-9fd1-9de6cc771051": {
+      "fingerprint": "70c3c445afac19b062967bda8fcc73ce39e43007e877572795c0c64f57cf7189",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794003686,
+          "progress": "claimed",
+          "session": "ceaf319d-ee26-455d-be97-1734bb8851ce",
+          "started_at": 1794000086
+        },
+        "op": "0dd8b79d-d153-458c-9fd1-9de6cc771051",
+        "state": "leased",
+        "submission": null,
+        "task": "T008"
+      }
+    }
+  },
   "protocol": 1,
   "tasks": {
     "T001": {
@@ -229,19 +274,25 @@
         "docs/research/licenses.md"
       ],
       "depends_on": [],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T008",
       "issue": 8,
       "lane": "data",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794003686,
+        "progress": "claimed",
+        "session": "ceaf319d-ee26-455d-be97-1734bb8851ce",
+        "started_at": 1794000086
+      },
       "milestone": "M2",
       "priority": "P1",
       "resources": [
         "literature"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Verify related work and third-party licenses"
     },
