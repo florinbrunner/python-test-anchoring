@@ -1,13 +1,16 @@
 """Run `python3 -m coordination.cli --help` from a fresh main checkout."""
+
 import argparse
 import json
 import sys
 import uuid
 from pathlib import Path
-from .core import Rejected, eligible, live
+
+from .core import Rejected, eligible
 from .github import GitHub
 
-def main():
+
+def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--repo", default=json.loads(Path("config/repository.json").read_text())["repository"])
     sub = p.add_subparsers(dest="action", required=True)
@@ -36,18 +39,43 @@ def main():
     sub.add_parser("uuid")
     a = vars(p.parse_args())
     if a["action"] == "uuid":
-        print(uuid.uuid4()); return
+        print(uuid.uuid4())
+        return
     github = GitHub(a.pop("repo"))
     if a["action"] == "status":
         head, state, now = github.read()
-        print(json.dumps({"ledger_head": head, "server_time": now, "reviews": state.get("reviews", {}), "tasks": [
-            {"id": k, "title": t["title"], "lane": t["lane"], "priority": t["priority"],
-             "state": t["state"], "claimable": eligible(state, t, now), "gate": t.get("gate"),
-             "human_owner": t["human_owner"], "depends_on": t["depends_on"],
-             "allowed_paths": t["allowed_paths"], "acceptance": t["acceptance"],
-             "issue": t.get("issue"), "epoch": t["epoch"], "lease": t["lease"],
-             "submission": t["submission"],
-             "review": state.get("reviews", {}).get(str((t["submission"] or {}).get("pr")))} for k, t in state["tasks"].items()]}, indent=2)); return
+        print(
+            json.dumps(
+                {
+                    "ledger_head": head,
+                    "server_time": now,
+                    "reviews": state.get("reviews", {}),
+                    "tasks": [
+                        {
+                            "id": k,
+                            "title": t["title"],
+                            "lane": t["lane"],
+                            "priority": t["priority"],
+                            "state": t["state"],
+                            "claimable": eligible(state, t, now),
+                            "gate": t.get("gate"),
+                            "human_owner": t["human_owner"],
+                            "depends_on": t["depends_on"],
+                            "allowed_paths": t["allowed_paths"],
+                            "acceptance": t["acceptance"],
+                            "issue": t.get("issue"),
+                            "epoch": t["epoch"],
+                            "lease": t["lease"],
+                            "submission": t["submission"],
+                            "review": state.get("reviews", {}).get(str((t["submission"] or {}).get("pr"))),
+                        }
+                        for k, t in state["tasks"].items()
+                    ],
+                },
+                indent=2,
+            )
+        )
+        return
     if a["action"] == "review":
         a["task"] = "_review"
     if a["action"] == "sync-catalog":
@@ -62,6 +90,7 @@ def main():
     if "pr" in a:
         a["evidence"] = github.pr(a["pr"])
     print(json.dumps(github.transact(a), indent=2))
+
 
 if __name__ == "__main__":
     try:

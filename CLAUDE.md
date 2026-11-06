@@ -1,3 +1,5 @@
+# Claude Code entry point
+
 @AGENTS.md
 
 Read AGENTS.md and the linked worker contract before claiming work. The same queue,

@@ -4,10 +4,13 @@ Session: replace-with-session-uuid
 AI-Tools: Codex (model/version if known)
 
 ## Result
+
 What changed, why, and which acceptance criteria it satisfies.
 
 ## Validation
-Exact relevant checks and outcomes; distinguish fixtures, pilots and research results.
+
+`make check`, `make audit` and relevant behavioral checks with outcomes; distinguish
+fixtures, pilots and research results. Document ownership/contracts changed by this PR.
 Mention remaining blockers and third-party attribution. No separate handoff file.
 
 Submit the PR head to the queue. The lead Codex reviews, patches minor issues or

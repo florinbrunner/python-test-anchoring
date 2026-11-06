@@ -36,3 +36,12 @@ not claim a lease or grant approval for research or infrastructure launches.
 Session health is checked by the lead at normal review/queue passes, using observable
 work and mistakes. There is no automatic compaction telemetry or monitoring daemon.
 Human course obligations remain at data/protocol/deliverable validation, not every PR.
+
+The [repository standards](repository-standards.md) add required quality/dependency
+checks: pinned/hash-verified tools, Ruff, annotated production interfaces checked by
+mypy, Markdown/YAML lint, standard secret scanning, ownership/CODEOWNERS parity and
+local documentation links. Daily audits catch newly disclosed dependency advisories.
+Six-hour remote maintenance reconciles changed Issue views and flags stale/unowned
+work. Local housekeeping is run by the lead; GitHub cannot clean a disconnected Mac.
+Storage warnings and registered retention rules guide disposition without deleting
+unknown/dirty work or automatically moving it to a backup.

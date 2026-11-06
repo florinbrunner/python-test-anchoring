@@ -1,0 +1,100 @@
+"""Run the same pinned tools locally and in CI; discover all tracked source files."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.repository_policy import ROOT, tracked
+
+
+def run(args: list[str]) -> None:
+    subprocess.run(args, cwd=ROOT, check=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=["check", "format", "audit"])
+    mode = parser.parse_args().mode
+    bins = Path(sys.executable).parent
+    paths = tracked()
+    python = [p for p in paths if p.endswith(".py")]
+    markdown = [p for p in paths if p.endswith(".md")]
+    yaml = [p for p in paths if p.endswith((".yml", ".yaml"))]
+    if mode == "audit":
+        environments = json.loads((ROOT / "config/dependencies.json").read_text())["environments"]
+        for item in environments:
+            if item["python"] != f"{sys.version_info.major}.{sys.version_info.minor}":
+                raise SystemExit(
+                    f"Audit {item['lock']} with Python {item['python']}; extend the CI environment matrix before adding it"
+                )
+            run(
+                [
+                    str(bins / "pip-audit"),
+                    "--require-hashes",
+                    "--disable-pip",
+                    "--strict",
+                    "--cache-dir",
+                    str(ROOT / ".cache/pip-audit"),
+                    "-r",
+                    item["lock"],
+                ]
+            )
+        return
+    if mode == "format":
+        run([str(bins / "ruff"), "format", *python])
+        run([str(bins / "ruff"), "check", "--fix", *python])
+        run([str(bins / "ruff"), "format", *python])
+        run([str(bins / "pymarkdown"), "--config", ".pymarkdown.json", "fix", *markdown])
+        return
+    run([str(bins / "ruff"), "check", *python])
+    run([str(bins / "ruff"), "format", "--check", *python])
+    run([str(bins / "mypy"), "--cache-dir", ".cache/mypy", *python])
+    run([str(bins / "pymarkdown"), "--config", ".pymarkdown.json", "scan", *markdown])
+    run([str(bins / "yamllint"), "--strict", *yaml])
+    # Scanner output contains locations/types, never raw secrets. No blanket baseline.
+    result = subprocess.check_output(
+        [
+            str(bins / "detect-secrets"),
+            "scan",
+            "--no-verify",
+            "--exclude-files",
+            r"(^requirements/.*\.txt$|\.(pdf|rtf)$)",
+        ],
+        cwd=ROOT,
+    )
+    findings = json.loads(result)["results"]
+    # Only exact public model revisions and recomputed source digests are allowed;
+    # never ignore an entire config file or unknown high-entropy value.
+    source_hashes = json.loads((ROOT / "records/source-hashes.json").read_text())
+    public = {hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in source_hashes}
+    public.update(json.loads((ROOT / "config/models.json").read_text())["approved_models"].values())
+    public_fingerprints = {hashlib.sha1(value.encode()).hexdigest() for value in public}
+    findings = {
+        name: [
+            entry
+            for entry in entries
+            if not (
+                entry["type"] == "Hex High Entropy String" and entry["hashed_secret"] in public_fingerprints
+            )
+        ]
+        for name, entries in findings.items()
+    }
+    findings = {name: entries for name, entries in findings.items() if entries}
+    if findings:
+        print("Secret scanner findings (review, never blindly baseline):", file=sys.stderr)
+        for name, entries in findings.items():
+            for entry in entries:
+                print(f"{name}:{entry['line_number']}: {entry['type']}", file=sys.stderr)
+        raise SystemExit(1)
+    run([sys.executable, "scripts/check_repo.py"])
+    run([sys.executable, "scripts/repository_policy.py"])
+
+
+if __name__ == "__main__":
+    main()

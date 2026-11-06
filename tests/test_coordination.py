@@ -1,97 +1,166 @@
 import copy
 import json
 import unittest
+from typing import Any
 from unittest.mock import patch
+
 from coordination.core import Rejected, eligible, initial, transition, validate
 from coordination.github import GitHub
 
-POLICY = {"members": ["alice", "bob", "carol"], "maintainers": ["alice"],
-          "max_active": 12, "max_per_member": 4, "max_review_backlog": 6,
-          "lease_seconds": 3600, "max_attempt_seconds": 21600}
+POLICY = {
+    "members": ["alice", "bob", "carol"],
+    "maintainers": ["alice"],
+    "max_active": 12,
+    "max_per_member": 4,
+    "max_review_backlog": 6,
+    "lease_seconds": 3600,
+    "max_attempt_seconds": 21600,
+}
+
 
 def catalog(n=20):
-    return [{"id": f"T{i:03}", "title": "task", "depends_on": [], "resources": [], "gate": None}
-            for i in range(n)]
+    return [
+        {"id": f"T{i:03}", "title": "task", "depends_on": [], "resources": [], "gate": None} for i in range(n)
+    ]
+
 
 class QueueTests(unittest.TestCase):
     def setUp(self):
         self.state = initial(catalog())
         self.count = 0
+
     def cmd(self, action="claim", task="T000", **kw):
         self.count += 1
-        return dict(action=action, task=task, op=f"operation-{self.count:016}", session="session-0000000000001", **kw)
+        return dict(
+            action=action, task=task, op=f"operation-{self.count:016}", session="session-0000000000001", **kw
+        )
+
     def apply(self, command, actor="alice", now=100):
         self.state, result = transition(self.state, command, actor, now, POLICY)
         return result
+
     def claim(self):
         return self.apply(self.cmd())
+
     def submit(self):
         self.claim()
         return self.apply(self.cmd("submit", epoch=1, pr=7, evidence=self.evidence()))
+
     def evidence(self, **kw):
-        return dict({"pr": 7, "author": "alice", "state": "open", "same_repository": True,
-                     "base": "main", "head": "a" * 40}, **kw)
+        return dict(
+            {
+                "pr": 7,
+                "author": "alice",
+                "state": "open",
+                "same_repository": True,
+                "base": "main",
+                "head": "a" * 40,
+            },
+            **kw,
+        )
+
     def test_claim_excludes_second_worker(self):
         self.claim()
-        with self.assertRaises(Rejected): self.apply(self.cmd(), "bob")
+        with self.assertRaises(Rejected):
+            self.apply(self.cmd(), "bob")
+
     def test_expired_worker_cannot_renew(self):
         self.claim()
-        with self.assertRaises(Rejected): self.apply(self.cmd("renew", epoch=1, note="real progress"), now=3700)
+        with self.assertRaises(Rejected):
+            self.apply(self.cmd("renew", epoch=1, note="real progress"), now=3700)
+
     def test_reclaim_fences_old_epoch(self):
         self.claim()
         self.apply(self.cmd(), now=3700)
-        with self.assertRaises(Rejected): self.apply(self.cmd("release", epoch=1, note="handoff"), now=3701)
+        with self.assertRaises(Rejected):
+            self.apply(self.cmd("release", epoch=1, note="handoff"), now=3701)
+
     def test_expired_session_can_claim_new_attempt(self):
         self.claim()
         r = self.apply(self.cmd(), now=3700)
         self.assertEqual(r["epoch"], 2)
+
     def test_dependency_blocks(self):
         self.state["tasks"]["T001"]["depends_on"] = ["T000"]
-        with self.assertRaises(Rejected): self.apply(self.cmd(task="T001"))
+        with self.assertRaises(Rejected):
+            self.apply(self.cmd(task="T001"))
+
     def test_cycle_rejected(self):
         self.state["tasks"]["T000"]["depends_on"] = ["T001"]
         self.state["tasks"]["T001"]["depends_on"] = ["T000"]
-        with self.assertRaises(Rejected): validate(self.state)
+        with self.assertRaises(Rejected):
+            validate(self.state)
+
     def test_missing_dependency_rejected(self):
         self.state["tasks"]["T000"]["depends_on"] = ["unknown"]
-        with self.assertRaises(Rejected): validate(self.state)
+        with self.assertRaises(Rejected):
+            validate(self.state)
+
     def test_one_task_per_session(self):
         self.claim()
-        with self.assertRaises(Rejected): self.apply(self.cmd(task="T001"))
+        with self.assertRaises(Rejected):
+            self.apply(self.cmd(task="T001"))
+
     def test_member_cap(self):
         for i in range(4):
-            c = self.cmd(task=f"T{i:03}"); c["session"] = f"worker-{i:016}"
+            c = self.cmd(task=f"T{i:03}")
+            c["session"] = f"worker-{i:016}"
             self.apply(c)
-        c = self.cmd(task="T005"); c["session"] = "worker-extra00000000"
-        with self.assertRaises(Rejected): self.apply(c)
+        c = self.cmd(task="T005")
+        c["session"] = "worker-extra00000000"
+        with self.assertRaises(Rejected):
+            self.apply(c)
+
     def test_global_cap(self):
         for i in range(12):
-            c = self.cmd(task=f"T{i:03}"); c["session"] = f"worker-{i:016}"
+            c = self.cmd(task=f"T{i:03}")
+            c["session"] = f"worker-{i:016}"
             self.apply(c, ["alice", "bob", "carol"][i // 4])
-        c = self.cmd(task="T013"); c["session"] = "worker-extra00000000"
-        with self.assertRaisesRegex(Rejected, "Global"): self.apply(c)
+        c = self.cmd(task="T013")
+        c["session"] = "worker-extra00000000"
+        with self.assertRaisesRegex(Rejected, "Global"):
+            self.apply(c)
+
     def test_exclusive_resource(self):
-        for i in range(2): self.state["tasks"][f"T{i:03}"]["resources"] = ["gpu"]
+        for i in range(2):
+            self.state["tasks"][f"T{i:03}"]["resources"] = ["gpu"]
         self.claim()
-        c = self.cmd(task="T001"); c["session"] = "different-session001"
-        with self.assertRaisesRegex(Rejected, "resource"): self.apply(c, "bob")
+        c = self.cmd(task="T001")
+        c["session"] = "different-session001"
+        with self.assertRaisesRegex(Rejected, "resource"):
+            self.apply(c, "bob")
+
     def test_review_reserves_resource(self):
-        for i in range(2): self.state["tasks"][f"T{i:03}"]["resources"] = ["schema"]
+        for i in range(2):
+            self.state["tasks"][f"T{i:03}"]["resources"] = ["schema"]
         self.submit()
-        c = self.cmd(task="T001"); c["session"] = "different-session001"
-        with self.assertRaisesRegex(Rejected, "resource"): self.apply(c, "bob")
+        c = self.cmd(task="T001")
+        c["session"] = "different-session001"
+        with self.assertRaisesRegex(Rejected, "resource"):
+            self.apply(c, "bob")
+
     def test_review_backpressure(self):
-        for i in range(6): self.state["tasks"][f"T{i:03}"]["state"] = "review"
-        with self.assertRaisesRegex(Rejected, "backlog"): self.apply(self.cmd(task="T010"))
+        for i in range(6):
+            self.state["tasks"][f"T{i:03}"]["state"] = "review"
+        with self.assertRaisesRegex(Rejected, "backlog"):
+            self.apply(self.cmd(task="T010"))
+
     def test_idempotent_claim(self):
-        c = self.cmd(); first = self.apply(c); second = self.apply(c)
+        c = self.cmd()
+        first = self.apply(c)
+        second = self.apply(c)
         self.assertTrue(second["replayed"])
         self.assertEqual(first["epoch"], second["epoch"])
         self.assertEqual(len(self.state["events"]), 1)
+
     def test_op_cannot_change_intent_or_actor(self):
-        c = self.cmd(); self.apply(c)
-        with self.assertRaises(Rejected): self.apply(dict(c, task="T001"))
-        with self.assertRaises(Rejected): self.apply(c, "bob")
+        c = self.cmd()
+        self.apply(c)
+        with self.assertRaises(Rejected):
+            self.apply(dict(c, task="T001"))
+        with self.assertRaises(Rejected):
+            self.apply(c, "bob")
+
     def test_submit_retry_with_new_observation_keeps_original_receipt(self):
         self.claim()
         c = self.cmd("submit", epoch=1, pr=7, evidence=self.evidence())
@@ -99,214 +168,384 @@ class QueueTests(unittest.TestCase):
         r = self.apply(dict(c, evidence=self.evidence(head="b" * 40)))
         self.assertTrue(r["replayed"])
         self.assertEqual(r["submission"]["head"], "a" * 40)
+
     def test_historical_receipts_do_not_mutate(self):
-        self.claim(); receipt = copy.deepcopy(self.state["events"][0])
+        self.claim()
+        receipt = copy.deepcopy(self.state["events"][0])
         self.apply(self.cmd("renew", epoch=1, note="tests implemented"), now=500)
         self.assertEqual(receipt, self.state["events"][0])
         self.assertEqual(self.state["operations"][receipt["command"]["op"]]["result"], receipt["result"])
+
     def test_unknown_principal(self):
-        with self.assertRaises(Rejected): self.apply(self.cmd(), "mallory")
+        with self.assertRaises(Rejected):
+            self.apply(self.cmd(), "mallory")
+
     def test_wrong_session_and_principal(self):
-        self.claim(); c = self.cmd("release", epoch=1, note="handoff")
-        with self.assertRaises(Rejected): self.apply(c, "bob")
+        self.claim()
+        c = self.cmd("release", epoch=1, note="handoff")
+        with self.assertRaises(Rejected):
+            self.apply(c, "bob")
         c["session"] = "different-session001"
-        with self.assertRaises(Rejected): self.apply(c)
+        with self.assertRaises(Rejected):
+            self.apply(c)
+
     def test_gate_only_maintainer_can_enable(self):
         self.state["tasks"]["T000"]["gate"] = "human approval"
-        with self.assertRaises(Rejected): self.claim()
+        with self.assertRaises(Rejected):
+            self.claim()
         c = self.cmd("enable", note="Approved bounded dry run")
-        with self.assertRaises(Rejected): self.apply(c, "bob")
-        self.apply(c); self.claim()
+        with self.assertRaises(Rejected):
+            self.apply(c, "bob")
+        self.apply(c)
+        self.claim()
+
     def test_cancel_fences_submit(self):
-        self.claim(); self.apply(self.cmd("cancel", note="Owner cancelled work"))
-        with self.assertRaises(Rejected): self.apply(self.cmd("submit", epoch=1, pr=7, evidence=self.evidence()))
+        self.claim()
+        self.apply(self.cmd("cancel", note="Owner cancelled work"))
+        with self.assertRaises(Rejected):
+            self.apply(self.cmd("submit", epoch=1, pr=7, evidence=self.evidence()))
+
     def test_attempt_lifetime(self):
         self.claim()
         for now in range(3000, 21001, 3000):
             self.apply(self.cmd("renew", epoch=1, note="concrete progress"), now=now)
         self.assertEqual(self.state["tasks"]["T000"]["lease"]["expires_at"], 21700)
-        with self.assertRaises(Rejected): self.apply(self.cmd("renew", epoch=1, note="still running"), now=21700)
+        with self.assertRaises(Rejected):
+            self.apply(self.cmd("renew", epoch=1, note="still running"), now=21700)
+
     def test_complete_requires_exact_merged_head(self):
         self.submit()
         c = self.cmd("complete", pr=7, evidence=self.evidence(merged=True, merge_commit="c" * 40))
-        with self.assertRaises(Rejected): self.apply(c, "bob")
-        with self.assertRaises(Rejected): self.apply(dict(c, evidence=self.evidence(merged=False)))
-        with self.assertRaises(Rejected): self.apply(dict(c, evidence=self.evidence(merged=True, head="b" * 40)))
-        self.state["reviews"] = {"7": {"verdict":"accept", "head":"a"*40}}
+        with self.assertRaises(Rejected):
+            self.apply(c, "bob")
+        with self.assertRaises(Rejected):
+            self.apply(dict(c, evidence=self.evidence(merged=False)))
+        with self.assertRaises(Rejected):
+            self.apply(dict(c, evidence=self.evidence(merged=True, head="b" * 40)))
+        self.state["reviews"] = {"7": {"verdict": "accept", "head": "a" * 40}}
         self.apply(c)
         self.assertEqual(self.state["tasks"]["T000"]["state"], "done")
+
     def test_completed_task_cannot_reopen(self):
         self.state["tasks"]["T000"]["state"] = "done"
-        with self.assertRaises(Rejected): self.apply(self.cmd("reopen", note="change result after done"))
+        with self.assertRaises(Rejected):
+            self.apply(self.cmd("reopen", note="change result after done"))
+
     def test_review_refresh_keeps_pr(self):
         self.submit()
         self.apply(self.cmd("submit", epoch=1, pr=7, evidence=self.evidence(head="b" * 40)), now=10000)
-        with self.assertRaises(Rejected): self.apply(self.cmd("submit", epoch=1, pr=8, evidence=self.evidence(pr=8)))
+        with self.assertRaises(Rejected):
+            self.apply(self.cmd("submit", epoch=1, pr=8, evidence=self.evidence(pr=8)))
+
     def test_reopen_increments_epoch(self):
-        self.submit(); self.apply(self.cmd("reopen", note="Closed old PR; new attempt needed", evidence=self.evidence(state="closed", merged=False)))
+        self.submit()
+        self.apply(
+            self.cmd(
+                "reopen",
+                note="Closed old PR; new attempt needed",
+                evidence=self.evidence(state="closed", merged=False),
+            )
+        )
         self.assertEqual(self.state["tasks"]["T000"]["epoch"], 2)
+
     def test_release_preserves_progress_handoff_event(self):
-        self.claim(); self.apply(self.cmd("release", epoch=1, note="blocked on domain review"))
+        self.claim()
+        self.apply(self.cmd("release", epoch=1, note="blocked on domain review"))
         self.assertTrue(eligible(self.state, self.state["tasks"]["T000"], 101))
         self.assertEqual(self.state["events"][-1]["command"]["note"], "blocked on domain review")
 
+
 class MemoryRemote(GitHub):
     """Transport fault injection: transaction succeeded, response was lost."""
+
     def __init__(self):
-        self.state = initial(catalog()); self.head = "h0"; self.attempts = 0
-    def api(self, endpoint, method="GET", payload=None): return {"login": "alice"}, 100
-    def read_file(self, path, ref): return POLICY, 100
-    def read(self): return self.head, json.loads(json.dumps(self.state)), 100
+        self.state = initial(catalog())
+        self.head = "h0"
+        self.attempts = 0
+
+    def api(self, endpoint, method="GET", payload=None, accept=None):
+        return {"login": "alice"}, 100
+
+    def read_file(self, path, ref):
+        return POLICY, 100
+
+    def read(self):
+        return self.head, json.loads(json.dumps(self.state)), 100
+
     def commit(self, parent, state, message, valid_before):
         self.attempts += 1
-        if parent != self.head: raise RuntimeError("non-fast-forward")
-        self.head = "h1"; self.state = json.loads(json.dumps(state))
+        if parent != self.head:
+            raise RuntimeError("non-fast-forward")
+        self.head = "h1"
+        self.state = json.loads(json.dumps(state))
         raise RuntimeError("response lost after successful ref update")
+
 
 class TransportTests(unittest.TestCase):
     def test_lost_response_reconciles_once(self):
         remote = MemoryRemote()
         with patch("coordination.github.time.sleep"):
-            result = remote.transact({"action": "claim", "task": "T000", "op": "operation-00000001", "session": "session-00000001"})
+            result = remote.transact(
+                {"action": "claim", "task": "T000", "op": "operation-00000001", "session": "session-00000001"}
+            )
         self.assertTrue(result["replayed"])
         self.assertEqual(remote.attempts, 1)
         self.assertEqual(remote.state["tasks"]["T000"]["epoch"], 1)
         self.assertEqual(result["current_task"]["state"], "leased")
 
+
 class CatalogTests(unittest.TestCase):
     def test_pending_gate_description_refreshes_without_opening_it(self):
-        specs = catalog(1); specs[0]["gate"] = "Old approval description"
+        specs = catalog(1)
+        specs[0]["gate"] = "Old approval description"
         state = initial(specs)
         specs[0]["gate"] = "Lead approves frozen evidence"
-        cmd = {"action":"sync-catalog", "task":"_catalog", "op":"gate-description001", "evidence":{"catalog":specs}}
+        cmd: dict[str, Any] = {
+            "action": "sync-catalog",
+            "task": "_catalog",
+            "op": "gate-description001",
+            "evidence": {"catalog": specs},
+        }
         updated, _ = transition(state, cmd, "alice", 100, POLICY)
         self.assertEqual(updated["tasks"]["T000"]["gate"], specs[0]["gate"])
         self.assertFalse(eligible(updated, updated["tasks"]["T000"], 100))
         state["tasks"]["T000"]["epoch"] = 1
-        with self.assertRaises(Rejected): transition(state, cmd, "alice", 100, POLICY)
+        with self.assertRaises(Rejected):
+            transition(state, cmd, "alice", 100, POLICY)
+
     def test_catalog_does_not_reclose_enabled_gate(self):
-        specs = catalog(1); specs[0]["gate"] = "Lead approval"
-        state = initial(specs); state["tasks"]["T000"]["gate"] = None
-        cmd = {"action":"sync-catalog", "task":"_catalog", "op":"gate-description001", "evidence":{"catalog":specs}}
+        specs = catalog(1)
+        specs[0]["gate"] = "Lead approval"
+        state = initial(specs)
+        state["tasks"]["T000"]["gate"] = None
+        cmd: dict[str, Any] = {
+            "action": "sync-catalog",
+            "task": "_catalog",
+            "op": "gate-description001",
+            "evidence": {"catalog": specs},
+        }
         updated, _ = transition(state, cmd, "alice", 100, POLICY)
         self.assertIsNone(updated["tasks"]["T000"]["gate"])
+
     def test_catalog_cannot_silently_remove_pending_gate(self):
-        specs = catalog(1); specs[0]["gate"] = "Lead approval"
-        state = initial(specs); specs[0]["gate"] = None
-        cmd = {"action":"sync-catalog", "task":"_catalog", "op":"gate-description001", "evidence":{"catalog":specs}}
+        specs = catalog(1)
+        specs[0]["gate"] = "Lead approval"
+        state = initial(specs)
+        specs[0]["gate"] = None
+        cmd: dict[str, Any] = {
+            "action": "sync-catalog",
+            "task": "_catalog",
+            "op": "gate-description001",
+            "evidence": {"catalog": specs},
+        }
         updated, _ = transition(state, cmd, "alice", 100, POLICY)
         self.assertEqual(updated["tasks"]["T000"]["gate"], "Lead approval")
+
     def test_add_task_and_idempotent_retry(self):
         state = initial(catalog(2))
-        cmd = {"action":"sync-catalog", "task":"_catalog", "op":"catalog-operation001", "evidence":{"catalog":catalog(3)}}
+        cmd: dict[str, Any] = {
+            "action": "sync-catalog",
+            "task": "_catalog",
+            "op": "catalog-operation001",
+            "evidence": {"catalog": catalog(3)},
+        }
         state, _ = transition(state, cmd, "alice", 100, POLICY)
         self.assertEqual(len(state["tasks"]), 3)
         _, result = transition(state, cmd, "alice", 100, POLICY)
         self.assertTrue(result["replayed"])
+
     def test_cannot_remove_or_rewrite_started_work(self):
         state = initial(catalog(2))
-        cmd = {"action":"sync-catalog", "task":"_catalog", "op":"catalog-operation001", "evidence":{"catalog":catalog(1)}}
-        with self.assertRaises(Rejected): transition(state, cmd, "alice", 100, POLICY)
+        cmd: dict[str, Any] = {
+            "action": "sync-catalog",
+            "task": "_catalog",
+            "op": "catalog-operation001",
+            "evidence": {"catalog": catalog(1)},
+        }
+        with self.assertRaises(Rejected):
+            transition(state, cmd, "alice", 100, POLICY)
         state["tasks"]["T000"]["epoch"] = 1
-        changed = catalog(2); changed[0]["title"] = "changed scope"
+        changed = catalog(2)
+        changed[0]["title"] = "changed scope"
         cmd["evidence"]["catalog"] = changed
-        with self.assertRaises(Rejected): transition(state, cmd, "alice", 100, POLICY)
+        with self.assertRaises(Rejected):
+            transition(state, cmd, "alice", 100, POLICY)
+
     def test_member_cannot_edit_catalog(self):
-        cmd = {"action":"sync-catalog", "task":"_catalog", "op":"catalog-operation001", "evidence":{"catalog":catalog(2)}}
-        with self.assertRaises(Rejected): transition(initial(catalog(2)), cmd, "bob", 100, POLICY)
+        cmd: dict[str, Any] = {
+            "action": "sync-catalog",
+            "task": "_catalog",
+            "op": "catalog-operation001",
+            "evidence": {"catalog": catalog(2)},
+        }
+        with self.assertRaises(Rejected):
+            transition(initial(catalog(2)), cmd, "bob", 100, POLICY)
+
 
 class ReviewCapacityTests(unittest.TestCase):
     def test_already_claimed_worker_can_submit_despite_backlog(self):
         state = initial(catalog(8))
-        cmd = {"action":"claim", "task":"T000", "op":"review-cap-claim001", "session":"session-00000001"}
+        cmd: dict[str, Any] = {
+            "action": "claim",
+            "task": "T000",
+            "op": "review-cap-claim001",
+            "session": "session-00000001",
+        }
         state, _ = transition(state, cmd, "alice", 100, POLICY)
-        for i in range(1,7): state["tasks"][f"T{i:03}"]["state"] = "review"
-        cmd = dict(cmd, action="submit", op="review-cap-submit01", epoch=1, pr=7,
-                   evidence={"pr":7,"author":"alice","base":"main","state":"open","same_repository":True,"head":"a"*40})
-        state, _ = transition(state, cmd,"alice",101,POLICY)
+        for i in range(1, 7):
+            state["tasks"][f"T{i:03}"]["state"] = "review"
+        cmd = dict(
+            cmd,
+            action="submit",
+            op="review-cap-submit01",
+            epoch=1,
+            pr=7,
+            evidence={
+                "pr": 7,
+                "author": "alice",
+                "base": "main",
+                "state": "open",
+                "same_repository": True,
+                "head": "a" * 40,
+            },
+        )
+        state, _ = transition(state, cmd, "alice", 101, POLICY)
         self.assertEqual(state["tasks"]["T000"]["state"], "review")
+
     def test_cannot_reassign_mergeable_review(self):
         state = initial(catalog(1))
-        state["tasks"]["T000"].update(state="review",submission={"pr":7,"head":"a"*40})
-        cmd={"action":"reopen","task":"T000","op":"review-reopen-0001","note":"Reassign stale review"}
-        with self.assertRaisesRegex(Rejected,"Close"): transition(state,cmd,"alice",100,POLICY)
+        state["tasks"]["T000"].update(state="review", submission={"pr": 7, "head": "a" * 40})
+        cmd: dict[str, Any] = {
+            "action": "reopen",
+            "task": "T000",
+            "op": "review-reopen-0001",
+            "note": "Reassign stale review",
+        }
+        with self.assertRaisesRegex(Rejected, "Close"):
+            transition(state, cmd, "alice", 100, POLICY)
+
 
 class LedgerTransportSizeTests(unittest.TestCase):
     def test_raw_json_avoids_inline_contents_size_ceiling(self):
-        remote = GitHub('x/y')
-        with patch.object(remote, 'api', return_value=({'events': []}, 123)) as api:
-            state, now = remote.read_file('ledger.json', 'a'*40)
-        self.assertEqual(state, {'events': []})
+        remote = GitHub("x/y")
+        with patch.object(remote, "api", return_value=({"events": []}, 123)) as api:
+            state, now = remote.read_file("ledger.json", "a" * 40)
+        self.assertEqual(state, {"events": []})
         self.assertEqual(now, 123)
-        self.assertEqual(api.call_args.kwargs['accept'], 'application/vnd.github.raw+json')
+        self.assertEqual(api.call_args.kwargs["accept"], "application/vnd.github.raw+json")
 
-class LeadReviewTests(unittest.TestCase):
+
+class LeadReviewFixture:
     def setUp(self):
         self.state = initial(catalog(2))
-        self.state['tasks']['T000'].update(state='review', epoch=1,
-            lease={'actor':'bob','session':'author-session0001'},
-            submission={'pr':7,'head':'a'*40,'submitted_at':100})
-        self.count=0
-    def command(self, verdict='accept', head='a'*40):
-        self.count+=1
-        return {'action':'review','task':'_review','pr':7,'head':head,
-            'session':'reviewer-session01','verdict':verdict,'note':'Verified scoped diff and regression evidence',
-            'op':f'review-operation-{self.count:04}',
-            'evidence':{'pr':7,'head':head,'base':'main','state':'open','same_repository':True,
-                        'task':'T000','epoch':1,'author':'bob'}}
-    def apply(self, command, actor='alice'):
-        self.state,r=transition(self.state,command,actor,100,POLICY)
-        return r['review']
-    def test_lead_can_refresh_teammate_head_without_stealing_identity(self):
-        original=copy.deepcopy(self.state['tasks']['T000']['lease'])
-        self.apply(self.command(head='b'*40))
-        self.assertEqual(self.state['tasks']['T000']['submission']['head'],'b'*40)
-        self.assertEqual(self.state['tasks']['T000']['lease'],original)
-    def test_nonlead_cannot_record_review(self):
-        with self.assertRaises(Rejected):self.apply(self.command(),'bob')
-    def test_author_session_cannot_self_review(self):
-        c=self.command();c['session']='author-session0001'
-        with self.assertRaises(Rejected):self.apply(c)
-    def test_moved_head_and_wrong_epoch_rejected(self):
-        c=self.command();c['evidence']['head']='b'*40
-        with self.assertRaises(Rejected):self.apply(c)
-        c=self.command();c['evidence']['epoch']=2
-        with self.assertRaises(Rejected):self.apply(c)
-    def test_two_author_fix_rounds_then_recovery(self):
-        self.assertEqual(self.apply(self.command('changes'))['fix_rounds'],1)
-        self.assertEqual(self.apply(self.command('changes','b'*40))['fix_rounds'],2)
-        self.assertEqual(self.apply(self.command('changes','c'*40))['verdict'],'recovery')
-        with self.assertRaisesRegex(Rejected,'Recovery required'):self.apply(self.command('accept','c'*40))
-    def test_same_head_and_duplicate_operation_do_not_consume_rounds(self):
-        c=self.command('changes');self.apply(c)
-        self.apply(c)
-        self.assertEqual(self.apply(self.command('changes'))['fix_rounds'],1)
-    def test_one_diagnosed_recovery_then_replace_instead_of_looping(self):
-        self.apply(self.command('recovery'))
-        self.assertEqual(self.apply(self.command('resume'))['recoveries'],1)
-        self.apply(self.command('recovery'))
-        with self.assertRaisesRegex(Rejected,'split or replace'):self.apply(self.command('resume'))
-    def test_accept_after_second_fix_response_allowed(self):
-        self.apply(self.command('changes'))
-        self.apply(self.command('changes','b'*40))
-        self.assertEqual(self.apply(self.command('accept','c'*40))['verdict'],'accept')
-    def test_admin_review_still_needs_distinct_session(self):
-        c=self.command();c['evidence'].update(task='ADMIN',author='alice',author_session=c['session'])
-        with self.assertRaises(Rejected):self.apply(c)
-        c['session']='fresh-reviewer-0001'
-        self.assertEqual(self.apply(c)['verdict'],'accept')
+        self.state["tasks"]["T000"].update(
+            state="review",
+            epoch=1,
+            lease={"actor": "bob", "session": "author-session0001"},
+            submission={"pr": 7, "head": "a" * 40, "submitted_at": 100},
+        )
+        self.count = 0
 
-class RecoveryBoundTests(unittest.TestCase):
-    setUp = LeadReviewTests.setUp
-    command = LeadReviewTests.command
-    apply = LeadReviewTests.apply
+    def command(self, verdict="accept", head="a" * 40):
+        self.count += 1
+        return {
+            "action": "review",
+            "task": "_review",
+            "pr": 7,
+            "head": head,
+            "session": "reviewer-session01",
+            "verdict": verdict,
+            "note": "Verified scoped diff and regression evidence",
+            "op": f"review-operation-{self.count:04}",
+            "evidence": {
+                "pr": 7,
+                "head": head,
+                "base": "main",
+                "state": "open",
+                "same_repository": True,
+                "task": "T000",
+                "epoch": 1,
+                "author": "bob",
+            },
+        }
+
+    def apply(self, command, actor="alice"):
+        self.state, r = transition(self.state, command, actor, 100, POLICY)
+        return r["review"]
+
+
+class LeadReviewTests(LeadReviewFixture, unittest.TestCase):
+    def test_lead_can_refresh_teammate_head_without_stealing_identity(self):
+        original = copy.deepcopy(self.state["tasks"]["T000"]["lease"])
+        self.apply(self.command(head="b" * 40))
+        self.assertEqual(self.state["tasks"]["T000"]["submission"]["head"], "b" * 40)
+        self.assertEqual(self.state["tasks"]["T000"]["lease"], original)
+
+    def test_nonlead_cannot_record_review(self):
+        with self.assertRaises(Rejected):
+            self.apply(self.command(), "bob")
+
+    def test_author_session_cannot_self_review(self):
+        c = self.command()
+        c["session"] = "author-session0001"
+        with self.assertRaises(Rejected):
+            self.apply(c)
+
+    def test_moved_head_and_wrong_epoch_rejected(self):
+        c = self.command()
+        c["evidence"]["head"] = "b" * 40
+        with self.assertRaises(Rejected):
+            self.apply(c)
+        c = self.command()
+        c["evidence"]["epoch"] = 2
+        with self.assertRaises(Rejected):
+            self.apply(c)
+
+    def test_two_author_fix_rounds_then_recovery(self):
+        self.assertEqual(self.apply(self.command("changes"))["fix_rounds"], 1)
+        self.assertEqual(self.apply(self.command("changes", "b" * 40))["fix_rounds"], 2)
+        self.assertEqual(self.apply(self.command("changes", "c" * 40))["verdict"], "recovery")
+        with self.assertRaisesRegex(Rejected, "Recovery required"):
+            self.apply(self.command("accept", "c" * 40))
+
+    def test_same_head_and_duplicate_operation_do_not_consume_rounds(self):
+        c = self.command("changes")
+        self.apply(c)
+        self.apply(c)
+        self.assertEqual(self.apply(self.command("changes"))["fix_rounds"], 1)
+
+    def test_one_diagnosed_recovery_then_replace_instead_of_looping(self):
+        self.apply(self.command("recovery"))
+        self.assertEqual(self.apply(self.command("resume"))["recoveries"], 1)
+        self.apply(self.command("recovery"))
+        with self.assertRaisesRegex(Rejected, "split or replace"):
+            self.apply(self.command("resume"))
+
+    def test_accept_after_second_fix_response_allowed(self):
+        self.apply(self.command("changes"))
+        self.apply(self.command("changes", "b" * 40))
+        self.assertEqual(self.apply(self.command("accept", "c" * 40))["verdict"], "accept")
+
+    def test_admin_review_still_needs_distinct_session(self):
+        c = self.command()
+        c["evidence"].update(task="ADMIN", author="alice", author_session=c["session"])
+        with self.assertRaises(Rejected):
+            self.apply(c)
+        c["session"] = "fresh-reviewer-0001"
+        self.assertEqual(self.apply(c)["verdict"], "accept")
+
+
+class RecoveryBoundTests(LeadReviewFixture, unittest.TestCase):
     def test_recovery_does_not_grant_another_fix_round(self):
-        self.apply(self.command('changes'))
-        self.apply(self.command('changes','b'*40))
-        self.apply(self.command('changes','c'*40))
-        r=self.apply(self.command('resume','c'*40))
-        self.assertEqual(r['fix_rounds'],2)
-        self.assertEqual(self.apply(self.command('changes','d'*40))['verdict'],'recovery')
+        self.apply(self.command("changes"))
+        self.apply(self.command("changes", "b" * 40))
+        self.apply(self.command("changes", "c" * 40))
+        r = self.apply(self.command("resume", "c" * 40))
+        self.assertEqual(r["fix_rounds"], 2)
+        self.assertEqual(self.apply(self.command("changes", "d" * 40))["verdict"], "recovery")
+
     def test_admin_missing_author_session_rejected(self):
-        c=self.command();c['evidence'].update(task='ADMIN',author='alice')
-        with self.assertRaisesRegex(Rejected,'implementation Session'):self.apply(c)
+        c = self.command()
+        c["evidence"].update(task="ADMIN", author="alice")
+        with self.assertRaisesRegex(Rejected, "implementation Session"):
+            self.apply(c)

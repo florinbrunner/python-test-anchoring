@@ -3,27 +3,38 @@
 This coordinates trusted teammates; it is not a security boundary against a
 collaborator who can bypass the CLI and write the ledger directly.
 """
+
 from __future__ import annotations
+
 import copy
 import hashlib
 import json
 import re
+from typing import Any
+
+# GitHub JSON payloads are dynamic at the boundary; transition guards validate them.
+Record = dict[str, Any]
 
 PROTOCOL = 1
 STATES = {"ready", "leased", "review", "done", "cancelled"}
 
+
 class Rejected(ValueError):
     pass
 
-def require(condition, message):
+
+def require(condition: object, message: str) -> None:
     if not condition:
         raise Rejected(message)
 
-def validate(state):
+
+def validate(state: Record) -> None:
     require(state.get("protocol") == PROTOCOL, "Unsupported ledger protocol; update your client")
     tasks = state["tasks"]
-    visiting, visited = set(), set()
-    def visit(key):
+    visiting: set[str] = set()
+    visited: set[str] = set()
+
+    def visit(key: str) -> None:
         require(key in tasks, f"Unknown dependency {key}")
         require(key not in visiting, "Dependency cycle")
         if key in visited:
@@ -36,11 +47,13 @@ def validate(state):
             visit(dep)
         visiting.remove(key)
         visited.add(key)
+
     for key in tasks:
         visit(key)
 
-def initial(catalog):
-    state = {"protocol": PROTOCOL, "tasks": {}, "operations": {}, "events": []}
+
+def initial(catalog: list[Record]) -> Record:
+    state: Record = {"protocol": PROTOCOL, "tasks": {}, "operations": {}, "events": []}
     for spec in catalog:
         key = spec["id"]
         require(key not in state["tasks"], "Duplicate task ID")
@@ -48,27 +61,35 @@ def initial(catalog):
     validate(state)
     return state
 
-def live(t, now):
+
+def live(t: Record, now: int) -> bool:
     return t["state"] == "leased" and t["lease"]["expires_at"] > now
 
-def eligible(state, task, now):
+
+def eligible(state: Record, task: Record, now: int) -> bool:
     if task["state"] not in {"ready", "leased"} or live(task, now) or task.get("gate"):
         return False
     return all(state["tasks"][d]["state"] == "done" for d in task["depends_on"])
 
-def token_matches(t, command, actor):
+
+def token_matches(t: Record, command: Record, actor: str) -> None:
     lease = t.get("lease") or {}
     require(lease.get("actor") == actor, "Lease belongs to a different GitHub principal")
     require(lease.get("session") == command.get("session"), "Session mismatch")
     require(t["epoch"] == command.get("epoch"), "Stale fencing epoch")
 
-def transition(original, command, actor, now, policy):
+
+def transition(
+    original: Record, command: Record, actor: str, now: int, policy: Record
+) -> tuple[Record, Record]:
     """Apply one authenticated command, with stable operation IDs for uncertain retries."""
     validate(original)
     require(actor in policy["members"], "Principal is not an enrolled member")
     op = command.get("op", "")
     require(bool(re.fullmatch(r"[A-Za-z0-9-]{16,80}", op)), "Use a persistent UUID operation ID")
-    fingerprint = hashlib.sha256(json.dumps([actor, {k: v for k, v in command.items() if k != "evidence"}], sort_keys=True).encode()).hexdigest()
+    fingerprint = hashlib.sha256(
+        json.dumps([actor, {k: v for k, v in command.items() if k != "evidence"}], sort_keys=True).encode()
+    ).hexdigest()
     previous = original["operations"].get(op)
     if previous:
         require(previous["fingerprint"] == fingerprint, "Operation ID reused with different payload")
@@ -93,13 +114,17 @@ def transition(original, command, actor, now, policy):
                 fields.append("gate")
             changed = any(current.get(k) != item[k] for k in fields)
             if changed:
-                require(current["state"] == "ready" and current["epoch"] == 0,
-                        "Only unstarted ready task scope may change; create follow-up work")
+                require(
+                    current["state"] == "ready" and current["epoch"] == 0,
+                    "Only unstarted ready task scope may change; create follow-up work",
+                )
                 for field in fields:
                     current[field] = copy.deepcopy(item[field])
         validate(state)
         result = {"task": key, "action": action, "op": op, "task_count": len(state["tasks"])}
-        state["events"].append({"at": now, "actor": actor, "command": copy.deepcopy(command), "result": copy.deepcopy(result)})
+        state["events"].append(
+            {"at": now, "actor": actor, "command": copy.deepcopy(command), "result": copy.deepcopy(result)}
+        )
         state["operations"][op] = {"fingerprint": fingerprint, "result": copy.deepcopy(result)}
         return state, result
     if action == "review":
@@ -107,24 +132,41 @@ def transition(original, command, actor, now, policy):
         evidence = command.get("evidence", {})
         require(evidence.get("pr") == command.get("pr"), "Review PR mismatch")
         require(evidence.get("head") == command.get("head"), "PR moved since review; inspect the new head")
-        require(evidence.get("state") == "open" and evidence.get("base") == "main" and evidence.get("same_repository"), "Review needs an open same-repository PR into main")
+        require(
+            evidence.get("state") == "open"
+            and evidence.get("base") == "main"
+            and evidence.get("same_repository"),
+            "Review needs an open same-repository PR into main",
+        )
         require(bool(re.fullmatch(r"[0-9a-f]{40}", command.get("head", ""))), "Invalid reviewed head")
         session = command.get("session", "")
         require(bool(re.fullmatch(r"[A-Za-z0-9-]{16,80}", session)), "Use a reviewer session UUID")
         require(len(command.get("note", "").strip()) >= 10, "Record the finding or validation, not ceremony")
         task_id = evidence.get("task")
         if task_id == "ADMIN":
-            require(evidence.get("author") in policy["maintainers"], "Administrative PR must belong to a maintainer")
+            require(
+                evidence.get("author") in policy["maintainers"],
+                "Administrative PR must belong to a maintainer",
+            )
             author_session = evidence.get("author_session")
-            require(bool(re.fullmatch(r"[A-Za-z0-9-]{16,80}", author_session or "")), "Administrative PR must name its implementation Session")
+            require(
+                bool(re.fullmatch(r"[A-Za-z0-9-]{16,80}", author_session or "")),
+                "Administrative PR must name its implementation Session",
+            )
         else:
             require(task_id in state["tasks"], "Unknown reviewed task")
             task = state["tasks"][task_id]
-            require(task["state"] == "review" and task["submission"]["pr"] == command["pr"], "PR is not the task's current submitted attempt")
+            require(
+                task["state"] == "review" and task["submission"]["pr"] == command["pr"],
+                "PR is not the task's current submitted attempt",
+            )
             require(task["epoch"] == evidence.get("epoch"), "PR body has a stale task epoch")
             require(task["lease"]["actor"] == evidence.get("author"), "Preserve the original PR author")
             author_session = task["lease"]["session"]
-        require(not author_session or session != author_session, "Use a fresh reviewer session, not the implementation session")
+        require(
+            not author_session or session != author_session,
+            "Use a fresh reviewer session, not the implementation session",
+        )
         reviews = state.setdefault("reviews", {})
         previous = reviews.get(str(command["pr"]), {})
         rounds = previous.get("fix_rounds", 0)
@@ -133,11 +175,15 @@ def transition(original, command, actor, now, policy):
         require(verdict in {"accept", "changes", "recovery", "resume"}, "Unknown review verdict")
         if verdict == "resume":
             require(previous.get("verdict") == "recovery", "Resume only after diagnosing recovery")
-            require(recoveries < 1, "Recovery already attempted; split or replace this PR instead of another loop")
+            require(
+                recoveries < 1, "Recovery already attempted; split or replace this PR instead of another loop"
+            )
             recoveries += 1
         else:
             require(previous.get("verdict") != "recovery", "Recovery required before another review/fix loop")
-            if verdict == "changes" and not (previous.get("verdict") == "changes" and previous.get("head") == command["head"]):
+            if verdict == "changes" and not (
+                previous.get("verdict") == "changes" and previous.get("head") == command["head"]
+            ):
                 if recoveries or rounds >= policy.get("max_fix_rounds", 2):
                     verdict = "recovery"
                 else:
@@ -145,12 +191,23 @@ def transition(original, command, actor, now, policy):
         if task_id != "ADMIN":
             # Lead may patch a minor defect, then review the new head without stealing authorship.
             task["submission"]["head"] = command["head"]
-        review = {"pr": command["pr"], "task": task_id, "head": command["head"],
-                  "actor": actor, "session": session, "verdict": verdict, "fix_rounds": rounds,
-                  "recoveries": recoveries, "note": command["note"], "at": now}
+        review = {
+            "pr": command["pr"],
+            "task": task_id,
+            "head": command["head"],
+            "actor": actor,
+            "session": session,
+            "verdict": verdict,
+            "fix_rounds": rounds,
+            "recoveries": recoveries,
+            "note": command["note"],
+            "at": now,
+        }
         reviews[str(command["pr"])] = review
         result = {"task": key, "action": action, "op": op, "review": copy.deepcopy(review)}
-        state["events"].append({"at": now, "actor": actor, "command": copy.deepcopy(command), "result": copy.deepcopy(result)})
+        state["events"].append(
+            {"at": now, "actor": actor, "command": copy.deepcopy(command), "result": copy.deepcopy(result)}
+        )
         state["operations"][op] = {"fingerprint": fingerprint, "result": copy.deepcopy(result)}
         return state, result
     require(key in state["tasks"], "Unknown task")
@@ -163,15 +220,26 @@ def transition(original, command, actor, now, policy):
         reviews = [v for v in state["tasks"].values() if v["state"] == "review"]
         require(not any(v["lease"]["session"] == session for v in active), "Session already owns work")
         require(len(active) < policy["max_active"], "Global active-worker budget exhausted")
-        require(sum(v["lease"]["actor"] == actor for v in active) < policy["max_per_member"], "Member active-worker budget exhausted")
+        require(
+            sum(v["lease"]["actor"] == actor for v in active) < policy["max_per_member"],
+            "Member active-worker budget exhausted",
+        )
         require(len(reviews) < policy["max_review_backlog"], "Review backlog full; help reviewers or stop")
         reserved = [v for v in state["tasks"].values() if live(v, now) or v["state"] == "review"]
-        require(not any(set(t["resources"]) & set(v["resources"]) for v in reserved), "Exclusive resource is reserved")
+        require(
+            not any(set(t["resources"]) & set(v["resources"]) for v in reserved),
+            "Exclusive resource is reserved",
+        )
         t["epoch"] += 1
         t["state"] = "leased"
         t["submission"] = None
-        t["lease"] = {"actor": actor, "session": session, "started_at": now,
-                      "expires_at": now + policy["lease_seconds"], "progress": "claimed"}
+        t["lease"] = {
+            "actor": actor,
+            "session": session,
+            "started_at": now,
+            "expires_at": now + policy["lease_seconds"],
+            "progress": "claimed",
+        }
     elif action in {"renew", "release", "submit"}:
         token_matches(t, command, actor)
         # A review may be refreshed to bind a new PR head, but not silently reassigned.
@@ -190,7 +258,10 @@ def transition(original, command, actor, now, policy):
             evidence = command.get("evidence", {})
             require(evidence.get("pr") == command.get("pr"), "Evidence PR differs from command")
             require(evidence.get("author") == actor, "PR must be authored by the lease principal")
-            require(evidence.get("base") == "main" and evidence.get("same_repository"), "Use a same-repository PR into main")
+            require(
+                evidence.get("base") == "main" and evidence.get("same_repository"),
+                "Use a same-repository PR into main",
+            )
             require(evidence.get("state") == "open", "PR must be open")
             require(bool(re.fullmatch(r"[0-9a-f]{40}", evidence.get("head", ""))), "Invalid PR head")
             if refreshing:
@@ -201,11 +272,20 @@ def transition(original, command, actor, now, policy):
         require(owner, "Only an enrolled maintainer reconciles completion")
         require(t["state"] == "review", "Only submitted work can complete")
         evidence = command.get("evidence", {})
-        require(evidence.get("merged") is True and evidence.get("base") == "main", "Completion needs a merged PR into main")
-        require(evidence.get("pr") == t["submission"]["pr"] and evidence.get("head") == t["submission"]["head"], "Merged PR/head differs from submission")
+        require(
+            evidence.get("merged") is True and evidence.get("base") == "main",
+            "Completion needs a merged PR into main",
+        )
+        require(
+            evidence.get("pr") == t["submission"]["pr"] and evidence.get("head") == t["submission"]["head"],
+            "Merged PR/head differs from submission",
+        )
         require(bool(evidence.get("merge_commit")), "Missing merge commit")
         review = state.get("reviews", {}).get(str(evidence["pr"]), {})
-        require(review.get("verdict") == "accept" and review.get("head") == evidence["head"], "Completion needs lead acceptance of the merged head")
+        require(
+            review.get("verdict") == "accept" and review.get("head") == evidence["head"],
+            "Completion needs lead acceptance of the merged head",
+        )
         t["state"] = "done"
         t["merge_commit"] = evidence["merge_commit"]
     elif action in {"enable", "cancel", "reopen"}:
@@ -214,7 +294,12 @@ def transition(original, command, actor, now, policy):
         require(t["state"] != "done", "Completed tasks are immutable; create a follow-up")
         if t["state"] == "review" and action in {"cancel", "reopen"}:
             evidence = command.get("evidence", {})
-            require(evidence.get("pr") == t["submission"]["pr"] and evidence.get("state") == "closed" and evidence.get("merged") is False, "Close the unmerged review PR before reassigning or cancelling")
+            require(
+                evidence.get("pr") == t["submission"]["pr"]
+                and evidence.get("state") == "closed"
+                and evidence.get("merged") is False,
+                "Close the unmerged review PR before reassigning or cancelling",
+            )
         if action == "enable":
             require(t["state"] == "ready" and t.get("gate"), "Task is not gated")
             t["gate"] = None
@@ -226,9 +311,18 @@ def transition(original, command, actor, now, policy):
             t.update(state="ready", lease=None, submission=None, epoch=t["epoch"] + 1)
     else:
         raise Rejected("Unknown action")
-    result = {"task": key, "action": action, "state": t["state"], "epoch": t["epoch"],
-              "lease": t["lease"], "submission": t["submission"], "op": op}
-    state["events"].append({"at": now, "actor": actor, "command": copy.deepcopy(command), "result": copy.deepcopy(result)})
+    result = {
+        "task": key,
+        "action": action,
+        "state": t["state"],
+        "epoch": t["epoch"],
+        "lease": t["lease"],
+        "submission": t["submission"],
+        "op": op,
+    }
+    state["events"].append(
+        {"at": now, "actor": actor, "command": copy.deepcopy(command), "result": copy.deepcopy(result)}
+    )
     state["operations"][op] = {"fingerprint": fingerprint, "result": copy.deepcopy(result)}
     validate(state)
     return state, result
