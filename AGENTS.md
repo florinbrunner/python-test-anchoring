@@ -62,7 +62,9 @@ disposes of redundant work and keeps local storage below 10 GB where possible.
 - Execute generated Python only inside verified isolation, including collection,
   with no credentials/network/host mounts and bounded resources; no host fallback.
 - Use Mac + PACE-ICE. Existing Hetzner services, VPN, caches and environments belong
-  to other projects; no changes without a separately scoped owner decision.
+  to other projects; no changes without a separately scoped owner decision. Follow
+  the [CI cost/fallback rules](docs/operations/infrastructure.md#ci-cost-and-shared-hetzner-fallback);
+  any new runner must fit measured spare capacity and enforce aggregate resource limits.
 - A task claim does not authorize paid APIs, new subscriptions, model-license
   acceptance, downloads or GPU launch. Use the approved run budget and manifest.
 - Keep secrets, weights and bulk datasets/results out of Git. Commit manifests/hashes.
