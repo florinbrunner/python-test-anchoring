@@ -67,12 +67,14 @@ T+ID's solved route uses OpenConnect 9.12 in the `tid-pace` Linux network namesp
 PACE SSH through its tunnel; DNS, other destinations/ports and IPv6 are blocked.
 Host routing is unchanged and a dropped tunnel cannot fall back to direct PACE.
 Local source: T+ID `docs/infrastructure/hetzner_primary_database.md`, section
-“VPN and PACE access”, reviewed November 6. This is historical design evidence, not
-a claim the service was revalidated or authorized for sharing during setup.
+“VPN and PACE access”, reviewed November 6. This is historical design evidence;
+the live service and its isolation still need revalidation before course use.
 
-Preferred future route: reuse that already confined gateway after its owner's
-resource/access confirmation, with a distinct SSH control session and course-project
-paths. Do not restart its VPN, rewrite firewall/hosts, change global routes, repurpose
+On November 6, Florin [confirmed that he owns the gateway and approved course reuse](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6697942631).
+The selected route is the existing confined gateway, with a distinct SSH control
+session and course-project paths. T004 / Christopher's lane owns read-only route
+and access verification before use; this decision does not claim a successful live
+check or authorize a GPU launch. Do not restart its VPN, rewrite firewall/hosts, change global routes, repurpose
 T+ID sessions or cancel other jobs. If unavailable, use a separately reviewed Mac
 Linux VM/gateway or GT-supported split-tunnel profile. Per-application interface
 binding alone does not establish protection for all traffic. Verify IPv4/IPv6,
