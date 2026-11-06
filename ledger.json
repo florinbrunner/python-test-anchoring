@@ -9323,6 +9323,60 @@
         "op": "58316335-ad49-4c81-914e-505001c10640",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794009574,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "waiting",
+        "epoch": 1,
+        "evidence": {
+          "issue": 53,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "75260eb824a3dc00114267ea8b0bb9690d42c0143c2bcb51a4b590af3c0adeef",
+              "id": "issue:53",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/53"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/53",
+          "version": "67eeb95c2c110fd6df2013cd959e2e8e07b4d58b237f886b8c2f5e51f4e8d78e"
+        },
+        "issue": 53,
+        "note": "Pending execution-platform choice from the lead chat is preserved in O007. Florin decides coordinated Docker upgrade, separate course VM, or verified PACE sandbox; lead owns follow-through. Existing T+ID containers remain untouched. T002 draft PR #49 remains incomplete; scoring merged in PR #50 and milestone draft PR #52 prepared independently.",
+        "op": "f9d6df08-6c40-48be-ac21-54744de8c0bc",
+        "session": "5f838dbb-6dbb-44b4-b916-b8714a356fca",
+        "task": "_intake",
+        "version": "67eeb95c2c110fd6df2013cd959e2e8e07b4d58b237f886b8c2f5e51f4e8d78e"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794009574,
+            "disposition": "waiting",
+            "issue": 53,
+            "note": "Pending execution-platform choice from the lead chat is preserved in O007. Florin decides coordinated Docker upgrade, separate course VM, or verified PACE sandbox; lead owns follow-through. Existing T+ID containers remain untouched. T002 draft PR #49 remains incomplete; scoring merged in PR #50 and milestone draft PR #52 prepared independently.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "75260eb824a3dc00114267ea8b0bb9690d42c0143c2bcb51a4b590af3c0adeef",
+                "id": "issue:53",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/53"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/53",
+            "version": "67eeb95c2c110fd6df2013cd959e2e8e07b4d58b237f886b8c2f5e51f4e8d78e"
+          }
+        },
+        "op": "f9d6df08-6c40-48be-ac21-54744de8c0bc",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -10021,13 +10075,24 @@
     },
     "53": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794010467,
-        "session": "5f838dbb-6dbb-44b4-b916-b8714a356fca",
+        "at": 1794009574,
+        "disposition": "waiting",
+        "issue": 53,
+        "note": "Pending execution-platform choice from the lead chat is preserved in O007. Florin decides coordinated Docker upgrade, separate course VM, or verified PACE sandbox; lead owns follow-through. Existing T+ID containers remain untouched. T002 draft PR #49 remains incomplete; scoring merged in PR #50 and milestone draft PR #52 prepared independently.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "75260eb824a3dc00114267ea8b0bb9690d42c0143c2bcb51a4b590af3c0adeef",
+            "id": "issue:53",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/53"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/53",
         "version": "67eeb95c2c110fd6df2013cd959e2e8e07b4d58b237f886b8c2f5e51f4e8d78e"
-      },
-      "receipt": null
+      }
     },
     "6": {
       "epoch": 0,
@@ -12831,6 +12896,35 @@
           }
         },
         "op": "f7b6f86d-c61e-4cce-8cf3-f95bfa769b50",
+        "task": "_intake"
+      }
+    },
+    "f9d6df08-6c40-48be-ac21-54744de8c0bc": {
+      "fingerprint": "acfa1b5ecde1dae7495a49a0f04008dc2487cddda90677cdad1a326d6a1d2707",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794009574,
+            "disposition": "waiting",
+            "issue": 53,
+            "note": "Pending execution-platform choice from the lead chat is preserved in O007. Florin decides coordinated Docker upgrade, separate course VM, or verified PACE sandbox; lead owns follow-through. Existing T+ID containers remain untouched. T002 draft PR #49 remains incomplete; scoring merged in PR #50 and milestone draft PR #52 prepared independently.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "75260eb824a3dc00114267ea8b0bb9690d42c0143c2bcb51a4b590af3c0adeef",
+                "id": "issue:53",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/53"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/53",
+            "version": "67eeb95c2c110fd6df2013cd959e2e8e07b4d58b237f886b8c2f5e51f4e8d78e"
+          }
+        },
+        "op": "f9d6df08-6c40-48be-ac21-54744de8c0bc",
         "task": "_intake"
       }
     },
