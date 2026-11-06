@@ -2777,6 +2777,74 @@
         "op": "42ef3136-abe5-4586-a17a-3bcb313a8dbc",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794003896,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 25,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "6ceb428d1805d7aa1b68a6e4cb340200e8f5291d2a43e58a5f52f69586a4404f",
+              "id": "issue:25",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/25"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "348990a2228c126ad8c80ef8b6156afe2a9f4b7272fefe6a272385f984d9e492",
+              "id": 6696847257,
+              "updated_at": "2026-11-06T21:57:39Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/25#issuecomment-6696847257"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/25",
+          "version": "1a6bf93dcbd6903e04bb49d67b7899bcf98f75eeab2f19199dcf19409b09eb0c"
+        },
+        "issue": 25,
+        "note": "Recorded supplied handles AarnavSawant and clinder2 for T023. Unknown availability does not block agent work; enrollment/invitations remain the existing onboarding step. Source comment6696847257.",
+        "op": "2adabd07-64b9-4528-b19c-5a24db992840",
+        "session": "9ea35360-8043-41de-9732-fabf8405973a",
+        "task": "_intake",
+        "version": "1a6bf93dcbd6903e04bb49d67b7899bcf98f75eeab2f19199dcf19409b09eb0c"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003896,
+            "disposition": "handled",
+            "issue": 25,
+            "note": "Recorded supplied handles AarnavSawant and clinder2 for T023. Unknown availability does not block agent work; enrollment/invitations remain the existing onboarding step. Source comment6696847257.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "6ceb428d1805d7aa1b68a6e4cb340200e8f5291d2a43e58a5f52f69586a4404f",
+                "id": "issue:25",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/25"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "348990a2228c126ad8c80ef8b6156afe2a9f4b7272fefe6a272385f984d9e492",
+                "id": 6696847257,
+                "updated_at": "2026-11-06T21:57:39Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/25#issuecomment-6696847257"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/25",
+            "version": "1a6bf93dcbd6903e04bb49d67b7899bcf98f75eeab2f19199dcf19409b09eb0c"
+          }
+        },
+        "op": "2adabd07-64b9-4528-b19c-5a24db992840",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -3146,13 +3214,31 @@
     },
     "25": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794004790,
-        "session": "9ea35360-8043-41de-9732-fabf8405973a",
+        "at": 1794003896,
+        "disposition": "handled",
+        "issue": 25,
+        "note": "Recorded supplied handles AarnavSawant and clinder2 for T023. Unknown availability does not block agent work; enrollment/invitations remain the existing onboarding step. Source comment6696847257.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "6ceb428d1805d7aa1b68a6e4cb340200e8f5291d2a43e58a5f52f69586a4404f",
+            "id": "issue:25",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/25"
+          },
+          {
+            "author": "florinbrunner",
+            "hash": "348990a2228c126ad8c80ef8b6156afe2a9f4b7272fefe6a272385f984d9e492",
+            "id": 6696847257,
+            "updated_at": "2026-11-06T21:57:39Z",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/25#issuecomment-6696847257"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/25",
         "version": "1a6bf93dcbd6903e04bb49d67b7899bcf98f75eeab2f19199dcf19409b09eb0c"
-      },
-      "receipt": null
+      }
     },
     "29": {
       "epoch": 0,
@@ -3444,6 +3530,42 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "2adabd07-64b9-4528-b19c-5a24db992840": {
+      "fingerprint": "7d2012918676c1cb5ac47ac202adba804d8d62198b2a3073d296dff31e4953e5",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003896,
+            "disposition": "handled",
+            "issue": 25,
+            "note": "Recorded supplied handles AarnavSawant and clinder2 for T023. Unknown availability does not block agent work; enrollment/invitations remain the existing onboarding step. Source comment6696847257.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "6ceb428d1805d7aa1b68a6e4cb340200e8f5291d2a43e58a5f52f69586a4404f",
+                "id": "issue:25",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/25"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "348990a2228c126ad8c80ef8b6156afe2a9f4b7272fefe6a272385f984d9e492",
+                "id": 6696847257,
+                "updated_at": "2026-11-06T21:57:39Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/25#issuecomment-6696847257"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/25",
+            "version": "1a6bf93dcbd6903e04bb49d67b7899bcf98f75eeab2f19199dcf19409b09eb0c"
+          }
+        },
+        "op": "2adabd07-64b9-4528-b19c-5a24db992840",
+        "task": "_intake"
       }
     },
     "3923aae2-9f30-430e-914b-58fe4383de27": {
