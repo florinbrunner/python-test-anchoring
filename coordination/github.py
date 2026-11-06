@@ -1,5 +1,4 @@
 """GitHub REST transport using the caller's own gh authentication; never prints tokens."""
-import base64
 import email.utils
 import json
 import subprocess
@@ -12,8 +11,10 @@ class GitHub:
         self.repo = repo
         self.prefix = f"repos/{repo}"
 
-    def api(self, endpoint, method="GET", payload=None):
+    def api(self, endpoint, method="GET", payload=None, accept=None):
         args = ["gh", "api", "--method", method, "--include", endpoint]
+        if accept:
+            args += ["-H", "Accept: " + accept]
         if payload is not None:
             args += ["--input", "-"]
         p = subprocess.run(args, input=None if payload is None else json.dumps(payload),
@@ -33,8 +34,8 @@ class GitHub:
         return json.loads(body) if body.strip() else None, now
 
     def read_file(self, path, ref):
-        obj, now = self.api(f"{self.prefix}/contents/{path}?ref={ref}")
-        return json.loads(base64.b64decode(obj["content"])), now
+        # Raw JSON supports ledgers above the Contents API inline-base64 1MB limit.
+        return self.api(f"{self.prefix}/contents/{path}?ref={ref}", accept="application/vnd.github.raw+json")
 
     def read(self):
         ref, now = self.api(f"{self.prefix}/git/ref/heads/coordination")

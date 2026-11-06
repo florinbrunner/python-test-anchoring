@@ -6,8 +6,11 @@ import re
 import subprocess
 from pathlib import Path
 
-def api(endpoint):
-    return json.loads(subprocess.check_output(["gh", "api", endpoint], text=True))
+def api(endpoint, raw=False):
+    args = ["gh", "api", endpoint]
+    if raw:
+        args += ["-H", "Accept: application/vnd.github.raw+json"]
+    return json.loads(subprocess.check_output(args, text=True))
 
 def check(event, state, files, policy=None):
     pr = event["pull_request"]
@@ -50,9 +53,7 @@ def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     repo = os.environ["GITHUB_REPOSITORY"]
     ref = api(f"repos/{repo}/git/ref/heads/coordination")["object"]["sha"]
-    import base64
-    obj = api(f"repos/{repo}/contents/ledger.json?ref={ref}")
-    state = json.loads(base64.b64decode(obj["content"]))
+    state = api(f"repos/{repo}/contents/ledger.json?ref={ref}", raw=True)
     pr_number = event["number"]
     # Fetch current PR, not an obsolete webhook payload.
     expected_head = event["pull_request"]["head"]["sha"]

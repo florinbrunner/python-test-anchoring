@@ -206,3 +206,12 @@ class ReviewCapacityTests(unittest.TestCase):
         state["tasks"]["T000"].update(state="review",submission={"pr":7,"head":"a"*40})
         cmd={"action":"reopen","task":"T000","op":"review-reopen-0001","note":"Reassign stale review"}
         with self.assertRaisesRegex(Rejected,"Close"): transition(state,cmd,"alice",100,POLICY)
+
+class LedgerTransportSizeTests(unittest.TestCase):
+    def test_raw_json_avoids_inline_contents_size_ceiling(self):
+        remote = GitHub('x/y')
+        with patch.object(remote, 'api', return_value=({'events': []}, 123)) as api:
+            state, now = remote.read_file('ledger.json', 'a'*40)
+        self.assertEqual(state, {'events': []})
+        self.assertEqual(now, 123)
+        self.assertEqual(api.call_args.kwargs['accept'], 'application/vnd.github.raw+json')

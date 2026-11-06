@@ -21,6 +21,7 @@ the extended milestone. The exact Canvas timestamp still needs confirmation.
    [the agent contract](AGENTS.md). Codex uses AGENTS.md; Claude Code imports it
    through CLAUDE.md. Each person supplies their own credentials and subscriptions.
 3. Browse [GitHub Issues](https://github.com/florinbrunner/python-test-anchoring/issues).
+   Use the [ready queue](https://github.com/florinbrunner/python-test-anchoring/issues?q=is%3Aopen+label%3Astate%3Aready) or [owner inbox](https://github.com/florinbrunner/python-test-anchoring/issues?q=is%3Aopen+label%3Aowner-inbox).
    Claims always use the atomic ledger, not Issue assignment or labels.
 
 ```sh

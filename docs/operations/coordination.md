@@ -72,3 +72,8 @@ it still requires the same CI and independent human approval. Link the concrete 
 decision Issue. It cannot change research modules, generated results or research.json.
 Ephemeral workers never self-authorize this route. Normal research work always uses
 a leased task. This prevents circular enrollment/catalog-update dependencies.
+
+The ledger reader uses the raw JSON media type so accumulated events do not hit
+GitHub Contents API's inline-base641MB limit. Keep operation IDs/history intact;
+if the ledger approaches5MB, schedule reviewed archival/checkpoint work before
+scale grows further, preserving idempotency evidence. No automatic pruning occurs.
