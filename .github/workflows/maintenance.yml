@@ -27,3 +27,7 @@ jobs:
         run: python3 scripts/housekeeping.py --remote
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Reconcile issue intake hints without logging private comment text
+        run: python3 -m coordination.intake scan --sync-hints --summary
+        env:
+          GH_TOKEN: ${{ github.token }}

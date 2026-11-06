@@ -33,6 +33,8 @@ disposes of redundant work and keeps local storage below 10 GB where possible.
 - The lead monitors repeated mistakes, forgotten constraints, repeated completed
   work and unexplained lack of progress at each normal queue/review pass. Refresh
   degraded contexts; don't treat every compaction or long session as failure.
+- Monitor [Issue intake](docs/operations/issue-intake.md) during lead passes. Owner
+  replies are revisable evidence; reserve and acknowledge their exact revision.
 - Keep updates on the existing PR/Issue. No status chatter, repeated approvals,
   speculative abstractions, duplicate plans or elaborate handoffs. Restart context:
   task link, commit, last verified result, blocker, next step.

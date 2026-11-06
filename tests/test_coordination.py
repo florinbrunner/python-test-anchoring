@@ -549,3 +549,134 @@ class RecoveryBoundTests(LeadReviewFixture, unittest.TestCase):
         c["evidence"].update(task="ADMIN", author="alice")
         with self.assertRaisesRegex(Rejected, "implementation Session"):
             self.apply(c)
+
+
+class IntakeTests(unittest.TestCase):
+    def setUp(self):
+        from coordination.intake import snapshot
+
+        self.issue = {
+            "number": 24,
+            "title": "Owner question",
+            "body": "Choose a budget",
+            "state": "open",
+            "user": {"login": "alice"},
+            "comments": 0,
+            "labels": [],
+            "html_url": "https://github.com/x/y/issues/24",
+        }
+        self.evidence = snapshot(self.issue, [])["evidence"]
+        self.state = initial(catalog(1))
+        self.counter = 0
+
+    def command(self, action="intake-claim", **changes):
+        self.counter += 1
+        return {
+            "action": action,
+            "task": "_intake",
+            "issue": 24,
+            "version": self.evidence["version"],
+            "evidence": self.evidence,
+            "session": "intake-session0001",
+            "op": f"intake-operation-{self.counter:04}",
+            **changes,
+        }
+
+    def apply(self, command, actor="alice", now=100):
+        self.state, result = transition(self.state, command, actor, now, POLICY)
+        return result
+
+    def test_only_lead_and_one_consumer(self):
+        with self.assertRaises(Rejected):
+            self.apply(self.command(), actor="bob")
+        self.apply(self.command())
+        with self.assertRaises(Rejected):
+            self.apply(self.command(session="different-session1"))
+
+    def test_ack_revision_and_replay(self):
+        self.apply(self.command())
+        command = self.command(
+            "intake-ack", epoch=1, disposition="waiting", note="Waiting for the owner to specify the budget"
+        )
+        self.apply(command)
+        self.assertTrue(self.apply(command)["replayed"])
+        with self.assertRaises(Rejected):
+            self.apply(self.command())
+
+    def test_expired_and_reclaimed_session_fenced(self):
+        self.apply(self.command())
+        with self.assertRaises(Rejected):
+            self.apply(
+                self.command(
+                    "intake-ack", epoch=1, disposition="handled", note="Recorded answer in the existing task"
+                ),
+                now=1000,
+            )
+        self.apply(self.command(session="different-session1"), now=1000)
+        with self.assertRaises(Rejected):
+            self.apply(
+                self.command(
+                    "intake-ack", epoch=1, disposition="handled", note="Recorded answer in the existing task"
+                ),
+                now=1001,
+            )
+
+    def test_stale_observation_rejected(self):
+        with self.assertRaises(Rejected):
+            self.apply(self.command(version="f" * 64))
+
+    def test_edits_deletion_closed_issue_and_labels(self):
+        from coordination.intake import snapshot
+
+        original = self.evidence["version"]
+        self.issue["labels"] = [{"name": "intake:pending"}]
+        self.assertEqual(snapshot(self.issue, [])["evidence"]["version"], original)
+        self.issue["comments"] = 1
+        comment = {
+            "id": 4,
+            "user": {"login": "alice"},
+            "body": "Choose A",
+            "updated_at": "one",
+            "html_url": "https://github.com/x/y/issues/24#issuecomment-4",
+        }
+        first = snapshot(self.issue, [comment])["evidence"]["version"]
+        comment["body"] = "Choose B"
+        self.assertNotEqual(snapshot(self.issue, [comment])["evidence"]["version"], first)
+        self.issue["comments"] = 0
+        self.assertNotEqual(snapshot(self.issue, [])["evidence"]["version"], first)
+        self.issue["state"] = "closed"
+        self.assertNotEqual(snapshot(self.issue, [])["evidence"]["version"], original)
+        self.issue["comments"] = 1
+        with self.assertRaises(RuntimeError):
+            snapshot(self.issue, [])
+
+    def test_baseline_never_consumes_comment_or_overwrites_receipt(self):
+        self.apply(self.command("intake-baseline", evidence={"items": [self.evidence]}))
+        self.assertEqual(self.state["intake"]["24"]["receipt"]["disposition"], "baseline")
+        invalid = dict(self.evidence, sources=[{}, {}])
+        with self.assertRaises(Rejected):
+            self.apply(self.command("intake-baseline", evidence={"items": [invalid]}))
+
+
+class IntakeTransportTests(unittest.TestCase):
+    def test_replayed_claim_reports_current_replacement_not_historical_authority(self):
+        remote = MemoryRemote()
+        command = {
+            "action": "intake-claim",
+            "task": "_intake",
+            "issue": 24,
+            "version": "a" * 64,
+            "session": "intake-session0001",
+            "op": "intake-replay00001",
+            "evidence": {"issue": 24, "version": "a" * 64},
+        }
+        with patch("coordination.github.time.sleep"):
+            first = remote.transact(command)
+        self.assertEqual(first["current_intake"]["epoch"], 1)
+        remote.state["intake"]["24"]["epoch"] = 2
+        remote.state["intake"]["24"]["lease"]["session"] = "newer-session00001"
+        result = remote.transact(command)
+        self.assertTrue(result["replayed"])
+        self.assertEqual(result["intake"]["epoch"], 1)
+        self.assertEqual(result["current_intake"]["epoch"], 2)
+        self.assertEqual(result["server_time"], 100)
