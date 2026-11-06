@@ -7,6 +7,11 @@ Finish previous assignments before polling this project. Each member controls th
 one native app schedule; follow [kickoff rules](kickoff.md). Do not install a daemon,
 create duplicate monitors or assume a scheduler exists.
 
+Florin's own [lead loop](lead-loop.md) was activated after setup. It starts with two
+implementation workers and replenishes them after their prior PR/task is reconciled,
+with review/integration taking priority. A merged PR still requires ledger completion;
+an unmerged closure requires explicit task disposition before moving on.
+
 Use a fresh checkout of main for the queue client and an isolated worktree for code.
 Keep operation IDs and session IDs in `.agent-state/` or outside Git. Example:
 
