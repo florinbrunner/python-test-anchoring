@@ -4670,6 +4670,50 @@
         "op": "9a8084f4-de90-4004-8839-e583c85ef21c",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794004502,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "61b4c2a6-1110-4e2b-b934-c7ad1654ea08",
+          "base": "main",
+          "epoch": null,
+          "head": "9bdb5041dfeef826d00ec8ff22f8caa11655c5ef",
+          "merge_commit": "a8b73a25b48ebf6c19a8532b4a731f77df46d80b",
+          "merged": false,
+          "pr": 41,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "9bdb5041dfeef826d00ec8ff22f8caa11655c5ef",
+        "note": "Independent three-file review and contention simulation: measured capacity, aggregate isolation/reserve and rollback required; no current host changes or invented allocations. make check 76 tests and audit passed.",
+        "op": "11d9b4ef-dfe0-45e9-985b-d8165dc2f8ad",
+        "pr": 41,
+        "session": "58539522-a04d-49f2-8d86-75610bb44c9b",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "11d9b4ef-dfe0-45e9-985b-d8165dc2f8ad",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794004502,
+          "fix_rounds": 0,
+          "head": "9bdb5041dfeef826d00ec8ff22f8caa11655c5ef",
+          "note": "Independent three-file review and contention simulation: measured capacity, aggregate isolation/reserve and rollback required; no current host changes or invented allocations. make check 76 tests and audit passed.",
+          "pr": 41,
+          "recoveries": 0,
+          "session": "58539522-a04d-49f2-8d86-75610bb44c9b",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -5410,6 +5454,26 @@
         "state": "leased",
         "submission": null,
         "task": "T008"
+      }
+    },
+    "11d9b4ef-dfe0-45e9-985b-d8165dc2f8ad": {
+      "fingerprint": "061ac4e0237658a5f7df83a072cd8e3dedc0c789b54e76dde47f59b603bd9a2a",
+      "result": {
+        "action": "review",
+        "op": "11d9b4ef-dfe0-45e9-985b-d8165dc2f8ad",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794004502,
+          "fix_rounds": 0,
+          "head": "9bdb5041dfeef826d00ec8ff22f8caa11655c5ef",
+          "note": "Independent three-file review and contention simulation: measured capacity, aggregate isolation/reserve and rollback required; no current host changes or invented allocations. make check 76 tests and audit passed.",
+          "pr": 41,
+          "recoveries": 0,
+          "session": "58539522-a04d-49f2-8d86-75610bb44c9b",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "12f96d76-446f-41e5-b09c-22ce647e8fe2": {
@@ -6407,6 +6471,18 @@
       "pr": 39,
       "recoveries": 0,
       "session": "85d914ec-4047-454c-bebb-8fe6a866ac93",
+      "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "41": {
+      "actor": "florinbrunner",
+      "at": 1794004502,
+      "fix_rounds": 0,
+      "head": "9bdb5041dfeef826d00ec8ff22f8caa11655c5ef",
+      "note": "Independent three-file review and contention simulation: measured capacity, aggregate isolation/reserve and rollback required; no current host changes or invented allocations. make check 76 tests and audit passed.",
+      "pr": 41,
+      "recoveries": 0,
+      "session": "58539522-a04d-49f2-8d86-75610bb44c9b",
       "task": "ADMIN",
       "verdict": "accept"
     }
