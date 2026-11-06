@@ -4422,6 +4422,76 @@
         "op": "83d48af1-ba6b-475d-b89c-bdda542fa3d5",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794004329,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 28,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "c21f059f9937f529686bb4efc7cad05cfa68d615e2beb22ce26b885c6f107175",
+              "id": "issue:28",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ff840fbe2441ba78c07b2c5fa7ff592db0f2a695078dd72fb2b443bd5f059c92",
+              "id": 6697071380,
+              "updated_at": "2026-11-06T22:08:04Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28",
+          "version": "a4530845e7abb7050c217343daf993db1cd749d2f3c3f0e6a8fc57d70a34ece9"
+        },
+        "issue": 28,
+        "op": "37b07e4b-1642-4a53-9f20-1111e5ea64f8",
+        "session": "615416a7-b302-4a05-8b02-532697694903",
+        "task": "_intake",
+        "version": "a4530845e7abb7050c217343daf993db1cd749d2f3c3f0e6a8fc57d70a34ece9"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794005229,
+            "session": "615416a7-b302-4a05-8b02-532697694903",
+            "version": "a4530845e7abb7050c217343daf993db1cd749d2f3c3f0e6a8fc57d70a34ece9"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003939,
+            "disposition": "waiting",
+            "issue": 28,
+            "note": "Use agents for preparation and provisional cross-review while humans unavailable; flag only genuinely required human checkpoints in this Owner Inbox. Preserve actual two-human scientific signoff and honest attribution; prepare protocol amendment before deferring a preregistered checkpoint. Video after content readiness. Source comment6697071380.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "d273f9a1db2d1997ce560c408240f931da2381e394eb3540b58a91343e3dd54c",
+                "id": "issue:28",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ff840fbe2441ba78c07b2c5fa7ff592db0f2a695078dd72fb2b443bd5f059c92",
+                "id": 6697071380,
+                "updated_at": "2026-11-06T22:08:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28",
+            "version": "04a7458f9e085efc1d2c85c1e1647e05d7114797d18166b6c904252c79b9426d"
+          }
+        },
+        "op": "37b07e4b-1642-4a53-9f20-1111e5ea64f8",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -4874,8 +4944,13 @@
       }
     },
     "28": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794005229,
+        "session": "615416a7-b302-4a05-8b02-532697694903",
+        "version": "a4530845e7abb7050c217343daf993db1cd749d2f3c3f0e6a8fc57d70a34ece9"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794003939,
@@ -5339,6 +5414,47 @@
           }
         },
         "op": "2e0f3263-9b3e-4fb2-9db6-941811e67bc0",
+        "task": "_intake"
+      }
+    },
+    "37b07e4b-1642-4a53-9f20-1111e5ea64f8": {
+      "fingerprint": "2813190d7714ac9518466c8205d242a94d8c197166117ba272d2ef1c4e6e8b20",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794005229,
+            "session": "615416a7-b302-4a05-8b02-532697694903",
+            "version": "a4530845e7abb7050c217343daf993db1cd749d2f3c3f0e6a8fc57d70a34ece9"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003939,
+            "disposition": "waiting",
+            "issue": 28,
+            "note": "Use agents for preparation and provisional cross-review while humans unavailable; flag only genuinely required human checkpoints in this Owner Inbox. Preserve actual two-human scientific signoff and honest attribution; prepare protocol amendment before deferring a preregistered checkpoint. Video after content readiness. Source comment6697071380.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "d273f9a1db2d1997ce560c408240f931da2381e394eb3540b58a91343e3dd54c",
+                "id": "issue:28",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ff840fbe2441ba78c07b2c5fa7ff592db0f2a695078dd72fb2b443bd5f059c92",
+                "id": 6697071380,
+                "updated_at": "2026-11-06T22:08:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28",
+            "version": "04a7458f9e085efc1d2c85c1e1647e05d7114797d18166b6c904252c79b9426d"
+          }
+        },
+        "op": "37b07e4b-1642-4a53-9f20-1111e5ea64f8",
         "task": "_intake"
       }
     },
