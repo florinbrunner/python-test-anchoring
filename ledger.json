@@ -92,9 +92,50 @@
         },
         "task": "T008"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794000280,
+      "command": {
+        "action": "reopen",
+        "evidence": {
+          "author": "florinbrunner",
+          "base": "main",
+          "head": "33f61f752dbc38d802a65ad00b09987f122d889d",
+          "merge_commit": "0865c498b4c9e2d9fa6f11c2f58aa07dbdf3e7d3",
+          "merged": false,
+          "pr": 30,
+          "same_repository": true,
+          "state": "closed"
+        },
+        "note": "Setup smoke PR30 closed unmerged; no research work performed; return task to ready",
+        "op": "041eddd0-4d61-4865-b528-aeedd11a4305",
+        "task": "T008"
+      },
+      "result": {
+        "action": "reopen",
+        "epoch": 2,
+        "lease": null,
+        "op": "041eddd0-4d61-4865-b528-aeedd11a4305",
+        "state": "ready",
+        "submission": null,
+        "task": "T008"
+      }
     }
   ],
   "operations": {
+    "041eddd0-4d61-4865-b528-aeedd11a4305": {
+      "fingerprint": "0dd34a297bf94db6610f45e3d922dd7ce294bd4127e514b56a68a810c60a2a19",
+      "result": {
+        "action": "reopen",
+        "epoch": 2,
+        "lease": null,
+        "op": "041eddd0-4d61-4865-b528-aeedd11a4305",
+        "state": "ready",
+        "submission": null,
+        "task": "T008"
+      }
+    },
     "0dd8b79d-d153-458c-9fd1-9de6cc771051": {
       "fingerprint": "70c3c445afac19b062967bda8fcc73ce39e43007e877572795c0c64f57cf7189",
       "result": {
@@ -382,30 +423,20 @@
         "docs/research/licenses.md"
       ],
       "depends_on": [],
-      "epoch": 1,
+      "epoch": 2,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T008",
       "issue": 8,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794003693,
-        "progress": "Setup-only coordination smoke test; no literature research performed",
-        "session": "ceaf319d-ee26-455d-be97-1734bb8851ce",
-        "started_at": 1794000086
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P1",
       "resources": [
         "literature"
       ],
-      "state": "review",
-      "submission": {
-        "head": "33f61f752dbc38d802a65ad00b09987f122d889d",
-        "pr": 30,
-        "submitted_at": 1794000136
-      },
+      "state": "ready",
+      "submission": null,
       "title": "Verify related work and third-party licenses"
     },
     "T009": {
