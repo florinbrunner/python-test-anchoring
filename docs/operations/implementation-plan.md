@@ -28,10 +28,10 @@ quietly move unfinished requirements into the buffer.
 
 | Date (ET) | Required progress |
 |---|---|
-|Nov6–8|Milestone path and honest preliminary evidence; confirm exact extended deadline|
+|Nov6–8|Milestone path and honest preliminary evidence within Florin's stated extension|
 |Nov9–10|Reviewed development path, data/review feasibility and frozen protocol|
 |Nov11–14|Primary, all-feedback panel and planned replication; score as artifacts finish|
-|Nov15–16|Analysis, complete report draft, clean reproduction and video recording|
+|Nov15–16|Analysis, complete report and clean reproduction; video once other deliverables are finished|
 |Nov17–19|Resolve blocking findings; verify report, video, code and grader access; submission-ready package|
 |Nov20–26|Contingency only: recover remaining blockers; November26 is latest internal readiness|
 |Nov27–Dec2|Protected buffer; no speculative expansion; preserve verified artifacts|
@@ -40,8 +40,8 @@ quietly move unfinished requirements into the buffer.
 The lead reviews progress against the critical path each normal integration pass.
 If a target slips by a day, narrow implementation, parallelize independent work or
 invoke recovery immediately. Changing research commitments needs an explicit dated
-amendment; deadline pressure does not justify weaker evidence. Start report/video
-assembly now, filling verified results later. No extra status meeting or report.
+amendment; deadline pressure does not justify weaker evidence. Start the report outline now, filling verified results later. Record the video
+after the other deliverables are finished, as Florin requested. No extra status meeting or report.
 
 Critical bottlenecks are human domain review, safe test execution, GPU queue delays,
 protocol freeze and integration. The two-reviewer commitment for120 tasks requires

@@ -1,12 +1,13 @@
 # First 32 hours
 
-User-reported window on November6,2026; confirm exact Canvas timestamp in O001.
+Use Florin's stated one-week extension and approximately 32-hour window on
+November6,2026. No further proof or deadline verification is required.
 This plan is relative to team kickoff, not a claim that the deadline resets then.
 Recalculate remaining time on arrival. The supplied PDF's October29 date is stale.
 
 | Elapsed window | Work / exit evidence |
 |---|---|
-|0–2h|Enroll humans, confirm deadline/uploader, data reviewers, pilot budget and safe platform; T004 records go/no-go|
+|0–2h|Prepare enrollment, assign one uploader, identify required data reviews and verify safe platform; T004 records go/no-go|
 |2–6h|T001 one reviewed development task; T002/T005 trusted scorer fixtures; T003 manifest adapter; T007 outline|
 |6–12h|If access and budget allow, one genuine Llama development A/B task, preferably A–D; raw artifacts/settings recorded|
 |12–20h|Verified isolated execution, designated-defect adjudication, independent replay; label all pilot results descriptive|
