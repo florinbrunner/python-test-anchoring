@@ -3,8 +3,9 @@
 A worker is a bounded session belonging to one human. Distinct engineering reviewer
 sessions may use the same human GitHub account. Required two-human scientific
 validation still needs two different people.
-Finish previous assignments before polling this project. Do not install or start
-background loops as part of onboarding; each member controls their own runner.
+Finish previous assignments before polling this project. Each member controls their own runner. An explicit kickoff instruction may opt into
+one native app schedule; follow [kickoff rules](kickoff.md). Do not install a daemon,
+create duplicate monitors or assume a scheduler exists.
 
 Use a fresh checkout of main for the queue client and an isolated worktree for code.
 Keep operation IDs and session IDs in `.agent-state/` or outside Git. Example:

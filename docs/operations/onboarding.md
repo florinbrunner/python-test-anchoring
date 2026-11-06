@@ -1,20 +1,26 @@
 # Invitation and first work
 
-Setup stops before invitations. Florin owns the private repository. Florin supplied
-Aarnav's handle `AarnavSawant` and Christopher's handle `clinder2` in O002.
-Use those accounts for the later invitations with write access; availability is
-unknown and does not block independent agent work. Do not grant admin or share tokens. No public release or course-material
-redistribution is implied.
+Florin owns the private repository. Write invitations were sent to Aarnav's account
+`AarnavSawant` and Christopher's account `clinder2` on November 6. Both accounts are
+pre-registered as queue members; Florin remains the only maintainer/integrator.
+Pre-registration does not grant GitHub access or claim invitation acceptance.
+Availability is unknown and does not block independent agent work. No public release
+or course-material redistribution is implied.
 
-Before agent claims, Florin enables T023, claims it, and opens an enrollment PR
-adding both verified handles to `config/coordination.json` and updating CODEOWNERS.
-An invited teammate can review this PR without already being an enrolled worker.
-The lead uses a fresh reviewer session for the enrollment PR and merges on required CI.
-After merge, reconcile T023. Teammates then authenticate their own `gh` locally,
-clone, run `make check`, read AGENTS.md and test `status`. Fine-grained access needs
-this repository's contents and pull requests read/write, Issues read/write, and
-Actions read/write if rerunning failed jobs; no organization/admin permissions.
-Use each person's existing Codex/Claude subscription, with no assumed API credits.
+Use the [autonomous kickoff procedure](kickoff.md). After accepting their invitation
+and authenticating their own account, a teammate can claim eligible work immediately.
+T023 stays open for actual acceptance, first-login checks and reviewed path-ownership
+transfers; it is not a dependency of the research tasks. Florin remains the clear
+file custodian until accepted collaborators are assigned paths. Do not put pending
+invitees in CODEOWNERS before GitHub recognizes their write access.
+
+The lead uses the authorized ADMIN enrollment path to pre-register verified invitees
+without an acceptance deadlock. Later T023 work uses the ordinary claimed branch and
+PR path. Agent-reported initialization is evidence, not a human scientific signoff.
+Each teammate uses their own `gh` authentication, existing coding-app subscription
+and local development environment. No shared tokens or assumed paid API credits.
+The queue requires this repository's contents, pull requests and Issues read/write;
+Actions access is needed to rerun failed jobs. No organization/admin access is needed.
 
 Suggested opening work, after existing assignments are finished:
 

@@ -3,7 +3,9 @@
 Reply in ordinary prose to an Owner Inbox Issue, or open an Issue for new work.
 No command syntax is required. Florin's Codex lead handles intake before selecting
 more work. All non-PR Issues are monitored, including closed Issues; Owner Inbox
-items are prioritized. PR review conversations stay in the existing review lane.
+items are prioritized. PR review conversations stay in the existing review lane. The same lead heartbeat
+also checks submitted PRs in the remote task ledger, so workers do not depend on a
+separate notification to get review.
 
 ## Detection and ownership
 
@@ -91,3 +93,20 @@ Local scheduling requires the computer on and the app running; see the
 [official scheduled-task documentation](https://learn.chatgpt.com/docs/automations?surface=app).
 [GitHub Issue events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#issue_comment)
 provide persistent activity hints while local processing is unavailable.
+
+## Lead review during kickoff
+
+The existing 15-minute lead heartbeat also checks invitations/first-login evidence
+for T023 and the remote review queue. Read the current task, PR head, diff and CI;
+follow [review and integration](review-and-integration.md). Use a fresh review
+session for lead-authored work, consolidate blockers, patch only small in-scope
+issues after taking branch ownership, and merge only an accepted exact head with
+required CI and current submission authority. Complete the task and synchronize
+Issue views after merge. Pending human scientific validation remains a real gate.
+
+A pass handles a bounded batch and prioritizes finishing reviews over spawning.
+Never launch research workers, GPU jobs or untrusted generated code from this
+monitor. If a review needs more time, leave an owned next action in the existing
+PR and resume it before selecting another review; do not silently accept it.
+Invitation acceptance and onboarding are checked against GitHub and first-login
+evidence; never mark T023 complete solely because invitations were sent.
