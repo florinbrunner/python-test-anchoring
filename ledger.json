@@ -7937,6 +7937,62 @@
         "op": "1682bba0-eddf-47f0-90a3-8d55e85ced4e",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794005714,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 23,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "74bd0f4ed0542f78f45d712081a91565b69faf9bc5bf29d3e7acdee88ee451a3",
+              "id": "issue:23",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23",
+          "version": "37e83e1026fb9058d25c76ed0870b4d9db8d6f4bac3c26f96b017f13e9d40648"
+        },
+        "issue": 23,
+        "op": "7d29d507-b7de-4130-a04c-6f306886eec9",
+        "session": "a8b9eb27-9fbc-4bab-b736-1be28792e28e",
+        "task": "_intake",
+        "version": "37e83e1026fb9058d25c76ed0870b4d9db8d6f4bac3c26f96b017f13e9d40648"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 1,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794006614,
+            "session": "a8b9eb27-9fbc-4bab-b736-1be28792e28e",
+            "version": "37e83e1026fb9058d25c76ed0870b4d9db8d6f4bac3c26f96b017f13e9d40648"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003869,
+            "disposition": "baseline",
+            "issue": 23,
+            "note": "Existing setup issue; future comments remain pending",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "f30bd35e402865ec6d8f759aaefac05681a4633a9c6734dfdcb4f4fe87be2a66",
+                "id": "issue:23",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23",
+            "version": "44c03d69f17e434149bbc0f5d98682211a78003e2ba8ea1331395c30ccdabe4e"
+          }
+        },
+        "op": "7d29d507-b7de-4130-a04c-6f306886eec9",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -8256,8 +8312,13 @@
       }
     },
     "23": {
-      "epoch": 0,
-      "lease": null,
+      "epoch": 1,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794006614,
+        "session": "a8b9eb27-9fbc-4bab-b736-1be28792e28e",
+        "version": "37e83e1026fb9058d25c76ed0870b4d9db8d6f4bac3c26f96b017f13e9d40648"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794003869,
@@ -9742,6 +9803,40 @@
           }
         },
         "op": "7558be31-0cde-4d84-a1f8-ad6ead131dba",
+        "task": "_intake"
+      }
+    },
+    "7d29d507-b7de-4130-a04c-6f306886eec9": {
+      "fingerprint": "7de4e623e46778c6d3b194829e3e0f8347a10d4e0d463b2b187e30e6c3c88ce4",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 1,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794006614,
+            "session": "a8b9eb27-9fbc-4bab-b736-1be28792e28e",
+            "version": "37e83e1026fb9058d25c76ed0870b4d9db8d6f4bac3c26f96b017f13e9d40648"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003869,
+            "disposition": "baseline",
+            "issue": 23,
+            "note": "Existing setup issue; future comments remain pending",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "f30bd35e402865ec6d8f759aaefac05681a4633a9c6734dfdcb4f4fe87be2a66",
+                "id": "issue:23",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23",
+            "version": "44c03d69f17e434149bbc0f5d98682211a78003e2ba8ea1331395c30ccdabe4e"
+          }
+        },
+        "op": "7d29d507-b7de-4130-a04c-6f306886eec9",
         "task": "_intake"
       }
     },
