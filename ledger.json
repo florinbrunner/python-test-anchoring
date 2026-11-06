@@ -9433,6 +9433,60 @@
         "op": "47b9b8d8-e8c8-43a0-8c54-62193df819ba",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794009589,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 5,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "9c024ed94db2abf7b585c0450c3ee00487497597fe77ebbc52f523335c3c1ebe",
+              "id": "issue:5",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/5"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/5",
+          "version": "025d4f3247e48671af4f7e102cc46f9f68f80e5e6e3c3525099692f716d69f10"
+        },
+        "issue": 5,
+        "note": "T005 completion reconciled after exact-head accepted PR #50 merged with required CI; ledger done, Issue acceptance evidence updated, merged branch/worktree and transient receipts disposed. 100 tests and dependency audit passed; fixture software evidence only.",
+        "op": "14ba5d08-45af-48bf-b86a-8f0589f27421",
+        "session": "945045ff-90b7-48ed-a2b1-13f7c9a90b02",
+        "task": "_intake",
+        "version": "025d4f3247e48671af4f7e102cc46f9f68f80e5e6e3c3525099692f716d69f10"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794009589,
+            "disposition": "handled",
+            "issue": 5,
+            "note": "T005 completion reconciled after exact-head accepted PR #50 merged with required CI; ledger done, Issue acceptance evidence updated, merged branch/worktree and transient receipts disposed. 100 tests and dependency audit passed; fixture software evidence only.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "9c024ed94db2abf7b585c0450c3ee00487497597fe77ebbc52f523335c3c1ebe",
+                "id": "issue:5",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/5"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/5",
+            "version": "025d4f3247e48671af4f7e102cc46f9f68f80e5e6e3c3525099692f716d69f10"
+          }
+        },
+        "op": "14ba5d08-45af-48bf-b86a-8f0589f27421",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -10110,28 +10164,23 @@
     },
     "5": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794010481,
-        "session": "945045ff-90b7-48ed-a2b1-13f7c9a90b02",
-        "version": "025d4f3247e48671af4f7e102cc46f9f68f80e5e6e3c3525099692f716d69f10"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794005532,
+        "at": 1794009589,
         "disposition": "handled",
         "issue": 5,
-        "note": "Managed title/acceptance view updated to the reviewed catalog in PR #44/T024; no owner comments present, task scope/settings unchanged. Prior deadline and onboarding decisions reflected where applicable.",
+        "note": "T005 completion reconciled after exact-head accepted PR #50 merged with required CI; ledger done, Issue acceptance evidence updated, merged branch/worktree and transient receipts disposed. 100 tests and dependency audit passed; fixture software evidence only.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "45bb11c187f1d55e5846de0c1e49190e4f0cd8ae72aa12bb483765f66fda56cf",
+            "hash": "9c024ed94db2abf7b585c0450c3ee00487497597fe77ebbc52f523335c3c1ebe",
             "id": "issue:5",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/5"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/5",
-        "version": "0b56ab7c8cb9940e763842a9337fa81bf67c4c89ed761672680741aba644954a"
+        "version": "025d4f3247e48671af4f7e102cc46f9f68f80e5e6e3c3525099692f716d69f10"
       }
     },
     "53": {
@@ -10405,6 +10454,35 @@
         "action": "intake-baseline",
         "intake": null,
         "op": "13c1de4e-378a-482a-b774-9dbdcea89355",
+        "task": "_intake"
+      }
+    },
+    "14ba5d08-45af-48bf-b86a-8f0589f27421": {
+      "fingerprint": "88af30c99bce03fe3c6f9de570118649a7b519463b4e09c801f011cc4f6404fe",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794009589,
+            "disposition": "handled",
+            "issue": 5,
+            "note": "T005 completion reconciled after exact-head accepted PR #50 merged with required CI; ledger done, Issue acceptance evidence updated, merged branch/worktree and transient receipts disposed. 100 tests and dependency audit passed; fixture software evidence only.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "9c024ed94db2abf7b585c0450c3ee00487497597fe77ebbc52f523335c3c1ebe",
+                "id": "issue:5",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/5"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/5",
+            "version": "025d4f3247e48671af4f7e102cc46f9f68f80e5e6e3c3525099692f716d69f10"
+          }
+        },
+        "op": "14ba5d08-45af-48bf-b86a-8f0589f27421",
         "task": "_intake"
       }
     },
