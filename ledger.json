@@ -8452,6 +8452,62 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794006784,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 23,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "eadeeb084fa0d26140758b5eaab52deedab0bd88d21b37467abcb0964bfd4922",
+              "id": "issue:23",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23",
+          "version": "22fb81689a91d5cc656d1b70e330264dc633a4c6f378c9aa0d01afad03bc9efc"
+        },
+        "issue": 23,
+        "op": "e17be2a8-21e6-46be-9c27-67c37e45c865",
+        "session": "371f6401-0541-41ba-8ec8-6381370ec98a",
+        "task": "_intake",
+        "version": "22fb81689a91d5cc656d1b70e330264dc633a4c6f378c9aa0d01afad03bc9efc"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794007684,
+            "session": "371f6401-0541-41ba-8ec8-6381370ec98a",
+            "version": "22fb81689a91d5cc656d1b70e330264dc633a4c6f378c9aa0d01afad03bc9efc"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794005949,
+            "disposition": "waiting",
+            "issue": 23,
+            "note": "Florin explicitly requested invitations in chat. AarnavSawant and clinder2 received write invitations, verified pending. T023 enabled; lead owns remaining acceptance checks and reviewed enrollment. No research work started.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "8634884deed81b1b7cdefe675a35be74db7e65fd28795f9daaec39f03a2dc6b0",
+                "id": "issue:23",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23",
+            "version": "40460c98fa2c74183cfa3f3b95d523edeb2c18e179cdd1f3de7df5aa3a7d8521"
+          }
+        },
+        "op": "e17be2a8-21e6-46be-9c27-67c37e45c865",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -8771,8 +8827,13 @@
       }
     },
     "23": {
-      "epoch": 2,
-      "lease": null,
+      "epoch": 3,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794007684,
+        "session": "371f6401-0541-41ba-8ec8-6381370ec98a",
+        "version": "22fb81689a91d5cc656d1b70e330264dc633a4c6f378c9aa0d01afad03bc9efc"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794005949,
@@ -11255,6 +11316,40 @@
           }
         },
         "op": "d8be1666-9711-4d0e-885e-38858db6390b",
+        "task": "_intake"
+      }
+    },
+    "e17be2a8-21e6-46be-9c27-67c37e45c865": {
+      "fingerprint": "6bb82b0119c50d2e1276b22bf415d4bd79aeb1d3e8393eca3725ef91f3d2451a",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794007684,
+            "session": "371f6401-0541-41ba-8ec8-6381370ec98a",
+            "version": "22fb81689a91d5cc656d1b70e330264dc633a4c6f378c9aa0d01afad03bc9efc"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794005949,
+            "disposition": "waiting",
+            "issue": 23,
+            "note": "Florin explicitly requested invitations in chat. AarnavSawant and clinder2 received write invitations, verified pending. T023 enabled; lead owns remaining acceptance checks and reviewed enrollment. No research work started.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "8634884deed81b1b7cdefe675a35be74db7e65fd28795f9daaec39f03a2dc6b0",
+                "id": "issue:23",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23",
+            "version": "40460c98fa2c74183cfa3f3b95d523edeb2c18e179cdd1f3de7df5aa3a7d8521"
+          }
+        },
+        "op": "e17be2a8-21e6-46be-9c27-67c37e45c865",
         "task": "_intake"
       }
     },
