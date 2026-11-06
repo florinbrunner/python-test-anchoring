@@ -5594,6 +5594,50 @@
         "submission": null,
         "task": "T024"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794005153,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "79d11bf7-6054-46cd-aef9-163ae4f73994",
+          "base": "main",
+          "epoch": 1,
+          "head": "bc2ea9c5e5b83a1c8abcc7447df7ea750e8b5efa",
+          "merge_commit": "606a3975812ea7b6622a37ef4d6a2e12502731d3",
+          "merged": false,
+          "pr": 44,
+          "same_repository": true,
+          "state": "open",
+          "task": "T024"
+        },
+        "op": "8ff1b5f0-e1b5-466d-8be9-233056ab7995",
+        "pr": 44,
+        "session": "79d11bf7-6054-46cd-aef9-163ae4f73994",
+        "task": "T024"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794008525,
+          "progress": "claimed",
+          "session": "79d11bf7-6054-46cd-aef9-163ae4f73994",
+          "started_at": 1794004925
+        },
+        "op": "8ff1b5f0-e1b5-466d-8be9-233056ab7995",
+        "state": "review",
+        "submission": {
+          "head": "bc2ea9c5e5b83a1c8abcc7447df7ea750e8b5efa",
+          "pr": 44,
+          "submitted_at": 1794005153
+        },
+        "task": "T024"
+      }
     }
   ],
   "intake": {
@@ -6979,6 +7023,28 @@
         "task": "_intake"
       }
     },
+    "8ff1b5f0-e1b5-466d-8be9-233056ab7995": {
+      "fingerprint": "7c421d62b0b73760febd2125db98d7f7078462b4bb9641a6f2962e5b4d062dfc",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794008525,
+          "progress": "claimed",
+          "session": "79d11bf7-6054-46cd-aef9-163ae4f73994",
+          "started_at": 1794004925
+        },
+        "op": "8ff1b5f0-e1b5-466d-8be9-233056ab7995",
+        "state": "review",
+        "submission": {
+          "head": "bc2ea9c5e5b83a1c8abcc7447df7ea750e8b5efa",
+          "pr": 44,
+          "submitted_at": 1794005153
+        },
+        "task": "T024"
+      }
+    },
     "95c42987-1ab4-403f-a263-10e3df679b94": {
       "fingerprint": "d43517042e78955f467df696b76da3a3225afbb5e04e238ce0cdf0780e843def",
       "result": {
@@ -8267,8 +8333,12 @@
       "resources": [
         "documentation-proofreading"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "bc2ea9c5e5b83a1c8abcc7447df7ea750e8b5efa",
+        "pr": 44,
+        "submitted_at": 1794005153
+      },
       "title": "Audit and repair spacing in authored project prose"
     }
   }
