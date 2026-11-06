@@ -9170,6 +9170,31 @@
         },
         "task": "T005"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794009087,
+      "command": {
+        "action": "claim",
+        "op": "e959b755-1cb4-4e75-90f3-7447bf8e363c",
+        "session": "d8661c7a-cafc-452f-b73d-ca869b596d49",
+        "task": "T007"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794012687,
+          "progress": "claimed",
+          "session": "d8661c7a-cafc-452f-b73d-ca869b596d49",
+          "started_at": 1794009087
+        },
+        "op": "e959b755-1cb4-4e75-90f3-7447bf8e363c",
+        "state": "leased",
+        "submission": null,
+        "task": "T007"
+      }
     }
   ],
   "intake": {
@@ -12429,6 +12454,24 @@
         "task": "_review"
       }
     },
+    "e959b755-1cb4-4e75-90f3-7447bf8e363c": {
+      "fingerprint": "75af55d420f2e17918846074ffe5f01de8a7c7fc5a7cb47698d10380bd52c805",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794012687,
+          "progress": "claimed",
+          "session": "d8661c7a-cafc-452f-b73d-ca869b596d49",
+          "started_at": 1794009087
+        },
+        "op": "e959b755-1cb4-4e75-90f3-7447bf8e363c",
+        "state": "leased",
+        "submission": null,
+        "task": "T007"
+      }
+    },
     "f366377b-6a24-40a0-b416-943d0727d252": {
       "fingerprint": "28edad3943f396b68a2bcbaafbeb546fd9650f071a4dde3a56a78933a44a368a",
       "result": {
@@ -13036,19 +13079,25 @@
         "records/submissions/**"
       ],
       "depends_on": [],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T007",
       "issue": 7,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794012687,
+        "progress": "claimed",
+        "session": "d8661c7a-cafc-452f-b73d-ca869b596d49",
+        "started_at": 1794009087
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "milestone-document"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare one-page milestone and single-submitter handoff"
     },
