@@ -4808,6 +4808,50 @@
         "op": "3d9a0dfc-51c5-433d-9ae6-a796d5285821",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794004775,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "40dd5339-fced-4fcf-90c6-58f295b9377c",
+          "base": "main",
+          "epoch": null,
+          "head": "4af6f1f6bb68a1efac9fc7ef01ff519600b842cf",
+          "merge_commit": "706e874415d5c2653e138f2a03d7bb2b43f1eb36",
+          "merged": false,
+          "pr": 43,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "4af6f1f6bb68a1efac9fc7ef01ff519600b842cf",
+        "note": "Independent review: only scoped T024 added; existing tasks and ADMIN permissions unchanged; scientific values and sources explicitly protected. make check and audit passed.",
+        "op": "0192a380-a2db-492f-a6f5-e7d71e9ec6cd",
+        "pr": 43,
+        "session": "a4954fa2-e54d-42e6-9175-f80214d786a3",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "0192a380-a2db-492f-a6f5-e7d71e9ec6cd",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794004775,
+          "fix_rounds": 0,
+          "head": "4af6f1f6bb68a1efac9fc7ef01ff519600b842cf",
+          "note": "Independent review: only scoped T024 added; existing tasks and ADMIN permissions unchanged; scientific values and sources explicitly protected. make check and audit passed.",
+          "pr": 43,
+          "recoveries": 0,
+          "session": "a4954fa2-e54d-42e6-9175-f80214d786a3",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -5541,6 +5585,26 @@
     }
   },
   "operations": {
+    "0192a380-a2db-492f-a6f5-e7d71e9ec6cd": {
+      "fingerprint": "89fa070d391b9144e1015f5d2151a0066f319c5fff0fd8690e47dab32dc1ec07",
+      "result": {
+        "action": "review",
+        "op": "0192a380-a2db-492f-a6f5-e7d71e9ec6cd",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794004775,
+          "fix_rounds": 0,
+          "head": "4af6f1f6bb68a1efac9fc7ef01ff519600b842cf",
+          "note": "Independent review: only scoped T024 added; existing tasks and ADMIN permissions unchanged; scientific values and sources explicitly protected. make check and audit passed.",
+          "pr": 43,
+          "recoveries": 0,
+          "session": "a4954fa2-e54d-42e6-9175-f80214d786a3",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "041eddd0-4d61-4865-b528-aeedd11a4305": {
       "fingerprint": "0dd34a297bf94db6610f45e3d922dd7ce294bd4127e514b56a68a810c60a2a19",
       "result": {
@@ -6645,6 +6709,18 @@
       "pr": 41,
       "recoveries": 0,
       "session": "58539522-a04d-49f2-8d86-75610bb44c9b",
+      "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "43": {
+      "actor": "florinbrunner",
+      "at": 1794004775,
+      "fix_rounds": 0,
+      "head": "4af6f1f6bb68a1efac9fc7ef01ff519600b842cf",
+      "note": "Independent review: only scoped T024 added; existing tasks and ADMIN permissions unchanged; scientific values and sources explicitly protected. make check and audit passed.",
+      "pr": 43,
+      "recoveries": 0,
+      "session": "a4954fa2-e54d-42e6-9175-f80214d786a3",
       "task": "ADMIN",
       "verdict": "accept"
     }
