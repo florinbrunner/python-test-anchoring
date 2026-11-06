@@ -87,6 +87,10 @@ def transition(original, command, actor, now, policy):
                 continue
             current = state["tasks"][task_id]
             fields = [k for k in item if k not in {"state", "epoch", "lease", "submission", "gate"}]
+            # Refresh a still-pending gate's description, never its approval state.
+            # An enabled gate stays enabled; removing a gate still needs enable.
+            if current.get("gate") and item.get("gate"):
+                fields.append("gate")
             changed = any(current.get(k) != item[k] for k in fields)
             if changed:
                 require(current["state"] == "ready" and current["epoch"] == 0,
