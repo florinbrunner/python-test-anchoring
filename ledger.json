@@ -4146,6 +4146,76 @@
         "op": "8a2addee-773b-45da-a513-405d05ca785a",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794004299,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 26,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "db5b928f86b86150bcbd2439f2b04886f8faee5da119d2a61d67cd5de0a4448d",
+              "id": "issue:26",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/26"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "90cea8ae99adb94344bf97688e5da909238389c3c84bd9d8aa7a258fb6c3eaac",
+              "id": 6696926353,
+              "updated_at": "2026-11-06T21:59:25Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/26#issuecomment-6696926353"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/26",
+          "version": "79cba99f0b14a0a0f7f203d845f23f801c1c71f1958844d898022aa80a60b8ec"
+        },
+        "issue": 26,
+        "op": "97ceb030-8813-4310-ae2d-b2b9051f73cb",
+        "session": "ba7bdd23-7492-4644-b4f6-5f09f723603c",
+        "task": "_intake",
+        "version": "79cba99f0b14a0a0f7f203d845f23f801c1c71f1958844d898022aa80a60b8ec"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794005199,
+            "session": "ba7bdd23-7492-4644-b4f6-5f09f723603c",
+            "version": "79cba99f0b14a0a0f7f203d845f23f801c1c71f1958844d898022aa80a60b8ec"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003911,
+            "disposition": "handled",
+            "issue": 26,
+            "note": "Recorded approval for the recommended small first development pilot. Lead operational cap:1 GPU-hour, oneGPU, Florin-authorized Codex operator; T002/T004 safety/runtime prerequisites and manifest still apply. No launch or paid API authorized by intake itself. Source comment6696926353.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "53cafa936b14f2f00f7704fb4e27e9475070dd745ff80abbae813ca8bb0f81b9",
+                "id": "issue:26",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/26"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "90cea8ae99adb94344bf97688e5da909238389c3c84bd9d8aa7a258fb6c3eaac",
+                "id": 6696926353,
+                "updated_at": "2026-11-06T21:59:25Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/26#issuecomment-6696926353"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/26",
+            "version": "1014bd0ad6ad61d2c23bd9049e2f794cb2a4326021df7964a24b55fe45608bdb"
+          }
+        },
+        "op": "97ceb030-8813-4310-ae2d-b2b9051f73cb",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -4542,8 +4612,13 @@
       }
     },
     "26": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794005199,
+        "session": "ba7bdd23-7492-4644-b4f6-5f09f723603c",
+        "version": "79cba99f0b14a0a0f7f203d845f23f801c1c71f1958844d898022aa80a60b8ec"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794003911,
@@ -5287,6 +5362,47 @@
           }
         },
         "op": "95c42987-1ab4-403f-a263-10e3df679b94",
+        "task": "_intake"
+      }
+    },
+    "97ceb030-8813-4310-ae2d-b2b9051f73cb": {
+      "fingerprint": "03aad9c1f0ce6a2189f2dd0cc82b5b00669ede210525c90c66b691512dfdf711",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794005199,
+            "session": "ba7bdd23-7492-4644-b4f6-5f09f723603c",
+            "version": "79cba99f0b14a0a0f7f203d845f23f801c1c71f1958844d898022aa80a60b8ec"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003911,
+            "disposition": "handled",
+            "issue": 26,
+            "note": "Recorded approval for the recommended small first development pilot. Lead operational cap:1 GPU-hour, oneGPU, Florin-authorized Codex operator; T002/T004 safety/runtime prerequisites and manifest still apply. No launch or paid API authorized by intake itself. Source comment6696926353.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "53cafa936b14f2f00f7704fb4e27e9475070dd745ff80abbae813ca8bb0f81b9",
+                "id": "issue:26",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/26"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "90cea8ae99adb94344bf97688e5da909238389c3c84bd9d8aa7a258fb6c3eaac",
+                "id": 6696926353,
+                "updated_at": "2026-11-06T21:59:25Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/26#issuecomment-6696926353"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/26",
+            "version": "1014bd0ad6ad61d2c23bd9049e2f794cb2a4326021df7964a24b55fe45608bdb"
+          }
+        },
+        "op": "97ceb030-8813-4310-ae2d-b2b9051f73cb",
         "task": "_intake"
       }
     },
