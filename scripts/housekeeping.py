@@ -219,9 +219,23 @@ def local_report(
             for child in cache.iterdir():
                 if child.name not in {"mypy", "ruff", "pip-audit"}:
                     findings.append(f"Unknown cache content preserved for disposition: {child}")
-    untracked = git("ls-files", "--others", "--exclude-standard").splitlines()
-    if untracked:
-        findings.append("Untracked files need an owning task/disposition: " + ", ".join(untracked))
+        untracked = git("ls-files", "--others", "--exclude-standard", cwd=path).splitlines()
+        if untracked:
+            findings.append(
+                f"Untracked files need an owning task/disposition in {path}: " + ", ".join(untracked)
+            )
+        container = path / ".worktrees"
+        if container.is_symlink():
+            findings.append(f"Symlinked worktree container needs explicit storage ownership: {container}")
+        elif container.exists():
+            for child in container.iterdir():
+                registered = any(
+                    Path(t["worktree"]).absolute().is_relative_to(child.absolute()) for t in trees
+                )
+                if child.is_symlink() or not registered:
+                    findings.append(
+                        f"Unregistered worktree-container content preserved for disposition: {child}"
+                    )
     return {
         "disk_bytes": used,
         "roots": [str(p) for p in roots],
