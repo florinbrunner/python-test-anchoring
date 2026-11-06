@@ -4,15 +4,15 @@ bootstrap:
 	python3.12 -m venv .venv
 	.venv/bin/python -m pip install --require-hashes --no-cache-dir -r requirements/dev.txt
 check:
-	$(PYTHON) scripts/quality.py check
-	$(PYTHON) -m unittest discover -s tests -v
+	"$(PYTHON)" scripts/quality.py check
+	"$(PYTHON)" -m unittest discover -s tests -v
 format:
-	$(PYTHON) scripts/quality.py format
+	"$(PYTHON)" scripts/quality.py format
 audit:
-	$(PYTHON) scripts/quality.py audit
+	"$(PYTHON)" scripts/quality.py audit
 test:
-	$(PYTHON) -m unittest discover -s tests -v
+	"$(PYTHON)" -m unittest discover -s tests -v
 queue:
 	python3 -m coordination.cli status
 housekeeping:
-	$(PYTHON) scripts/housekeeping.py
+	"$(PYTHON)" scripts/housekeeping.py

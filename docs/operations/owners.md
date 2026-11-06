@@ -37,3 +37,8 @@ User update November 6: two author-fix rounds then fresh-context recovery; small
 fixes handled by the lead, major changes returned. Monitor actual degradation at
 normal review passes. Complete all artifacts by November 19, latest recovery target
 November 26. Keep one task/PR record rather than duplicating process logs.
+
+Reply directly to an Owner Inbox Issue in ordinary prose. The lead
+[intake monitor](issue-intake.md) checks new and edited comments, including closed
+Issues, every 15 minutes while the local Codex scheduler is available. Intake
+receipts live in the remote ledger; no acknowledgement comment is required.

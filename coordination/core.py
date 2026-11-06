@@ -97,6 +97,80 @@ def transition(
     state = copy.deepcopy(original)
     key, action = command["task"], command["action"]
     owner = actor in policy["maintainers"]
+    if action.startswith("intake-"):
+        require(owner, "Only the lead integration principal processes intake")
+        records = state.setdefault("intake", {})
+        if action == "intake-baseline":
+            for observed in command.get("evidence", {}).get("items", []):
+                require(len(observed["sources"]) == 1, "Baseline cannot acknowledge comments")
+                number = str(observed["issue"])
+                if number not in records:
+                    records[number] = {
+                        "epoch": 0,
+                        "lease": None,
+                        "receipt": dict(
+                            observed,
+                            at=now,
+                            actor=actor,
+                            disposition="baseline",
+                            note="Existing setup issue; future comments remain pending",
+                        ),
+                    }
+        else:
+            observed = command.get("evidence", {})
+            require(observed.get("issue") == command.get("issue"), "Issue mismatch")
+            require(observed.get("version") == command.get("version"), "Issue changed; read current content")
+            require(bool(re.fullmatch(r"[a-f0-9]{64}", command.get("version", ""))), "Invalid intake version")
+            session = command.get("session", "")
+            require(bool(re.fullmatch(r"[A-Za-z0-9-]{16,80}", session)), "Use an intake session UUID")
+            row = records.setdefault(str(command["issue"]), {"epoch": 0, "lease": None, "receipt": None})
+            lease = row.get("lease") or {}
+            if action == "intake-claim":
+                require(
+                    (row.get("receipt") or {}).get("version") != command["version"],
+                    "Revision already processed",
+                )
+                require(not lease or lease["expires_at"] <= now, "Intake already reserved")
+                row["epoch"] += 1
+                row["lease"] = {
+                    "actor": actor,
+                    "session": session,
+                    "version": command["version"],
+                    "expires_at": now + 900,
+                }
+            elif action == "intake-ack":
+                require(
+                    lease.get("actor") == actor
+                    and lease.get("session") == session
+                    and row["epoch"] == command.get("epoch"),
+                    "Stale intake owner or epoch",
+                )
+                require(
+                    lease.get("expires_at", 0) > now and lease.get("version") == command["version"],
+                    "Intake lease expired or revision changed",
+                )
+                require(
+                    command.get("disposition") in {"handled", "waiting", "ignored"},
+                    "Unknown intake disposition",
+                )
+                require(len(command.get("note", "").strip()) >= 10, "Record outcome and next action")
+                row["receipt"] = dict(
+                    observed, at=now, actor=actor, disposition=command["disposition"], note=command["note"]
+                )
+                row["lease"] = None
+            else:
+                raise Rejected("Unknown intake action")
+        result = {
+            "task": key,
+            "action": action,
+            "op": op,
+            "intake": copy.deepcopy(records.get(str(command.get("issue")))),
+        }
+        state["events"].append(
+            {"at": now, "actor": actor, "command": copy.deepcopy(command), "result": copy.deepcopy(result)}
+        )
+        state["operations"][op] = {"fingerprint": fingerprint, "result": copy.deepcopy(result)}
+        return state, result
     if action == "sync-catalog":
         require(owner, "Only maintainers synchronize the reviewed catalog")
         specs = command.get("evidence", {}).get("catalog", [])

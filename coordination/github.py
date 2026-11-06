@@ -102,13 +102,23 @@ class GitHub:
             updated, result = transition(state, command, actor["login"], now, policy)
             if result.get("replayed"):
                 # A historical success is not fresh authority. Caller must check current lease.
-                return dict(result, ledger_head=head, current_task=state["tasks"].get(command["task"]))
+                return dict(
+                    result,
+                    ledger_head=head,
+                    server_time=now,
+                    current_task=state["tasks"].get(command["task"]),
+                    current_intake=state.get("intake", {}).get(str(command.get("issue"))),
+                )
             valid_before = now + 120
             if (
                 command["action"] in {"renew", "release", "submit"}
                 and state["tasks"][command["task"]]["state"] == "leased"
             ):
                 valid_before = min(valid_before, state["tasks"][command["task"]]["lease"]["expires_at"])
+            if command["action"] == "intake-ack":
+                valid_before = min(
+                    valid_before, state["intake"][str(command["issue"])]["lease"]["expires_at"]
+                )
             try:
                 new_head = self.commit(
                     head, updated, f"{command['action']} {command['task']} ({command['op']})", valid_before
@@ -120,6 +130,7 @@ class GitHub:
                     committed_head=new_head,
                     server_time=verified_now,
                     current_task=verified["tasks"].get(command["task"]),
+                    current_intake=verified.get("intake", {}).get(str(command.get("issue"))),
                 )
             except (RuntimeError, subprocess.TimeoutExpired) as exc:
                 # Even a lost response may mean success. Re-read and recompute with the SAME op.
