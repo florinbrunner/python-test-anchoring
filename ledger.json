@@ -7003,6 +7003,60 @@
         "op": "af7d435f-d435-4fa1-9460-8840985ec6cb",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794005579,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 9,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
+              "id": "issue:9",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+          "version": "b5d5b8a8bf5791d8d4c8a3e608719207ddbc41fc32870688a5853691eb754bdc"
+        },
+        "issue": 9,
+        "note": "Managed title/acceptance view updated to the reviewed catalog in PR #44/T024; no owner comments present, task scope/settings unchanged. Prior deadline and onboarding decisions reflected where applicable.",
+        "op": "f6ae7583-bd22-478c-978d-19d7646f5f81",
+        "session": "1da8ba54-7787-4e45-9f26-1e44b9c32182",
+        "task": "_intake",
+        "version": "b5d5b8a8bf5791d8d4c8a3e608719207ddbc41fc32870688a5853691eb754bdc"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794005579,
+            "disposition": "handled",
+            "issue": 9,
+            "note": "Managed title/acceptance view updated to the reviewed catalog in PR #44/T024; no owner comments present, task scope/settings unchanged. Prior deadline and onboarding decisions reflected where applicable.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
+                "id": "issue:9",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+            "version": "b5d5b8a8bf5791d8d4c8a3e608719207ddbc41fc32870688a5853691eb754bdc"
+          }
+        },
+        "op": "f6ae7583-bd22-478c-978d-19d7646f5f81",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -7715,28 +7769,23 @@
     },
     "9": {
       "epoch": 1,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794006472,
-        "session": "1da8ba54-7787-4e45-9f26-1e44b9c32182",
-        "version": "b5d5b8a8bf5791d8d4c8a3e608719207ddbc41fc32870688a5853691eb754bdc"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794003869,
-        "disposition": "baseline",
+        "at": 1794005579,
+        "disposition": "handled",
         "issue": 9,
-        "note": "Existing setup issue; future comments remain pending",
+        "note": "Managed title/acceptance view updated to the reviewed catalog in PR #44/T024; no owner comments present, task scope/settings unchanged. Prior deadline and onboarding decisions reflected where applicable.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "9f73eaae6f1b0095ebbaeac9029cf747dd057c171ddf286a8492db28a7ac54e5",
+            "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
             "id": "issue:9",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
-        "version": "1f4c441f17097d91dc91031eb01949f6958bbf53415b414d5a99010765c64718"
+        "version": "b5d5b8a8bf5791d8d4c8a3e608719207ddbc41fc32870688a5853691eb754bdc"
       }
     }
   },
@@ -9238,6 +9287,35 @@
           "receipt": null
         },
         "op": "f4e9eefb-751b-48bb-9f77-e3bd76360955",
+        "task": "_intake"
+      }
+    },
+    "f6ae7583-bd22-478c-978d-19d7646f5f81": {
+      "fingerprint": "deb66d459074b016ae31a9e96e4f5e57f702e0bf8aef056921d8e8e5c54aeb48",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794005579,
+            "disposition": "handled",
+            "issue": 9,
+            "note": "Managed title/acceptance view updated to the reviewed catalog in PR #44/T024; no owner comments present, task scope/settings unchanged. Prior deadline and onboarding decisions reflected where applicable.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
+                "id": "issue:9",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+            "version": "b5d5b8a8bf5791d8d4c8a3e608719207ddbc41fc32870688a5853691eb754bdc"
+          }
+        },
+        "op": "f6ae7583-bd22-478c-978d-19d7646f5f81",
         "task": "_intake"
       }
     },
