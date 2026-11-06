@@ -3870,6 +3870,76 @@
         "task": "_catalog",
         "task_count": 23
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794004269,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 24,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "e909dc64c62e28b1ae394e1c2a300801f718877a7bce3866caf0b593900a314a",
+              "id": "issue:24",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ce5493807ac13152439b7530892ae9f4b3494ab3329c6aac65fce1b85af4da53",
+              "id": 6696660350,
+              "updated_at": "2026-11-06T21:49:40Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24#issuecomment-6696660350"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24",
+          "version": "25aa3a98562bc5467911c1fed04d7e1c0942d3b4303d5645faa82b0eb5afaea7"
+        },
+        "issue": 24,
+        "op": "c38a43b0-e3d2-47d1-b31f-3e11bd0eeed5",
+        "session": "aea7ca54-def4-4fe1-9621-9ec68bd0484c",
+        "task": "_intake",
+        "version": "25aa3a98562bc5467911c1fed04d7e1c0942d3b4303d5645faa82b0eb5afaea7"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794005169,
+            "session": "aea7ca54-def4-4fe1-9621-9ec68bd0484c",
+            "version": "25aa3a98562bc5467911c1fed04d7e1c0942d3b4303d5645faa82b0eb5afaea7"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003883,
+            "disposition": "handled",
+            "issue": 24,
+            "note": "Accepted Florin's stated one-week extension and approximate remaining milestone window without requesting receipts. Close the redundant verification request; submission coordination remains T007/T022. Source comment6696660350.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "88ada0e0e4b24175183ac111fdabe67713de5f088f66015dc05b47df1efd7e84",
+                "id": "issue:24",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ce5493807ac13152439b7530892ae9f4b3494ab3329c6aac65fce1b85af4da53",
+                "id": 6696660350,
+                "updated_at": "2026-11-06T21:49:40Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24#issuecomment-6696660350"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24",
+            "version": "1e7a252e3f1e80118bfb97afcdd783758e6cbbcf47dbb504eede06afbb0518e5"
+          }
+        },
+        "op": "c38a43b0-e3d2-47d1-b31f-3e11bd0eeed5",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -4210,8 +4280,13 @@
       }
     },
     "24": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794005169,
+        "session": "aea7ca54-def4-4fe1-9621-9ec68bd0484c",
+        "version": "25aa3a98562bc5467911c1fed04d7e1c0942d3b4303d5645faa82b0eb5afaea7"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794003883,
@@ -4970,6 +5045,47 @@
           "receipt": null
         },
         "op": "b195dae7-e159-4748-9189-0e057bc3d329",
+        "task": "_intake"
+      }
+    },
+    "c38a43b0-e3d2-47d1-b31f-3e11bd0eeed5": {
+      "fingerprint": "4ad574c9098f8433630ef158daa409b44de423e73ba99386a26024f37327d2b2",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794005169,
+            "session": "aea7ca54-def4-4fe1-9621-9ec68bd0484c",
+            "version": "25aa3a98562bc5467911c1fed04d7e1c0942d3b4303d5645faa82b0eb5afaea7"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003883,
+            "disposition": "handled",
+            "issue": 24,
+            "note": "Accepted Florin's stated one-week extension and approximate remaining milestone window without requesting receipts. Close the redundant verification request; submission coordination remains T007/T022. Source comment6696660350.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "88ada0e0e4b24175183ac111fdabe67713de5f088f66015dc05b47df1efd7e84",
+                "id": "issue:24",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ce5493807ac13152439b7530892ae9f4b3494ab3329c6aac65fce1b85af4da53",
+                "id": 6696660350,
+                "updated_at": "2026-11-06T21:49:40Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24#issuecomment-6696660350"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24",
+            "version": "1e7a252e3f1e80118bfb97afcdd783758e6cbbcf47dbb504eede06afbb0518e5"
+          }
+        },
+        "op": "c38a43b0-e3d2-47d1-b31f-3e11bd0eeed5",
         "task": "_intake"
       }
     },
