@@ -81,7 +81,9 @@ Read the current contract from a clean main checkout without switching or overwr
 someone else's work. Scan and prioritize Owner Inbox replies. Reserve before handling
 an item; record the interpretation and concrete next action, then acknowledge it.
 Update existing decisions/tasks as appropriate; propose new scope through the ordinary
-queue path. Do not opportunistically start research work as part of intake.
+queue path. Intake alone does not authorize research work. Florin's subsequent
+[implementation authorization](lead-loop.md) permits the same coordinator to dispatch
+eligible workers after intake and review, under the separate task-claim rules.
 
 Stay quiet when unchanged or when an update needs no action. Notify Florin only for
 a meaningful new decision/request, a completed intake action, a blocking failure or
@@ -105,8 +107,9 @@ required CI and current submission authority. Complete the task and synchronize
 Issue views after merge. Pending human scientific validation remains a real gate.
 
 A pass handles a bounded batch and prioritizes finishing reviews over spawning.
-Never launch research workers, GPU jobs or untrusted generated code from this
-monitor. If a review needs more time, leave an owned next action in the existing
+The [authorized lead loop](lead-loop.md) may dispatch bounded implementation workers
+after prioritizing review; it does not grant GPU or untrusted-execution permission.
+If a review needs more time, leave an owned next action in the existing
 PR and resume it before selecting another review; do not silently accept it.
 Invitation acceptance and onboarding are checked against GitHub and first-login
 evidence; never mark T023 complete solely because invitations were sent.

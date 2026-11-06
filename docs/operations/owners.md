@@ -12,6 +12,10 @@ PRs do not wait for a separate human approval. These lanes follow the proposal. 
 The owners need not run resident agents. Ephemeral
 workers handle narrow assignments; agent review never substitutes for the two humans required for dataset/defect validation.
 
+Florin [authorized implementation after setup](https://github.com/florinbrunner/python-test-anchoring/issues/47)
+on November 6. His [lead loop](lead-loop.md) starts with two implementation workers;
+review/integration has priority and existing compute/scientific gates remain.
+
 Resolved in this setup: private `florinbrunner/python-test-anchoring`; all feedback
 prioritized including multiple buggy context; starting from scratch; milestone
 extended with about 32 hours remaining; PACE access exists and was checked; Qwen
