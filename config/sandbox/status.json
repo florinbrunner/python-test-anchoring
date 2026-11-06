@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "execution_enabled": false,
+  "verified_backend": null,
+  "observed_on": "2026-11-06",
+  "evidence_type": "read-only runtime metadata; no isolation acceptance run",
+  "observations": {
+    "docker_context": "desktop-linux",
+    "docker_server": "27.5.1",
+    "operating_system": "Docker Desktop",
+    "security_options": [
+      "name=seccomp,profile=unconfined",
+      "name=cgroupns"
+    ],
+    "cached_base_image": "python:3.12-slim",
+    "cached_base_python": "3.12.15",
+    "docker_desktop": "4.38.0 (181591)",
+    "runc": "1.1.12",
+    "kernel": "6.12.5-linuxkit"
+  },
+  "blockers": [
+    "Observed Docker Desktop predates CVE-2025-9074 fix; runc predates CVE-2025-52881 fixes",
+    "No independently verified disposable execution boundary",
+    "No registered pinned sandbox dependency lock or approved runtime image",
+    "No live adversarial collection, resource, cleanup or state-leakage evidence"
+  ],
+  "proposed_limits": {
+    "wall_seconds_including_collection": 10,
+    "max_collected_cases": 10,
+    "input_bytes_per_file": 131072,
+    "memory_bytes": 268435456,
+    "processes": 32,
+    "writable_disk_bytes": 16777216,
+    "combined_output_bytes": 65536,
+    "cpu_cores": 1
+  }
+}

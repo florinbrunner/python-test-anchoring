@@ -1,0 +1,120 @@
+# Execution boundary and current no-go
+
+T002 is **incomplete**. The implementation prepares exact input bytes, validates
+execution records and reads runtime metadata. It does not collect or execute
+Python suites. `execute()` always returns `infrastructure_error` with reason
+`unverified_boundary`; no configuration or environment flag enables execution.
+No generated suite or adversarial program has run on this Mac or in CI.
+
+## Observed runtime on November 6, 2026
+
+Read-only `docker version`, `docker info`, context inspection and image metadata
+identified Docker Desktop 4.38.0 (181591), Engine 27.5.1, runc 1.1.12 and kernel
+6.12.5-linuxkit. The explicit local `desktop-linux` context uses a Unix socket.
+The daemon reports `name=seccomp,profile=unconfined` and `name=cgroupns`.
+A cached `python:3.12-slim` image reports Python 3.12.15. Its presence does not
+establish a pinned, audited sandbox environment or a usable isolation boundary.
+The dated compact snapshot is in [status.json](../../config/sandbox/status.json).
+
+Docker's [CVE-2025-9074 advisory](https://docs.docker.com/security/security-announcements/#docker-desktop-4443-security-update-cve-2025-9074)
+reports that affected containers could reach the Engine without a socket mount;
+Docker Desktop 4.44.3 fixes that issue. The observed server predates that fix.
+The [runc CVE-2025-52881 advisory](https://github.com/opencontainers/runc/security/advisories/GHSA-cgrx-mc8f-2prm)
+also includes the observed runc version in its affected range. No exploitability
+claim for a proposed restricted configuration is made: its mitigations have not
+been verified. These findings are sufficient to reject this runtime for T002 now.
+The cited patched versions are specific advisory fixes, not a complete safety baseline.
+
+A read-only inventory found eight running containers: `tid-test-pg` and
+`tid-test-pg-55433` through `tid-test-pg-55439`. Seven reported 2 days uptime and
+the last reported 45 hours. Compose project labels were empty; T+ID ownership is
+inferred from names. A Docker restart or upgrade could disrupt these workloads.
+No containers, images, daemon settings, services or shared assets were changed.
+The lead owns the platform decision and coordination with their owner.
+
+Run the repeatable negative preflight from the checkout root:
+
+```sh
+python3 -m src.test_anchoring.execution.preflight
+```
+
+It inspects only local Docker metadata, emits a structured refusal and exits 1.
+Missing Docker, an unreachable daemon, malformed metadata, a remote endpoint or
+unknown versions cannot produce a successful preflight. Even a newer server
+returns a refusal because metadata is not live boundary verification. The version
+checks cover the named advisories only and require review before a future run.
+
+## Implemented contract
+
+[Preparation](../../src/test_anchoring/execution/preparation.py) accepts only raw
+immutable bytes for one suite and one implementation, hashes each byte sequence
+with SHA256 and packages them as `test_suite.py` and `implementation.py`. It does
+not decode, parse, normalize, trim or repair either source. No evaluator-only
+reference label, task path, witness, hidden test or sibling implementation enters
+this package. Retain the original generation artifact separately. The 128 KiB
+per-file preparation guard raises an error for oversized input; this is a caller
+error requiring disposition, not an automatically assigned model zero.
+
+[Evidence](../../src/test_anchoring/execution/contract.py) uses these fields:
+`status`, `collected`, `passed`, `failed`, `skipped`, `trusted_outer_completion`,
+`suite_sha256`, `implementation_sha256`, `runtime_provenance` and `reason`.
+Status is `passed`, `failed`, `invalid`, `timeout` or `infrastructure_error`.
+The scoring adapter must keep infrastructure errors unresolved and perform
+independent valid-input/designated-defect attribution. An execution failure alone
+is not evidence that the designated defect was exposed.
+
+The classifier consumes synthetic or future trusted outer observations, never a
+suite's stdout as authority. It checks containment, environment freshness, cleanup
+and observer health before assigning model outcomes. Missing evidence at any of
+those boundaries is an infrastructure error, including missing cleanup after a
+timeout. A zero exit without trusted completion is invalid. Completed outcomes
+require 1–10 collected cases and exhaustive counts. Empty, malformed, forbidden,
+over-limit, incomplete and skipped suites are invalid; timeout stays separate.
+The proposed development rule rejects any skipped case, including skipped-only
+suites; skip/xfail, loops, randomization and forbidden constructs still require a
+reviewed development freeze before research scoring. This classifier does not
+recognize forbidden source or provide an AST safety guarantee.
+
+Observation flags and counts cannot authenticate an untrusted report. A future
+backend must establish the origin and integrity of its completion evidence outside
+the untrusted process. The current API deliberately has no backend adapter that
+could turn a caller-supplied `boundary_verified` flag into permission to execute.
+
+## Work remaining before any untrusted execution
+
+After the owner selects a platform, review its current advisories and record the
+actual server/kernel/runtime versions. Build a project-owned image from a digest
+with Python 3.12 and a separate pinned, hash-checked and audited pytest dependency
+lock. The dependency registration and image are not implemented by this draft.
+Use an explicit reviewed seccomp profile; the daemon's unconfined default is not
+acceptable. Do not update shared Docker or provision another VM under this task's
+current authorization.
+
+The proposed resource values in `status.json` are **not enforced or verified**:
+10 s wall time including collection, 1 CPU, 256 MiB memory, 32 processes, 16 MiB
+writable storage and 64 KiB combined output. A future launcher must verify effective
+limits, use a nonroot identity, drop capabilities, prevent privilege escalation,
+use a read-only root, bounded temporary storage and no network or host mounts.
+Expose no credentials, host home, repository, model cache, Docker socket or other
+run. Disable plugin autoload, ignore external pytest configuration and use a fresh
+environment for the reference and each defect/mutant. Bound outer log capture and
+disable persistent daemon log growth. Kill and verify removal of every descendant
+before marking cleanup complete; startup/daemon failures stay infrastructure errors.
+
+First run harmless trusted boundary probes. Only after those establish isolation,
+run the collection loop, abnormal zero exit, plugin injection, child survival,
+state leakage, empty/skipped/malformed/over-limit, resource exhaustion and network
+fixtures inside that boundary. Record exact input/image/profile hashes, commands,
+limits and outcomes. No host fallback is permitted, including collection. T002
+acceptance and T006 remain blocked until these live checks pass.
+
+## Evidence and attribution
+
+`make check` discovers [execution tests](../../tests/execution/test_contract.py)
+and [preflight tests](../../tests/execution/test_preflight.py). They verify exact
+byte retention, fail-closed behavior, record invariants, synthetic abnormal-exit,
+timeout/cleanup and state-leakage observations, and metadata refusals. Attack source
+strings remain inert bytes. These tests are neither live adversarial validation,
+a development pilot nor research results. No pytest dependency is installed and no
+third-party runtime code is vendored here. Codex authored this engineering draft;
+the linked Docker/runc advisories supply the version findings.
