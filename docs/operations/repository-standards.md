@@ -58,6 +58,11 @@ GitHub supports them. The lead adopts dependency fixes into an owned PR; bots do
 receive maintainer status or bypass review. Update Action pins deliberately and verify
 upstream releases. CI logs use bounded retention; do not upload bulk run artifacts.
 
+Monitor actual CI cost during normal lead passes. If hosted CI becomes expensive,
+follow the [shared Hetzner migration gate](infrastructure.md#ci-cost-and-shared-hetzner-fallback):
+measure spare capacity, cap the entire project workload and preserve existing runners.
+No automatic host migration or billing-limit increase is configured.
+
 ## Documentation and testing
 
 Keep one canonical document per topic. Use one H1, ordered headings, language-labelled

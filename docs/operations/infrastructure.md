@@ -5,6 +5,57 @@ inference. Both Hetzner boxes already support other projects. No deployment, job
 service, package, environment, database or firewall was changed there during setup.
 Existing T+ID PACE assets were inspected read-only, not copied or activated.
 
+## CI cost and shared Hetzner fallback
+
+GitHub-hosted CI remains the default. Florin's [CI fallback decision](https://github.com/florinbrunner/python-test-anchoring/issues/40)
+permits planning a move to `factcheck-hetzner` or `sf-hetzner-2` if cost warrants it.
+Both already host private runners and services; existing workloads take priority.
+No runner or host configuration changes were made for this contingency.
+
+During normal lead passes, at most daily while CI is active, check actual account
+usage, project-attributed cost and projected spend against the owner's CI budget
+and remaining shared allowance. Include artifact/cache storage; moving compute
+alone does not eliminate those charges. Use current [GitHub billing information](https://docs.github.com/en/billing/concepts/product-billing/github-actions),
+not assumed prices or a repository-only allowance. If budget is unset, record one
+Owner Inbox item when paid usage or forecast allowance exhaustion becomes material;
+do not silently increase account spending limits. First remove redundant runs and
+excess storage without weakening required checks. This is a lead responsibility,
+not an installed billing monitor or automatic migration.
+
+A migration PR must record the chosen host, accountable owner, measured allocation,
+existing-workload reserve and rollback. Read-only inventory must cover representative
+busy periods, configured runner concurrency and existing resource commitments, not
+just an idle snapshot. If spare capacity cannot be demonstrated, defer the move.
+
+- Start with at most **one project job across both hosts**. Use a dedicated project
+  identity, repository-scoped runner, unique routing label and workspace. Labels
+  route work; they do not isolate it. Keep the five required check names and reviews.
+- Enforce aggregate CPU, memory/swap, process and I/O limits; quota all project disk
+  use including caches, container layers, temp files and logs. Preserve explicit
+  memory, disk/inode and I/O headroom for existing jobs; bound network use if it is
+  contended. Low priority or one runner alone does not guarantee this reserve.
+- Contain the runner, runtime daemon and every job/service container under the same
+  project resource budget. Verify cgroup ancestry and effective limits on that host;
+  a host Docker socket can create containers outside a runner service's cgroup.
+  Never expose that socket, privileged execution, other projects' credentials,
+  workspaces or service access. Use a fresh isolated job environment; PR code must
+  not persist into trusted governance/intake jobs. Prefer the host's proven isolation
+  pattern; do not introduce an orchestrator just for this project.
+- Record numeric limits and stop thresholds before enabling the runner. Validate
+  them with a small bounded canary, including child/container containment, storage
+  growth and cancellation cleanup, while checking existing workload health. Read
+  the host's supported [resource controls](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html)
+  before choosing settings; do not apply a generic global service override.
+- On pressure, an existing-workload regression or isolation failure, stop new project
+  jobs, stop its active jobs if necessary, and verify descendants are gone. Revert
+  workflow routing to hosted CI within the recorded budget, or pause project CI if
+  that budget is exhausted. Never kill, throttle, restart or reconfigure other
+  projects' runners to make space. Remove only owned disposable project storage.
+
+The simulation covered bursty neighbours, escaped child containers, cache/log growth
+and cancellation leftovers. It is planning evidence; host capacity and containment
+remain untested until a migration is actually needed.
+
 ## Network access
 
 The Mac's GlobalProtect session routed both PACE and ordinary internet through GT,
