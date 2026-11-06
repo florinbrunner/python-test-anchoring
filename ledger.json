@@ -8279,6 +8279,25 @@
         "op": "4403e817-2737-4f21-8f00-1bae791d8ed4",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794005882,
+      "command": {
+        "action": "enable",
+        "note": "Florin explicitly requested teammate invitations after setup readiness. Both supplied accounts received write invitations on November 6; setup CI and protections verified. Enrollment remains incomplete pending acceptance and its reviewed registry PR.",
+        "op": "9f58aad5-6a20-4c92-95be-96d11c985513",
+        "task": "T023"
+      },
+      "result": {
+        "action": "enable",
+        "epoch": 0,
+        "lease": null,
+        "op": "9f58aad5-6a20-4c92-95be-96d11c985513",
+        "state": "ready",
+        "submission": null,
+        "task": "T023"
+      }
     }
   ],
   "intake": {
@@ -10586,6 +10605,18 @@
         "task": "_intake"
       }
     },
+    "9f58aad5-6a20-4c92-95be-96d11c985513": {
+      "fingerprint": "3aaa1ac9072301cecab4e342c1f860de5f7ea38a492d442139dcb2c0d7bf04b7",
+      "result": {
+        "action": "enable",
+        "epoch": 0,
+        "lease": null,
+        "op": "9f58aad5-6a20-4c92-95be-96d11c985513",
+        "state": "ready",
+        "submission": null,
+        "task": "T023"
+      }
+    },
     "a0be7315-719f-464c-b128-67c1072aa2db": {
       "fingerprint": "97301c45d04a23492ef143c844a17d34e1cd4faaaf94b4422225577f58930217",
       "result": {
@@ -12069,7 +12100,7 @@
       ],
       "depends_on": [],
       "epoch": 0,
-      "gate": "Owner supplied teammate handles; invitations follow setup handoff",
+      "gate": null,
       "human_owner": "Florin",
       "id": "T023",
       "issue": 23,
