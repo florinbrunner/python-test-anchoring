@@ -1,8 +1,9 @@
 # Invitation and first work
 
-Setup stops before invitations. Florin owns the private repository. Obtain Aarnav's
-and Christopher's GitHub handles, verify them directly, and invite them with write
-access. Do not grant admin or share tokens. No public release or course-material
+Setup stops before invitations. Florin owns the private repository. Florin supplied
+Aarnav's handle `AarnavSawant` and Christopher's handle `clinder2` in O002.
+Use those accounts for the later invitations with write access; availability is
+unknown and does not block independent agent work. Do not grant admin or share tokens. No public release or course-material
 redistribution is implied.
 
 Before agent claims, Florin enables T023, claims it, and opens an enrollment PR

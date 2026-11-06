@@ -37,8 +37,10 @@ still verify actual load, hardware compatibility, tokenizer/template and through
 
 Use one GPU at a time, target40 and ceiling60 GPU-hours inclusive of development,
 model loading, failed jobs and replay. These are planning bounds, not blanket launch
-authorization or a reserved allocation. O003 records a small pilot approval first;
-T013 approves the evaluation budget. No paid APIs or extra subscription purchases.
+authorization or a reserved allocation. Florin authorized the small development
+pilot in O003; the lead bounds its first run to one GPU-hour on one GPU, operated by
+Florin's Codex after T002/T004 pass and the run manifest records the cap.
+T013 approves the separate evaluation budget. No paid APIs or extra subscription purchases.
 Use Slurm batch jobs, bounded wall time and atomic checkpointed outputs; never hold
 idle interactive GPUs. Do not copy T+ID's running service port or reuse its jobs.
 
