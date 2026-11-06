@@ -8225,6 +8225,60 @@
         "op": "b673700d-ae88-4ae5-a15d-87130be6e9d0",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794005752,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 42,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "dfa923fcc3eb8d9730b07b45fccc03ce1653c2b37a7ec9eb61b9aaf11af5f0f5",
+              "id": "issue:42",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/42"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/42",
+          "version": "ceaa04c5954d7bbf47599a0c886942510ce4101cfe060098acdfada10e2af41d"
+        },
+        "issue": 42,
+        "note": "T024 completed in PR #44; root cause traced to initial authored prose, all corrections reviewed,79 tests/audit/CI passed. Scientific settings/sources/identifiers preserved, matching Issue views corrected; no research performed.",
+        "op": "4403e817-2737-4f21-8f00-1bae791d8ed4",
+        "session": "f0e1dbb4-3ffd-4fee-b39f-346308e35652",
+        "task": "_intake",
+        "version": "ceaa04c5954d7bbf47599a0c886942510ce4101cfe060098acdfada10e2af41d"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794005752,
+            "disposition": "handled",
+            "issue": 42,
+            "note": "T024 completed in PR #44; root cause traced to initial authored prose, all corrections reviewed,79 tests/audit/CI passed. Scientific settings/sources/identifiers preserved, matching Issue views corrected; no research performed.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "dfa923fcc3eb8d9730b07b45fccc03ce1653c2b37a7ec9eb61b9aaf11af5f0f5",
+                "id": "issue:42",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/42"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/42",
+            "version": "ceaa04c5954d7bbf47599a0c886942510ce4101cfe060098acdfada10e2af41d"
+          }
+        },
+        "op": "4403e817-2737-4f21-8f00-1bae791d8ed4",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -8853,13 +8907,24 @@
     },
     "42": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794006645,
-        "session": "f0e1dbb4-3ffd-4fee-b39f-346308e35652",
+        "at": 1794005752,
+        "disposition": "handled",
+        "issue": 42,
+        "note": "T024 completed in PR #44; root cause traced to initial authored prose, all corrections reviewed,79 tests/audit/CI passed. Scientific settings/sources/identifiers preserved, matching Issue views corrected; no research performed.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "dfa923fcc3eb8d9730b07b45fccc03ce1653c2b37a7ec9eb61b9aaf11af5f0f5",
+            "id": "issue:42",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/42"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/42",
         "version": "ceaa04c5954d7bbf47599a0c886942510ce4101cfe060098acdfada10e2af41d"
-      },
-      "receipt": null
+      }
     },
     "5": {
       "epoch": 1,
@@ -9767,6 +9832,35 @@
           "receipt": null
         },
         "op": "42ef3136-abe5-4586-a17a-3bcb313a8dbc",
+        "task": "_intake"
+      }
+    },
+    "4403e817-2737-4f21-8f00-1bae791d8ed4": {
+      "fingerprint": "669c9f1fbc483e84577a5b2533de3772b2aca791c3b91e16b515b653696fee2e",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794005752,
+            "disposition": "handled",
+            "issue": 42,
+            "note": "T024 completed in PR #44; root cause traced to initial authored prose, all corrections reviewed,79 tests/audit/CI passed. Scientific settings/sources/identifiers preserved, matching Issue views corrected; no research performed.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "dfa923fcc3eb8d9730b07b45fccc03ce1653c2b37a7ec9eb61b9aaf11af5f0f5",
+                "id": "issue:42",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/42"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/42",
+            "version": "ceaa04c5954d7bbf47599a0c886942510ce4101cfe060098acdfada10e2af41d"
+          }
+        },
+        "op": "4403e817-2737-4f21-8f00-1bae791d8ed4",
         "task": "_intake"
       }
     },
