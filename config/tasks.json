@@ -615,5 +615,42 @@
     "gate": "Owner supplied teammate handles; invitations follow setup handoff",
     "milestone": "M1",
     "issue": 23
+  },
+  {
+    "id": "T024",
+    "title": "Audit and repair spacing in authored project prose",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [],
+    "allowed_paths": [
+      "README.md",
+      "AGENTS.md",
+      "CONTRIBUTING.md",
+      "docs/operations/**",
+      "docs/research/requirements.md",
+      "docs/research/protocol.md",
+      "docs/research/amendments.md",
+      "docs/research/feedback-design.md",
+      "docs/simulations/README.md",
+      "records/setup-verification.md",
+      "config/tasks.json",
+      "config/models.json",
+      "coordination/core.py",
+      "tests/test_coordination.py"
+    ],
+    "resources": [
+      "documentation-proofreading"
+    ],
+    "acceptance": [
+      "Trace spacing defects through Git history and formatting tools; distinguish observed cause from unsupported training explanations",
+      "Correct authored prose and human-readable metadata; preserve original sources, scientific settings, identifiers, URLs, executable commands and model revisions",
+      "Reconcile accepted deadline extension and bootstrap instructions; retain historical amendment entries with a dated clarification if needed",
+      "Review the complete diff for scientific equivalence; make check and make audit pass; record a practical editorial standard without indiscriminate rewriting",
+      "Allow only whitespace-only title/acceptance corrections on ready previously attempted tasks during catalog sync; preserve scope, gates, active-task fencing and history with regression checks"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 42
   }
 ]
