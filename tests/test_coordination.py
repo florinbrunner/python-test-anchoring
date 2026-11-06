@@ -174,6 +174,28 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(result["current_task"]["state"], "leased")
 
 class CatalogTests(unittest.TestCase):
+    def test_pending_gate_description_refreshes_without_opening_it(self):
+        specs = catalog(1); specs[0]["gate"] = "Old approval description"
+        state = initial(specs)
+        specs[0]["gate"] = "Lead approves frozen evidence"
+        cmd = {"action":"sync-catalog", "task":"_catalog", "op":"gate-description001", "evidence":{"catalog":specs}}
+        updated, _ = transition(state, cmd, "alice", 100, POLICY)
+        self.assertEqual(updated["tasks"]["T000"]["gate"], specs[0]["gate"])
+        self.assertFalse(eligible(updated, updated["tasks"]["T000"], 100))
+        state["tasks"]["T000"]["epoch"] = 1
+        with self.assertRaises(Rejected): transition(state, cmd, "alice", 100, POLICY)
+    def test_catalog_does_not_reclose_enabled_gate(self):
+        specs = catalog(1); specs[0]["gate"] = "Lead approval"
+        state = initial(specs); state["tasks"]["T000"]["gate"] = None
+        cmd = {"action":"sync-catalog", "task":"_catalog", "op":"gate-description001", "evidence":{"catalog":specs}}
+        updated, _ = transition(state, cmd, "alice", 100, POLICY)
+        self.assertIsNone(updated["tasks"]["T000"]["gate"])
+    def test_catalog_cannot_silently_remove_pending_gate(self):
+        specs = catalog(1); specs[0]["gate"] = "Lead approval"
+        state = initial(specs); specs[0]["gate"] = None
+        cmd = {"action":"sync-catalog", "task":"_catalog", "op":"gate-description001", "evidence":{"catalog":specs}}
+        updated, _ = transition(state, cmd, "alice", 100, POLICY)
+        self.assertEqual(updated["tasks"]["T000"]["gate"], "Lead approval")
     def test_add_task_and_idempotent_retry(self):
         state = initial(catalog(2))
         cmd = {"action":"sync-catalog", "task":"_catalog", "op":"catalog-operation001", "evidence":{"catalog":catalog(3)}}
