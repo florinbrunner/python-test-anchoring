@@ -51,7 +51,8 @@ lead review, no force/deletion, scope checks and a small maintainer set limit mi
 This system is not a hostile multi-tenant authorization service. Do not describe it
 as cryptographically proving agent identity or preventing a stale local process.
 
-Issue status synchronization is manual/on-demand:
+Issue status synchronization runs after integration and every six hours in the
+default-branch maintenance workflow; it is also available on demand:
 `python3 scripts/sync_issues.py`. Failure to update an Issue never rolls back a claim.
 The script repairs managed state labels and open/closed state from the ledger. Keep
 non-state labels. No notification comments are emitted on every heartbeat.
@@ -59,9 +60,10 @@ non-state labels. No notification comments are emitted on every heartbeat.
 To add/change task scope: propose it in an Issue, review the catalog change on main,
 then reconcile the ledger using the maintainer `sync-catalog` command. New tasks and
 unstarted ready tasks may update; active/review/completed records must stay unchanged.
-Do not reuse IDs or delete ledger history. Download periodic ledger snapshots through
-`gh api` to a private backup; preserve ref history and original source hashes. A
-recovery restores a reviewed descendant, never force-pushes or resets ongoing work.
+Do not reuse IDs or delete ledger history. Preserve Git ref history and source hashes.
+No automatic snapshot copies are required. Any intentional recovery copy follows the
+owner/purpose/consumer/expiry/supersession rules in [repository standards](repository-standards.md).
+A recovery restores a reviewed descendant, never force-pushes or resets ongoing work.
 
 ## Administrative maintenance
 

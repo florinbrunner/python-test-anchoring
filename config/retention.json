@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "owner": "florinbrunner",
+  "disk_warning_bytes": 8000000000,
+  "disk_limit_bytes": 10000000000,
+  "ram_target_bytes": 10000000000,
+  "local_roots": [],
+  "artifacts": [],
+  "rules": [
+    {
+      "path": ".venv/",
+      "owner": "florinbrunner",
+      "purpose": "Rebuildable shared development tools",
+      "consumer": "All local project worktrees",
+      "retention": "While active; rebuild from requirements/dev.txt",
+      "superseded_by": "Verified replacement environment; remove old environment after consumers stop"
+    },
+    {
+      "path": ".cache/",
+      "owner": "florinbrunner",
+      "purpose": "Disposable project tool cache",
+      "consumer": "Local quality tools",
+      "retention": "Remove after integration or before storage warning",
+      "superseded_by": "Always rebuildable; no unique research evidence allowed"
+    },
+    {
+      "path": ".agent-state/",
+      "owner": "branch principal",
+      "purpose": "Operation/session receipts and local maintenance lock",
+      "consumer": "Owning worker or lead recovery",
+      "retention": "Until task reconciliation and no live process",
+      "superseded_by": "Authoritative remote receipt plus completed/closed attempt"
+    },
+    {
+      "path": ".worktrees/",
+      "owner": "branch principal",
+      "purpose": "Isolated active task checkouts",
+      "consumer": "Owning worker",
+      "retention": "Until integrated and clean with no active reservation",
+      "superseded_by": "Verified exact merged head; untracked/ignored evidence must be dispositioned first"
+    }
+  ]
+}

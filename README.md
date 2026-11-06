@@ -66,3 +66,7 @@ T003/T005/T021 implement and verify generation, scoring and headline reproductio
 The eventual README must give exact commands to reconstruct the headline number
 from retained outputs, plus a separate full-generation path. A passing setup check
 must never be presented as validation of the research harness.
+
+Repository quality, branch/commit conventions, documentation and storage disposition
+are defined in [repository standards](docs/operations/repository-standards.md). Run
+`make bootstrap`, `make check`, `make audit` and `make housekeeping` before operating.

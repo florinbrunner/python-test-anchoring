@@ -39,3 +39,8 @@ A first worker produces a small meaningful PR. The lead Codex reviewer
 checks task acceptance, tests, attribution and exact head, then integrates when CI passes.
 After merge, verify completion unlocks the next task. Test crash/reclaim on a narrow
 administrative task before leaving a member-controlled polling loop unattended.
+
+Use `make bootstrap` once, then `make check` and `make audit`. Share the primary
+checkout's `.venv` across local worktrees; follow the ownership and cleanup rules in
+[repository standards](repository-standards.md). No research dependencies are installed
+on this Mac by the development bootstrap.

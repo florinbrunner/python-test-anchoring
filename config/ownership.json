@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "owners": {
+    "florinbrunner": {
+      "human": "Florin Dominik Brunner",
+      "role": "Project lead and interim repository custodian until teammates enroll"
+    }
+  },
+  "path_rules": [
+    {
+      "pattern": "AGENTS.md",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": "CLAUDE.md",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": "CONTRIBUTING.md",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": "README.md",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": "SECURITY.md",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": "Makefile",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": "pyproject.toml",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": ".gitignore",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": ".gitattributes",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": ".editorconfig",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": ".pymarkdown.json",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": ".yamllint.yml",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": "*.pdf",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": "*.rtf",
+      "owner": "florinbrunner",
+      "purpose": "Project entry point, policy, or preserved source"
+    },
+    {
+      "pattern": ".github/**",
+      "owner": "florinbrunner",
+      "purpose": "CI and repository governance"
+    },
+    {
+      "pattern": "coordination/**",
+      "owner": "florinbrunner",
+      "purpose": "Task coordination"
+    },
+    {
+      "pattern": "scripts/**",
+      "owner": "florinbrunner",
+      "purpose": "Development and operations tooling"
+    },
+    {
+      "pattern": "tests/**",
+      "owner": "florinbrunner",
+      "purpose": "Regression evidence"
+    },
+    {
+      "pattern": "config/**",
+      "owner": "florinbrunner",
+      "purpose": "Versioned project contracts"
+    },
+    {
+      "pattern": "requirements/**",
+      "owner": "florinbrunner",
+      "purpose": "Reproducible environment manifests"
+    },
+    {
+      "pattern": "docs/operations/**",
+      "owner": "florinbrunner",
+      "purpose": "Operating instructions"
+    },
+    {
+      "pattern": "docs/research/**",
+      "owner": "florinbrunner",
+      "purpose": "Scientific protocol; consult named lane owner"
+    },
+    {
+      "pattern": "docs/simulations/**",
+      "owner": "florinbrunner",
+      "purpose": "Setup simulation evidence"
+    },
+    {
+      "pattern": "records/**",
+      "owner": "florinbrunner",
+      "purpose": "Provenance and compact evidence"
+    },
+    {
+      "pattern": "src/test_anchoring/**",
+      "owner": "florinbrunner",
+      "purpose": "Research implementation; task names accountable lane"
+    }
+  ],
+  "permanent_branches": {
+    "main": {
+      "owner": "florinbrunner",
+      "purpose": "Reviewed source of truth"
+    },
+    "coordination": {
+      "owner": "florinbrunner",
+      "purpose": "Append-only task and review ledger"
+    }
+  },
+  "maintenance_issue": 34
+}

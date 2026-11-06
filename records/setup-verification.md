@@ -12,7 +12,8 @@
 - PACE preflight was metadata-only; model cache revisions and GPU inventory were observed. No jobs, downloads, model loads, untrusted tests or environment changes.
 - No Hetzner changes, team invitations, background loops or paid inference.
 
-Main's final bootstrap policy requires tests/hygiene/governance from GitHub Actions,
+Historical bootstrap policy (superseded by PRs #32–33; current policy is in
+[enforcement](../docs/operations/enforcement.md)) required tests/hygiene/governance from GitHub Actions,
 strict up-to-date status, one independent approving review, dismissal of stale
 approvals, approval of the latest push, resolved conversations, and admin enforcement.
 Main and coordination disallow force pushes and deletion. Coordination requires linear

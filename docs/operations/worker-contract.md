@@ -19,8 +19,10 @@ python3 -m coordination.cli claim T001 --session "$SESSION" --op "$CLAIM_OP"
 Read the returned `current_task`, epoch, actor/session and expiry; a replayed receipt
 may describe an old claim. Fetch status again before acting on an uncertain result.
 Only a live matching remote lease authorizes work. Create a unique branch such as
-`work/T001-e1-<short-session>` and worktree under a sibling directory. Never share
-a mutable checkout or branch across workers. Do not copy credentials into worktrees.
+`work/<github-login>/T001-e1-<first-eight-session-hex-digits>` and worktree under a sibling directory. Never share
+a mutable checkout or branch across workers. Create it through
+`python3 scripts/housekeeping.py --worktree-add "$BRANCH" "$WORKTREE_PATH"`
+to share the maintenance lock. Do not copy credentials into worktrees.
 
 Every 15 minutes, renew with a **new operation UUID** and concrete progress:
 
@@ -40,7 +42,7 @@ template, then register the current head:
 python3 -m coordination.cli submit T001 --session "$SESSION" --epoch 1 \
   --op "$SUBMIT_OP" --pr 24
 # If CI checked governance before registration, rerun the current-head failed run:
-gh run list --workflow ci.yml --branch work/T001-e1-SHORT --limit 5
+gh run list --workflow ci.yml --branch work/LOGIN/T001-e1-SESSION8 --limit 5
 gh run rerun RUN_ID --failed
 ```
 

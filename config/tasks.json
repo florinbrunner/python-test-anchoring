@@ -600,7 +600,8 @@
       "config/coordination.json",
       ".github/CODEOWNERS",
       "docs/operations/owners.md",
-      "records/onboarding/**"
+      "records/onboarding/**",
+      "config/ownership.json"
     ],
     "resources": [
       "membership"
@@ -608,7 +609,8 @@
     "acceptance": [
       "Collect verified GitHub handles; owner sends invitations only after setup handoff",
       "Each human uses own credentials, accepts access, joins member list and learns lease protocol",
-      "Fresh-session lead Codex review and protected-branch checks exercised; no impersonated human approval"
+      "Fresh-session lead Codex review and protected-branch checks exercised; no impersonated human approval",
+      "Add each verified principal to the ownership registry and regenerate CODEOWNERS; use owned branches and shared-lock worktree creation"
     ],
     "gate": "Owner provides teammate handles and invites them after setup",
     "milestone": "M1",

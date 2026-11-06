@@ -8,6 +8,11 @@ before the December 3 deadline. Setup tooling is not a research result.
 
 ## Work and integration
 
+Follow [repository standards](docs/operations/repository-standards.md). Every file
+and branch has an owner; use the registered branch convention. Run `make check`
+and `make audit` before integration. The lead runs housekeeping after merges,
+disposes of redundant work and keeps local storage below 10 GB where possible.
+
 - Finish prior assignments before opportunistic work. Use your own human principal's
   credentials, one session UUID and isolated worktree/branch per active task.
 - Claim with `python3 -m coordination.cli`; the remote ledger is authoritative.
