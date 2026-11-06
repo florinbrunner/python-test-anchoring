@@ -3940,6 +3940,74 @@
         "op": "c38a43b0-e3d2-47d1-b31f-3e11bd0eeed5",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794004276,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 24,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "e909dc64c62e28b1ae394e1c2a300801f718877a7bce3866caf0b593900a314a",
+              "id": "issue:24",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ce5493807ac13152439b7530892ae9f4b3494ab3329c6aac65fce1b85af4da53",
+              "id": 6696660350,
+              "updated_at": "2026-11-06T21:49:40Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24#issuecomment-6696660350"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24",
+          "version": "25aa3a98562bc5467911c1fed04d7e1c0942d3b4303d5645faa82b0eb5afaea7"
+        },
+        "issue": 24,
+        "note": "Accepted owner deadline statement without receipts, recorded PR39 and closed redundant request. Source: https://github.com/florinbrunner/python-test-anchoring/issues/24#issuecomment-6696660350",
+        "op": "9894f534-7327-4aab-bcad-1c1e4c776d2a",
+        "session": "aea7ca54-def4-4fe1-9621-9ec68bd0484c",
+        "task": "_intake",
+        "version": "25aa3a98562bc5467911c1fed04d7e1c0942d3b4303d5645faa82b0eb5afaea7"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794004276,
+            "disposition": "handled",
+            "issue": 24,
+            "note": "Accepted owner deadline statement without receipts, recorded PR39 and closed redundant request. Source: https://github.com/florinbrunner/python-test-anchoring/issues/24#issuecomment-6696660350",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "e909dc64c62e28b1ae394e1c2a300801f718877a7bce3866caf0b593900a314a",
+                "id": "issue:24",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ce5493807ac13152439b7530892ae9f4b3494ab3329c6aac65fce1b85af4da53",
+                "id": 6696660350,
+                "updated_at": "2026-11-06T21:49:40Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24#issuecomment-6696660350"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24",
+            "version": "25aa3a98562bc5467911c1fed04d7e1c0942d3b4303d5645faa82b0eb5afaea7"
+          }
+        },
+        "op": "9894f534-7327-4aab-bcad-1c1e4c776d2a",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -4281,22 +4349,17 @@
     },
     "24": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794005169,
-        "session": "aea7ca54-def4-4fe1-9621-9ec68bd0484c",
-        "version": "25aa3a98562bc5467911c1fed04d7e1c0942d3b4303d5645faa82b0eb5afaea7"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794003883,
+        "at": 1794004276,
         "disposition": "handled",
         "issue": 24,
-        "note": "Accepted Florin's stated one-week extension and approximate remaining milestone window without requesting receipts. Close the redundant verification request; submission coordination remains T007/T022. Source comment6696660350.",
+        "note": "Accepted owner deadline statement without receipts, recorded PR39 and closed redundant request. Source: https://github.com/florinbrunner/python-test-anchoring/issues/24#issuecomment-6696660350",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "88ada0e0e4b24175183ac111fdabe67713de5f088f66015dc05b47df1efd7e84",
+            "hash": "e909dc64c62e28b1ae394e1c2a300801f718877a7bce3866caf0b593900a314a",
             "id": "issue:24",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24"
           },
@@ -4309,7 +4372,7 @@
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24",
-        "version": "1e7a252e3f1e80118bfb97afcdd783758e6cbbcf47dbb504eede06afbb0518e5"
+        "version": "25aa3a98562bc5467911c1fed04d7e1c0942d3b4303d5645faa82b0eb5afaea7"
       }
     },
     "25": {
@@ -5010,6 +5073,42 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "9894f534-7327-4aab-bcad-1c1e4c776d2a": {
+      "fingerprint": "3e2d85ef21dabc37d0ae873992e98082c6f67297dc73e1465c740636f16dc9e4",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794004276,
+            "disposition": "handled",
+            "issue": 24,
+            "note": "Accepted owner deadline statement without receipts, recorded PR39 and closed redundant request. Source: https://github.com/florinbrunner/python-test-anchoring/issues/24#issuecomment-6696660350",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "e909dc64c62e28b1ae394e1c2a300801f718877a7bce3866caf0b593900a314a",
+                "id": "issue:24",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ce5493807ac13152439b7530892ae9f4b3494ab3329c6aac65fce1b85af4da53",
+                "id": 6696660350,
+                "updated_at": "2026-11-06T21:49:40Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24#issuecomment-6696660350"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/24",
+            "version": "25aa3a98562bc5467911c1fed04d7e1c0942d3b4303d5645faa82b0eb5afaea7"
+          }
+        },
+        "op": "9894f534-7327-4aab-bcad-1c1e4c776d2a",
+        "task": "_intake"
       }
     },
     "a4d25b37-04f3-4118-95c7-624f34badefb": {
