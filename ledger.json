@@ -5569,6 +5569,31 @@
         "task": "_catalog",
         "task_count": 24
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794004925,
+      "command": {
+        "action": "claim",
+        "op": "e1d5d6ec-f3d5-4c99-ab48-fbf864d5bf0e",
+        "session": "79d11bf7-6054-46cd-aef9-163ae4f73994",
+        "task": "T024"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794008525,
+          "progress": "claimed",
+          "session": "79d11bf7-6054-46cd-aef9-163ae4f73994",
+          "started_at": 1794004925
+        },
+        "op": "e1d5d6ec-f3d5-4c99-ab48-fbf864d5bf0e",
+        "state": "leased",
+        "submission": null,
+        "task": "T024"
+      }
     }
   ],
   "intake": {
@@ -7245,6 +7270,24 @@
         "task": "T008"
       }
     },
+    "e1d5d6ec-f3d5-4c99-ab48-fbf864d5bf0e": {
+      "fingerprint": "86179beb13d44adc94d25d9ff5dc26d833ccfa590d4dca9cb54c062d1eb644d3",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794008525,
+          "progress": "claimed",
+          "session": "79d11bf7-6054-46cd-aef9-163ae4f73994",
+          "started_at": 1794004925
+        },
+        "op": "e1d5d6ec-f3d5-4c99-ab48-fbf864d5bf0e",
+        "state": "leased",
+        "submission": null,
+        "task": "T024"
+      }
+    },
     "e56485d3-4dbd-41b8-ad65-e2d9bb62feb1": {
       "fingerprint": "3aa01294105f6870bfd5986d3bc92b7ad93ca1a06e716268fff3903fbca6f48c",
       "result": {
@@ -8206,19 +8249,25 @@
         "tests/test_coordination.py"
       ],
       "depends_on": [],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T024",
       "issue": 42,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794008525,
+        "progress": "claimed",
+        "session": "79d11bf7-6054-46cd-aef9-163ae4f73994",
+        "started_at": 1794004925
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "documentation-proofreading"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Audit and repair spacing in authored project prose"
     }
