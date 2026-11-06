@@ -28,7 +28,7 @@ The November 6 replies resolve or narrow the following items:
 | [O003](https://github.com/florinbrunner/python-test-anchoring/issues/26#issuecomment-6696926353) | Small measured development pilot authorized | Lead sets first-pilot cap at one GPU-hour, one GPU; Florin's Codex operates after T002/T004 and a run manifest; no launch in setup |
 | [O004](https://github.com/florinbrunner/python-test-anchoring/issues/27) | Google Drive selected for durable artifacts; walkthrough supplied | Confirm Drive account/access and team sharing identities; register ownership, hashes and retention before upload |
 | [O005](https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380) | Agents prepare and provisionally review when humans are unavailable; video comes after other deliverables are finished | Track genuinely required human checks here; lead rechecks them all before submission |
-| [O006](https://github.com/florinbrunner/python-test-anchoring/issues/29) | Existing confined OpenConnect PACE route vs independent Mac gateway remains open | Prefer existing route if its owner approves shared use; no restart/firewall/service changes |
+| [O006](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6697942631) | Florin confirmed gateway ownership and approved course reuse of the existing confined OpenConnect route on November 6 | T004 / Christopher's lane verifies the route before use, with separate SSH sessions and course directories; no restart/firewall/service changes |
 
 Agent reviews may advance preparation, but are not the proposal's two-human dataset/defect
 validation. Preserve required validation before affected runs; changing that timing
