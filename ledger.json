@@ -8737,6 +8737,31 @@
         "op": "507394e5-fbde-4731-b42e-c2005d1b3bcf",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794008303,
+      "command": {
+        "action": "claim",
+        "op": "08a35c00-523e-4a05-9ca1-2676aabbbd68",
+        "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+        "task": "T002"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794011903,
+          "progress": "claimed",
+          "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+          "started_at": 1794008303
+        },
+        "op": "08a35c00-523e-4a05-9ca1-2676aabbbd68",
+        "state": "leased",
+        "submission": null,
+        "task": "T002"
+      }
     }
   ],
   "intake": {
@@ -9562,6 +9587,24 @@
         },
         "op": "075c9e13-4ef3-44ac-96da-b55af1fea558",
         "task": "_intake"
+      }
+    },
+    "08a35c00-523e-4a05-9ca1-2676aabbbd68": {
+      "fingerprint": "7d156631c8d54038282b6fa40ac618c642152e1321cf5cfcc5640e5c04ce441d",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794011903,
+          "progress": "claimed",
+          "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+          "started_at": 1794008303
+        },
+        "op": "08a35c00-523e-4a05-9ca1-2676aabbbd68",
+        "state": "leased",
+        "submission": null,
+        "task": "T002"
       }
     },
     "0dd8b79d-d153-458c-9fd1-9de6cc771051": {
@@ -12155,19 +12198,25 @@
         "config/sandbox/**"
       ],
       "depends_on": [],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T002",
       "issue": 2,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794011903,
+        "progress": "claimed",
+        "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+        "started_at": 1794008303
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "execution-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Implement isolated execution and adversarial scorer fixtures"
     },
