@@ -4,16 +4,12 @@ Session: replace-with-session-uuid
 AI-Tools: Codex (model/version if known)
 
 ## Result
-Explain the task result, why it meets the acceptance criteria, and any limitations.
+What changed, why, and which acceptance criteria it satisfies.
 
 ## Validation
-Give exact commands, outcomes, and the location of evidence. Distinguish simulations,
-fixtures, measured results, and research experiments.
+Exact relevant checks and outcomes; distinguish fixtures, pilots and research results.
+Mention remaining blockers and third-party attribution. No separate handoff file.
 
-## Human verification
-- [ ] I understand and have verified the code/prose I am contributing.
-- [ ] Scientific changes, third-party attribution, and AI assistance are recorded.
-- [ ] No held-out leakage, repaired generated suites, credentials, or unapproved compute.
-
-Push and open the PR, then run the queue `submit` command to bind its exact head.
-If governance ran before submission, rerun that failed job after submission.
+Submit the PR head to the queue. The lead Codex reviews, patches minor issues or
+returns consolidated major findings, then records acceptance and merges on CI.
+Two substantive fix rounds maximum before fresh-context recovery.

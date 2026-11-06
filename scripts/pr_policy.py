@@ -20,9 +20,14 @@ def check(event, state, files, policy=None):
         assert m, f"Missing or invalid {name} in PR body"
         return m.group(1)
     key = field("Task", r"T\d{3}|ADMIN")
+    review = state.get("reviews", {}).get(str(pr["number"]), {})
+    assert review.get("verdict") == "accept" and review.get("head") == pr["head"]["sha"], "Lead review required for this exact head"
+    assert policy and review.get("actor") in policy["maintainers"], "Review must come from the lead integration principal"
     if key == "ADMIN":
         assert policy and pr["user"]["login"] in policy["maintainers"], "Administrative PR requires an enrolled maintainer"
         field("Decision", r"#\d+")
+        author_session = field("Session", r"[A-Za-z0-9-]{16,80}")
+        assert review.get("session") and review["session"] != author_session, "Administrative work needs a fresh reviewer session"
         field("AI-Tools", r".+")
         assert pr["base"]["ref"] == "main", "Administrative PR must target main"
         assert pr["head"]["repo"]["full_name"] == pr["base"]["repo"]["full_name"], "Use a same-repository branch"
@@ -49,6 +54,9 @@ def check(event, state, files, policy=None):
                 assert any(fnmatch.fnmatchcase(name, pat) for pat in t["allowed_paths"]), f"Out-of-scope path: {name}"
     return key
 
+def relevant(state, task, pr):
+    return {"task": state.get("tasks", {}).get(task), "review": state.get("reviews", {}).get(str(pr))}
+
 def main():
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     repo = os.environ["GITHUB_REPOSITORY"]
@@ -67,8 +75,13 @@ def main():
             break
     assert len(files) == event["pull_request"]["changed_files"], "Incomplete file inventory"
     assert api(f"repos/{repo}/pulls/{pr_number}")["head"]["sha"] == expected_head, "Head changed during policy check"
-    assert api(f"repos/{repo}/git/ref/heads/coordination")["object"]["sha"] == ref, "Ledger changed during policy check; rerun"
     policy = json.loads(Path("config/coordination.json").read_text())
-    print(f"Policy passed for {check(event, state, files, policy)} at ledger {ref}; human must recheck before merge")
+    key = check(event, state, files, policy)
+    latest_ref = api(f"repos/{repo}/git/ref/heads/coordination")["object"]["sha"]
+    if latest_ref != ref:
+        latest = api(f"repos/{repo}/contents/ledger.json?ref={latest_ref}", raw=True)
+        # Unrelated workers' heartbeats should not invalidate this PR's acceptance.
+        assert relevant(state, key, pr_number) == relevant(latest, key, pr_number), "This PR's task/review changed; rerun"
+    print(f"Policy passed for {key} at head {expected_head}; lead rechecks current acceptance before merge")
 if __name__ == "__main__":
     main()

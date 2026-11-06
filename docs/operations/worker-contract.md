@@ -1,7 +1,8 @@
 # Opportunistic worker contract
 
-A worker is a bounded session belonging to one human. A subscription is not an
-identity, and two tools under one GitHub account are not independent reviewers.
+A worker is a bounded session belonging to one human. Distinct engineering reviewer
+sessions may use the same human GitHub account. Required two-human scientific
+validation still needs two different people.
 Finish previous assignments before polling this project. Do not install or start
 background loops as part of onboarding; each member controls their own runner.
 
@@ -49,7 +50,7 @@ A worker may start a **new session** for a new task after finishing its handoff,
 caps permit. To revise a submitted PR, the same session/epoch must remain in review;
 coordinate with its reviewer, push changes, then `submit` again with a fresh op to
 pin the new head and rerun current-head governance. Never reuse an op for new intent.
-Review approvals are dismissed by GitHub on new commits.
+Lead acceptance binds to a SHA; every new commit needs a new review of that head.
 
 | Event | Required response |
 |---|---|
@@ -58,17 +59,18 @@ Review approvals are dismissed by GitHub on new commits.
 | Crash, lease still live | Reconcile saved intent and remote state before resuming the same session |
 | Expired/superseded lease | Do not renew/release/push it; preserve branch/handoff, reclaim into a new epoch/worktree |
 | Rate limit/auth loss | Stop; exponential backoff with jitter; never switch to paid API or another person's token |
-| Review backlog full | Preserve local branch; seek review or release with handoff; don't mint more tasks |
+| Review backlog full | Submit finished assigned work; pause new claims and help resolve the backlog |
 | Owner silent for 15 minutes | Create/update owner-inbox item, release affected live lease, continue independent work |
 | Empty queue | Exit; a member-installed loop may poll again after 5–15 minutes with jitter |
 
 A loop should acquire a local exclusive lock, verify previous assignments are done,
 read remote status, choose a P0 eligible task in an agreed lane, claim, work, submit
 and exit. Never heartbeat idle sessions. Limit retries, honor subscription limits,
-and persist one handoff before stopping. No token sharing; no recursive unbounded
+and leave a short existing-Issue update when a restart needs it. No token sharing; no recursive unbounded
 worker spawning. Twelve workers is a global ceiling, four per person, not a target.
-The six-item review cap applies at claim and first submission. Human review is scarce.
+Six pending reviews pause new claims; already assigned work can submit. The lead Codex
+owns review/integration and may patch small fixes without transferring your authorship.
 
-Handoff: task/epoch/session; branch and commit; acceptance items completed; exact
-validation commands; evidence type (simulation/fixture/pilot/evaluation); remaining
-work; blocker/decision link; next safe step; AI tools; external code attribution.
+Use the PR as the handoff: what changed, validation/evidence type, remaining blocker
+and AI/third-party attribution. On a restart add only task link, commit, last verified
+result, blocker and next step. See review-and-integration.md; no extra handoff files.

@@ -5,11 +5,12 @@
 | Data and scientific validity | Aarnav Parikshat Sawant | Florin domains/defects; Christopher generation packaging |
 | Inference and compute | Christopher Blanchard Linder Jr. | Florin protocol parity; Aarnav task mapping |
 | Execution, metrics and statistics | Florin Dominik Brunner | Aarnav defect attribution; Christopher clean reproduction |
-| Integration and delivery | Florin coordinates; all three own their artifacts | Christopher reproduction; Aarnav dataset/audit/video coordination |
+| Project lead / integration | Florin; his Codex lead reviews, patches small fixes and merges | Fresh reviewer sessions; Christopher reproduction; Aarnav dataset/audit/video coordination |
 
-These follow the proposal, with integration made explicit. Confirm actual human
+Florin is project lead. His Codex owns engineering review and integration; routine
+PRs do not wait for a separate human approval. These lanes follow the proposal. Confirm actual human
 availability when joining. The owners need not run resident agents. Ephemeral
-workers handle narrow assignments; two-agent agreement never replaces two humans.
+workers handle narrow assignments; agent review never substitutes for the two humans required for dataset/defect validation.
 
 Resolved in this setup: private `florinbrunner/python-test-anchoring`; all feedback
 prioritized including multiple buggy context; starting from scratch; milestone
@@ -31,3 +32,8 @@ Ask concise MCQs with recommendation, consequence and needed-by time. After 15
 minutes without an answer, persist the item here/Issue and continue independent
 work. Approval-dependent tasks remain gated. Silence is not approval. No automatic
 emails, collaborator invitations or Canvas submissions occur in this setup.
+
+User update November 6: two author-fix rounds then fresh-context recovery; small
+fixes handled by the lead, major changes returned. Monitor actual degradation at
+normal review passes. Complete all artifacts by November 19, latest recovery target
+November 26. Keep one task/PR record rather than duplicating process logs.

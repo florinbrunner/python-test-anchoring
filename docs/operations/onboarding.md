@@ -8,7 +8,7 @@ redistribution is implied.
 Before agent claims, Florin enables T023, claims it, and opens an enrollment PR
 adding both verified handles to `config/coordination.json` and updating CODEOWNERS.
 An invited teammate can review this PR without already being an enrolled worker.
-Required independent approval remains in place; do not disable it for enrollment.
+The lead uses a fresh reviewer session for the enrollment PR and merges on required CI.
 After merge, reconcile T023. Teammates then authenticate their own `gh` locally,
 clone, run `make check`, read AGENTS.md and test `status`. Fine-grained access needs
 this repository's contents and pull requests read/write, Issues read/write, and
@@ -35,7 +35,7 @@ at setup; first actual run still verifies cache, GPU, new project environment an
 safe execution. Keep external projects' services, databases, environments, caches
 and job IDs unchanged. Read the infrastructure/preflight documents before using PACE.
 
-A first worker produces a small meaningful PR. Its independent human reviewer
-checks exact task acceptance, tests, attribution, epoch/head and the required checks.
+A first worker produces a small meaningful PR. The lead Codex reviewer
+checks task acceptance, tests, attribution and exact head, then integrates when CI passes.
 After merge, verify completion unlocks the next task. Test crash/reclaim on a narrow
 administrative task before leaving a member-controlled polling loop unattended.

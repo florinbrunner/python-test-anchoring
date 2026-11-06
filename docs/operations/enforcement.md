@@ -3,15 +3,15 @@
 | Rule | Enforcement / limitation |
 |---|---|
 |Private repository|GitHub visibility setting, verified during setup|
-|No direct/force main pushes; review and checks|GitHub main branch protection;1approval, stale approvals dismissed, latest push independently approved, conversations resolved; admin enforcement|
+|No direct/force main pushes; review and checks|GitHub PR/CI checks, lead acceptance of exact head, conversations resolved; admin enforcement; no extra human approval count|
 |No force/deletion of ledger|GitHub coordination branch protection; normal appends permitted|
 |Atomic claims / global and per-human budgets|Single-parent non-force ref update + core state machine; trusted collaborators can bypass client|
 |Expiry, stale epoch, session identity|Server-time transition checks and latest epoch; does not kill stale processes|
-|Dependency DAG, resources, gated work|Core transition checks; humans enable gated task after decision|
-|Six review items maximum|Claim and first-submission checks; head refresh exempt|
-|Review reservation reassignment|Requires observed closed/unmerged PR; human rechecks immediately before merge|
+|Dependency DAG, resources, gated work|Core transition checks; lead enables gated work after the relevant decision|
+|Review backlog backpressure|Six pending reviews pause new claims; assigned work can always submit|
+|Review reservation reassignment|Requires observed closed/unmerged PR; lead rechecks immediately before merge|
 |PR current head, owner, task and paths|Trusted-base governance check, current-head equality before/after file inventory, pinned ledger|
-|Independent human review|GitHub approval from another account plus team policy; agents cannot attest human understanding|
+|Lead review / bounded repair|Maintainer-only exact-head review; author-session self-review rejected; two fix rounds then recovery; one recovery per PR|
 |Task/source/primary constants and obvious credentials|Hygiene CI with hashes, DAG, baseline constants and pattern scan; not comprehensive secret detection|
 |No untrusted PR privileges|Hosted runner, read-only workflow permissions, no repository secrets, no persisted checkout credential|
 |Scientific protocol and leakage|Research config starts evaluation-disabled; T002/T003/T005/T013 implement runtime gates; human freeze required|
@@ -20,7 +20,7 @@
 |No Hetzner interference|No changes during setup; separate future gateway-use decision and project namespaces|
 
 CODEOWNERS currently names Florin as routing contact. Code-owner approval is advisory
-until the other humans are enrolled; required independent approval still applies.
+until the other humans are enrolled; required lead acceptance still applies.
 Requiring only Florin as code owner on his own authored PRs would deadlock onboarding.
 Once all handles are known, assign critical paths to at least two suitable humans.
 
@@ -30,5 +30,9 @@ criteria are the opening task queue. External policies and human approvals are
 recorded decisions, not values an agent is allowed to invent.
 
 Administrative metadata/queue repair uses the explicitly scoped ADMIN PR path,
-restricted to maintainers in protected main and independent GitHub review. It does
+restricted to maintainers in protected main and exact-head lead review. It does
 not claim a lease or grant approval for research or infrastructure launches.
+
+Session health is checked by the lead at normal review/queue passes, using observable
+work and mistakes. There is no automatic compaction telemetry or monitoring daemon.
+Human course obligations remain at data/protocol/deliverable validation, not every PR.

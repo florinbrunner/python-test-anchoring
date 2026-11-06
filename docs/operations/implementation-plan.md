@@ -11,27 +11,37 @@ No research implementation is represented as complete at setup.
    feedback in parallel. At hour6 choose the feasible evidence ladder, at hour20
    stop waiting on missing infrastructure, at hour26 freeze milestone evidence.
 2. **Dataset and protocol:** T008 verifies literature/licenses; T011 curates20 dev;
-   T012 curates100 eval plus balanced two-variant panel; T013 freezes protocol with
-   all humans. Existing raw tasks are not automatically valid specifications.
+   T012 curates100 eval plus balanced two-variant panel; T013 freezes the protocol under
+   lead approval, retaining required human data validation. Existing raw tasks are not automatically valid specifications.
 3. **Experiments:** T014 primary Llama A/B/C/D; T015 all-feedback panel; T016 Mistral
-   replication; T017 hidden mutants/BugsInPy. Preserve prioritized feedback before
+   replication and separate real-defect runs; T017 freezes hidden mutants/BugsInPy
+   before T013 and generation. Preserve prioritized feedback before
    broad optional real-defect expansion. Every reduction is a dated amendment.
-4. **Analysis and delivery:** T018 scores/audits; T019 computes primary and secondary
+4. **Analysis and delivery:** T018 scores/audits after all planned model/data runs; T019 computes primary and secondary
    estimates; T020 report starts as an outline immediately; T021 clean reproduction;
    T022 video and submission. T023 handles teammate enrollment.
 
-Proposed calendar, subject to actual milestone timestamp and pilot throughput:
+Target **all required deliverables ready November 19** (14 days before December 3).
+November 26 is the latest recovery target, preserving seven days. These targets
+include report, video, reproducible code and access—not just experiments. Do not
+quietly move unfinished requirements into the buffer.
 
-| Date (ET) | Gate |
+| Date (ET) | Required progress |
 |---|---|
-|Nov6–8|Milestone path, human enrollment and first evidence; exact deadline owner-confirmed|
-|Nov9–12|Development protocol, dataset/review feasibility and manifest freeze|
-|Nov13–20|Primary and prioritized feedback experiments; replication as capacity permits|
-|Nov21–23|Analysis draft, full report draft, figures and video outline|
-|Nov24–28|Reduced Thanksgiving availability; bounded fixes and recording|
-|Nov29–Dec1|Independent reproduction, artifact/claim audit and final edit|
-|Dec2|Internal final submission target|
-|Dec3,23:59 ET|Official report/video/code deadline in source guidelines|
+|Nov6–8|Milestone path and honest preliminary evidence; confirm exact extended deadline|
+|Nov9–10|Reviewed development path, data/review feasibility and frozen protocol|
+|Nov11–14|Primary, all-feedback panel and planned replication; score as artifacts finish|
+|Nov15–16|Analysis, complete report draft, clean reproduction and video recording|
+|Nov17–19|Resolve blocking findings; verify report, video, code and grader access; submission-ready package|
+|Nov20–26|Contingency only: recover remaining blockers; November26 is latest internal readiness|
+|Nov27–Dec2|Protected buffer; no speculative expansion; preserve verified artifacts|
+|Dec3,23:59 ET|Official external deadline|
+
+The lead reviews progress against the critical path each normal integration pass.
+If a target slips by a day, narrow implementation, parallelize independent work or
+invoke recovery immediately. Changing research commitments needs an explicit dated
+amendment; deadline pressure does not justify weaker evidence. Start report/video
+assembly now, filling verified results later. No extra status meeting or report.
 
 Critical bottlenecks are human domain review, safe test execution, GPU queue delays,
 protocol freeze and integration. The two-reviewer commitment for120 tasks requires
@@ -51,3 +61,8 @@ dependencies per environment later; offline vLLM for generation; pytest in the
 verified isolated runner; deterministic analysis and static scientific figures.
 Do not build a custom resident agent service, Kubernetes, or a database merely for
 23 tasks. Introduce a service only after observed scale or privilege needs justify it.
+
+Engineering PRs use the short [lead review loop](review-and-integration.md): small
+fixes in integration, major changes back to authors, two fix rounds then recovery.
+The same lead observes session degradation while reviewing actual work; no new
+management service, monitoring dashboard or recurring agent chatter is needed.

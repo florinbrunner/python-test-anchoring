@@ -37,6 +37,11 @@ time and uses non-force ref updates to serialize claims across machines. See
 [coordination design](docs/operations/coordination.md) for failure handling and
 its limits. No worker loop or research job starts automatically.
 
+Florin leads the project; his Codex owns review and integration. See the
+[lean review/recovery rules](docs/operations/review-and-integration.md). Target a complete
+submission-ready package by **November 19**, with **November 26** the latest recovery
+target before the December 3 deadline.
+
 ## Work and evidence
 
 | Area | Entry point |
