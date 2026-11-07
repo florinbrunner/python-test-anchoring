@@ -932,5 +932,38 @@
     "gate": null,
     "milestone": "M2",
     "issue": 99
+  },
+  {
+    "id": "T033",
+    "title": "Admit exact integer type checks for fixed curation requests",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T002",
+      "T031"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/execution/**",
+      "tests/execution/**",
+      "config/sandbox/restricted.Dockerfile",
+      "docs/operations/sandbox.md",
+      "scripts/quality.py",
+      "tests/test_repository_policy.py"
+    ],
+    "resources": [
+      "execution-contract"
+    ],
+    "acceptance": [
+      "Before implementation, pin the reviewed partial T032 commit and finite exact suite/implementation SHA-256 pairs for its strict integer checks; suite identities must be independent of the mutable aggregate build/plan digest, and any changed pair requires new review",
+      "Preserve default restricted-suite grammar and model report admission unchanged; add only a separately identified curation route selected by the exact reviewed byte pair, never a caller flag, name, task label or ordinary registry membership",
+      "Permit only a standalone assert type(actual) is int for an already bound local on that route; reserve type/int names, reject shadowing, aliases, reflection, alternate expressions and changed/unbound requests, and retain all existing grammar/resource limits",
+      "Bind the finite authorization input into the image source snapshot and validate its distinct curation admission/report identity only for the exact authorized pairs; do not auto-enroll source files, trust self-declared manifest hashes or alter the existing Mbpp/4 diagnostic contract",
+      "Run focused inert regressions for pair changes, missing authorization, reserved names, syntax refusal, report mismatch and unchanged default refusal, plus make check and make audit; independently review the exact implementation before integration",
+      "T032 retains fixture/driver/registry/build/execution ownership and normal-merges the completed prerequisite before refreshing build/plan identities; no source/suite rewriting, new candidate exposure, generic diagnostics, container build, stored Python execution, GPU/model/shared infrastructure operation or human/scientific/run approval in T033"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 101
   }
 ]
