@@ -18770,6 +18770,50 @@
         "op": "982a1656-3943-4c19-8497-492fb2c29b78",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794036488,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e4c05333-9cc1-4e43-a0de-660bb0696631",
+          "base": "main",
+          "epoch": 1,
+          "head": "a469a4e875c2bcb7bbdb8e425f92285d9e2e1ae4",
+          "merge_commit": "098c62b38a61c43d464d46aa96f701156ec91410",
+          "merged": false,
+          "pr": 77,
+          "same_repository": true,
+          "state": "open",
+          "task": "T025"
+        },
+        "head": "a469a4e875c2bcb7bbdb8e425f92285d9e2e1ae4",
+        "note": "Independent final reviewer accepted full T025 at exact head. Verified all 109 ordered reference cases, passing reference witness and defect failure at intended value assertion, actual isolation probe, 14 unique cleaned containers and eight unchanged T+ID records. Reconstructed all 16 archived outer receipts byte for byte with original hashes; raw outputs, sidecars and preflight failures preserved, no scanner exemptions. Observed image/source/profile and fixed command bindings verified. All 223 inert tests and full quality/contracts plus both audits pass. No model/held-out results or human approval claimed; T001 two-human review and run gates remain separate.",
+        "op": "818c502a-b389-4370-8a2e-daf353de887a",
+        "pr": 77,
+        "session": "c33920a8-6b8d-4828-83d6-3ad6c17eb64f",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "818c502a-b389-4370-8a2e-daf353de887a",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794036488,
+          "fix_rounds": 0,
+          "head": "a469a4e875c2bcb7bbdb8e425f92285d9e2e1ae4",
+          "note": "Independent final reviewer accepted full T025 at exact head. Verified all 109 ordered reference cases, passing reference witness and defect failure at intended value assertion, actual isolation probe, 14 unique cleaned containers and eight unchanged T+ID records. Reconstructed all 16 archived outer receipts byte for byte with original hashes; raw outputs, sidecars and preflight failures preserved, no scanner exemptions. Observed image/source/profile and fixed command bindings verified. All 223 inert tests and full quality/contracts plus both audits pass. No model/held-out results or human approval claimed; T001 two-human review and run gates remain separate.",
+          "pr": 77,
+          "recoveries": 0,
+          "session": "c33920a8-6b8d-4828-83d6-3ad6c17eb64f",
+          "task": "T025",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -23399,6 +23443,26 @@
         "task": "T026"
       }
     },
+    "818c502a-b389-4370-8a2e-daf353de887a": {
+      "fingerprint": "b2b6d89d5bd488661c9714c619938eb58730c1687778ab6c8507684724dee8f0",
+      "result": {
+        "action": "review",
+        "op": "818c502a-b389-4370-8a2e-daf353de887a",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794036488,
+          "fix_rounds": 0,
+          "head": "a469a4e875c2bcb7bbdb8e425f92285d9e2e1ae4",
+          "note": "Independent final reviewer accepted full T025 at exact head. Verified all 109 ordered reference cases, passing reference witness and defect failure at intended value assertion, actual isolation probe, 14 unique cleaned containers and eight unchanged T+ID records. Reconstructed all 16 archived outer receipts byte for byte with original hashes; raw outputs, sidecars and preflight failures preserved, no scanner exemptions. Observed image/source/profile and fixed command bindings verified. All 223 inert tests and full quality/contracts plus both audits pass. No model/held-out results or human approval claimed; T001 two-human review and run gates remain separate.",
+          "pr": 77,
+          "recoveries": 0,
+          "session": "c33920a8-6b8d-4828-83d6-3ad6c17eb64f",
+          "task": "T025",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "8241797a-3641-4c9b-997a-12545233fae1": {
       "fingerprint": "876cac929db2edf6bcefc3e3305e55ec0396949b5c512a93627b106bd771cb19",
       "result": {
@@ -26785,6 +26849,18 @@
       "session": "fdd7dc3a-9738-4c6c-9728-3fa4ed0c7fb4",
       "task": "T026",
       "verdict": "accept"
+    },
+    "77": {
+      "actor": "florinbrunner",
+      "at": 1794036488,
+      "fix_rounds": 0,
+      "head": "a469a4e875c2bcb7bbdb8e425f92285d9e2e1ae4",
+      "note": "Independent final reviewer accepted full T025 at exact head. Verified all 109 ordered reference cases, passing reference witness and defect failure at intended value assertion, actual isolation probe, 14 unique cleaned containers and eight unchanged T+ID records. Reconstructed all 16 archived outer receipts byte for byte with original hashes; raw outputs, sidecars and preflight failures preserved, no scanner exemptions. Observed image/source/profile and fixed command bindings verified. All 223 inert tests and full quality/contracts plus both audits pass. No model/held-out results or human approval claimed; T001 two-human review and run gates remain separate.",
+      "pr": 77,
+      "recoveries": 0,
+      "session": "c33920a8-6b8d-4828-83d6-3ad6c17eb64f",
+      "task": "T025",
+      "verdict": "accept"
     }
   },
   "tasks": {
@@ -27689,7 +27765,7 @@
       ],
       "state": "review",
       "submission": {
-        "head": "6f26d11fa950947cd182478b23423c3eaebbd6f4",
+        "head": "a469a4e875c2bcb7bbdb8e425f92285d9e2e1ae4",
         "pr": 77,
         "submitted_at": 1794034956
       },
