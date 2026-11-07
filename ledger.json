@@ -17154,6 +17154,74 @@
         "op": "216b5faf-2ea5-4800-90e8-7bf75f5e0946",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794033943,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 71,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "d4027975db8e4028247c197cd91a073546af5dafecb7875470cf25412f694898",
+              "id": "issue:71",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "f661e9886b7c0e32eb17e2c6e2d2040a835d995f0098b0bf8aa28d53a1578cd7",
+              "id": 6703514615,
+              "updated_at": "2026-11-07T06:44:19Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71#issuecomment-6703514615"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71",
+          "version": "f8844708497844c3e1739f912de9d8c984bc36d4338bfb8bf29edffe480d1ddb"
+        },
+        "issue": 71,
+        "note": "PR72 catalog registration merged and synced; T025 is ready and unclaimed. Agent handoff records the exact bounded 13-request-plus-probe plan to prepare for review, not execution approval. Next owner is Florin lead worker after actionable reviews; T001 human validation remains unchanged.",
+        "op": "bd08a1d6-16ea-42bc-97a6-b125ad6e1934",
+        "session": "206d2a87-d909-4038-af09-7f61c677d48b",
+        "task": "_intake",
+        "version": "f8844708497844c3e1739f912de9d8c984bc36d4338bfb8bf29edffe480d1ddb"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794033943,
+            "disposition": "handled",
+            "issue": 71,
+            "note": "PR72 catalog registration merged and synced; T025 is ready and unclaimed. Agent handoff records the exact bounded 13-request-plus-probe plan to prepare for review, not execution approval. Next owner is Florin lead worker after actionable reviews; T001 human validation remains unchanged.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "d4027975db8e4028247c197cd91a073546af5dafecb7875470cf25412f694898",
+                "id": "issue:71",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "f661e9886b7c0e32eb17e2c6e2d2040a835d995f0098b0bf8aa28d53a1578cd7",
+                "id": 6703514615,
+                "updated_at": "2026-11-07T06:44:19Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71#issuecomment-6703514615"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71",
+            "version": "f8844708497844c3e1739f912de9d8c984bc36d4338bfb8bf29edffe480d1ddb"
+          }
+        },
+        "op": "bd08a1d6-16ea-42bc-97a6-b125ad6e1934",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -17999,28 +18067,30 @@
     },
     "71": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794034833,
-        "session": "206d2a87-d909-4038-af09-7f61c677d48b",
-        "version": "f8844708497844c3e1739f912de9d8c984bc36d4338bfb8bf29edffe480d1ddb"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794033299,
+        "at": 1794033943,
         "disposition": "handled",
         "issue": 71,
-        "note": "Agent engineering proposal under current lead scope, not new human scientific authorization. Lead assigned bounded ADMIN catalog registration only to t004_compute_preflight; next action is independent review/merge/catalog sync, then normal claimed T025 implementation. No source execution or T001 gate relaxation occurred.",
+        "note": "PR72 catalog registration merged and synced; T025 is ready and unclaimed. Agent handoff records the exact bounded 13-request-plus-probe plan to prepare for review, not execution approval. Next owner is Florin lead worker after actionable reviews; T001 human validation remains unchanged.",
         "sources": [
           {
             "author": "florinbrunner",
             "hash": "d4027975db8e4028247c197cd91a073546af5dafecb7875470cf25412f694898",
             "id": "issue:71",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71"
+          },
+          {
+            "author": "florinbrunner",
+            "hash": "f661e9886b7c0e32eb17e2c6e2d2040a835d995f0098b0bf8aa28d53a1578cd7",
+            "id": 6703514615,
+            "updated_at": "2026-11-07T06:44:19Z",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71#issuecomment-6703514615"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71",
-        "version": "a995115cc9ac38ac890ff7bf37ac902760955b13d2c65b610542a9198b24b358"
+        "version": "f8844708497844c3e1739f912de9d8c984bc36d4338bfb8bf29edffe480d1ddb"
       }
     },
     "8": {
@@ -22906,6 +22976,42 @@
           }
         },
         "op": "b9a040c3-8cfd-4bdd-b373-f28976d2374b",
+        "task": "_intake"
+      }
+    },
+    "bd08a1d6-16ea-42bc-97a6-b125ad6e1934": {
+      "fingerprint": "3225455454804de17814ed063b501b9115dff8a8d977a8f8bc4e5ce265e0a2c6",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794033943,
+            "disposition": "handled",
+            "issue": 71,
+            "note": "PR72 catalog registration merged and synced; T025 is ready and unclaimed. Agent handoff records the exact bounded 13-request-plus-probe plan to prepare for review, not execution approval. Next owner is Florin lead worker after actionable reviews; T001 human validation remains unchanged.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "d4027975db8e4028247c197cd91a073546af5dafecb7875470cf25412f694898",
+                "id": "issue:71",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "f661e9886b7c0e32eb17e2c6e2d2040a835d995f0098b0bf8aa28d53a1578cd7",
+                "id": 6703514615,
+                "updated_at": "2026-11-07T06:44:19Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71#issuecomment-6703514615"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71",
+            "version": "f8844708497844c3e1739f912de9d8c984bc36d4338bfb8bf29edffe480d1ddb"
+          }
+        },
+        "op": "bd08a1d6-16ea-42bc-97a6-b125ad6e1934",
         "task": "_intake"
       }
     },
