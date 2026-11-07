@@ -23798,6 +23798,31 @@
         "task": "_catalog",
         "task_count": 29
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794043439,
+      "command": {
+        "action": "claim",
+        "op": "0a42bcc6-7094-425f-8b3a-5c60ecc0a5c7",
+        "session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
+        "task": "T029"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794047039,
+          "progress": "claimed",
+          "session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
+          "started_at": 1794043439
+        },
+        "op": "0a42bcc6-7094-425f-8b3a-5c60ecc0a5c7",
+        "state": "leased",
+        "submission": null,
+        "task": "T029"
+      }
     }
   ],
   "intake": {
@@ -25160,6 +25185,24 @@
         "state": "leased",
         "submission": null,
         "task": "T002"
+      }
+    },
+    "0a42bcc6-7094-425f-8b3a-5c60ecc0a5c7": {
+      "fingerprint": "37a71881de1eae035c5dedb6ce9a1f6daf1b9a3a2ed61f85eda3fcccd7c16f91",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794047039,
+          "progress": "claimed",
+          "session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
+          "started_at": 1794043439
+        },
+        "op": "0a42bcc6-7094-425f-8b3a-5c60ecc0a5c7",
+        "state": "leased",
+        "submission": null,
+        "task": "T029"
       }
     },
     "0af29041-5646-4d7b-9032-50c095938fcf": {
@@ -34466,20 +34509,26 @@
         "T003",
         "T028"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T029",
       "issue": 86,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794047039,
+        "progress": "claimed",
+        "session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
+        "started_at": 1794043439
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare the course inference environment and bounded pilot driver"
     }
