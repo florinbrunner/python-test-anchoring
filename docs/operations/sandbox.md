@@ -657,9 +657,80 @@ a subsequent course-label listing was empty. Individual attached runtime duratio
 were 0.150–0.244 seconds. No case was retried, repaired or regenerated.
 
 This is one fixed launch demonstration, not replay validation, the complete T002
-adversarial corpus, a development model pilot or a research result. The new active-at-
-stop timeout classification and inner/outer output-limit paths still need their own
-live proof. T002 remains incomplete, and public `execute()` stays disabled.
+adversarial corpus, a development model pilot or a research result. The later corpus below records separate replay, rejection and transcript-bound
+observations. The active-at-stop timeout and final-report bound still lack live proof. T002 remains incomplete, and public `execute()` stays disabled.
+
+## Restricted corpus continuation
+
+The fixed `--corpus` mode uses the same image/runtime/source-map/profile as the
+first demonstration. Its separate
+[corpus manifest](../../config/sandbox/restricted-corpus-image.json) pins the updated
+host driver and nine named input fixtures. The prior manifest retains every
+identity value; its historical host fingerprints use explicit `sha256:` archival
+notation, verified against accepted Git revision
+`ffe9c6a833c0265b9a5515386916e11eb8d20a93`. That revision retains the original
+executable manifest. The current archived metadata is not a launch manifest.
+The original raw attempt and build receipts remain unchanged. No image build is needed. The original
+mode fails closed against its archival manifest; only the reviewed corpus mode
+uses the new current manifest.
+
+The hand-authored corpus has these predeclared expected observations:
+
+| Fixed case | Expected observation |
+| --- | --- |
+| Parameterized reference and identical replay | Ten cases, including duplicate-value IDs; all pass in separate containers |
+| Parameterized known bug and identical replay | Ten cases; only the two zero-value cases fail; identical nodes and phase records |
+| Eleven rows, malformed syntax, skipped-only API, plugin declaration, report-hook forgery | Whole-suite grammar rejection; no repair or execution of rejected source |
+| Long assertion message | Explicit inner `transcript_limit` disposition, invalid |
+| Long literal parameter IDs | Explicit inner `report_limit` disposition, invalid |
+| Fixed integer arithmetic stress | Full delivery, exact receipt-only output, 10-second outer deadline, daemon-observed active kill and confirmed removal |
+
+Replay comparison binds unchanged suite/implementation hashes, exact ordered
+collection node IDs, predicted counts, every phase outcome and completion/exit
+flags. Only transcript timing and per-run outer identity are excluded. Every
+container ID must be distinct. A fresh boundary probe is required for this session;
+the original six-case demonstration is not replayed. Stop on the first unexpected
+observation and retain that attempt, including failure; do not tune source or retry
+for a favorable outcome.
+
+The deadline fixture contains 64 fixed sequential primitive arithmetic assignments,
+not a loop. It is parsed statically in host tests but never evaluated there. Its
+large integers are intended to consume CPU within the unchanged 256 MiB limit;
+actual timeout versus memory or observer failure must be established by the live
+receipt, not assumed from this design. Callback, child-process, file mutation,
+reflection, exit and collection-loop mechanisms are outside the accepted language.
+The previous named outer-boundary corpus remains the evidence for those containment
+mechanisms; grammar rejection alone does not establish container security.
+
+Florin/T002 owns these fixtures and their immutable attempt record. Retain
+exact input artifacts with the resulting evidence, using the same disposition as
+the original fixed receipt. These are engineering fixtures, not research outputs.
+The independently reviewed, single authorized
+[corpus attempt](../../config/sandbox/restricted-corpus-attempt-01.json) ran at
+23:07 ET on November 6. It stopped at the first unexpected disposition, as required:
+
+- The probe and ten preceding cases matched their expectations. Both parameterized
+  reference runs passed all ten cases; both bug runs failed exactly the two zero
+  cases. Actual ordered node IDs and phase records matched between fresh replays.
+- Eleven rows, malformed source, the skip call, plugin declaration and reporter-hook
+  attempt were rejected as whole suites. The long assertion message produced the
+  explicit validated `transcript_limit` disposition, counted invalid.
+- The intended report-limit fixture instead passed ten cases. Its observed node
+  IDs were `test_suite.py::test_identity[x0]` through `[x9]`, each 32 characters;
+  the complete two-record output was only 5,049 bytes. The long literal inputs
+  therefore did not establish a final-report limit. They remain unchanged.
+- The driver returned exit 1 with `complete: false`. It did not launch the deadline
+  case. All twelve probe/case container identities were distinct and their removal
+  was confirmed; a subsequent course-label listing was empty. No retry or source
+  tuning occurred. The receipt retains every raw output and canonical outcome.
+
+This partial engineering result establishes the exact parameterization/replay,
+rejection and transcript-bound observations above. It does not establish the final-
+report bound, live receipt-gated timeout, or the complete T002 contract. A future
+reviewed continuation must explain the actual pytest ID behavior and select a
+meaningful deterministic report-bound fixture before any new attempt. Select only
+that diagnostic and the untouched deadline case in a reviewed next pass; do not
+rerun successful cases merely to reach them. Historical attempts must remain visible; a failed engineering expectation is not a model zero.
 
 ## Work remaining before any untrusted execution
 
@@ -679,12 +750,17 @@ environment for the reference and each defect/mutant. Bound outer log capture an
 disable persistent daemon log growth. Kill and verify removal of every descendant
 before marking cleanup complete; startup/daemon failures stay infrastructure errors.
 
-The next step is to complete independent evidence review, then extend the fixed
-restricted corpus to the remaining timeout, output-limit, over-limit, parameterization,
-forgery and replay cases before any public execution decision. The current registry is only for reviewed engineering fixtures; dataset
-implementation eligibility and two-human scientific validation remain separate. Broader malformed, skipped/forgery and over-limit inputs still need live runtime
-checks beyond the exact empty, forbidden and two collection-error cases recorded
-above. The transport components alone do not establish container receipt or source
+The next step is to close the remaining report-limit and timeout evidence gaps,
+then implement the
+remaining manifest-gated non-fixture execution capability within T002. The current
+public `execute()` stub and toy-only selector are an engineering integration gap,
+not a human-validation prerequisite. A finite reviewed implementation-SHA/public-
+interface registry must be pinned into both host and image verification; unknown
+entries fail closed. Actual dataset registration and activation remain gated by
+the existing approvals. The current registry is only for reviewed engineering fixtures; dataset
+implementation eligibility and two-human scientific validation remain separate. The recorded malformed, skipped/forgery and over-limit corpus inputs now have
+actual whole-suite rejection evidence; this does not imply every adversarial form
+has been exhaustively exercised. The transport components alone do not establish container receipt or source
 execution safety. No host fallback is permitted, including collection. T002 acceptance
 and T006 remain blocked.
 

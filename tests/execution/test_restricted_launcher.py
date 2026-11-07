@@ -13,6 +13,7 @@ from unittest.mock import MagicMock, patch
 
 from src.test_anchoring.execution.docker_probe import CONFIG, Capture, capture
 from src.test_anchoring.execution.framing import frame_request
+from src.test_anchoring.execution.permitted import SuiteRejected, admit_suite
 from src.test_anchoring.execution.restricted_image import (
     BASE_IMAGE,
     SOURCE_MAP,
@@ -22,14 +23,17 @@ from src.test_anchoring.execution.restricted_image import (
     verify_manifest,
 )
 from src.test_anchoring.execution.restricted_launcher import (
+    CORPUS_CASES,
     RUNTIME_COMMAND,
     DockerControl,
     _run_one,
+    expected_case,
     fixed_request,
+    replay_equal,
     restricted_create,
     verify_restricted_created,
 )
-from src.test_anchoring.execution.restricted_report import input_receipt
+from src.test_anchoring.execution.restricted_report import PUBLIC_FUNCTIONS, input_receipt
 from tests.execution.test_docker_probe import COMMAND, created, probe
 from tests.execution.test_restricted_report import fixture, wire
 
@@ -306,3 +310,48 @@ class RestrictedLauncherTests(unittest.TestCase):
         self.assertFalse(result["cleanup_confirmed"])
         self.assertEqual(result["outcome"]["status"], "infrastructure_error")
         self.assertFalse(any(argv[0] == "rm" for argv, _ in control.events))
+
+
+class RestrictedCorpusTests(unittest.TestCase):
+    def test_fixed_admission_boundaries_without_running_fixture_source(self):
+        rejected = {"over_limit", "malformed", "skipped", "plugin", "forgery"}
+        for case in CORPUS_CASES:
+            request = fixed_request(case)
+            if case in rejected:
+                with self.subTest(case=case), self.assertRaises(SuiteRejected):
+                    admit_suite(request.suite, PUBLIC_FUNCTIONS)
+            else:
+                admitted = admit_suite(request.suite, PUBLIC_FUNCTIONS)
+                expected = (
+                    10 if case.startswith(("parameterized_", "replay_")) or case == "report_limit" else 1
+                )
+                self.assertEqual(admitted.predicted_cases, expected)
+        self.assertEqual(fixed_request("parameterized_reference"), fixed_request("replay_reference"))
+        self.assertEqual(fixed_request("parameterized_bug"), fixed_request("replay_bug"))
+        self.assertNotEqual(fixed_request("replay_reference"), fixed_request("replay_bug"))
+
+    def test_known_limit_requires_exact_runtime_reason(self):
+        item = {
+            "outcome": {"status": "invalid", "collected": 0, "passed": 0, "failed": 0},
+            "raw_output": '{}\n{"disposition":"limited","reason":"transcript_limit"}\n',
+        }
+        self.assertTrue(expected_case("output_limit", item))
+        self.assertFalse(expected_case("report_limit", item))
+        item["raw_output"] = '{}\n{"disposition":"rejected","reason":"grammar_rejected"}\n'
+        self.assertFalse(expected_case("output_limit", item))
+        item["outcome"] = {"status": "infrastructure_error", "collected": 0, "passed": 0, "failed": 0}
+        self.assertFalse(expected_case("over_limit", item))
+
+    def test_replay_binds_raw_inputs_actual_nodes_and_phases_not_timing(self):
+        request, _, report = fixture()
+        first = {"container_id": "first", "raw_output": wire(request, report).decode("latin-1")}
+        changed = copy.deepcopy(report)
+        changed["transcript"] = "a different elapsed time"
+        second = {"container_id": "second", "raw_output": wire(request, changed).decode("latin-1")}
+        self.assertTrue(replay_equal(first, second))
+        second["container_id"] = "first"
+        self.assertFalse(replay_equal(first, second))
+        second["container_id"] = "second"
+        changed["reports"][0]["outcome"] = "failed"
+        second["raw_output"] = wire(request, changed).decode("latin-1")
+        self.assertFalse(replay_equal(first, second))

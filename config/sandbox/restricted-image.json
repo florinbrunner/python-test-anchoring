@@ -16,15 +16,17 @@
     "src/test_anchoring/execution/restricted_report.py": "7044c94d8c010cccce04152eea1b8d055b327ccdfe32720eaf2f147e244db7ad",
     "src/test_anchoring/execution/restricted_runtime.py": "8a9e707796ff22eaa4711b4057df5433923c195241a8b798f2c1d08f2670ebf7"
   },
-  "host_inputs_sha256": {
-    "src/test_anchoring/execution/preflight.py": "22853fca16e34dda7960d7239965a7d4859be70b7e1d7cca25057a341f2b199f",
-    "config/sandbox/restricted_suite.py.txt": "f64b41ba6def5b76623e65a7f85603656f20294ca71e6dccd2def3c063fec2b6",
-    "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
-    "src/test_anchoring/execution/restricted_image.py": "e9d6f576afe07fb63100436c4db3b5143a83bae7774b2905475378a0b54cd5e0",
-    "src/test_anchoring/execution/restricted_launcher.py": "d3dd6994da686688dc7bee2da70eb7a7eb000e3e2d687b019646ce341e37d488",
-    "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
-    "src/test_anchoring/execution/docker_probe.py": "280e306c56f9a56a2c5c7ae0019531c505b3c7322d5d05e5efb047c940819491"
-  },
   "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
-  "build_receipt": "config/sandbox/restricted-build-03.json"
+  "build_receipt": "config/sandbox/restricted-build-03.json",
+  "host_input_digests": {
+    "src/test_anchoring/execution/preflight.py": "sha256:22853fca16e34dda7960d7239965a7d4859be70b7e1d7cca25057a341f2b199f",
+    "config/sandbox/restricted_suite.py.txt": "sha256:f64b41ba6def5b76623e65a7f85603656f20294ca71e6dccd2def3c063fec2b6",
+    "config/sandbox/toy_reference.py.txt": "sha256:5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
+    "src/test_anchoring/execution/restricted_image.py": "sha256:e9d6f576afe07fb63100436c4db3b5143a83bae7774b2905475378a0b54cd5e0",
+    "src/test_anchoring/execution/restricted_launcher.py": "sha256:d3dd6994da686688dc7bee2da70eb7a7eb000e3e2d687b019646ce341e37d488",
+    "config/sandbox/toy_bug.py.txt": "sha256:4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
+    "src/test_anchoring/execution/docker_probe.py": "sha256:280e306c56f9a56a2c5c7ae0019531c505b3c7322d5d05e5efb047c940819491"
+  },
+  "archival_manifest": "Historical image and host metadata only; original executable manifest retained in Git at the accepted revision. Not a current launch manifest.",
+  "original_manifest_revision": "git-commit:ffe9c6a833c0265b9a5515386916e11eb8d20a93"
 }

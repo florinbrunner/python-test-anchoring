@@ -39,6 +39,15 @@ HOST_INPUTS = {
     "config/sandbox/restricted_suite.py.txt",
     "config/sandbox/toy_reference.py.txt",
     "config/sandbox/toy_bug.py.txt",
+    "config/sandbox/restricted_parameterized.py.txt",
+    "config/sandbox/restricted_over_limit.py.txt",
+    "config/sandbox/restricted_malformed.py.txt",
+    "config/sandbox/restricted_skipped.py.txt",
+    "config/sandbox/restricted_plugin.py.txt",
+    "config/sandbox/restricted_forgery.py.txt",
+    "config/sandbox/restricted_output_limit.py.txt",
+    "config/sandbox/restricted_report_limit.py.txt",
+    "config/sandbox/restricted_deadline.py.txt",
 }
 
 

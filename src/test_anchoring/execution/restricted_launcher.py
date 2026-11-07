@@ -37,12 +37,26 @@ from .restricted_image import verify_manifest
 from .restricted_report import receipt_valid, report_evidence
 
 CASES = ("reference", "bug", "late_import", "unhashable", "empty", "forbidden")
+CORPUS_CASES = (
+    "parameterized_reference",
+    "parameterized_bug",
+    "replay_reference",
+    "replay_bug",
+    "over_limit",
+    "malformed",
+    "skipped",
+    "plugin",
+    "forgery",
+    "output_limit",
+    "report_limit",
+    "deadline",
+)
 RUNTIME_COMMAND = [*COMMAND[:-1], "/opt/team18/restricted_entry.py"]
 
 
 def fixed_request(case: str) -> ExecutionRequest:
     """Select only reviewed literal engineering inputs; never accept caller source."""
-    if case not in CASES:
+    if case not in (*CASES, *CORPUS_CASES):
         raise ValueError("unknown restricted engineering case")
     suite = (CONFIG / "restricted_suite.py.txt").read_bytes()
     if case == "late_import":
@@ -53,7 +67,10 @@ def fixed_request(case: str) -> ExecutionRequest:
         suite = b""
     elif case == "forbidden":
         suite = b"import os\n"
-    variant = "bug" if case == "bug" else "reference"
+    if case in CORPUS_CASES:
+        fixture = "parameterized" if case.startswith(("parameterized_", "replay_")) else case
+        suite = (CONFIG / f"restricted_{fixture}.py.txt").read_bytes()
+    variant = "bug" if case in {"bug", "parameterized_bug", "replay_bug"} else "reference"
     return ExecutionRequest(suite, (CONFIG / f"toy_{variant}.py.txt").read_bytes())
 
 
@@ -361,7 +378,50 @@ def _run_one(
     return evidence
 
 
-def run_demonstration() -> dict[str, Any]:
+def expected_case(case: str, item: dict[str, Any]) -> bool:
+    """Fail a fixed proof at the first unexpected disposition or accounting shape."""
+    outcome = item["outcome"]
+    counts = tuple(outcome[key] for key in ("collected", "passed", "failed"))
+    if case in {"reference", "parameterized_reference", "replay_reference"}:
+        total = 3 if case == "reference" else 10
+        return outcome["status"] == "passed" and counts == (total, total, 0)
+    if case in {"bug", "parameterized_bug", "replay_bug"}:
+        total, failed = (3, 1) if case == "bug" else (10, 2)
+        return outcome["status"] == "failed" and counts == (total, total - failed, failed)
+    if case == "deadline":
+        return outcome["status"] == "timeout" and counts == (0, 0, 0)
+    if outcome["status"] != "invalid" or counts != (0, 0, 0):
+        return False
+    if case in {"output_limit", "report_limit"}:
+        final = json.loads(item["raw_output"].encode("latin-1").splitlines()[1])
+        return final["disposition"] == "limited" and final["reason"] == (
+            "transcript_limit" if case == "output_limit" else "report_limit"
+        )
+    return True
+
+
+def replay_equal(first: dict[str, Any], second: dict[str, Any]) -> bool:
+    """Compare actual collection and phase records, excluding per-run outer IDs."""
+    if first["container_id"] == second["container_id"]:
+        return False
+    a, b = (json.loads(item["raw_output"].encode("latin-1").splitlines()[1]) for item in (first, second))
+    fields = (
+        "suite_sha256",
+        "implementation_sha256",
+        "predicted",
+        "collection",
+        "reports",
+        "collection_failures",
+        "collection_completed",
+        "suite_completed",
+        "pytest_exit_code",
+        "disposition",
+        "reason",
+    )
+    return all(a[key] == b[key] for key in fields)
+
+
+def run_demonstration(*, corpus: bool = False) -> dict[str, Any]:
     """Probe one pinned image, then fixed cases serially; no arbitrary input API."""
     receipt: dict[str, Any] = {
         "evidence_type": "fixed restricted engineering cases; no model results",
@@ -394,7 +454,8 @@ def run_demonstration() -> dict[str, Any]:
             raise ValueError("restricted runtime preflight blocked")
         if control.command(["ps", "-aq", "--filter", f"label={LABEL}"]).strip():
             raise ValueError("another course container exists")
-        manifest = json.loads((CONFIG / "restricted-image.json").read_text())
+        manifest_path = CONFIG / ("restricted-corpus-image.json" if corpus else "restricted-image.json")
+        manifest = json.loads(manifest_path.read_text())
         image = verify_manifest(manifest, control.metadata(["image", "inspect", manifest["image_id"]])[0])
         profile_bytes = (CONFIG / "seccomp.json").read_bytes()
         if hashlib.sha256(profile_bytes).hexdigest() != manifest["profile_sha256"]:
@@ -405,6 +466,7 @@ def run_demonstration() -> dict[str, Any]:
         receipt.update(
             image_id=image,
             inputs_sha256=manifest["inputs_sha256"],
+            host_inputs_sha256=manifest["host_inputs_sha256"],
             profile_sha256=manifest["profile_sha256"],
             server_engine=server["Version"],
         )
@@ -413,29 +475,33 @@ def run_demonstration() -> dict[str, Any]:
         if not probe["boundary_verified"] or not probe["cleanup_confirmed"]:
             return receipt
         identities = {probe["container_id"]}
-        for case in CASES:
+        for case in CORPUS_CASES if corpus else CASES:
             item = _run_one(control, image, profile, profile_path, case, boundary_verified=True)
             receipt["cases"].append(item)
-            outcome = item["outcome"]
-            expected = "passed" if case == "reference" else "failed" if case == "bug" else "invalid"
-            expected_counts = (3, 3, 0) if case == "reference" else (3, 2, 1) if case == "bug" else (0, 0, 0)
-            actual_counts = tuple(outcome[key] for key in ("collected", "passed", "failed"))
             if (
                 not item["cleanup_confirmed"]
                 or item.get("container_id") in identities
-                or outcome["status"] != expected
-                or actual_counts != expected_counts
+                or not expected_case(case, item)
             ):
                 return receipt
+            if case.startswith("replay_"):
+                original = next(
+                    previous
+                    for previous in receipt["cases"]
+                    if previous["case"] == case.replace("replay_", "parameterized_")
+                )
+                item["replay_equal"] = replay_equal(original, item)
+                if not item["replay_equal"]:
+                    return receipt
             identities.add(item["container_id"])
         receipt["complete"] = True
     return receipt
 
 
 def main() -> int:
-    if len(sys.argv) != 1:
-        raise ValueError("fixed demonstration accepts no arguments")
-    receipt = run_demonstration()
+    if sys.argv[1:] not in ([], ["--corpus"]):
+        raise ValueError("only the fixed --corpus mode is accepted")
+    receipt = run_demonstration(corpus=sys.argv[1:] == ["--corpus"])
     print(json.dumps(receipt, indent=2))
     return 0 if receipt["complete"] else 1
 
