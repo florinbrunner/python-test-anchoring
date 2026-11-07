@@ -3,7 +3,7 @@
   "execution_enabled": false,
   "verified_backend": null,
   "observed_on": "2026-11-06",
-  "evidence_type": "Fixed trusted boundary probes and image-baked toy pytest/scorer replay; arbitrary suite execution remains disabled",
+  "evidence_type": "Fixed trusted probes, toy pytest/scorer replay and reviewed fixed adversarial containment fixtures; arbitrary suite execution remains disabled",
   "observations": {
     "docker_context": "desktop-linux",
     "docker_server": "29.9.2",
@@ -20,8 +20,8 @@
   },
   "blockers": [
     "No independently accepted arbitrary-suite execution boundary",
-    "No authenticated report design for arbitrary Python suites and implementations",
-    "No live adversarial collection, resource exhaustion, cleanup or state-leakage evidence"
+    "Approved permitted-suite grammar and eligible-implementation report integrity are not implemented or validated",
+    "T009/T013 prompt and protocol freezes must incorporate the approved restriction before affected runs"
   ],
   "maintenance": {
     "owner": "florinbrunner / Team 18 lead",
@@ -53,5 +53,10 @@
   "trusted_probe_receipt": "config/sandbox/probe-receipt.json",
   "trusted_probe_image": "config/sandbox/image.json",
   "trusted_harness_receipt": "config/sandbox/toy-receipt.json",
-  "trusted_bug_image": "config/sandbox/toy-bug-image.json"
+  "trusted_bug_image": "config/sandbox/toy-bug-image.json",
+  "fixed_adversarial_receipts": [
+    "config/sandbox/boundary-attempt-01.json"
+  ],
+  "fixed_adversarial_image": "config/sandbox/boundary-image.json",
+  "permitted_suite_decision": "config/sandbox/permitted-suite-decision.json"
 }

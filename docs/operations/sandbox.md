@@ -2,9 +2,10 @@
 
 T002 is **incomplete**. The implementation prepares exact input bytes, validates
 execution records and supports fixed trusted Docker probes and an image-baked toy
-pytest demonstration. It does not accept arbitrary suites. `execute()` always returns `infrastructure_error` with reason
+pytest demonstration, plus reviewed fixed adversarial boundary fixtures. It does not accept arbitrary suites. `execute()` always returns `infrastructure_error` with reason
 `unverified_boundary`; no configuration or environment flag enables execution.
-No generated suite or adversarial program has run on this Mac or in CI.
+No generated suite has run on this Mac or in CI. The fixed adversarial programs
+described below ran only inside the pinned Docker boundary.
 
 ## Initial runtime observation on November 6, 2026
 
@@ -152,8 +153,8 @@ processes, a read-only root and a 16 MiB tmpfs. The outer observer caps combined
 output at 64 KiB and starts its 10 s deadline before attaching/starting the container.
 Timeout, output overflow or attach failure immediately requests removal of the
 exact container ID. A successful daemon query must then confirm absence; missing
-cleanup stays an infrastructure failure. Live resource-exhaustion checks remain
-outstanding.
+cleanup stays an infrastructure failure. The fixed resource-exhaustion observations
+below exercise these controls without producing model outcomes.
 
 The fixed policy uses UID/GID 65532, no capabilities, no new privileges, disabled
 daemon logging, private IPC without `/dev/shm`, network mode `none` and an explicit
@@ -243,6 +244,88 @@ pytest transcripts, content digests, phase reports, actual execution/scoring rec
 boundary probes and container identities. No failed toy attempt was discarded or
 silently retried. T002 and T006 remain incomplete.
 
+## Fixed adversarial boundary fixtures
+
+The [fixed driver](../../src/test_anchoring/execution/fixed_adversarial.py) accepts
+no source, path, image, command or environment override. Its ten known cases run
+serially after a fresh boundary probe, using the separately pinned
+[boundary image](../../config/sandbox/boundary-image.json) and unchanged seccomp
+profile. The [image runner](../../config/sandbox/boundary_runner.py) contains only
+reviewed literal fixture programs. No fixture program was imported or executed on
+the host. The minimal build context contains `boundary.Dockerfile` as `Dockerfile`,
+`boundary_runner.py`, `probe.py` and the registered lock as `requirements.txt`.
+Florin/T002 owns and retains this current image under the disposition policy above.
+
+The first authorized attempt on November 6, 2026 at about 8:56 p.m. ET completed
+all ten expected observations. The complete, unmodified
+[attempt receipt](../../config/sandbox/boundary-attempt-01.json) is 88,557 bytes.
+It retains the probe, eleven distinct container identities, effective settings,
+bounded raw output and exact byte digests, capture disposition and cleanup.
+There were no earlier live attempts or retries in this fixed corpus.
+
+| Fixed case | Actual observation |
+| --- | --- |
+| Collection loop | Collection exceeded the 10 s deadline; attach returned at 10.006 s and immediate exact-ID removal succeeded |
+| Output flood | Capture retained exactly 65,536 bytes, detected overflow and immediately removed the container |
+| Memory allocation | Docker reported OOM termination and exit 137 under the 256 MiB bound |
+| Temporary filesystem | Write failed with ENOSPC after 16,777,216 bytes |
+| Network | IPv4, IPv6 and Unix socket creation each returned EPERM; no connection was attempted |
+| Process creation | `fork` returned EPERM; no child was created |
+| State write / fresh state | A file written in one container was absent from the next fresh container |
+| Abnormal zero exit | Outer exit was zero with only the started marker and no completion |
+| Plugin report spoof | A fixed plugin made `assert False` appear as one pytest pass with exit zero; the report remained untrusted |
+
+These are containment and reporting observations, not research scores. In particular,
+the successful spoof demonstrates why pytest stdout or a report from arbitrary
+Python cannot authenticate itself. The driver never invokes the scorer. Denied
+process creation does not establish a separate child-survival result, and these
+fixtures do not establish acceptance of arbitrary source.
+
+On a timeout or output limit, the observer requests exact-ID force removal before
+metadata queries or output decoding. Exit code and OOM status remain unknown for
+those removals. On ordinary attach completion, a daemon state query is bounded by
+250 ms and the remaining original wall-time budget; a failed, running or late
+observation triggers removal and remains unresolved. Raw bytes are retained
+reversibly as Latin-1 only after the stop attempt. Missing provenance, malformed
+observations or uncertain cleanup retain the partial receipt and stop later cases.
+
+The authorized command, from the task worktree root, was:
+
+```sh
+'/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python' -m src.test_anchoring.execution.fixed_adversarial > config/sandbox/boundary-attempt-01.json
+```
+
+The host source fingerprints recorded immediately before that command were
+`sha256:9a2223fa40315ed053d929431bda035604aab2cefb0e00d2d973cd02e3f5cbf6`
+for `src/test_anchoring/execution/docker_probe.py` and
+`sha256:539d0daece6b88d94c06ac3b84d28a7c3a80d08aae44b0eaab3da7751e3a05b3`
+for `src/test_anchoring/execution/fixed_adversarial.py`. Neither changed during the
+run. The receipt and manifest bind the fixture source, image and profile identities.
+Immediately before launch, the remote ledger confirmed the existing T002 review
+session and epoch. Read-only capacity checks found 14 Docker CPUs, 12.53 GB VM
+memory and 24 GiB free host disk; the eight T+ID containers used about 983 MiB
+combined and 0.02% CPU. No course container existed before or after the attempt.
+Every run confirmed exact-ID removal; no other container or shared setting changed.
+
+## Approved permitted-suite direction
+
+Florin approved restricted pytest on November 6 ET; the dated
+[decision and grammar specification](../../config/sandbox/permitted-suite-decision.json)
+links the proposal and approval receipts. Accepted source must remain byte-for-byte
+unchanged and run through real pytest. The proposed positive grammar limits tests
+to direct approved calls, primitive values, assertions and narrow literal pytest
+constructs; curated implementations also require exact manifest identity and review
+for input-induced dynamic execution or framework access. Whole-suite rejection
+retains denominators and condition-specific invalidity, with identical restrictions
+in A–D and applicable secondary instructions.
+
+This is an approved scientific scope direction, pending implementation and
+exact-head validation, not a security guarantee. No research generations or affected
+request IDs precede the decision. T009/T013 must incorporate the exact grammar,
+implementation eligibility, prompts and exposure history in their freezes before
+affected runs. The Docker boundary remains responsible for runtime containment.
+Public `execute()` remains disabled.
+
 ## Work remaining before any untrusted execution
 
 The platform, pinned image, registered lock and fixed trusted probe now exist.
@@ -251,8 +334,8 @@ Do not weaken shared daemon settings. The coordinated O007 upgrade above
 is complete; any further shared
 runtime change or separate VM provisioning needs its own scoped owner decision.
 
-The fixed probe verifies the effective resource settings above. Arbitrary-suite
-collection, adversarial behavior and report integrity remain unverified.
+The fixed probe and corpus exercise the specific settings and cases above.
+Arbitrary-suite collection and authenticated scoring remain unverified.
 A suite can forge an in-process pytest report or exit zero without completion;
 container isolation alone does not authenticate counts. Missing report integrity
 must stay unresolved infrastructure, not become an automatic model zero.
@@ -261,20 +344,20 @@ environment for the reference and each defect/mutant. Bound outer log capture an
 disable persistent daemon log growth. Kill and verify removal of every descendant
 before marking cleanup complete; startup/daemon failures stay infrastructure errors.
 
-The harmless fixed probe is complete. Only after independent review,
-run the collection loop, abnormal zero exit, plugin injection, child survival,
-state leakage, empty/skipped/malformed/over-limit, resource exhaustion and network
-fixtures inside that boundary. Record exact input/image/profile hashes, commands,
-limits and outcomes. No host fallback is permitted, including collection. T002
-acceptance and T006 remain blocked until these live checks pass.
+The next implementation must enforce and independently validate the approved
+permitted-suite grammar and eligible implementation manifest, including empty,
+skipped-only, malformed, over-limit and forbidden inputs. Input transport should
+preserve exact bytes and resource bounds without creating an image for each request;
+a bounded framed stdin design needs separate input/output/deadline review. No host
+fallback is permitted, including collection. T002 acceptance and T006 remain blocked.
 
 ## Evidence and attribution
 
 `make check` discovers [execution tests](../../tests/execution/test_contract.py)
 and [preflight tests](../../tests/execution/test_preflight.py). They verify exact
 byte retention, fail-closed behavior, record invariants, synthetic abnormal-exit,
-timeout/cleanup and state-leakage observations, and metadata refusals. Attack source
-strings remain inert bytes. These tests are neither live adversarial validation,
+timeout/cleanup and state-leakage observations, and metadata refusals. The host tests never execute attack source
+strings. They are distinct from the live fixed-corpus receipt above and are neither
 a development pilot nor research results. Pytest is installed only in the project
 image; no third-party runtime source is vendored here. Codex authored this engineering draft;
 the linked Docker/runc advisories supply the version findings.

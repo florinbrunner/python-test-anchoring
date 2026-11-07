@@ -58,13 +58,35 @@ COMMAND = [
     "-B",
     "/opt/team18/probe.py",
 ]
-FIXED_MODES = {"probe", "bug-probe", "toy-reference", "toy-bug"}
+BOUNDARY_CASES = (
+    "collection_timeout",
+    "output_limit",
+    "memory_limit",
+    "tmpfs_limit",
+    "network_denied",
+    "process_denied",
+    "state_write",
+    "state_fresh",
+    "abnormal_zero",
+    "plugin_report_spoof",
+)
+BOUNDARY_INPUTS = {
+    "config/sandbox/boundary.Dockerfile",
+    "config/sandbox/boundary_runner.py",
+    "config/sandbox/probe.py",
+    "requirements/sandbox.txt",
+}
+FIXED_MODES = {"probe", "bug-probe", "toy-reference", "toy-bug", "boundary-probe"} | {
+    f"boundary-{case}" for case in BOUNDARY_CASES
+}
 
 
 def fixed_command(mode: str) -> list[str]:
     """Resolve only reviewed built-in entrypoints; never accept a caller command."""
     if mode not in FIXED_MODES:
         raise ValueError("unsupported_fixed_mode")
+    if mode.startswith("boundary-") and mode != "boundary-probe":
+        return [*COMMAND[:-1], "/opt/team18/boundary_runner.py", mode.removeprefix("boundary-")]
     return [*COMMAND[:-1], "/opt/team18/toy_runner.py"] if mode.startswith("toy-") else COMMAND
 
 
@@ -259,6 +281,8 @@ def _run_fixed(mode: str) -> dict[str, Any]:
     """Run a reviewed built-in entrypoint, serially across this repository's worktrees."""
     fixed_command(mode)
     is_bug = mode in {"bug-probe", "toy-bug"}
+    boundary_image = mode.startswith("boundary-")
+    boundary_case = boundary_image and mode != "boundary-probe"
     evidence: dict[str, Any] = {
         "execution_enabled": False,
         "evidence_type": "trusted toy execution" if mode.startswith("toy-") else "trusted boundary probe",
@@ -303,8 +327,15 @@ def _run_fixed(mode: str) -> dict[str, Any]:
             raise ValueError("runtime_preflight_blocked")
         if command(["ps", "-aq", "--filter", f"label={LABEL}"]).strip():
             raise ValueError("another_course_container_exists")
-        manifest = json.loads((CONFIG / ("toy-bug-image.json" if is_bug else "image.json")).read_text())
-        expected_inputs = COMMON_INPUTS | {f"config/sandbox/toy_{'bug' if is_bug else 'reference'}.py.txt"}
+        manifest_name = (
+            "boundary-image.json" if boundary_image else ("toy-bug-image.json" if is_bug else "image.json")
+        )
+        manifest = json.loads((CONFIG / manifest_name).read_text())
+        expected_inputs = (
+            BOUNDARY_INPUTS
+            if boundary_image
+            else COMMON_INPUTS | {f"config/sandbox/toy_{'bug' if is_bug else 'reference'}.py.txt"}
+        )
         if set(manifest["inputs_sha256"]) != expected_inputs:
             raise ValueError("image_build_input_set_changed")
         for path, expected_digest in manifest["inputs_sha256"].items():
@@ -334,6 +365,7 @@ def _run_fixed(mode: str) -> dict[str, Any]:
         name = f"course-t002-{run}"
         container = ""
         removed = False
+        attached_result: Capture | None = None
         try:
             candidate = command(create_arguments(image, name, run, profile_path, mode)).decode().strip()
             if re.fullmatch(r"[0-9a-f]{64}", candidate) is None:
@@ -344,10 +376,52 @@ def _run_fixed(mode: str) -> dict[str, Any]:
             if created["Id"] != container:
                 raise ValueError("container_identity_mismatch")
             verify_created(created, image=image, name=name, run=run, profile=profile, mode=mode)
+            evidence["configuration_verified"] = True
             started = time.monotonic()
             result = capture([*base, "start", "--attach", container], env=env)
+            attached_result = result
             evidence["elapsed_seconds"] = round(time.monotonic() - started, 3)
             evidence["capture"] = {k: v for k, v in asdict(result).items() if k != "output"}
+            if boundary_case:
+                evidence["evidence_type"] = "fixed adversarial engineering observation; never a model outcome"
+                evidence["case"] = mode.removeprefix("boundary-")
+                wall_remaining = 10 - (time.monotonic() - started)
+                if result.timed_out or result.overflow or wall_remaining <= 0:
+                    command(["rm", "--force", container])
+                    removed = True
+                    evidence["outer_disposition"] = "removed_at_limit"
+                    # Removal proves stop, not an exit code or absence of an OOM event.
+                    evidence["outer_state"] = {"Status": "removed", "ExitCode": None, "OOMKilled": None}
+                else:
+                    # Attach completion can also mean connection loss. A small query
+                    # inside the remaining budget must prove the exact process exited.
+                    inspected = capture(
+                        [*base, "inspect", container], env=env, seconds=min(0.25, wall_remaining)
+                    )
+                    if (
+                        inspected.returncode
+                        or inspected.timed_out
+                        or inspected.overflow
+                        or time.monotonic() - started >= 10
+                    ):
+                        raise ValueError("boundary_exit_inspection_failed")
+                    state = json.loads(inspected.output)[0]
+                    if (
+                        state["Id"] != container
+                        or state["State"]["Running"]
+                        or state["State"]["Pid"] != 0
+                        or state["State"]["Status"] != "exited"
+                        or state["State"]["Error"]
+                    ):
+                        raise ValueError("boundary_outer_exit_unconfirmed")
+                    evidence["outer_disposition"] = "observed_exited"
+                    evidence["outer_state"] = {
+                        key: state["State"][key]
+                        for key in ("Status", "ExitCode", "OOMKilled", "StartedAt", "FinishedAt")
+                    }
+                evidence["outer_observed"] = True
+                # The finally block still removes this exact ID and verifies absence.
+                return evidence
             if result.timed_out or result.overflow or result.returncode:
                 # Kill the owned container immediately, before any slow inspect/list call.
                 command(["rm", "--force", container])
@@ -431,7 +505,14 @@ def _run_fixed(mode: str) -> dict[str, Any]:
                 evidence["cleanup_confirmed"] = False
             if not evidence["cleanup_confirmed"]:
                 evidence["boundary_verified"] = False
+                evidence["outer_observed"] = False
                 evidence["reason"] = "cleanup_unconfirmed"
+            if boundary_case and attached_result is not None:
+                # Preserve bytes reversibly, only after stop/removal was attempted.
+                evidence["raw_output"] = attached_result.output.decode("latin-1")
+                evidence["raw_output_encoding"] = "latin-1"
+                evidence["output_digest"] = "sha256:" + hashlib.sha256(attached_result.output).hexdigest()
+                evidence["retained_output_bytes"] = len(attached_result.output)
     return evidence
 
 

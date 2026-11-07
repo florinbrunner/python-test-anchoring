@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-06 ET",
+  "human_approval": "Florin Dominik Brunner",
+  "approval_receipt": "https://github.com/florinbrunner/python-test-anchoring/pull/49#issuecomment-6700521273",
+  "proposal": "https://github.com/florinbrunner/python-test-anchoring/pull/49#issuecomment-6700512861",
+  "status": "Approved direction; grammar implementation and exact-head validation remain pending",
+  "research_exposure": "No prior project research generations; no affected request IDs exist. Fixed engineering fixtures are separate evidence.",
+  "decision": "Use real pinned pytest on unchanged raw source within an explicitly restricted permitted format. Docker remains the isolation boundary; syntax restrictions alone are not a security guarantee.",
+  "permitted": [
+    "Comments and module/function docstrings; exact public-interface import without alias or rebinding; optional import pytest",
+    "Unique plain test_* functions without annotations, defaults, varargs or fixture parameters, except names bound by the permitted literal parametrize decorator",
+    "Local single-name assignments; primitive literals and list/tuple/dict/set data; indexing/slicing; arithmetic, boolean and comparison expressions",
+    "Direct approved public-function calls, direct asserts and direct call statements; unexpected valid-input exceptions may detect defects",
+    "Exact with pytest.raises(approved built-in exception), without as; pytest.approx over literal numeric expected values",
+    "At most one pytest.mark.parametrize per test with literal argument names and rows; no indirect mode, marks or callable IDs; predicted 1–10 total cases must match actual pytest collection",
+    "Fixed pure builtins len, sorted, min, max, sum, abs and round over primitive-data arguments; no module/function objects as data"
+  ],
+  "rejected": [
+    "Other imports or attributes, reflection/dunders, dynamic code, classes, helpers, lambdas or comprehensions",
+    "Loops, randomization, hooks/plugins, fixtures, skips/xfail, try/catch, global/nonlocal, or framework/implementation mutation",
+    "Duplicate test/import names, rebinding approved names, computed decorators/defaults/annotations, or callable/module values outside approved call positions",
+    "Any whole suite outside the final frozen grammar; never repair, rewrite, trim or remove failing tests"
+  ],
+  "implementation_eligibility": "Only manifest-pinned curated deterministic implementations reviewed to exclude framework access, input-induced eval/exec/import/callback/reflection, and non-primitive capability-bearing outputs. Existing two-human task/defect validation remains required.",
+  "scientific_effect": "This narrows formerly unspecified pytest forms. Rejections retain fixed denominators; report invalidity by condition. Apply identical format instructions across A–D and applicable secondary generation conditions.",
+  "freeze_integration": "T009 and T013 must integrate the exact evaluator/prompt grammar, primitive-value definition, builtin/exception list, annotation/name rules, eligibility checks and exposure record before affected generation. Do not silently expand the subset after outcomes.",
+  "public_execution_enabled": false
+}
