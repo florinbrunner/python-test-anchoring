@@ -19954,6 +19954,88 @@
         "op": "c177c7b2-3145-40ab-bbec-c45409e29839",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794037456,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 3,
+        "evidence": {
+          "issue": 9,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
+              "id": "issue:9",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+              "id": 6700705856,
+              "updated_at": "2026-11-07T02:00:04Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "3db2dd3247db6bf773f237ac1d076f675983113f67c5329d1af08ec7ac632c44",
+              "id": 6704022553,
+              "updated_at": "2026-11-07T07:39:45Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6704022553"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+          "version": "4f4461d99e14f088cefe341de2f34e2a4afc4d18e11e576ec4f77009f8977730"
+        },
+        "issue": 9,
+        "note": "Existing human direction in Issue28 comment6697071380 supports temporary lead-agent coverage; agent allocation6704022553 adds no human or run approval. Reviewed PR79 is merged/synced, separating T009 method readiness from T012 materials and T013 actual tokenizer/final freeze. T009 worker owns the next scoped implementation through normal claim; Christopher retains accountable lane. Actual model feasibility and human validation remain pending.",
+        "op": "a33536fe-eb0a-40c7-bcf6-815de12191ec",
+        "session": "fe4c4399-805d-46c2-baac-b96c7f5b6ba8",
+        "task": "_intake",
+        "version": "4f4461d99e14f088cefe341de2f34e2a4afc4d18e11e576ec4f77009f8977730"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794037456,
+            "disposition": "handled",
+            "issue": 9,
+            "note": "Existing human direction in Issue28 comment6697071380 supports temporary lead-agent coverage; agent allocation6704022553 adds no human or run approval. Reviewed PR79 is merged/synced, separating T009 method readiness from T012 materials and T013 actual tokenizer/final freeze. T009 worker owns the next scoped implementation through normal claim; Christopher retains accountable lane. Actual model feasibility and human validation remain pending.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
+                "id": "issue:9",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+                "id": 6700705856,
+                "updated_at": "2026-11-07T02:00:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "3db2dd3247db6bf773f237ac1d076f675983113f67c5329d1af08ec7ac632c44",
+                "id": 6704022553,
+                "updated_at": "2026-11-07T07:39:45Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6704022553"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+            "version": "4f4461d99e14f088cefe341de2f34e2a4afc4d18e11e576ec4f77009f8977730"
+          }
+        },
+        "op": "a33536fe-eb0a-40c7-bcf6-815de12191ec",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -20876,18 +20958,13 @@
     },
     "9": {
       "epoch": 3,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794038345,
-        "session": "fe4c4399-805d-46c2-baac-b96c7f5b6ba8",
-        "version": "4f4461d99e14f088cefe341de2f34e2a4afc4d18e11e576ec4f77009f8977730"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794016862,
+        "at": 1794037456,
         "disposition": "handled",
         "issue": 9,
-        "note": "Agent handoff at issue 9 comment 6700705856 matches the owner decision independently received in this lead chat and recorded in PR49 comment 6700521273. T002 exact head 31ccf7c retains the dated decision; Christopher/T009 must incorporate the final reviewed contract into prompts, and T013 must freeze its version before generation. No human validation, generated execution or compute authority inferred from this agent comment.",
+        "note": "Existing human direction in Issue28 comment6697071380 supports temporary lead-agent coverage; agent allocation6704022553 adds no human or run approval. Reviewed PR79 is merged/synced, separating T009 method readiness from T012 materials and T013 actual tokenizer/final freeze. T009 worker owns the next scoped implementation through normal claim; Christopher retains accountable lane. Actual model feasibility and human validation remain pending.",
         "sources": [
           {
             "author": "florinbrunner",
@@ -20901,10 +20978,17 @@
             "id": 6700705856,
             "updated_at": "2026-11-07T02:00:04Z",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+          },
+          {
+            "author": "florinbrunner",
+            "hash": "3db2dd3247db6bf773f237ac1d076f675983113f67c5329d1af08ec7ac632c44",
+            "id": 6704022553,
+            "updated_at": "2026-11-07T07:39:45Z",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6704022553"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
-        "version": "7862971bf6d0e7ad443c21c9ad2aefefa85f4c3c7370bec7e036f52073558e84"
+        "version": "4f4461d99e14f088cefe341de2f34e2a4afc4d18e11e576ec4f77009f8977730"
       }
     }
   },
@@ -25428,6 +25512,49 @@
           }
         },
         "op": "a1604cdf-d093-4e14-b454-4a28f652c259",
+        "task": "_intake"
+      }
+    },
+    "a33536fe-eb0a-40c7-bcf6-815de12191ec": {
+      "fingerprint": "bd2cc3f1f7e6aba673cd83de5fddd7c7a0ebff2ec5a8fc4eac948b1a230a02d2",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794037456,
+            "disposition": "handled",
+            "issue": 9,
+            "note": "Existing human direction in Issue28 comment6697071380 supports temporary lead-agent coverage; agent allocation6704022553 adds no human or run approval. Reviewed PR79 is merged/synced, separating T009 method readiness from T012 materials and T013 actual tokenizer/final freeze. T009 worker owns the next scoped implementation through normal claim; Christopher retains accountable lane. Actual model feasibility and human validation remain pending.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
+                "id": "issue:9",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+                "id": 6700705856,
+                "updated_at": "2026-11-07T02:00:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "3db2dd3247db6bf773f237ac1d076f675983113f67c5329d1af08ec7ac632c44",
+                "id": 6704022553,
+                "updated_at": "2026-11-07T07:39:45Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6704022553"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+            "version": "4f4461d99e14f088cefe341de2f34e2a4afc4d18e11e576ec4f77009f8977730"
+          }
+        },
+        "op": "a33536fe-eb0a-40c7-bcf6-815de12191ec",
         "task": "_intake"
       }
     },
