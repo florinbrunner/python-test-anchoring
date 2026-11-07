@@ -79,7 +79,11 @@ serialization bytes. The bulk dataset was not retained.
 
 The release repository's [Apache-2.0 license](https://github.com/evalplus/mbppplus_release/blob/64fc4195b858a17cdfdb3324f0baf37939144e14/LICENSE)
 is retained as [MBPPPlus-LICENSE.txt](../../records/curation/MBPPPlus-LICENSE.txt).
-Credit the MBPP authors Austin et al. and EvalPlus authors Liu et al.; the original
+The underlying [Google MBPP dataset card](https://huggingface.co/datasets/google-research-datasets/mbpp)
+identifies the data as CC-BY-4.0. Preserve that attribution and the release
+repository’s Apache-2.0 notice; release metadata does not establish relicensing of
+upstream material. Credit Austin et al., *Program Synthesis with Large Language
+Models* (2021), and Liu et al., *EvalPlus* (2023); the original
 reference and test inputs belong to their respective authors. This private project
 adds contract clarifications, an injected defect, witness, boundary code and tests
 with Codex assistance. The broader license/literature audit belongs to T008.
@@ -87,8 +91,9 @@ with Codex assistance. The broader license/literature audit belongs to T008.
 No selection depended on model outputs. `Mbpp/2` was inspected first and rejected
 because the set-to-tuple reference leaves output order unspecified. `Mbpp/3` was
 also inspected while comparing simple candidates. `Mbpp/4` supplies a clear ordered
-collection contract. These three task IDs are development-exposed permanently;
-T011/T012 must exclude all three from evaluation, including rejected candidates.
+collection contract. The later T008 dataset-card license check also displayed a `Mbpp/601` excerpt.
+These four task IDs are development-exposed permanently;
+T011/T012 must exclude all four from evaluation, including rejected candidates.
 `validate_disjoint` rejects duplicate identities, split mismatch and evaluation
 IDs listed in development exposure records. It checks supplied records; later
 curation must carry forward the complete exposure register, not omit rejected IDs.

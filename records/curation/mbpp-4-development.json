@@ -47,7 +47,7 @@
       "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
       "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
       "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
-      "license": "Apache-2.0; retained MBPPPlus-LICENSE.txt from the pinned upstream release commit. Upstream authors retain their rights.",
+      "license": "MBPP underlying data: CC-BY-4.0 per Google Research Datasets MBPP card (https://huggingface.co/datasets/google-research-datasets/mbpp). MBPP+ release repository: Apache-2.0, retained MBPPPlus-LICENSE.txt. Credit Austin et al., Program Synthesis with Large Language Models (2021), and Liu et al., EvalPlus (2023). Preserve both source notices and identify this project\u2019s modifications; do not treat release metadata as relicensing original material.",
       "changes": "Task Mbpp/4 only; original source record retained as parsed JSON. Written contract clarifies ordering, multiplicity and non-mutation; excludes bool accepted incidentally by isinstance(int). New designated set-dedup defect and independent witness authored with Codex assistance; no model outputs used."
     },
     "rejected_ambiguities": [
@@ -59,12 +59,14 @@
     "exposure": [
       "2026-11-06: Codex inspected full Mbpp/2 record and prompt/reference/base tests for Mbpp/3 and Mbpp/4; all three IDs are development-exposed and must be excluded from any held-out pool.",
       "2026-11-06: Mbpp/4 full upstream record retained for human review; upstream inputs are evaluator-only. No other task records or model outputs inspected. Decompressed release traversed mechanically to locate these IDs; no other records retained or displayed.",
-      "No execution of upstream, designated-bug or generated research Python; syntax compilation only. Two human specification/reference/witness approvals remain pending."
+      "No execution of upstream, designated-bug or generated research Python; syntax compilation only. Two human specification/reference/witness approvals remain pending.",
+      "2026-11-06: During T008 license verification the primary Google MBPP dataset-card viewer displayed the Mbpp/601 task excerpt. Treat Mbpp/601 as development-exposed too; it must not enter the held-out pool."
     ],
     "exposed_task_ids": [
       "Mbpp/2",
       "Mbpp/3",
-      "Mbpp/4"
+      "Mbpp/4",
+      "Mbpp/601"
     ]
   },
   "reviews": []
