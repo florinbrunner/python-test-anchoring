@@ -281,3 +281,11 @@ python -s -m scripts.slurm.pilot cancel --root /storage/ice1/6/2/fbrunner3/pytho
 The preparation tests use inert byte strings and synthetic scheduler/approval records.
 Actual scheduler output compatibility, checkpoint integrity, environment imports and
 GPU feasibility must be observed before the affirmative run record is approved.
+
+The next compatibility/provisioning step is tracked in T030's
+[partial plan](../../records/compute/pace-provisioning-plan.json) and
+[manual collection instructions](compute-preflight.md#t030-compatibility-collection-and-provisioning-boundary).
+It uses the known system Python candidate without activating a T+ID environment.
+No current runtime proof, CPU allocation, package installation or pilot launch is
+claimed. Actual observations must precede any evidence-driven dependency/path
+adaptation; the T029 pins and research settings remain unchanged.
