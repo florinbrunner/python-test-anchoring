@@ -16967,6 +16967,88 @@
         "op": "23ea475d-4182-4344-a380-2ba09bd2e31b",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794033919,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "waiting",
+        "epoch": 2,
+        "evidence": {
+          "issue": 29,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "0fd3702a20d61ca433c352317829475040a0e0f7d2815cfdc8151a8cfbbd2863",
+              "id": "issue:29",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "136b0229877b6981ad99340c6e621a6abc0af2347539a592b374e03ad021732b",
+              "id": 6697942631,
+              "updated_at": "2026-11-06T23:02:03Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6697942631"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "4667a61d538060df609b48de832d45db9104d1c489ef1936c5c7896880606bb1",
+              "id": 6703477489,
+              "updated_at": "2026-11-07T06:40:11Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6703477489"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29",
+          "version": "ad8f73b28bc627b980c02f9541865acb108335aadd7f8f176dca2e2c11eec53d"
+        },
+        "issue": 29,
+        "note": "Existing owner gateway permission remains approved; agent preflight update documents interactive sudo/PACE authentication still needed, not a new permission decision. PR70 records no-go without shared-host changes. Next owner Florin authenticates when available; lead resumes confined read-only checks afterward, while T025 proceeds offline.",
+        "op": "eb08400b-c791-4739-8370-8253658dea28",
+        "session": "bb6e4aa5-d1b7-4874-905f-ebf8f1be25e2",
+        "task": "_intake",
+        "version": "ad8f73b28bc627b980c02f9541865acb108335aadd7f8f176dca2e2c11eec53d"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794033919,
+            "disposition": "waiting",
+            "issue": 29,
+            "note": "Existing owner gateway permission remains approved; agent preflight update documents interactive sudo/PACE authentication still needed, not a new permission decision. PR70 records no-go without shared-host changes. Next owner Florin authenticates when available; lead resumes confined read-only checks afterward, while T025 proceeds offline.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "0fd3702a20d61ca433c352317829475040a0e0f7d2815cfdc8151a8cfbbd2863",
+                "id": "issue:29",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "136b0229877b6981ad99340c6e621a6abc0af2347539a592b374e03ad021732b",
+                "id": 6697942631,
+                "updated_at": "2026-11-06T23:02:03Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6697942631"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "4667a61d538060df609b48de832d45db9104d1c489ef1936c5c7896880606bb1",
+                "id": 6703477489,
+                "updated_at": "2026-11-07T06:40:11Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6703477489"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29",
+            "version": "ad8f73b28bc627b980c02f9541865acb108335aadd7f8f176dca2e2c11eec53d"
+          }
+        },
+        "op": "eb08400b-c791-4739-8370-8253658dea28",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -17511,18 +17593,13 @@
     },
     "29": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794034809,
-        "session": "bb6e4aa5-d1b7-4874-905f-ebf8f1be25e2",
-        "version": "ad8f73b28bc627b980c02f9541865acb108335aadd7f8f176dca2e2c11eec53d"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794007118,
-        "disposition": "handled",
+        "at": 1794033919,
+        "disposition": "waiting",
         "issue": 29,
-        "note": "Recorded Florin gateway ownership and course-use approval from https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6697942631 in owners.md and infrastructure.md via reviewed, CI-passing PR #46. Next: existing T004 / Christopher lane verifies live route/access before use with separate SSH sessions and project paths. No VPN, firewall, service, cache, GPU or other infrastructure actions performed.",
+        "note": "Existing owner gateway permission remains approved; agent preflight update documents interactive sudo/PACE authentication still needed, not a new permission decision. PR70 records no-go without shared-host changes. Next owner Florin authenticates when available; lead resumes confined read-only checks afterward, while T025 proceeds offline.",
         "sources": [
           {
             "author": "florinbrunner",
@@ -17536,10 +17613,17 @@
             "id": 6697942631,
             "updated_at": "2026-11-06T23:02:03Z",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6697942631"
+          },
+          {
+            "author": "florinbrunner",
+            "hash": "4667a61d538060df609b48de832d45db9104d1c489ef1936c5c7896880606bb1",
+            "id": 6703477489,
+            "updated_at": "2026-11-07T06:40:11Z",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6703477489"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29",
-        "version": "c80397d61f0058258464c443e5fccc00679939884bdbbc38942b93e17c82c4b2"
+        "version": "ad8f73b28bc627b980c02f9541865acb108335aadd7f8f176dca2e2c11eec53d"
       }
     },
     "3": {
@@ -23440,6 +23524,49 @@
         "state": "leased",
         "submission": null,
         "task": "T007"
+      }
+    },
+    "eb08400b-c791-4739-8370-8253658dea28": {
+      "fingerprint": "3748bf0b233c2e610a726fcd3c0602952bb053a766745deec18135fda6365a26",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794033919,
+            "disposition": "waiting",
+            "issue": 29,
+            "note": "Existing owner gateway permission remains approved; agent preflight update documents interactive sudo/PACE authentication still needed, not a new permission decision. PR70 records no-go without shared-host changes. Next owner Florin authenticates when available; lead resumes confined read-only checks afterward, while T025 proceeds offline.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "0fd3702a20d61ca433c352317829475040a0e0f7d2815cfdc8151a8cfbbd2863",
+                "id": "issue:29",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "136b0229877b6981ad99340c6e621a6abc0af2347539a592b374e03ad021732b",
+                "id": 6697942631,
+                "updated_at": "2026-11-06T23:02:03Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6697942631"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "4667a61d538060df609b48de832d45db9104d1c489ef1936c5c7896880606bb1",
+                "id": 6703477489,
+                "updated_at": "2026-11-07T06:40:11Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6703477489"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29",
+            "version": "ad8f73b28bc627b980c02f9541865acb108335aadd7f8f176dca2e2c11eec53d"
+          }
+        },
+        "op": "eb08400b-c791-4739-8370-8253658dea28",
+        "task": "_intake"
       }
     },
     "ed5aa39c-bc21-4f61-91bc-cfc206d263ea": {
