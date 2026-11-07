@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "task_id": "Mbpp/555",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Provisional arithmetic candidate: deterministic integer formula with clear natural-number specification and independent sum-of-cubes reasoning. Retained for specification/reference review before any defect introduction. Original 106 inputs kept; two boolean cases fall outside the proposed exact-integer domain and are explicitly recorded. Isolation and both humans remain pending; later failure requires reviewed amendment."
+  },
+  {
+    "task_id": "Mbpp/77",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Provisional conditional candidate with explicit divisibility predicate over signed integers including zero; non-boundary predicate defect is feasible after the specification/reference stage. Original inputs retained, any Boolean domain exclusions disclosed, isolated evidence and two humans pending."
+  },
+  {
+    "task_id": "Mbpp/100",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Provisional boundary candidate with next-palindrome strictness confirmed by original assertions, finite original-case search-oracle plan and odd/even/carry review obligations. Proposed 100-digit curated bound is explicit and needs human review; all 105 original cases remain in domain. No defect source introduced; isolation and two-human reference stage pending."
+  },
+  {
+    "task_id": "Mbpp/567",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Provisional collection-ordering candidate with explicit ascending/equal/empty behavior and comparable-element domain covering all 108 original inputs. A collection-preprocessing defect is planned only after reference-stage approval; strict-boundary faults will not be relabeled. Independent sorted-copy oracle is feasible; isolated evidence and two humans remain pending."
+  }
+]
