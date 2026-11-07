@@ -28,8 +28,9 @@ explicit `Any` plus runtime transition checks; this is not full schema typing.
 Ruff owns Python formatting/imports. Do not negotiate formatting in PR comments.
 Do not silence tools globally to make a PR green; narrow justified exceptions need
 review. No test coverage percentage or ceremonial test for a prose-only change. Secret scans
-never verify candidates over the network. Only exact public model revision hashes and
-recomputed source digests are exempted; unknown entropy findings still fail.
+never verify candidates over the network. Only exact public model revision hashes,
+recomputed source digests and independently verified public dataset checksums bound
+to their exact provenance field are exempted; unknown entropy findings still fail.
 
 ## Dependency and CI policy
 
