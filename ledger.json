@@ -10523,6 +10523,50 @@
         "op": "839d828c-d847-45b5-912c-1243a463b967",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794017189,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "948f604c-8383-4eac-bd27-302c040cb862",
+          "base": "main",
+          "epoch": 1,
+          "head": "6e0051a0a5434c16c2541a5637f1421051bbc21c",
+          "merge_commit": "e7981ed3c7c3a74682cf6adb39706925fdac3989",
+          "merged": false,
+          "pr": 54,
+          "same_repository": true,
+          "state": "open",
+          "task": "T020"
+        },
+        "op": "6dea7ed6-8eac-4bfc-b0b1-62084d1109a2",
+        "pr": 54,
+        "session": "948f604c-8383-4eac-bd27-302c040cb862",
+        "task": "T020"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794013530,
+          "progress": "claimed",
+          "session": "948f604c-8383-4eac-bd27-302c040cb862",
+          "started_at": 1794009930
+        },
+        "op": "6dea7ed6-8eac-4bfc-b0b1-62084d1109a2",
+        "state": "review",
+        "submission": {
+          "head": "6e0051a0a5434c16c2541a5637f1421051bbc21c",
+          "pr": 54,
+          "submitted_at": 1794017189
+        },
+        "task": "T020"
+      }
     }
   ],
   "intake": {
@@ -12921,6 +12965,28 @@
         },
         "op": "6ba0d34b-f6a2-4e52-83be-7ecf0e804ac7",
         "task": "_intake"
+      }
+    },
+    "6dea7ed6-8eac-4bfc-b0b1-62084d1109a2": {
+      "fingerprint": "576d94aa01b4d306b7180043c375842b388fba1acafdd8bbaec7015bda8b4081",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794013530,
+          "progress": "claimed",
+          "session": "948f604c-8383-4eac-bd27-302c040cb862",
+          "started_at": 1794009930
+        },
+        "op": "6dea7ed6-8eac-4bfc-b0b1-62084d1109a2",
+        "state": "review",
+        "submission": {
+          "head": "6e0051a0a5434c16c2541a5637f1421051bbc21c",
+          "pr": 54,
+          "submitted_at": 1794017189
+        },
+        "task": "T020"
       }
     },
     "6e8e2357-3f5d-410f-a384-733075e3d8ec": {
@@ -15622,9 +15688,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "018749702c622c1abf317b11d817d8b97a71f787",
+        "head": "6e0051a0a5434c16c2541a5637f1421051bbc21c",
         "pr": 54,
-        "submitted_at": 1794010118
+        "submitted_at": 1794017189
       },
       "title": "Draft 8-10-page report and AI/attribution appendix"
     },
