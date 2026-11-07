@@ -28222,6 +28222,50 @@
         },
         "task": "T030"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794084884,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "09f60f46-0680-45de-9763-23be9cbdd36b",
+          "base": "main",
+          "epoch": 1,
+          "head": "6c01c6e5f415d98c1d13cc63fc8ec2765582177c",
+          "merge_commit": "3dd90271b61b55bddbe08475b26d2f9f4c6f492c",
+          "merged": false,
+          "pr": 91,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "op": "05f6a8cf-6381-4ef1-b71b-b07aca13cead",
+        "pr": 91,
+        "session": "09f60f46-0680-45de-9763-23be9cbdd36b",
+        "task": "T030"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794049491,
+          "progress": "Bounded read-only collector and nine inert transport/path/timeout regressions implemented; incorporating independent review and preparing CPU-only provisioning plan; no remote commands executed",
+          "session": "09f60f46-0680-45de-9763-23be9cbdd36b",
+          "started_at": 1794045458
+        },
+        "op": "05f6a8cf-6381-4ef1-b71b-b07aca13cead",
+        "state": "review",
+        "submission": {
+          "head": "6c01c6e5f415d98c1d13cc63fc8ec2765582177c",
+          "pr": 91,
+          "submitted_at": 1794084884
+        },
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -29554,6 +29598,28 @@
         },
         "op": "0555b671-f387-4966-a649-84c0a47fdc99",
         "task": "_intake"
+      }
+    },
+    "05f6a8cf-6381-4ef1-b71b-b07aca13cead": {
+      "fingerprint": "d604fcfa6c91f98cdc3ccdd8165849606874438c65ab0cb539a8af27327723a9",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794049491,
+          "progress": "Bounded read-only collector and nine inert transport/path/timeout regressions implemented; incorporating independent review and preparing CPU-only provisioning plan; no remote commands executed",
+          "session": "09f60f46-0680-45de-9763-23be9cbdd36b",
+          "started_at": 1794045458
+        },
+        "op": "05f6a8cf-6381-4ef1-b71b-b07aca13cead",
+        "state": "review",
+        "submission": {
+          "head": "6c01c6e5f415d98c1d13cc63fc8ec2765582177c",
+          "pr": 91,
+          "submitted_at": 1794084884
+        },
+        "task": "T030"
       }
     },
     "06446310-bea2-4ddc-94ca-c4b17235903a": {
@@ -40517,9 +40583,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "c7868a9f3df25a16e214270cfb02bc32ecaee724",
+        "head": "6c01c6e5f415d98c1d13cc63fc8ec2765582177c",
         "pr": 91,
-        "submitted_at": 1794083642
+        "submitted_at": 1794084884
       },
       "title": "Verify PACE compatibility and prepare the course-owned environment"
     },
