@@ -749,5 +749,33 @@
     "gate": null,
     "milestone": "M2",
     "issue": 78
+  },
+  {
+    "id": "T028",
+    "title": "Reconcile authenticated PACE inventory and remaining pilot gates",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P0",
+    "depends_on": [
+      "T004"
+    ],
+    "allowed_paths": [
+      "docs/operations/compute-preflight.md",
+      "records/compute/**"
+    ],
+    "resources": [
+      "compute-preflight"
+    ],
+    "acceptance": [
+      "Preserve the authenticated November 7 08:52 UTC metadata report and reviewed helper with exact source hashes, provenance and observation time; retain the earlier T004 no-go unchanged as historical evidence",
+      "Update the canonical preflight with actual coc/coc-ice access, partition policy, user quota, course-path and pinned-cache observations; distinguish node RAM from GPU VRAM, filesystem capacity from user quota and readable links from verified checkpoint contents",
+      "Record owner-reported existing Llama license acceptance for Florin without claiming new acceptance, other teammate entitlement, model load, human scientific validation or positive launch authority",
+      "Keep the pilot no-go until exact suitable GPU resources, course namespace/environment, model/tokenizer integrity and compatibility, two-human data approval and reviewed run manifest are established; retain the already approved inclusive one-GPU-hour cap",
+      "Provide concrete next owners/actions and retention disposition for temporary evidence; make check and make audit pass; no extra tests for this observational documentation change",
+      "No remote commands, provisioning, model load/download, installs, jobs, cache/shared-host changes, research config or authorization-gate changes; completion records metadata progress only"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 83
   }
 ]
