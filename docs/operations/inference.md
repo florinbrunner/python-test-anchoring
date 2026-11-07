@@ -245,12 +245,15 @@ reconciled job ID and rebinding the generation authorization to its byte hash, r
 `state/pilot-allocation.json` first, then requires exactly one scheduler row for
 that ID, the reviewed owner/name/resources/budget, `JobState=PENDING`, and
 `Reason=JobHeldUser`. It never submits or releases. Only after it succeeds may the
-lead release that exact ID. If binding or another pre-release check fails, the held
-job and allocation receipt remain available to
+lead release that exact ID. If verification fails after the allocation receipt
+has been published, the held job remains available to
 `python -m scripts.slurm.pilot cancel --root CHECKOUT`; cancellation rechecks the
 recorded ID/name/principal before `scancel` and does not require active generation
-authorization. A retry of `bind` is idempotent for the same runtime/job/budget and
-refuses a different record. If the `sbatch` response is lost, do not resubmit:
+authorization. Failures before receipt publication, including missing generation
+authorization, do not provide this cancellation path. Pre-publication and lost
+submission-identity recovery remain unfinished launcher work. A retry of `bind` is
+idempotent for the same runtime/job/budget and refuses a different record. If the
+`sbatch` response is lost, do not resubmit:
 reconcile the unique job name and principal, proceed only with one exact matching
 job ID, and stop with the job held if zero or multiple candidates remain. The
 script's `#SBATCH` values
