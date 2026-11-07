@@ -326,6 +326,64 @@ implementation eligibility, prompts and exposure history in their freezes before
 affected runs. The Docker boundary remains responsible for runtime containment.
 Public `execute()` remains disabled.
 
+## Candidate static admission contract
+
+[The admission component](../../src/test_anchoring/execution/permitted.py) implements
+`restricted-pytest-v1-candidate`. It is not wired into `execute()` and does not admit
+implementations or authenticate reports. Its only host calls are
+[fixed trusted source tests](../../tests/execution/test_permitted.py), which parse
+without importing, collecting or executing their strings. Actual model output must
+be parsed inside the verified sandbox, within its existing resource limits.
+
+`admit_suite(raw, public_functions)` accepts immutable bytes plus the separately
+trusted tuple of public function names. It returns the exact SHA256 and ordered
+`(test_name, predicted_cases)` pairs, or rejects the entire unchanged suite. A future
+runner must compare actual per-test collection and total counts with this prediction;
+a matching aggregate alone is insufficient. No source is repaired or normalized.
+
+The candidate details for T009/T013 to freeze are:
+
+- Source is UTF-8 (an optional UTF-8 BOM is accepted), at most 131,072 bytes, with
+  at most 10,000 AST nodes and depth 64. Encoding declarations are checked with
+  Python tokenization before parsing, preventing alternate encodings from hiding
+  statements. Python-normalized identifier names must match ordinary ASCII names
+  beginning with a letter. Private names and reserved-name rebinding are rejected.
+- A module contains only an optional leading docstring, one exact
+  `from implementation import ...` matching the whole approved interface, optional
+  `import pytest`, and unique plain `test_*` functions. Generic type parameters,
+  annotations, defaults, fixtures, aliases and other module statements are rejected.
+  The imported interface also excludes pytest hook names (`pytest_*`), test names,
+  xunit setup/teardown names and module collection controls; these could otherwise
+  be called or interpreted by pytest outside a test body. Parameter/local name
+  `request` is reserved along with callable, exception, test and pytest names.
+- Local data may contain `None`, booleans, integers, floats, complex numbers,
+  strings, bytes and nested list/tuple/dict/set values. Local reads must already be
+  bound. Only single-name assignments, assertions, direct calls and the restricted
+  raises block are statements. Newly assigned names inside a raises block do not
+  become available outside it, because an expected exception can skip assignment.
+- Direct callable names are the registered interface and `len`, `sorted`, `min`,
+  `max`, `sum`, `abs`, `round`. Arguments/keyword values must themselves be data
+  expressions; no callable/module values, attribute access or argument unpacking.
+  Primitive-only implementation inputs and outputs remain a separate eligibility
+  obligation; syntax cannot establish that a returned value is primitive.
+- `with pytest.raises(...)` takes one bare built-in name from `AssertionError`,
+  `ValueError`, `TypeError`, `IndexError`, `KeyError`, `ZeroDivisionError`,
+  `OverflowError`, without `as` or keywords. `pytest.approx` is permitted only on
+  the right side of a direct asserted `==` or `!=`, with one literal numeric value
+  or sequence and no keywords. Its pytest object cannot enter locals or calls.
+- Parameterization uses exactly one two-argument literal decorator, no keywords
+  or stacked decorators, and signature names matching its unique argument names.
+  A single string name treats each row as that parameter's value; a sequence of
+  names instead requires rows of exactly the corresponding arity, matching pytest.
+  Zero-row parameter lists, duplicate/reserved names and totals outside 1–10 cases
+  are rejected; an empty container can still be a literal single-parameter value.
+
+These are candidate grammar semantics, not a completed prompt/evaluator freeze.
+Ordinary Python runtime errors and resource exhaustion remain possible even for
+accepted syntax. Bounded exact-byte transport, pinned implementation eligibility,
+inside-container admission, collection/report validation and live adversarial proof
+remain necessary before any generated execution. No research generations were run.
+
 ## Work remaining before any untrusted execution
 
 The platform, pinned image, registered lock and fixed trusted probe now exist.

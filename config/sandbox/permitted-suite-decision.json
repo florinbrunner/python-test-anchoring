@@ -3,7 +3,7 @@
   "human_approval": "Florin Dominik Brunner",
   "approval_receipt": "https://github.com/florinbrunner/python-test-anchoring/pull/49#issuecomment-6700521273",
   "proposal": "https://github.com/florinbrunner/python-test-anchoring/pull/49#issuecomment-6700512861",
-  "status": "Approved direction; grammar implementation and exact-head validation remain pending",
+  "status": "Approved direction; static admission candidate implemented; sandbox transport, runtime admission/report validation, implementation eligibility and prompt/evaluator freeze remain pending",
   "research_exposure": "No prior project research generations; no affected request IDs exist. Fixed engineering fixtures are separate evidence.",
   "decision": "Use real pinned pytest on unchanged raw source within an explicitly restricted permitted format. Docker remains the isolation boundary; syntax restrictions alone are not a security guarantee.",
   "permitted": [
@@ -12,7 +12,7 @@
     "Local single-name assignments; primitive literals and list/tuple/dict/set data; indexing/slicing; arithmetic, boolean and comparison expressions",
     "Direct approved public-function calls, direct asserts and direct call statements; unexpected valid-input exceptions may detect defects",
     "Exact with pytest.raises(approved built-in exception), without as; pytest.approx over literal numeric expected values",
-    "At most one pytest.mark.parametrize per test with literal argument names and rows; no indirect mode, marks or callable IDs; predicted 1–10 total cases must match actual pytest collection",
+    "At most one pytest.mark.parametrize per test with literal argument names and rows; no indirect mode, marks or callable IDs; predicted 1\u201310 total cases must match actual pytest collection",
     "Fixed pure builtins len, sorted, min, max, sum, abs and round over primitive-data arguments; no module/function objects as data"
   ],
   "rejected": [
@@ -22,7 +22,14 @@
     "Any whole suite outside the final frozen grammar; never repair, rewrite, trim or remove failing tests"
   ],
   "implementation_eligibility": "Only manifest-pinned curated deterministic implementations reviewed to exclude framework access, input-induced eval/exec/import/callback/reflection, and non-primitive capability-bearing outputs. Existing two-human task/defect validation remains required.",
-  "scientific_effect": "This narrows formerly unspecified pytest forms. Rejections retain fixed denominators; report invalidity by condition. Apply identical format instructions across A–D and applicable secondary generation conditions.",
+  "scientific_effect": "This narrows formerly unspecified pytest forms. Rejections retain fixed denominators; report invalidity by condition. Apply identical format instructions across A\u2013D and applicable secondary generation conditions.",
   "freeze_integration": "T009 and T013 must integrate the exact evaluator/prompt grammar, primitive-value definition, builtin/exception list, annotation/name rules, eligibility checks and exposure record before affected generation. Do not silently expand the subset after outcomes.",
-  "public_execution_enabled": false
+  "public_execution_enabled": false,
+  "implementation_status": {
+    "grammar_version": "restricted-pytest-v1-candidate",
+    "component": "src/test_anchoring/execution/permitted.py",
+    "contract": "docs/operations/sandbox.md#candidate-static-admission-contract",
+    "evidence": "Fixed trusted source fixtures only; no generated source executed or live runner enabled",
+    "public_execution_enabled": false
+  }
 }
