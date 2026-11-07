@@ -27850,6 +27850,50 @@
         },
         "task": "T030"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794080856,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "a7a181c3-eb4b-4345-a0eb-91fb6944c089",
+          "base": "main",
+          "epoch": 1,
+          "head": "b918fcda239896a04128ff436aa7c90fdb1543bf",
+          "merge_commit": "50f6c8154b7b28f2e423d4dbefcd610d77b20178",
+          "merged": false,
+          "pr": 95,
+          "same_repository": true,
+          "state": "open",
+          "task": "T031"
+        },
+        "op": "6e88ecd0-7c79-4b71-93c9-8f442211a529",
+        "pr": 95,
+        "session": "a7a181c3-eb4b-4345-a0eb-91fb6944c089",
+        "task": "T031"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794083951,
+          "progress": "claimed",
+          "session": "a7a181c3-eb4b-4345-a0eb-91fb6944c089",
+          "started_at": 1794080351
+        },
+        "op": "6e88ecd0-7c79-4b71-93c9-8f442211a529",
+        "state": "review",
+        "submission": {
+          "head": "b918fcda239896a04128ff436aa7c90fdb1543bf",
+          "pr": 95,
+          "submitted_at": 1794080856
+        },
+        "task": "T031"
+      }
     }
   ],
   "intake": {
@@ -33162,6 +33206,28 @@
         },
         "op": "6e5da817-0883-43cc-95b4-5c166a2a00cd",
         "task": "_intake"
+      }
+    },
+    "6e88ecd0-7c79-4b71-93c9-8f442211a529": {
+      "fingerprint": "02d1526a61329fb94c1a43dca845d486d22e5fcad0632bc77f3c199894be2cbe",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794083951,
+          "progress": "claimed",
+          "session": "a7a181c3-eb4b-4345-a0eb-91fb6944c089",
+          "started_at": 1794080351
+        },
+        "op": "6e88ecd0-7c79-4b71-93c9-8f442211a529",
+        "state": "review",
+        "submission": {
+          "head": "b918fcda239896a04128ff436aa7c90fdb1543bf",
+          "pr": 95,
+          "submitted_at": 1794080856
+        },
+        "task": "T031"
       }
     },
     "6e8e2357-3f5d-410f-a384-733075e3d8ec": {
@@ -39992,8 +40058,12 @@
         "execution-contract",
         "curation-validation"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "b918fcda239896a04128ff436aa7c90fdb1543bf",
+        "pr": 95,
+        "submitted_at": 1794080856
+      },
       "title": "Report bounded witness diagnostics and retain supplementary Mbpp/4 evidence"
     }
   }
