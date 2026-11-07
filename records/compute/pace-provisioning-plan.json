@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "task": "T030",
+  "owner": "Florin lead; Christopher accountable for inference",
+  "status": "Partial preparation; compatibility collection and provisioning pending",
+  "recorded_date": "2026-11-07",
+  "launch_authorized": false,
+  "provisioning_authorized": false,
+  "runtime_verified": false,
+  "course_root": "/storage/ice1/6/2/fbrunner3/python-test-anchoring",
+  "collector": {
+    "payload": "scripts/slurm/pace_metadata.py",
+    "transport": "scripts/slurm/pace_preflight.py",
+    "mode": "One owner-run terminal command after independent review of exact bytes; no SSH was executed by T030 preparation",
+    "bounds": {
+      "per_command_seconds": 12,
+      "payload_seconds": 155,
+      "session_seconds": 240,
+      "command_stdout_bytes": 16384,
+      "metadata_bytes": 131072,
+      "session_output_bytes": 262144
+    },
+    "remaining_action": "Owner runs the reviewed helper once; lead validates the report, statuses and hashes before interpreting compatibility. Existing Issue29 owns authentication."
+  },
+  "historical_evidence": [
+    {
+      "path": "records/compute/2026-11-07-authenticated/observation.json",
+      "meaning": "Authenticated login/quota/cache metadata at 08:52 UTC, not current compatibility or course runtime proof"
+    },
+    {
+      "local_source": "/Users/florinbrunner/Documents/T+ID Lab/fact-checking-benchmark/deploy/pace/README.md",
+      "meaning": "Historical x86_64/glibc 2.34/Python 3.11.9; October 13 L40S driver 615.71.09; existing Llama/Mistral with vLLM 0.31.0. Installation must run inside an allocated compute job. Do not activate or modify T+ID environments."
+    },
+    {
+      "local_source": "/Users/florinbrunner/Documents/T+ID Lab/handoffs/pace-long-controls-runtime-20261022-r8/OLD_SERVING_READY_RECEIPT.json",
+      "meaning": "Historical Python executable provenance only; not course runtime proof",
+      "verification": "Lead checked the original local receipt digest before this task; historical context only, not a trusted execution input."
+    }
+  ],
+  "admission_before_writes": [
+    "Matching live T030 authority, independently reviewed collector report, Linux x86_64 and glibc at least 2.31, trusted executable Python 3.11 with compatible SOABI",
+    "Inspect all course-root path components, UID/modes and fresh quota; refuse any root already present including empty directories or dangling symlinks until its contents and owner are explicitly reconciled. Do not delete or reuse unexplained content.",
+    "Review actual sbatch/scontrol/scancel/sinfo paths and version plus installed NIL documentation; absence or truncated output is unresolved, not support. Any pilot path correction requires evidence and review.",
+    "Select a confirmed permitted CPU-only partition/account/QoS, with no GPU GRES, bounded 2 CPUs/8 GiB/30 minutes and no requeue. Exact partition remains unknown. Never install packages on the login node.",
+    "Lead reviews a fully bound installation command/script and storage admission before course writes or CPU submission. This record is not a runnable allocation request or authorization."
+  ],
+  "capacity": {
+    "ceiling_bytes": 20000000000,
+    "compressed_wheel_bytes": null,
+    "installed_uncompressed_bytes": null,
+    "largest_unpacked_wheel_bytes": null,
+    "installer_and_staging_bytes": null,
+    "existing_course_bytes": null,
+    "runtime_cache_reserve_bytes": 6000000000,
+    "checkout_logs_results_reserve_bytes": 2000000000,
+    "peak_formula": "existing course bytes + compressed wheels + installed bytes + largest unpacked wheel + installer/staging + checkout/log/result reserve; account for filesystem allocation overhead and simultaneous temporary copies, and retain runtime cache reserve after wheel disposal",
+    "admission": "Unknown is unknown. The earlier 12 GB environment split is a proposed allowance, not a measured size. Obtain exact target wheel names/hash/size and inspect wheel uncompressed sizes before installation. Do not download a wheelhouse until compressed-size budget is admitted. Do not install until peak plus overhead fits 20 GB and refreshed user quota. Stop on uncertainty or excess; no shared-cache spill or cleanup of other projects.",
+    "monitoring": "Future reviewed installer must check only course-owned paths before every bounded stage and package batch, use course TMPDIR and no pip cache, and stop before its admitted budget is exhausted. Retain partial course artifacts with owner/next action until reconciled; do not retry implicitly."
+  },
+  "installation_plan": {
+    "inference_lock": "requirements/inference.txt",
+    "installer": "Use pip 26.3 already pinned and audited in requirements/dev.txt, extracted from its hash-verified wheel into a course-only temporary installer directory. No ensurepip, system pip mutation, user site, T+ID activation or pip package in the target environment. Obtain wheel URL/hash/size through reviewed package metadata before downloading. Bootstrap extraction/command remains to bind and review after compatibility evidence.",
+    "command_templates": [
+      "KNOWN_PYTHON -I -B -m venv --without-pip COURSE/venvs/inference",
+      "KNOWN_PYTHON -I -B COURSE/staging/pip/pip/__pip-runner__.py --isolated --disable-pip-version-check --python COURSE/venvs/inference/bin/python download --require-hashes --only-binary=:all: --no-deps --no-cache-dir --index-url https://pypi.org/simple --dest COURSE/staging/wheels -r COURSE/checkouts/pilot/requirements/inference.txt",
+      "KNOWN_PYTHON -I -B COURSE/staging/pip/pip/__pip-runner__.py --isolated --disable-pip-version-check --python COURSE/venvs/inference/bin/python install --require-hashes --only-binary=:all: --no-deps --no-compile --no-cache-dir --no-index --find-links COURSE/staging/wheels -r COURSE/checkouts/pilot/requirements/inference.txt",
+      "KNOWN_PYTHON -I -B COURSE/staging/pip/pip/__pip-runner__.py --isolated --disable-pip-version-check --python COURSE/venvs/inference/bin/python check",
+      "COURSE/venvs/inference/bin/python -I -B -c 'import importlib.metadata,json,platform,sys; print(json.dumps({\"python\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"libc\":platform.libc_ver(),\"distributions\":sorted((d.metadata[\"Name\"],d.version) for d in importlib.metadata.distributions())},sort_keys=True))'"
+    ],
+    "template_status": "Not executable as written: KNOWN_PYTHON, COURSE, exact wheel inventory, peak allowance, clean environment, CPU partition and package-stage resource monitor must be bound in the next reviewed script. No provisioning claim is made by these templates.",
+    "environment": "Construct an explicit minimal job environment after NIL support is established. HOME, XDG_CACHE_HOME, HF_HOME, TMPDIR, TORCHINDUCTOR_CACHE_DIR, TRITON_CACHE_DIR and VLLM_CACHE_ROOT must be course-owned. No PYTHONPATH, PYTHONHOME, LD_PRELOAD, shared caches or inherited credentials. Compare exact normalized distribution names/versions to all 198 lock pins; pip/setuptools extras must not silently appear.",
+    "post_install": "Retain interpreter, package set, lock hash, Linux/glibc/SOABI and installed bytes. Package inventory and pip check are not CUDA driver compatibility or successful model loading. Heavy imports and GPU proof remain separately reviewed, resource-bound stages. Hash existing primary checkpoint files and verify independent upstream object identities read-only without loading or downloading; a self-hash alone is insufficient provenance.",
+    "inference_lock_digest_record": "records/compute/inference-environment-plan.json"
+  },
+  "next_action": "Lead independently reviews this partial PR and exact helper, then asks owner for one manual compatibility report through Issue29. Resume this same owned T030 workflow with that evidence; do not mark T030 complete before actual provisioning and required evidence.",
+  "retention": {
+    "review_by": "2026-11-08",
+    "consumer": "T030 provisioning reviewer and T006 manifest owner",
+    "retain": "Reviewed plan, actual observations and installed/checkpoint provenance through grading; supersede explicitly with evidence-linked updates. Delete local duplicate report only after exact-byte durable archival is verified."
+  }
+}

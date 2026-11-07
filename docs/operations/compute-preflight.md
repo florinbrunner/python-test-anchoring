@@ -164,3 +164,45 @@ Native Mistral weights/tokenizer require matching loader settings; do not assume
 HF tokenizer.json path. Hash files and lock the actual environment before evaluation.
 Cache presence and prior serving evidence do not prove present runtime feasibility.
 A documented no-go is an acceptable preflight result and does not authorize a job.
+
+## T030 compatibility collection and provisioning boundary
+
+The [partial provisioning plan](../../records/compute/pace-provisioning-plan.json)
+keeps unknown installation sizes and runtime compatibility explicit. Historical
+T+ID observations already identify the likely system Python and platform; they do
+not establish the current course environment. A new fixed
+[metadata payload](../../scripts/slurm/pace_metadata.py) collects only the missing
+platform, interpreter, scheduler, quota and course-path evidence. It neither loads
+models nor submits jobs. Existing or dangling-symlink course roots are refused.
+
+After independent review of the exact helper bytes, Florin can manually run the
+[transport](../../scripts/slurm/pace_preflight.py) once from the owned T030 worktree:
+
+```sh
+python3 -m scripts.slurm.pace_preflight collect --report '/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-compatibility-T030-e1.json'
+```
+
+Enter credentials only in the local terminal. No Terminal or composer automation
+is involved. The helper retains the existing gateway policy/PID/endpoint checks,
+strict host keys and separate SSH control sessions. It never changes routes, VPN
+services or shared environments. Per-command output/time, total stream bytes and
+whole-session time are bounded; only validated metadata between fixed markers is
+saved, with helper hashes and a 0600 exclusive report. Existing files or symlinked
+output paths are refused. Authentication text is displayed only, never saved.
+On failure, stop and give the lead the error class; do not replay blindly or send
+passwords. Issue #29 remains the single owner action for authentication.
+
+The lead reviews the exact report and command statuses before interpreting it.
+Missing, truncated or failed observations remain unresolved. Login metadata and
+installed Slurm documentation do not establish compute-node CUDA compatibility.
+The helper preserves historical evidence and does not activate generation.
+
+Installation must happen inside a separately reviewed, bounded **CPU-only Slurm
+allocation**, following the existing T+ID installation policy. No CPU partition is
+assumed authorized yet, and no allocation is submitted by this preparation. The
+plan records wheel-only, hash-enforced installation commands and a pip-free target
+environment, but the exact bootstrap and CPU allocation still require evidence.
+The 20 GB ceiling includes compressed wheels, installed/unpacked files, staging,
+existing usage and retained working space. The earlier 12 GB environment allowance
+is unmeasured; it must not be presented as proof that installation fits. Unknown
+peak size, incompatible binaries or unexplained course files stop provisioning.
