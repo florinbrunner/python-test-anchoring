@@ -15917,6 +15917,50 @@
         "op": "07f5d758-4b4e-4300-858f-f1c094562275",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794033388,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "584d6803-12b3-4742-ac9a-c368bf847883",
+          "base": "main",
+          "epoch": 1,
+          "head": "c46cf80fdb9a3c6f3ec5e497575965ff3c8a51ac",
+          "merge_commit": "b3b5b7c66d565d0d7649031cf16bcdb9233505b2",
+          "merged": false,
+          "pr": 73,
+          "same_repository": true,
+          "state": "open",
+          "task": "T003"
+        },
+        "op": "0cd39396-122b-413b-8d12-9ead93fd2c6c",
+        "pr": 73,
+        "session": "584d6803-12b3-4742-ac9a-c368bf847883",
+        "task": "T003"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794036792,
+          "progress": "Implemented deterministic sanitized manifests, reviewed-record admission, immutable single-attempt output capture, and injected vLLM adapter; adding inert replay and fail-closed tests, no runtime/model loads.",
+          "session": "584d6803-12b3-4742-ac9a-c368bf847883",
+          "started_at": 1794032539
+        },
+        "op": "0cd39396-122b-413b-8d12-9ead93fd2c6c",
+        "state": "review",
+        "submission": {
+          "head": "c46cf80fdb9a3c6f3ec5e497575965ff3c8a51ac",
+          "pr": 73,
+          "submitted_at": 1794033388
+        },
+        "task": "T003"
+      }
     }
   ],
   "intake": {
@@ -17151,6 +17195,28 @@
           "submitted_at": 1794019212
         },
         "task": "T002"
+      }
+    },
+    "0cd39396-122b-413b-8d12-9ead93fd2c6c": {
+      "fingerprint": "4021b3940806f826d2182bd0c5cb0f564f4742f196f9c959c335e9f2dee2ac23",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794036792,
+          "progress": "Implemented deterministic sanitized manifests, reviewed-record admission, immutable single-attempt output capture, and injected vLLM adapter; adding inert replay and fail-closed tests, no runtime/model loads.",
+          "session": "584d6803-12b3-4742-ac9a-c368bf847883",
+          "started_at": 1794032539
+        },
+        "op": "0cd39396-122b-413b-8d12-9ead93fd2c6c",
+        "state": "review",
+        "submission": {
+          "head": "c46cf80fdb9a3c6f3ec5e497575965ff3c8a51ac",
+          "pr": 73,
+          "submitted_at": 1794033388
+        },
+        "task": "T003"
       }
     },
     "0cf31ccd-e425-4893-a254-b7a2d185569e": {
@@ -23200,8 +23266,12 @@
       "resources": [
         "inference-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "c46cf80fdb9a3c6f3ec5e497575965ff3c8a51ac",
+        "pr": 73,
+        "submitted_at": 1794033388
+      },
       "title": "Implement generation manifest and offline inference adapter"
     },
     "T004": {
