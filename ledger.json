@@ -28897,6 +28897,27 @@
         "op": "970b4519-0dfa-4c72-b449-9f390ec47591",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "clinder2",
+      "at": 1794086562,
+      "command": {
+        "action": "release",
+        "epoch": 3,
+        "note": "Stopped attempt because handoff comment session was not a fresh worker identity. Preserved clean epoch-3 worktree at 600e6f9 and local adoption merge 52333df on main; no code edits or remote effects. Reclaiming with a newly generated worker session.",
+        "op": "cda6b698-8939-43d1-82b9-70912dad2351",
+        "session": "d3891962-58e1-42dc-9e29-69684b936618",
+        "task": "T030"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 3,
+        "lease": null,
+        "op": "cda6b698-8939-43d1-82b9-70912dad2351",
+        "state": "ready",
+        "submission": null,
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -38008,6 +38029,18 @@
         "task": "T030"
       }
     },
+    "cda6b698-8939-43d1-82b9-70912dad2351": {
+      "fingerprint": "07585ab82e9464a49541e062ae44019beb55d45f3cec348ae86a32cc7fec0776",
+      "result": {
+        "action": "release",
+        "epoch": 3,
+        "lease": null,
+        "op": "cda6b698-8939-43d1-82b9-70912dad2351",
+        "state": "ready",
+        "submission": null,
+        "task": "T030"
+      }
+    },
     "cdfc911b-c99c-4d15-ad74-e249c1e7d7bd": {
       "fingerprint": "454bb9053c42425b9efd543c0e877a12b009c6bea3215068805ec3a114be8856",
       "result": {
@@ -41554,20 +41587,14 @@
       "id": "T030",
       "issue": 89,
       "lane": "inference",
-      "lease": {
-        "actor": "clinder2",
-        "expires_at": 1794089931,
-        "progress": "claimed",
-        "session": "d3891962-58e1-42dc-9e29-69684b936618",
-        "started_at": 1794086331
-      },
+      "lease": null,
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Verify PACE compatibility and prepare the course-owned environment"
     },
