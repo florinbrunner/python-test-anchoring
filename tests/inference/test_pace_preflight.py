@@ -22,6 +22,7 @@ from types import SimpleNamespace
 from typing import Any
 from unittest.mock import patch
 
+from scripts.slurm import pace_install as install
 from scripts.slurm import pace_metadata as remote
 from scripts.slurm import pace_preflight as local
 from scripts.slurm import pace_wheels as wheels
@@ -537,6 +538,214 @@ class WheelStageTests(unittest.TestCase):
             self.assertEqual(scans.call_count, 2)
             self.assertEqual(result.read_bytes(), data)
             self.assertEqual((directory / "previous-wheel").read_bytes(), b"retained")
+
+
+class InstallerPrimitiveTests(unittest.TestCase):
+    def bootstrap(self, root, names=("pip/__pip-runner__.py", "pip/_vendor/inert.txt"), mode=None):
+        data, generic = WheelStageTests().fixture(names, mode)
+        wheel = replace(generic, name="pip", version="26.3", filename=install.BOOTSTRAP_NAME)
+        wheel = replace(wheel, url=wheel.url.rsplit("/", 1)[0] + "/" + wheel.filename)
+        source = root / wheel.filename
+        source.write_bytes(data)
+        source.chmod(0o600)
+        return source, wheel
+
+    def extract(self, root, source, wheel, **kwargs):
+        return install.extract_bootstrap(
+            source,
+            wheel,
+            root / "bootstrap",
+            deadline=kwargs.get("deadline", time.monotonic() + 30),
+            max_allocated_bytes=kwargs.get("budget", 2_000_000),
+        )
+
+    def test_bootstrap_evidence_and_audited_lock_are_both_required(self):
+        root = Path(__file__).resolve().parents[2]
+        evidence = root / "records/compute/2026-11-07-installer-bootstrap"
+        digest = hashlib.sha256((evidence / "SHA256SUMS").read_bytes()).hexdigest()
+        wheel = install.load_bootstrap(evidence, root / "requirements/dev.txt", manifest_sha256=digest)
+        self.assertEqual((wheel.name, wheel.version, wheel.entries), ("pip", "26.3", 513))
+        with self.assertRaisesRegex(ValueError, "binding"):
+            install.load_bootstrap(evidence, root / "requirements/dev.txt", manifest_sha256="0" * 64)
+        with tempfile.TemporaryDirectory() as temporary:
+            copy = Path(temporary).resolve() / "evidence"
+            shutil.copytree(evidence, copy)
+            (copy / "observation.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                install.load_bootstrap(copy, root / "requirements/dev.txt", manifest_sha256=digest)
+            bad_lock = Path(temporary).resolve() / "bad.txt"
+            bad_lock.write_text("pip==26.2\n")
+            with self.assertRaisesRegex(ValueError, "lock"):
+                install.load_bootstrap(evidence, bad_lock, manifest_sha256=digest)
+
+    def test_extraction_is_exclusive_private_and_reads_the_verified_descriptor(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source, wheel = self.bootstrap(root)
+            real_verify = wheels._verify
+            held = []
+
+            def verify(stream, selected, deadline):
+                held.append(stream)
+                real_verify(stream, selected, deadline)
+
+            with (
+                patch.object(wheels, "_verify", side_effect=verify),
+                patch.object(install.zipfile, "ZipFile", wraps=zipfile.ZipFile) as opened,
+            ):
+                result = self.extract(root, source, wheel)
+            self.assertTrue(any(call.args[0] is held[0] for call in opened.call_args_list))
+            self.assertEqual((result / "pip/__pip-runner__.py").read_bytes(), b"inert content")
+            self.assertEqual(stat.S_IMODE((result / "pip").stat().st_mode), 0o700)
+            self.assertEqual(stat.S_IMODE((result / "pip/__pip-runner__.py").stat().st_mode), 0o600)
+            with self.assertRaises(FileExistsError):
+                self.extract(root, source, wheel)
+
+    def test_extraction_refuses_identity_paths_budget_and_expiry_before_destination(self):
+        for fault in ("hash", "path", "symlink", "budget", "expired"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                names = ("../escape",) if fault == "path" else ("pip/inert.txt",)
+                mode = stat.S_IFLNK | 0o777 if fault == "symlink" else None
+                source, wheel = self.bootstrap(root, names, mode)
+                if fault == "hash":
+                    wheel = replace(wheel, sha256="0" * 64)
+                options: dict[str, Any] = {"budget": 1} if fault == "budget" else {}
+                if fault == "expired":
+                    options["deadline"] = time.monotonic() - 1
+                with self.assertRaises(ValueError):
+                    self.extract(root, source, wheel, **options)
+                self.assertFalse((root / "bootstrap").exists())
+
+    def test_implicit_directories_and_member_rounding_are_reserved_before_writes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source, wheel = self.bootstrap(root, tuple(f"pip/subdir{i}/tiny" for i in range(20)))
+            budget = wheels.allocated_bytes(root) + wheel.unpacked_bytes + 8192
+            with self.assertRaisesRegex(ValueError, "allocation budget"):
+                self.extract(root, source, wheel, budget=budget)
+            self.assertFalse((root / "bootstrap").exists())
+
+    def test_partial_extraction_is_retained_and_source_replacement_is_detected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source, wheel = self.bootstrap(root)
+            real_open = zipfile.ZipFile.open
+            count = 0
+
+            def interrupt(archive, member, *args, **kwargs):
+                nonlocal count
+                count += 1
+                if count == 2:
+                    raise OSError("synthetic interruption")
+                return real_open(archive, member, *args, **kwargs)
+
+            with patch.object(zipfile.ZipFile, "open", side_effect=interrupt, autospec=True):
+                with self.assertRaisesRegex(OSError, "synthetic"):
+                    self.extract(root, source, wheel)
+            self.assertEqual((root / "bootstrap/pip/__pip-runner__.py").read_bytes(), b"inert content")
+            with self.assertRaises(FileExistsError):
+                self.extract(root, source, wheel)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source, wheel = self.bootstrap(root)
+            real_verify = wheels._verify
+
+            def replaced(stream, selected, deadline):
+                real_verify(stream, selected, deadline)
+                source.rename(root / "held-original.whl")
+                source.write_bytes(b"replacement must never be extracted")
+
+            with patch.object(wheels, "_verify", side_effect=replaced):
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    self.extract(root, source, wheel)
+            self.assertEqual((root / "bootstrap/pip/__pip-runner__.py").read_bytes(), b"inert content")
+
+    def installed(self, root):
+        lock = Path(__file__).resolve().parents[2] / "requirements/inference.txt"
+        raw = lock.read_bytes()
+        site = root / "site-packages"
+        site.mkdir(mode=0o700)
+        paths = []
+        for name, (version, _) in wheels._lock(raw).items():
+            directory = site / f"{name.replace('-', '_')}-{version}.dist-info"
+            directory.mkdir()
+            metadata = directory / "METADATA"
+            metadata.write_text(
+                f"Metadata-Version: 2.4\nName: {name}\nVersion: {version}\nRequires-Dist: fixture>=1\n\n"
+            )
+            paths.append(metadata)
+        return site, lock, hashlib.sha256(raw).hexdigest(), paths
+
+    def inventory(self, site, lock, digest):
+        return install.installed_inventory(site, lock, lock_sha256=digest, deadline=time.monotonic() + 30)
+
+    def test_inventory_is_exact_and_pth_is_never_processed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            site, lock, digest, paths = self.installed(Path(temporary).resolve())
+            (site / "inert.pth").write_text("import this_must_never_be_imported\n")
+            before = list(sys.path)
+            with patch.object(subprocess, "Popen", side_effect=AssertionError("must not start Python")):
+                values = self.inventory(site, lock, digest)
+            self.assertEqual(sys.path, before)
+            self.assertEqual(len(values), 198)
+            self.assertTrue(all(value.requires_dist == ("fixture>=1",) for value in values))
+            hashes = {hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+            self.assertEqual({value.metadata_sha256 for value in values}, hashes)
+            with self.assertRaisesRegex(ValueError, "binding"):
+                self.inventory(site, lock, "0" * 64)
+
+    def test_inventory_refuses_missing_extra_duplicate_and_ambiguous_metadata(self):
+        for fault in ("missing", "extra", "duplicate", "version", "name", "legacy", "oversize", "suffix"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as temporary:
+                site, lock, digest, paths = self.installed(Path(temporary).resolve())
+                first = paths[0]
+                if fault == "missing":
+                    shutil.rmtree(first.parent)
+                elif fault == "extra":
+                    extra = site / "unexpected-1.dist-info"
+                    extra.mkdir()
+                    (extra / "METADATA").write_text("Name: unexpected\nVersion: 1\n")
+                elif fault == "duplicate":
+                    duplicate = site / first.parent.name.replace("_", ".")
+                    self.assertNotEqual(duplicate, first.parent)
+                    shutil.copytree(first.parent, duplicate)
+                elif fault == "legacy":
+                    (site / "extra.egg-info").write_text("inert metadata")
+                elif fault == "suffix":
+                    extra = site / "unexpected-1.DIST-INFO"
+                    extra.mkdir()
+                    (extra / "METADATA").write_text("Name: unexpected\nVersion: 1\n")
+                elif fault == "oversize":
+                    first.write_bytes(b"x" * (install.METADATA_LIMIT + 1))
+                elif fault == "name":
+                    first.write_text(first.read_text() + "Name: duplicate\n")
+                    # Duplicate identity belongs in headers, before the body separator.
+                    first.write_text(first.read_text().replace("\n\nName:", "\nName:"))
+                else:
+                    first.write_text(first.read_text().replace("Version: ", "Version: wrong-"))
+                with self.assertRaises(ValueError):
+                    self.inventory(site, lock, digest)
+
+    def test_inventory_refuses_linked_metadata_and_distribution_directories(self):
+        for fault in ("metadata_symlink", "metadata_hardlink", "directory_symlink"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                site, lock, digest, paths = self.installed(root)
+                first = paths[0]
+                outside = root / "outside"
+                if fault == "directory_symlink":
+                    first.parent.rename(outside)
+                    first.parent.symlink_to(outside)
+                else:
+                    outside.write_bytes(first.read_bytes())
+                    first.unlink()
+                    if fault == "metadata_symlink":
+                        first.symlink_to(outside)
+                    else:
+                        os.link(outside, first)
+                with self.assertRaises((OSError, ValueError)):
+                    self.inventory(site, lock, digest)
 
 
 if __name__ == "__main__":

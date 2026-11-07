@@ -274,3 +274,23 @@ disabled and an explicit target site-packages path. Remaining orchestration must
 also handle the expected venv `lib64` link, verify filesystem allocation units and
 fresh user quota, and bound installation writes. A polling monitor is not a hard
 aggregate filesystem quota.
+
+The [bootstrap and inventory component](../../scripts/slurm/pace_install.py)
+binds the pip evidence to a separately reviewed manifest and the existing audited
+lock. Extraction verifies the complete wheel through the same held descriptor,
+reserves rounded member and directory space, creates a new private destination,
+and retains partial failures. Inventory reads bounded `METADATA` files from an
+explicit site-packages directory and compares all 198 locked names and versions.
+It does not start the target interpreter or process `.pth` files. Metadata hashes
+and `Requires-Dist` fields are retained for later dependency review; a matching
+inventory is not dependency, ABI or model-runtime proof. These are callable
+components without a provisioning CLI, tested with inert synthetic files.
+
+Installation admission must use the fully verified staged wheels to account for
+each member, implicit directory and pip-generated metadata before starting pip.
+The retained 62,625-member total alone allows almost 256.512 MB of file rounding
+at 4 KiB, or 4.104192 GB at 64 KiB, before directory overhead. The latter exceeds
+the provisional 1 GB filesystem allowance. These upper bounds do not establish
+the actual peak or a platform no-go; they explain why the aggregate planning
+estimate cannot authorize installation. Fresh allocation-unit and quota evidence,
+the exact staged indices and a bound on generated files remain required.
