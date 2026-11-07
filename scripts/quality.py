@@ -76,6 +76,8 @@ def main() -> None:
     # Recompute these tracked build inputs; never trust a digest supplied by a manifest.
     for name in (
         "config/sandbox/Dockerfile",
+        "config/sandbox/boundary.Dockerfile",
+        "config/sandbox/boundary_runner.py",
         "config/sandbox/probe.py",
         "config/sandbox/seccomp.json",
         "config/sandbox/toy_reference.py.txt",
