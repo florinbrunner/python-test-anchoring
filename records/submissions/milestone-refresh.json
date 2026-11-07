@@ -15,16 +15,16 @@
     "final_slot": "2026-11-07T20:00:00-05:00",
     "driver": "Existing lead heartbeat aligned to quarter-hours"
   },
-  "completed_slot": "2026-11-07T12:00:00-05:00",
-  "completed_at": "2026-11-07T17:02:57.768411+00:00",
-  "completion_kind": "Scheduled evidence reconciliation; source and PDF unchanged; prior exact text-control scan retained",
+  "completed_slot": "2026-11-07T16:00:00-05:00",
+  "completed_at": "2026-11-07T21:06:05.396078+00:00",
+  "completion_kind": "Scheduled factual refresh; final one-page PDF and exact paragraph-preserving text control independently checked",
   "source": {
     "path": "docs/deliverables/milestone/milestone.md",
-    "sha256": "sha256:c49eaec65fc63ae7dc9b7c6b00391bec80d77d39bde21a68f443d07eff33a401"
+    "sha256": "sha256:52b018381a87084fb9a0ad10c6556eed4d645255b68202f740a5e9ca2327e718"
   },
   "pdf": {
     "path": "docs/deliverables/milestone/milestone.pdf",
-    "sha256": "sha256:29028c75ffad33d2f8867f5bab51d39d6554ede43cc7ccc9148e6ec9e980dde8",
+    "sha256": "sha256:fc8979fa5e3f87366cbce6c5feb6227b7739c9cacd7dcb5f44b41515aadb5f11",
     "pages": 1
   },
   "evidence_refs": [
@@ -38,7 +38,7 @@
     {
       "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/77",
       "artifact": "records/curation/validation-mbpp4/attempt-01/summary.json",
-      "scope": "109 reference cases plus witness; two actual human reviews remain pending",
+      "scope": "Original 109 reference cases and witness retained unchanged; first human review now recorded, second remains pending",
       "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/5a3790b46224b06a3f015d651d600ce4cc2e7e30"
     },
     {
@@ -56,7 +56,7 @@
     },
     {
       "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/65",
-      "scope": "Human data reviews pending",
+      "scope": "First human data review recorded; second distinct human review remains pending",
       "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/66d0dc178b2ae2558cc7bdf0c58d63295747f47b"
     },
     {
@@ -66,17 +66,33 @@
     },
     {
       "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/91",
-      "scope": "T030 partial metadata-check tooling only; fresh compatibility report, provisioning and actual model verification remain pending",
-      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/8730eee3067343a2e2b2c28bc95c370d595d897b"
+      "scope": "Recovered owner compatibility transcript and tested callable CPU installer components; environment installation and model verification remain pending",
+      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/6c01c6e5f415d98c1d13cc63fc8ec2765582177c"
+    },
+    {
+      "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/95",
+      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/600e6f9d5d8211f160057f39d9a6ee251ad5bfa1",
+      "artifact": "records/curation/validation-mbpp4/supplement-01",
+      "scope": "Supplementary isolated authored witness: observed reference [5,5] and defect [5,1]; original 109-case evidence unchanged; not model/held-out results"
+    },
+    {
+      "issue": "https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6711550421",
+      "scope": "Recorded transcription of Florin explicit human-review answers for PR 65; second distinct human review pending; not document authorship review"
+    },
+    {
+      "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/91",
+      "artifact": "records/compute/2026-11-07-compatibility-transcript/observation.json",
+      "observation_utc": "2026-11-07T18:58:53.674112+00:00",
+      "scope": "Recovered owner transcript, not original collector-success receipt; Linux x86_64, glibc 2.34, Python 3.11.9 and Slurm 26.05.4 login metadata, not installed runtime"
     }
   ],
   "gptzero": {
     "status": "checked",
     "operator": "Lead agent",
-    "revision": 6,
-    "report": "https://app.gptzero.me/documents/b51fadee-bff6-44f7-85ce-3c6f65d26f76",
-    "checked_text_sha256": "sha256:2eb9318affe6370bb99276e5cf290775fc59781393a1bf7d7238bf4690bc28b6",
-    "candidate_extraction_sha256": "sha256:a94541b847f95bb98a443a143a2080809e784d8a9befec7261985a841f6dec07",
+    "revision": 7,
+    "report": "https://app.gptzero.me/documents/b3054e7c-ba60-4afc-b028-2bd90c6447c7",
+    "checked_text_sha256": "sha256:491685504f1dae262834796ab849d8d6a1864af8db9d1bb635675886cb9431f2",
+    "candidate_extraction_sha256": "sha256:ce33a939abfd402035d55b29d563cd807045846d91cd9df13766310852d42961",
     "history_records": [
       "records/submissions/milestone-revisions/00-baseline/scan.json",
       "records/submissions/milestone-revisions/01-rewrite/scan.json",
@@ -84,7 +100,8 @@
       "records/submissions/milestone-revisions/03-rewrite/scan.json",
       "records/submissions/milestone-revisions/04-refresh-0000/scan.json",
       "records/submissions/milestone-revisions/05-refresh-0400/scan.json",
-      "records/submissions/milestone-revisions/06-refresh-0800/scan.json"
+      "records/submissions/milestone-revisions/06-refresh-0800/scan.json",
+      "records/submissions/milestone-revisions/07-refresh-1600/scan.json"
     ],
     "maximum_substantive_rewrites": 3,
     "remaining_detector_informed_rewrites": 0,
@@ -97,9 +114,9 @@
     "predicted_class": "AI-generated",
     "confidence": "highly confident",
     "human_classification_achieved": false,
-    "observed_ai_impact_span_count": 19,
+    "observed_ai_impact_span_count": 22,
     "full_hover_coverage": "unknown",
-    "current_record": "records/submissions/milestone-revisions/06-refresh-0800/scan.json"
+    "current_record": "records/submissions/milestone-revisions/07-refresh-1600/scan.json"
   },
   "human_review": {
     "status": "pending",
@@ -118,34 +135,31 @@
     "Refreshes do not authorize new research runs or coursework submission."
   ],
   "latest_reconciliation": {
-    "scheduled_slot": "2026-11-07T12:00:00-05:00",
-    "completed_at": "2026-11-07T17:02:57.768411+00:00",
-    "operation": "cf2a9204-bbd0-4d32-9a5c-40f8c648ddcc",
-    "reviewed_submission": "https://github.com/florinbrunner/python-test-anchoring/commit/2eb48045e9901e3fb95f50f926867d5b79293b9c",
-    "main_commit": "https://github.com/florinbrunner/python-test-anchoring/commit/a916a2a58828e979bf100c3f4096a5ab78332116",
-    "decision": "No new code, receipts, human review or compatibility evidence changes the milestone claims; preserve the current source and PDF.",
+    "scheduled_slot": "2026-11-07T16:00:00-05:00",
+    "completed_at": "2026-11-07T21:06:05.396078+00:00",
+    "operation": "ff9fbd2a-6933-45ef-ba03-e00fe4e5ee85",
+    "reviewed_submission": "https://github.com/florinbrunner/python-test-anchoring/commit/a89a19186b4952430f9398f4ddcec747ddcff840",
+    "main_commit": "https://github.com/florinbrunner/python-test-anchoring/commit/600e6f9d5d8211f160057f39d9a6ee251ad5bfa1",
+    "decision": "Refresh observed witness returns, first human data review and recovered compatibility metadata; preserve actual model/runtime limitations and source/protocol invariants.",
     "intake_pending": 0,
-    "submission_heads_unchanged": [
-      52,
-      54,
-      65,
-      91
-    ],
     "compatibility_report_available": false,
-    "artifact_changed": false,
-    "source_sha256": "sha256:c49eaec65fc63ae7dc9b7c6b00391bec80d77d39bde21a68f443d07eff33a401",
-    "pdf_sha256": "sha256:29028c75ffad33d2f8867f5bab51d39d6554ede43cc7ccc9148e6ec9e980dde8",
-    "scan_disposition": "No new scan: exact source, PDF, extraction and submitted text match the 08:00 ET artifact; retained report is an earlier observation, not a noon scan.",
-    "retained_scan_record": "records/submissions/milestone-revisions/06-refresh-0800/scan.json",
+    "compatibility_transcript_available": true,
+    "artifact_changed": true,
+    "source_sha256": "sha256:52b018381a87084fb9a0ad10c6556eed4d645255b68202f740a5e9ca2327e718",
+    "pdf_sha256": "sha256:fc8979fa5e3f87366cbce6c5feb6227b7739c9cacd7dcb5f44b41515aadb5f11",
+    "scan_disposition": "New exact paragraph-preserving text control; no PDF upload, no detector-informed rewrite or authorship claim.",
+    "retained_scan_record": "records/submissions/milestone-revisions/07-refresh-1600/scan.json",
     "scoped_artifact_review": {
-      "reviewer_session": "4a496c9c-f95d-4ad7-bb89-9f4db9ac3d79",
+      "reviewer_session": "1b8a248e-94e2-42de-8aaa-f4f5240f32b9",
       "verdict": "accept",
-      "scope": "Current facts and one-page PDF layout independently checked; all six retained evidence hashes and exact extraction/submitted-text identity verified.",
+      "scope": "Exact final source/PDF facts and one-page layout; supplementary witness receipts, unchanged original 109-case evidence, recorded first human review and recovered compatibility observations independently checked.",
       "human_approval": false,
-      "full_task_complete": false
+      "full_task_complete": false,
+      "source_sha256": "sha256:52b018381a87084fb9a0ad10c6556eed4d645255b68202f740a5e9ca2327e718",
+      "pdf_sha256": "sha256:fc8979fa5e3f87366cbce6c5feb6227b7739c9cacd7dcb5f44b41515aadb5f11"
     },
     "main_ci": {
-      "run": "https://github.com/florinbrunner/python-test-anchoring/actions/runs/42385002450",
+      "run": "https://github.com/florinbrunner/python-test-anchoring/actions/runs/42408985520",
       "conclusion": "success"
     }
   }

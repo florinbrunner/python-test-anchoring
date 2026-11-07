@@ -1,0 +1,80 @@
+{
+  "version": "07-refresh-1600",
+  "purpose": "Requested 16:00 ET factual refresh and exact final text-control scan; not a backup.",
+  "scheduled_slot": "2026-11-07T16:00:00-05:00",
+  "source_sha256": "sha256:52b018381a87084fb9a0ad10c6556eed4d645255b68202f740a5e9ca2327e718",
+  "pdf_sha256": "sha256:fc8979fa5e3f87366cbce6c5feb6227b7739c9cacd7dcb5f44b41515aadb5f11",
+  "extracted_text_sha256": "sha256:ce33a939abfd402035d55b29d563cd807045846d91cd9df13766310852d42961",
+  "scan": {
+    "date": "2026-11-07 ET",
+    "scope": "Text control using the exact one-page PDF extraction with actual paragraph boundaries restored; no PDF upload",
+    "pdf_upload_status": "Previously unavailable Chrome PDF-upload permission; no repeated permission request. Exact extraction used as authorized fallback, not a PDF-upload result.",
+    "report_url": "https://app.gptzero.me/documents/b3054e7c-ba60-4afc-b028-2bd90c6447c7",
+    "model": "5.0b",
+    "document_probabilities": {
+      "AI": 100,
+      "Mixed": 0,
+      "Human": 0
+    },
+    "predicted_class": "AI-generated",
+    "confidence": "highly confident",
+    "displayed_word_count": 572,
+    "displayed_character_count": 3970,
+    "input_character_count_including_paragraph_newlines": 3983,
+    "input_sha256": "sha256:491685504f1dae262834796ab849d8d6a1864af8db9d1bb635675886cb9431f2",
+    "submitted_text": "submitted-text.txt",
+    "screenshot": "gptzero.jpg",
+    "screenshot_sha256": "sha256:b3b6f562cbd29d7a09b91d14c084b244a203a8ba5855cb51a2ca2c89368036d1",
+    "observed_ui": "observed-ui.txt",
+    "observed_ui_sha256": "sha256:4af7dd8e8652c2c821d74853acbf8dbe39b0adf841a9355d0f7cef055ced9d03",
+    "observed_ai_impact_span_count": 22,
+    "span_source": "Expanded AI list: five initially visible and 17 expanded; full observed UI retained.",
+    "full_hover_coverage": "unknown",
+    "reported_by": "Lead agent operating GPTZero",
+    "observed_ai_impact_severity_counts": {
+      "High": 5,
+      "Medium": 5,
+      "Low": 12
+    },
+    "observed_at": "2026-11-07T21:03:48.310799+00:00"
+  },
+  "result": {
+    "check_completed": true,
+    "human_classification_achieved": false,
+    "interpretation": "This detector observation is not proof of authorship or correctness."
+  },
+  "editorial_budget": {
+    "substantive_detector_informed_rewrites_used": 3,
+    "maximum": 3,
+    "remaining": 0,
+    "this_revision": "Factual scheduled progress refresh, not detector-informed rewriting."
+  },
+  "scoped_artifact_review": {
+    "reviewer_session": "1b8a248e-94e2-42de-8aaa-f4f5240f32b9",
+    "verdict": "accept",
+    "scope": "Exact final source/PDF facts and one-page layout; supplementary witness receipts, unchanged original 109-case evidence, recorded first human review and recovered compatibility observations independently checked.",
+    "human_approval": false,
+    "full_task_complete": false,
+    "source_sha256": "sha256:52b018381a87084fb9a0ad10c6556eed4d645255b68202f740a5e9ca2327e718",
+    "pdf_sha256": "sha256:fc8979fa5e3f87366cbce6c5feb6227b7739c9cacd7dcb5f44b41515aadb5f11"
+  },
+  "layout": {
+    "pages": 1,
+    "paper": "Letter",
+    "body_font_pt": 10.5
+  },
+  "retention": {
+    "owner": "Florin / T007",
+    "purpose": "Verify exact scheduled artifact and requested scan evidence",
+    "review_by": "2027-01-31",
+    "disposition": "Retain through grading, then remove duplicate operational copies when no grading query needs them; no unscanned temporary exports retained."
+  },
+  "verified_input_identity": "Browser editor innerText exactly equals submitted-text.txt before and after scan (3983 characters); all 572 PDF words in reading order match, with actual paragraph boundaries restored.",
+  "completed_at": "2026-11-07T21:06:05.396078+00:00",
+  "validation": {
+    "make_check": "passed: 246 tests plus quality/contracts",
+    "make_audit": "passed: both dependency locks",
+    "artifact_identity": "Exact source/PDF/extraction/submitted-text/UI/screenshot hashes verified",
+    "layout": "Independently reviewed final one-page Letter PDF with 10.5-point body text"
+  }
+}
