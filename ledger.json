@@ -15863,6 +15863,60 @@
         "op": "97191302-c823-4411-b071-f01d1663b08e",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794033299,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 71,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "d4027975db8e4028247c197cd91a073546af5dafecb7875470cf25412f694898",
+              "id": "issue:71",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71",
+          "version": "a995115cc9ac38ac890ff7bf37ac902760955b13d2c65b610542a9198b24b358"
+        },
+        "issue": 71,
+        "note": "Agent engineering proposal under current lead scope, not new human scientific authorization. Lead assigned bounded ADMIN catalog registration only to t004_compute_preflight; next action is independent review/merge/catalog sync, then normal claimed T025 implementation. No source execution or T001 gate relaxation occurred.",
+        "op": "07f5d758-4b4e-4300-858f-f1c094562275",
+        "session": "68e2fae9-2dde-4ab7-959f-71128d72a550",
+        "task": "_intake",
+        "version": "a995115cc9ac38ac890ff7bf37ac902760955b13d2c65b610542a9198b24b358"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794033299,
+            "disposition": "handled",
+            "issue": 71,
+            "note": "Agent engineering proposal under current lead scope, not new human scientific authorization. Lead assigned bounded ADMIN catalog registration only to t004_compute_preflight; next action is independent review/merge/catalog sync, then normal claimed T025 implementation. No source execution or T001 gate relaxation occurred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "d4027975db8e4028247c197cd91a073546af5dafecb7875470cf25412f694898",
+                "id": "issue:71",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71",
+            "version": "a995115cc9ac38ac890ff7bf37ac902760955b13d2c65b610542a9198b24b358"
+          }
+        },
+        "op": "07f5d758-4b4e-4300-858f-f1c094562275",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -16701,13 +16755,24 @@
     },
     "71": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794034189,
-        "session": "68e2fae9-2dde-4ab7-959f-71128d72a550",
+        "at": 1794033299,
+        "disposition": "handled",
+        "issue": 71,
+        "note": "Agent engineering proposal under current lead scope, not new human scientific authorization. Lead assigned bounded ADMIN catalog registration only to t004_compute_preflight; next action is independent review/merge/catalog sync, then normal claimed T025 implementation. No source execution or T001 gate relaxation occurred.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "d4027975db8e4028247c197cd91a073546af5dafecb7875470cf25412f694898",
+            "id": "issue:71",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71",
         "version": "a995115cc9ac38ac890ff7bf37ac902760955b13d2c65b610542a9198b24b358"
-      },
-      "receipt": null
+      }
     },
     "8": {
       "epoch": 2,
@@ -16947,6 +17012,35 @@
           "submitted_at": 1794023776
         },
         "task": "T002"
+      }
+    },
+    "07f5d758-4b4e-4300-858f-f1c094562275": {
+      "fingerprint": "4c64580e91b43b83b6809313a52bf29d014ef4a7219c4d06ac64bb5324c3a9e5",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794033299,
+            "disposition": "handled",
+            "issue": 71,
+            "note": "Agent engineering proposal under current lead scope, not new human scientific authorization. Lead assigned bounded ADMIN catalog registration only to t004_compute_preflight; next action is independent review/merge/catalog sync, then normal claimed T025 implementation. No source execution or T001 gate relaxation occurred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "d4027975db8e4028247c197cd91a073546af5dafecb7875470cf25412f694898",
+                "id": "issue:71",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/71",
+            "version": "a995115cc9ac38ac890ff7bf37ac902760955b13d2c65b610542a9198b24b358"
+          }
+        },
+        "op": "07f5d758-4b4e-4300-858f-f1c094562275",
+        "task": "_intake"
       }
     },
     "08a35c00-523e-4a05-9ca1-2676aabbbd68": {
