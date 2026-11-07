@@ -136,7 +136,9 @@ class PilotDriverTests(unittest.TestCase):
         for output in (
             held_scheduler("Resources"),
             held_scheduler().replace("JobState=PENDING", "JobState=RUNNING"),
-            held_scheduler().replace("ReqTRES=cpu=8,mem=32G,node=1,gres/gpu=1", "ReqTRES=cpu=8,mem=32G,node=1,gres/gpu=2"),
+            held_scheduler().replace(
+                "ReqTRES=cpu=8,mem=32G,node=1,gres/gpu=1", "ReqTRES=cpu=8,mem=32G,node=1,gres/gpu=2"
+            ),
             held_scheduler() + "\n" + held_scheduler(),
         ):
             with self.subTest(output=output), self.assertRaises(ValueError):
