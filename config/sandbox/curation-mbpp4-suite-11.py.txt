@@ -1,0 +1,9 @@
+from implementation import heap_queue_largest
+
+def test_witness_000():
+    nums = [5, 5, 1]
+    original = nums[:]
+    actual = heap_queue_largest(nums, 2)
+    assert nums == original
+    assert actual is not nums
+    assert actual == [5, 5]
