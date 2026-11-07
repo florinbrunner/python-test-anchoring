@@ -13189,33 +13189,103 @@
         "submission": null,
         "task": "T010"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794027361,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 1,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "5edf353feef4d767ebd987b9afe99459d934f894216448228453bb31ee524739",
+              "id": "issue:1",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1"
+            },
+            {
+              "author": "AarnavSawant",
+              "hash": "55f5e02a70b8f80fec9e805aaa492b707764a7814765f5519dc814121cb3fd95",
+              "id": 6702475876,
+              "updated_at": "2026-11-07T04:52:14Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6702475876"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1",
+          "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
+        },
+        "issue": 1,
+        "note": "Independently verified public release checksum/provenance and engineering PR65 head f88b7fecd393a419f77d022845e739b32b24d148; nine host-safe tests passed and no blocking source findings. Review and concrete next steps are in PR65. Lead owns narrow ADMIN scanner correction for exact provenance field; Aarnav retains original digest, merges that reviewed correction, reruns checks and resubmits. T001 stays incomplete pending two actual human reviews and verified isolated reference/witness evidence. Agent comment is progress evidence, not human approval.",
+        "op": "2808ad08-0d93-4db3-8d2b-d09a789234fb",
+        "session": "a295d31e-09bc-45bc-bd5f-80da4b182082",
+        "task": "_intake",
+        "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794027361,
+            "disposition": "handled",
+            "issue": 1,
+            "note": "Independently verified public release checksum/provenance and engineering PR65 head f88b7fecd393a419f77d022845e739b32b24d148; nine host-safe tests passed and no blocking source findings. Review and concrete next steps are in PR65. Lead owns narrow ADMIN scanner correction for exact provenance field; Aarnav retains original digest, merges that reviewed correction, reruns checks and resubmits. T001 stays incomplete pending two actual human reviews and verified isolated reference/witness evidence. Agent comment is progress evidence, not human approval.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5edf353feef4d767ebd987b9afe99459d934f894216448228453bb31ee524739",
+                "id": "issue:1",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "55f5e02a70b8f80fec9e805aaa492b707764a7814765f5519dc814121cb3fd95",
+                "id": 6702475876,
+                "updated_at": "2026-11-07T04:52:14Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6702475876"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1",
+            "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
+          }
+        },
+        "op": "2808ad08-0d93-4db3-8d2b-d09a789234fb",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
     "1": {
       "epoch": 1,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794028129,
-        "session": "a295d31e-09bc-45bc-bd5f-80da4b182082",
-        "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794003869,
-        "disposition": "baseline",
+        "at": 1794027361,
+        "disposition": "handled",
         "issue": 1,
-        "note": "Existing setup issue; future comments remain pending",
+        "note": "Independently verified public release checksum/provenance and engineering PR65 head f88b7fecd393a419f77d022845e739b32b24d148; nine host-safe tests passed and no blocking source findings. Review and concrete next steps are in PR65. Lead owns narrow ADMIN scanner correction for exact provenance field; Aarnav retains original digest, merges that reviewed correction, reruns checks and resubmits. T001 stays incomplete pending two actual human reviews and verified isolated reference/witness evidence. Agent comment is progress evidence, not human approval.",
         "sources": [
           {
             "author": "florinbrunner",
             "hash": "5edf353feef4d767ebd987b9afe99459d934f894216448228453bb31ee524739",
             "id": "issue:1",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1"
+          },
+          {
+            "author": "AarnavSawant",
+            "hash": "55f5e02a70b8f80fec9e805aaa492b707764a7814765f5519dc814121cb3fd95",
+            "id": 6702475876,
+            "updated_at": "2026-11-07T04:52:14Z",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6702475876"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1",
-        "version": "18cb09957fe1de745e7ee57ec9ca7b9f272c92a6449a667a92b96f7dc266bac8"
+        "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
       }
     },
     "10": {
@@ -14735,6 +14805,42 @@
           }
         },
         "op": "26ab2495-539b-4ac6-af30-98e94d904c15",
+        "task": "_intake"
+      }
+    },
+    "2808ad08-0d93-4db3-8d2b-d09a789234fb": {
+      "fingerprint": "e4cf743af5452919252e6f9ac37e64a974716bccb80aac33d25c5cf68187485a",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794027361,
+            "disposition": "handled",
+            "issue": 1,
+            "note": "Independently verified public release checksum/provenance and engineering PR65 head f88b7fecd393a419f77d022845e739b32b24d148; nine host-safe tests passed and no blocking source findings. Review and concrete next steps are in PR65. Lead owns narrow ADMIN scanner correction for exact provenance field; Aarnav retains original digest, merges that reviewed correction, reruns checks and resubmits. T001 stays incomplete pending two actual human reviews and verified isolated reference/witness evidence. Agent comment is progress evidence, not human approval.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5edf353feef4d767ebd987b9afe99459d934f894216448228453bb31ee524739",
+                "id": "issue:1",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "55f5e02a70b8f80fec9e805aaa492b707764a7814765f5519dc814121cb3fd95",
+                "id": 6702475876,
+                "updated_at": "2026-11-07T04:52:14Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6702475876"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1",
+            "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
+          }
+        },
+        "op": "2808ad08-0d93-4db3-8d2b-d09a789234fb",
         "task": "_intake"
       }
     },
