@@ -28738,6 +28738,83 @@
         "op": "d99ab463-3485-49ff-9675-3e7e692cb766",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794086483,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 89,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "3ece816aa8e0f0bc9b609b3cc7ba860d9c91685c090f17e91f93f66d052a6169",
+              "id": "issue:89",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "23b732fdc42a4ba07ee769f6ca6262a168ca174f409a7a78c2f104f0267bd8b9",
+              "id": 6713128462,
+              "updated_at": "2026-11-07T21:17:06Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89#issuecomment-6713128462"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "34500cad25159eac1c53dba9ec945f282809ba83bd35f7c7885e2bbedd570000",
+              "id": 6713165929,
+              "updated_at": "2026-11-07T21:20:43Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89#issuecomment-6713165929"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89",
+          "version": "e097b7bbb89e60cf9a8a0aa601080259fb061f5e6bf729f7f2145362f70f5ac1"
+        },
+        "issue": 89,
+        "op": "90987630-cf14-4a4d-bcce-d756f3cdad9d",
+        "session": "a59ea937-57b4-46c6-97ee-08394c3e904a",
+        "task": "_intake",
+        "version": "e097b7bbb89e60cf9a8a0aa601080259fb061f5e6bf729f7f2145362f70f5ac1"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794087383,
+            "session": "a59ea937-57b4-46c6-97ee-08394c3e904a",
+            "version": "e097b7bbb89e60cf9a8a0aa601080259fb061f5e6bf729f7f2145362f70f5ac1"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794086364,
+            "disposition": "handled",
+            "issue": 89,
+            "note": "Reconciled owner-requested transfer recorded at issuecomment-6713128462: PR91 closed unmerged at exact retained934b92d2bd8fd5b8fecbc0ae8746c6edab4f78dc; all writers/processes stopped; scoped review and 343 Linux tests retained. Reopen op711b6810-37b5-4053-802d-bbbb166619d6 verified ready/claimable epoch2 with no lease/submission. Christopher/clinder2 owns first pickup under fresh own-identity claim/session/new PR and remaining reviewed transport/CPU launcher/provisioning; lead will not reclaim. Agent handoff is progress evidence, not human scientific approval or new compute authority.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3ece816aa8e0f0bc9b609b3cc7ba860d9c91685c090f17e91f93f66d052a6169",
+                "id": "issue:89",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "23b732fdc42a4ba07ee769f6ca6262a168ca174f409a7a78c2f104f0267bd8b9",
+                "id": 6713128462,
+                "updated_at": "2026-11-07T21:17:06Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89#issuecomment-6713128462"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89",
+            "version": "27259c1e090c04d571c5c475386e994addb28964371e0e9edaf73fbb69bfd18b"
+          }
+        },
+        "op": "90987630-cf14-4a4d-bcce-d756f3cdad9d",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -29792,8 +29869,13 @@
       }
     },
     "89": {
-      "epoch": 2,
-      "lease": null,
+      "epoch": 3,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794087383,
+        "session": "a59ea937-57b4-46c6-97ee-08394c3e904a",
+        "version": "e097b7bbb89e60cf9a8a0aa601080259fb061f5e6bf729f7f2145362f70f5ac1"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794086364,
@@ -35486,6 +35568,47 @@
           "submitted_at": 1794005153
         },
         "task": "T024"
+      }
+    },
+    "90987630-cf14-4a4d-bcce-d756f3cdad9d": {
+      "fingerprint": "cd50bde3a7ca12b5bf8ae6d52ca7052528b2419cfac2d2015f990222f575b5b7",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794087383,
+            "session": "a59ea937-57b4-46c6-97ee-08394c3e904a",
+            "version": "e097b7bbb89e60cf9a8a0aa601080259fb061f5e6bf729f7f2145362f70f5ac1"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794086364,
+            "disposition": "handled",
+            "issue": 89,
+            "note": "Reconciled owner-requested transfer recorded at issuecomment-6713128462: PR91 closed unmerged at exact retained934b92d2bd8fd5b8fecbc0ae8746c6edab4f78dc; all writers/processes stopped; scoped review and 343 Linux tests retained. Reopen op711b6810-37b5-4053-802d-bbbb166619d6 verified ready/claimable epoch2 with no lease/submission. Christopher/clinder2 owns first pickup under fresh own-identity claim/session/new PR and remaining reviewed transport/CPU launcher/provisioning; lead will not reclaim. Agent handoff is progress evidence, not human scientific approval or new compute authority.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3ece816aa8e0f0bc9b609b3cc7ba860d9c91685c090f17e91f93f66d052a6169",
+                "id": "issue:89",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "23b732fdc42a4ba07ee769f6ca6262a168ca174f409a7a78c2f104f0267bd8b9",
+                "id": 6713128462,
+                "updated_at": "2026-11-07T21:17:06Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89#issuecomment-6713128462"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89",
+            "version": "27259c1e090c04d571c5c475386e994addb28964371e0e9edaf73fbb69bfd18b"
+          }
+        },
+        "op": "90987630-cf14-4a4d-bcce-d756f3cdad9d",
+        "task": "_intake"
       }
     },
     "92ecdaf0-0a73-471f-915d-630c8c615595": {
