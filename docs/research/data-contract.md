@@ -61,10 +61,38 @@ This is evaluator-only reasoning; it must not accompany a generation request.
 
 All 3 upstream base inputs and 106 plus inputs satisfy the curated predicate.
 Tests verify that fact without executing upstream assertions or implementation
-source. Reference agreement with retained upstream tests, defect behavior and
-non-mutation remain checks for the verified sandbox and human review; none are
-reported as executed here. Generated suites must always use the T002 isolated
+source. The lead has since supplied the isolated reference/witness evidence linked below;
+this author did not execute stored implementations. Human verification remains
+pending. Generated suites must always use the T002 isolated
 collection/execution path, with no host fallback.
+
+## Retained isolated validation evidence
+
+The lead's completed T025 / [PR #77](https://github.com/florinbrunner/python-test-anchoring/pull/77)
+provides technical curation evidence for the exact candidate at
+`96a93ee0f8c9448e2419ad20d2ac763eabba7ca4`. The candidate JSON and its material
+digest remain unchanged by this documentation update. Review the pinned
+[validation account](https://github.com/florinbrunner/python-test-anchoring/blob/5a3790b46224b06a3f015d651d600ce4cc2e7e30/docs/operations/curation-validation.md),
+[fixed plan and material digest](https://github.com/florinbrunner/python-test-anchoring/blob/5a3790b46224b06a3f015d651d600ce4cc2e7e30/records/curation/validation-mbpp4/plan.json),
+[attempt summary](https://github.com/florinbrunner/python-test-anchoring/blob/5a3790b46224b06a3f015d651d600ce4cc2e7e30/records/curation/validation-mbpp4/attempt-01/summary.json)
+and [raw retained evidence](https://github.com/florinbrunner/python-test-anchoring/tree/5a3790b46224b06a3f015d651d600ce4cc2e7e30/records/curation/validation-mbpp4)
+before recording a human verdict.
+
+The summary is complete: all 13 planned requests were retained, covering all
+109 original reference inputs plus separate reference and bug witness requests.
+The reference passed the retained inputs and witness; the bug failed the intended
+value assertion after its non-mutation and new-object checks passed. The raw report
+does not display the bug's return value: `[5,1]` is still source-derived, not an
+observed output. No cases were dropped or regenerated. The validation account
+records cleanup of all 14 containers, unchanged identities for eight unrelated
+services, and two retained pre-build inspection failures before the successful build.
+
+This evidence was produced by the lead's verified isolated path. No execution was
+repeated here. It is curation evidence, not a model pilot, a held-out result, an
+approval to generate or either of the two required human signatures. Both humans
+must independently inspect the specification/reference/witness and these records;
+keep `reviews` empty until their actual, content-bound evidence exists. The existing
+generation gate and exposure exclusions remain unchanged.
 
 ## Selection, exposure and provenance
 
@@ -123,5 +151,7 @@ This selection is one preparation candidate, not a frozen 20/100 sampling policy
    Queue completion still belongs to the lead; an engineering PR alone does not
    satisfy the two-human acceptance criterion or authorize a research run.
 
-No human review, model run, reference execution or coursework submission is claimed
-by this packet. The pending human gate must remain visible in its PR and Issue.
+No human review, model run or coursework submission is claimed by this packet.
+Technical reference/witness execution is attributed to the retained lead evidence
+above; no new execution occurred in this author update. The pending human gate
+must remain visible in its PR and Issue.
