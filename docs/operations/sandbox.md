@@ -6,7 +6,7 @@ Python suites. `execute()` always returns `infrastructure_error` with reason
 `unverified_boundary`; no configuration or environment flag enables execution.
 No generated suite or adversarial program has run on this Mac or in CI.
 
-## Observed runtime on November 6, 2026
+## Initial runtime observation on November 6, 2026
 
 Read-only `docker version`, `docker info`, context inspection and image metadata
 identified Docker Desktop 4.38.0 (181591), Engine 27.5.1, runc 1.1.12 and kernel
@@ -43,6 +43,41 @@ Missing Docker, an unreachable daemon, malformed metadata, a remote endpoint or
 unknown versions cannot produce a successful preflight. Even a newer server
 returns a refusal because metadata is not live boundary verification. The version
 checks cover the named advisories only and require review before a future run.
+
+## Coordinated upgrade and restoration on November 6
+
+Florin selected the Docker upgrade in [O007](https://github.com/florinbrunner/python-test-anchoring/issues/53).
+T+ID is managed in Claude App. Its existing operations owner confirmed no active
+local consumers, held new Docker jobs and stopped its watchdog for the maintenance
+window at 7:15 p.m. ET. The course lead then used the official `docker desktop update`
+command to install Docker Desktop 4.98.0 (245422). No acceptance flag, manual data
+migration, pruning, container recreation or remote infrastructure change was used.
+
+The separately downloaded official Apple silicon installer matched Docker's SHA256,
+and both that app and the installed app passed signature verification and Apple
+notarization assessment with Docker Inc Team ID `9BNSXJN65R`. The resulting runtime
+reports Engine 29.9.2, runc 1.5.2, kernel 7.0.14-linuxkit and built-in seccomp.
+The compact receipt and immutable vendor installer/checksum URLs are retained in
+[status.json](../../config/sandbox/status.json).
+
+All eight PostgreSQL containers restarted automatically. Their exact container IDs,
+image IDs, mounts, port bindings and restart policies match the pre-upgrade inventory.
+The base instance uses a data volume. The seven port-suffixed instances instead
+use a 1 GiB tmpfs at `/var/lib/postgresql/data`; their temporary database contents
+reset during restart. The preservation check covers container objects/configuration
+and the durable volume, not byte preservation of tmpfs contents. T+ID had confirmed
+these lane databases had no active consumers and were safe to restart.
+Its bounded read-only SQL identity/readiness check passed on ports
+55432–55439 before and after the update. At 7:24 p.m. ET, its operations owner also
+confirmed all eight databases healthy, the watchdog restored and the hold lifted.
+The installer was detached and temporary installer/inventory files were disposed of
+after this durable receipt and restoration verification; no vague backup was created.
+
+The original runtime-version blocker is resolved. The current metadata preflight
+still refuses execution because no independently verified backend exists. A patched
+runtime and successful database restoration are not sandbox acceptance or research
+evidence. Per-container isolation, explicit resource controls and live boundary
+verification below remain required before any generated source executes.
 
 ## Implemented contract
 
@@ -91,9 +126,10 @@ After the owner selects a platform, review its current advisories and record the
 actual server/kernel/runtime versions. Build a project-owned image from a digest
 with Python 3.12 and a separate pinned, hash-checked and audited pytest dependency
 lock. The dependency registration and image are not implemented by this draft.
-Use an explicit reviewed seccomp profile; the daemon's unconfined default is not
-acceptable. Do not update shared Docker or provision another VM under this task's
-current authorization.
+Use an explicit reviewed seccomp profile and verify it applies to each course
+container. Do not weaken shared daemon settings. The coordinated O007 upgrade above
+is complete; any further shared
+runtime change or separate VM provisioning needs its own scoped owner decision.
 
 The proposed resource values in `status.json` are **not enforced or verified**:
 10 s wall time including collection, 1 CPU, 256 MiB memory, 32 processes, 16 MiB
