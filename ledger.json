@@ -10455,6 +10455,74 @@
         "op": "bdab7e10-1340-44ad-8416-9a7ad0c90d63",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794016862,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 9,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
+              "id": "issue:9",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+              "id": 6700705856,
+              "updated_at": "2026-11-07T02:00:04Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+          "version": "7862971bf6d0e7ad443c21c9ad2aefefa85f4c3c7370bec7e036f52073558e84"
+        },
+        "issue": 9,
+        "note": "Agent handoff at issue 9 comment 6700705856 matches the owner decision independently received in this lead chat and recorded in PR49 comment 6700521273. T002 exact head 31ccf7c retains the dated decision; Christopher/T009 must incorporate the final reviewed contract into prompts, and T013 must freeze its version before generation. No human validation, generated execution or compute authority inferred from this agent comment.",
+        "op": "839d828c-d847-45b5-912c-1243a463b967",
+        "session": "e166ae06-6abc-4dcc-8ab8-65af1bb0fc16",
+        "task": "_intake",
+        "version": "7862971bf6d0e7ad443c21c9ad2aefefa85f4c3c7370bec7e036f52073558e84"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794016862,
+            "disposition": "handled",
+            "issue": 9,
+            "note": "Agent handoff at issue 9 comment 6700705856 matches the owner decision independently received in this lead chat and recorded in PR49 comment 6700521273. T002 exact head 31ccf7c retains the dated decision; Christopher/T009 must incorporate the final reviewed contract into prompts, and T013 must freeze its version before generation. No human validation, generated execution or compute authority inferred from this agent comment.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
+                "id": "issue:9",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+                "id": 6700705856,
+                "updated_at": "2026-11-07T02:00:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+            "version": "7862971bf6d0e7ad443c21c9ad2aefefa85f4c3c7370bec7e036f52073558e84"
+          }
+        },
+        "op": "839d828c-d847-45b5-912c-1243a463b967",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -11237,28 +11305,30 @@
     },
     "9": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794017723,
-        "session": "e166ae06-6abc-4dcc-8ab8-65af1bb0fc16",
-        "version": "7862971bf6d0e7ad443c21c9ad2aefefa85f4c3c7370bec7e036f52073558e84"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794005579,
+        "at": 1794016862,
         "disposition": "handled",
         "issue": 9,
-        "note": "Managed title/acceptance view updated to the reviewed catalog in PR #44/T024; no owner comments present, task scope/settings unchanged. Prior deadline and onboarding decisions reflected where applicable.",
+        "note": "Agent handoff at issue 9 comment 6700705856 matches the owner decision independently received in this lead chat and recorded in PR49 comment 6700521273. T002 exact head 31ccf7c retains the dated decision; Christopher/T009 must incorporate the final reviewed contract into prompts, and T013 must freeze its version before generation. No human validation, generated execution or compute authority inferred from this agent comment.",
         "sources": [
           {
             "author": "florinbrunner",
             "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
             "id": "issue:9",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+          },
+          {
+            "author": "florinbrunner",
+            "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+            "id": 6700705856,
+            "updated_at": "2026-11-07T02:00:04Z",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
-        "version": "b5d5b8a8bf5791d8d4c8a3e608719207ddbc41fc32870688a5853691eb754bdc"
+        "version": "7862971bf6d0e7ad443c21c9ad2aefefa85f4c3c7370bec7e036f52073558e84"
       }
     }
   },
@@ -13122,6 +13192,42 @@
           }
         },
         "op": "8241797a-3641-4c9b-997a-12545233fae1",
+        "task": "_intake"
+      }
+    },
+    "839d828c-d847-45b5-912c-1243a463b967": {
+      "fingerprint": "2daaa8f9f4795a0636830e89b47447ba0f3c6baecbc7277f63d48c602a0a05b6",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794016862,
+            "disposition": "handled",
+            "issue": 9,
+            "note": "Agent handoff at issue 9 comment 6700705856 matches the owner decision independently received in this lead chat and recorded in PR49 comment 6700521273. T002 exact head 31ccf7c retains the dated decision; Christopher/T009 must incorporate the final reviewed contract into prompts, and T013 must freeze its version before generation. No human validation, generated execution or compute authority inferred from this agent comment.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
+                "id": "issue:9",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+                "id": 6700705856,
+                "updated_at": "2026-11-07T02:00:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+            "version": "7862971bf6d0e7ad443c21c9ad2aefefa85f4c3c7370bec7e036f52073558e84"
+          }
+        },
+        "op": "839d828c-d847-45b5-912c-1243a463b967",
         "task": "_intake"
       }
     },
