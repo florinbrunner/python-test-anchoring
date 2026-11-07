@@ -658,8 +658,8 @@ were 0.150–0.244 seconds. No case was retried, repaired or regenerated.
 
 This is one fixed launch demonstration, not replay validation, the complete T002
 adversarial corpus, a development model pilot or a research result. The later corpus below records separate replay, rejection and transcript-bound
-observations. The active-at-stop timeout still lacks live proof; the two-case continuation below
-records the final-report bound. T002 remains incomplete, and public `execute()` stays disabled.
+observations. The continuations below separately record the final-report bound and active-at-
+stop timeout, with their unsuccessful engineering expectations retained. T002 remains incomplete, and public `execute()` stays disabled.
 
 ## Restricted corpus continuation
 
@@ -753,7 +753,7 @@ not any generic invalid result. The first fixture and failed attempt remain inta
 The fixed `--limits` mode selects only this new fixture and the unchanged, previously
 unexecuted [deadline fixture](../../config/sandbox/restricted_deadline.py.txt), after
 one fresh boundary probe. The
-[current limit manifest](../../config/sandbox/restricted-limits-image.json) pins
+[limit manifest at the recorded run](../../config/sandbox/restricted-limits-image.json) pins
 those host inputs and the same image/runtime/profile. No rebuild, settings change,
 completed-case replay or arbitrary caller input is involved. Florin/T002 owns the
 new fixture and its eventual named receipt under the existing retention rules.
@@ -776,14 +776,53 @@ The independently reviewed, single authorized
   was tuned or retried. The original failed parameter-ID fixture and both earlier
   attempts remain intact.
 
-The report-bound gap is now closed for this fixed case. Live receipt-gated timeout
-proof remains missing. The observed OOM also exposes an engineering distinction
+The report-bound gap is closed for this fixed case. At the end of this two-case
+attempt, receipt-gated timeout proof was still missing; the separate diagnostic
+below addresses it. The observed OOM also exposes an engineering distinction
 that needs review: a verified post-receipt resource kill must be considered separately
 from an observer/startup failure before research denominators can be finalized.
 This receipt preserves the current unresolved classification; it does not silently
 relabel OOM as timeout or model invalidity. A future bounded continuation must use a
 new reviewed low-memory CPU fixture, preserve this one, and avoid replaying completed
 proofs. No public or research execution was activated.
+
+## Separate low-memory deadline diagnostic
+
+The exact two-case limit source and evidence are retained at Git revision
+`d9564312158e3c099891bd3176d4feb7bcb1b3f7`. Its manifest now uses the verified
+reversible archival host-fingerprint convention, preserving the runnable version
+at that revision. The failed bigint fixture is unchanged.
+
+A separately named [sum fixture](../../config/sandbox/restricted_deadline_sum.py.txt)
+contains 700 sequential `sum([1] * 10000000)` assignments. Each transient list holds
+about 80 MB of pointers to the same immutable integer, then is released before the
+next assignment; the scalar result stays small. This is 7 billion element visits,
+8,411 AST nodes and bounded source below 128 KiB. It avoids the original fixture's
+retained large-integer arithmetic. These are structural resource estimates, not a
+host timing test or proof of duration. The fixture is never evaluated on the host.
+
+Only this fixed new case and a fresh probe are selected by `--deadline`, using the
+[current deadline manifest](../../config/sandbox/restricted-deadline-image.json)
+and unchanged image/runtime/profile. It is a distinct engineering diagnostic chosen
+before its run, not repaired model output or a replacement for the OOM receipt.
+Florin/T002 owns its exact input and named receipt.
+
+The source and command were independently reviewed before one separately authorized
+[deadline attempt](../../config/sandbox/restricted-deadline-attempt-01.json), which
+ran at 23:26 ET on November 6. The probe passed, then the new fixture reached the
+10-second wall deadline. The recorded 10.066-second observation includes stopping
+and cleanup overhead. Its complete 22,696-byte frame was delivered, and the only
+output was the exact 339-byte input receipt. The daemon acknowledged killing the
+still-active exact container before client reap; removal was confirmed without
+response uncertainty. The adapter classified `timeout` / `wall_deadline` with
+trusted outer completion. Both distinct probe/case IDs were removed, the course
+listing was empty, and the CLI returned exit 0 / `complete: true`.
+
+This establishes the specific receipt-gated timeout and cleanup path for that
+fixed fixture. No retry, tuning, previous-case replay, image build or public
+activation occurred. The earlier bigint OOM remains a separate retained unresolved
+observation, not relabeled by this successful diagnostic. All raw evidence and
+canonical outcomes survive the explicitly reversible archival digest notation.
 
 ## Work remaining before any untrusted execution
 
@@ -803,8 +842,8 @@ environment for the reference and each defect/mutant. Bound outer log capture an
 disable persistent daemon log growth. Kill and verify removal of every descendant
 before marking cleanup complete; startup/daemon failures stay infrastructure errors.
 
-The next step is to establish the remaining wall-deadline proof and review the
-observed post-receipt OOM classification, then implement the
+The next step is to review the observed post-receipt OOM classification and
+implement the
 remaining manifest-gated non-fixture execution capability within T002. The current
 public `execute()` stub and toy-only selector are an engineering integration gap,
 not a human-validation prerequisite. A finite reviewed implementation-SHA/public-

@@ -49,6 +49,7 @@ HOST_INPUTS = {
     "config/sandbox/restricted_report_limit.py.txt",
     "config/sandbox/restricted_report_nodes.py.txt",
     "config/sandbox/restricted_deadline.py.txt",
+    "config/sandbox/restricted_deadline_sum.py.txt",
 }
 
 

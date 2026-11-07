@@ -52,12 +52,13 @@ CORPUS_CASES = (
     "deadline",
 )
 LIMIT_CASES = ("report_nodes", "deadline")
+DEADLINE_CASES = ("deadline_sum",)
 RUNTIME_COMMAND = [*COMMAND[:-1], "/opt/team18/restricted_entry.py"]
 
 
 def fixed_request(case: str) -> ExecutionRequest:
     """Select only reviewed literal engineering inputs; never accept caller source."""
-    if case not in (*CASES, *CORPUS_CASES, *LIMIT_CASES):
+    if case not in (*CASES, *CORPUS_CASES, *LIMIT_CASES, *DEADLINE_CASES):
         raise ValueError("unknown restricted engineering case")
     suite = (CONFIG / "restricted_suite.py.txt").read_bytes()
     if case == "late_import":
@@ -68,7 +69,7 @@ def fixed_request(case: str) -> ExecutionRequest:
         suite = b""
     elif case == "forbidden":
         suite = b"import os\n"
-    if case in (*CORPUS_CASES, *LIMIT_CASES):
+    if case in (*CORPUS_CASES, *LIMIT_CASES, *DEADLINE_CASES):
         fixture = "parameterized" if case.startswith(("parameterized_", "replay_")) else case
         suite = (CONFIG / f"restricted_{fixture}.py.txt").read_bytes()
     variant = "bug" if case in {"bug", "parameterized_bug", "replay_bug"} else "reference"
@@ -389,7 +390,7 @@ def expected_case(case: str, item: dict[str, Any]) -> bool:
     if case in {"bug", "parameterized_bug", "replay_bug"}:
         total, failed = (3, 1) if case == "bug" else (10, 2)
         return outcome["status"] == "failed" and counts == (total, total - failed, failed)
-    if case == "deadline":
+    if case in {"deadline", "deadline_sum"}:
         return outcome["status"] == "timeout" and counts == (0, 0, 0)
     if outcome["status"] != "invalid" or counts != (0, 0, 0):
         return False
@@ -422,9 +423,11 @@ def replay_equal(first: dict[str, Any], second: dict[str, Any]) -> bool:
     return all(a[key] == b[key] for key in fields)
 
 
-def run_demonstration(*, corpus: bool = False, limits: bool = False) -> dict[str, Any]:
+def run_demonstration(
+    *, corpus: bool = False, limits: bool = False, deadline: bool = False
+) -> dict[str, Any]:
     """Probe one pinned image, then fixed cases serially; no arbitrary input API."""
-    if corpus and limits:
+    if sum((corpus, limits, deadline)) > 1:
         raise ValueError("select exactly one fixed proof")
     receipt: dict[str, Any] = {
         "evidence_type": "fixed restricted engineering cases; no model results",
@@ -458,7 +461,9 @@ def run_demonstration(*, corpus: bool = False, limits: bool = False) -> dict[str
         if control.command(["ps", "-aq", "--filter", f"label={LABEL}"]).strip():
             raise ValueError("another course container exists")
         manifest_name = (
-            "restricted-limits-image.json"
+            "restricted-deadline-image.json"
+            if deadline
+            else "restricted-limits-image.json"
             if limits
             else "restricted-corpus-image.json"
             if corpus
@@ -485,7 +490,10 @@ def run_demonstration(*, corpus: bool = False, limits: bool = False) -> dict[str
         if not probe["boundary_verified"] or not probe["cleanup_confirmed"]:
             return receipt
         identities = {probe["container_id"]}
-        for case in LIMIT_CASES if limits else CORPUS_CASES if corpus else CASES:
+        selected_cases = (
+            DEADLINE_CASES if deadline else LIMIT_CASES if limits else CORPUS_CASES if corpus else CASES
+        )
+        for case in selected_cases:
             item = _run_one(control, image, profile, profile_path, case, boundary_verified=True)
             receipt["cases"].append(item)
             if (
@@ -509,9 +517,13 @@ def run_demonstration(*, corpus: bool = False, limits: bool = False) -> dict[str
 
 
 def main() -> int:
-    if sys.argv[1:] not in ([], ["--corpus"], ["--limits"]):
-        raise ValueError("only fixed --corpus or --limits modes are accepted")
-    receipt = run_demonstration(corpus=sys.argv[1:] == ["--corpus"], limits=sys.argv[1:] == ["--limits"])
+    if sys.argv[1:] not in ([], ["--corpus"], ["--limits"], ["--deadline"]):
+        raise ValueError("only fixed --corpus, --limits or --deadline modes are accepted")
+    receipt = run_demonstration(
+        corpus=sys.argv[1:] == ["--corpus"],
+        limits=sys.argv[1:] == ["--limits"],
+        deadline=sys.argv[1:] == ["--deadline"],
+    )
     print(json.dumps(receipt, indent=2))
     return 0 if receipt["complete"] else 1
 

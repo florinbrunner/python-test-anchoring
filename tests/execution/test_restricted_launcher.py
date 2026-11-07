@@ -1,5 +1,6 @@
 """Fake Docker control and inert image fixtures; no container or source execution."""
 
+import ast
 import copy
 import hashlib
 import json
@@ -24,6 +25,7 @@ from src.test_anchoring.execution.restricted_image import (
 )
 from src.test_anchoring.execution.restricted_launcher import (
     CORPUS_CASES,
+    DEADLINE_CASES,
     LIMIT_CASES,
     RUNTIME_COMMAND,
     DockerControl,
@@ -373,3 +375,13 @@ class RestrictedCorpusTests(unittest.TestCase):
         }
         self.assertGreater(len(json.dumps(fields).encode()), 65536)
         self.assertLess(len(request.suite), 131072)
+
+    def test_low_memory_deadline_fixture_remains_inside_static_input_bounds(self):
+        self.assertEqual(DEADLINE_CASES, ("deadline_sum",))
+        request = fixed_request("deadline_sum")
+        self.assertEqual(admit_suite(request.suite, PUBLIC_FUNCTIONS).predicted_cases, 1)
+        tree = ast.parse(request.suite)
+        self.assertEqual(sum(isinstance(node, ast.Assign) for node in ast.walk(tree)), 700)
+        self.assertLess(sum(1 for _ in ast.walk(tree)), 10000)
+        self.assertLess(len(request.suite), 131072)
+        self.assertNotEqual(request.suite, fixed_request("deadline").suite)
