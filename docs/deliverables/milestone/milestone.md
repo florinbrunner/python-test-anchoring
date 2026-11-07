@@ -2,19 +2,19 @@
 
 Team 18: Aarnav Parikshat Sawant, Christopher Blanchard Linder Jr., Florin Dominik Brunner
 
-**Milestone draft - November 6, 2026. Fixture evidence only; human revision and submission pending.**
+**Milestone draft - November 6, 2026. Fixture evidence only; human revision and single-uploader handoff pending.**
 
 ## Progress
 
-We have implemented scoring records and paired analysis ([PR 50](https://github.com/florinbrunner/python-test-anchoring/pull/50)). Completed invalid suites retain a zero, while missing execution evidence or unresolved infrastructure blocks an estimate. The primary comparison remains specification-only prompting (A) versus the same specification plus a buggy implementation (B). It uses task-cluster bootstrap intervals and the registered rule: an A minus B difference of at least 5 percentage points and a strictly positive lower 95% confidence bound. The November 6 amendment replaces Qwen with Llama 3.1-8B-Instruct as primary and Mistral-7B-Instruct-v0.3 for replication.
+We have implemented scoring records and paired analysis ([PR 50](https://github.com/florinbrunner/python-test-anchoring/pull/50)). Completed invalid suites retain a zero, while missing execution evidence or unresolved infrastructure blocks an estimate. Docker has been upgraded, and a fixed trusted sandbox probe passed an independent rerun ([PR 49](https://github.com/florinbrunner/python-test-anchoring/pull/49)); generated-suite execution remains disabled. The primary comparison remains specification-only prompting (A) versus the same specification plus a buggy implementation (B), with an A minus B difference of at least 5 percentage points and a strictly positive lower 95% task-bootstrap confidence bound. The November 6 amendment replaces Qwen with Llama 3.1-8B-Instruct as primary and Mistral-7B-Instruct-v0.3 for replication.
 
 ## Preliminary evidence
 
-At integration, 100 repository tests passed, including 21 scoring and analysis tests. In one hand-authored fixture, two synthetic tasks each have three repetitions: A has 2/6 successes and B has 1/6. The analysis returns +16.67 percentage points, with a 95% task-bootstrap interval of [-33.33, 66.67] using 10,000 resamples and seed 42. This checks a known numerical answer; it is not a model measurement. No genuine model generations, generated-test executions, or held-out results have been produced. The minimum milestone requirement of one running end-to-end evaluation path remains unmet.
+A fixed, hand-authored toy task now runs through isolated pytest, execution records and the existing scorer. The reference passed 3/3 tests; its designated bug passed 2/3 and failed the zero-input assertion. The scorer returned 1 on each of two reference/bug pairs. All four execution containers were fresh and removed; repeat runs matched outcomes and image, source and isolation-profile identities. This demonstrates a working evaluation-harness path, the milestone's minimum running-path requirement. It is engineering fixture evidence, not a genuine model A/B pilot. Separately, a known-answer numerical fixture with two tasks and three repetitions has A = 2/6 and B = 1/6, yielding +16.67 percentage points and a 95% task-bootstrap interval of [-33.33, 66.67] with 10,000 resamples and seed 42. Neither fixture is a model measurement; no genuine generations, generated-test executions or held-out results exist.
 
 ## Blockers
 
-The execution draft ([PR 49](https://github.com/florinbrunner/python-test-anchoring/pull/49)) refuses to run code because an isolation backend has not been verified. Its local Docker preflight found an outdated runtime; changing that shared service requires an owner decision. PACE access and cached model files have been inspected, but that does not establish safe execution or an approved run manifest. We also need one development task with two distinct human validations, the generation adapter, and completed compute preflight. Without these, an apparent detection rate would rest on unverified inputs or execution.
+The generated-suite executor still needs its live adversarial checks completed. A genuine development pilot also needs a task with two distinct human validations, the generation adapter, completed compute preflight and an approved run manifest. PACE access and cached model files have been inspected, but those inspections do not clear these gates.
 
 ## Revised plan
 
