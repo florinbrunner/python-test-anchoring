@@ -1,0 +1,240 @@
+- complementary:
+  - button "GPTZero logo":
+    - img "GPTZero logo"
+  - button "New Scan":
+    - generic: New Scan
+  - button "Custom Review":
+    - generic: Custom Review
+  - navigation "Navigation sidebar":
+    - list:
+      - link "Scans":
+        - /url: /documents-history
+        - generic: Scans
+      - link "Chrome Extension":
+        - /url: https://chromewebstore.google.com/detail/kgobeoibakoahbfnlficpmibdbkdchap?utm_source=dashboard&utm_medium=button&utm_content=sidebar
+        - generic: Chrome Extension
+      - button "More":
+        - generic: More
+      - link "Settings":
+        - /url: /account-settings
+        - generic: Settings
+- main:
+  - generic: Buggy Implementation Context in Python Test Generation
+  - textbox "Untitled Document": Buggy Implementation Context in Python Test Generation
+  - generic: Saved
+  - button "Report issue":
+    - text: Report issue
+  - link "363754 363.7K credits of 500K remaining":
+    - /url: /usage-stats
+    - progressbar
+    - generic: 363.7K credits of 500K remaining
+  - button "Profile picture icon":
+    - generic "Profile picture icon":
+      - img "avatar"
+  - button "Expand input view":
+  - separator "Resize results panel"
+  - button "Copy":
+  - button "Undo":
+  - button "Redo" [disabled]:
+  - button "Text":
+  - button "Bold":
+  - button "Italic":
+  - button "Underline":
+  - button "Add link" [disabled]:
+  - button "More formatting options":
+  - button "Proofread":
+    - text: Proofread
+  - button "Watch your writing replay" [disabled]:
+  - paragraph: Buggy Implementation Context in Python Test Generation
+  - paragraph: "Team 18: Aarnav Parikshat Sawant, Christopher Blanchard Linder Jr., Florin Dominik Brunner"
+  - paragraph: Milestone check-in - November 6, 2026
+  - paragraph: Progress
+  - paragraph: Our project asks whether giving a language model a buggy Python implementation makes its tests less likely to detect that bug. We compare tests generated from a specification alone (A) with tests generated from the same specification and a faulty implementation (B). Since the proposal, we have built the scoring and paired analysis and connected a small test task to an isolated pytest runner. We plan to use Llama 3.1-8B-Instruct for the primary study and Mistral-7B-Instruct-v0.3 for replication.
+  - paragraph: Preliminary results
+  - paragraph: For the first running example, we used a function that should return true for nonnegative integers. The bug changes >= 0 to > 0, so it gives the wrong answer on zero. Our hand-written suite checks -1, 0 and 7. All three tests passed on the reference, while the buggy version passed two and failed on zero. The scorer recorded successful defect detection in both runs of this reference/bug pair, with matching replay results. This demonstrates the evaluation path on a fixed toy task. We have also checked the analysis against synthetic records with known answers, but have no model-generated tests or held-out research results yet.
+  - paragraph: Blockers
+  - paragraph: The ten fixed boundary tests helped identify what still separates this example from evaluating generated tests. Resource limits and restrictions on socket and process creation behaved as expected, but a plugin could make a failing assertion appear to pass. Isolation therefore does not make a test report trustworthy. Generated-suite execution remains disabled while we implement and validate a restricted pytest format and controls for report integrity. We will keep raw outputs and count disallowed suites as zero; repairing them would change what we are measuring.
+  - paragraph: Revised plan
+  - paragraph: The immediate goal is one genuine development A/B task. Aarnav will lead task and defect review, with validation by two distinct humans. Christopher will complete the generation adapter and PACE preflight, while Florin handles execution and scoring. Once these are ready and the run manifest is approved, the pilot can use at most one GPU-hour on one GPU. We will then independently replay its saved outputs before expanding the experiment.
+  - paragraph: "The full study keeps 20 development tasks separate from 100 evaluation tasks. In response to the feedback, we will compare one and two buggy implementations with matched neutral and unrelated context, so context volume is not mistaken for an effect of faulty code. Two humans will also inspect whether incorrect assertions follow the exposed bug: a detection drop alone would not establish anchoring. Prompts, settings and analyses will be frozen before the affected runs. We aim to finish the analysis, report, reproduction and video by November 19, with November 26 as the recovery target before the December 3 deadline."
+  - paragraph: CSE 8803 | Team 18 1
+  - generic: Great! You've entered enough text to scan
+  - generic: 3019 characters
+  - navigation "Scan type navigation":
+    - button "Basic Scan":
+    - button "Advanced":
+      - generic: Advanced
+    - button "Feedback":
+      - generic: Feedback
+    - button "Plagiarism":
+      - generic: Plagiarism
+    - button "Hallucination":
+      - generic: Hallucination
+  - heading "Advanced Scan" [level=1]
+  - button "This result is accurate":
+  - button "Disagree with this scan result?":
+  - button "Share":
+    - generic: Share
+  - button "Export":
+    - generic: Export
+  - generic: GPTZero AI Detection
+  - generic: Model 5.0b
+  - generic: We are highly confident this text was AI generated
+  - generic: Chance this entire text is...
+  - button "AI 100%":
+    - text: AI 100%
+  - button "Mixed 0%":
+    - text: Mixed 0%
+  - button "Human 0%":
+    - text: Human 0%
+  - separator
+  - button "Paul Esau Wendy Snyder Get a grade and feedback Built by writing experts":
+    - img "Paul Esau"
+    - img "Wendy Snyder"
+    - paragraph: Get a grade and feedback
+    - paragraph: Built by writing experts
+  - radiogroup:
+    - radio "AI Sentences" [checked]:
+      - generic: AI Sentences
+    - radio "AI Patterns NEW":
+      - generic: AI Patterns
+      - generic: NEW
+    - radio "AI Vocab":
+      - generic: AI Vocab
+  - paragraph: Sentences Impacting the Result
+  - generic: High AI Impact
+  - generic: High Human Impact
+  - heading "Your most AI sentences" [level=6]
+  - list:
+    - status "Low impact":
+      - generic: High AI impact
+    - status "Medium impact":
+      - generic: High AI impact
+    - status "High impact":
+      - generic: High AI impact
+    - generic: Our project asks whether giving a language model a buggy Python implementation makes its tests less likely to detect that bug.
+    - status "Low impact":
+      - generic: High AI impact
+    - status "Medium impact":
+      - generic: High AI impact
+    - status "High impact":
+      - generic: High AI impact
+    - generic: We plan to use Llama 3.1-8B-Instruct for the primary study and Mistral-7B-Instruct-v0.3 for replication.
+    - status "Low impact":
+      - generic: High AI impact
+    - status "Medium impact":
+      - generic: High AI impact
+    - status "High impact":
+      - generic: High AI impact
+    - generic: Since the proposal, we have built the scoring and paired analysis and connected a small test task to an isolated pytest runner.
+    - status "Low impact":
+      - generic: Medium AI impact
+    - status "Medium impact":
+      - generic: Medium AI impact
+    - status "High impact":
+      - generic: Medium AI impact
+    - generic: We compare tests generated from a specification alone (A) with tests generated from the same specification and a faulty implementation (B).
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: In response to the feedback, we will compare one and two buggy implementations with matched neutral and unrelated context, so context volume is not mistaken for an effect of faulty code.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: The full study keeps 20 development tasks separate from 100 evaluation tasks.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: We aim to finish the analysis, report, reproduction and video by November 19, with November 26 as the recovery target before the December 3 deadline.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Prompts, settings and analyses will be frozen before the affected runs.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: "Two humans will also inspect whether incorrect assertions follow the exposed bug: a detection drop alone would not establish anchoring."
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Progress
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Milestone check-in - November 6, 2026
+  - button "Show less" [expanded] [active]:
+    - text: Show less
+  - heading "Your most human sentences" [level=6]
+  - list:
+    - status "Low impact":
+      - generic: Low Human impact
+    - status "Medium impact":
+      - generic: Low Human impact
+    - status "High impact":
+      - generic: Low Human impact
+    - generic: "Team 18: Aarnav Parikshat Sawant, Christopher Blanchard Linder Jr., Florin Dominik Brunner"
+    - status "Low impact":
+      - generic: Low Human impact
+    - status "Medium impact":
+      - generic: Low Human impact
+    - status "High impact":
+      - generic: Low Human impact
+    - generic: CSE 8803 | Team 18 1
+  - button "Guidance for Teachers and reviewers":
+    - generic: Guidance for Teachers and reviewers
+  - button "Compare with similar AI text":
+    - generic: Compare with similar AI text
+  - generic: Text up-to-date
+  - generic: 3,019 characters • 475 words
+  - button "Re-scan":
+    - text: Re-scan
+  - button "AI Tools"
+  - listbox:
+  - button "Feedback":
+    - text: Feedback
+  - button:
+  - generic: Here are some useful AI tools.
+  - text: Ways they can help you as a
+  - button "teacher":
+    - generic: teacher
+  - button "Give constructive feedback Generate insights aligned with your rubric criteria.":
+    - generic: Give constructive feedback
+    - generic: Generate insights aligned with your rubric criteria.
+  - button "Help with addressing AI use in this assignment Get advice on how to address AI use with your student.":
+    - generic: Help with addressing AI use in this assignment
+    - generic: Get advice on how to address AI use with your student.
+  - button "Help support a struggling learner Develop a plan to help this student succeed.":
+    - generic: Help support a struggling learner
+    - generic: Develop a plan to help this student succeed.
+  - button "Find contradictions in my text Uncover inconsistencies and improve logical clarity.":
+    - generic: Find contradictions in my text
+    - generic: Uncover inconsistencies and improve logical clarity.
+  - button "Custom question":
+    - generic: Custom question
+  - separator
+  - separator
+  - textbox "Enter your response or upload file..."
+  - button "Add rubric or documents":
+    - text: Add rubric or documents
+  - button "->" [disabled]

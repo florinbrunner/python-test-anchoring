@@ -1,0 +1,359 @@
+- complementary:
+  - button "GPTZero logo":
+    - img "GPTZero logo"
+  - button "New Scan":
+    - generic: New Scan
+  - button "Custom Review":
+    - generic: Custom Review
+  - navigation "Navigation sidebar":
+    - list:
+      - link "Scans":
+        - /url: /documents-history
+        - generic: Scans
+      - link "Chrome Extension":
+        - /url: https://chromewebstore.google.com/detail/kgobeoibakoahbfnlficpmibdbkdchap?utm_source=dashboard&utm_medium=button&utm_content=sidebar
+        - generic: Chrome Extension
+      - button "More":
+        - generic: More
+      - link "Settings":
+        - /url: /account-settings
+        - generic: Settings
+- main:
+  - generic: Untitled Document
+  - textbox "Untitled Document"
+  - generic: Saved
+  - button "Report issue":
+    - text: Report issue
+  - link "363274 363.2K credits of 500K remaining":
+    - /url: /usage-stats
+    - progressbar
+    - generic: 363.2K credits of 500K remaining
+  - button "Profile picture icon":
+    - generic "Profile picture icon":
+      - img "avatar"
+  - button "Expand input view":
+  - separator "Resize results panel"
+  - button "Copy":
+  - button "Undo":
+  - button "Redo" [disabled]:
+  - button "Text":
+  - button "Bold":
+  - button "Italic":
+  - button "Underline":
+  - button "Add link" [disabled]:
+  - button "More formatting options":
+  - button "Proofread":
+    - text: Proofread
+  - button "Watch your writing replay" [disabled]:
+  - paragraph: Buggy Implementation Context in Python Test Generation
+  - paragraph: "Team 18: Aarnav Parikshat Sawant, Christopher Blanchard Linder Jr., Florin Dominik Brunner"
+  - paragraph: Milestone check-in - November 6, 2026
+  - paragraph: Progress
+  - paragraph: We have built the scoring and paired-analysis code and connected an isolated pytest runner to a fixed toy task. This gives us a way to check whether a test suite detects a designated bug while passing against the correct implementation. We have also checked the analysis using synthetic records with known answers. Once the execution path can safely accept model output, we can compare specification-only prompting (A) with the same specification plus buggy code (B).
+  - paragraph: Preliminary results
+  - paragraph: "The toy function should return true for nonnegative integers. If the bug replaces >= 0 with > 0, zero distinguishes the two programs. A suite that passes on the reference and catches this difference should therefore score 1. Our hand-written suite checks -1, 0 and 7: the reference passed all three tests, while the buggy version passed two and failed on zero. The scorer returned 1 in each of two runs of this reference/bug pair, with matching replay results. We have a working evaluation path for this example, but no model-generated tests or held-out research results yet."
+  - paragraph: Blockers
+  - paragraph: The ten fixed boundary tests showed why limiting a process and trusting its results are separate problems. Resource limits and restrictions on socket and process creation worked as expected. However, a plugin made a failing assertion appear to pass. Generated-suite execution therefore remains disabled. We still need to implement and validate the restricted pytest format and the checks that establish which tests actually ran. We will retain raw suites and count disallowed suites as zero; repairing them would change the test-generation behavior we are trying to measure.
+  - paragraph: Revised plan
+  - paragraph: Next, Aarnav will lead two-human validation of the first task and defect, Christopher will finish the generation adapter and PACE preflight, and Florin will finish the executor and scoring integration. With these ready and an approved run manifest, we can run one development A/B task within the limit of one GPU-hour on one GPU, then independently replay its saved outputs. Llama 3.1-8B-Instruct is the primary model; Mistral-7B-Instruct-v0.3 is planned for replication.
+  - paragraph: "We will keep 20 development tasks separate from 100 evaluation tasks. The instructor feedback calls for more than a detection-rate comparison: we need to check whether an effect comes from faulty content or simply more context. We will therefore compare one and two buggy implementations with matched neutral and unrelated controls at each amount of context. Two humans will also inspect whether incorrect assertions follow the exposed bug, since a detection drop alone would not establish anchoring. Prompts, settings and analyses will be frozen before the affected runs. We aim to finish the analysis, report, reproduction and video by November 19, with November 26 as the recovery target before the December 3 deadline."
+  - paragraph: CSE 8803 | Team 18 1
+  - generic: Great! You've entered enough text to scan
+  - generic: 3069 characters
+  - navigation "Scan type navigation":
+    - button "Basic Scan":
+    - button "Advanced":
+      - generic: Advanced
+    - button "Feedback":
+      - generic: Feedback
+    - button "Plagiarism":
+      - generic: Plagiarism
+    - button "Hallucination":
+      - generic: Hallucination
+  - heading "Advanced Scan" [level=1]
+  - button "This result is accurate":
+  - button "Disagree with this scan result?":
+  - button "Share":
+    - generic: Share
+  - button "Export":
+    - generic: Export
+  - generic: GPTZero AI Detection
+  - generic: Model 5.0b
+  - generic: We are highly confident this text was AI generated
+  - generic: Chance this entire text is...
+  - button "AI 100%":
+    - text: AI 100%
+  - button "Mixed 0%":
+    - text: Mixed 0%
+  - button "Human 0%":
+    - text: Human 0%
+  - separator
+  - button "Paul Esau Wendy Snyder Get a grade and feedback Built by writing experts":
+    - img "Paul Esau"
+    - img "Wendy Snyder"
+    - paragraph: Get a grade and feedback
+    - paragraph: Built by writing experts
+  - radiogroup:
+    - radio "AI Sentences" [checked]:
+      - generic: AI Sentences
+    - radio "AI Patterns NEW":
+      - generic: AI Patterns
+      - generic: NEW
+    - radio "AI Vocab":
+      - generic: AI Vocab
+  - paragraph: Sentences Impacting the Result
+  - generic: High AI Impact
+  - generic: High Human Impact
+  - heading "Your most AI sentences" [level=6]
+  - list:
+    - status "Low impact":
+      - generic: High AI impact
+    - status "Medium impact":
+      - generic: High AI impact
+    - status "High impact":
+      - generic: High AI impact
+    - generic: We aim to finish the analysis, report, reproduction and video by November 19, with November 26 as the recovery target before the December 3 deadline.
+    - status "Low impact":
+      - generic: Medium AI impact
+    - status "Medium impact":
+      - generic: Medium AI impact
+    - status "High impact":
+      - generic: Medium AI impact
+    - generic: We have built the scoring and paired-analysis code and connected an isolated pytest runner to a fixed toy task.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Once the execution path can safely accept model output, we can compare specification-only prompting (A) with the same specification plus buggy code (B).
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: We have also checked the analysis using synthetic records with known answers.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Prompts, settings and analyses will be frozen before the affected runs.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Two humans will also inspect whether incorrect assertions follow the exposed bug, since a detection drop alone would not establish anchoring.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: "The instructor feedback calls for more than a detection-rate comparison: we need to check whether an effect comes from faulty content or simply more context."
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: We will keep 20 development tasks separate from 100 evaluation tasks.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: This gives us a way to check whether a test suite detects a designated bug while passing against the correct implementation.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: We will retain raw suites and count disallowed suites as zero; repairing them would change the test-generation behavior we are trying to measure.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: We still need to implement and validate the restricted pytest format and the checks that establish which tests actually ran.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Generated-suite execution therefore remains disabled.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: However, a plugin made a failing assertion appear to pass.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: We will therefore compare one and two buggy implementations with matched neutral and unrelated controls at each amount of context.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: We have a working evaluation path for this example, but no model-generated tests or held-out research results yet.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: The scorer returned 1 in each of two runs of this reference/bug pair, with matching replay results.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: "Our hand-written suite checks -1, 0 and 7: the reference passed all three tests, while the buggy version passed two and failed on zero."
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: A suite that passes on the reference and catches this difference should therefore score 1.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: If the bug replaces >= 0 with > 0, zero distinguishes the two programs.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: The toy function should return true for nonnegative integers.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Preliminary results
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Progress
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Milestone check-in - November 6, 2026
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Llama 3.1-8B-Instruct is the primary model; Mistral-7B-Instruct-v0.3 is planned for replication.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: With these ready and an approved run manifest, we can run one development A/B task within the limit of one GPU-hour on one GPU, then independently replay its saved outputs.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Next, Aarnav will lead two-human validation of the first task and defect, Christopher will finish the generation adapter and PACE preflight, and Florin will finish the executor and scoring integration.
+    - status "Low impact":
+      - generic: Low AI impact
+    - status "Medium impact":
+      - generic: Low AI impact
+    - status "High impact":
+      - generic: Low AI impact
+    - generic: Revised plan
+  - button "Show less" [expanded] [active]:
+    - text: Show less
+  - heading "Your most human sentences" [level=6]
+  - list:
+    - status "Low impact":
+      - generic: Low Human impact
+    - status "Medium impact":
+      - generic: Low Human impact
+    - status "High impact":
+      - generic: Low Human impact
+    - generic: CSE 8803 | Team 18 1
+    - status "Low impact":
+      - generic: Low Human impact
+    - status "Medium impact":
+      - generic: Low Human impact
+    - status "High impact":
+      - generic: Low Human impact
+    - generic: "Team 18: Aarnav Parikshat Sawant, Christopher Blanchard Linder Jr., Florin Dominik Brunner"
+    - status "Low impact":
+      - generic: Low Human impact
+    - status "Medium impact":
+      - generic: Low Human impact
+    - status "High impact":
+      - generic: Low Human impact
+    - generic: Buggy Implementation Context in Python Test Generation
+  - button "Guidance for Teachers and reviewers":
+    - generic: Guidance for Teachers and reviewers
+  - button "Compare with similar AI text":
+    - generic: Compare with similar AI text
+  - generic: Text up-to-date
+  - generic: 3,069 characters • 480 words
+  - button "Re-scan":
+    - text: Re-scan
+  - button "AI Tools"
+  - listbox:
+  - button "Feedback":
+    - text: Feedback
+  - button:
+  - generic: Here are some useful AI tools.
+  - text: Ways they can help you as a
+  - button "teacher":
+    - generic: teacher
+  - button "Give constructive feedback Generate insights aligned with your rubric criteria.":
+    - generic: Give constructive feedback
+    - generic: Generate insights aligned with your rubric criteria.
+  - button "Help with addressing AI use in this assignment Get advice on how to address AI use with your student.":
+    - generic: Help with addressing AI use in this assignment
+    - generic: Get advice on how to address AI use with your student.
+  - button "Help support a struggling learner Develop a plan to help this student succeed.":
+    - generic: Help support a struggling learner
+    - generic: Develop a plan to help this student succeed.
+  - button "Find contradictions in my text Uncover inconsistencies and improve logical clarity.":
+    - generic: Find contradictions in my text
+    - generic: Uncover inconsistencies and improve logical clarity.
+  - button "Custom question":
+    - generic: Custom question
+  - separator
+  - separator
+  - textbox "Enter your response or upload file..."
+  - button "Add rubric or documents":
+    - text: Add rubric or documents
+  - button "->" [disabled]

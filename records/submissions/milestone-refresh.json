@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "task": "T007",
+  "timezone": "America/New_York",
+  "schedule": {
+    "date": "2026-11-07",
+    "slots_local": [
+      "00:00",
+      "04:00",
+      "08:00",
+      "12:00",
+      "16:00",
+      "20:00"
+    ],
+    "final_slot": "2026-11-07T20:00:00-05:00",
+    "driver": "Existing lead heartbeat aligned to quarter-hours"
+  },
+  "completed_slot": null,
+  "completed_at": "2026-11-07T02:25:27Z",
+  "completion_kind": "Initial manual revision and requested text-control check complete; Human classification not achieved",
+  "source": {
+    "path": "docs/deliverables/milestone/milestone.md",
+    "sha256": "sha256:8b1e209ac91ef69d89a904a38773e1efdde3234c43147d11b4c68716c052472e"
+  },
+  "pdf": {
+    "path": "docs/deliverables/milestone/milestone.pdf",
+    "sha256": "sha256:0d87a5743deb0bef03bd2d8b07eacca070c57fae0e643a75fe5556894272b67d",
+    "pages": 1
+  },
+  "evidence_refs": [
+    {
+      "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/49",
+      "artifacts": [
+        "config/sandbox/toy-receipt.json",
+        "config/sandbox/boundary-attempt-01.json",
+        "config/sandbox/permitted-suite-decision.json"
+      ],
+      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/31ccf7ccaefe9c39b58fe9f05699549b5d1ff76b"
+    },
+    {
+      "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/50",
+      "artifact": "tests/analysis/test_paired.py",
+      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/24de7f9f9c66429f0a016901fd00bba5260bbbe7"
+    }
+  ],
+  "gptzero": {
+    "status": "checked",
+    "operator": "Lead agent",
+    "revision": 3,
+    "report": "https://app.gptzero.me/documents/2736485e-4b72-46f2-a1d2-4b08bcdac46d",
+    "checked_text_sha256": "sha256:2cc2d9f3115b28927e61f9a877c21e187d4a61bc245bc2983e7693ccce5417b8",
+    "candidate_extraction_sha256": "sha256:9c2e142841ce5fcbebc9a2af10a14385ef5639440e1bdacd9afd9abadc9db460",
+    "history_records": [
+      "records/submissions/milestone-revisions/00-baseline/scan.json",
+      "records/submissions/milestone-revisions/01-rewrite/scan.json",
+      "records/submissions/milestone-revisions/02-rewrite/scan.json",
+      "records/submissions/milestone-revisions/03-rewrite/scan.json"
+    ],
+    "maximum_substantive_rewrites": 3,
+    "remaining_detector_informed_rewrites": 0,
+    "model": "5.0b",
+    "document_probabilities": {
+      "AI": 100,
+      "Mixed": 0,
+      "Human": 0
+    },
+    "predicted_class": "AI-generated",
+    "confidence": "highly confident",
+    "human_classification_achieved": false,
+    "observed_ai_impact_span_count": 27,
+    "full_hover_coverage": "unknown",
+    "current_record": "records/submissions/milestone-revisions/03-rewrite/scan.json"
+  },
+  "human_review": {
+    "status": "pending",
+    "note": "Humans must verify and understand contributions and substantially revise AI-assisted prose."
+  },
+  "submission": {
+    "uploader": null,
+    "receipt": null,
+    "submitted_at": null
+  },
+  "refresh_policy": [
+    "Reconcile only the latest due slot once; use completed_slot to avoid duplicate refreshes.",
+    "Read current source and evidence before editing; preserve human edits rather than restoring an earlier candidate.",
+    "Use only verified evidence and preserve fixture, development and held-out distinctions.",
+    "Stop all milestone refreshes after the final scheduled slot.",
+    "Refreshes do not authorize new research runs or coursework submission."
+  ]
+}
