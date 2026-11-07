@@ -27752,6 +27752,60 @@
         "submission": null,
         "task": "T031"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794080372,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 93,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "a25f9ebc78196c43df88befd23adc9ff9e0511ab2613be72b65424b3d3114ffc",
+              "id": "issue:93",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93",
+          "version": "f67f35cb58a5b9769649860c5af38e98bb7244573ac599a67cd583377cb78f56"
+        },
+        "issue": 93,
+        "note": "Verified direct Florin authorization in chat turn01a1b77d-72a9-7761-ba12-4194b86bf4a9. PR94 merged reviewed catalog registration; catalog synchronized and T031 verified ready/claimable. Existing reporting chat owns fresh claim and isolated implementation; lead owns review before supplementary execution and final integration. Original evidence and T001 human gates unchanged.",
+        "op": "2475617f-60c6-4322-8f72-ac7a2b326873",
+        "session": "e7a94bf0-9fbf-4487-b822-4de5bc1b8cec",
+        "task": "_intake",
+        "version": "f67f35cb58a5b9769649860c5af38e98bb7244573ac599a67cd583377cb78f56"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794080372,
+            "disposition": "handled",
+            "issue": 93,
+            "note": "Verified direct Florin authorization in chat turn01a1b77d-72a9-7761-ba12-4194b86bf4a9. PR94 merged reviewed catalog registration; catalog synchronized and T031 verified ready/claimable. Existing reporting chat owns fresh claim and isolated implementation; lead owns review before supplementary execution and final integration. Original evidence and T001 human gates unchanged.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "a25f9ebc78196c43df88befd23adc9ff9e0511ab2613be72b65424b3d3114ffc",
+                "id": "issue:93",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93",
+            "version": "f67f35cb58a5b9769649860c5af38e98bb7244573ac599a67cd583377cb78f56"
+          }
+        },
+        "op": "2475617f-60c6-4322-8f72-ac7a2b326873",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -28849,13 +28903,24 @@
     },
     "93": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794080898,
-        "session": "e7a94bf0-9fbf-4487-b822-4de5bc1b8cec",
+        "at": 1794080372,
+        "disposition": "handled",
+        "issue": 93,
+        "note": "Verified direct Florin authorization in chat turn01a1b77d-72a9-7761-ba12-4194b86bf4a9. PR94 merged reviewed catalog registration; catalog synchronized and T031 verified ready/claimable. Existing reporting chat owns fresh claim and isolated implementation; lead owns review before supplementary execution and final integration. Original evidence and T001 human gates unchanged.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "a25f9ebc78196c43df88befd23adc9ff9e0511ab2613be72b65424b3d3114ffc",
+            "id": "issue:93",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93",
         "version": "f67f35cb58a5b9769649860c5af38e98bb7244573ac599a67cd583377cb78f56"
-      },
-      "receipt": null
+      }
     }
   },
   "operations": {
@@ -30141,6 +30206,35 @@
           }
         },
         "op": "23ea475d-4182-4344-a380-2ba09bd2e31b",
+        "task": "_intake"
+      }
+    },
+    "2475617f-60c6-4322-8f72-ac7a2b326873": {
+      "fingerprint": "ec2e439f0c269e09c3cdca48ad2a8f9b7ae4a03f4a77ac6586fab69f3ea6b0c7",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794080372,
+            "disposition": "handled",
+            "issue": 93,
+            "note": "Verified direct Florin authorization in chat turn01a1b77d-72a9-7761-ba12-4194b86bf4a9. PR94 merged reviewed catalog registration; catalog synchronized and T031 verified ready/claimable. Existing reporting chat owns fresh claim and isolated implementation; lead owns review before supplementary execution and final integration. Original evidence and T001 human gates unchanged.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "a25f9ebc78196c43df88befd23adc9ff9e0511ab2613be72b65424b3d3114ffc",
+                "id": "issue:93",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93",
+            "version": "f67f35cb58a5b9769649860c5af38e98bb7244573ac599a67cd583377cb78f56"
+          }
+        },
+        "op": "2475617f-60c6-4322-8f72-ac7a2b326873",
         "task": "_intake"
       }
     },
