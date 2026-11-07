@@ -30,6 +30,15 @@ def quality_paths(root: Path = ROOT) -> list[str]:
     return paths
 
 
+def sandbox_fixture_digests(paths: list[str], root: Path = ROOT) -> set[str]:
+    """Hash direct inert fixture files from the already checked quality inventory."""
+    return {
+        hashlib.sha256((root / name).read_bytes()).hexdigest()
+        for name in paths
+        if Path(name).parent == Path("config/sandbox") and name.endswith(".py.txt")
+    }
+
+
 def run(args: list[str]) -> None:
     subprocess.run(args, cwd=ROOT, check=True)
 
@@ -92,6 +101,7 @@ def main() -> None:
     # never ignore an entire config file or unknown high-entropy value.
     source_hashes = json.loads((ROOT / "records/source-hashes.json").read_text())
     public = {hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in source_hashes}
+    public.update(sandbox_fixture_digests(paths, ROOT))
     # Recompute these tracked build inputs; never trust a digest supplied by a manifest.
     for name in (
         "config/sandbox/Dockerfile",
@@ -100,11 +110,7 @@ def main() -> None:
         "config/sandbox/probe.py",
         "config/sandbox/restricted.Dockerfile",
         "config/sandbox/restricted_entry.py",
-        "config/sandbox/restricted_suite.py.txt",
         "config/sandbox/seccomp.json",
-        "config/sandbox/toy_reference.py.txt",
-        "config/sandbox/toy_bug.py.txt",
-        "config/sandbox/toy_suite.py.txt",
         "config/sandbox/toy_runner.py",
         "requirements/sandbox.txt",
         "src/test_anchoring/execution/__init__.py",
