@@ -57,7 +57,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: make bootstrap
+      - name: Verify target audit host
+        run: python3 -c 'import platform; assert platform.system() == "Linux" and platform.machine() == "x86_64"'
       - run: make audit
+      - name: Select inference audit interpreter
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.11"
+      - name: Audit resolved inference pins on target Python
+        run: |
+          python3 -c 'import platform, sys; assert platform.system() == "Linux" and platform.machine() == "x86_64" and sys.version_info[:2] == (3, 11)'
+          python3 -m pip install --require-hashes -r requirements/dev.txt
+          python3 -m pip_audit --require-hashes --disable-pip --strict --cache-dir .cache/pip-audit -r requirements/inference.txt
   governance:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04

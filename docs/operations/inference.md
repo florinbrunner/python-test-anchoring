@@ -183,3 +183,101 @@ containing only reuses never constructs a backend.
 The integration tests use synthetic tokenizers, authored inert text and temporary
 review records. They establish engineering behavior only; actual tokenizer
 feasibility, human validation, approved compute and the T013 freeze remain required.
+
+## Prepared PACE pilot runtime
+
+T029 supplies [`scripts/slurm/pilot.py`](../../scripts/slurm/pilot.py), an inertly
+validated primary Llama driver, and a held
+[Slurm script](../../scripts/slurm/pilot.sbatch). Neither has been run on PACE.
+The [environment plan](../../records/compute/inference-environment-plan.json) pins
+Python 3.11, Linux x86-64 with glibc at least 2.31, and the complete wheel-only
+inference lock. Development and ordinary CI remain on Python 3.12. The Python 3.12
+runtime candidate was rejected because its vLLM dependency constraints forced a
+setuptools version with current advisories; no vulnerability was suppressed.
+
+The inference lock has already resolved every target marker. Its advisory audit
+checks every pinned distribution even on this Mac, after refusing markers and
+index/include options that could hide packages. This is package-advisory coverage,
+not Linux ABI, CUDA linking or GPU proof. The required dependencies CI check also
+runs the target audit with Linux Python 3.11. Actual PACE glibc, CUDA driver and
+runtime imports remain unverified. Install later with hashes, binary wheels and
+`--no-deps` into a separate course environment without pip or user-site extras;
+freeze the actual Python version, glibc version, prefix, complete installed package
+map and lock hash. The driver compares that map against every target lock pin and
+the live metadata. The exact environment-record file hash is the manifest's
+`environment_sha256`.
+
+The concrete [runtime plan](../../records/compute/pilot-runtime-plan.json) proposes
+one A100, eight CPUs, 32 GiB host RAM and at most one hour. A100 product memory is
+at least 40 GB, but that does not establish current availability or the allocated
+GPU's usable memory. The lazy factory checks one visible A100, at least
+40,000,000,000 bytes and BF16 support. It preserves the approved dtype, context and
+sampling settings. Mistral's native format remains outside this first driver.
+
+Before launch, the lead binds the complete generation manifest to a reviewed
+`records/pilot/runtime-authorization.json`. No affirmative record is shipped.
+The record's exact fields are validated by `admitted_runtime`: course root and
+checkout, job identity/resources, the inclusive budget, full shard schedule, expiry,
+checkpoint provenance and environment reference. It must be included by hash in
+`generation-authorization.json` evidence, alongside the existing human/run and
+compute evidence. `environment` is a `path`/`sha256` reference to the frozen record;
+its fields are `version`, `python`, `platform`, `machine`, `prefix`, `glibc`,
+`lock_sha256` and the complete `packages` map.
+
+`checkpoint` contains `snapshot`, `blob_root`, `upstream_revision_url` and a `files`
+map. Each file carries its expected byte count, SHA256, independently verified
+upstream object ID and `kind` (`git` or `lfs`). The driver checks Git blob identity
+for small files and LFS SHA256 for weights, resolves only links directly into the
+approved model blob directory, and verifies the index names every weight shard.
+The complete observed ten-file Llama snapshot is required; missing or additional
+files stop loading. Expected upstream identities must come from the pinned entitled
+repository revision before activation; filling them from local bytes alone would
+not establish provenance. Model/config/tokenizer files remain read-only. Writable
+Hugging Face, CUDA, Torch/Inductor, Triton, vLLM, XDG configuration and temporary
+caches go under the course root before any heavyweight import.
+
+The operational sequence is deliberately one job: review the concrete plan, persist
+its launch intent and budget reservation, submit the held script once, reconcile
+its returned job ID, bind that ID in the reviewed runtime record, then release only
+that held job. A lost submission response requires looking up the unique name and
+principal; it does not authorize a second submission. The script's `#SBATCH` values
+are literal, and `--no-requeue` prevents hidden restart allocations. `--export=NIL` avoids
+Slurm's implicit login-environment import; the script sets `/usr/bin:/bin` as PATH
+and uses an absolute course interpreter. The prepared driver uses
+`/usr/bin/scontrol` and `/usr/bin/scancel`; verify these exact scheduler binaries
+in the actual PACE preflight before launch. No T+ID environment is inherited. These are lead
+integration steps under the existing budget, not extra human approval rounds.
+
+Run the driver from the approved checkout with the course interpreter:
+
+```sh
+python -s -m scripts.slurm.pilot run --root /storage/ice1/6/2/fbrunner3/python-test-anchoring/checkouts/pilot
+```
+
+The driver checks actual `scontrol` job metadata, not just Slurm environment
+variables. It requires the exact user, name, account/QoS, one-GPU allocation,
+CPU/RAM/time limit and zero restarts/requeue. It reserves the immutable
+`state/pilot-allocation.json` under a lock. The same bound job may replay retained
+receipts; another job, changed or partial record stops for reconciliation. It cannot
+submit jobs. The initial plan conservatively reserves all 3,600 GPU-seconds, including
+startup, validation, failed attempts and model loading. Any manual partial-budget
+retry needs retained accounting and a reviewed replacement plan; deleting the record
+is never recovery.
+
+A local deadline uses the earlier of runtime-authorization expiry and the
+allocation remainder; a wrapper also rechecks permission before every generated
+request, including requests using a cached engine. Slurm remains the hard
+bound if native model code does not promptly process Python signals. Exceptions keep
+partial attempts and failure receipts, with a nonzero CLI exit status on
+infrastructure failure. Completed replay avoids model construction,
+checkpoint hashing and GPU imports. Cancellation uses the same bound record and
+fresh scheduler identity check. Expired/revoked generation permission and changed
+resource limits do not prevent cancellation of the retained, exactly owned job:
+
+```sh
+python -s -m scripts.slurm.pilot cancel --root /storage/ice1/6/2/fbrunner3/python-test-anchoring/checkouts/pilot
+```
+
+The preparation tests use inert byte strings and synthetic scheduler/approval records.
+Actual scheduler output compatibility, checkpoint integrity, environment imports and
+GPU feasibility must be observed before the affirmative run record is approved.

@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "task": "T029",
+  "owner": "Florin lead; Christopher accountable for compute",
+  "status": "prepared; no provisioning or launch authorization",
+  "launch_authorized": false,
+  "purpose": "Primary Llama development pilot; generation only, scoring remains in verified Mac isolation",
+  "course_root": "/storage/ice1/6/2/fbrunner3/python-test-anchoring",
+  "capacity": {
+    "maximum_bytes": 20000000000,
+    "environment_bytes": 12000000000,
+    "writable_caches_bytes": 6000000000,
+    "checkout_logs_results_bytes": 2000000000,
+    "model_copy_bytes": 0,
+    "reason": "Separate 20 GB ceiling within the observed approximate 68 GB shared user headroom; refresh quota before provisioning. No exclusive reservation or measured installation size is claimed. Abort provisioning before exceeding the cap; do not consume T+ID space or delete its files."
+  },
+  "paths": {
+    "checkout": "checkouts/pilot",
+    "environment": "venvs/inference",
+    "state": "state",
+    "logs": "logs",
+    "writable_caches": "cache",
+    "runtime_authorization": "records/pilot/runtime-authorization.json"
+  },
+  "candidate_resources": {
+    "cluster": "ice-slurm",
+    "account": "coc",
+    "qos": "coc-ice",
+    "partition": "coc-gpu",
+    "gpu_type": "a100",
+    "gpus": 1,
+    "minimum_memory_bytes": 40000000000,
+    "cpus": 8,
+    "memory_mb": 32768,
+    "seconds": 3600,
+    "requeue": false,
+    "job_name": "team18-pilot-183004000001",
+    "script": "scripts/slurm/pilot.sbatch",
+    "schedulability_verified": false,
+    "runtime_verified": false,
+    "environment_export": "NIL",
+    "scheduler_tools": {
+      "scontrol": "/usr/bin/scontrol",
+      "scancel": "/usr/bin/scancel",
+      "verified": false
+    }
+  },
+  "budget": {
+    "total_gpu_seconds": 3600,
+    "accounting": "Every allocation, startup, hashing, model load and failed attempt counts. The initial single allocation reserves the whole 3600 seconds. No automatic retry, requeue, second job or inference throughput claim. Any later partial-budget retry requires explicit reconciliation of retained scheduler accounting and a reviewed replacement run plan, not deletion of the allocation record."
+  },
+  "checkpoint": {
+    "mode": "Existing primary snapshot and blob store read-only; never activate or modify T+ID environment",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "required_verification": "Before activation, collect upstream revision/object identities through the already entitled account, hash all four shards plus config/index/tokenizer files, resolve links only into the same approved model blob directory, and bind these expected bytes in reviewed runtime authorization. Filename/revision presence and self-computed hashes alone are not independent upstream provenance."
+  },
+  "launch_sequence": [
+    "Lead approves the concrete provisioning plan within this course namespace; provision the reviewed environment without pip/user-site extras, verify exact package set and Linux/glibc/CUDA/driver compatibility, refresh quota, and freeze the observed environment record. No such effects occurred in T029.",
+    "Complete two-human dataset approval and real tokenizer/request freezing; review the exact manifest and affirmative compute evidence. Store all generation-only inputs separately from evaluators.",
+    "Persist a unique course launch intent and reserve the inclusive budget before any sbatch call. Submit the fixed script once with --parsable; it is held. If response is lost, query the exact name/principal and reconcile; never repeat submission blindly.",
+    "Bind the returned numeric job ID, resources, complete manifest shards, expiry, checkpoint provenance and environment record in runtime-authorization.json, referenced by generation-authorization.json. Confirm the held job metadata against the approved intent, then release only that ID. This is routine lead integration, not another human approval ceremony.",
+    "Driver independently checks scheduler metadata and creates/reconciles the fixed course allocation record before lazy model construction. Preserve receipts and scheduler accounting; stop at failure or deadline. Cancel only the bound verified job. No command in this preparation submitted a job."
+  ],
+  "remaining_gates": [
+    "Separate course provisioning authorization and actual installation/import evidence",
+    "Observed CUDA driver/runtime and full A100 memory compatibility",
+    "Independent upstream checkpoint object provenance and local byte verification",
+    "Two human dataset approvals, exact tokenizer freeze and reviewed generation manifest",
+    "Actual job binding and scheduler admission; no resource is reserved by this plan",
+    "Verify exact /usr/bin/scontrol and /usr/bin/scancel paths and --export=NIL support before held submission"
+  ],
+  "sources": [
+    {
+      "url": "https://images.nvidia.com/data-center/a100/a100-datasheet.pdf",
+      "supports": "A100 product memory variants are 40 GB and 80 GB; actual allocated device still checked"
+    },
+    {
+      "url": "https://slurm.schedmd.com/sbatch.html",
+      "supports": "Literal SBATCH directives, hold, no-requeue and fixed resources; submission is not allocation"
+    },
+    {
+      "url": "https://slurm.schedmd.com/scontrol.html",
+      "supports": "Explicit job metadata and targeted held-job release"
+    },
+    {
+      "path": "records/compute/2026-11-07-authenticated/observation.json",
+      "supports": "Observed coc/coc-ice/coc-gpu association and a100 GRES; no GPU reservation or runtime proof"
+    },
+    {
+      "url": "https://huggingface.co/docs/huggingface_hub/guides/manage-cache",
+      "supports": "Snapshot symlinks reference content-addressed blobs; shared cache stays read-only"
+    }
+  ],
+  "retention": {
+    "owner": "Florin lead",
+    "created": "2026-11-07",
+    "review_by": "2026-11-08",
+    "durable_evidence": "Retain manifests, hashes, raw generation receipts and accounting through grading in the approved artifact store; verify durable copy before local disposition",
+    "temporary": "Course caches/environment may be rebuilt from the reviewed lock; delete after final needed run. Earlier supersession requires stopped jobs, verified replacement and no unresolved evidence consumer. Never delete another project cache.",
+    "consumer": "T006 run-manifest review and Christopher compute lane",
+    "next_action": "Lead reviews this concrete plan; later task performs authorized provisioning and records actual observations"
+  }
+}

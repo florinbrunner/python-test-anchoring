@@ -14,6 +14,15 @@
       "owner": "florinbrunner",
       "python": "3.12",
       "purpose": "Separate pytest environment for the project-owned isolated execution image; not the host or model runtime"
+    },
+    {
+      "input": "requirements/inference.in",
+      "lock": "requirements/inference.txt",
+      "owner": "florinbrunner",
+      "python": "3.11",
+      "target": "x86_64-manylinux_2_31 / CPython 3.11",
+      "audit": "all-resolved-pins",
+      "purpose": "Separate NVIDIA PACE inference candidate; marker-free target lock audited on every host, Linux CI authoritative; no installation or runtime proof"
     }
   ]
 }

@@ -82,6 +82,35 @@ def sandbox_fixture_digests(paths: list[str], root: Path = ROOT) -> set[str]:
     }
 
 
+def target_lock_pins(text: str) -> dict[str, str]:
+    """Reject host markers/options so auditing a target lock cannot omit any pin."""
+    pins: dict[str, str] = {}
+    current: str | None = None
+    hashed = False
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.endswith("\\"):
+            line = line[:-1].rstrip()
+        pin = re.fullmatch(r"([A-Za-z0-9][A-Za-z0-9._-]*)==([A-Za-z0-9][A-Za-z0-9._+-]*)", line)
+        if pin:
+            if current is not None and not hashed:
+                raise ValueError("Target dependency lacks an integrity hash")
+            current = re.sub(r"[-_.]+", "-", pin[1]).lower()
+            if current in pins:
+                raise ValueError("Duplicate target dependency")
+            pins[current] = pin[2]
+            hashed = False
+        elif re.fullmatch(r"--hash=sha256:[0-9a-f]{64}", line) and current is not None:
+            hashed = True
+        else:
+            raise ValueError("Target lock requires marker-free exact pins and SHA256 hashes only")
+    if not pins or not hashed:
+        raise ValueError("Target lock is empty or lacks an integrity hash")
+    return pins
+
+
 def run(args: list[str]) -> None:
     subprocess.run(args, cwd=ROOT, check=True)
 
@@ -99,7 +128,19 @@ def main() -> None:
     if mode == "audit":
         environments = json.loads((ROOT / "config/dependencies.json").read_text())["environments"]
         for item in environments:
-            if item["python"] != f"{sys.version_info.major}.{sys.version_info.minor}":
+            if "target" in item:
+                if item.get("audit") != "all-resolved-pins":
+                    raise SystemExit("Target environment requires all-resolved-pins audit")
+                pins = target_lock_pins((ROOT / item["lock"]).read_text())
+                print(
+                    f"Auditing all {len(pins)} resolved pins for {item['target']}; "
+                    "no host markers, installation or runtime validation",
+                    flush=True,
+                )
+            if (
+                "target" not in item
+                and item["python"] != f"{sys.version_info.major}.{sys.version_info.minor}"
+            ):
                 raise SystemExit(
                     f"Audit {item['lock']} with Python {item['python']}; extend the CI environment matrix before adding it"
                 )

@@ -107,6 +107,26 @@ observation is therefore not itself a scoring blocker. The exact reviewed regist
 and run gates still apply to candidate or generated Python. T006 remains gated
 until all required evidence and the run manifest are positively reviewed.
 
+## Prepared course runtime and next action
+
+[T029's concrete plan](../../records/compute/pilot-runtime-plan.json) and
+[environment record](../../records/compute/inference-environment-plan.json) now
+specify the separate course namespace, a 20 GB provisioning ceiling, the fully
+pinned Python 3.11 inference environment, primary Llama driver and one held A100
+job. These are preparation artifacts, not evidence of installation or a model run.
+The ceiling includes 12 GB for the environment, 6 GB for writable caches and 2 GB
+for checkout/logs/results; copying model weights is excluded. Refresh user quota
+and check actual package sizes before provisioning; abort rather than spill into
+T+ID's allocation or remove its files.
+
+Florin's lead owns review of the concrete provisioning/run plan; Christopher remains
+accountable for compute. The next effects require the existing scoped authority
+and actual compatibility checks, followed by the two human dataset approvals and
+frozen manifest. [The runtime instructions](inference.md#prepared-pace-pilot-runtime)
+describe the one-job binding, retained budget record, exact-byte model verification
+and failure handling. Historical no-go observations stay unchanged. No new human
+budget approval is needed within the already approved inclusive one-GPU-hour cap.
+
 ## Historical gateway check — November 7, 2026, before authentication
 
 The [T004 observation](../../records/compute/2026-11-07-preflight.json) recorded
