@@ -182,12 +182,23 @@ def quality_paths(root: Path = ROOT) -> list[str]:
     return paths
 
 
+CURATION_TYPE_FIXTURES = frozenset(
+    f"tests/execution/curation_type_inputs/curation-development-mbpp{task}-{suffix}.py.txt"
+    for task in (555, 100)
+    for suffix in ("reference", *(f"suite-{index:02}" for index in range(12)))
+) | frozenset(
+    f"tests/execution/curation_type_inputs/pr102-{module}.py.txt"
+    for module in ("permitted", "restricted_runtime", "restricted_report", "restricted_image")
+)
+
+
 def sandbox_fixture_digests(paths: list[str], root: Path = ROOT) -> set[str]:
     """Hash direct inert fixture files from the already checked quality inventory."""
     return {
         hashlib.sha256((root / name).read_bytes()).hexdigest()
         for name in paths
-        if Path(name).parent == Path("config/sandbox") and name.endswith(".py.txt")
+        if (Path(name).parent == Path("config/sandbox") and name.endswith(".py.txt"))
+        or name in CURATION_TYPE_FIXTURES
     }
 
 
@@ -311,6 +322,7 @@ def main() -> None:
         "src/test_anchoring/execution/__init__.py",
         "src/test_anchoring/execution/contract.py",
         "src/test_anchoring/execution/curation_diagnostics.py",
+        "src/test_anchoring/execution/curation_types.py",
         "src/test_anchoring/execution/docker_probe.py",
         "src/test_anchoring/execution/framing.py",
         "src/test_anchoring/execution/implementation_registry.py",

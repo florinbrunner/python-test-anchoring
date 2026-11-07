@@ -10,6 +10,7 @@ from typing import Any
 from unittest.mock import patch
 
 from scripts.quality import (
+    CURATION_TYPE_FIXTURES,
     HISTORICAL_SANDBOX_SOURCES,
     MBPP_ASSET_SHA256,
     MBPP_ASSET_URL,
@@ -24,6 +25,24 @@ from scripts.repository_policy import check_branch, owner_for
 
 
 class QualityInventoryTests(unittest.TestCase):
+    def test_curation_archive_scanner_values_are_recomputed_from_finite_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            name = sorted(CURATION_TYPE_FIXTURES)[0]
+            path = root / name
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"inert reviewed-source fixture")
+            unknown = path.parent / "unreviewed.py.txt"
+            unknown.write_bytes(b"unreviewed")
+            self.assertEqual(
+                sandbox_fixture_digests([name, str(unknown.relative_to(root))], root),
+                {hashlib.sha256(path.read_bytes()).hexdigest()},
+            )
+            path.write_bytes(b"changed bytes must change the recomputed scanner value")
+            self.assertEqual(
+                sandbox_fixture_digests([name], root), {hashlib.sha256(path.read_bytes()).hexdigest()}
+            )
+
     def test_historical_source_digests_require_exact_reviewed_archive(self):
         root = Path(__file__).resolve().parents[1]
         raw = (root / HISTORICAL_SANDBOX_SOURCES).read_bytes()

@@ -212,6 +212,11 @@ class _Grammar:
         else:
             self.expr(node, bound)
 
+    def assert_statement(self, node: ast.Assert, bound: set[str]) -> None:
+        self.assertion(node.test, bound)
+        if node.msg is not None:
+            self.expr(node.msg, bound)
+
     def body(self, statements: list[ast.stmt], bound: set[str], *, docstring: bool = False) -> None:
         if docstring and statements and _docstring(statements[0]):
             statements = statements[1:]
@@ -228,9 +233,7 @@ class _Grammar:
                 self.expr(statement.value, bound)
                 bound.add(target.id)
             elif isinstance(statement, ast.Assert):
-                self.assertion(statement.test, bound)
-                if statement.msg is not None:
-                    self.expr(statement.msg, bound)
+                self.assert_statement(statement, bound)
             elif isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call):
                 self.expr(statement.value, bound)
             elif isinstance(statement, ast.With):
@@ -362,6 +365,13 @@ def admit_suite(raw: bytes, public_functions: tuple[str, ...]) -> SuiteAdmission
     A caller must separately establish implementation eligibility, actual collection
     matching this prediction, report integrity and verified isolation before scoring.
     """
+    return _admit_suite(raw, public_functions, _Grammar, GRAMMAR_VERSION)
+
+
+def _admit_suite(
+    raw: bytes, public_functions: tuple[str, ...], grammar_type: type[_Grammar], grammar_version: str
+) -> SuiteAdmission:
+    """Shared inert parser; only reviewed request routing may select an extension."""
     _require(type(raw) is bytes and len(raw) <= MAX_INPUT_BYTES, "bounded immutable bytes required")
     validate_public_functions(public_functions)
     try:
@@ -408,7 +418,7 @@ def admit_suite(raw: bytes, public_functions: tuple[str, ...]) -> SuiteAdmission
         and all(_name(name) and name.startswith("test_") for name in names),
         "invalid test names",
     )
-    grammar = _Grammar(public_functions, names, bool(pytest_imports))
+    grammar = grammar_type(public_functions, names, bool(pytest_imports))
     predicted = tuple((node.name, grammar.test(node)) for node in tests)
     _require(1 <= sum(count for _, count in predicted) <= 10, "suite must collect 1..10 cases")
-    return SuiteAdmission(hashlib.sha256(raw).hexdigest(), predicted)
+    return SuiteAdmission(hashlib.sha256(raw).hexdigest(), predicted, grammar_version)
