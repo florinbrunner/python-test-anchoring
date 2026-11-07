@@ -13257,6 +13257,50 @@
         "op": "2808ad08-0d93-4db3-8d2b-d09a789234fb",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "AarnavSawant",
+      "at": 1794027480,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "ace354b6-eeae-4ec1-8230-e0fd0ffeac33",
+          "base": "main",
+          "epoch": 1,
+          "head": "9e542d3860b241da4201cf1e67f6eb32d0fe0768",
+          "merge_commit": "6821bf153e41e447f1ae7024a1f4ce74e05db4af",
+          "merged": false,
+          "pr": 66,
+          "same_repository": true,
+          "state": "open",
+          "task": "T010"
+        },
+        "op": "77ccb8c2-654c-4e92-ac9f-a92af44dc178",
+        "pr": 66,
+        "session": "ace354b6-eeae-4ec1-8230-e0fd0ffeac33",
+        "task": "T010"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794030898,
+          "progress": "claimed",
+          "session": "ace354b6-eeae-4ec1-8230-e0fd0ffeac33",
+          "started_at": 1794027298
+        },
+        "op": "77ccb8c2-654c-4e92-ac9f-a92af44dc178",
+        "state": "review",
+        "submission": {
+          "head": "9e542d3860b241da4201cf1e67f6eb32d0fe0768",
+          "pr": 66,
+          "submitted_at": 1794027480
+        },
+        "task": "T010"
+      }
     }
   ],
   "intake": {
@@ -16423,6 +16467,28 @@
         "task": "_review"
       }
     },
+    "77ccb8c2-654c-4e92-ac9f-a92af44dc178": {
+      "fingerprint": "fb1cdbeebd4662f205895ca67e3af5ac806d2aa1fdf24a8a1cd8d89e2a7dffc2",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794030898,
+          "progress": "claimed",
+          "session": "ace354b6-eeae-4ec1-8230-e0fd0ffeac33",
+          "started_at": 1794027298
+        },
+        "op": "77ccb8c2-654c-4e92-ac9f-a92af44dc178",
+        "state": "review",
+        "submission": {
+          "head": "9e542d3860b241da4201cf1e67f6eb32d0fe0768",
+          "pr": 66,
+          "submitted_at": 1794027480
+        },
+        "task": "T010"
+      }
+    },
     "788db77d-916a-4ce5-9cd0-df91a4cfdd4b": {
       "fingerprint": "5c39a434f3d71918e1e2c3f9679aba2aff4443d1805f6790c64296840aecc9ff",
       "result": {
@@ -19246,8 +19312,12 @@
       "resources": [
         "audit-rubric"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "9e542d3860b241da4201cf1e67f6eb32d0fe0768",
+        "pr": 66,
+        "submitted_at": 1794027480
+      },
       "title": "Freeze direct assertion audit rubric and reviewer procedure"
     },
     "T011": {
