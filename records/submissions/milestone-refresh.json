@@ -15,27 +15,35 @@
     "final_slot": "2026-11-07T20:00:00-05:00",
     "driver": "Existing lead heartbeat aligned to quarter-hours"
   },
-  "completed_slot": null,
-  "completed_at": "2026-11-07T02:25:27Z",
-  "completion_kind": "Initial manual revision and requested text-control check complete; Human classification not achieved",
+  "completed_slot": "2026-11-07T00:00:00-05:00",
+  "completed_at": "2026-11-07T05:04:54.627724Z",
+  "completion_kind": "Scheduled factual refresh; exact final text-control scan complete; Human classification not achieved",
   "source": {
     "path": "docs/deliverables/milestone/milestone.md",
-    "sha256": "sha256:8b1e209ac91ef69d89a904a38773e1efdde3234c43147d11b4c68716c052472e"
+    "sha256": "sha256:91ebbcb57ff5c527e3d785154c36f4af7099e12b81cb601993d1bb977dca7977"
   },
   "pdf": {
     "path": "docs/deliverables/milestone/milestone.pdf",
-    "sha256": "sha256:0d87a5743deb0bef03bd2d8b07eacca070c57fae0e643a75fe5556894272b67d",
+    "sha256": "sha256:e3ce4d76b1b77a392286479f784d14e25b71f2ae99472b9daa1dacc477770f14",
     "pages": 1
   },
   "evidence_refs": [
     {
       "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/49",
+      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/e5ed881714f3f319ae4fc8db52706a0d80f6c830",
       "artifacts": [
         "config/sandbox/toy-receipt.json",
-        "config/sandbox/boundary-attempt-01.json",
-        "config/sandbox/permitted-suite-decision.json"
-      ],
-      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/31ccf7ccaefe9c39b58fe9f05699549b5d1ff76b"
+        "config/sandbox/restricted-attempt-01.json",
+        "config/sandbox/restricted-corpus-attempt-01.json",
+        "config/sandbox/restricted-limits-attempt-01.json",
+        "config/sandbox/restricted-deadline-attempt-01.json"
+      ]
+    },
+    {
+      "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/65",
+      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/f88b7fecd393a419f77d022845e739b32b24d148",
+      "artifact": "records/curation/mbpp-4-development.json",
+      "scope": "Engineering review packet only; actual two-human validation and isolated witness execution absent"
     },
     {
       "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/50",
@@ -46,15 +54,16 @@
   "gptzero": {
     "status": "checked",
     "operator": "Lead agent",
-    "revision": 3,
-    "report": "https://app.gptzero.me/documents/2736485e-4b72-46f2-a1d2-4b08bcdac46d",
-    "checked_text_sha256": "sha256:2cc2d9f3115b28927e61f9a877c21e187d4a61bc245bc2983e7693ccce5417b8",
-    "candidate_extraction_sha256": "sha256:9c2e142841ce5fcbebc9a2af10a14385ef5639440e1bdacd9afd9abadc9db460",
+    "revision": 4,
+    "report": "https://app.gptzero.me/documents/fe27c785-78b3-4296-a749-ef2ee338e709",
+    "checked_text_sha256": "sha256:fc6adf2f1910eb18f77605844971a49b64e89049a8c406f9558a920cb59ef372",
+    "candidate_extraction_sha256": "sha256:94937b34eaeb25782d82ef81e4184f4f03b556188d02f2e342f645921173c228",
     "history_records": [
       "records/submissions/milestone-revisions/00-baseline/scan.json",
       "records/submissions/milestone-revisions/01-rewrite/scan.json",
       "records/submissions/milestone-revisions/02-rewrite/scan.json",
-      "records/submissions/milestone-revisions/03-rewrite/scan.json"
+      "records/submissions/milestone-revisions/03-rewrite/scan.json",
+      "records/submissions/milestone-revisions/04-refresh-0000/scan.json"
     ],
     "maximum_substantive_rewrites": 3,
     "remaining_detector_informed_rewrites": 0,
@@ -67,9 +76,9 @@
     "predicted_class": "AI-generated",
     "confidence": "highly confident",
     "human_classification_achieved": false,
-    "observed_ai_impact_span_count": 27,
+    "observed_ai_impact_span_count": 26,
     "full_hover_coverage": "unknown",
-    "current_record": "records/submissions/milestone-revisions/03-rewrite/scan.json"
+    "current_record": "records/submissions/milestone-revisions/04-refresh-0000/scan.json"
   },
   "human_review": {
     "status": "pending",

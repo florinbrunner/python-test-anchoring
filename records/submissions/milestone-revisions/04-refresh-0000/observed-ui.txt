@@ -1,0 +1,487 @@
+Browser tab: 515920935, Title: "Buggy Implementation Context in Python Test Generation — GPTZero", URL: "https://app.gptzero.me/documents/fe27c785-78b3-4296-a749-ef2ee338e709".
+0 AXWebArea Buggy Implementation Context in Python Test Generation — GPTZero, URL: app.gptzero.me/documents/fe27c785-78b3-4296-a749-ef2ee338e709
+	1 container
+		2 container root
+			3 container
+				4 button GPTZero logo
+					5 image GPTZero logo
+				6 button New Scan
+					7 image
+					8 text New Scan
+				9 button Custom Review
+					10 image
+					11 text Custom Review
+				12 container Navigation sidebar
+					13 content list
+						14 link Description: Scans, Value: app.gptzero.me/documents-history, ID: documents-link
+						15 link Description: Chrome Extension, ID: chrome-extension-link, Value: chromewebstore.google.com/detail/kgobeoibakoahbfnlficpmibdbkdchap?utm_source=dashboard&utm_medium=button&utm_content=sidebar
+						16 pop up button (collapsed) More, ID: more-menus, Secondary Actions: Expand
+							17 image
+							18 text More
+						19 link Description: Settings, Value: app.gptzero.me/account-settings, ID: account-settings-link
+			20 container
+				21 text field (settable) Value: Buggy Implementation Context in Python Test Generation, ID: :r0:
+				156 image
+				157 text Saved
+				22 button Report issue
+					23 image
+					24 text Report issue
+				25 link Description: 362785 362.7K credits of 500K remaining, Value: app.gptzero.me/usage-stats
+				26 button (collapsed) Profile picture icon, ID: headlessui-popover-button-:r3:, Secondary Actions: Expand
+					27 container Profile picture icon
+						28 image avatar
+				29 container input-view-container
+					30 button Expand input view
+						31 image
+					158 splitter Resize results panel
+					32 container
+						33 container
+							34 button Copy
+								35 image
+							36 button Undo
+								37 image
+							38 button (disabled) Redo
+								39 image
+							40 button Text
+								41 image
+							42 button Bold
+								43 image
+							44 button Italic
+								45 image
+							46 button Underline
+								47 image
+							48 button (disabled) Add link
+								49 image
+							50 button More formatting options
+								51 image
+							52 button Proofread
+								53 image
+								54 text Proofread
+							55 button (disabled) Watch your writing replay
+								56 image
+						141 container Buggy Implementation Context in Python Test Generation
+
+Team 18: Aarnav Parikshat Sawant, Christopher Blanchard Linder Jr., Florin Dominik Brunner
+
+Milestone check-in - November 7, 2026
+
+Progress
+
+Our primary comparison is between tests generated from a specification alone (A) and tests generated from the same specification with buggy code (B). We have implemented the scorer and paired analysis, checked them against synthetic records with known answers, and exercised an isolated pytest runner on fixed examples. The restricted test format now supports ordinary test functions, assertions and literal parameterization. This narrower language applies equally to every condition.
+
+Preliminary results
+
+Consider a function that should return true for nonnegative integers. Changing >= 0 to > 0 introduces a bug that only zero exposes. Our hand-written suite checks -1, 0 and 7: all three tests passed on the reference, while the buggy version failed on zero. The scorer returned 1 in each of two reference/bug replays. The restricted runner reproduced the three-versus-two pass counts; a separate ten-case parameterized suite passed all ten on the reference and eight on the bug, with matching fresh replays. These are engineering fixtures, not model-generated or held-out results.
+
+The initial boundary tests exposed a problem: a plugin could make a failing assertion appear to pass. The restricted runner now rejects that fixed plugin case and the fixed report-forgery case before execution. It also rejects empty, skipped, malformed and over-limit fixtures. Separate live checks exercised transcript and report limits and the wall deadline. One memory-exhaustion attempt remained an unresolved infrastructure failure; we have retained it rather than treating it as a model failure.
+
+Blockers
+
+We still need a compatible image rebuild and a live check of the reusable execution API before accepting model outputs. The first dataset task has a data contract and review packet, but the required two-human validation and isolated witness check are incomplete. Generation and the course-specific PACE preflight are also unfinished. Consequently, we cannot yet report the proposed end-to-end model pilot. Raw suites will remain unchanged, disallowed suites will score zero, and unresolved infrastructure failures will remain separate.
+
+Revised plan
+
+Aarnav will finish the first task's validation, Christopher the generation adapter and PACE checks, and Florin the executor integration. With those prerequisites and an approved manifest, we can run one development A/B task within one GPU-hour on one GPU and independently replay its saved outputs. Llama 3.1-8B-Instruct is primary; Mistral-7B-Instruct-v0.3 is planned for replication.
+
+We will keep 20 development tasks separate from 100 evaluation tasks. To address the feedback, the secondary panel compares one and two buggy implementations with matched neutral and unrelated controls at each dose. Two humans will inspect whether incorrect assertions follow the exposed bug: a detection drop alone would not establish anchoring. We will freeze prompts, settings and analyses before the affected runs. Our target remains November 19 for the analysis, report, reproduction and video, with November 26 as the recovery target before December 3.
+
+CSE 8803 | Team 18 1
+							142 text Buggy Implementation Context in Python Test Generation
+							143 text Team 18: Aarnav Parikshat Sawant, Christopher Blanchard Linder Jr., Florin Dominik Brunner
+							144 text Milestone check-in - November 7, 2026
+							145 text Progress
+							185 container
+								186 text Our primary comparison is between tests generated from a specification alone (A) and tests generated from the same specification with buggy code (B). We have implemented the scorer and paired analysis, checked them against synthetic records with known answers, and exercised an isolated pytest runner on fixed examples. The restricted test format now supports ordinary test functions, assertions and literal parameterization. This narrower language applies equally to every condition.
+							147 text Preliminary results
+							187 container
+								188 text Consider a function that should return true for nonnegative integers. Changing >= 0 to > 0 introduces a bug that only zero exposes. Our hand-written suite checks -1, 0 and 7: all three tests passed on the reference, while the buggy version failed on zero. The scorer returned 1 in each of two reference/bug replays. The restricted runner reproduced the three-versus-two pass counts; a separate ten-case parameterized suite passed all ten on the reference and eight on the bug, with matching fresh replays. These are engineering fixtures, not model-generated or held-out results.
+							189 container
+								190 text The initial boundary tests exposed a problem: a plugin could make a failing assertion appear to pass. The restricted runner now rejects that fixed plugin case and the fixed report-forgery case before execution. It also rejects empty, skipped, malformed and over-limit fixtures. Separate live checks exercised transcript and report limits and the wall deadline. One memory-exhaustion attempt remained an unresolved infrastructure failure; we have retained it rather than treating it as a model failure.
+							150 text Blockers
+							191 container
+								192 text We still need a compatible image rebuild and a live check of the reusable execution API before accepting model outputs. The first dataset task has a data contract and review packet, but the required two-human validation and isolated witness check are incomplete. Generation and the course-specific PACE preflight are also unfinished. Consequently, we cannot yet report the proposed end-to-end model pilot. Raw suites will remain unchanged, disallowed suites will score zero, and unresolved infrastructure failures will remain separate.
+							152 text Revised plan
+							193 container
+								194 text Aarnav will finish the first task's validation, Christopher the generation adapter and PACE checks, and Florin the executor integration. With those prerequisites and an approved manifest, we can run one development A/B task within one GPU-hour on one GPU and independently replay its saved outputs. Llama 3.1-8B-Instruct is primary; Mistral-7B-Instruct-v0.3 is planned for replication.
+							195 container
+								196 text We will keep 20 development tasks separate from 100 evaluation tasks. To address the feedback, the secondary panel compares one and two buggy implementations with matched neutral and unrelated controls at each dose. Two humans will inspect whether incorrect assertions follow the exposed bug: a detection drop alone would not establish anchoring. We will freeze prompts, settings and analyses before the affected runs. Our target remains November 19 for the analysis, report, reproduction and video, with November 26 as the recovery target before December 3.
+							155 text CSE 8803 | Team 18 1
+					68 container
+						69 text Great! You've entered enough text to scan 3302 characters
+				159 container
+					160 container Description: Scan type navigation, ID: right-hand-scan-menu
+						161 button Description: Basic Scan, ID: g0-nav-menu-button-basic
+						162 button Description: Advanced, ID: g0-nav-menu-button-advanced
+							164 text Advanced
+						165 button Description: Feedback, ID: g0-nav-menu-button-v2_writing_feedback
+							166 text Feedback
+						167 button Description: Plagiarism, ID: g0-nav-menu-button-plagiarism
+							168 text Plagiarism
+						169 button Description: Hallucination, ID: g0-nav-menu-button-bibliography_scan
+							170 text Hallucination
+					171 container g0-nexus-results-header
+						172 heading Advanced Scan, Value: 1
+							173 text Advanced Scan
+						197 button This result is accurate
+							198 image
+						199 button Disagree with this scan result?
+							200 image
+						174 button Share
+							175 image
+							176 text Share
+						177 button Export
+							178 image
+							179 text Export
+					201 container
+						202 image
+							203 text AI
+						204 image
+						205 container
+							206 text GPTZero AI Detection
+						207 container
+							208 text Model  5.0b
+						209 container
+							210 text We are highly confident this text was AI generated
+							211 image
+						212 text Chance this entire text is...
+						213 button AI 100%
+							214 text AI 100%
+							215 image
+						216 button Mixed 0%
+							217 text Mixed 0%
+							218 image
+						219 button Human 0%
+							220 text Human 0%
+							221 image
+						222 button Paul Esau Wendy Snyder Get a grade and feedback Built by writing experts
+							223 image Paul Esau
+							224 image Wendy Snyder
+							225 text Get a grade and feedback
+							226 text Built by writing experts
+							227 image
+						228 radio button AI Sentences, Value: 1
+							229 container
+								230 image
+								231 text AI Sentences
+						232 radio button AI Patterns NEW, Value: 0
+							233 container
+								234 image
+								235 text AI Patterns NEW
+						236 radio button AI Vocab, Value: 0
+							237 container
+								238 image
+								239 text AI Vocab
+						240 text Sentences Impacting the Result High AI Impact High Human Impact
+						241 heading Your most AI sentences, Value: 6
+							242 text Your most AI sentences
+						243 content list
+							244 container
+								245 container Low impact
+									246 text High AI impact
+								247 container Medium impact
+									248 text High AI impact
+								249 container High impact
+									250 text High AI impact
+								251 text Our target remains November 19 for the analysis, report, reproduction and video, with November 26 as the recovery target before December 3.
+								252 image
+							253 container
+								254 container Low impact
+									255 text High AI impact
+								256 container Medium impact
+									257 text High AI impact
+								258 container High impact
+									259 text High AI impact
+								260 text We will freeze prompts, settings and analyses before the affected runs.
+								261 image
+							262 container
+								263 container Low impact
+									264 text High AI impact
+								265 container Medium impact
+									266 text High AI impact
+								267 container High impact
+									268 text High AI impact
+								269 text Two humans will inspect whether incorrect assertions follow the exposed bug: a detection drop alone would not establish anchoring.
+								270 image
+							271 container
+								272 container Low impact
+									273 text Medium AI impact
+								274 container Medium impact
+									275 text Medium AI impact
+								276 container High impact
+									277 text Medium AI impact
+								278 text Raw suites will remain unchanged, disallowed suites will score zero, and unresolved infrastructure failures will remain separate.
+								279 image
+							280 container
+								281 container Low impact
+									282 text Medium AI impact
+								283 container Medium impact
+									284 text Medium AI impact
+								285 container High impact
+									286 text Medium AI impact
+								287 text Consequently, we cannot yet report the proposed end-to-end model pilot.
+								288 image
+							322 container
+								323 container Low impact
+									324 text Medium AI impact
+								325 container Medium impact
+									326 text Medium AI impact
+								327 container High impact
+									328 text Medium AI impact
+								329 text Generation and the course-specific PACE preflight are also unfinished.
+								330 image
+							331 container
+								332 container Low impact
+									333 text Medium AI impact
+								334 container Medium impact
+									335 text Medium AI impact
+								336 container High impact
+									337 text Medium AI impact
+								338 text To address the feedback, the secondary panel compares one and two buggy implementations with matched neutral and unrelated controls at each dose.
+								339 image
+							340 container
+								341 container Low impact
+									342 text Medium AI impact
+								343 container Medium impact
+									344 text Medium AI impact
+								345 container High impact
+									346 text Medium AI impact
+								347 text We will keep 20 development tasks separate from 100 evaluation tasks.
+								348 image
+							349 container
+								350 container Low impact
+									351 text Low AI impact
+								352 container Medium impact
+									353 text Low AI impact
+								354 container High impact
+									355 text Low AI impact
+								356 text Llama 3.1-8B-Instruct is primary; Mistral-7B-Instruct-v0.3 is planned for replication.
+								357 image
+							358 container
+								359 container Low impact
+									360 text Low AI impact
+								361 container Medium impact
+									362 text Low AI impact
+								363 container High impact
+									364 text Low AI impact
+								365 text One memory-exhaustion attempt remained an unresolved infrastructure failure; we have retained it rather than treating it as a model failure.
+								366 image
+							367 container
+								368 container Low impact
+									369 text Low AI impact
+								370 container Medium impact
+									371 text Low AI impact
+								372 container High impact
+									373 text Low AI impact
+								374 text Separate live checks exercised transcript and report limits and the wall deadline.
+								375 image
+							376 container
+								377 container Low impact
+									378 text Low AI impact
+								379 container Medium impact
+									380 text Low AI impact
+								381 container High impact
+									382 text Low AI impact
+								383 text It also rejects empty, skipped, malformed and over-limit fixtures.
+								384 image
+							385 container
+								386 container Low impact
+									387 text Low AI impact
+								388 container Medium impact
+									389 text Low AI impact
+								390 container High impact
+									391 text Low AI impact
+								392 text With those prerequisites and an approved manifest, we can run one development A/B task within one GPU-hour on one GPU and independently replay its saved outputs.
+								393 image
+							394 container
+								395 container Low impact
+									396 text Low AI impact
+								397 container Medium impact
+									398 text Low AI impact
+								399 container High impact
+									400 text Low AI impact
+								401 text Aarnav will finish the first task's validation, Christopher the generation adapter and PACE checks, and Florin the executor integration.
+								402 image
+							403 container
+								404 container Low impact
+									405 text Low AI impact
+								406 container Medium impact
+									407 text Low AI impact
+								408 container High impact
+									409 text Low AI impact
+								410 text The restricted runner now rejects that fixed plugin case and the fixed report-forgery case before execution.
+								411 image
+							412 container
+								413 container Low impact
+									414 text Low AI impact
+								415 container Medium impact
+									416 text Low AI impact
+								417 container High impact
+									418 text Low AI impact
+								419 text The initial boundary tests exposed a problem: a plugin could make a failing assertion appear to pass.
+								420 image
+							421 container
+								422 container Low impact
+									423 text Low AI impact
+								424 container Medium impact
+									425 text Low AI impact
+								426 container High impact
+									427 text Low AI impact
+								428 text The first dataset task has a data contract and review packet, but the required two-human validation and isolated witness check are incomplete.
+								429 image
+							430 container
+								431 container Low impact
+									432 text Low AI impact
+								433 container Medium impact
+									434 text Low AI impact
+								435 container High impact
+									436 text Low AI impact
+								437 text We still need a compatible image rebuild and a live check of the reusable execution API before accepting model outputs.
+								438 image
+							439 container
+								440 container Low impact
+									441 text Low AI impact
+								442 container Medium impact
+									443 text Low AI impact
+								444 container High impact
+									445 text Low AI impact
+								446 text Blockers
+								447 image
+							448 container
+								449 container Low impact
+									450 text Low AI impact
+								451 container Medium impact
+									452 text Low AI impact
+								453 container High impact
+									454 text Low AI impact
+								455 text Changing >= 0 to > 0 introduces a bug that only zero exposes.
+								456 image
+							457 container
+								458 container Low impact
+									459 text Low AI impact
+								460 container Medium impact
+									461 text Low AI impact
+								462 container High impact
+									463 text Low AI impact
+								464 text Consider a function that should return true for nonnegative integers.
+								465 image
+							466 container
+								467 container Low impact
+									468 text Low AI impact
+								469 container Medium impact
+									470 text Low AI impact
+								471 container High impact
+									472 text Low AI impact
+								473 text Preliminary results
+								474 image
+							475 container
+								476 container Low impact
+									477 text Low AI impact
+								478 container Medium impact
+									479 text Low AI impact
+								480 container High impact
+									481 text Low AI impact
+								482 text These are engineering fixtures, not model-generated or held-out results.
+								483 image
+							484 container
+								485 container Low impact
+									486 text Low AI impact
+								487 container Medium impact
+									488 text Low AI impact
+								489 container High impact
+									490 text Low AI impact
+								491 text The restricted runner reproduced the three-versus-two pass counts; a separate ten-case parameterized suite passed all ten on the reference and eight on the bug, with matching fresh replays.
+								492 image
+							493 container
+								494 container Low impact
+									495 text Low AI impact
+								496 container Medium impact
+									497 text Low AI impact
+								498 container High impact
+									499 text Low AI impact
+								500 text The scorer returned 1 in each of two reference/bug replays.
+								501 image
+							502 container
+								503 container Low impact
+									504 text Low AI impact
+								505 container Medium impact
+									506 text Low AI impact
+								507 container High impact
+									508 text Low AI impact
+								509 text Our hand-written suite checks -1, 0 and 7: all three tests passed on the reference, while the buggy version failed on zero.
+								510 image
+						289 button (expanded) Description: Show less, Secondary Actions: Collapse
+							290 text Show less
+							291 image
+						292 heading Your most human sentences, Value: 6
+							293 text Your most human sentences
+						294 content list
+							295 container
+								296 container Low impact
+									297 text Medium Human impact
+								298 container Medium impact
+									299 text Medium Human impact
+								300 container High impact
+									301 text Medium Human impact
+								302 text CSE 8803 | Team 18 1
+							303 container
+								304 container Low impact
+									305 text Low Human impact
+								306 container Medium impact
+									307 text Low Human impact
+								308 container High impact
+									309 text Low Human impact
+								310 text Revised plan
+						311 button (collapsed) Guidance for Teachers and reviewers, Secondary Actions: Expand
+							312 image
+							313 text Guidance for Teachers and reviewers
+						314 button Compare with similar AI text
+							315 image
+							316 text Compare with similar AI text
+					183 text Text up-to-date 3,302 characters • 489 words
+					184 button Re-scan
+						317 text Re-scan
+						318 image
+				99 container
+					319 button AI Tools
+					320 list
+						321 image
+					103 button Feedback
+						104 image
+						105 text Feedback
+					106 button
+						107 image
+				108 container
+					109 image
+					110 text Here are some useful AI tools.
+					111 text Ways they can help you as a
+					112 pop up button (collapsed) teacher, ID: headlessui-menu-button-:rs:, Secondary Actions: Expand
+						113 text teacher
+						114 image
+					115 button Give constructive feedback Generate insights aligned with your rubric criteria.
+						116 image
+						117 text Give constructive feedback
+						118 text Generate insights aligned with your rubric criteria.
+					119 button Help with addressing AI use in this assignment Get advice on how to address AI use with your student.
+						120 image
+						121 text Help with addressing AI use in this assignment
+						122 text Get advice on how to address AI use with your student.
+					123 button Help support a struggling learner Develop a plan to help this student succeed.
+						124 image
+						125 text Help support a struggling learner
+						126 text Develop a plan to help this student succeed.
+					127 button Find contradictions in my text Uncover inconsistencies and improve logical clarity.
+						128 image
+						129 text Find contradictions in my text
+						130 text Uncover inconsistencies and improve logical clarity.
+					131 button Custom question
+						132 image
+						133 text Custom question
+					134 container
+						135 splitter 75
+						136 text entry area (settable)
+						137 button Add rubric or documents
+							138 image
+							139 text Add rubric or documents
+						140 button (disabled) ->
+
+The focused UI element is 289 button (expanded) Description: Show less, Secondary Actions: Collapse

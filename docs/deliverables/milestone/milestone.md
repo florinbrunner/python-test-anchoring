@@ -2,22 +2,24 @@
 
 Team 18: Aarnav Parikshat Sawant, Christopher Blanchard Linder Jr., Florin Dominik Brunner
 
-Milestone check-in - November 6, 2026
+Milestone check-in - November 7, 2026
 
 ## Progress
 
-We have built the scoring and paired-analysis code and connected an isolated pytest runner to a fixed toy task. This gives us a way to check whether a test suite detects a designated bug while passing against the correct implementation. We have also checked the analysis using synthetic records with known answers. Once the execution path can safely accept model output, we can compare specification-only prompting (A) with the same specification plus buggy code (B).
+Our primary comparison is between tests generated from a specification alone (A) and tests generated from the same specification with buggy code (B). We have implemented the scorer and paired analysis, checked them against synthetic records with known answers, and exercised an isolated pytest runner on fixed examples. The restricted test format now supports ordinary test functions, assertions and literal parameterization. This narrower language applies equally to every condition.
 
 ## Preliminary results
 
-The toy function should return true for nonnegative integers. If the bug replaces >= 0 with > 0, zero distinguishes the two programs. A suite that passes on the reference and catches this difference should therefore score 1. Our hand-written suite checks -1, 0 and 7: the reference passed all three tests, while the buggy version passed two and failed on zero. The scorer returned 1 in each of two runs of this reference/bug pair, with matching replay results. We have a working evaluation path for this example, but no model-generated tests or held-out research results yet.
+Consider a function that should return true for nonnegative integers. Changing >= 0 to > 0 introduces a bug that only zero exposes. Our hand-written suite checks -1, 0 and 7: all three tests passed on the reference, while the buggy version failed on zero. The scorer returned 1 in each of two reference/bug replays. The restricted runner reproduced the three-versus-two pass counts; a separate ten-case parameterized suite passed all ten on the reference and eight on the bug, with matching fresh replays. These are engineering fixtures, not model-generated or held-out results.
+
+The initial boundary tests exposed a problem: a plugin could make a failing assertion appear to pass. The restricted runner now rejects that fixed plugin case and the fixed report-forgery case before execution. It also rejects empty, skipped, malformed and over-limit fixtures. Separate live checks exercised transcript and report limits and the wall deadline. One memory-exhaustion attempt remained an unresolved infrastructure failure; we have retained it rather than treating it as a model failure.
 
 ## Blockers
 
-The ten fixed boundary tests showed why limiting a process and trusting its results are separate problems. Resource limits and restrictions on socket and process creation worked as expected. However, a plugin made a failing assertion appear to pass. Generated-suite execution therefore remains disabled. We still need to implement and validate the restricted pytest format and the checks that establish which tests actually ran. We will retain raw suites and count disallowed suites as zero; repairing them would change the test-generation behavior we are trying to measure.
+We still need a compatible image rebuild and a live check of the reusable execution API before accepting model outputs. The first dataset task has a data contract and review packet, but the required two-human validation and isolated witness check are incomplete. Generation and the course-specific PACE preflight are also unfinished. Consequently, we cannot yet report the proposed end-to-end model pilot. Raw suites will remain unchanged, disallowed suites will score zero, and unresolved infrastructure failures will remain separate.
 
 ## Revised plan
 
-Next, Aarnav will lead two-human validation of the first task and defect, Christopher will finish the generation adapter and PACE preflight, and Florin will finish the executor and scoring integration. With these ready and an approved run manifest, we can run one development A/B task within the limit of one GPU-hour on one GPU, then independently replay its saved outputs. Llama 3.1-8B-Instruct is the primary model; Mistral-7B-Instruct-v0.3 is planned for replication.
+Aarnav will finish the first task's validation, Christopher the generation adapter and PACE checks, and Florin the executor integration. With those prerequisites and an approved manifest, we can run one development A/B task within one GPU-hour on one GPU and independently replay its saved outputs. Llama 3.1-8B-Instruct is primary; Mistral-7B-Instruct-v0.3 is planned for replication.
 
-We will keep 20 development tasks separate from 100 evaluation tasks. The instructor feedback calls for more than a detection-rate comparison: we need to check whether an effect comes from faulty content or simply more context. We will therefore compare one and two buggy implementations with matched neutral and unrelated controls at each amount of context. Two humans will also inspect whether incorrect assertions follow the exposed bug, since a detection drop alone would not establish anchoring. Prompts, settings and analyses will be frozen before the affected runs. We aim to finish the analysis, report, reproduction and video by November 19, with November 26 as the recovery target before the December 3 deadline.
+We will keep 20 development tasks separate from 100 evaluation tasks. To address the feedback, the secondary panel compares one and two buggy implementations with matched neutral and unrelated controls at each dose. Two humans will inspect whether incorrect assertions follow the exposed bug: a detection drop alone would not establish anchoring. We will freeze prompts, settings and analyses before the affected runs. Our target remains November 19 for the analysis, report, reproduction and video, with November 26 as the recovery target before December 3.
