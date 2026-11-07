@@ -1,0 +1,64 @@
+"""An injected vLLM adapter: importing this module never imports or loads a model."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+from .adapter import BackendOutput, GenerationInput
+from .manifest import sha_text
+
+
+class ChatTokenizer:
+    """Use one pinned tokenizer, without adding special tokens a second time."""
+
+    def __init__(self, tokenizer: Any, template_sha256: str) -> None:
+        if type(tokenizer.chat_template) is not str or sha_text(tokenizer.chat_template) != template_sha256:
+            raise ValueError("tokenizer chat template differs from manifest")
+        self.tokenizer = tokenizer
+
+    def render(self, messages: list[dict[str, str]]) -> str:
+        value: str = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        return value
+
+    def encode(self, rendered: str) -> list[int]:
+        value: list[int] = self.tokenizer.encode(rendered, add_special_tokens=False)
+        return value
+
+
+class VllmBackend:
+    """The approved driver constructs engine/tokenizer only inside the admitted factory.
+
+    Engine construction must use the pinned local snapshot, frozen environment,
+    bfloat16, no quantization, max_model_len=8192 and generation_config='vllm'.
+    This adapter does not download models, select devices or create GPU jobs.
+    """
+
+    def __init__(self, engine: Any, tokenizer: ChatTokenizer, sampling_params: Callable[..., Any]) -> None:
+        self.engine = engine
+        self.tokenizer = tokenizer
+        self.sampling_params = sampling_params
+
+    def generate(self, request: GenerationInput) -> BackendOutput:
+        messages = [{"role": role, "content": content} for role, content in request.messages]
+        rendered = self.tokenizer.render(messages)
+        if rendered != request.prompt or tuple(self.tokenizer.encode(rendered)) != request.prompt_token_ids:
+            raise ValueError("live tokenizer differs from frozen rendered prompt or token IDs")
+        params = self.sampling_params(
+            n=1,
+            temperature=request.temperature,
+            top_p=request.top_p,
+            max_tokens=request.max_tokens,
+            seed=request.seed,
+        )
+        results = self.engine.generate(
+            [{"prompt_token_ids": list(request.prompt_token_ids)}],
+            sampling_params=params,
+            use_tqdm=False,
+        )
+        if len(results) != 1 or len(results[0].outputs) != 1:
+            raise ValueError("backend must return exactly one output for one request")
+        if tuple(results[0].prompt_token_ids) != request.prompt_token_ids:
+            raise ValueError("backend changed prompt token IDs")
+        output = results[0].outputs[0]
+        return BackendOutput(output.text, tuple(output.token_ids), output.finish_reason, output.stop_reason)
