@@ -24036,6 +24036,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794044706,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
+          "base": "main",
+          "epoch": 1,
+          "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
+          "merge_commit": "13091c43f9760549a240c6ced6fac051ebfbad02",
+          "merged": true,
+          "pr": 88,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T029"
+        },
+        "op": "67ce2b78-ba9d-4711-b880-ff6e983082f6",
+        "pr": 88,
+        "task": "T029"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794047742,
+          "progress": "198 target pins audited without suppression; driver and plan implemented. Independent precommit review identified expiry-per-request and revoked-auth cancellation fixes; correcting with regressions before final checks.",
+          "session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
+          "started_at": 1794043439
+        },
+        "op": "67ce2b78-ba9d-4711-b880-ff6e983082f6",
+        "state": "done",
+        "submission": {
+          "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
+          "pr": 88,
+          "submitted_at": 1794044451
+        },
+        "task": "T029"
+      }
     }
   ],
   "intake": {
@@ -28559,6 +28601,28 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "67ce2b78-ba9d-4711-b880-ff6e983082f6": {
+      "fingerprint": "38da9d9709ce35c3cf1c299e99d1379f252c02590232bd8cab3a3aaeeacdd982",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794047742,
+          "progress": "198 target pins audited without suppression; driver and plan implemented. Independent precommit review identified expiry-per-request and revoked-auth cancellation fixes; correcting with regressions before final checks.",
+          "session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
+          "started_at": 1794043439
+        },
+        "op": "67ce2b78-ba9d-4711-b880-ff6e983082f6",
+        "state": "done",
+        "submission": {
+          "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
+          "pr": 88,
+          "submitted_at": 1794044451
+        },
+        "task": "T029"
       }
     },
     "683f3c9e-f43d-4d82-928b-a28647954112": {
@@ -34867,13 +34931,14 @@
         "session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
         "started_at": 1794043439
       },
+      "merge_commit": "13091c43f9760549a240c6ced6fac051ebfbad02",
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
         "pr": 88,
