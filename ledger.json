@@ -15298,6 +15298,31 @@
         "op": "aacd1487-0ee3-440e-a946-bdeca7be0ff8",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794032539,
+      "command": {
+        "action": "claim",
+        "op": "30e386e3-fe3b-4ef5-a8d9-b900da0bbe40",
+        "session": "584d6803-12b3-4742-ac9a-c368bf847883",
+        "task": "T003"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794036139,
+          "progress": "claimed",
+          "session": "584d6803-12b3-4742-ac9a-c368bf847883",
+          "started_at": 1794032539
+        },
+        "op": "30e386e3-fe3b-4ef5-a8d9-b900da0bbe40",
+        "state": "leased",
+        "submission": null,
+        "task": "T003"
+      }
     }
   ],
   "intake": {
@@ -17194,6 +17219,24 @@
         },
         "op": "2fb9379f-0a51-4f2e-8d8c-29780719116a",
         "task": "_intake"
+      }
+    },
+    "30e386e3-fe3b-4ef5-a8d9-b900da0bbe40": {
+      "fingerprint": "55ce2be6a676bf194db0a107fcef653d71117dcdde08a5bf2b1a52c8814dae78",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794036139,
+          "progress": "claimed",
+          "session": "584d6803-12b3-4742-ac9a-c368bf847883",
+          "started_at": 1794032539
+        },
+        "op": "30e386e3-fe3b-4ef5-a8d9-b900da0bbe40",
+        "state": "leased",
+        "submission": null,
+        "task": "T003"
       }
     },
     "32078802-5121-44ed-9f9f-757118f501a0": {
@@ -22183,19 +22226,25 @@
         "docs/operations/inference.md"
       ],
       "depends_on": [],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T003",
       "issue": 3,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794036139,
+        "progress": "claimed",
+        "session": "584d6803-12b3-4742-ac9a-c368bf847883",
+        "started_at": 1794032539
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Implement generation manifest and offline inference adapter"
     },
