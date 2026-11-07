@@ -15323,6 +15323,31 @@
         "submission": null,
         "task": "T003"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794032546,
+      "command": {
+        "action": "claim",
+        "op": "9d650fac-6553-4cd3-af67-1575bbe9e404",
+        "session": "c3bddb26-3d95-4db4-971d-783e43c076a2",
+        "task": "T004"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794036146,
+          "progress": "claimed",
+          "session": "c3bddb26-3d95-4db4-971d-783e43c076a2",
+          "started_at": 1794032546
+        },
+        "op": "9d650fac-6553-4cd3-af67-1575bbe9e404",
+        "state": "leased",
+        "submission": null,
+        "task": "T004"
+      }
     }
   ],
   "intake": {
@@ -19797,6 +19822,24 @@
         "task": "_intake"
       }
     },
+    "9d650fac-6553-4cd3-af67-1575bbe9e404": {
+      "fingerprint": "4507ba1de394991f185afdc2fde758faa272962a64d93f130f6ddf9fb45594bf",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794036146,
+          "progress": "claimed",
+          "session": "c3bddb26-3d95-4db4-971d-783e43c076a2",
+          "started_at": 1794032546
+        },
+        "op": "9d650fac-6553-4cd3-af67-1575bbe9e404",
+        "state": "leased",
+        "submission": null,
+        "task": "T004"
+      }
+    },
     "9f58aad5-6a20-4c92-95be-96d11c985513": {
       "fingerprint": "3aaa1ac9072301cecab4e342c1f860de5f7ea38a492d442139dcb2c0d7bf04b7",
       "result": {
@@ -22262,19 +22305,25 @@
         "scripts/slurm/**"
       ],
       "depends_on": [],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T004",
       "issue": 4,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794036146,
+        "progress": "claimed",
+        "session": "c3bddb26-3d95-4db4-971d-783e43c076a2",
+        "started_at": 1794032546
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "compute-preflight"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Verify ICE/model/sandbox access and authorize bounded development pilot"
     },
