@@ -11703,6 +11703,50 @@
         },
         "task": "T002"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794026144,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "9e90b5c0-c820-42b5-b5bd-dafdb34a12e3",
+          "base": "main",
+          "epoch": null,
+          "head": "3316b36d4fccdcfbeaed5533bf0b840638bd0821",
+          "merge_commit": "7d7f75de04068acdd6c3677d784b9fdafefc84af",
+          "merged": false,
+          "pr": 64,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "3316b36d4fccdcfbeaed5533bf0b840638bd0821",
+        "note": "Independent exact-head review accepts the two data-only allowed-path additions in config/tasks.json. Full diff preserves every other task field, including owners, dependencies, resources, scientific and compute gates. T006 and T013 remain unattempted; existing config ownership covers the precise registry path. Full 103-test check and both dependency audits passed. This permits future reviewed registry metadata edits only, not executor source changes or research activation.",
+        "op": "4c0aa483-c5b1-4385-ada8-550319710305",
+        "pr": 64,
+        "session": "eec7e84d-b093-469f-997b-17798d96c4c2",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "4c0aa483-c5b1-4385-ada8-550319710305",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794026144,
+          "fix_rounds": 0,
+          "head": "3316b36d4fccdcfbeaed5533bf0b840638bd0821",
+          "note": "Independent exact-head review accepts the two data-only allowed-path additions in config/tasks.json. Full diff preserves every other task field, including owners, dependencies, resources, scientific and compute gates. T006 and T013 remain unattempted; existing config ownership covers the precise registry path. Full 103-test check and both dependency audits passed. This permits future reviewed registry metadata edits only, not executor source changes or research activation.",
+          "pr": 64,
+          "recoveries": 0,
+          "session": "eec7e84d-b093-469f-997b-17798d96c4c2",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -13859,6 +13903,26 @@
           "pr": 39,
           "recoveries": 0,
           "session": "85d914ec-4047-454c-bebb-8fe6a866ac93",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
+    "4c0aa483-c5b1-4385-ada8-550319710305": {
+      "fingerprint": "cc4a5cfafb7e3b003d4577fab0aa7ceeea0dc4d5c3b4b5eac259d5a294add075",
+      "result": {
+        "action": "review",
+        "op": "4c0aa483-c5b1-4385-ada8-550319710305",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794026144,
+          "fix_rounds": 0,
+          "head": "3316b36d4fccdcfbeaed5533bf0b840638bd0821",
+          "note": "Independent exact-head review accepts the two data-only allowed-path additions in config/tasks.json. Full diff preserves every other task field, including owners, dependencies, resources, scientific and compute gates. T006 and T013 remain unattempted; existing config ownership covers the precise registry path. Full 103-test check and both dependency audits passed. This permits future reviewed registry metadata edits only, not executor source changes or research activation.",
+          "pr": 64,
+          "recoveries": 0,
+          "session": "eec7e84d-b093-469f-997b-17798d96c4c2",
           "task": "ADMIN",
           "verdict": "accept"
         },
@@ -16823,6 +16887,18 @@
       "pr": 63,
       "recoveries": 0,
       "session": "86fa6b0f-1f69-4a47-984d-105893356aca",
+      "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "64": {
+      "actor": "florinbrunner",
+      "at": 1794026144,
+      "fix_rounds": 0,
+      "head": "3316b36d4fccdcfbeaed5533bf0b840638bd0821",
+      "note": "Independent exact-head review accepts the two data-only allowed-path additions in config/tasks.json. Full diff preserves every other task field, including owners, dependencies, resources, scientific and compute gates. T006 and T013 remain unattempted; existing config ownership covers the precise registry path. Full 103-test check and both dependency audits passed. This permits future reviewed registry metadata edits only, not executor source changes or research activation.",
+      "pr": 64,
+      "recoveries": 0,
+      "session": "eec7e84d-b093-469f-997b-17798d96c4c2",
       "task": "ADMIN",
       "verdict": "accept"
     }
