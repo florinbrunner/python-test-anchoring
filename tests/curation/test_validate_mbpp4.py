@@ -140,6 +140,9 @@ class CurationValidationTests(unittest.TestCase):
                 patch.object(driver, "ROOT", root),
                 patch.object(driver, "verified_plan", return_value=(plan, requests)),
                 patch.object(driver, "read", return_value=driver.encoded(manifest)),
+                # This historical-manifest fixture tests retention/sequencing only.
+                # Actual current-image verification has its own boundary tests.
+                patch.object(driver, "verify_inputs"),
                 patch.object(driver, "verified_runtime", runtime),
                 patch.object(driver, "_run_one", run_one),
             ):

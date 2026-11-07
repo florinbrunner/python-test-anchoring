@@ -17,6 +17,7 @@ MODULES = (
     "framing",
     "permitted",
     "implementation_registry",
+    "curation_diagnostics",
     "restricted_report",
     "restricted_runtime",
 )

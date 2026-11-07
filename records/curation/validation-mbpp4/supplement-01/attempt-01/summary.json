@@ -1,0 +1,76 @@
+{
+  "evidence_type": "supplementary curation diagnostics; not a model pilot, held-out result or human approval",
+  "research_approval": false,
+  "complete": true,
+  "planned_requests": 2,
+  "retained_requests": 2,
+  "observed": [
+    {
+      "role": "reference_witness",
+      "actual": [
+        5,
+        5
+      ],
+      "checks": {
+        "input_unchanged": "passed",
+        "new_object": "passed",
+        "value": "passed"
+      },
+      "complete": true,
+      "expected": [
+        5,
+        5
+      ],
+      "failed_check": null,
+      "implementation_calls": 1,
+      "input_after": [
+        5,
+        5,
+        1
+      ],
+      "input_before": [
+        5,
+        5,
+        1
+      ],
+      "kind": "mbpp4_witness_diagnostic_v1",
+      "returned_input": false,
+      "test_calls": 1
+    },
+    {
+      "role": "bug_witness",
+      "actual": [
+        5,
+        1
+      ],
+      "checks": {
+        "input_unchanged": "passed",
+        "new_object": "passed",
+        "value": "failed"
+      },
+      "complete": true,
+      "expected": [
+        5,
+        5
+      ],
+      "failed_check": "value",
+      "implementation_calls": 1,
+      "input_after": [
+        5,
+        5,
+        1
+      ],
+      "input_before": [
+        5,
+        5,
+        1
+      ],
+      "kind": "mbpp4_witness_diagnostic_v1",
+      "returned_input": false,
+      "test_calls": 1
+    }
+  ],
+  "original_evidence_unchanged": true,
+  "shared_services_unchanged": true,
+  "reason": null
+}
