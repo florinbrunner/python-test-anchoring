@@ -1,0 +1,61 @@
+{
+  "case": "request",
+  "execution_enabled": true,
+  "boundary_verified": true,
+  "cleanup_confirmed": true,
+  "image_id": "sha256:21a094b13e89db014d26f6f247383cf143cad29a45273ad8872826e3b67f6a98",
+  "container_name": "course-t002-5bd5c88d815a4faea4773bd6a720d463",
+  "run_id": "5bd5c88d815a4faea4773bd6a720d463",
+  "container_id": "b419965a6afdbb2b932fcc5633f1db33a7cf14e3715e05cca6f190435d2a53dd",
+  "configuration_verified": true,
+  "elapsed_seconds": 0.279,
+  "outer_state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-11-07T19:55:14.322554137Z",
+    "FinishedAt": "2026-11-07T19:55:14.560182554Z"
+  },
+  "capture": {
+    "returncode": 0,
+    "timed_out": false,
+    "overflow": false,
+    "input_requested": 431,
+    "input_written": 431,
+    "input_complete": true,
+    "input_error": null,
+    "client_reaped": true
+  },
+  "raw_output": "{\"grammar_version\": \"restricted-pytest-v1-candidate\", \"implementation_sha256\": \"1aab02958bdf122c0bcd2594b0855e54e46f97fd20bca941b7fd67af91cbbbed\", \"kind\": \"restricted_input_v1_candidate\", \"public_functions\": [\"heap_queue_largest\"], \"pytest_version\": \"9.2.0\", \"registry_sha256\": \"917fca84719091cdfbdb54c3e953f92b5b16ad77a4b7d0adaa9844ddaaf10d36\", \"suite_sha256\": \"07668b5948da2ea65d1953d487259c178ee9b59a60607a4551a3c3b39d33abfe\"}\n{\"collection\": [{\"name\": \"test_witness_000\", \"nodeid\": \"test_suite.py::test_witness_000\"}], \"collection_completed\": true, \"collection_failures\": [], \"curation_diagnostic\": {\"actual\": [5, 1], \"checks\": {\"input_unchanged\": \"passed\", \"new_object\": \"passed\", \"value\": \"failed\"}, \"complete\": true, \"expected\": [5, 5], \"failed_check\": \"value\", \"implementation_calls\": 1, \"input_after\": [5, 5, 1], \"input_before\": [5, 5, 1], \"kind\": \"mbpp4_witness_diagnostic_v1\", \"returned_input\": false, \"test_calls\": 1}, \"disposition\": \"completed\", \"grammar_version\": \"restricted-pytest-v1-candidate\", \"implementation_sha256\": \"1aab02958bdf122c0bcd2594b0855e54e46f97fd20bca941b7fd67af91cbbbed\", \"kind\": \"restricted_pytest_curation_diagnostic_v1\", \"predicted\": [{\"cases\": 1, \"name\": \"test_witness_000\"}], \"public_functions\": [\"heap_queue_largest\"], \"pytest_exit_code\": 1, \"pytest_version\": \"9.2.0\", \"reason\": null, \"registry_sha256\": \"917fca84719091cdfbdb54c3e953f92b5b16ad77a4b7d0adaa9844ddaaf10d36\", \"reports\": [{\"nodeid\": \"test_suite.py::test_witness_000\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_witness_000\", \"outcome\": \"failed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_witness_000\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}], \"suite_completed\": true, \"suite_sha256\": \"07668b5948da2ea65d1953d487259c178ee9b59a60607a4551a3c3b39d33abfe\", \"transcript\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n_______________________________ test_witness_000 _______________________________\\ntest_suite.py:9: in test_witness_000\\n    assert actual == [5, 5]\\n           ^^^^^^^^^^^^^^^^\\nE   AssertionError\\n=========================== short test summary info ============================\\nFAILED test_suite.py::test_witness_000 - AssertionError\\n1 failed in 0.02s\\n\", \"transcript_complete\": true, \"transcript_sha256\": \"8dafc9e2c96a010ddbe4bea1bce872a4734e81cf39dc119d0d95f90b73c095c0\"}\n",
+  "raw_output_encoding": "latin-1",
+  "output_sha256": "sha256:11e351e2d2096645a32d96a4e6ed73df53d61e2f3e5ef1a725c9786128a3536d",
+  "active_at_stop": false,
+  "removal_response_uncertain": false,
+  "outcome": {
+    "status": "failed",
+    "collected": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "trusted_outer_completion": true,
+    "suite_sha256": "07668b5948da2ea65d1953d487259c178ee9b59a60607a4551a3c3b39d33abfe",
+    "implementation_sha256": "1aab02958bdf122c0bcd2594b0855e54e46f97fd20bca941b7fd67af91cbbbed",
+    "runtime_provenance": {
+      "backend": "authorized restricted request",
+      "image_id": "sha256:21a094b13e89db014d26f6f247383cf143cad29a45273ad8872826e3b67f6a98",
+      "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+      "container_id": "b419965a6afdbb2b932fcc5633f1db33a7cf14e3715e05cca6f190435d2a53dd"
+    },
+    "reason": null
+  },
+  "archival_identifiers": {
+    "original_metadata_digest": "sha256:20b0f694209854c78fd41a2abdf2191adcb6aabbdf402fa6620f62f07bfb3711",
+    "normalization": "Only outer output_sha256 gained sha256:. Remove this field and that prefix; json.dumps(indent=2, ensure_ascii=False, allow_nan=False) plus newline reconstructs the original metadata. Raw output is unchanged."
+  }
+}

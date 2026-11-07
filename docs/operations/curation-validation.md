@@ -175,6 +175,17 @@ candidate. It does not change candidate material, the oracle, the original witne
 suite, model generation, scoring, or human review requirements. All 109 original
 inputs and the original validation records remain unchanged.
 
+The [completed supplement](../../records/curation/validation-mbpp4/supplement-01/attempt-01/summary.json)
+directly observed the reference returning `[5, 5]` and the designated bug returning
+`[5, 1]` for `nums = [5, 5, 1]` and `n = 2`. Each implementation was called exactly
+once. Both preserved the input and returned a new object; only the bug's value
+check failed. The raw [reference receipt](../../records/curation/validation-mbpp4/supplement-01/attempt-01/request-00.json)
+and [bug receipt](../../records/curation/validation-mbpp4/supplement-01/attempt-01/request-01.json)
+retain these structured observations. The probe and two request containers had
+distinct identities and confirmed cleanup. All 29 original evidence files and the
+shared-service baseline remained unchanged. The historical run's absent return
+value remains absent in its original record; this observation belongs to the new run.
+
 The [supplementary plan](../../records/curation/validation-mbpp4/supplement-01/plan.json)
 pins the current reporter, driver, build operator, unchanged witness/implementation
 bytes, image and host inputs, command, and a fixed schedule of one isolation probe
