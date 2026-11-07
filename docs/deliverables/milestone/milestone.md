@@ -10,11 +10,11 @@ We have implemented scoring records and paired analysis ([PR 50](https://github.
 
 ## Preliminary evidence
 
-A fixed, hand-authored toy task now runs through isolated pytest, execution records and the existing scorer. The reference passed 3/3 tests; its designated bug passed 2/3 and failed the zero-input assertion. The scorer returned 1 on each of two reference/bug pairs. All four execution containers were fresh and removed; repeat runs matched outcomes and image, source and isolation-profile identities. This demonstrates a working evaluation-harness path, the milestone's minimum running-path requirement. It is engineering fixture evidence, not a genuine model A/B pilot. Separately, a known-answer numerical fixture with two tasks and three repetitions has A = 2/6 and B = 1/6, yielding +16.67 percentage points and a 95% task-bootstrap interval of [-33.33, 66.67] with 10,000 resamples and seed 42. Neither fixture is a model measurement; no genuine generations, generated-test executions or held-out results exist.
+A fixed, hand-authored toy task now runs through isolated pytest, execution records and the existing scorer. The reference passed 3/3 tests; its designated bug passed 2/3 and failed the zero-input assertion. The scorer returned 1 on each of two reference/bug pairs. All four execution containers were fresh and removed; repeat runs matched outcomes and image, source and isolation-profile identities. This demonstrates one working task through a fixed evaluation-harness path. It is engineering fixture evidence, not a genuine model A/B pilot. Separately, a known-answer numerical fixture with two tasks and three repetitions has A = 2/6 and B = 1/6, yielding +16.67 percentage points and a 95% task-bootstrap interval of [-33.33, 66.67] with 10,000 resamples and seed 42. Neither fixture is a model measurement; no genuine generations, generated-test executions or held-out results exist.
 
 ## Blockers
 
-The generated-suite executor still needs its live adversarial checks completed. A genuine development pilot also needs a task with two distinct human validations, the generation adapter, completed compute preflight and an approved run manifest. PACE access and cached model files have been inspected, but those inspections do not clear these gates.
+The generated-suite executor still needs report-integrity controls and live adversarial validation. A genuine development pilot also needs a task with two distinct human validations, the generation adapter, completed compute preflight and an approved run manifest. PACE access and cached model files have been inspected, but those inspections do not clear these gates.
 
 ## Revised plan
 
