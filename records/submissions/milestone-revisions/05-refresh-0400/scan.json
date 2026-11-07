@@ -1,0 +1,68 @@
+{
+  "version": "05-refresh-0400",
+  "purpose": "Requested 04:00 ET factual refresh and exact final text-control scan; not a backup.",
+  "scheduled_slot": "2026-11-07T04:00:00-05:00",
+  "source_sha256": "sha256:347e04f5fd4d34ab87ec423eef93b2576aab99a2e887ad4f20c053c270a183aa",
+  "pdf_sha256": "sha256:3ae5b5b9a8c4bc94bf646f298912f139c42cb9904b2efd4ca45dcb76d4bb5ce2",
+  "extracted_text_sha256": "sha256:c2285fa7f39ad76ed420c346c1284b0e5bb847b41ece04df0b9cacfed9d1be01",
+  "scan": {
+    "date": "2026-11-07 ET",
+    "scope": "Text control using the exact one-page PDF extraction with actual paragraph boundaries restored; no PDF upload",
+    "pdf_upload_status": "Previously unavailable Chrome PDF-upload permission; no repeated permission request. Exact extraction used as authorized fallback, not a PDF-upload result.",
+    "report_url": "https://app.gptzero.me/documents/16974b14-4d4a-4cfa-8b6b-40e51acdc351",
+    "model": "5.0b",
+    "document_probabilities": {
+      "AI": 100,
+      "Mixed": 0,
+      "Human": 0
+    },
+    "predicted_class": "AI-generated",
+    "confidence": "highly confident",
+    "displayed_word_count": 517,
+    "displayed_character_count": 3529,
+    "input_character_count_including_paragraph_newlines": 3542,
+    "input_sha256": "sha256:39767a912f47968f0247fbbe438b73647d9d7ec5d084d3807704dc6a1a08105f",
+    "submitted_text": "submitted-text.txt",
+    "screenshot": "gptzero.jpg",
+    "screenshot_sha256": "sha256:01f998f49572131a14f41603875148de833cc4bba679219d35d2d691e827f49f",
+    "observed_ui": "observed-ui.txt",
+    "observed_ui_sha256": "sha256:925dd60bb065092ee0844f8d35bf24f5794f9839c52604b8204a7f40f773111d",
+    "observed_ai_impact_span_count": 29,
+    "span_source": "Expanded AI list: five initially visible and 24 expanded; full observed UI retained.",
+    "full_hover_coverage": "unknown",
+    "reported_by": "Lead agent operating GPTZero"
+  },
+  "result": {
+    "check_completed": true,
+    "human_classification_achieved": false,
+    "interpretation": "This detector observation is not proof of authorship or correctness."
+  },
+  "editorial_budget": {
+    "substantive_detector_informed_rewrites_used": 3,
+    "maximum": 3,
+    "remaining": 0,
+    "this_revision": "Factual scheduled progress refresh, not detector-informed rewriting."
+  },
+  "scoped_artifact_review": {
+    "reviewer_session": "91674d66-c9c8-47e3-9eb8-54439caddf3f",
+    "verdict": "accept",
+    "scope": "Exact source/PDF facts and one-page layout; curation receipts and reusable proof checked independently.",
+    "human_approval": false,
+    "full_task_complete": false,
+    "source_sha256": "sha256:347e04f5fd4d34ab87ec423eef93b2576aab99a2e887ad4f20c053c270a183aa",
+    "pdf_sha256": "sha256:3ae5b5b9a8c4bc94bf646f298912f139c42cb9904b2efd4ca45dcb76d4bb5ce2"
+  },
+  "layout": {
+    "pages": 1,
+    "paper": "Letter",
+    "body_font_pt": 10.5
+  },
+  "retention": {
+    "owner": "Florin / T007",
+    "purpose": "Verify exact scheduled artifact and requested scan evidence",
+    "review_by": "2027-01-31",
+    "disposition": "Retain through grading, then remove duplicate operational copies when no grading query needs them; no unscanned temporary exports retained."
+  },
+  "verified_input_identity": "Browser editor innerText exactly equals submitted-text.txt (3542 characters); all PDF words in reading order match, with actual paragraph boundaries restored.",
+  "completed_at": "2026-11-07T09:04:40.756651+00:00"
+}

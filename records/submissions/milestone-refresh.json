@@ -15,55 +15,63 @@
     "final_slot": "2026-11-07T20:00:00-05:00",
     "driver": "Existing lead heartbeat aligned to quarter-hours"
   },
-  "completed_slot": "2026-11-07T00:00:00-05:00",
-  "completed_at": "2026-11-07T05:04:54.627724Z",
+  "completed_slot": "2026-11-07T04:00:00-05:00",
+  "completed_at": "2026-11-07T09:04:40.756651+00:00",
   "completion_kind": "Scheduled factual refresh; exact final text-control scan complete; Human classification not achieved",
   "source": {
     "path": "docs/deliverables/milestone/milestone.md",
-    "sha256": "sha256:91ebbcb57ff5c527e3d785154c36f4af7099e12b81cb601993d1bb977dca7977"
+    "sha256": "sha256:347e04f5fd4d34ab87ec423eef93b2576aab99a2e887ad4f20c053c270a183aa"
   },
   "pdf": {
     "path": "docs/deliverables/milestone/milestone.pdf",
-    "sha256": "sha256:e3ce4d76b1b77a392286479f784d14e25b71f2ae99472b9daa1dacc477770f14",
+    "sha256": "sha256:3ae5b5b9a8c4bc94bf646f298912f139c42cb9904b2efd4ca45dcb76d4bb5ce2",
     "pages": 1
   },
   "evidence_refs": [
     {
       "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/49",
-      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/e5ed881714f3f319ae4fc8db52706a0d80f6c830",
       "artifacts": [
-        "config/sandbox/toy-receipt.json",
-        "config/sandbox/restricted-attempt-01.json",
-        "config/sandbox/restricted-corpus-attempt-01.json",
-        "config/sandbox/restricted-limits-attempt-01.json",
-        "config/sandbox/restricted-deadline-attempt-01.json"
-      ]
+        "config/sandbox/reusable-api-attempt-01.json"
+      ],
+      "scope": "Fixed engineering integration; no model outputs"
+    },
+    {
+      "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/77",
+      "artifact": "records/curation/validation-mbpp4/attempt-01/summary.json",
+      "scope": "109 reference cases plus witness; two actual human reviews remain pending",
+      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/5a3790b46224b06a3f015d651d600ce4cc2e7e30"
+    },
+    {
+      "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/82",
+      "scope": "Secondary inference engineering with inert tests",
+      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/34738d343d3e876f99318a8c3e44885f10b82467"
+    },
+    {
+      "issue": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6704741567",
+      "observation_utc": "2026-11-07T08:52:28.476845+00:00",
+      "raw_inventory_sha256": "sha256:367842dd132e33c9d52ec23af88dd4702d6c983dd5bb507a074a588bd5c15310",
+      "scope": "Actual read-only PACE metadata; T028 preservation in progress; no runtime or GPU job"
     },
     {
       "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/65",
-      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/f88b7fecd393a419f77d022845e739b32b24d148",
-      "artifact": "records/curation/mbpp-4-development.json",
-      "scope": "Engineering review packet only; actual two-human validation and isolated witness execution absent"
-    },
-    {
-      "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/50",
-      "artifact": "tests/analysis/test_paired.py",
-      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/24de7f9f9c66429f0a016901fd00bba5260bbbe7"
+      "scope": "Human data reviews pending",
+      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/66d0dc178b2ae2558cc7bdf0c58d63295747f47b"
     }
   ],
   "gptzero": {
     "status": "checked",
     "operator": "Lead agent",
-    "revision": 4,
-    "report": "https://app.gptzero.me/documents/fe27c785-78b3-4296-a749-ef2ee338e709",
-    "checked_text_sha256": "sha256:fc6adf2f1910eb18f77605844971a49b64e89049a8c406f9558a920cb59ef372",
-    "candidate_extraction_sha256": "sha256:94937b34eaeb25782d82ef81e4184f4f03b556188d02f2e342f645921173c228",
+    "revision": 5,
+    "report": "https://app.gptzero.me/documents/16974b14-4d4a-4cfa-8b6b-40e51acdc351",
+    "checked_text_sha256": "sha256:39767a912f47968f0247fbbe438b73647d9d7ec5d084d3807704dc6a1a08105f",
+    "candidate_extraction_sha256": "sha256:c2285fa7f39ad76ed420c346c1284b0e5bb847b41ece04df0b9cacfed9d1be01",
     "history_records": [
       "records/submissions/milestone-revisions/00-baseline/scan.json",
       "records/submissions/milestone-revisions/01-rewrite/scan.json",
       "records/submissions/milestone-revisions/02-rewrite/scan.json",
       "records/submissions/milestone-revisions/03-rewrite/scan.json",
-      "records/submissions/milestone-revisions/04-refresh-0000/scan.json"
+      "records/submissions/milestone-revisions/04-refresh-0000/scan.json",
+      "records/submissions/milestone-revisions/05-refresh-0400/scan.json"
     ],
     "maximum_substantive_rewrites": 3,
     "remaining_detector_informed_rewrites": 0,
@@ -76,9 +84,9 @@
     "predicted_class": "AI-generated",
     "confidence": "highly confident",
     "human_classification_achieved": false,
-    "observed_ai_impact_span_count": 26,
+    "observed_ai_impact_span_count": 29,
     "full_hover_coverage": "unknown",
-    "current_record": "records/submissions/milestone-revisions/04-refresh-0000/scan.json"
+    "current_record": "records/submissions/milestone-revisions/05-refresh-0400/scan.json"
   },
   "human_review": {
     "status": "pending",
