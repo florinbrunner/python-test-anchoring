@@ -10040,6 +10040,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794013943,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "32ce6d25-97b8-4bd1-9822-8f29eac192d4",
+          "base": "main",
+          "epoch": null,
+          "head": "b23eb310fa7357554a58f0f34238e91fd457ec15",
+          "merge_commit": "9ed902c30f36e203735eaeeb1708176c28c1cc26",
+          "merged": false,
+          "pr": 57,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "b23eb310fa7357554a58f0f34238e91fd457ec15",
+        "note": "Independent exact-head review accepted the narrow scanner change: recomputed digests of four named tracked build inputs only, no trusted manifest values or blanket exclusions. Full quality and repository checks plus 100 tests passed; both audits passed. Adversarial checks rejected an injected manifest digest and a different secret type.",
+        "op": "ab773912-6748-4a08-905e-f3f63158a8ee",
+        "pr": 57,
+        "session": "8364591a-a3ba-4eb4-9a2b-7337e0163e23",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "ab773912-6748-4a08-905e-f3f63158a8ee",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794013943,
+          "fix_rounds": 0,
+          "head": "b23eb310fa7357554a58f0f34238e91fd457ec15",
+          "note": "Independent exact-head review accepted the narrow scanner change: recomputed digests of four named tracked build inputs only, no trusted manifest values or blanket exclusions. Full quality and repository checks plus 100 tests passed; both audits passed. Adversarial checks rejected an injected manifest digest and a different secret type.",
+          "pr": 57,
+          "recoveries": 0,
+          "session": "8364591a-a3ba-4eb4-9a2b-7337e0163e23",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -13062,6 +13106,26 @@
         "task": "_review"
       }
     },
+    "ab773912-6748-4a08-905e-f3f63158a8ee": {
+      "fingerprint": "172f548f874caa499138ee95759654cffb4be705bcbc02d5e64e4f8f9e014ab4",
+      "result": {
+        "action": "review",
+        "op": "ab773912-6748-4a08-905e-f3f63158a8ee",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794013943,
+          "fix_rounds": 0,
+          "head": "b23eb310fa7357554a58f0f34238e91fd457ec15",
+          "note": "Independent exact-head review accepted the narrow scanner change: recomputed digests of four named tracked build inputs only, no trusted manifest values or blanket exclusions. Full quality and repository checks plus 100 tests passed; both audits passed. Adversarial checks rejected an injected manifest digest and a different secret type.",
+          "pr": 57,
+          "recoveries": 0,
+          "session": "8364591a-a3ba-4eb4-9a2b-7337e0163e23",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "ae36253a-f9dc-4bc4-be38-641ce8051acb": {
       "fingerprint": "dede0b66ac58f21e448e2a3d0bff7166a215327167bd35ff8d5fd40f7ad0a57d",
       "result": {
@@ -14201,6 +14265,18 @@
       "pr": 56,
       "recoveries": 0,
       "session": "a5e5b4eb-4414-4042-af7d-78194d88456a",
+      "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "57": {
+      "actor": "florinbrunner",
+      "at": 1794013943,
+      "fix_rounds": 0,
+      "head": "b23eb310fa7357554a58f0f34238e91fd457ec15",
+      "note": "Independent exact-head review accepted the narrow scanner change: recomputed digests of four named tracked build inputs only, no trusted manifest values or blanket exclusions. Full quality and repository checks plus 100 tests passed; both audits passed. Adversarial checks rejected an injected manifest digest and a different secret type.",
+      "pr": 57,
+      "recoveries": 0,
+      "session": "8364591a-a3ba-4eb4-9a2b-7337e0163e23",
       "task": "ADMIN",
       "verdict": "accept"
     }
