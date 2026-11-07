@@ -3,7 +3,7 @@
   "human_approval": "Florin Dominik Brunner",
   "approval_receipt": "https://github.com/florinbrunner/python-test-anchoring/pull/49#issuecomment-6700521273",
   "proposal": "https://github.com/florinbrunner/python-test-anchoring/pull/49#issuecomment-6700512861",
-  "status": "Approved direction; static admission and framed input transport candidates implemented; sandbox runtime integration/report validation, implementation eligibility and prompt/evaluator freeze remain pending",
+  "status": "Approved direction; static admission, framed transport, image-only runtime source and strict report adapter candidates implemented; runtime image/launcher integration, live validation and prompt/evaluator freeze remain pending",
   "research_exposure": "No prior project research generations; no affected request IDs exist. Fixed engineering fixtures are separate evidence.",
   "decision": "Use real pinned pytest on unchanged raw source within an explicitly restricted permitted format. Docker remains the isolation boundary; syntax restrictions alone are not a security guarantee.",
   "permitted": [
@@ -31,6 +31,7 @@
     "contract": "docs/operations/sandbox.md#candidate-static-admission-contract",
     "evidence": "Fixed trusted source fixtures only; no generated source executed or live runner enabled",
     "public_execution_enabled": false,
-    "transport": "src/test_anchoring/execution/framing.py and optional bounded stdin in docker_probe.capture; fixed inert I/O fixtures only, not connected to a runtime image or public execute"
+    "transport": "src/test_anchoring/execution/framing.py and optional bounded stdin in docker_probe.capture; fixed inert I/O fixtures only, not connected to a runtime image or public execute",
+    "runtime": "src/test_anchoring/execution/restricted_runtime.py and restricted_report.py; source candidate only, inert host tests, no built image or live invocation; eligibility registry contains only the two existing reviewed engineering implementations"
   }
 }

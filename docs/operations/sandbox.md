@@ -431,6 +431,76 @@ input backpressure, partial/EAGAIN/EINTR writes, an unread/closed stdin, a child
 closes stdout but stalls, output limits and pre-launch caps. They do not execute any
 incoming Python and are not live Docker or scientific evidence.
 
+## Candidate restricted runtime and report adapter
+
+The [image-only runtime source](../../src/test_anchoring/execution/restricted_runtime.py)
+now connects framed bytes, the existing static admission and real pinned pytest.
+It has not been included in a built image, invoked, or enabled by any launcher.
+Public `execute()` and all prior fixed modes and receipts remain unchanged.
+Host tests use inert JSON reports and parse fixed trusted strings only.
+
+The source requires its installed path beneath `/opt/team18`, `/tmp` as its working
+directory, disabled plugin autoload, no external pytest options/plugins/Python path,
+and pytest 9.2.0. These checks prevent accidental host invocation; they are not an
+isolation boundary. A future pinned image and outer observer must still establish
+containment, freshness, exact code identity, deadlines and cleanup.
+
+The image-baked registry contains only the SHA256 identities of the two previously
+reviewed `is_nonnegative` engineering implementations and their one-function public
+interface. Both return a primitive boolean or raise a normal type error for unsupported
+primitive input; neither executes input, imports dynamically or exposes framework
+objects. Hashes bind these reviewed bytes; they do not establish general implementation
+safety or scientific validation. No variant labels or alternate source are carried
+in the registry, and the frame carries only the current implementation. Unknown
+implementations are infrastructure failures before any suite parsing.
+
+After frame/implementation/version checks, the runner flushes one small JSON input
+receipt with exact input hashes, grammar, interface and pytest version. It then
+admits the suite inside the boundary, writes its unchanged bytes to exclusive neutral
+files and invokes real pytest with fixed arguments, no conftest/config/plugin discovery,
+no cache provider and plain assertions. The reporter records actual node IDs and
+original test names, collection completion, every setup/call/teardown outcome and
+session completion. Parameter IDs remain opaque. A full bounded transcript is retained for completed tests. The 16 KiB transcript
+limit is latched even if pytest catches its dedicated exception. That limit or a
+64 KiB serialized-report limit produces a compact explicit output-limit report,
+with at most 1,024 transcript-prefix characters and `transcript_complete=false`;
+never a truncated success. JSON escape expansion still fits this compact bound.
+Only these specific known limits become model invalidity after outer verification;
+unexpected errors remain unresolved infrastructure.
+
+The runner emits at most a receipt and a final report as two JSON lines, bounded
+together at 64 KiB. [The inert host adapter](../../src/test_anchoring/execution/restricted_report.py)
+rejects duplicate/unknown keys, wrong types, mismatched identities, skipped/xfail
+outcomes, inconsistent exits, missing/repeated phases and collection inconsistent
+with the ordered per-function prediction. A separate receipt validator lets a future
+outer observer distinguish post-receipt suite-phase limits from incomplete startup;
+this pass does not implement that launcher or timeout classification. Receipt or
+report structure alone never authenticates the sender. Final evidence additionally
+requires independently supplied outer containment, delivery, freshness, health,
+completion and cleanup facts. Bad frames, registry mismatches, missing/invalid
+reports and unknown pytest collection/setup/internal failures remain infrastructure
+errors. One exact failed `test_suite.py` collection report can instead establish
+source invalidity when its structured `reprcrash` identifies `test_suite.py` or
+`/tmp/test_suite.py` with a positive line number, no cases executed, collection and
+session completion recorded, and pytest exit 2. No human traceback text is parsed;
+unknown report shapes or harness/library paths remain infrastructure. The adapter
+uses pytest's [structured report](https://docs.pytest.org/en/stable/_modules/_pytest/reports.html)
+and [exception-location](https://docs.pytest.org/en/stable/_modules/_pytest/_code/code.html)
+fields, whose actual pinned-runtime shapes still require live verification.
+A complete grammar-rejection, explicit known-output-limit or source-attributed
+collection-error report becomes model invalidity only after the outer gates.
+
+The separate [restricted engineering suite](../../config/sandbox/restricted_suite.py.txt)
+is hand-authored without test annotations, as required by the candidate grammar.
+It is a new fixture for later live verification, not a repaired generated suite.
+The original annotated toy suite and its prior execution receipts are preserved.
+The subsequent pinned-pytest live checks must also cover two separately authored
+admitted edge cases: a parameterized function before its later `import pytest`,
+and an unhashable literal in a parameter row. The host tests only parse those fixed
+strings and validate synthetic callback reports; they never execute the cases or
+silently narrow the grammar to exclude them. No new live proof, generated execution
+or two-human dataset validation is claimed.
+
 ## Work remaining before any untrusted execution
 
 The platform, pinned image, registered lock and fixed trusted probe now exist.
@@ -449,9 +519,10 @@ environment for the reference and each defect/mutant. Bound outer log capture an
 disable persistent daemon log growth. Kill and verify removal of every descendant
 before marking cleanup complete; startup/daemon failures stay infrastructure errors.
 
-The next implementation must connect and independently validate the existing static
-admission and framed transport components inside the sandbox, establish the eligible
-implementation manifest, and authenticate actual collection and reports. Empty,
+The next implementation must package and independently verify the candidate runtime
+in a pinned image, connect it to a bounded fixed launcher and retain live restricted-suite
+evidence. The current registry is only for reviewed engineering fixtures; dataset
+implementation eligibility and two-human scientific validation remain separate. Empty,
 skipped-only, malformed, over-limit and forbidden inputs still need live runtime
 checks. The transport components alone do not establish container receipt or source
 execution safety. No host fallback is permitted, including collection. T002 acceptance
