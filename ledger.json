@@ -18343,6 +18343,50 @@
         },
         "task": "T026"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794034695,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e4c05333-9cc1-4e43-a0de-660bb0696631",
+          "base": "main",
+          "epoch": 1,
+          "head": "bbb8817c08053ea6544aa4f7fa084be0528606ab",
+          "merge_commit": "086a104f9febf2658fe48adaddf62aade595e2dd",
+          "merged": false,
+          "pr": 77,
+          "same_repository": true,
+          "state": "open",
+          "task": "T025"
+        },
+        "op": "6f3b45ea-0c69-4e01-8fee-ba80d015a172",
+        "pr": 77,
+        "session": "e4c05333-9cc1-4e43-a0de-660bb0696631",
+        "task": "T025"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794037989,
+          "progress": "Fixed driver, 14 inert source/suite literals, exact 109-case schedule and pending image manifest implemented; no candidate execution; adding failure-boundary tests and operations documentation",
+          "session": "e4c05333-9cc1-4e43-a0de-660bb0696631",
+          "started_at": 1794034122
+        },
+        "op": "6f3b45ea-0c69-4e01-8fee-ba80d015a172",
+        "state": "review",
+        "submission": {
+          "head": "bbb8817c08053ea6544aa4f7fa084be0528606ab",
+          "pr": 77,
+          "submitted_at": 1794034695
+        },
+        "task": "T025"
+      }
     }
   ],
   "intake": {
@@ -22440,6 +22484,28 @@
         },
         "op": "6ea6de33-911d-4a08-96b0-685bb2809702",
         "task": "_intake"
+      }
+    },
+    "6f3b45ea-0c69-4e01-8fee-ba80d015a172": {
+      "fingerprint": "8f6f8b1ed090bc8b3e60725cd61380080228d0662a9db305a8f3cbd37911339b",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794037989,
+          "progress": "Fixed driver, 14 inert source/suite literals, exact 109-case schedule and pending image manifest implemented; no candidate execution; adding failure-boundary tests and operations documentation",
+          "session": "e4c05333-9cc1-4e43-a0de-660bb0696631",
+          "started_at": 1794034122
+        },
+        "op": "6f3b45ea-0c69-4e01-8fee-ba80d015a172",
+        "state": "review",
+        "submission": {
+          "head": "bbb8817c08053ea6544aa4f7fa084be0528606ab",
+          "pr": 77,
+          "submitted_at": 1794034695
+        },
+        "task": "T025"
       }
     },
     "718f8ff3-f0d3-418e-a505-2b94b2ca39f8": {
@@ -27003,8 +27069,12 @@
       "resources": [
         "curation-validation"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "bbb8817c08053ea6544aa4f7fa084be0528606ab",
+        "pr": 77,
+        "submitted_at": 1794034695
+      },
       "title": "Validate the first curation candidate in verified isolation"
     },
     "T026": {
