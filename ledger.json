@@ -29092,6 +29092,33 @@
         "op": "5b768337-5752-4143-bc4c-6e7cccc85e17",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "clinder2",
+      "at": 1794088030,
+      "command": {
+        "action": "renew",
+        "epoch": 4,
+        "note": "Added inert held-job bind action: persist exact runtime/job/budget before PENDING/JobHeldUser validation; failed pre-release verification retains cancellation receipt. Added idempotency, cancellation and held-state mismatch fixtures; 16 pilot-driver tests and full 345-test check plus three audits passed. No remote/PACE operations.",
+        "op": "909dc034-0316-4f9d-8222-64fc2971addd",
+        "session": "23fad868-9971-4741-bb1c-68301ddf876d",
+        "task": "T030"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 4,
+        "lease": {
+          "actor": "clinder2",
+          "expires_at": 1794091630,
+          "progress": "Added inert held-job bind action: persist exact runtime/job/budget before PENDING/JobHeldUser validation; failed pre-release verification retains cancellation receipt. Added idempotency, cancellation and held-state mismatch fixtures; 16 pilot-driver tests and full 345-test check plus three audits passed. No remote/PACE operations.",
+          "session": "23fad868-9971-4741-bb1c-68301ddf876d",
+          "started_at": 1794086573
+        },
+        "op": "909dc034-0316-4f9d-8222-64fc2971addd",
+        "state": "leased",
+        "submission": null,
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -35972,6 +35999,24 @@
         "task": "_intake"
       }
     },
+    "909dc034-0316-4f9d-8222-64fc2971addd": {
+      "fingerprint": "ffe8cb2e26eb49f15f3885c84fc7947e622d852f7b988120647e01465aba2160",
+      "result": {
+        "action": "renew",
+        "epoch": 4,
+        "lease": {
+          "actor": "clinder2",
+          "expires_at": 1794091630,
+          "progress": "Added inert held-job bind action: persist exact runtime/job/budget before PENDING/JobHeldUser validation; failed pre-release verification retains cancellation receipt. Added idempotency, cancellation and held-state mismatch fixtures; 16 pilot-driver tests and full 345-test check plus three audits passed. No remote/PACE operations.",
+          "session": "23fad868-9971-4741-bb1c-68301ddf876d",
+          "started_at": 1794086573
+        },
+        "op": "909dc034-0316-4f9d-8222-64fc2971addd",
+        "state": "leased",
+        "submission": null,
+        "task": "T030"
+      }
+    },
     "92ecdaf0-0a73-471f-915d-630c8c615595": {
       "fingerprint": "71a311f2f7d03acf75a8f74c6ff81376ddc70e319d7fccb32d58fd154aec6139",
       "result": {
@@ -41863,8 +41908,8 @@
       "lane": "inference",
       "lease": {
         "actor": "clinder2",
-        "expires_at": 1794090173,
-        "progress": "claimed",
+        "expires_at": 1794091630,
+        "progress": "Added inert held-job bind action: persist exact runtime/job/budget before PENDING/JobHeldUser validation; failed pre-release verification retains cancellation receipt. Added idempotency, cancellation and held-state mismatch fixtures; 16 pilot-driver tests and full 345-test check plus three audits passed. No remote/PACE operations.",
         "session": "23fad868-9971-4741-bb1c-68301ddf876d",
         "started_at": 1794086573
       },
