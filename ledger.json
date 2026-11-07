@@ -28582,6 +28582,69 @@
         "submission": null,
         "task": "T030"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794086317,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 89,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "3ece816aa8e0f0bc9b609b3cc7ba860d9c91685c090f17e91f93f66d052a6169",
+              "id": "issue:89",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "23b732fdc42a4ba07ee769f6ca6262a168ca174f409a7a78c2f104f0267bd8b9",
+              "id": 6713128462,
+              "updated_at": "2026-11-07T21:17:06Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89#issuecomment-6713128462"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89",
+          "version": "27259c1e090c04d571c5c475386e994addb28964371e0e9edaf73fbb69bfd18b"
+        },
+        "issue": 89,
+        "op": "6a8be229-9e90-4d9e-8676-bfe071c4417b",
+        "session": "571f91a0-5798-4705-9c0c-35b252c918da",
+        "task": "_intake",
+        "version": "27259c1e090c04d571c5c475386e994addb28964371e0e9edaf73fbb69bfd18b"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794087217,
+            "session": "571f91a0-5798-4705-9c0c-35b252c918da",
+            "version": "27259c1e090c04d571c5c475386e994addb28964371e0e9edaf73fbb69bfd18b"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794045529,
+            "disposition": "handled",
+            "issue": 89,
+            "note": "Registered bounded T030 through independently reviewed PR90, synced catalog and claimed epoch1 session09f60f46. Worker prepares collector/tests/concrete plan in owned worktree; root retains exact-plan review and owner authentication coordination. Noninteractive protected check needs sudo authentication; no remote provisioning delegated. Historical T+ID ABI/interpreter evidence reused with its limits; environment installation must use an allocated compute job. Existing scientific, GPU/model and shared-infrastructure gates remain.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3ece816aa8e0f0bc9b609b3cc7ba860d9c91685c090f17e91f93f66d052a6169",
+                "id": "issue:89",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89",
+            "version": "3a42d0f5014c5a2f64d6cf3fb018f5a7a7f4e9e287cc279e21e66baebe95034d"
+          }
+        },
+        "op": "6a8be229-9e90-4d9e-8676-bfe071c4417b",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -29636,8 +29699,13 @@
       }
     },
     "89": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794087217,
+        "session": "571f91a0-5798-4705-9c0c-35b252c918da",
+        "version": "27259c1e090c04d571c5c475386e994addb28964371e0e9edaf73fbb69bfd18b"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794045529,
@@ -33916,6 +33984,40 @@
         "state": "leased",
         "submission": null,
         "task": "T009"
+      }
+    },
+    "6a8be229-9e90-4d9e-8676-bfe071c4417b": {
+      "fingerprint": "a541bc0bb8b1e86838c0348f735b28761e6167eac9ea856bbb722463f2f691eb",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794087217,
+            "session": "571f91a0-5798-4705-9c0c-35b252c918da",
+            "version": "27259c1e090c04d571c5c475386e994addb28964371e0e9edaf73fbb69bfd18b"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794045529,
+            "disposition": "handled",
+            "issue": 89,
+            "note": "Registered bounded T030 through independently reviewed PR90, synced catalog and claimed epoch1 session09f60f46. Worker prepares collector/tests/concrete plan in owned worktree; root retains exact-plan review and owner authentication coordination. Noninteractive protected check needs sudo authentication; no remote provisioning delegated. Historical T+ID ABI/interpreter evidence reused with its limits; environment installation must use an allocated compute job. Existing scientific, GPU/model and shared-infrastructure gates remain.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3ece816aa8e0f0bc9b609b3cc7ba860d9c91685c090f17e91f93f66d052a6169",
+                "id": "issue:89",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89",
+            "version": "3a42d0f5014c5a2f64d6cf3fb018f5a7a7f4e9e287cc279e21e66baebe95034d"
+          }
+        },
+        "op": "6a8be229-9e90-4d9e-8676-bfe071c4417b",
+        "task": "_intake"
       }
     },
     "6ba0d34b-f6a2-4e52-83be-7ecf0e804ac7": {
