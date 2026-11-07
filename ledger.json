@@ -13164,6 +13164,31 @@
         "op": "6c78feca-0056-45b0-8243-c4284d18284a",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "AarnavSawant",
+      "at": 1794027298,
+      "command": {
+        "action": "claim",
+        "op": "e8c87db2-73f9-4ea8-acc1-a59719d0b084",
+        "session": "ace354b6-eeae-4ec1-8230-e0fd0ffeac33",
+        "task": "T010"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794030898,
+          "progress": "claimed",
+          "session": "ace354b6-eeae-4ec1-8230-e0fd0ffeac33",
+          "started_at": 1794027298
+        },
+        "op": "e8c87db2-73f9-4ea8-acc1-a59719d0b084",
+        "state": "leased",
+        "submission": null,
+        "task": "T010"
+      }
     }
   ],
   "intake": {
@@ -18074,6 +18099,24 @@
         "task": "_review"
       }
     },
+    "e8c87db2-73f9-4ea8-acc1-a59719d0b084": {
+      "fingerprint": "43b2334dd3b563b7b7672a2aa78c82db04f96d9aa587fa4855b12364ab2e399c",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794030898,
+          "progress": "claimed",
+          "session": "ace354b6-eeae-4ec1-8230-e0fd0ffeac33",
+          "started_at": 1794027298
+        },
+        "op": "e8c87db2-73f9-4ea8-acc1-a59719d0b084",
+        "state": "leased",
+        "submission": null,
+        "task": "T010"
+      }
+    },
     "e959b755-1cb4-4e75-90f3-7447bf8e363c": {
       "fingerprint": "75af55d420f2e17918846074ffe5f01de8a7c7fc5a7cb47698d10380bd52c805",
       "result": {
@@ -19079,19 +19122,25 @@
         "tests/audit/**"
       ],
       "depends_on": [],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T010",
       "issue": 10,
       "lane": "data",
-      "lease": null,
+      "lease": {
+        "actor": "AarnavSawant",
+        "expires_at": 1794030898,
+        "progress": "claimed",
+        "session": "ace354b6-eeae-4ec1-8230-e0fd0ffeac33",
+        "started_at": 1794027298
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "audit-rubric"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Freeze direct assertion audit rubric and reviewer procedure"
     },
