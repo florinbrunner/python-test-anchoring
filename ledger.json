@@ -17222,6 +17222,31 @@
         "op": "bd08a1d6-16ea-42bc-97a6-b125ad6e1934",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794034122,
+      "command": {
+        "action": "claim",
+        "op": "3f67535f-62e0-4581-a73a-0f26adffde38",
+        "session": "e4c05333-9cc1-4e43-a0de-660bb0696631",
+        "task": "T025"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794037722,
+          "progress": "claimed",
+          "session": "e4c05333-9cc1-4e43-a0de-660bb0696631",
+          "started_at": 1794034122
+        },
+        "op": "3f67535f-62e0-4581-a73a-0f26adffde38",
+        "state": "leased",
+        "submission": null,
+        "task": "T025"
+      }
     }
   ],
   "intake": {
@@ -19942,6 +19967,24 @@
         },
         "op": "3e677654-cfe2-48df-a027-265a20a66d1e",
         "task": "_intake"
+      }
+    },
+    "3f67535f-62e0-4581-a73a-0f26adffde38": {
+      "fingerprint": "b9783afcfaea29b8e9803d4bc1d1ec3a9d1103dc526897366eb7ca86d86705a4",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794037722,
+          "progress": "claimed",
+          "session": "e4c05333-9cc1-4e43-a0de-660bb0696631",
+          "started_at": 1794034122
+        },
+        "op": "3f67535f-62e0-4581-a73a-0f26adffde38",
+        "state": "leased",
+        "submission": null,
+        "task": "T025"
       }
     },
     "40af53c6-a9e8-4744-a933-87157662fc7a": {
@@ -25621,19 +25664,25 @@
       "depends_on": [
         "T002"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T025",
       "issue": 71,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794037722,
+        "progress": "claimed",
+        "session": "e4c05333-9cc1-4e43-a0de-660bb0696631",
+        "started_at": 1794034122
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "curation-validation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Validate the first curation candidate in verified isolation"
     }
