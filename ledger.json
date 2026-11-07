@@ -20076,6 +20076,60 @@
         "op": "82061ed0-ceb9-4790-9f06-4fb9c047c9ba",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794037474,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 78,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "32dfd91c59dc3365c1304098e1408943ca89945b3e3c54771b89639c39ed7774",
+              "id": "issue:78",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/78"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/78",
+          "version": "7869495d2b34c841fe148b2c0e3e355af2ff347fb5811df4b5eafdda904b0a0e"
+        },
+        "issue": 78,
+        "note": "Decision implemented by reviewed PR79 merged d0fdf1676cec92c3c09c7ea1e8251045d6e7ccbb and catalog sync22fe4ada-cc30-4c56-b69e-707d6eaf1f18. T009/T012/T013 stage responsibilities clarified; T027 registered and waits for T009. Next: eligible inference worker claims T027 after its dependencies; primary validation, human checks and generation authorization remain unchanged.",
+        "op": "87c9acc3-dc62-4964-82bc-88d80df9ae19",
+        "session": "b7151527-db72-4f45-bcb4-f0f4d4734bf6",
+        "task": "_intake",
+        "version": "7869495d2b34c841fe148b2c0e3e355af2ff347fb5811df4b5eafdda904b0a0e"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794037474,
+            "disposition": "handled",
+            "issue": 78,
+            "note": "Decision implemented by reviewed PR79 merged d0fdf1676cec92c3c09c7ea1e8251045d6e7ccbb and catalog sync22fe4ada-cc30-4c56-b69e-707d6eaf1f18. T009/T012/T013 stage responsibilities clarified; T027 registered and waits for T009. Next: eligible inference worker claims T027 after its dependencies; primary validation, human checks and generation authorization remain unchanged.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "32dfd91c59dc3365c1304098e1408943ca89945b3e3c54771b89639c39ed7774",
+                "id": "issue:78",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/78"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/78",
+            "version": "7869495d2b34c841fe148b2c0e3e355af2ff347fb5811df4b5eafdda904b0a0e"
+          }
+        },
+        "op": "87c9acc3-dc62-4964-82bc-88d80df9ae19",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -20977,13 +21031,24 @@
     },
     "78": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794038365,
-        "session": "b7151527-db72-4f45-bcb4-f0f4d4734bf6",
+        "at": 1794037474,
+        "disposition": "handled",
+        "issue": 78,
+        "note": "Decision implemented by reviewed PR79 merged d0fdf1676cec92c3c09c7ea1e8251045d6e7ccbb and catalog sync22fe4ada-cc30-4c56-b69e-707d6eaf1f18. T009/T012/T013 stage responsibilities clarified; T027 registered and waits for T009. Next: eligible inference worker claims T027 after its dependencies; primary validation, human checks and generation authorization remain unchanged.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "32dfd91c59dc3365c1304098e1408943ca89945b3e3c54771b89639c39ed7774",
+            "id": "issue:78",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/78"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/78",
         "version": "7869495d2b34c841fe148b2c0e3e355af2ff347fb5811df4b5eafdda904b0a0e"
-      },
-      "receipt": null
+      }
     },
     "8": {
       "epoch": 2,
@@ -24953,6 +25018,35 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "87c9acc3-dc62-4964-82bc-88d80df9ae19": {
+      "fingerprint": "86aa7434cfddc6be2a7d0e920d03067451433d2b881aa9699b3cac9bc2fa47b9",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794037474,
+            "disposition": "handled",
+            "issue": 78,
+            "note": "Decision implemented by reviewed PR79 merged d0fdf1676cec92c3c09c7ea1e8251045d6e7ccbb and catalog sync22fe4ada-cc30-4c56-b69e-707d6eaf1f18. T009/T012/T013 stage responsibilities clarified; T027 registered and waits for T009. Next: eligible inference worker claims T027 after its dependencies; primary validation, human checks and generation authorization remain unchanged.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "32dfd91c59dc3365c1304098e1408943ca89945b3e3c54771b89639c39ed7774",
+                "id": "issue:78",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/78"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/78",
+            "version": "7869495d2b34c841fe148b2c0e3e355af2ff347fb5811df4b5eafdda904b0a0e"
+          }
+        },
+        "op": "87c9acc3-dc62-4964-82bc-88d80df9ae19",
+        "task": "_intake"
       }
     },
     "8a2addee-773b-45da-a513-405d05ca785a": {
