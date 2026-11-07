@@ -7,7 +7,7 @@ Never construct trusted observations directly from a suite's stdout or exit stat
 from __future__ import annotations
 
 import re
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from typing import Literal
 
 Status = Literal["passed", "failed", "invalid", "timeout", "infrastructure_error"]
@@ -32,7 +32,7 @@ class ExecutionEvidence:
     trusted_outer_completion: bool
     suite_sha256: str
     implementation_sha256: str
-    runtime_provenance: dict[str, str] = field(default_factory=dict)
+    runtime_provenance: dict[str, str]
     reason: str | None = None
 
     def __post_init__(self) -> None:
@@ -47,11 +47,17 @@ class ExecutionEvidence:
             raise ValueError("Completion must be an explicit boolean")
         if not digest_valid(self.suite_sha256) or not digest_valid(self.implementation_sha256):
             raise ValueError("Evidence must bind both exact input hashes")
-        if not isinstance(self.runtime_provenance, dict) or any(
-            not isinstance(key, str) or not isinstance(value, str)
-            for key, value in self.runtime_provenance.items()
+        if (
+            not isinstance(self.runtime_provenance, dict)
+            or not self.runtime_provenance
+            or any(
+                not isinstance(key, str) or not isinstance(value, str)
+                for key, value in self.runtime_provenance.items()
+            )
         ):
-            raise ValueError("Runtime provenance must contain string keys and values")
+            raise ValueError("Runtime provenance must be nonempty with string keys and values")
+        if self.status != "infrastructure_error" and not self.trusted_outer_completion:
+            raise ValueError("Model outcomes require a trusted outer disposition")
         if self.status in {"passed", "failed"}:
             if not self.trusted_outer_completion or not 1 <= self.collected <= MAX_COLLECTED:
                 raise ValueError("Completed outcomes need trusted completion and 1..10 collected cases")
@@ -61,8 +67,6 @@ class ExecutionEvidence:
                 raise ValueError("Passing requires every collected case to pass")
             if self.status == "failed" and self.failed == 0:
                 raise ValueError("Failure requires at least one failed case")
-            if not self.runtime_provenance:
-                raise ValueError("Completed outcomes require runtime provenance")
         elif not self.reason:
             raise ValueError("Non-completed outcomes require an explicit reason")
 
@@ -89,6 +93,7 @@ class Observation:
     deadline_exceeded: bool = False
     output_limit_exceeded: bool = False
     trusted_outer_completion: bool = False
+    suite_completed: bool = False
     collection_completed: bool = False
     forbidden: bool = False
     malformed: bool = False
@@ -107,6 +112,7 @@ class Observation:
             self.deadline_exceeded,
             self.output_limit_exceeded,
             self.trusted_outer_completion,
+            self.suite_completed,
             self.collection_completed,
             self.forbidden,
             self.malformed,
@@ -140,6 +146,7 @@ def classify(observation: Observation) -> ExecutionEvidence:
         (item.fresh_environment, "environment_not_fresh"),
         (item.cleanup_confirmed, "cleanup_unconfirmed"),
         (item.outer_observer_healthy, "outer_observer_failure"),
+        (item.trusted_outer_completion, "outer_completion_unconfirmed"),
     ):
         if verified is not True:
             return result("infrastructure_error", reason)
@@ -151,7 +158,7 @@ def classify(observation: Observation) -> ExecutionEvidence:
         return result("invalid", "forbidden")
     if item.malformed:
         return result("invalid", "malformed")
-    if not item.trusted_outer_completion:
+    if not item.suite_completed:
         return result("invalid", "abnormal_exit")
     if not item.collection_completed:
         return result("invalid", "collection_incomplete")

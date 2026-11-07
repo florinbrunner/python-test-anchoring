@@ -67,7 +67,12 @@ The classifier consumes synthetic or future trusted outer observations, never a
 suite's stdout as authority. It checks containment, environment freshness, cleanup
 and observer health before assigning model outcomes. Missing evidence at any of
 those boundaries is an infrastructure error, including missing cleanup after a
-timeout. A zero exit without trusted completion is invalid. Completed outcomes
+timeout. `trusted_outer_completion` means that the outer observer established the
+final disposition, including a verified kill; it does not mean the suite finished
+normally. Missing outer disposition stays unresolved infrastructure. The separate
+`suite_completed` observation records normal suite completion. A zero exit without
+suite completion is invalid once the outer disposition is established. Every status,
+including infrastructure errors, requires nonempty runtime provenance. Completed outcomes
 require 1–10 collected cases and exhaustive counts. Empty, malformed, forbidden,
 over-limit, incomplete and skipped suites are invalid; timeout stays separate.
 The proposed development rule rejects any skipped case, including skipped-only
@@ -118,3 +123,8 @@ strings remain inert bytes. These tests are neither live adversarial validation,
 a development pilot nor research results. No pytest dependency is installed and no
 third-party runtime code is vendored here. Codex authored this engineering draft;
 the linked Docker/runc advisories supply the version findings.
+
+Cross-module fixtures deserialize execution evidence through the actual scoring
+record type. Verified timeouts and abnormal suite exits count as zero; missing
+cleanup, observer health or outer disposition remain unresolved. This guards the
+denominator boundary without executing any generated source.

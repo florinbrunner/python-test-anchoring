@@ -33,6 +33,7 @@ def completed() -> Observation:
         cleanup_confirmed=True,
         outer_observer_healthy=True,
         trusted_outer_completion=True,
+        suite_completed=True,
         collection_completed=True,
         exit_code=0,
         collected=2,
@@ -46,7 +47,7 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(classify(replace(completed(), passed=1, failed=1, exit_code=1)).status, "failed")
 
     def test_zero_exit_is_not_completion(self):
-        evidence = classify(replace(completed(), trusted_outer_completion=False))
+        evidence = classify(replace(completed(), suite_completed=False))
         self.assertEqual((evidence.status, evidence.reason), ("invalid", "abnormal_exit"))
 
     def test_empty_skip_malformed_overlimit_and_forbidden_are_invalid(self):
@@ -69,7 +70,7 @@ class ContractTests(unittest.TestCase):
                 )
 
     def test_collection_loop_deadline_is_timeout_only_after_cleanup(self):
-        observation = replace(completed(), deadline_exceeded=True, trusted_outer_completion=False)
+        observation = replace(completed(), deadline_exceeded=True, suite_completed=False)
         self.assertEqual(classify(observation).status, "timeout")
         self.assertEqual(
             classify(replace(observation, cleanup_confirmed=False)).status, "infrastructure_error"
@@ -81,6 +82,7 @@ class ContractTests(unittest.TestCase):
             replace(completed(), cleanup_confirmed=False),
             replace(completed(), fresh_environment=False),
             replace(completed(), outer_observer_healthy=False),
+            replace(completed(), trusted_outer_completion=False),
         ):
             with self.subTest(observation=observation):
                 self.assertEqual(classify(observation).status, "infrastructure_error")
@@ -111,7 +113,7 @@ class ContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             replace(completed(), exit_code=False)
 
-    def test_serialized_record_matches_scoring_boundary(self):
+    def test_serialized_record_round_trips_without_mutating_provenance(self):
         record = classify(completed())
         self.assertEqual(ExecutionEvidence(**json.loads(json.dumps(record.to_dict()))), record)
         serialized = record.to_dict()
