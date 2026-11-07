@@ -15505,6 +15505,97 @@
         "submission": null,
         "task": "T003"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794033252,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 28,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "c21f059f9937f529686bb4efc7cad05cfa68d615e2beb22ce26b885c6f107175",
+              "id": "issue:28",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ff840fbe2441ba78c07b2c5fa7ff592db0f2a695078dd72fb2b443bd5f059c92",
+              "id": 6697071380,
+              "updated_at": "2026-11-06T22:08:04Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380"
+            },
+            {
+              "author": "AarnavSawant",
+              "hash": "5f10629f2c4de9b34edb45ce5d2db3e985cc9cfce6d56ce1f7a15753d476e775",
+              "id": 6702563771,
+              "updated_at": "2026-11-07T05:01:34Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6702563771"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "cc1efc550314bcf1b81f58015d367baeda39ecf226634afb6de99c05575c9dc6",
+              "id": 6703385310,
+              "updated_at": "2026-11-07T06:29:55Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6703385310"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28",
+          "version": "3274f671b610bf704022a169ee340f551c7ed53f65f782404c9b995190c20cbf"
+        },
+        "issue": 28,
+        "op": "0b4b96ff-e0b4-496f-9237-3115b584d4f4",
+        "session": "66408638-222b-4410-b070-bb9086c58356",
+        "task": "_intake",
+        "version": "3274f671b610bf704022a169ee340f551c7ed53f65f782404c9b995190c20cbf"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794034152,
+            "session": "66408638-222b-4410-b070-bb9086c58356",
+            "version": "3274f671b610bf704022a169ee340f551c7ed53f65f782404c9b995190c20cbf"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794027853,
+            "disposition": "waiting",
+            "issue": 28,
+            "note": "Agent checkpoint https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6702563771 matches PR65 engineering packet and current incomplete T001. No human approval inferred. Next owners: two distinct real team members independently review the pinned material; Aarnav records authentic attestations, and lead coordinates isolated witness verification after T002. Keep T001 and affected research runs gated; independent preparation may continue.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "c21f059f9937f529686bb4efc7cad05cfa68d615e2beb22ce26b885c6f107175",
+                "id": "issue:28",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ff840fbe2441ba78c07b2c5fa7ff592db0f2a695078dd72fb2b443bd5f059c92",
+                "id": 6697071380,
+                "updated_at": "2026-11-06T22:08:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "5f10629f2c4de9b34edb45ce5d2db3e985cc9cfce6d56ce1f7a15753d476e775",
+                "id": 6702563771,
+                "updated_at": "2026-11-07T05:01:34Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6702563771"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28",
+            "version": "7ef2798536c66efd752e881be7928cd9a62ec53f807f8f741ed92a78a855c346"
+          }
+        },
+        "op": "0b4b96ff-e0b4-496f-9237-3115b584d4f4",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -16006,8 +16097,13 @@
       }
     },
     "28": {
-      "epoch": 3,
-      "lease": null,
+      "epoch": 4,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794034152,
+        "session": "66408638-222b-4410-b070-bb9086c58356",
+        "version": "3274f671b610bf704022a169ee340f551c7ed53f65f782404c9b995190c20cbf"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794027853,
@@ -16569,6 +16665,54 @@
           "submitted_at": 1794020566
         },
         "task": "T002"
+      }
+    },
+    "0b4b96ff-e0b4-496f-9237-3115b584d4f4": {
+      "fingerprint": "94e000a9ff3915483e5c0117c672b52140b97a0c4d8760a37accaf2b16ad1a43",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794034152,
+            "session": "66408638-222b-4410-b070-bb9086c58356",
+            "version": "3274f671b610bf704022a169ee340f551c7ed53f65f782404c9b995190c20cbf"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794027853,
+            "disposition": "waiting",
+            "issue": 28,
+            "note": "Agent checkpoint https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6702563771 matches PR65 engineering packet and current incomplete T001. No human approval inferred. Next owners: two distinct real team members independently review the pinned material; Aarnav records authentic attestations, and lead coordinates isolated witness verification after T002. Keep T001 and affected research runs gated; independent preparation may continue.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "c21f059f9937f529686bb4efc7cad05cfa68d615e2beb22ce26b885c6f107175",
+                "id": "issue:28",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ff840fbe2441ba78c07b2c5fa7ff592db0f2a695078dd72fb2b443bd5f059c92",
+                "id": 6697071380,
+                "updated_at": "2026-11-06T22:08:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "5f10629f2c4de9b34edb45ce5d2db3e985cc9cfce6d56ce1f7a15753d476e775",
+                "id": 6702563771,
+                "updated_at": "2026-11-07T05:01:34Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6702563771"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28",
+            "version": "7ef2798536c66efd752e881be7928cd9a62ec53f807f8f741ed92a78a855c346"
+          }
+        },
+        "op": "0b4b96ff-e0b4-496f-9237-3115b584d4f4",
+        "task": "_intake"
       }
     },
     "0ba7b626-4c68-44f3-b402-fdb1135660a3": {
