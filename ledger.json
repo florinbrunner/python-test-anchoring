@@ -15478,6 +15478,33 @@
         },
         "task": "T004"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794033192,
+      "command": {
+        "action": "renew",
+        "epoch": 1,
+        "note": "Implemented deterministic sanitized manifests, reviewed-record admission, immutable single-attempt output capture, and injected vLLM adapter; adding inert replay and fail-closed tests, no runtime/model loads.",
+        "op": "5ca30616-d4e6-47ac-8bdb-dc164cbb5c34",
+        "session": "584d6803-12b3-4742-ac9a-c368bf847883",
+        "task": "T003"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794036792,
+          "progress": "Implemented deterministic sanitized manifests, reviewed-record admission, immutable single-attempt output capture, and injected vLLM adapter; adding inert replay and fail-closed tests, no runtime/model loads.",
+          "session": "584d6803-12b3-4742-ac9a-c368bf847883",
+          "started_at": 1794032539
+        },
+        "op": "5ca30616-d4e6-47ac-8bdb-dc164cbb5c34",
+        "state": "leased",
+        "submission": null,
+        "task": "T003"
+      }
     }
   ],
   "intake": {
@@ -18631,6 +18658,24 @@
         },
         "op": "5afb14a9-ddbc-4c14-8ce2-7295c0f36791",
         "task": "_intake"
+      }
+    },
+    "5ca30616-d4e6-47ac-8bdb-dc164cbb5c34": {
+      "fingerprint": "7de5d784b9fa8ed09084f046e0f49074d5768ce00eb6b1de5e57a169c7dc1589",
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794036792,
+          "progress": "Implemented deterministic sanitized manifests, reviewed-record admission, immutable single-attempt output capture, and injected vLLM adapter; adding inert replay and fail-closed tests, no runtime/model loads.",
+          "session": "584d6803-12b3-4742-ac9a-c368bf847883",
+          "started_at": 1794032539
+        },
+        "op": "5ca30616-d4e6-47ac-8bdb-dc164cbb5c34",
+        "state": "leased",
+        "submission": null,
+        "task": "T003"
       }
     },
     "5d01aae0-c854-4d94-98cc-1a7f3a44e93e": {
@@ -22483,8 +22528,8 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794036139,
-        "progress": "claimed",
+        "expires_at": 1794036792,
+        "progress": "Implemented deterministic sanitized manifests, reviewed-record admission, immutable single-attempt output capture, and injected vLLM adapter; adding inert replay and fail-closed tests, no runtime/model loads.",
         "session": "584d6803-12b3-4742-ac9a-c368bf847883",
         "started_at": 1794032539
       },
