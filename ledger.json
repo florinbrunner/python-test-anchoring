@@ -32969,6 +32969,31 @@
         },
         "task": "T032"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794093816,
+      "command": {
+        "action": "claim",
+        "op": "0db78307-3d7d-464d-a143-5fb761aceb16",
+        "session": "608f0d70-6ac4-46ca-9c94-0757c46e9b6a",
+        "task": "T033"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794097416,
+          "progress": "claimed",
+          "session": "608f0d70-6ac4-46ca-9c94-0757c46e9b6a",
+          "started_at": 1794093816
+        },
+        "op": "0db78307-3d7d-464d-a143-5fb761aceb16",
+        "state": "leased",
+        "submission": null,
+        "task": "T033"
+      }
     }
   ],
   "intake": {
@@ -34839,6 +34864,24 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "0db78307-3d7d-464d-a143-5fb761aceb16": {
+      "fingerprint": "61a11f5c975edfd6fc054479d21e85debf503955ad757635d11f73a05de1bf24",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794097416,
+          "progress": "claimed",
+          "session": "608f0d70-6ac4-46ca-9c94-0757c46e9b6a",
+          "started_at": 1794093816
+        },
+        "op": "0db78307-3d7d-464d-a143-5fb761aceb16",
+        "state": "leased",
+        "submission": null,
+        "task": "T033"
       }
     },
     "0dd8b79d-d153-458c-9fd1-9de6cc771051": {
@@ -47045,19 +47088,25 @@
         "T002",
         "T031"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T033",
       "issue": 101,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794097416,
+        "progress": "claimed",
+        "session": "608f0d70-6ac4-46ca-9c94-0757c46e9b6a",
+        "started_at": 1794093816
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "execution-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Admit exact integer type checks for fixed curation requests"
     }
