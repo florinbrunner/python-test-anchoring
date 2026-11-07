@@ -31,6 +31,10 @@ review. No test coverage percentage or ceremonial test for a prose-only change. 
 never verify candidates over the network. Only exact public model revision hashes,
 recomputed source digests and independently verified public dataset checksums bound
 to their exact provenance field are exempted; unknown entropy findings still fail.
+The Mbpp/4 candidate's review `material_sha256` fields also permit independently
+recomputed canonical material hashes at their exact structured review lines. This
+narrow check requires the existing two-space JSON formatting, rejects duplicate keys
+and extra hash occurrences, and does not verify human authorship or grant approval.
 
 ## Dependency and CI policy
 

@@ -212,6 +212,122 @@ class QualityInventoryTests(unittest.TestCase):
                             quality_main()
                         self.assertEqual(failure.exception.code, 1)
 
+    def test_review_digest_findings_require_recomputed_material_and_exact_review_lines(self):
+        material = {
+            "version": 1,
+            "public": {"task_id": "Mbpp/4", "split": "development", "specification": "Retain répétitions."},
+            "evaluator": {"reference": "inert source text", "witness": [5, 5]},
+        }
+        digest = hashlib.sha256(
+            json.dumps(
+                material, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+            ).encode()
+        ).hexdigest()
+        record = material | {
+            "reviews": [
+                {
+                    "human": human,
+                    "material_sha256": digest,
+                    "specification": True,
+                    "witness": True,
+                    "evidence_url": "https://example.invalid/review",
+                }
+                for human in ["first", "second"]
+            ]
+        }
+        cases = [
+            "two-reviews",
+            "wrong-path",
+            "wrong-detector",
+            "wrong-fingerprint",
+            "wrong-line",
+            "stale-public",
+            "stale-evaluator",
+            "unknown-digest",
+            "extra-occurrence",
+            "misplaced-field",
+            "nested-review-key",
+            "duplicate-root-key",
+            "duplicate-review-key",
+            "compact-json",
+            "nonfinite-material",
+            "wrong-task",
+            "wrong-split",
+            "bool-line",
+            "bool-version",
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "records/curation").mkdir(parents=True)
+            (root / "config").mkdir()
+            (root / "records/source-hashes.json").write_text("{}")
+            (root / "config/models.json").write_text('{"approved_models": {}}')
+            for case in cases:
+                data: dict[str, Any] = deepcopy(record)
+                name = "records/curation/mbpp-4-development.json"
+                detector = "Hex High Entropy String"
+                finding_digest = digest
+                if case == "wrong-path":
+                    name = "records/curation/other.json"
+                elif case == "wrong-detector":
+                    detector = "Other Secret Type"
+                elif case == "wrong-fingerprint":
+                    finding_digest = hashlib.sha256(b"unrelated secret").hexdigest()
+                elif case == "stale-public":
+                    data["public"]["specification"] += " Changed."
+                elif case == "stale-evaluator":
+                    data["evaluator"]["witness"] = [5, 1]
+                elif case == "unknown-digest":
+                    finding_digest = hashlib.sha256(b"declared but not recomputed").hexdigest()
+                    for review in data["reviews"]:
+                        review["material_sha256"] = finding_digest
+                elif case == "extra-occurrence":
+                    data["reviews"][0]["evidence_url"] += "/" + digest
+                elif case == "misplaced-field":
+                    data["material_sha256"] = data["reviews"][0].pop("material_sha256")
+                elif case == "nested-review-key":
+                    data["reviews"][0] = {"nested": data["reviews"][0]}
+                elif case == "nonfinite-material":
+                    data["public"]["value"] = float("nan")
+                elif case == "wrong-task":
+                    data["public"]["task_id"] = "Mbpp/5"
+                elif case == "wrong-split":
+                    data["public"]["split"] = "evaluation"
+                elif case == "bool-version":
+                    data["version"] = True
+                text = json.dumps(data, indent=None if case == "compact-json" else 2) + "\n"
+                if case == "duplicate-root-key":
+                    text = text.replace('  "version": 1,', '  "version": 0,\n  "version": 1,', 1)
+                elif case == "duplicate-review-key":
+                    field = f'      "material_sha256": "{digest}",'
+                    text = text.replace(field, field + "\n" + field, 1)
+                (root / name).write_text(text)
+                lines = [i for i, line in enumerate(text.splitlines(), 1) if '"material_sha256"' in line]
+                findings = [
+                    {
+                        "type": detector,
+                        "hashed_secret": hashlib.sha1(finding_digest.encode()).hexdigest(),
+                        "line_number": True if case == "bool-line" else line + (case == "wrong-line"),
+                    }
+                    for line in lines
+                ]
+                result = json.dumps({"results": {name: findings}}).encode()
+                with (
+                    self.subTest(case=case),
+                    patch("scripts.quality.ROOT", root),
+                    patch("scripts.quality.quality_paths", return_value=[name]),
+                    patch("scripts.quality.run"),
+                    patch("scripts.quality.subprocess.check_output", return_value=result),
+                    patch("sys.argv", ["quality.py", "check"]),
+                    patch("sys.stderr", new_callable=io.StringIO),
+                ):
+                    if case == "two-reviews":
+                        quality_main()
+                    else:
+                        with self.assertRaises(SystemExit) as failure:
+                            quality_main()
+                        self.assertEqual(failure.exception.code, 1)
+
 
 class OwnershipTests(unittest.TestCase):
     def test_uncovered_file_and_last_rule(self):

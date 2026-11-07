@@ -86,6 +86,86 @@ def verified_dataset_finding(name: str, entry: dict[str, Any], root: Path = ROOT
     )
 
 
+def unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Reject duplicate keys instead of allowing a later value to hide an earlier field."""
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON key")
+        result[key] = value
+    return result
+
+
+def verified_review_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Recognize recomputed material hashes only on actual candidate review-field lines.
+
+    This checks an inert checksum representation, not human approval or task validity.
+    The narrow exception requires the candidate's existing two-space JSON formatting.
+    """
+    if name != "records/curation/mbpp-4-development.json" or entry.get("type") != "Hex High Entropy String":
+        return False
+    path = root / name
+    if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+        return False
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(1_000_001)
+        if len(raw) > 1_000_000:
+            return False
+        text = raw.decode("utf-8")
+        record = json.loads(text, object_pairs_hook=unique_json_object)
+        if (
+            type(record) is not dict
+            or set(record) != {"version", "public", "evaluator", "reviews"}
+            or type(record["version"]) is not int
+            or record["version"] != 1
+            or type(record["public"]) is not dict
+            or record["public"].get("task_id") != "Mbpp/4"
+            or record["public"].get("split") != "development"
+            or type(record["evaluator"]) is not dict
+            or type(record["reviews"]) is not list
+            or not record["reviews"]
+        ):
+            return False
+        # Same canonical material definition as the data contract, without importing
+        # candidate code, compiling its stored Python, or trusting a declared hash.
+        material = {key: value for key, value in record.items() if key != "reviews"}
+        digest = hashlib.sha256(
+            json.dumps(
+                material, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+            ).encode()
+        ).hexdigest()
+        reviews = record["reviews"]
+        if any(
+            type(review) is not dict
+            or set(review) != {"human", "material_sha256", "specification", "witness", "evidence_url"}
+            or review["material_sha256"] != digest
+            for review in reviews
+        ):
+            return False
+        canonical = json.dumps(record, indent=2, allow_nan=False)
+        if text not in {canonical, canonical + "\n"} or text.count(digest) != len(reviews):
+            return False
+        # Replace only structurally located review fields. Comparing the canonical
+        # serialization gives exact lines without accepting an identical nested key.
+        for review in reviews:
+            review["material_sha256"] = None
+        marked = json.dumps(record, indent=2, allow_nan=False).splitlines()
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, RecursionError):
+        return False
+    lines = canonical.splitlines()
+    permitted_lines = {
+        i for i, (before, after) in enumerate(zip(lines, marked, strict=True), 1) if before != after
+    }
+    line_number = entry.get("line_number")
+    return (
+        entry.get("hashed_secret") == hashlib.sha1(digest.encode()).hexdigest()
+        and type(line_number) is int
+        and line_number in permitted_lines
+        and re.fullmatch(rf'\s*"material_sha256": "{digest}",?\s*', lines[line_number - 1]) is not None
+    )
+
+
 def quality_paths(root: Path = ROOT) -> list[str]:
     """Include unstaged additions without scanning ignored caches or outside links."""
     root = root.resolve()
@@ -255,6 +335,7 @@ def main() -> None:
                 entry["type"] == "Hex High Entropy String" and entry["hashed_secret"] in public_fingerprints
             )
             and not verified_dataset_finding(name, entry, ROOT)
+            and not verified_review_finding(name, entry, ROOT)
         ]
         for name, entries in findings.items()
     }
