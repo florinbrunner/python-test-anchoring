@@ -18274,6 +18274,31 @@
         "task": "_catalog",
         "task_count": 26
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794034448,
+      "command": {
+        "action": "claim",
+        "op": "0098dd94-c85c-4b0a-afe1-9312752ae7fd",
+        "session": "a0b15213-e1f6-4e1c-aca3-0f46434663cd",
+        "task": "T026"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794038048,
+          "progress": "claimed",
+          "session": "a0b15213-e1f6-4e1c-aca3-0f46434663cd",
+          "started_at": 1794034448
+        },
+        "op": "0098dd94-c85c-4b0a-afe1-9312752ae7fd",
+        "state": "leased",
+        "submission": null,
+        "task": "T026"
+      }
     }
   ],
   "intake": {
@@ -19196,6 +19221,24 @@
     }
   },
   "operations": {
+    "0098dd94-c85c-4b0a-afe1-9312752ae7fd": {
+      "fingerprint": "aea42f4bc5389c0eef6fb299078940793c04295284c5f0e3d16c20ac0a062acb",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794038048,
+          "progress": "claimed",
+          "session": "a0b15213-e1f6-4e1c-aca3-0f46434663cd",
+          "started_at": 1794034448
+        },
+        "op": "0098dd94-c85c-4b0a-afe1-9312752ae7fd",
+        "state": "leased",
+        "submission": null,
+        "task": "T026"
+      }
+    },
     "00aee998-fc70-45c9-a421-c50a4f41d77f": {
       "fingerprint": "7931199e5fc91efce462978296ef5c098a1bc923e0a5f967734beaa130a56386",
       "result": {
@@ -26913,19 +26956,25 @@
       "depends_on": [
         "T002"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T026",
       "issue": 74,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794038048,
+        "progress": "claimed",
+        "session": "a0b15213-e1f6-4e1c-aca3-0f46434663cd",
+        "started_at": 1794034448
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "registry-tests"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Make registry tests support reviewed candidate additions"
     }
