@@ -1,0 +1,63 @@
+{
+  "evidence_type": "reviewed fixed engineering image build; no source execution",
+  "started_at": "2026-11-07T03:38:45.617043+00:00",
+  "source_reviewer_session": "6373aec1-de0c-4225-8dbc-dac263e6dd33",
+  "base_image": "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+  "complete": false,
+  "explicit_pull_command": false,
+  "canonical_base_present": false,
+  "prior_cache_observation": "four exact approved base records and two matching hash-locked pip-install records observed read-only",
+  "build_command": [
+    "/usr/local/bin/docker",
+    "--config",
+    "$TEMP_BUILD_DIR/client",
+    "--host",
+    "unix:///Users/florinbrunner/.docker/run/docker.sock",
+    "build",
+    "--pull=false",
+    "--network=none",
+    "--progress=plain",
+    "--iidfile",
+    "$TEMP_BUILD_DIR/image-id",
+    "$TEMP_BUILD_DIR/context"
+  ],
+  "capture": {
+    "returncode": 125,
+    "timed_out": false,
+    "overflow": false,
+    "input_requested": 0,
+    "input_written": 0,
+    "input_complete": true,
+    "input_error": null,
+    "client_reaped": true
+  },
+  "raw_build_output": "DEPRECATED: The legacy builder is deprecated and will be removed in a future release.\n            Install the buildx component to build images with BuildKit:\n            https://docs.docker.com/go/buildx/\n\nunknown flag: --progress\n\nUsage:  docker build [OPTIONS] PATH | URL | -\n\nRun 'docker build --help' for more information\n",
+  "raw_build_output_encoding": "latin-1",
+  "completed_at": "2026-11-07T03:38:45.676812+00:00",
+  "temporary_context_disposition": "owned temporary context/client/IID removed after this receipt; no shared pruning",
+  "output_digest": "sha256:0a0033a83aaf69fddd35047b16a66734164121ebedf2ca91c57fe16fee286518",
+  "reviewed_source_digests": {
+    "src/test_anchoring/execution/docker_probe.py": "sha256:280e306c56f9a56a2c5c7ae0019531c505b3c7322d5d05e5efb047c940819491",
+    "src/test_anchoring/execution/restricted_launcher.py": "sha256:d3dd6994da686688dc7bee2da70eb7a7eb000e3e2d687b019646ce341e37d488",
+    "src/test_anchoring/execution/restricted_image.py": "sha256:e9d6f576afe07fb63100436c4db3b5143a83bae7774b2905475378a0b54cd5e0",
+    "config/sandbox/restricted.Dockerfile": "sha256:5a377fe3dd2eb33644ada50592eb840a25e3f94862dc32dfe78f5b5cdd505bca",
+    "config/sandbox/restricted_entry.py": "sha256:57479383dfc52f621cfdb8f092f21b4e1e844df701abde2bfb2dc8cd6f59d7e1",
+    "tests/execution/test_restricted_launcher.py": "sha256:546bc252636a35b604aab29c467f5142c582453dd2d93421f2d5a1ad52ea567d",
+    "config/sandbox/permitted-suite-decision.json": "sha256:d67d84b7e44aed7a0f2566a9aee6b52d5d6fa08930ddd4f2c3f893200d27bdd5",
+    "docs/operations/sandbox.md": "sha256:a29b508758479efe58d4a49522b673eca9d14cd20a90c33e276f8bf9b6a4c4dc"
+  },
+  "build_input_digests": {
+    "config/sandbox/restricted.Dockerfile": "sha256:5a377fe3dd2eb33644ada50592eb840a25e3f94862dc32dfe78f5b5cdd505bca",
+    "config/sandbox/restricted_entry.py": "sha256:57479383dfc52f621cfdb8f092f21b4e1e844df701abde2bfb2dc8cd6f59d7e1",
+    "config/sandbox/probe.py": "sha256:e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+    "requirements/sandbox.txt": "sha256:8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+    "src/test_anchoring/execution/__init__.py": "sha256:673bf0b3b5b5b4e16d3ee4e0e69a0e5e8db50690fee93ebcbd1c727d12228e32",
+    "src/test_anchoring/execution/contract.py": "sha256:2ab595d13ec6f5a9f045735d9b76805419ae21b1fd40e85e3210338f018a3623",
+    "src/test_anchoring/execution/preparation.py": "sha256:fc30f4d7a8be3082f191521f7e25168d0175878e3d0ca65d35a6fbe68b5ad72a",
+    "src/test_anchoring/execution/framing.py": "sha256:ef038d3d86c192cfd1648034b135a57be51adc25d3d4a111271298edfd83228d",
+    "src/test_anchoring/execution/permitted.py": "sha256:21fa8f5f04c46a4b1d0ec9b6d00f5508369a309b5f800cf30f6443bc79482331",
+    "src/test_anchoring/execution/restricted_report.py": "sha256:7044c94d8c010cccce04152eea1b8d055b327ccdfe32720eaf2f147e244db7ad",
+    "src/test_anchoring/execution/restricted_runtime.py": "sha256:8a9e707796ff22eaa4711b4057df5433923c195241a8b798f2c1d08f2670ebf7"
+  },
+  "build_command_path_notation": "$TEMP_BUILD_DIR names the disposed owned temporary build directory; only ephemeral path prefixes normalized, flags/argument order and raw output unchanged"
+}

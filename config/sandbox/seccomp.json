@@ -1,0 +1,27 @@
+{
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "defaultErrnoRet": 1,
+  "architectures": ["SCMP_ARCH_AARCH64"],
+  "syscalls": [
+    {
+      "names": [
+        "brk", "chdir", "clock_gettime", "clock_getres", "clock_nanosleep", "close",
+        "close_range", "dup", "dup3", "epoll_create1", "epoll_ctl", "epoll_pwait",
+        "eventfd2", "execve", "exit", "exit_group", "faccessat", "faccessat2",
+        "fchmod", "fchmodat", "fcntl", "fdatasync", "fstat", "fstatfs", "fsync",
+        "ftruncate", "futex", "getcwd", "getdents64", "getegid", "geteuid",
+        "getgid", "getpid", "getppid", "getrandom", "getresgid", "getresuid",
+        "getrlimit", "getrusage", "gettid", "gettimeofday", "getuid", "ioctl",
+        "lseek", "madvise", "mkdirat", "mmap", "mprotect", "mremap", "munmap",
+        "nanosleep", "newfstatat", "openat", "pipe2", "poll", "ppoll",
+        "pread64", "prlimit64", "pselect6", "read", "readlinkat", "readv",
+        "renameat", "renameat2", "rseq", "rt_sigaction", "rt_sigpending",
+        "rt_sigprocmask", "rt_sigreturn", "rt_sigsuspend", "sched_getaffinity",
+        "sched_yield", "set_robust_list", "set_tid_address", "sigaltstack",
+        "statfs", "statx", "sysinfo", "times", "umask", "uname", "unlinkat",
+        "utimensat", "wait4", "waitid", "write", "writev"
+      ],
+      "action": "SCMP_ACT_ALLOW"
+    }
+  ]
+}

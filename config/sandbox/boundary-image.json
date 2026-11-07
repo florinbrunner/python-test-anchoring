@@ -1,0 +1,12 @@
+{
+  "image_id": "sha256:01d1e228f31b21cc0bb60f6a66b9056106fae17378ec8e2c39a8e14f2126ec20",
+  "base_image": "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+  "architecture": "arm64",
+  "purpose": "Reviewed fixed containment fixtures only; no generated source or model scoring",
+  "inputs_sha256": {
+    "config/sandbox/boundary.Dockerfile": "282c715f2fa3f98a2632b4b66b8d5f76c21ddba04d5c6a590a404540c6092a4b",
+    "config/sandbox/boundary_runner.py": "d7436635056909a90fe19326ea9630ba1e52e78597aa840bb44ef062655b1253",
+    "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+    "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d"
+  }
+}

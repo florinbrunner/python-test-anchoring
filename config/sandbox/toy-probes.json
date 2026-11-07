@@ -1,0 +1,174 @@
+{
+  "probe": {
+    "execution_enabled": false,
+    "evidence_type": "trusted boundary probe",
+    "boundary_verified": true,
+    "cleanup_confirmed": true,
+    "image_id": "sha256:7947f1fde6c3cfab2a7acf3281dc65077a63f556688e8986f72b986ca2c91db9",
+    "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+    "server_engine": "29.9.2",
+    "server_platform": "Docker Desktop 4.98.0 (245422)",
+    "build_inputs_sha256": {
+      "config/sandbox/Dockerfile": "ae4afa8d85f0b3cd1d7e75b8d6aace93ec6fc8b45f3380e1226fa008f52cb8e3",
+      "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+      "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+      "config/sandbox/toy_runner.py": "8ba0a9cfe58fbec234a3c9b36c1262d7fa7e94a7182e8cb4d2ab5001fd17f40a",
+      "config/sandbox/toy_suite.py.txt": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+      "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3"
+    },
+    "container_id": "9edda021c8c3081f3c7ba6696cc441e49756ba6890d8b20fa35f7008483385bd",
+    "elapsed_seconds": 0.084,
+    "capture": {
+      "returncode": 0,
+      "timed_out": false,
+      "overflow": false
+    },
+    "probe": {
+      "active_nonloopback_interfaces": [],
+      "cap_effective": "0000000000000000",
+      "dev_writable": false,
+      "environment": {
+        "LANG": "C.UTF-8",
+        "PATH": "/usr/local/bin:/usr/bin:/bin",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "fresh_tmp": true,
+      "gid": 65532,
+      "host_paths_absent": true,
+      "interfaces": [
+        "bonding_masters",
+        "erspan0",
+        "gre0",
+        "gretap0",
+        "ip6_vti0",
+        "ip6gre0",
+        "ip6tnl0",
+        "ip_vti0",
+        "lo",
+        "sit0",
+        "tunl0"
+      ],
+      "ipv4_routes": [],
+      "kind": "trusted_boundary_probe_v1",
+      "limits": {
+        "cpu.max": "100000 100000",
+        "memory.max": "268435456",
+        "memory.swap.max": "0",
+        "pids.max": "32"
+      },
+      "mounts": {
+        "/": {
+          "filesystem": "overlay",
+          "options": "ro,relatime"
+        },
+        "/dev": {
+          "filesystem": "tmpfs",
+          "options": "rw,nosuid"
+        },
+        "/sys/fs/cgroup": {
+          "filesystem": "cgroup2",
+          "options": "ro,nosuid,nodev,noexec,relatime"
+        },
+        "/tmp": {
+          "filesystem": "tmpfs",
+          "options": "rw,nosuid,nodev,noexec,relatime"
+        }
+      },
+      "no_new_privileges": "1",
+      "python": "3.12.16",
+      "root_write_denied": true,
+      "seccomp": "2",
+      "socket_denied": true,
+      "tmp_bytes": 16777216,
+      "tmp_roundtrip": true,
+      "uid": 65532
+    }
+  },
+  "bug-probe": {
+    "execution_enabled": false,
+    "evidence_type": "trusted boundary probe",
+    "boundary_verified": true,
+    "cleanup_confirmed": true,
+    "image_id": "sha256:52e237f166dd97ac6103f03e17ed4844038bcac534eadb307765b580791b1bd9",
+    "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+    "server_engine": "29.9.2",
+    "server_platform": "Docker Desktop 4.98.0 (245422)",
+    "build_inputs_sha256": {
+      "config/sandbox/Dockerfile": "ae4afa8d85f0b3cd1d7e75b8d6aace93ec6fc8b45f3380e1226fa008f52cb8e3",
+      "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+      "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+      "config/sandbox/toy_runner.py": "8ba0a9cfe58fbec234a3c9b36c1262d7fa7e94a7182e8cb4d2ab5001fd17f40a",
+      "config/sandbox/toy_suite.py.txt": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+      "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072"
+    },
+    "container_id": "4a746fa6fb9b00f497e3307cb967f42290b1b6601adadebc0aee7f89367aa3d5",
+    "elapsed_seconds": 0.076,
+    "capture": {
+      "returncode": 0,
+      "timed_out": false,
+      "overflow": false
+    },
+    "probe": {
+      "active_nonloopback_interfaces": [],
+      "cap_effective": "0000000000000000",
+      "dev_writable": false,
+      "environment": {
+        "LANG": "C.UTF-8",
+        "PATH": "/usr/local/bin:/usr/bin:/bin",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "fresh_tmp": true,
+      "gid": 65532,
+      "host_paths_absent": true,
+      "interfaces": [
+        "bonding_masters",
+        "erspan0",
+        "gre0",
+        "gretap0",
+        "ip6_vti0",
+        "ip6gre0",
+        "ip6tnl0",
+        "ip_vti0",
+        "lo",
+        "sit0",
+        "tunl0"
+      ],
+      "ipv4_routes": [],
+      "kind": "trusted_boundary_probe_v1",
+      "limits": {
+        "cpu.max": "100000 100000",
+        "memory.max": "268435456",
+        "memory.swap.max": "0",
+        "pids.max": "32"
+      },
+      "mounts": {
+        "/": {
+          "filesystem": "overlay",
+          "options": "ro,relatime"
+        },
+        "/dev": {
+          "filesystem": "tmpfs",
+          "options": "rw,nosuid"
+        },
+        "/sys/fs/cgroup": {
+          "filesystem": "cgroup2",
+          "options": "ro,nosuid,nodev,noexec,relatime"
+        },
+        "/tmp": {
+          "filesystem": "tmpfs",
+          "options": "rw,nosuid,nodev,noexec,relatime"
+        }
+      },
+      "no_new_privileges": "1",
+      "python": "3.12.16",
+      "root_write_denied": true,
+      "seccomp": "2",
+      "socket_denied": true,
+      "tmp_bytes": 16777216,
+      "tmp_roundtrip": true,
+      "uid": 65532
+    }
+  }
+}
