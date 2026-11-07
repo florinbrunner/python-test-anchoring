@@ -17413,6 +17413,60 @@
         "op": "3bc304f1-0686-4ff9-aa15-8d322ce1ed1f",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794034170,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 4,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "f19d6f9a2395fdf0f87537528436ac70a509dc4b32ed89557cbae5f2f408ceab",
+              "id": "issue:4",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/4"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/4",
+          "version": "c2678421723cab4cd623abcda3fced1885f21a99582c214511921a410aee500d"
+        },
+        "issue": 4,
+        "note": "T004 closure reconciles merged PR70 and authoritative done state under explicit no-go acceptance. Gateway authentication remains pending in Owner Inbox29; completion does not authorize T006 or GPU execution. Lead continues independent T025 work.",
+        "op": "2e50e09d-d9c0-4501-86f5-ca85db04ee63",
+        "session": "ebc6e886-f0a7-4a30-83e3-b53cbc0914b2",
+        "task": "_intake",
+        "version": "c2678421723cab4cd623abcda3fced1885f21a99582c214511921a410aee500d"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794034170,
+            "disposition": "handled",
+            "issue": 4,
+            "note": "T004 closure reconciles merged PR70 and authoritative done state under explicit no-go acceptance. Gateway authentication remains pending in Owner Inbox29; completion does not authorize T006 or GPU execution. Lead continues independent T025 work.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "f19d6f9a2395fdf0f87537528436ac70a509dc4b32ed89557cbae5f2f408ceab",
+                "id": "issue:4",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/4"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/4",
+            "version": "c2678421723cab4cd623abcda3fced1885f21a99582c214511921a410aee500d"
+          }
+        },
+        "op": "2e50e09d-d9c0-4501-86f5-ca85db04ee63",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -18076,28 +18130,23 @@
     },
     "4": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794035059,
-        "session": "ebc6e886-f0a7-4a30-83e3-b53cbc0914b2",
-        "version": "c2678421723cab4cd623abcda3fced1885f21a99582c214511921a410aee500d"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794005516,
+        "at": 1794034170,
         "disposition": "handled",
         "issue": 4,
-        "note": "Managed title/acceptance view updated to the reviewed catalog in PR #44/T024; no owner comments present, task scope/settings unchanged. Prior deadline and onboarding decisions reflected where applicable.",
+        "note": "T004 closure reconciles merged PR70 and authoritative done state under explicit no-go acceptance. Gateway authentication remains pending in Owner Inbox29; completion does not authorize T006 or GPU execution. Lead continues independent T025 work.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "c012cd564aaae055ee46f8e5bf50d11ba31ee96e6b4f0c6bdc68d898e03257fb",
+            "hash": "f19d6f9a2395fdf0f87537528436ac70a509dc4b32ed89557cbae5f2f408ceab",
             "id": "issue:4",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/4"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/4",
-        "version": "252a50eb4658458c4e9618afd09339b24e0a92494b58b0a55768a5ac2575c80e"
+        "version": "c2678421723cab4cd623abcda3fced1885f21a99582c214511921a410aee500d"
       }
     },
     "40": {
@@ -19629,6 +19678,35 @@
           }
         },
         "op": "2e0f3263-9b3e-4fb2-9db6-941811e67bc0",
+        "task": "_intake"
+      }
+    },
+    "2e50e09d-d9c0-4501-86f5-ca85db04ee63": {
+      "fingerprint": "95f54b6398f37dc644d3e6cc3d0721e4aea0916ca4e416e720c7f7910578111a",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794034170,
+            "disposition": "handled",
+            "issue": 4,
+            "note": "T004 closure reconciles merged PR70 and authoritative done state under explicit no-go acceptance. Gateway authentication remains pending in Owner Inbox29; completion does not authorize T006 or GPU execution. Lead continues independent T025 work.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "f19d6f9a2395fdf0f87537528436ac70a509dc4b32ed89557cbae5f2f408ceab",
+                "id": "issue:4",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/4"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/4",
+            "version": "c2678421723cab4cd623abcda3fced1885f21a99582c214511921a410aee500d"
+          }
+        },
+        "op": "2e50e09d-d9c0-4501-86f5-ca85db04ee63",
         "task": "_intake"
       }
     },
