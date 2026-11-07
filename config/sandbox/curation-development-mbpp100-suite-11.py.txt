@@ -1,0 +1,61 @@
+from implementation import next_smallest_palindrome
+
+def test_control_000():
+    value = 0
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 1
+
+def test_control_001():
+    value = 9
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 11
+
+def test_control_002():
+    value = 10
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 11
+
+def test_control_003():
+    value = 99
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 101
+
+def test_control_004():
+    value = 120
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 121
+
+def test_control_005():
+    value = 1221
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 1331
+
+def test_control_006():
+    value = 1991
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 2002
+
+def test_control_007():
+    value = 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+
+def test_control_008():
+    value = 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+
+def test_control_009():
+    value = 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 1000000000000000000000000000000000000000000000000110000000000000000000000000000000000000000000000001

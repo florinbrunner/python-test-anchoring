@@ -1,0 +1,6518 @@
+{
+  "version": 1,
+  "evidence_type": "fixed reference validation preparation; no execution evidence",
+  "task": "T032",
+  "candidate_commit": "git:da6188a610b828f838720f867c83dc12f20ad540",
+  "research_approval": false,
+  "build_authorized": false,
+  "execution_authorized": false,
+  "source_sha256": {
+    "mbpp-555-reference-review.json": "sha256:200d7b4e8d189f2f77229fecd6bf4ab61808ada72209c54bf2ba68197af7fdcd",
+    "mbpp-555-upstream.json": "sha256:ba9ae9c010d50e59e7343307a3806ee1ba4225abdb412c4bc44cccf84e46eee2",
+    "mbpp-77-reference-review.json": "sha256:d7f86029d22956e66b1bf43ee2acbe9e5ee1e3c02affa3a384c1b1c119a28bea",
+    "mbpp-77-upstream.json": "sha256:5d75fc627845562db9476a34c26d2f7cd188ac9813bdee411426aee7e1bece1c",
+    "mbpp-100-reference-review.json": "sha256:9616faaecde66796a637b9308ea9b17c9dfb3385f24409f490bfacccfaf57365",
+    "mbpp-100-upstream.json": "sha256:b7ebed546ab06d00bcf60eb52f66fa9595084cefd6a5ddab7434941c3bb543ce",
+    "mbpp-567-reference-review.json": "sha256:bc37b8406985a599937821f11e5ee3b2d0500ee95ef4989a4aa8bbae48a039f4",
+    "mbpp-567-upstream.json": "sha256:5277cb933b9ebca2d3893a8dd9e13d14431acaf5af7deb8298d2260cb796e263"
+  },
+  "driver_sha256": "sha256:1b00df1ae038eaff8dac8ae3a9985f2e47d830f394213c920c42e5bdd5945cb3",
+  "current_registry_sha256": "sha256:917fca84719091cdfbdb54c3e953f92b5b16ad77a4b7d0adaa9844ddaaf10d36",
+  "proposed_registry_sha256": "sha256:a6c81f6d1e338f080ceaa17ad7b9f5ceffaa927fc2fde27d69e20a5f5125989e",
+  "command": [
+    "python3",
+    "-m",
+    "scripts.curation.prepare_development_references",
+    "--plan"
+  ],
+  "original_input_count": 438,
+  "proposed_domain_input_count": 434,
+  "upstream_only_input_count": 4,
+  "separate_control_count": 27,
+  "request_count": 49,
+  "max_cases_per_request": 10,
+  "schedule": [
+    {
+      "request_index": 0,
+      "task_id": "Mbpp/555",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "base",
+          "source_index": 0,
+          "position": 0,
+          "classification": "proposed_domain",
+          "args": [
+            3
+          ],
+          "expected": 30
+        },
+        {
+          "source": "base",
+          "source_index": 1,
+          "position": 1,
+          "classification": "proposed_domain",
+          "args": [
+            5
+          ],
+          "expected": 210
+        },
+        {
+          "source": "base",
+          "source_index": 2,
+          "position": 2,
+          "classification": "proposed_domain",
+          "args": [
+            2
+          ],
+          "expected": 6
+        },
+        {
+          "source": "plus",
+          "source_index": 0,
+          "position": 3,
+          "classification": "proposed_domain",
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "source": "plus",
+          "source_index": 1,
+          "position": 4,
+          "classification": "proposed_domain",
+          "args": [
+            10
+          ],
+          "expected": 2970
+        },
+        {
+          "source": "plus",
+          "source_index": 2,
+          "position": 5,
+          "classification": "proposed_domain",
+          "args": [
+            100
+          ],
+          "expected": 25497450
+        },
+        {
+          "source": "plus",
+          "source_index": 3,
+          "position": 6,
+          "classification": "proposed_domain",
+          "args": [
+            101
+          ],
+          "expected": 26527650
+        },
+        {
+          "source": "plus",
+          "source_index": 4,
+          "position": 7,
+          "classification": "proposed_domain",
+          "args": [
+            99
+          ],
+          "expected": 24497550
+        },
+        {
+          "source": "plus",
+          "source_index": 5,
+          "position": 8,
+          "classification": "proposed_domain",
+          "args": [
+            1
+          ],
+          "expected": 0
+        },
+        {
+          "source": "plus",
+          "source_index": 6,
+          "position": 9,
+          "classification": "proposed_domain",
+          "args": [
+            102
+          ],
+          "expected": 27588756
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp555-suite-00.py.txt",
+      "suite_sha256": "sha256:4e4b874d0f2678974c7a8e5341c8467ab39527b39350b3b9326b280745dfc197",
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 1,
+      "task_id": "Mbpp/555",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 7,
+          "position": 10,
+          "classification": "proposed_domain",
+          "args": [
+            8
+          ],
+          "expected": 1260
+        },
+        {
+          "source": "plus",
+          "source_index": 8,
+          "position": 11,
+          "classification": "proposed_domain",
+          "args": [
+            2
+          ],
+          "expected": 6
+        },
+        {
+          "source": "plus",
+          "source_index": 9,
+          "position": 12,
+          "classification": "proposed_domain",
+          "args": [
+            3
+          ],
+          "expected": 30
+        },
+        {
+          "source": "plus",
+          "source_index": 10,
+          "position": 13,
+          "classification": "proposed_domain",
+          "args": [
+            4
+          ],
+          "expected": 90
+        },
+        {
+          "source": "plus",
+          "source_index": 11,
+          "position": 14,
+          "classification": "upstream_only",
+          "args": [
+            true
+          ],
+          "expected": 0
+        },
+        {
+          "source": "plus",
+          "source_index": 12,
+          "position": 15,
+          "classification": "upstream_only",
+          "args": [
+            false
+          ],
+          "expected": 0
+        },
+        {
+          "source": "plus",
+          "source_index": 13,
+          "position": 16,
+          "classification": "proposed_domain",
+          "args": [
+            11
+          ],
+          "expected": 4290
+        },
+        {
+          "source": "plus",
+          "source_index": 14,
+          "position": 17,
+          "classification": "proposed_domain",
+          "args": [
+            9
+          ],
+          "expected": 1980
+        },
+        {
+          "source": "plus",
+          "source_index": 15,
+          "position": 18,
+          "classification": "proposed_domain",
+          "args": [
+            5
+          ],
+          "expected": 210
+        },
+        {
+          "source": "plus",
+          "source_index": 16,
+          "position": 19,
+          "classification": "proposed_domain",
+          "args": [
+            42
+          ],
+          "expected": 814506
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp555-suite-01.py.txt",
+      "suite_sha256": "sha256:0e4e47aeb1c06a2cf4b8a1a3bd412f6631cf0d196960c517da2c8681dacb6d58",
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 2,
+      "task_id": "Mbpp/555",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 17,
+          "position": 20,
+          "classification": "proposed_domain",
+          "args": [
+            7
+          ],
+          "expected": 756
+        },
+        {
+          "source": "plus",
+          "source_index": 18,
+          "position": 21,
+          "classification": "proposed_domain",
+          "args": [
+            43
+          ],
+          "expected": 893970
+        },
+        {
+          "source": "plus",
+          "source_index": 19,
+          "position": 22,
+          "classification": "proposed_domain",
+          "args": [
+            103
+          ],
+          "expected": 28681380
+        },
+        {
+          "source": "plus",
+          "source_index": 20,
+          "position": 23,
+          "classification": "proposed_domain",
+          "args": [
+            51
+          ],
+          "expected": 1756950
+        },
+        {
+          "source": "plus",
+          "source_index": 21,
+          "position": 24,
+          "classification": "proposed_domain",
+          "args": [
+            6
+          ],
+          "expected": 420
+        },
+        {
+          "source": "plus",
+          "source_index": 22,
+          "position": 25,
+          "classification": "proposed_domain",
+          "args": [
+            81
+          ],
+          "expected": 11025720
+        },
+        {
+          "source": "plus",
+          "source_index": 23,
+          "position": 26,
+          "classification": "proposed_domain",
+          "args": [
+            82
+          ],
+          "expected": 11577006
+        },
+        {
+          "source": "plus",
+          "source_index": 24,
+          "position": 27,
+          "classification": "proposed_domain",
+          "args": [
+            50
+          ],
+          "expected": 1624350
+        },
+        {
+          "source": "plus",
+          "source_index": 25,
+          "position": 28,
+          "classification": "proposed_domain",
+          "args": [
+            52
+          ],
+          "expected": 1897506
+        },
+        {
+          "source": "plus",
+          "source_index": 26,
+          "position": 29,
+          "classification": "proposed_domain",
+          "args": [
+            98
+          ],
+          "expected": 23527350
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp555-suite-02.py.txt",
+      "suite_sha256": "sha256:0aefdc675c55002a20dae921a77a4ab8c08b8e8ed208b1e2ace7849a0c21aae6",
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 3,
+      "task_id": "Mbpp/555",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 27,
+          "position": 30,
+          "classification": "proposed_domain",
+          "args": [
+            12
+          ],
+          "expected": 6006
+        },
+        {
+          "source": "plus",
+          "source_index": 28,
+          "position": 31,
+          "classification": "proposed_domain",
+          "args": [
+            49
+          ],
+          "expected": 1499400
+        },
+        {
+          "source": "plus",
+          "source_index": 29,
+          "position": 32,
+          "classification": "proposed_domain",
+          "args": [
+            97
+          ],
+          "expected": 22586256
+        },
+        {
+          "source": "plus",
+          "source_index": 30,
+          "position": 33,
+          "classification": "proposed_domain",
+          "args": [
+            37
+          ],
+          "expected": 493506
+        },
+        {
+          "source": "plus",
+          "source_index": 31,
+          "position": 34,
+          "classification": "proposed_domain",
+          "args": [
+            41
+          ],
+          "expected": 740460
+        },
+        {
+          "source": "plus",
+          "source_index": 32,
+          "position": 35,
+          "classification": "proposed_domain",
+          "args": [
+            22
+          ],
+          "expected": 63756
+        },
+        {
+          "source": "plus",
+          "source_index": 33,
+          "position": 36,
+          "classification": "proposed_domain",
+          "args": [
+            26
+          ],
+          "expected": 122850
+        },
+        {
+          "source": "plus",
+          "source_index": 34,
+          "position": 37,
+          "classification": "proposed_domain",
+          "args": [
+            80
+          ],
+          "expected": 10494360
+        },
+        {
+          "source": "plus",
+          "source_index": 35,
+          "position": 38,
+          "classification": "proposed_domain",
+          "args": [
+            40
+          ],
+          "expected": 671580
+        },
+        {
+          "source": "plus",
+          "source_index": 36,
+          "position": 39,
+          "classification": "proposed_domain",
+          "args": [
+            44
+          ],
+          "expected": 979110
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp555-suite-03.py.txt",
+      "suite_sha256": "sha256:4fd56f549d39824d8313d509a4a3d62d790edf384b5fdc3f68ea393a4fcc366e",
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 4,
+      "task_id": "Mbpp/555",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 37,
+          "position": 40,
+          "classification": "proposed_domain",
+          "args": [
+            13
+          ],
+          "expected": 8190
+        },
+        {
+          "source": "plus",
+          "source_index": 38,
+          "position": 41,
+          "classification": "proposed_domain",
+          "args": [
+            21
+          ],
+          "expected": 53130
+        },
+        {
+          "source": "plus",
+          "source_index": 39,
+          "position": 42,
+          "classification": "proposed_domain",
+          "args": [
+            46
+          ],
+          "expected": 1167480
+        },
+        {
+          "source": "plus",
+          "source_index": 40,
+          "position": 43,
+          "classification": "proposed_domain",
+          "args": [
+            20
+          ],
+          "expected": 43890
+        },
+        {
+          "source": "plus",
+          "source_index": 41,
+          "position": 44,
+          "classification": "proposed_domain",
+          "args": [
+            96
+          ],
+          "expected": 21673680
+        },
+        {
+          "source": "plus",
+          "source_index": 42,
+          "position": 45,
+          "classification": "proposed_domain",
+          "args": [
+            48
+          ],
+          "expected": 1381800
+        },
+        {
+          "source": "plus",
+          "source_index": 43,
+          "position": 46,
+          "classification": "proposed_domain",
+          "args": [
+            45
+          ],
+          "expected": 1070190
+        },
+        {
+          "source": "plus",
+          "source_index": 44,
+          "position": 47,
+          "classification": "proposed_domain",
+          "args": [
+            47
+          ],
+          "expected": 1271256
+        },
+        {
+          "source": "plus",
+          "source_index": 45,
+          "position": 48,
+          "classification": "proposed_domain",
+          "args": [
+            53
+          ],
+          "expected": 2046330
+        },
+        {
+          "source": "plus",
+          "source_index": 46,
+          "position": 49,
+          "classification": "proposed_domain",
+          "args": [
+            38
+          ],
+          "expected": 548340
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp555-suite-04.py.txt",
+      "suite_sha256": "sha256:86500d5cf675a1334154db4b1d480e121db8151f95153b12a27358c78a8499a3",
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 5,
+      "task_id": "Mbpp/555",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 47,
+          "position": 50,
+          "classification": "proposed_domain",
+          "args": [
+            79
+          ],
+          "expected": 9982440
+        },
+        {
+          "source": "plus",
+          "source_index": 48,
+          "position": 51,
+          "classification": "proposed_domain",
+          "args": [
+            23
+          ],
+          "expected": 75900
+        },
+        {
+          "source": "plus",
+          "source_index": 49,
+          "position": 52,
+          "classification": "proposed_domain",
+          "args": [
+            25
+          ],
+          "expected": 105300
+        },
+        {
+          "source": "plus",
+          "source_index": 50,
+          "position": 53,
+          "classification": "proposed_domain",
+          "args": [
+            104
+          ],
+          "expected": 29806140
+        },
+        {
+          "source": "plus",
+          "source_index": 51,
+          "position": 54,
+          "classification": "proposed_domain",
+          "args": [
+            19
+          ],
+          "expected": 35910
+        },
+        {
+          "source": "plus",
+          "source_index": 52,
+          "position": 55,
+          "classification": "proposed_domain",
+          "args": [
+            24
+          ],
+          "expected": 89700
+        },
+        {
+          "source": "plus",
+          "source_index": 53,
+          "position": 56,
+          "classification": "proposed_domain",
+          "args": [
+            95
+          ],
+          "expected": 20789040
+        },
+        {
+          "source": "plus",
+          "source_index": 54,
+          "position": 57,
+          "classification": "proposed_domain",
+          "args": [
+            91
+          ],
+          "expected": 17518410
+        },
+        {
+          "source": "plus",
+          "source_index": 55,
+          "position": 58,
+          "classification": "proposed_domain",
+          "args": [
+            78
+          ],
+          "expected": 9489480
+        },
+        {
+          "source": "plus",
+          "source_index": 56,
+          "position": 59,
+          "classification": "proposed_domain",
+          "args": [
+            14
+          ],
+          "expected": 10920
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp555-suite-05.py.txt",
+      "suite_sha256": "sha256:dc033248619baf669a4a345dd9e7922037d2d76d3d647b96b02c3ea0695fbdc3",
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 6,
+      "task_id": "Mbpp/555",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 57,
+          "position": 60,
+          "classification": "proposed_domain",
+          "args": [
+            36
+          ],
+          "expected": 442890
+        },
+        {
+          "source": "plus",
+          "source_index": 58,
+          "position": 61,
+          "classification": "proposed_domain",
+          "args": [
+            94
+          ],
+          "expected": 19931760
+        },
+        {
+          "source": "plus",
+          "source_index": 59,
+          "position": 62,
+          "classification": "proposed_domain",
+          "args": [
+            39
+          ],
+          "expected": 607620
+        },
+        {
+          "source": "plus",
+          "source_index": 60,
+          "position": 63,
+          "classification": "proposed_domain",
+          "args": [
+            63
+          ],
+          "expected": 4062240
+        },
+        {
+          "source": "plus",
+          "source_index": 61,
+          "position": 64,
+          "classification": "proposed_domain",
+          "args": [
+            93
+          ],
+          "expected": 19101270
+        },
+        {
+          "source": "plus",
+          "source_index": 62,
+          "position": 65,
+          "classification": "proposed_domain",
+          "args": [
+            30
+          ],
+          "expected": 215760
+        },
+        {
+          "source": "plus",
+          "source_index": 63,
+          "position": 66,
+          "classification": "proposed_domain",
+          "args": [
+            62
+          ],
+          "expected": 3812256
+        },
+        {
+          "source": "plus",
+          "source_index": 64,
+          "position": 67,
+          "classification": "proposed_domain",
+          "args": [
+            29
+          ],
+          "expected": 188790
+        },
+        {
+          "source": "plus",
+          "source_index": 65,
+          "position": 68,
+          "classification": "proposed_domain",
+          "args": [
+            77
+          ],
+          "expected": 9015006
+        },
+        {
+          "source": "plus",
+          "source_index": 66,
+          "position": 69,
+          "classification": "proposed_domain",
+          "args": [
+            35
+          ],
+          "expected": 396270
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp555-suite-06.py.txt",
+      "suite_sha256": "sha256:a4d280488322e3940a58ee966e94a8c6b8ed404e4fb375ea5a56454a22bbd746",
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 7,
+      "task_id": "Mbpp/555",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 67,
+          "position": 70,
+          "classification": "proposed_domain",
+          "args": [
+            90
+          ],
+          "expected": 16764930
+        },
+        {
+          "source": "plus",
+          "source_index": 68,
+          "position": 71,
+          "classification": "proposed_domain",
+          "args": [
+            92
+          ],
+          "expected": 18297006
+        },
+        {
+          "source": "plus",
+          "source_index": 69,
+          "position": 72,
+          "classification": "proposed_domain",
+          "args": [
+            28
+          ],
+          "expected": 164430
+        },
+        {
+          "source": "plus",
+          "source_index": 70,
+          "position": 73,
+          "classification": "proposed_domain",
+          "args": [
+            83
+          ],
+          "expected": 12148710
+        },
+        {
+          "source": "plus",
+          "source_index": 71,
+          "position": 74,
+          "classification": "proposed_domain",
+          "args": [
+            89
+          ],
+          "expected": 16036020
+        },
+        {
+          "source": "plus",
+          "source_index": 72,
+          "position": 75,
+          "classification": "proposed_domain",
+          "args": [
+            57
+          ],
+          "expected": 2730756
+        },
+        {
+          "source": "plus",
+          "source_index": 73,
+          "position": 76,
+          "classification": "proposed_domain",
+          "args": [
+            18
+          ],
+          "expected": 29070
+        },
+        {
+          "source": "plus",
+          "source_index": 74,
+          "position": 77,
+          "classification": "proposed_domain",
+          "args": [
+            105
+          ],
+          "expected": 30963660
+        },
+        {
+          "source": "plus",
+          "source_index": 75,
+          "position": 78,
+          "classification": "proposed_domain",
+          "args": [
+            61
+          ],
+          "expected": 3573990
+        },
+        {
+          "source": "plus",
+          "source_index": 76,
+          "position": 79,
+          "classification": "proposed_domain",
+          "args": [
+            16
+          ],
+          "expected": 18360
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp555-suite-07.py.txt",
+      "suite_sha256": "sha256:aa8858329e01fe3b5c8700e7b63ab56c1da032418c6dd36c38141b3afe48f995",
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 8,
+      "task_id": "Mbpp/555",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 77,
+          "position": 80,
+          "classification": "proposed_domain",
+          "args": [
+            15
+          ],
+          "expected": 14280
+        },
+        {
+          "source": "plus",
+          "source_index": 78,
+          "position": 81,
+          "classification": "proposed_domain",
+          "args": [
+            58
+          ],
+          "expected": 2925810
+        },
+        {
+          "source": "plus",
+          "source_index": 79,
+          "position": 82,
+          "classification": "proposed_domain",
+          "args": [
+            27
+          ],
+          "expected": 142506
+        },
+        {
+          "source": "plus",
+          "source_index": 80,
+          "position": 83,
+          "classification": "proposed_domain",
+          "args": [
+            72
+          ],
+          "expected": 6903756
+        },
+        {
+          "source": "plus",
+          "source_index": 81,
+          "position": 84,
+          "classification": "proposed_domain",
+          "args": [
+            56
+          ],
+          "expected": 2545620
+        },
+        {
+          "source": "plus",
+          "source_index": 82,
+          "position": 85,
+          "classification": "proposed_domain",
+          "args": [
+            85
+          ],
+          "expected": 13355370
+        },
+        {
+          "source": "plus",
+          "source_index": 83,
+          "position": 86,
+          "classification": "proposed_domain",
+          "args": [
+            33
+          ],
+          "expected": 314160
+        },
+        {
+          "source": "plus",
+          "source_index": 84,
+          "position": 87,
+          "classification": "proposed_domain",
+          "args": [
+            76
+          ],
+          "expected": 8558550
+        },
+        {
+          "source": "plus",
+          "source_index": 85,
+          "position": 88,
+          "classification": "proposed_domain",
+          "args": [
+            73
+          ],
+          "expected": 7292700
+        },
+        {
+          "source": "plus",
+          "source_index": 86,
+          "position": 89,
+          "classification": "proposed_domain",
+          "args": [
+            75
+          ],
+          "expected": 8119650
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp555-suite-08.py.txt",
+      "suite_sha256": "sha256:cceb83205da06e2e37babbc316f72e3bd56147d8962a6475ad811849669468ae",
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 9,
+      "task_id": "Mbpp/555",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 87,
+          "position": 90,
+          "classification": "proposed_domain",
+          "args": [
+            59
+          ],
+          "expected": 3131130
+        },
+        {
+          "source": "plus",
+          "source_index": 88,
+          "position": 91,
+          "classification": "proposed_domain",
+          "args": [
+            60
+          ],
+          "expected": 3347070
+        },
+        {
+          "source": "plus",
+          "source_index": 89,
+          "position": 92,
+          "classification": "proposed_domain",
+          "args": [
+            17
+          ],
+          "expected": 23256
+        },
+        {
+          "source": "plus",
+          "source_index": 90,
+          "position": 93,
+          "classification": "proposed_domain",
+          "args": [
+            84
+          ],
+          "expected": 12741330
+        },
+        {
+          "source": "plus",
+          "source_index": 91,
+          "position": 94,
+          "classification": "proposed_domain",
+          "args": [
+            55
+          ],
+          "expected": 2370060
+        },
+        {
+          "source": "plus",
+          "source_index": 92,
+          "position": 95,
+          "classification": "proposed_domain",
+          "args": [
+            31
+          ],
+          "expected": 245520
+        },
+        {
+          "source": "plus",
+          "source_index": 93,
+          "position": 96,
+          "classification": "proposed_domain",
+          "args": [
+            74
+          ],
+          "expected": 7697850
+        },
+        {
+          "source": "plus",
+          "source_index": 94,
+          "position": 97,
+          "classification": "proposed_domain",
+          "args": [
+            32
+          ],
+          "expected": 278256
+        },
+        {
+          "source": "plus",
+          "source_index": 95,
+          "position": 98,
+          "classification": "proposed_domain",
+          "args": [
+            88
+          ],
+          "expected": 15331140
+        },
+        {
+          "source": "plus",
+          "source_index": 96,
+          "position": 99,
+          "classification": "proposed_domain",
+          "args": [
+            54
+          ],
+          "expected": 2203740
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp555-suite-09.py.txt",
+      "suite_sha256": "sha256:a357415b8ce7052863d6ddc77540d583b167013773539fcf406477247c100325",
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 10,
+      "task_id": "Mbpp/555",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 97,
+          "position": 100,
+          "classification": "proposed_domain",
+          "args": [
+            87
+          ],
+          "expected": 14649756
+        },
+        {
+          "source": "plus",
+          "source_index": 98,
+          "position": 101,
+          "classification": "proposed_domain",
+          "args": [
+            106
+          ],
+          "expected": 32154570
+        },
+        {
+          "source": "plus",
+          "source_index": 99,
+          "position": 102,
+          "classification": "proposed_domain",
+          "args": [
+            64
+          ],
+          "expected": 4324320
+        },
+        {
+          "source": "plus",
+          "source_index": 100,
+          "position": 103,
+          "classification": "proposed_domain",
+          "args": [
+            107
+          ],
+          "expected": 33379506
+        },
+        {
+          "source": "plus",
+          "source_index": 101,
+          "position": 104,
+          "classification": "proposed_domain",
+          "args": [
+            108
+          ],
+          "expected": 34639110
+        },
+        {
+          "source": "plus",
+          "source_index": 102,
+          "position": 105,
+          "classification": "proposed_domain",
+          "args": [
+            34
+          ],
+          "expected": 353430
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp555-suite-10.py.txt",
+      "suite_sha256": "sha256:96604b039daa2019a50fe06dd5728ae89cd413f4292ac99abd95033f7242a810",
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        6,
+        6,
+        0
+      ]
+    },
+    {
+      "request_index": 11,
+      "task_id": "Mbpp/555",
+      "role": "separate_controls",
+      "cases": [
+        {
+          "source": "control",
+          "source_index": 0,
+          "classification": "separate_control",
+          "args": [
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "source": "control",
+          "source_index": 1,
+          "classification": "separate_control",
+          "args": [
+            1
+          ],
+          "expected": 0
+        },
+        {
+          "source": "control",
+          "source_index": 2,
+          "classification": "separate_control",
+          "args": [
+            2
+          ],
+          "expected": 6
+        },
+        {
+          "source": "control",
+          "source_index": 3,
+          "classification": "separate_control",
+          "args": [
+            3
+          ],
+          "expected": 30
+        },
+        {
+          "source": "control",
+          "source_index": 4,
+          "classification": "separate_control",
+          "args": [
+            5
+          ],
+          "expected": 210
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp555-suite-11.py.txt",
+      "suite_sha256": "sha256:e7f2427062a60edb87f3ed279a052c3f1eb75c9234d50aab1b86faea927170ec",
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "request_index": 12,
+      "task_id": "Mbpp/77",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "base",
+          "source_index": 0,
+          "position": 0,
+          "classification": "proposed_domain",
+          "args": [
+            12345
+          ],
+          "expected": false
+        },
+        {
+          "source": "base",
+          "source_index": 1,
+          "position": 1,
+          "classification": "proposed_domain",
+          "args": [
+            1212112
+          ],
+          "expected": true
+        },
+        {
+          "source": "base",
+          "source_index": 2,
+          "position": 2,
+          "classification": "proposed_domain",
+          "args": [
+            1212
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 0,
+          "position": 3,
+          "classification": "proposed_domain",
+          "args": [
+            12345678901234567890
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 1,
+          "position": 4,
+          "classification": "proposed_domain",
+          "args": [
+            98765432109876543210
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 2,
+          "position": 5,
+          "classification": "proposed_domain",
+          "args": [
+            -1212
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 3,
+          "position": 6,
+          "classification": "proposed_domain",
+          "args": [
+            -12345
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 4,
+          "position": 7,
+          "classification": "proposed_domain",
+          "args": [
+            -12345678901234567890
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 5,
+          "position": 8,
+          "classification": "proposed_domain",
+          "args": [
+            987654321098765432109876543210
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 6,
+          "position": 9,
+          "classification": "proposed_domain",
+          "args": [
+            -123456789012345678901234567890
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-00.py.txt",
+      "suite_sha256": "sha256:25bb7e2ad41050b9414b6f5e4bc6c8dcdcc8fecd0fdcd9c4f111408afc364a1c",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 13,
+      "task_id": "Mbpp/77",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 7,
+          "position": 10,
+          "classification": "proposed_domain",
+          "args": [
+            123456789012345678901234567890
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 8,
+          "position": 11,
+          "classification": "proposed_domain",
+          "args": [
+            -987654321098765432109876543210
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 9,
+          "position": 12,
+          "classification": "proposed_domain",
+          "args": [
+            9876543210987654321098765432110
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 10,
+          "position": 13,
+          "classification": "proposed_domain",
+          "args": [
+            9876543210987654321098765432101
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 11,
+          "position": 14,
+          "classification": "proposed_domain",
+          "args": [
+            -9876543210987654321098765432110
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 12,
+          "position": 15,
+          "classification": "proposed_domain",
+          "args": [
+            -9876543210987654321098765432101
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 13,
+          "position": 16,
+          "classification": "proposed_domain",
+          "args": [
+            -1000
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 14,
+          "position": 17,
+          "classification": "proposed_domain",
+          "args": [
+            1001
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 15,
+          "position": 18,
+          "classification": "proposed_domain",
+          "args": [
+            0
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 16,
+          "position": 19,
+          "classification": "proposed_domain",
+          "args": [
+            -65
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-01.py.txt",
+      "suite_sha256": "sha256:f434281e913a5a3710ad94f8261f0a5095095d754f063499c57c11b9efa43a19",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 14,
+      "task_id": "Mbpp/77",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 17,
+          "position": 20,
+          "classification": "proposed_domain",
+          "args": [
+            1002
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 18,
+          "position": 21,
+          "classification": "proposed_domain",
+          "args": [
+            -12345678901234567889
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 19,
+          "position": 22,
+          "classification": "upstream_only",
+          "args": [
+            true
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 20,
+          "position": 23,
+          "classification": "proposed_domain",
+          "args": [
+            -56
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 21,
+          "position": 24,
+          "classification": "proposed_domain",
+          "args": [
+            98765432109876543209
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 22,
+          "position": 25,
+          "classification": "proposed_domain",
+          "args": [
+            9876543210987654321098765432102
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 23,
+          "position": 26,
+          "classification": "proposed_domain",
+          "args": [
+            -64
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 24,
+          "position": 27,
+          "classification": "proposed_domain",
+          "args": [
+            -9876543210987654321098765432100
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 25,
+          "position": 28,
+          "classification": "proposed_domain",
+          "args": [
+            -12344
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 26,
+          "position": 29,
+          "classification": "proposed_domain",
+          "args": [
+            -63
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-02.py.txt",
+      "suite_sha256": "sha256:ea7a18ed1705bc7403e3ffb3bfd1090dc99f5a355c0adb7fc659800067fe938b",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 15,
+      "task_id": "Mbpp/77",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 27,
+          "position": 30,
+          "classification": "proposed_domain",
+          "args": [
+            987654321098765432109876543211
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 28,
+          "position": 31,
+          "classification": "upstream_only",
+          "args": [
+            false
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 29,
+          "position": 32,
+          "classification": "proposed_domain",
+          "args": [
+            -999
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 30,
+          "position": 33,
+          "classification": "proposed_domain",
+          "args": [
+            98765432109876543211
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 31,
+          "position": 34,
+          "classification": "proposed_domain",
+          "args": [
+            -57
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 32,
+          "position": 35,
+          "classification": "proposed_domain",
+          "args": [
+            -66
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 33,
+          "position": 36,
+          "classification": "proposed_domain",
+          "args": [
+            -55
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 34,
+          "position": 37,
+          "classification": "proposed_domain",
+          "args": [
+            -123456789012345678901234567891
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 35,
+          "position": 38,
+          "classification": "proposed_domain",
+          "args": [
+            -987654321098765432109876543211
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 36,
+          "position": 39,
+          "classification": "proposed_domain",
+          "args": [
+            123456789012345678901234567891
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-03.py.txt",
+      "suite_sha256": "sha256:9f0361a83093ddb3a259bcc8796bdb4b28603b1faa717e1c993a72bdb6832741",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 16,
+      "task_id": "Mbpp/77",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 37,
+          "position": 40,
+          "classification": "proposed_domain",
+          "args": [
+            -67
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 38,
+          "position": 41,
+          "classification": "proposed_domain",
+          "args": [
+            -39
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 39,
+          "position": 42,
+          "classification": "proposed_domain",
+          "args": [
+            61
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 40,
+          "position": 43,
+          "classification": "proposed_domain",
+          "args": [
+            987654321098765432109876543209
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 41,
+          "position": 44,
+          "classification": "proposed_domain",
+          "args": [
+            -12343
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 42,
+          "position": 45,
+          "classification": "proposed_domain",
+          "args": [
+            987654321098765432109876543208
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 43,
+          "position": 46,
+          "classification": "proposed_domain",
+          "args": [
+            -54
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 44,
+          "position": 47,
+          "classification": "proposed_domain",
+          "args": [
+            -58
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 45,
+          "position": 48,
+          "classification": "proposed_domain",
+          "args": [
+            987654321098765432109876543212
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 46,
+          "position": 49,
+          "classification": "proposed_domain",
+          "args": [
+            9876543210987654321098765432103
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-04.py.txt",
+      "suite_sha256": "sha256:410a46ae6fc4d1415d64d9b29275ebc69492babb3989163e8793e0ca3f7ccf1c",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 17,
+      "task_id": "Mbpp/77",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 47,
+          "position": 50,
+          "classification": "proposed_domain",
+          "args": [
+            -12345678901234567891
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 48,
+          "position": 51,
+          "classification": "proposed_domain",
+          "args": [
+            -62
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 49,
+          "position": 52,
+          "classification": "proposed_domain",
+          "args": [
+            -9876543210987654321098765432111
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 50,
+          "position": 53,
+          "classification": "proposed_domain",
+          "args": [
+            -12345678901234567888
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 51,
+          "position": 54,
+          "classification": "proposed_domain",
+          "args": [
+            12345678901234567891
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 52,
+          "position": 55,
+          "classification": "proposed_domain",
+          "args": [
+            12345678901234567892
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 53,
+          "position": 56,
+          "classification": "proposed_domain",
+          "args": [
+            1
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 54,
+          "position": 57,
+          "classification": "proposed_domain",
+          "args": [
+            987654321098765432109876543214
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 55,
+          "position": 58,
+          "classification": "proposed_domain",
+          "args": [
+            98765432109876543212
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 56,
+          "position": 59,
+          "classification": "proposed_domain",
+          "args": [
+            -9876543210987654321098765432102
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-05.py.txt",
+      "suite_sha256": "sha256:7b847def7241b9b2d228b25a0c7b9076c56d5deb288dae7cb2ebedb9d0f34e8a",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 18,
+      "task_id": "Mbpp/77",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 57,
+          "position": 60,
+          "classification": "proposed_domain",
+          "args": [
+            -9876543210987654321098765432099
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 58,
+          "position": 61,
+          "classification": "proposed_domain",
+          "args": [
+            81
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 59,
+          "position": 62,
+          "classification": "proposed_domain",
+          "args": [
+            987654321098765432109876543213
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 60,
+          "position": 63,
+          "classification": "proposed_domain",
+          "args": [
+            9876543210987654321098765432105
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 61,
+          "position": 64,
+          "classification": "proposed_domain",
+          "args": [
+            -9876543210987654321098765432112
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 62,
+          "position": 65,
+          "classification": "proposed_domain",
+          "args": [
+            123456789012345678901234567889
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 63,
+          "position": 66,
+          "classification": "proposed_domain",
+          "args": [
+            9876543210987654321098765432104
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 64,
+          "position": 67,
+          "classification": "proposed_domain",
+          "args": [
+            -59
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 65,
+          "position": 68,
+          "classification": "proposed_domain",
+          "args": [
+            -61
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 66,
+          "position": 69,
+          "classification": "proposed_domain",
+          "args": [
+            -9876543210987654321098765432098
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-06.py.txt",
+      "suite_sha256": "sha256:23d21b6f0485f63a3116f11cffb321d5623ae223d3b73c3e079d21c1b10c4e7f",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 19,
+      "task_id": "Mbpp/77",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 67,
+          "position": 70,
+          "classification": "proposed_domain",
+          "args": [
+            -1213
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 68,
+          "position": 71,
+          "classification": "proposed_domain",
+          "args": [
+            96
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 69,
+          "position": 72,
+          "classification": "proposed_domain",
+          "args": [
+            1000
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 70,
+          "position": 73,
+          "classification": "proposed_domain",
+          "args": [
+            98765432109876543208
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 71,
+          "position": 74,
+          "classification": "proposed_domain",
+          "args": [
+            12345678901234567889
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 72,
+          "position": 75,
+          "classification": "proposed_domain",
+          "args": [
+            -123456789012345678901234567892
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 73,
+          "position": 76,
+          "classification": "proposed_domain",
+          "args": [
+            -38
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 74,
+          "position": 77,
+          "classification": "proposed_domain",
+          "args": [
+            -987654321098765432109876543208
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 75,
+          "position": 78,
+          "classification": "proposed_domain",
+          "args": [
+            -123456789012345678901234567893
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 76,
+          "position": 79,
+          "classification": "proposed_domain",
+          "args": [
+            -987654321098765432109876543212
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-07.py.txt",
+      "suite_sha256": "sha256:7bedef7150a48b39430183a93fa95aa54d65a68c2fb15ed226b9f45682efb510",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 20,
+      "task_id": "Mbpp/77",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 77,
+          "position": 80,
+          "classification": "proposed_domain",
+          "args": [
+            12345678901234567893
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 78,
+          "position": 81,
+          "classification": "proposed_domain",
+          "args": [
+            999
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 79,
+          "position": 82,
+          "classification": "proposed_domain",
+          "args": [
+            -60
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 80,
+          "position": 83,
+          "classification": "proposed_domain",
+          "args": [
+            987654321098765432109876543215
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 81,
+          "position": 84,
+          "classification": "proposed_domain",
+          "args": [
+            -40
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 82,
+          "position": 85,
+          "classification": "proposed_domain",
+          "args": [
+            -53
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 83,
+          "position": 86,
+          "classification": "proposed_domain",
+          "args": [
+            100
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 84,
+          "position": 87,
+          "classification": "proposed_domain",
+          "args": [
+            82
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 85,
+          "position": 88,
+          "classification": "proposed_domain",
+          "args": [
+            -12346
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 86,
+          "position": 89,
+          "classification": "proposed_domain",
+          "args": [
+            80
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-08.py.txt",
+      "suite_sha256": "sha256:c7144f6d2dfb3c30ab352e1e5c808879d0351dbaf6532974ad26a9b114d96a6d",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 21,
+      "task_id": "Mbpp/77",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 87,
+          "position": 90,
+          "classification": "proposed_domain",
+          "args": [
+            -52
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 88,
+          "position": 91,
+          "classification": "proposed_domain",
+          "args": [
+            -78
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 89,
+          "position": 92,
+          "classification": "proposed_domain",
+          "args": [
+            -123456789012345678901234567889
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 90,
+          "position": 93,
+          "classification": "proposed_domain",
+          "args": [
+            -12342
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 91,
+          "position": 94,
+          "classification": "proposed_domain",
+          "args": [
+            60
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 92,
+          "position": 95,
+          "classification": "proposed_domain",
+          "args": [
+            -68
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 93,
+          "position": 96,
+          "classification": "proposed_domain",
+          "args": [
+            9876543210987654321098765432100
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 94,
+          "position": 97,
+          "classification": "proposed_domain",
+          "args": [
+            -9876543210987654321098765432113
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 95,
+          "position": 98,
+          "classification": "proposed_domain",
+          "args": [
+            -123456789012345678901234567888
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 96,
+          "position": 99,
+          "classification": "proposed_domain",
+          "args": [
+            1003
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-09.py.txt",
+      "suite_sha256": "sha256:aa75999be4643f1a3e1fee1a72bbf7cf8dc1e43ace1c840d37e23ad4f5b96d0e",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 22,
+      "task_id": "Mbpp/77",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 97,
+          "position": 100,
+          "classification": "proposed_domain",
+          "args": [
+            47
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 98,
+          "position": 101,
+          "classification": "proposed_domain",
+          "args": [
+            79
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 99,
+          "position": 102,
+          "classification": "proposed_domain",
+          "args": [
+            59
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 100,
+          "position": 103,
+          "classification": "proposed_domain",
+          "args": [
+            9876543210987654321098765432108
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 101,
+          "position": 104,
+          "classification": "proposed_domain",
+          "args": [
+            36
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 102,
+          "position": 105,
+          "classification": "proposed_domain",
+          "args": [
+            37
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 103,
+          "position": 106,
+          "classification": "proposed_domain",
+          "args": [
+            9876543210987654321098765432107
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 104,
+          "position": 107,
+          "classification": "proposed_domain",
+          "args": [
+            2
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 105,
+          "position": 108,
+          "classification": "proposed_domain",
+          "args": [
+            12345678901234567894
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 106,
+          "position": 109,
+          "classification": "proposed_domain",
+          "args": [
+            98765432109876543213
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-10.py.txt",
+      "suite_sha256": "sha256:7100aa40a175f39656b19fb6a76e86000bdc26744db3266ad922304cc23b4545",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 23,
+      "task_id": "Mbpp/77",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 107,
+          "position": 110,
+          "classification": "proposed_domain",
+          "args": [
+            -12347
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 108,
+          "position": 111,
+          "classification": "proposed_domain",
+          "args": [
+            -1211
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 109,
+          "position": 112,
+          "classification": "proposed_domain",
+          "args": [
+            -88
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 110,
+          "position": 113,
+          "classification": "proposed_domain",
+          "args": [
+            1004
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 111,
+          "position": 114,
+          "classification": "proposed_domain",
+          "args": [
+            98765432109876543214
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 112,
+          "position": 115,
+          "classification": "proposed_domain",
+          "args": [
+            -51
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 113,
+          "position": 116,
+          "classification": "proposed_domain",
+          "args": [
+            -998
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 114,
+          "position": 117,
+          "classification": "proposed_domain",
+          "args": [
+            -50
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 115,
+          "position": 118,
+          "classification": "proposed_domain",
+          "args": [
+            -9876543210987654321098765432109
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-11.py.txt",
+      "suite_sha256": "sha256:1069c00f3229ec6540795141fb27411e72837fea978d60e09998b46d8bc92402",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        9,
+        9,
+        0
+      ]
+    },
+    {
+      "request_index": 24,
+      "task_id": "Mbpp/77",
+      "role": "separate_controls",
+      "cases": [
+        {
+          "source": "control",
+          "source_index": 0,
+          "classification": "separate_control",
+          "args": [
+            0
+          ],
+          "expected": true
+        },
+        {
+          "source": "control",
+          "source_index": 1,
+          "classification": "separate_control",
+          "args": [
+            -22
+          ],
+          "expected": true
+        },
+        {
+          "source": "control",
+          "source_index": 2,
+          "classification": "separate_control",
+          "args": [
+            -12
+          ],
+          "expected": false
+        },
+        {
+          "source": "control",
+          "source_index": 3,
+          "classification": "separate_control",
+          "args": [
+            11000000000000000000000000000000
+          ],
+          "expected": true
+        },
+        {
+          "source": "control",
+          "source_index": 4,
+          "classification": "separate_control",
+          "args": [
+            11000000000000000000000000000001
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp77-suite-12.py.txt",
+      "suite_sha256": "sha256:7bbc1c6393b72aa76c336df7363ce302af2d9c93123abe826eacce647ad5f6b9",
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "request_index": 25,
+      "task_id": "Mbpp/100",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "base",
+          "source_index": 0,
+          "position": 0,
+          "classification": "proposed_domain",
+          "args": [
+            99
+          ],
+          "expected": 101
+        },
+        {
+          "source": "base",
+          "source_index": 1,
+          "position": 1,
+          "classification": "proposed_domain",
+          "args": [
+            1221
+          ],
+          "expected": 1331
+        },
+        {
+          "source": "base",
+          "source_index": 2,
+          "position": 2,
+          "classification": "proposed_domain",
+          "args": [
+            120
+          ],
+          "expected": 121
+        },
+        {
+          "source": "plus",
+          "source_index": 0,
+          "position": 3,
+          "classification": "proposed_domain",
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "source": "plus",
+          "source_index": 1,
+          "position": 4,
+          "classification": "proposed_domain",
+          "args": [
+            45678
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 2,
+          "position": 5,
+          "classification": "proposed_domain",
+          "args": [
+            1
+          ],
+          "expected": 2
+        },
+        {
+          "source": "plus",
+          "source_index": 3,
+          "position": 6,
+          "classification": "proposed_domain",
+          "args": [
+            45679
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 4,
+          "position": 7,
+          "classification": "proposed_domain",
+          "args": [
+            2
+          ],
+          "expected": 3
+        },
+        {
+          "source": "plus",
+          "source_index": 5,
+          "position": 8,
+          "classification": "proposed_domain",
+          "args": [
+            3
+          ],
+          "expected": 4
+        },
+        {
+          "source": "plus",
+          "source_index": 6,
+          "position": 9,
+          "classification": "proposed_domain",
+          "args": [
+            45681
+          ],
+          "expected": 45754
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp100-suite-00.py.txt",
+      "suite_sha256": "sha256:57fc422176cbeab6b82dad69dae2db87a8300ee9e5fe1bf7f8e44180c370fd7a",
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 26,
+      "task_id": "Mbpp/100",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 7,
+          "position": 10,
+          "classification": "proposed_domain",
+          "args": [
+            4
+          ],
+          "expected": 5
+        },
+        {
+          "source": "plus",
+          "source_index": 8,
+          "position": 11,
+          "classification": "proposed_domain",
+          "args": [
+            5
+          ],
+          "expected": 6
+        },
+        {
+          "source": "plus",
+          "source_index": 9,
+          "position": 12,
+          "classification": "proposed_domain",
+          "args": [
+            45683
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 10,
+          "position": 13,
+          "classification": "proposed_domain",
+          "args": [
+            45682
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 11,
+          "position": 14,
+          "classification": "proposed_domain",
+          "args": [
+            45677
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 12,
+          "position": 15,
+          "classification": "proposed_domain",
+          "args": [
+            6
+          ],
+          "expected": 7
+        },
+        {
+          "source": "plus",
+          "source_index": 13,
+          "position": 16,
+          "classification": "proposed_domain",
+          "args": [
+            45676
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 14,
+          "position": 17,
+          "classification": "proposed_domain",
+          "args": [
+            45675
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 15,
+          "position": 18,
+          "classification": "proposed_domain",
+          "args": [
+            45680
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 16,
+          "position": 19,
+          "classification": "proposed_domain",
+          "args": [
+            34
+          ],
+          "expected": 44
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp100-suite-01.py.txt",
+      "suite_sha256": "sha256:2f620039b314128949f3476700f8ce6287f7437cc920ba788a286d33ef3bfa58",
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 27,
+      "task_id": "Mbpp/100",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 17,
+          "position": 20,
+          "classification": "proposed_domain",
+          "args": [
+            45674
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 18,
+          "position": 21,
+          "classification": "proposed_domain",
+          "args": [
+            33
+          ],
+          "expected": 44
+        },
+        {
+          "source": "plus",
+          "source_index": 19,
+          "position": 22,
+          "classification": "proposed_domain",
+          "args": [
+            45673
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 20,
+          "position": 23,
+          "classification": "proposed_domain",
+          "args": [
+            7
+          ],
+          "expected": 8
+        },
+        {
+          "source": "plus",
+          "source_index": 21,
+          "position": 24,
+          "classification": "proposed_domain",
+          "args": [
+            32
+          ],
+          "expected": 33
+        },
+        {
+          "source": "plus",
+          "source_index": 22,
+          "position": 25,
+          "classification": "proposed_domain",
+          "args": [
+            8
+          ],
+          "expected": 9
+        },
+        {
+          "source": "plus",
+          "source_index": 23,
+          "position": 26,
+          "classification": "proposed_domain",
+          "args": [
+            58
+          ],
+          "expected": 66
+        },
+        {
+          "source": "plus",
+          "source_index": 24,
+          "position": 27,
+          "classification": "proposed_domain",
+          "args": [
+            45672
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 25,
+          "position": 28,
+          "classification": "proposed_domain",
+          "args": [
+            57
+          ],
+          "expected": 66
+        },
+        {
+          "source": "plus",
+          "source_index": 26,
+          "position": 29,
+          "classification": "proposed_domain",
+          "args": [
+            55
+          ],
+          "expected": 66
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp100-suite-02.py.txt",
+      "suite_sha256": "sha256:04ef48ef6ab955790096f930de07eba4e0bd5f2534e1fdd6f802c498fa367709",
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 28,
+      "task_id": "Mbpp/100",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 27,
+          "position": 30,
+          "classification": "proposed_domain",
+          "args": [
+            9
+          ],
+          "expected": 11
+        },
+        {
+          "source": "plus",
+          "source_index": 28,
+          "position": 31,
+          "classification": "proposed_domain",
+          "args": [
+            31
+          ],
+          "expected": 33
+        },
+        {
+          "source": "plus",
+          "source_index": 29,
+          "position": 32,
+          "classification": "proposed_domain",
+          "args": [
+            36
+          ],
+          "expected": 44
+        },
+        {
+          "source": "plus",
+          "source_index": 30,
+          "position": 33,
+          "classification": "proposed_domain",
+          "args": [
+            56
+          ],
+          "expected": 66
+        },
+        {
+          "source": "plus",
+          "source_index": 31,
+          "position": 34,
+          "classification": "proposed_domain",
+          "args": [
+            45684
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 32,
+          "position": 35,
+          "classification": "proposed_domain",
+          "args": [
+            30
+          ],
+          "expected": 33
+        },
+        {
+          "source": "plus",
+          "source_index": 33,
+          "position": 36,
+          "classification": "proposed_domain",
+          "args": [
+            29
+          ],
+          "expected": 33
+        },
+        {
+          "source": "plus",
+          "source_index": 34,
+          "position": 37,
+          "classification": "proposed_domain",
+          "args": [
+            87
+          ],
+          "expected": 88
+        },
+        {
+          "source": "plus",
+          "source_index": 35,
+          "position": 38,
+          "classification": "proposed_domain",
+          "args": [
+            45671
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 36,
+          "position": 39,
+          "classification": "proposed_domain",
+          "args": [
+            40
+          ],
+          "expected": 44
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp100-suite-03.py.txt",
+      "suite_sha256": "sha256:df844cbb512089c7add8ab1806d80dbfe832b097dfbdf08c234cd2225ff78e83",
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 29,
+      "task_id": "Mbpp/100",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 37,
+          "position": 40,
+          "classification": "proposed_domain",
+          "args": [
+            45685
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 38,
+          "position": 41,
+          "classification": "proposed_domain",
+          "args": [
+            54
+          ],
+          "expected": 55
+        },
+        {
+          "source": "plus",
+          "source_index": 39,
+          "position": 42,
+          "classification": "proposed_domain",
+          "args": [
+            35
+          ],
+          "expected": 44
+        },
+        {
+          "source": "plus",
+          "source_index": 40,
+          "position": 43,
+          "classification": "proposed_domain",
+          "args": [
+            10
+          ],
+          "expected": 11
+        },
+        {
+          "source": "plus",
+          "source_index": 41,
+          "position": 44,
+          "classification": "proposed_domain",
+          "args": [
+            45670
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 42,
+          "position": 45,
+          "classification": "proposed_domain",
+          "args": [
+            96
+          ],
+          "expected": 99
+        },
+        {
+          "source": "plus",
+          "source_index": 43,
+          "position": 46,
+          "classification": "proposed_domain",
+          "args": [
+            45669
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 44,
+          "position": 47,
+          "classification": "proposed_domain",
+          "args": [
+            28
+          ],
+          "expected": 33
+        },
+        {
+          "source": "plus",
+          "source_index": 45,
+          "position": 48,
+          "classification": "proposed_domain",
+          "args": [
+            11
+          ],
+          "expected": 22
+        },
+        {
+          "source": "plus",
+          "source_index": 46,
+          "position": 49,
+          "classification": "proposed_domain",
+          "args": [
+            97
+          ],
+          "expected": 99
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp100-suite-04.py.txt",
+      "suite_sha256": "sha256:fc8675316dcb06a63476665c891c59f77ec4c289b6492278367bb75e8dcd8549",
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 30,
+      "task_id": "Mbpp/100",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 47,
+          "position": 50,
+          "classification": "proposed_domain",
+          "args": [
+            59
+          ],
+          "expected": 66
+        },
+        {
+          "source": "plus",
+          "source_index": 48,
+          "position": 51,
+          "classification": "proposed_domain",
+          "args": [
+            98
+          ],
+          "expected": 99
+        },
+        {
+          "source": "plus",
+          "source_index": 49,
+          "position": 52,
+          "classification": "proposed_domain",
+          "args": [
+            27
+          ],
+          "expected": 33
+        },
+        {
+          "source": "plus",
+          "source_index": 50,
+          "position": 53,
+          "classification": "proposed_domain",
+          "args": [
+            37
+          ],
+          "expected": 44
+        },
+        {
+          "source": "plus",
+          "source_index": 51,
+          "position": 54,
+          "classification": "proposed_domain",
+          "args": [
+            45686
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 52,
+          "position": 55,
+          "classification": "proposed_domain",
+          "args": [
+            41
+          ],
+          "expected": 44
+        },
+        {
+          "source": "plus",
+          "source_index": 53,
+          "position": 56,
+          "classification": "proposed_domain",
+          "args": [
+            60
+          ],
+          "expected": 66
+        },
+        {
+          "source": "plus",
+          "source_index": 54,
+          "position": 57,
+          "classification": "proposed_domain",
+          "args": [
+            53
+          ],
+          "expected": 55
+        },
+        {
+          "source": "plus",
+          "source_index": 55,
+          "position": 58,
+          "classification": "proposed_domain",
+          "args": [
+            99
+          ],
+          "expected": 101
+        },
+        {
+          "source": "plus",
+          "source_index": 56,
+          "position": 59,
+          "classification": "proposed_domain",
+          "args": [
+            13
+          ],
+          "expected": 22
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp100-suite-05.py.txt",
+      "suite_sha256": "sha256:65030e2cb0eb169e11bda12d8cee03ceb5a7d545e7384045e34577da529ba28f",
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 31,
+      "task_id": "Mbpp/100",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 57,
+          "position": 60,
+          "classification": "proposed_domain",
+          "args": [
+            26
+          ],
+          "expected": 33
+        },
+        {
+          "source": "plus",
+          "source_index": 58,
+          "position": 61,
+          "classification": "proposed_domain",
+          "args": [
+            14
+          ],
+          "expected": 22
+        },
+        {
+          "source": "plus",
+          "source_index": 59,
+          "position": 62,
+          "classification": "proposed_domain",
+          "args": [
+            52
+          ],
+          "expected": 55
+        },
+        {
+          "source": "plus",
+          "source_index": 60,
+          "position": 63,
+          "classification": "proposed_domain",
+          "args": [
+            51
+          ],
+          "expected": 55
+        },
+        {
+          "source": "plus",
+          "source_index": 61,
+          "position": 64,
+          "classification": "proposed_domain",
+          "args": [
+            25
+          ],
+          "expected": 33
+        },
+        {
+          "source": "plus",
+          "source_index": 62,
+          "position": 65,
+          "classification": "proposed_domain",
+          "args": [
+            12
+          ],
+          "expected": 22
+        },
+        {
+          "source": "plus",
+          "source_index": 63,
+          "position": 66,
+          "classification": "proposed_domain",
+          "args": [
+            50
+          ],
+          "expected": 55
+        },
+        {
+          "source": "plus",
+          "source_index": 64,
+          "position": 67,
+          "classification": "proposed_domain",
+          "args": [
+            24
+          ],
+          "expected": 33
+        },
+        {
+          "source": "plus",
+          "source_index": 65,
+          "position": 68,
+          "classification": "proposed_domain",
+          "args": [
+            85
+          ],
+          "expected": 88
+        },
+        {
+          "source": "plus",
+          "source_index": 66,
+          "position": 69,
+          "classification": "proposed_domain",
+          "args": [
+            23
+          ],
+          "expected": 33
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp100-suite-06.py.txt",
+      "suite_sha256": "sha256:a3f9023c891e2e0a91d68990d46b2caea5851efcd8d264e5d7fd5ba51f4cb79e",
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 32,
+      "task_id": "Mbpp/100",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 67,
+          "position": 70,
+          "classification": "proposed_domain",
+          "args": [
+            45687
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 68,
+          "position": 71,
+          "classification": "proposed_domain",
+          "args": [
+            39
+          ],
+          "expected": 44
+        },
+        {
+          "source": "plus",
+          "source_index": 69,
+          "position": 72,
+          "classification": "proposed_domain",
+          "args": [
+            86
+          ],
+          "expected": 88
+        },
+        {
+          "source": "plus",
+          "source_index": 70,
+          "position": 73,
+          "classification": "proposed_domain",
+          "args": [
+            88
+          ],
+          "expected": 99
+        },
+        {
+          "source": "plus",
+          "source_index": 71,
+          "position": 74,
+          "classification": "proposed_domain",
+          "args": [
+            61
+          ],
+          "expected": 66
+        },
+        {
+          "source": "plus",
+          "source_index": 72,
+          "position": 75,
+          "classification": "proposed_domain",
+          "args": [
+            38
+          ],
+          "expected": 44
+        },
+        {
+          "source": "plus",
+          "source_index": 73,
+          "position": 76,
+          "classification": "proposed_domain",
+          "args": [
+            45668
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 74,
+          "position": 77,
+          "classification": "proposed_domain",
+          "args": [
+            95
+          ],
+          "expected": 99
+        },
+        {
+          "source": "plus",
+          "source_index": 75,
+          "position": 78,
+          "classification": "proposed_domain",
+          "args": [
+            84
+          ],
+          "expected": 88
+        },
+        {
+          "source": "plus",
+          "source_index": 76,
+          "position": 79,
+          "classification": "proposed_domain",
+          "args": [
+            45667
+          ],
+          "expected": 45754
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp100-suite-07.py.txt",
+      "suite_sha256": "sha256:87d138f6140cc6d88dc06aa3b9bf490e4216b4e716035bb89b0601cf727e4379",
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 33,
+      "task_id": "Mbpp/100",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 77,
+          "position": 80,
+          "classification": "proposed_domain",
+          "args": [
+            22
+          ],
+          "expected": 33
+        },
+        {
+          "source": "plus",
+          "source_index": 78,
+          "position": 81,
+          "classification": "proposed_domain",
+          "args": [
+            45688
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 79,
+          "position": 82,
+          "classification": "proposed_domain",
+          "args": [
+            42
+          ],
+          "expected": 44
+        },
+        {
+          "source": "plus",
+          "source_index": 80,
+          "position": 83,
+          "classification": "proposed_domain",
+          "args": [
+            45666
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 81,
+          "position": 84,
+          "classification": "proposed_domain",
+          "args": [
+            89
+          ],
+          "expected": 99
+        },
+        {
+          "source": "plus",
+          "source_index": 82,
+          "position": 85,
+          "classification": "proposed_domain",
+          "args": [
+            15
+          ],
+          "expected": 22
+        },
+        {
+          "source": "plus",
+          "source_index": 83,
+          "position": 86,
+          "classification": "proposed_domain",
+          "args": [
+            83
+          ],
+          "expected": 88
+        },
+        {
+          "source": "plus",
+          "source_index": 84,
+          "position": 87,
+          "classification": "proposed_domain",
+          "args": [
+            45665
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 85,
+          "position": 88,
+          "classification": "proposed_domain",
+          "args": [
+            90
+          ],
+          "expected": 99
+        },
+        {
+          "source": "plus",
+          "source_index": 86,
+          "position": 89,
+          "classification": "proposed_domain",
+          "args": [
+            91
+          ],
+          "expected": 99
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp100-suite-08.py.txt",
+      "suite_sha256": "sha256:4a4d3d245cb1d2d9af000bbb2066074d88c0f81d1c85c4bc760f44a8a0be7e6a",
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 34,
+      "task_id": "Mbpp/100",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 87,
+          "position": 90,
+          "classification": "proposed_domain",
+          "args": [
+            49
+          ],
+          "expected": 55
+        },
+        {
+          "source": "plus",
+          "source_index": 88,
+          "position": 91,
+          "classification": "proposed_domain",
+          "args": [
+            100
+          ],
+          "expected": 101
+        },
+        {
+          "source": "plus",
+          "source_index": 89,
+          "position": 92,
+          "classification": "proposed_domain",
+          "args": [
+            45689
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 90,
+          "position": 93,
+          "classification": "proposed_domain",
+          "args": [
+            94
+          ],
+          "expected": 99
+        },
+        {
+          "source": "plus",
+          "source_index": 91,
+          "position": 94,
+          "classification": "proposed_domain",
+          "args": [
+            45664
+          ],
+          "expected": 45754
+        },
+        {
+          "source": "plus",
+          "source_index": 92,
+          "position": 95,
+          "classification": "proposed_domain",
+          "args": [
+            82
+          ],
+          "expected": 88
+        },
+        {
+          "source": "plus",
+          "source_index": 93,
+          "position": 96,
+          "classification": "proposed_domain",
+          "args": [
+            62
+          ],
+          "expected": 66
+        },
+        {
+          "source": "plus",
+          "source_index": 94,
+          "position": 97,
+          "classification": "proposed_domain",
+          "args": [
+            81
+          ],
+          "expected": 88
+        },
+        {
+          "source": "plus",
+          "source_index": 95,
+          "position": 98,
+          "classification": "proposed_domain",
+          "args": [
+            16
+          ],
+          "expected": 22
+        },
+        {
+          "source": "plus",
+          "source_index": 96,
+          "position": 99,
+          "classification": "proposed_domain",
+          "args": [
+            93
+          ],
+          "expected": 99
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp100-suite-09.py.txt",
+      "suite_sha256": "sha256:9e2e9c046c8c02dc4101af631fbb492ce3efff95516012ce52c5fd4e2c5b980e",
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 35,
+      "task_id": "Mbpp/100",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 97,
+          "position": 100,
+          "classification": "proposed_domain",
+          "args": [
+            101
+          ],
+          "expected": 111
+        },
+        {
+          "source": "plus",
+          "source_index": 98,
+          "position": 101,
+          "classification": "proposed_domain",
+          "args": [
+            80
+          ],
+          "expected": 88
+        },
+        {
+          "source": "plus",
+          "source_index": 99,
+          "position": 102,
+          "classification": "proposed_domain",
+          "args": [
+            102
+          ],
+          "expected": 111
+        },
+        {
+          "source": "plus",
+          "source_index": 100,
+          "position": 103,
+          "classification": "proposed_domain",
+          "args": [
+            20
+          ],
+          "expected": 22
+        },
+        {
+          "source": "plus",
+          "source_index": 101,
+          "position": 104,
+          "classification": "proposed_domain",
+          "args": [
+            48
+          ],
+          "expected": 55
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp100-suite-10.py.txt",
+      "suite_sha256": "sha256:9d3849255b93b86aeb0981c796db7c90b5a168ba277d72fd5d4990e02871aff3",
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "request_index": 36,
+      "task_id": "Mbpp/100",
+      "role": "separate_controls",
+      "cases": [
+        {
+          "source": "control",
+          "source_index": 0,
+          "classification": "separate_control",
+          "args": [
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "source": "control",
+          "source_index": 1,
+          "classification": "separate_control",
+          "args": [
+            9
+          ],
+          "expected": 11
+        },
+        {
+          "source": "control",
+          "source_index": 2,
+          "classification": "separate_control",
+          "args": [
+            10
+          ],
+          "expected": 11
+        },
+        {
+          "source": "control",
+          "source_index": 3,
+          "classification": "separate_control",
+          "args": [
+            99
+          ],
+          "expected": 101
+        },
+        {
+          "source": "control",
+          "source_index": 4,
+          "classification": "separate_control",
+          "args": [
+            120
+          ],
+          "expected": 121
+        },
+        {
+          "source": "control",
+          "source_index": 5,
+          "classification": "separate_control",
+          "args": [
+            1221
+          ],
+          "expected": 1331
+        },
+        {
+          "source": "control",
+          "source_index": 6,
+          "classification": "separate_control",
+          "args": [
+            1991
+          ],
+          "expected": 2002
+        },
+        {
+          "source": "control",
+          "source_index": 7,
+          "classification": "separate_control",
+          "args": [
+            1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+          ],
+          "expected": 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+        },
+        {
+          "source": "control",
+          "source_index": 8,
+          "classification": "separate_control",
+          "args": [
+            9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+          ],
+          "expected": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+        },
+        {
+          "source": "control",
+          "source_index": 9,
+          "classification": "separate_control",
+          "args": [
+            1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+          ],
+          "expected": 1000000000000000000000000000000000000000000000000110000000000000000000000000000000000000000000000001
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp100-suite-11.py.txt",
+      "suite_sha256": "sha256:7a20dd54e33f5828052f75d5f695e7d7518b4c318d0aab381dfd277b7d3f9359",
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "admission": "blocked: exact integer type assertion needs separately reviewed curation admission",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 37,
+      "task_id": "Mbpp/567",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "base",
+          "source_index": 0,
+          "position": 0,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              17
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "source": "base",
+          "source_index": 1,
+          "position": 1,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              20,
+              17
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "base",
+          "source_index": 2,
+          "position": 2,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              6,
+              8,
+              10,
+              15,
+              14,
+              20
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 0,
+          "position": 3,
+          "classification": "proposed_domain",
+          "args": [
+            []
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 1,
+          "position": 4,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              4,
+              6,
+              8,
+              10,
+              10,
+              12,
+              12
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 2,
+          "position": 5,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              7,
+              3,
+              1,
+              6,
+              8,
+              2,
+              5
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 3,
+          "position": 6,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              3,
+              4,
+              1,
+              1,
+              3,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 4,
+          "position": 7,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              10,
+              8,
+              5,
+              7,
+              2,
+              4,
+              9,
+              6,
+              3,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 5,
+          "position": 8,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              3,
+              4,
+              1,
+              4,
+              1,
+              3,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 6,
+          "position": 9,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              92.95564823643227,
+              -98.33857708861429,
+              -2.290411094930974,
+              -82.09915106558478,
+              -60.68800671675019,
+              -60.68800671675019
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp567-suite-00.py.txt",
+      "suite_sha256": "sha256:61bed5071e1f978fe2b3400452699987ec9c44dedc93c78dd2c95f5e79d580f0",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 38,
+      "task_id": "Mbpp/567",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 7,
+          "position": 10,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              4,
+              6,
+              8,
+              10,
+              10,
+              12,
+              12,
+              6
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 8,
+          "position": 11,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              7,
+              3,
+              1,
+              6,
+              8,
+              2,
+              5,
+              8
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 9,
+          "position": 12,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              4,
+              6,
+              8,
+              10,
+              10,
+              12,
+              12,
+              13,
+              6,
+              10
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 10,
+          "position": 13,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              7,
+              3,
+              1,
+              5,
+              8,
+              2,
+              5
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 11,
+          "position": 14,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "",
+              "iTVHG",
+              "USyZK",
+              "EPA"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 12,
+          "position": 15,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              10,
+              3,
+              4,
+              1,
+              1,
+              3,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 13,
+          "position": 16,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              7,
+              7,
+              3,
+              1,
+              6,
+              8,
+              2,
+              5,
+              2,
+              7
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 14,
+          "position": 17,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "",
+              "iTVHG",
+              "EPA"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 15,
+          "position": 18,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "iiTVHG",
+              "EPA"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 16,
+          "position": 19,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              9,
+              7,
+              7,
+              3,
+              1,
+              6,
+              8,
+              2,
+              5,
+              2,
+              7
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp567-suite-01.py.txt",
+      "suite_sha256": "sha256:f7fe7c782f7afa8f83939e91b57885ee3452a6d364cbc56a020549c25b360c9f",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 39,
+      "task_id": "Mbpp/567",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 17,
+          "position": 20,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              10,
+              3,
+              4,
+              1,
+              1,
+              3,
+              3,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 18,
+          "position": 21,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              10,
+              4,
+              1,
+              1,
+              3,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 19,
+          "position": 22,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              4,
+              6,
+              8,
+              10,
+              10,
+              12,
+              12,
+              6,
+              6,
+              12
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 20,
+          "position": 23,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              10,
+              3,
+              5,
+              1,
+              1,
+              3,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 21,
+          "position": 24,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "AwjEwVgE",
+              "iiGTVHG",
+              "iTVHG"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 22,
+          "position": 25,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              10,
+              3,
+              4,
+              1,
+              3,
+              3,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 23,
+          "position": 26,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "iTVHG",
+              "USyZK",
+              "EPA",
+              "USyZK"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 24,
+          "position": 27,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              10,
+              3,
+              5,
+              1,
+              1,
+              3,
+              4,
+              2
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 25,
+          "position": 28,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "",
+              "iTVHG",
+              "EPA",
+              "EPA",
+              "EPA",
+              ""
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 26,
+          "position": 29,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "iiGTVHG",
+              "AwjEwVgE",
+              "iTVHG"
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp567-suite-02.py.txt",
+      "suite_sha256": "sha256:20301e017e69e55c61d1671c6120092eb8dfe176bedc5055f01764d1d0fd3734",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 40,
+      "task_id": "Mbpp/567",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 27,
+          "position": 30,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              10,
+              3,
+              4,
+              1,
+              1,
+              3,
+              3,
+              9,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 28,
+          "position": 31,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "",
+              "iTVHG",
+              "EPA"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 29,
+          "position": 32,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              5,
+              4,
+              6,
+              8,
+              10,
+              10,
+              12,
+              12
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 30,
+          "position": 33,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "",
+              "USyZK",
+              "EPA"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 31,
+          "position": 34,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              8,
+              2,
+              10,
+              3,
+              4,
+              1,
+              1,
+              3,
+              3,
+              4,
+              2,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 32,
+          "position": 35,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              10,
+              4,
+              1,
+              1,
+              3,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 33,
+          "position": 36,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              11,
+              2,
+              10,
+              2,
+              3,
+              4,
+              9,
+              1,
+              3,
+              3,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 34,
+          "position": 37,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "iiTVHG"
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 35,
+          "position": 38,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              7,
+              3,
+              6,
+              8,
+              2,
+              5,
+              8,
+              9
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 36,
+          "position": 39,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              4,
+              6,
+              8,
+              10,
+              10,
+              12,
+              12,
+              6,
+              6,
+              12,
+              4
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp567-suite-03.py.txt",
+      "suite_sha256": "sha256:3d9b953ecc045dc4646b8ad54abcece5ba118fbf1fa382bac3488295a6085009",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 41,
+      "task_id": "Mbpp/567",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 37,
+          "position": 40,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              10,
+              3,
+              5,
+              1,
+              1,
+              3,
+              4,
+              2
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 38,
+          "position": 41,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              4,
+              4,
+              6,
+              8,
+              10,
+              10,
+              12,
+              12,
+              10,
+              6,
+              12,
+              5
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 39,
+          "position": 42,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              10,
+              4,
+              1,
+              1,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 40,
+          "position": 43,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              3,
+              1,
+              4,
+              1,
+              3
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 41,
+          "position": 44,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              7,
+              7,
+              3,
+              1,
+              6,
+              8,
+              13,
+              5,
+              2,
+              7
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 42,
+          "position": 45,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              10,
+              3,
+              4,
+              1,
+              1,
+              11,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 43,
+          "position": 46,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "",
+              "iTVHG",
+              "EPA",
+              "EPA",
+              "EPA",
+              "PEPA",
+              ""
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 44,
+          "position": 47,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              10,
+              8,
+              5,
+              4,
+              2,
+              4,
+              9,
+              6,
+              3,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 45,
+          "position": 48,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              10,
+              5,
+              3,
+              5,
+              1,
+              1,
+              3,
+              4,
+              2
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 46,
+          "position": 49,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              7,
+              3,
+              1,
+              6,
+              8,
+              5,
+              8
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp567-suite-04.py.txt",
+      "suite_sha256": "sha256:e6760fb54f73180604accd436ffbc158ad34d6ec4677ec27c8b59b8620b1fd91",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 42,
+      "task_id": "Mbpp/567",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 47,
+          "position": 50,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "iiTVHG",
+              "iiTVHG"
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 48,
+          "position": 51,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "AwjEwVVgE",
+              "",
+              "iTVHG",
+              "USyZK",
+              "EPA"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 49,
+          "position": 52,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              10,
+              3,
+              5,
+              1,
+              1,
+              3,
+              4,
+              3
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 50,
+          "position": 53,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "",
+              "iTVHG",
+              "EPA",
+              "EPA",
+              "EPA",
+              "PEPA",
+              "",
+              "EPA"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 51,
+          "position": 54,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "iiTVTHG",
+              "iiTVHG"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 52,
+          "position": 55,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              1,
+              4,
+              1,
+              3
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 53,
+          "position": 56,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "EPA",
+              "AwjEwVgE",
+              "EPA",
+              "AwjEwVgE"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 54,
+          "position": 57,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              10,
+              4,
+              1,
+              1,
+              4,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 55,
+          "position": 58,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              6,
+              8,
+              10,
+              10,
+              7,
+              12,
+              12,
+              6,
+              12,
+              2
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 56,
+          "position": 59,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "PEPA",
+              "iiTVHG"
+            ]
+          ],
+          "expected": true
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp567-suite-05.py.txt",
+      "suite_sha256": "sha256:61ad596e2d2423d09327948a70e00eba4657dc27f289fc1b3f7f0ef128b4af1c",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 43,
+      "task_id": "Mbpp/567",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 57,
+          "position": 60,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              3,
+              4,
+              1,
+              4,
+              1,
+              1,
+              4,
+              2,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 58,
+          "position": 61,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "iTVHG",
+              "iTVHG"
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 59,
+          "position": 62,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              10,
+              4,
+              1,
+              1,
+              4,
+              4,
+              10
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 60,
+          "position": 63,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              5,
+              4,
+              6,
+              8,
+              10,
+              10,
+              6,
+              12
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 61,
+          "position": 64,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "iiGTVHG",
+              "AwjVEwVgE",
+              "iTVHG",
+              "AwjEwVgE"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 62,
+          "position": 65,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              10,
+              4,
+              1,
+              4,
+              4,
+              10
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 63,
+          "position": 66,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              3,
+              4,
+              6,
+              8,
+              10,
+              10,
+              12,
+              12,
+              6
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 64,
+          "position": 67,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "iiTVHG",
+              "iiTVTHG"
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 65,
+          "position": 68,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              3,
+              4,
+              1,
+              4,
+              1,
+              0,
+              4,
+              2,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 66,
+          "position": 69,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              9,
+              7,
+              7,
+              3,
+              1,
+              6,
+              8,
+              2,
+              5,
+              2,
+              7,
+              6
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp567-suite-06.py.txt",
+      "suite_sha256": "sha256:aa5c5246dff08ea923670c9c0aa1cd5fb15771aef66202768f66027e324c22ce",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 44,
+      "task_id": "Mbpp/567",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 67,
+          "position": 70,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "iiTVHG"
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 68,
+          "position": 71,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "iTVHG",
+              "yUSyZK",
+              "EPA",
+              "USyZK"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 69,
+          "position": 72,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "iiTVTHG",
+              "iiTVHG",
+              "iiTVTHG"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 70,
+          "position": 73,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "",
+              "AwjEwVgyUSyZKE",
+              "iTVHG",
+              "USyZK",
+              "EPA",
+              "AwjEwVVgE"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 71,
+          "position": 74,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              2,
+              3,
+              4,
+              1,
+              1,
+              3,
+              4,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 72,
+          "position": 75,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "iiGTVHG",
+              "",
+              "AwjVEwVgE",
+              "iTVHG",
+              "AwjEwVgE",
+              "iiGTVHG"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 73,
+          "position": 76,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              7,
+              3,
+              1,
+              6,
+              8,
+              8
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 74,
+          "position": 77,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "EPA",
+              "AwjEwVgE",
+              "EPA",
+              "EPA"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 75,
+          "position": 78,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              9,
+              7,
+              7,
+              3,
+              1,
+              6,
+              8,
+              2,
+              5,
+              2,
+              7,
+              8
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 76,
+          "position": 79,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              11,
+              2,
+              10,
+              3,
+              4,
+              9,
+              1,
+              3,
+              5,
+              3,
+              4,
+              4
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp567-suite-07.py.txt",
+      "suite_sha256": "sha256:94d6678c8a4222b4dd89fbcfbd748804c515d5fbbd12fea1081fc4eb3d25cf25",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 45,
+      "task_id": "Mbpp/567",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 77,
+          "position": 80,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              10,
+              3,
+              5,
+              3,
+              1,
+              1,
+              3,
+              4,
+              3
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 78,
+          "position": 81,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              3,
+              4,
+              1,
+              4,
+              1,
+              1,
+              4,
+              5,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 79,
+          "position": 82,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              10,
+              3,
+              5,
+              1,
+              1,
+              11,
+              3,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 80,
+          "position": 83,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              3,
+              8,
+              2,
+              1,
+              4,
+              1,
+              3
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 81,
+          "position": 84,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              10,
+              5,
+              3,
+              5,
+              1,
+              1,
+              3,
+              4,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 82,
+          "position": 85,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              10,
+              4,
+              1,
+              2,
+              4,
+              7,
+              10
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 83,
+          "position": 86,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "iiTG"
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "source": "plus",
+          "source_index": 84,
+          "position": 87,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "AwjEwVVgE",
+              "",
+              "iTVHG",
+              "UySyZK",
+              "EPA"
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 85,
+          "position": 88,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              7,
+              3,
+              1,
+              6,
+              8,
+              2,
+              5,
+              2,
+              7,
+              9,
+              7
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 86,
+          "position": 89,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              6,
+              8,
+              10,
+              10,
+              7,
+              12,
+              12,
+              6,
+              12,
+              2,
+              12
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp567-suite-08.py.txt",
+      "suite_sha256": "sha256:60f6db714cef691d369549af0c6d79d424e1ac8e3af4399543e5dae6572cc1a8",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 46,
+      "task_id": "Mbpp/567",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 87,
+          "position": 90,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              6,
+              2,
+              4,
+              4,
+              6,
+              8,
+              10,
+              10,
+              12,
+              12,
+              6,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 88,
+          "position": 91,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              4,
+              6,
+              8,
+              10,
+              10,
+              12,
+              6
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 89,
+          "position": 92,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              3,
+              4,
+              1,
+              4,
+              1,
+              0,
+              5,
+              2,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 90,
+          "position": 93,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              10,
+              5,
+              1,
+              1,
+              11,
+              3,
+              4,
+              5
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 91,
+          "position": 94,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              10,
+              4,
+              1,
+              1,
+              2,
+              4,
+              10
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 92,
+          "position": 95,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              11,
+              10,
+              3,
+              5,
+              1,
+              1,
+              3,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 93,
+          "position": 96,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              10,
+              3,
+              5,
+              6,
+              1,
+              1,
+              3,
+              4,
+              3
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 94,
+          "position": 97,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              2,
+              4,
+              4,
+              6,
+              8,
+              10,
+              10,
+              12,
+              12,
+              6,
+              6,
+              12,
+              10
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 95,
+          "position": 98,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              7,
+              3,
+              1,
+              6,
+              8,
+              5,
+              5,
+              8
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 96,
+          "position": 99,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              11,
+              10,
+              3,
+              5,
+              1,
+              1,
+              3,
+              4,
+              10
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp567-suite-09.py.txt",
+      "suite_sha256": "sha256:eb3e87713dd42b187dea263b725bcf69c6288d6dd162f43d71e2d6d1b207ab92",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 47,
+      "task_id": "Mbpp/567",
+      "role": "original_inputs",
+      "cases": [
+        {
+          "source": "plus",
+          "source_index": 97,
+          "position": 100,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              2,
+              10,
+              2,
+              5,
+              6,
+              1,
+              1,
+              3,
+              3
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 98,
+          "position": 101,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              10,
+              4,
+              11,
+              1,
+              1,
+              4,
+              4,
+              10
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 99,
+          "position": 102,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              10,
+              3,
+              5,
+              1,
+              11,
+              3,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 100,
+          "position": 103,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              2,
+              10,
+              4,
+              7,
+              1,
+              1,
+              3,
+              4,
+              4
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 101,
+          "position": 104,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              10,
+              4,
+              11,
+              1,
+              2,
+              4,
+              4,
+              10
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 102,
+          "position": 105,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              9,
+              4,
+              7,
+              1,
+              5,
+              8,
+              2,
+              5,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 103,
+          "position": 106,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              1,
+              4,
+              6,
+              8,
+              10,
+              12,
+              12,
+              10,
+              6,
+              12,
+              5,
+              12
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "plus",
+          "source_index": 104,
+          "position": 107,
+          "classification": "proposed_domain",
+          "args": [
+            [
+              "AwjEwVgE",
+              "iTVHG",
+              "USyZK",
+              "EPA",
+              "AwAwjEwVgyUSyZKEwVgE",
+              "USyZK"
+            ]
+          ],
+          "expected": false
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp567-suite-10.py.txt",
+      "suite_sha256": "sha256:ff60699616ab4dacdd156bbee5ccceb3e899eb07b8257f5b1342421a62a1d6fb",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        8,
+        8,
+        0
+      ]
+    },
+    {
+      "request_index": 48,
+      "task_id": "Mbpp/567",
+      "role": "separate_controls",
+      "cases": [
+        {
+          "source": "control",
+          "source_index": 0,
+          "classification": "separate_control",
+          "args": [
+            []
+          ],
+          "expected": true
+        },
+        {
+          "source": "control",
+          "source_index": 1,
+          "classification": "separate_control",
+          "args": [
+            [
+              1
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "source": "control",
+          "source_index": 2,
+          "classification": "separate_control",
+          "args": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "source": "control",
+          "source_index": 3,
+          "classification": "separate_control",
+          "args": [
+            [
+              2,
+              1
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "control",
+          "source_index": 4,
+          "classification": "separate_control",
+          "args": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "expected": true
+        },
+        {
+          "source": "control",
+          "source_index": 5,
+          "classification": "separate_control",
+          "args": [
+            [
+              2,
+              1.5
+            ]
+          ],
+          "expected": false
+        },
+        {
+          "source": "control",
+          "source_index": 6,
+          "classification": "separate_control",
+          "args": [
+            [
+              1,
+              1.0
+            ]
+          ],
+          "expected": true
+        }
+      ],
+      "suite_path": "config/sandbox/curation-development-mbpp567-suite-11.py.txt",
+      "suite_sha256": "sha256:e76f706b517d50a65d7099dd8cdbdbced7b0756f31d3576be8b94a64d33784ee",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "admission": "ordinary grammar admitted",
+      "expected_outcome": [
+        "passed",
+        7,
+        7,
+        0
+      ]
+    }
+  ],
+  "blocker": "The ordinary suite grammar rejects exact integer type assertions. A separate exact-request curation admission prerequisite is required; no type approximation or source rewriting is permitted.",
+  "next_action": "Review the finite suite/implementation pairs independently, implement the separately scoped admission prerequisite, then bind registry/image/build/command and inspect actual runtime before any serial execution.",
+  "evidence_limit": "Ordinary raw pytest reports establish observed assertion outcomes only. No generic same-call actual-value diagnostics are present; existing Mbpp/4 diagnostics remain unchanged.",
+  "isolation": "Reuse the existing restricted runner/profile/probe/cleanup, at most 10 cases per serial request, no host execution or automatic retry. No build or execution is exposed by this preparation CLI.",
+  "human_review": "T011 retains two distinct real humans' specification/reference verdicts before any defect preparation. These inactive packets and calculations grant no human approval."
+}

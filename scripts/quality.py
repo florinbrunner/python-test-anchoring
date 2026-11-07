@@ -322,6 +322,16 @@ def main() -> None:
         "src/test_anchoring/execution/restricted_launcher.py",
         "src/test_anchoring/execution/restricted_report.py",
         "src/test_anchoring/execution/restricted_runtime.py",
+        "scripts/curation/prepare_development_references.py",
+        "records/curation/development-reference-validation/proposed-registry.json",
+        "records/curation/development-reference-validation/sources/mbpp-555-reference-review.json",
+        "records/curation/development-reference-validation/sources/mbpp-555-upstream.json",
+        "records/curation/development-reference-validation/sources/mbpp-77-reference-review.json",
+        "records/curation/development-reference-validation/sources/mbpp-77-upstream.json",
+        "records/curation/development-reference-validation/sources/mbpp-100-reference-review.json",
+        "records/curation/development-reference-validation/sources/mbpp-100-upstream.json",
+        "records/curation/development-reference-validation/sources/mbpp-567-reference-review.json",
+        "records/curation/development-reference-validation/sources/mbpp-567-upstream.json",
     ):
         if name in paths:
             public.add(hashlib.sha256((ROOT / name).read_bytes()).hexdigest())

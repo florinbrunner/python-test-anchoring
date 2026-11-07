@@ -84,11 +84,22 @@ class QualityInventoryTests(unittest.TestCase):
                 "config/sandbox/retained.py.txt": b"exact inert input\r\n",
                 "config/sandbox/nested/retained.py.txt": b"nested input\n",
                 "config/sandbox/arbitrary.txt": b"other input\n",
+                "records/curation/development-reference-validation/sources/mbpp-999-upstream.json": b"unlisted source\n",
             }
             build_files = {
                 "config/sandbox/implementation-registry.json": b'{"implementations": []}\n',
                 "src/test_anchoring/execution/implementation_registry.py": b"registry = {}\n",
                 "src/test_anchoring/execution/request_backend.py": b"backend = None\n",
+                "scripts/curation/prepare_development_references.py": b"bounded source 0\n",
+                "records/curation/development-reference-validation/proposed-registry.json": b"bounded source 1\n",
+                "records/curation/development-reference-validation/sources/mbpp-555-reference-review.json": b"bounded source 2\n",
+                "records/curation/development-reference-validation/sources/mbpp-555-upstream.json": b"bounded source 3\n",
+                "records/curation/development-reference-validation/sources/mbpp-77-reference-review.json": b"bounded source 4\n",
+                "records/curation/development-reference-validation/sources/mbpp-77-upstream.json": b"bounded source 5\n",
+                "records/curation/development-reference-validation/sources/mbpp-100-reference-review.json": b"bounded source 6\n",
+                "records/curation/development-reference-validation/sources/mbpp-100-upstream.json": b"bounded source 7\n",
+                "records/curation/development-reference-validation/sources/mbpp-567-reference-review.json": b"bounded source 8\n",
+                "records/curation/development-reference-validation/sources/mbpp-567-upstream.json": b"bounded source 9\n",
             }
             for name, raw in (fixture_files | build_files).items():
                 path = root / name
@@ -96,7 +107,7 @@ class QualityInventoryTests(unittest.TestCase):
                 path.write_bytes(raw)
             manifest_digest = hashlib.sha256(b"unverified manifest value").hexdigest()
             (root / "config/sandbox/manifest.json").write_text(json.dumps({"sha256": manifest_digest}))
-            (root / "records").mkdir()
+            (root / "records").mkdir(exist_ok=True)
             (root / "records/source-hashes.json").write_text("{}")
             (root / "config/models.json").write_text('{"approved_models": {}}')
             paths = quality_paths(root)

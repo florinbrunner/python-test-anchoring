@@ -1,0 +1,31 @@
+from implementation import difference
+
+def test_control_000():
+    value = 0
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 0
+
+def test_control_001():
+    value = 1
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 0
+
+def test_control_002():
+    value = 2
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 6
+
+def test_control_003():
+    value = 3
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 30
+
+def test_control_004():
+    value = 5
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 210

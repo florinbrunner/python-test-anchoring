@@ -240,3 +240,57 @@ secret scanning or trusting arbitrary manifest values.
 
 Codex authored this reporting amendment and its code. The supplemental evidence is
 curation validation, not a model result, held-out finding, or additional human review.
+
+## Four development reference packets
+
+T032 prepares Mbpp/555, Mbpp/77, Mbpp/100 and Mbpp/567 from the inactive
+reference-stage packets at PR #98 commit
+`da6188a610b828f838720f867c83dc12f20ad540`. The exact packet and upstream bytes
+are retained under [separate source evidence](../../records/curation/development-reference-validation/sources).
+Aarnav retains T011 and the original candidate, exposure and approval records.
+
+The [preparation plan](../../records/curation/development-reference-validation/plan.json)
+pins 49 serial requests: 45 requests retain all 438 original cases in original
+base/plus order, including duplicates; four requests contain 27 separate controls.
+Of the original cases, 434 satisfy the proposed curated domains and four are
+retained upstream-only Boolean inputs. These denominators remain distinct.
+
+The authored oracle sums individual cubes minus integers for Mbpp/555, with
+original input at most 108. Divisibility uses a quotient/multiple calculation
+without a search. The original palindrome cases use ascending search with a fixed
+ceiling of 99,999, above the largest original input of 45,689. Separate literal
+controls cover large digit counts and carry boundaries. The collection oracle
+uses sorted-copy equality, and its suite checks length, equality and each original
+element's identity after a single call. Boolean return checks use identity.
+All of these are prepared expectations, not observed reference results.
+
+The integer suites preserve `assert type(actual) is int`. The ordinary restricted
+grammar does not admit that assertion. Their 24 exact suite/implementation pairs
+therefore remain blocked pending the separately registered T033 curation-only
+admission prerequisite. The other 25 suites pass inert grammar admission; this
+is not execution or permission to execute them independently of the fixed plan.
+No approximate type assertion, source wrapper or modified reference is substituted.
+The [proposed registry](../../records/curation/development-reference-validation/proposed-registry.json)
+adds only the four exact references; the active registry and image are unchanged.
+
+The preparation CLI verifies retained bytes and emits the plan only:
+
+```sh
+python3 -m scripts.curation.prepare_development_references --plan
+```
+
+It exposes no build or execution command. After independent exact-request admission
+review, T032 must bind the actual registry, build inputs, image and command schedule
+and obtain independent plan review before using the existing verified isolation.
+Every request remains bounded to at most 10 cases, with raw/partial receipts,
+cleanup checks and no automatic retry or host fallback. Ordinary pytest receipts
+can establish assertion outcomes; no generic same-call actual-value diagnostics
+are provided. The existing Mbpp/4 diagnostic extension is unchanged.
+
+No source was imported, collected or executed for this preparation. Two distinct
+humans must still review each specification/reference with actual evidence before
+any defect is introduced. This is engineering preparation, not human approval,
+model output, held-out evidence or authorization of a research run. Preserve
+Austin et al. MBPP and Liu et al. EvalPlus attribution, the underlying CC-BY-4.0
+terms and retained release Apache-2.0 notice. Codex prepared the new oracles,
+fixtures and operational prose.

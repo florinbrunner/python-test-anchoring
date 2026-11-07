@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/100",
+  "stage": "specification/reference review pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "boundary",
+  "source_record": "mbpp-100-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Return the smallest integer strictly greater than num whose base-ten digit representation reads the same forward and backward. A number already palindromic must advance to the next palindrome. Zero is permitted.",
+    "entry_point": "next_smallest_palindrome",
+    "signature": "next_smallest_palindrome(num: int) -> int",
+    "imports": [
+      "from implementation import next_smallest_palindrome"
+    ],
+    "domain": "One exact Python integer 0 <= num < 10**100; bool is excluded. Return an exact integer.",
+    "domain_clarification": "The upstream contract permits nonnegative isinstance(int) inputs. The proposed curated domain excludes bool and bounds input to 100 decimal digits to avoid the Python runtime integer/string conversion limit; all retained original cases satisfy it. This bound needs explicit human review, not silent adoption."
+  },
+  "reference_reasoning": "The all-nines branch returns the next outer-ones palindrome. Otherwise the source compares mirrored halves, copies the left half rightward, and increments the middle prefix with carry when mirroring would not strictly increase the input. Two humans must inspect odd/even, carry, already-palindromic and zero cases; this source-based account is not proof or execution.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        9
+      ],
+      "expected": 11
+    },
+    {
+      "args": [
+        10
+      ],
+      "expected": 11
+    },
+    {
+      "args": [
+        99
+      ],
+      "expected": 101
+    },
+    {
+      "args": [
+        120
+      ],
+      "expected": 121
+    },
+    {
+      "args": [
+        1221
+      ],
+      "expected": 1331
+    }
+  ],
+  "upstream_inputs": {
+    "base_count": 3,
+    "plus_count": 102,
+    "total": 105,
+    "curated_in_domain": 105,
+    "outside_curated_domain": [],
+    "largest_observed_input": 45689,
+    "positions": "Original base then plus order, unchanged."
+  },
+  "validation_plan": "After reviewed source/plan registration, execute all 105 original reference inputs only in verified isolation against an independently reviewed bounded search oracle: search ascending integers greater than the input for the first decimal palindrome. Fixed input maximum is 45689; independently establish a finite search ceiling before execution. Retain additional zero/one-digit/already-palindromic/odd-even/carry controls separately. No host execution or automatic retry.",
+  "defect_plan": "After two humans approve the specification/reference stage, introduce one boundary defect involving strict-next behavior or digit index endpoints and derive an independent valid witness. No faulty source or defect witness introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "November 7, 2026: third frozen-order candidate Mbpp/100 body inspected by Aarnav Codex author; permanently excluded from evaluation.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve underlying CC-BY-4.0 attribution and release Apache-2.0 notice. Proposed specification/domain clarification and plan prepared with Codex."
+}
