@@ -21010,6 +21010,31 @@
         "op": "2a14635b-8a1f-4c79-b0f6-9265c4994ea7",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794039094,
+      "command": {
+        "action": "claim",
+        "op": "ee02002e-1596-4dd6-a22d-d4456534dfae",
+        "session": "5410e566-22b2-44fc-a9f6-49358bf2ae6a",
+        "task": "T027"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794042694,
+          "progress": "claimed",
+          "session": "5410e566-22b2-44fc-a9f6-49358bf2ae6a",
+          "started_at": 1794039094
+        },
+        "op": "ee02002e-1596-4dd6-a22d-d4456534dfae",
+        "state": "leased",
+        "submission": null,
+        "task": "T027"
+      }
     }
   ],
   "intake": {
@@ -28883,6 +28908,24 @@
         "task": "_intake"
       }
     },
+    "ee02002e-1596-4dd6-a22d-d4456534dfae": {
+      "fingerprint": "f970f95c91b424693dae74464bf2f664224ce97136c9f467cf198a2b4bdb7dcd",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794042694,
+          "progress": "claimed",
+          "session": "5410e566-22b2-44fc-a9f6-49358bf2ae6a",
+          "started_at": 1794039094
+        },
+        "op": "ee02002e-1596-4dd6-a22d-d4456534dfae",
+        "state": "leased",
+        "submission": null,
+        "task": "T027"
+      }
+    },
     "f179f12f-f7db-4c70-b2e9-1f7ee615e824": {
       "fingerprint": "0dbc65fc95b66aa48e9e56a667cea738b5f6b85da1f63add3c3140f925b8f3f3",
       "result": {
@@ -30871,19 +30914,25 @@
         "T003",
         "T009"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T027",
       "issue": 78,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794042694,
+        "progress": "claimed",
+        "session": "5410e566-22b2-44fc-a9f6-49358bf2ae6a",
+        "started_at": 1794039094
+      },
       "milestone": "M2",
       "priority": "P1",
       "resources": [
         "inference-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Support frozen secondary manifests without changing primary inference"
     }
