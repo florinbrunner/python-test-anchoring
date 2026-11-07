@@ -5,7 +5,7 @@ Team 18: Aarnav Parikshat Sawant, Christopher Blanchard Linder Jr., Florin Domin
 Repository: <https://github.com/florinbrunner/python-test-anchoring>
 
 **Working outline, November 6, 2026. No held-out results or submission claim.**
-Florin owns this report, with all three members contributing and verifying it.
+Florin owns this report; all three members are expected to contribute and verify it.
 This is the canonical report source until the final template is prepared. Keep the
 repository URL on the first page of the final PDF. The required format is NeurIPS
 2026, with 8–10 pages excluding references and appendices; this Markdown outline
