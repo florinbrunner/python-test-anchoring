@@ -5,7 +5,7 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from src.test_anchoring.data import DataTask, load_task, validate_disjoint
+from src.test_anchoring.data import DataTask, validate_disjoint
 
 RECORD = Path(__file__).resolve().parents[2] / "records/curation/mbpp-4-development.json"
 
@@ -13,6 +13,8 @@ RECORD = Path(__file__).resolve().parents[2] / "records/curation/mbpp-4-developm
 class DataContractTests(unittest.TestCase):
     def setUp(self):
         self.record = json.loads(RECORD.read_text())
+        # Boundary tests model an unreviewed record independently of live attestations.
+        self.record["reviews"] = []
         self.task = DataTask(self.record)
 
     def approval(self, human, digest):
@@ -25,7 +27,7 @@ class DataContractTests(unittest.TestCase):
         }
 
     def test_pending_humans_block_every_generation_condition(self):
-        self.assertFalse(load_task(RECORD).approved)
+        self.assertFalse(self.task.approved)
         for condition in "ABCD":
             with self.assertRaisesRegex(ValueError, "Two human"):
                 self.task.generation_bundle(condition)

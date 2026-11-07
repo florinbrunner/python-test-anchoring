@@ -2,9 +2,9 @@
 
 T001 prepares one MBPP+ development candidate, `Mbpp/4`, from EvalPlus MBPP+
 v0.2.0. This is a curation packet and engineering contract, not a research result.
-**Florin’s first human review is recorded; a second distinct human verdict remains
-pending.** Do not use it for generation or research execution until both humans’
-actual evidence has been recorded and reviewed.
+**Florin’s and Aarnav’s explicit human verdicts are linked in the record.** The lead
+must assess their evidence and disclosed review methods before accepting T001.
+Research execution still requires its separate approved run manifest and permissions.
 
 ## Record and usage
 
@@ -21,7 +21,7 @@ task = load_task("records/curation/mbpp-4-development.json")
 print(task.material_sha256)
 preview = task.generation_bundle("A", preparation=True)
 validate_disjoint([task], [])
-# task.generation_bundle("A") raises until two content-bound human reviews exist.
+# Default generation checks two distinct content-bound human attestations.
 ```
 
 `preparation=True` exists only for boundary inspection and adapter development.
@@ -63,8 +63,9 @@ This is evaluator-only reasoning; it must not accompany a generation request.
 All 3 upstream base inputs and 106 plus inputs satisfy the curated predicate.
 Tests verify that fact without executing upstream assertions or implementation
 source. The lead has since supplied the isolated reference/witness evidence linked below;
-this author did not execute stored implementations. The second human verification
-remains pending. Generated suites must always use the T002 isolated
+this author did not execute stored implementations. The two human verdicts and
+their review-method limits are linked below. Generated suites must always use the
+T002 isolated
 collection/execution path, with no host fallback.
 
 ## Retained isolated validation evidence
@@ -114,10 +115,23 @@ It is curation evidence, not model output, a held-out result or human approval.
 explicitly approves the specification, reference and defect witness for this digest,
 with the original evidence limits understood. That comment transcribes Florin’s
 explicit human answers; it is not an independent agent approval. A second distinct
-human verdict is still required. This documentation update leaves candidate and
-witness bytes, including the record’s empty `reviews` list, unchanged. Verified
-content-bound attestations must be entered through the review procedure below
-before generation can pass its existing two-human gate.
+human verdict was still required at that documentation handoff.
+
+[Aarnav’s subsequent explicit approval](https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6713315739)
+records a guided review in his own chat: he answered the specification example,
+accepted the displayed reference, identified the defective output and explicitly
+approved the specification/reference and defect witness. He had prior exposure to
+the defect explanation. The agent explained and summarized the retained execution
+fields and evidence; this does not claim independent inspection of every linked
+file, all 109 cases or a new execution by Aarnav. The linked transcription preserves
+his actual answers and these limits for lead assessment.
+
+The record now contains both distinct humans’ content-bound attestations with their
+Issue evidence URLs. Only `reviews` changed; public/evaluator material and witness
+bytes retain the same digest above. The loader’s data-approval predicate now passes,
+but it does not establish lead acceptance, permission to launch a run, independent
+replication or coursework submission. Lead review must assess the disclosed human
+review evidence before completing T001.
 
 ## Selection, exposure and provenance
 
@@ -176,8 +190,9 @@ This selection is one preparation candidate, not a frozen 20/100 sampling policy
    Queue completion still belongs to the lead; an engineering PR alone does not
    satisfy the two-human acceptance criterion or authorize a research run.
 
-Only Florin’s linked first human review is recorded here; no second human review,
-model run or coursework submission is claimed by this packet.
+Both humans’ linked explicit verdicts are recorded with the review-method limits
+above; no model run or coursework submission is claimed by this packet.
 Technical reference/witness execution is attributed to the retained lead evidence
-above; no new execution occurred in this author update. The pending human gate
+above; no new execution occurred in this author update. Lead assessment of the
+human evidence and separate research-run gates
 must remain visible in its PR and Issue.
