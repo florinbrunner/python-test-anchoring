@@ -34688,6 +34688,31 @@
         "op": "fde3e141-291b-48c3-9691-f2e75219bc16",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794095925,
+      "command": {
+        "action": "claim",
+        "op": "5e0cd0e0-7fda-4368-a5c5-6b229c3cebc0",
+        "session": "0d078c5b-7ad4-4196-b3a4-3b2ccee93701",
+        "task": "T034"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794099525,
+          "progress": "claimed",
+          "session": "0d078c5b-7ad4-4196-b3a4-3b2ccee93701",
+          "started_at": 1794095925
+        },
+        "op": "5e0cd0e0-7fda-4368-a5c5-6b229c3cebc0",
+        "state": "leased",
+        "submission": null,
+        "task": "T034"
+      }
     }
   ],
   "intake": {
@@ -40618,6 +40643,24 @@
         },
         "op": "5da000cb-cb2f-41ad-9b3f-07d55459f076",
         "task": "_intake"
+      }
+    },
+    "5e0cd0e0-7fda-4368-a5c5-6b229c3cebc0": {
+      "fingerprint": "6649b6442c861f6d08d0d9067ab5bd5b1d197c8d44b5e64c44b97dfebb37b77f",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794099525,
+          "progress": "claimed",
+          "session": "0d078c5b-7ad4-4196-b3a4-3b2ccee93701",
+          "started_at": 1794095925
+        },
+        "op": "5e0cd0e0-7fda-4368-a5c5-6b229c3cebc0",
+        "state": "leased",
+        "submission": null,
+        "task": "T034"
       }
     },
     "5e0e603d-b74f-4a56-98b6-a7a6f5187099": {
@@ -49245,19 +49288,25 @@
         "T031",
         "T033"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T034",
       "issue": 106,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794099525,
+        "progress": "claimed",
+        "session": "0d078c5b-7ad4-4196-b3a4-3b2ccee93701",
+        "started_at": 1794095925
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "execution-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Bind historical diagnostic tests to their original registry"
     }
