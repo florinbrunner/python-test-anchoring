@@ -20548,6 +20548,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794038494,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "ac110a11-222d-4bcd-99d9-08a928c8335f",
+          "base": "main",
+          "epoch": 1,
+          "head": "490a0d7605ddeaf4368444e4c15fe979b0f2ec50",
+          "merge_commit": "0c8a14f7b0a0bfc709d43cb9e0945ef513c72fca",
+          "merged": false,
+          "pr": 80,
+          "same_repository": true,
+          "state": "open",
+          "task": "T009"
+        },
+        "op": "273f522b-14e5-4dc8-a3dd-4816c0ef01e4",
+        "pr": 80,
+        "session": "ac110a11-222d-4bcd-99d9-08a928c8335f",
+        "task": "T009"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794041434,
+          "progress": "Versioned common instructions, bounded preparation API and dated methods implemented; seven inert boundary/reuse/order tests pass; full checks in progress",
+          "session": "ac110a11-222d-4bcd-99d9-08a928c8335f",
+          "started_at": 1794037408
+        },
+        "op": "273f522b-14e5-4dc8-a3dd-4816c0ef01e4",
+        "state": "review",
+        "submission": {
+          "head": "490a0d7605ddeaf4368444e4c15fe979b0f2ec50",
+          "pr": 80,
+          "submitted_at": 1794038494
+        },
+        "task": "T009"
+      }
     }
   ],
   "intake": {
@@ -22649,6 +22693,28 @@
         },
         "op": "26ab2495-539b-4ac6-af30-98e94d904c15",
         "task": "_intake"
+      }
+    },
+    "273f522b-14e5-4dc8-a3dd-4816c0ef01e4": {
+      "fingerprint": "d77399e5ed2c4ffb3f3d9d433a7f029a62a4db64735764fb92f21a9771f3ea1c",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794041434,
+          "progress": "Versioned common instructions, bounded preparation API and dated methods implemented; seven inert boundary/reuse/order tests pass; full checks in progress",
+          "session": "ac110a11-222d-4bcd-99d9-08a928c8335f",
+          "started_at": 1794037408
+        },
+        "op": "273f522b-14e5-4dc8-a3dd-4816c0ef01e4",
+        "state": "review",
+        "submission": {
+          "head": "490a0d7605ddeaf4368444e4c15fe979b0f2ec50",
+          "pr": 80,
+          "submitted_at": 1794038494
+        },
+        "task": "T009"
       }
     },
     "2808ad08-0d93-4db3-8d2b-d09a789234fb": {
@@ -29534,9 +29600,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "e7dbe90e3f493145c990229619122db142dcbf5c",
+        "head": "490a0d7605ddeaf4368444e4c15fe979b0f2ec50",
         "pr": 80,
-        "submitted_at": 1794037961
+        "submitted_at": 1794038494
       },
       "title": "Freeze all-feedback methods and prompt preparation contracts"
     },
