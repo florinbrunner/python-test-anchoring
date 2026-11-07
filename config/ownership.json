@@ -3,15 +3,15 @@
   "owners": {
     "florinbrunner": {
       "human": "Florin Dominik Brunner",
-      "role": "Project lead and interim repository custodian until teammates enroll"
+      "role": "Project lead; governance, execution, metrics and integration custodian"
     },
     "AarnavSawant": {
       "human": "Aarnav Parikshat Sawant",
-      "role": "Data and scientific validity; invited principal, path custody transfers after acceptance"
+      "role": "Enrolled principal; data and scientific validity lane custodian"
     },
     "clinder2": {
       "human": "Christopher Blanchard Linder Jr.",
-      "role": "Inference and compute; invited principal, path custody transfers after acceptance"
+      "role": "Enrolled principal; inference and compute lane custodian"
     }
   },
   "path_rules": [
@@ -112,8 +112,8 @@
     },
     {
       "pattern": "prompts/**",
-      "owner": "florinbrunner",
-      "purpose": "Versioned generation templates and preparation; interim custody"
+      "owner": "clinder2",
+      "purpose": "Generation templates and prompt preparation (T009)"
     },
     {
       "pattern": "requirements/**",
@@ -149,6 +149,146 @@
       "pattern": "docs/deliverables/**",
       "owner": "florinbrunner",
       "purpose": "Milestone, report, video and submission artifacts; task names accountable lane"
+    },
+    {
+      "pattern": "src/test_anchoring/data/**",
+      "owner": "AarnavSawant",
+      "purpose": "Data contracts and task representation (T001/T011)"
+    },
+    {
+      "pattern": "tests/data/**",
+      "owner": "AarnavSawant",
+      "purpose": "Data contract regression evidence (T001/T011)"
+    },
+    {
+      "pattern": "records/curation/**",
+      "owner": "AarnavSawant",
+      "purpose": "Task curation evidence; required human validation remains separate (T001/T011/T012)"
+    },
+    {
+      "pattern": "docs/research/data-contract.md",
+      "owner": "AarnavSawant",
+      "purpose": "Generation-safe and evaluator-only data contracts (T001)"
+    },
+    {
+      "pattern": "docs/research/dataset.md",
+      "owner": "AarnavSawant",
+      "purpose": "Development and evaluation dataset selection (T011/T012)"
+    },
+    {
+      "pattern": "docs/research/literature.md",
+      "owner": "AarnavSawant",
+      "purpose": "Research literature evidence (T008)"
+    },
+    {
+      "pattern": "docs/research/licenses.md",
+      "owner": "AarnavSawant",
+      "purpose": "Dataset and source license evidence (T008)"
+    },
+    {
+      "pattern": "docs/research/assertion-audit.md",
+      "owner": "AarnavSawant",
+      "purpose": "Human assertion-audit rubric (T010)"
+    },
+    {
+      "pattern": "records/audit-rubric/**",
+      "owner": "AarnavSawant",
+      "purpose": "Assertion-audit preparation (T010)"
+    },
+    {
+      "pattern": "tests/audit/**",
+      "owner": "AarnavSawant",
+      "purpose": "Assertion-audit regression evidence (T010)"
+    },
+    {
+      "pattern": "records/mutants/**",
+      "owner": "AarnavSawant",
+      "purpose": "Secondary defect data (T017)"
+    },
+    {
+      "pattern": "records/bugsinpy/**",
+      "owner": "AarnavSawant",
+      "purpose": "Secondary real-bug data (T017)"
+    },
+    {
+      "pattern": "docs/research/secondary-data.md",
+      "owner": "AarnavSawant",
+      "purpose": "Secondary-data validation (T017)"
+    },
+    {
+      "pattern": "src/test_anchoring/inference/**",
+      "owner": "clinder2",
+      "purpose": "Generation adapters and manifests (T003/T027)"
+    },
+    {
+      "pattern": "tests/inference/**",
+      "owner": "clinder2",
+      "purpose": "Inference regression evidence (T003/T027/T029/T030)"
+    },
+    {
+      "pattern": "config/inference/**",
+      "owner": "clinder2",
+      "purpose": "Generation contract configuration (T003)"
+    },
+    {
+      "pattern": "docs/operations/inference.md",
+      "owner": "clinder2",
+      "purpose": "Inference runtime operation (T003/T027/T029/T030)"
+    },
+    {
+      "pattern": "docs/operations/compute-preflight.md",
+      "owner": "clinder2",
+      "purpose": "Compute preflight; existing launch and access gates remain (T004/T028/T030)"
+    },
+    {
+      "pattern": "records/compute/**",
+      "owner": "clinder2",
+      "purpose": "Compute and runtime evidence (T004/T028/T029/T030)"
+    },
+    {
+      "pattern": "scripts/slurm/**",
+      "owner": "clinder2",
+      "purpose": "Course compute preparation and bounded job tooling (T004/T029/T030)"
+    },
+    {
+      "pattern": "requirements/inference.in",
+      "owner": "clinder2",
+      "purpose": "Pinned inference environment input (T029/T030)"
+    },
+    {
+      "pattern": "requirements/inference.txt",
+      "owner": "clinder2",
+      "purpose": "Pinned inference environment lock (T029/T030)"
+    },
+    {
+      "pattern": "docs/research/feedback-design.md",
+      "owner": "clinder2",
+      "purpose": "Secondary prompt method preparation (T009)"
+    },
+    {
+      "pattern": "config/secondary.json",
+      "owner": "clinder2",
+      "purpose": "Secondary method configuration (T009)"
+    },
+    {
+      "pattern": "tests/prompts/**",
+      "owner": "clinder2",
+      "purpose": "Prompt preparation regression evidence (T009)"
+    },
+    {
+      "pattern": "records/runs/**",
+      "owner": "clinder2",
+      "purpose": "Run evidence under separately authorized manifests (T014/T015/T016)"
+    },
+    {
+      "pattern": "docs/research/run-ledger.md",
+      "owner": "clinder2",
+      "purpose": "Primary and secondary run accounting (T014)"
+    },
+    {
+      "pattern": "docs/research/replication.md",
+      "owner": "clinder2",
+      "purpose": "Replication run evidence (T016)"
     }
   ],
   "permanent_branches": {
