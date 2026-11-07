@@ -27727,6 +27727,31 @@
         "task": "_catalog",
         "task_count": 31
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794080351,
+      "command": {
+        "action": "claim",
+        "op": "461c4a36-e4c7-44b1-96d1-dea4b3d3eb2b",
+        "session": "a7a181c3-eb4b-4345-a0eb-91fb6944c089",
+        "task": "T031"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794083951,
+          "progress": "claimed",
+          "session": "a7a181c3-eb4b-4345-a0eb-91fb6944c089",
+          "started_at": 1794080351
+        },
+        "op": "461c4a36-e4c7-44b1-96d1-dea4b3d3eb2b",
+        "state": "leased",
+        "submission": null,
+        "task": "T031"
+      }
     }
   ],
   "intake": {
@@ -31656,6 +31681,24 @@
           "submitted_at": 1794025702
         },
         "task": "T002"
+      }
+    },
+    "461c4a36-e4c7-44b1-96d1-dea4b3d3eb2b": {
+      "fingerprint": "812724cf4bd75cc59dcde38bb41709e4c842fb98e22a0ed2fc3dc47eb754a948",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794083951,
+          "progress": "claimed",
+          "session": "a7a181c3-eb4b-4345-a0eb-91fb6944c089",
+          "started_at": 1794080351
+        },
+        "op": "461c4a36-e4c7-44b1-96d1-dea4b3d3eb2b",
+        "state": "leased",
+        "submission": null,
+        "task": "T031"
       }
     },
     "46c20220-5229-4163-b04e-f572e1a6827c": {
@@ -39770,20 +39813,26 @@
       "depends_on": [
         "T025"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T031",
       "issue": 93,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794083951,
+        "progress": "claimed",
+        "session": "a7a181c3-eb4b-4345-a0eb-91fb6944c089",
+        "started_at": 1794080351
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "execution-contract",
         "curation-validation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Report bounded witness diagnostics and retain supplementary Mbpp/4 evidence"
     }
