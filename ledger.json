@@ -13101,12 +13101,80 @@
         },
         "task": "T001"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794027229,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 1,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "5edf353feef4d767ebd987b9afe99459d934f894216448228453bb31ee524739",
+              "id": "issue:1",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1"
+            },
+            {
+              "author": "AarnavSawant",
+              "hash": "55f5e02a70b8f80fec9e805aaa492b707764a7814765f5519dc814121cb3fd95",
+              "id": 6702475876,
+              "updated_at": "2026-11-07T04:52:14Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6702475876"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1",
+          "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
+        },
+        "issue": 1,
+        "op": "6c78feca-0056-45b0-8243-c4284d18284a",
+        "session": "a295d31e-09bc-45bc-bd5f-80da4b182082",
+        "task": "_intake",
+        "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 1,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794028129,
+            "session": "a295d31e-09bc-45bc-bd5f-80da4b182082",
+            "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003869,
+            "disposition": "baseline",
+            "issue": 1,
+            "note": "Existing setup issue; future comments remain pending",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5edf353feef4d767ebd987b9afe99459d934f894216448228453bb31ee524739",
+                "id": "issue:1",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1",
+            "version": "18cb09957fe1de745e7ee57ec9ca7b9f272c92a6449a667a92b96f7dc266bac8"
+          }
+        },
+        "op": "6c78feca-0056-45b0-8243-c4284d18284a",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
     "1": {
-      "epoch": 0,
-      "lease": null,
+      "epoch": 1,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794028129,
+        "session": "a295d31e-09bc-45bc-bd5f-80da4b182082",
+        "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794003869,
@@ -15967,6 +16035,40 @@
           }
         },
         "op": "6ba0d34b-f6a2-4e52-83be-7ecf0e804ac7",
+        "task": "_intake"
+      }
+    },
+    "6c78feca-0056-45b0-8243-c4284d18284a": {
+      "fingerprint": "f1e127133acd6f1c6e3c861046493859ebaee5973f0c55cbde4d60bc293a000b",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 1,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794028129,
+            "session": "a295d31e-09bc-45bc-bd5f-80da4b182082",
+            "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794003869,
+            "disposition": "baseline",
+            "issue": 1,
+            "note": "Existing setup issue; future comments remain pending",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5edf353feef4d767ebd987b9afe99459d934f894216448228453bb31ee524739",
+                "id": "issue:1",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1",
+            "version": "18cb09957fe1de745e7ee57ec9ca7b9f272c92a6449a667a92b96f7dc266bac8"
+          }
+        },
+        "op": "6c78feca-0056-45b0-8243-c4284d18284a",
         "task": "_intake"
       }
     },
