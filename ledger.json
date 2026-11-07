@@ -18299,6 +18299,50 @@
         "submission": null,
         "task": "T026"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794034571,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "a0b15213-e1f6-4e1c-aca3-0f46434663cd",
+          "base": "main",
+          "epoch": 1,
+          "head": "6dd4d4b43d10977dbb55a994ae251fa5fe0465e0",
+          "merge_commit": "0054db62c1b9c0fee67225756b0fb81eafec966d",
+          "merged": false,
+          "pr": 76,
+          "same_repository": true,
+          "state": "open",
+          "task": "T026"
+        },
+        "op": "80eba052-cb75-4d63-a11d-db7279c6456f",
+        "pr": 76,
+        "session": "a0b15213-e1f6-4e1c-aca3-0f46434663cd",
+        "task": "T026"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794038048,
+          "progress": "claimed",
+          "session": "a0b15213-e1f6-4e1c-aca3-0f46434663cd",
+          "started_at": 1794034448
+        },
+        "op": "80eba052-cb75-4d63-a11d-db7279c6456f",
+        "state": "review",
+        "submission": {
+          "head": "6dd4d4b43d10977dbb55a994ae251fa5fe0465e0",
+          "pr": 76,
+          "submitted_at": 1794034571
+        },
+        "task": "T026"
+      }
     }
   ],
   "intake": {
@@ -22796,6 +22840,28 @@
         "task": "_review"
       }
     },
+    "80eba052-cb75-4d63-a11d-db7279c6456f": {
+      "fingerprint": "e98171979f1d78245ab7f01636cd536561f892a3870882e6dca67cba40c97518",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794038048,
+          "progress": "claimed",
+          "session": "a0b15213-e1f6-4e1c-aca3-0f46434663cd",
+          "started_at": 1794034448
+        },
+        "op": "80eba052-cb75-4d63-a11d-db7279c6456f",
+        "state": "review",
+        "submission": {
+          "head": "6dd4d4b43d10977dbb55a994ae251fa5fe0465e0",
+          "pr": 76,
+          "submitted_at": 1794034571
+        },
+        "task": "T026"
+      }
+    },
     "8241797a-3641-4c9b-997a-12545233fae1": {
       "fingerprint": "876cac929db2edf6bcefc3e3305e55ec0396949b5c512a93627b106bd771cb19",
       "result": {
@@ -26974,8 +27040,12 @@
       "resources": [
         "registry-tests"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "6dd4d4b43d10977dbb55a994ae251fa5fe0465e0",
+        "pr": 76,
+        "submitted_at": 1794034571
+      },
       "title": "Make registry tests support reviewed candidate additions"
     }
   }
