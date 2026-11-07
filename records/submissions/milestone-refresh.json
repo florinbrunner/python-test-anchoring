@@ -15,16 +15,16 @@
     "final_slot": "2026-11-07T20:00:00-05:00",
     "driver": "Existing lead heartbeat aligned to quarter-hours"
   },
-  "completed_slot": "2026-11-07T04:00:00-05:00",
-  "completed_at": "2026-11-07T09:04:40.756651+00:00",
+  "completed_slot": "2026-11-07T08:00:00-05:00",
+  "completed_at": "2026-11-07T13:10:12.121682+00:00",
   "completion_kind": "Scheduled factual refresh; exact final text-control scan complete; Human classification not achieved",
   "source": {
     "path": "docs/deliverables/milestone/milestone.md",
-    "sha256": "sha256:347e04f5fd4d34ab87ec423eef93b2576aab99a2e887ad4f20c053c270a183aa"
+    "sha256": "sha256:c49eaec65fc63ae7dc9b7c6b00391bec80d77d39bde21a68f443d07eff33a401"
   },
   "pdf": {
     "path": "docs/deliverables/milestone/milestone.pdf",
-    "sha256": "sha256:3ae5b5b9a8c4bc94bf646f298912f139c42cb9904b2efd4ca45dcb76d4bb5ce2",
+    "sha256": "sha256:29028c75ffad33d2f8867f5bab51d39d6554ede43cc7ccc9148e6ec9e980dde8",
     "pages": 1
   },
   "evidence_refs": [
@@ -50,28 +50,41 @@
       "issue": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6704741567",
       "observation_utc": "2026-11-07T08:52:28.476845+00:00",
       "raw_inventory_sha256": "sha256:367842dd132e33c9d52ec23af88dd4702d6c983dd5bb507a074a588bd5c15310",
-      "scope": "Actual read-only PACE metadata; T028 preservation in progress; no runtime or GPU job"
+      "scope": "Actual read-only PACE metadata archived by completed T028; no runtime or GPU job",
+      "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/85",
+      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/2c5528d39013fec56f098d202470778e990e4028"
     },
     {
       "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/65",
       "scope": "Human data reviews pending",
       "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/66d0dc178b2ae2558cc7bdf0c58d63295747f47b"
+    },
+    {
+      "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/88",
+      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/13091c43f9760549a240c6ced6fac051ebfbad02",
+      "scope": "T029 prepared primary Llama driver, pinned/audited Python 3.11 dependencies and bounded held Slurm job script; not installed or launched"
+    },
+    {
+      "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/91",
+      "scope": "T030 partial metadata-check tooling only; fresh compatibility report, provisioning and actual model verification remain pending",
+      "commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/8730eee3067343a2e2b2c28bc95c370d595d897b"
     }
   ],
   "gptzero": {
     "status": "checked",
     "operator": "Lead agent",
-    "revision": 5,
-    "report": "https://app.gptzero.me/documents/16974b14-4d4a-4cfa-8b6b-40e51acdc351",
-    "checked_text_sha256": "sha256:39767a912f47968f0247fbbe438b73647d9d7ec5d084d3807704dc6a1a08105f",
-    "candidate_extraction_sha256": "sha256:c2285fa7f39ad76ed420c346c1284b0e5bb847b41ece04df0b9cacfed9d1be01",
+    "revision": 6,
+    "report": "https://app.gptzero.me/documents/b51fadee-bff6-44f7-85ce-3c6f65d26f76",
+    "checked_text_sha256": "sha256:2eb9318affe6370bb99276e5cf290775fc59781393a1bf7d7238bf4690bc28b6",
+    "candidate_extraction_sha256": "sha256:a94541b847f95bb98a443a143a2080809e784d8a9befec7261985a841f6dec07",
     "history_records": [
       "records/submissions/milestone-revisions/00-baseline/scan.json",
       "records/submissions/milestone-revisions/01-rewrite/scan.json",
       "records/submissions/milestone-revisions/02-rewrite/scan.json",
       "records/submissions/milestone-revisions/03-rewrite/scan.json",
       "records/submissions/milestone-revisions/04-refresh-0000/scan.json",
-      "records/submissions/milestone-revisions/05-refresh-0400/scan.json"
+      "records/submissions/milestone-revisions/05-refresh-0400/scan.json",
+      "records/submissions/milestone-revisions/06-refresh-0800/scan.json"
     ],
     "maximum_substantive_rewrites": 3,
     "remaining_detector_informed_rewrites": 0,
@@ -84,9 +97,9 @@
     "predicted_class": "AI-generated",
     "confidence": "highly confident",
     "human_classification_achieved": false,
-    "observed_ai_impact_span_count": 29,
+    "observed_ai_impact_span_count": 19,
     "full_hover_coverage": "unknown",
-    "current_record": "records/submissions/milestone-revisions/05-refresh-0400/scan.json"
+    "current_record": "records/submissions/milestone-revisions/06-refresh-0800/scan.json"
   },
   "human_review": {
     "status": "pending",

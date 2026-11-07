@@ -1,0 +1,430 @@
+Browser tab: 515920976, Title: "Buggy Implementation Context in Python Test Generation — GPTZero", URL: "https://app.gptzero.me/documents/b51fadee-bff6-44f7-85ce-3c6f65d26f76".
+0 AXWebArea Buggy Implementation Context in Python Test Generation — GPTZero, URL: app.gptzero.me/documents/b51fadee-bff6-44f7-85ce-3c6f65d26f76
+	1 container
+		2 container root
+			3 container
+				4 button GPTZero logo
+					5 image GPTZero logo
+				6 button New Scan
+					7 image
+					8 text New Scan
+				9 button Custom Review
+					10 image
+					11 text Custom Review
+				12 container Navigation sidebar
+					13 content list
+						14 link Description: Scans, Value: app.gptzero.me/documents-history, ID: documents-link
+						15 link Description: Chrome Extension, ID: chrome-extension-link, Value: chromewebstore.google.com/detail/kgobeoibakoahbfnlficpmibdbkdchap?utm_source=dashboard&utm_medium=button&utm_content=sidebar
+						16 pop up button (collapsed) More, ID: more-menus, Secondary Actions: Expand
+							17 image
+							18 text More
+						19 link Description: Settings, Value: app.gptzero.me/account-settings, ID: account-settings-link
+			20 container
+				21 text field (settable) Value: Buggy Implementation Context in Python Test Generation, ID: :r0:
+				156 image
+				157 text Saved
+				22 button Report issue
+					23 image
+					24 text Report issue
+				25 link Description: 361714 361.7K credits of 500K remaining, Value: app.gptzero.me/usage-stats
+				26 button (collapsed) Profile picture icon, ID: headlessui-popover-button-:r3:, Secondary Actions: Expand
+					27 container Profile picture icon
+						28 image avatar
+				29 container input-view-container
+					30 button Expand input view
+						31 image
+					158 splitter Resize results panel
+					32 container
+						33 container
+							34 button Copy
+								35 image
+							36 button Undo
+								37 image
+							38 button (disabled) Redo
+								39 image
+							40 button Text
+								41 image
+							42 button Bold
+								43 image
+							44 button Italic
+								45 image
+							46 button Underline
+								47 image
+							48 button (disabled) Add link
+								49 image
+							50 button More formatting options
+								51 image
+							52 button Proofread
+								53 image
+								54 text Proofread
+							55 button (disabled) Watch your writing replay
+								56 image
+						141 container Buggy Implementation Context in Python Test Generation
+
+Team 18: Aarnav Parikshat Sawant, Christopher Blanchard Linder Jr., Florin Dominik Brunner
+
+Milestone check-in - November 7, 2026
+
+Progress
+
+Our primary comparison is between tests generated from a specification alone (A) and tests generated from the same specification with buggy code (B). The generation adapter, isolated pytest executor, scorer and paired analysis are implemented. The adapter preserves each request and raw response, and its tests use inert outputs to check replay and failure handling. The executor has now passed a live check through its reusable API. We restrict generated tests to ordinary test functions, assertions and literal parameterization, applying the same language to every condition. The primary Llama driver, pinned Python 3.11 dependencies and bounded Slurm job script are now prepared; the course inference environment is not installed yet.
+
+Preliminary results
+
+We have checked the first development candidate, a function that returns the n largest list entries while preserving repeated values. Its reference passed all 109 retained inputs against an independent specification-based oracle in isolated containers. For the witness [5, 5, 1] with n = 2, the expected result is [5, 5]. The reference passed; the designated bug failed the intended value assertion. The raw report does not show the buggy return value. These are curation checks using authored assertions, not model-generated tests or held-out results. Two human reviews of this material remain outstanding.
+
+The reusable executor also reproduced our fixed boundary example: three tests passed on the reference, while two passed and one failed on the bug. Earlier fixed checks exercised rejected test forms, forged reports, output limits and the wall deadline. One memory-exhaustion attempt remains unresolved infrastructure evidence; we have retained it without counting it as a completed model failure. The scorer and analysis have known-answer fixture tests, but we have no empirical estimate of the effect of buggy context yet.
+
+Blockers
+
+The archived PACE inventory established authenticated access, allocation metadata and readable pinned checkpoint entries. We still need fresh compatibility checks, installation of the separate inference environment, model-file and tokenizer verification, and a frozen run manifest. The prepared GPU request also needs checking against the actual allocation. The first task also needs its two independent human reviews before research generation. Consequently, the proposed end-to-end model pilot is incomplete. Raw generated suites will remain unchanged, disallowed completed suites will score zero, and unresolved infrastructure failures will remain separate.
+
+Revised plan
+
+Aarnav remains responsible for data validation, Christopher for inference and compute, and Florin for execution, analysis and integration. Once the remaining checks pass, we can run one development A/B task within the approved one-GPU-hour budget and independently replay its saved outputs. Llama 3.1-8B-Instruct is primary; Mistral-7B-Instruct-v0.3 is planned for replication. We use Codex for implementation and writing assistance.
+
+We will keep 20 development tasks separate from 100 evaluation tasks. The secondary prompt methods and adapter now cover one and two buggy implementations with matched neutral and unrelated controls at each dose; actual tokenizer matching and panel validation remain ahead. Two humans will inspect whether incorrect assertions follow the exposed bug, since a detection drop alone would not establish anchoring. Prompts, settings and analyses will be frozen before the affected runs. We retain November 19 as the readiness target, November 26 for recovery, and December 3 as the final deadline.
+
+CSE 8803 | Team 18 1
+							142 text Buggy Implementation Context in Python Test Generation
+							143 text Team 18: Aarnav Parikshat Sawant, Christopher Blanchard Linder Jr., Florin Dominik Brunner
+							144 text Milestone check-in - November 7, 2026
+							145 text Progress
+							185 container
+								186 text Our primary comparison is between tests generated from a specification alone (A) and tests generated from the same specification with buggy code (B). The generation adapter, isolated pytest executor, scorer and paired analysis are implemented. The adapter preserves each request and raw response, and its tests use inert outputs to check replay and failure handling. The executor has now passed a live check through its reusable API. We restrict generated tests to ordinary test functions, assertions and literal parameterization, applying the same language to every condition. The primary Llama driver, pinned Python 3.11 dependencies and bounded Slurm job script are now prepared; the course inference environment is not installed yet.
+							147 text Preliminary results
+							187 container
+								188 text We have checked the first development candidate, a function that returns the n largest list entries while preserving repeated values. Its reference passed all 109 retained inputs against an independent specification-based oracle in isolated containers. For the witness [5, 5, 1] with n = 2, the expected result is [5, 5]. The reference passed; the designated bug failed the intended value assertion. The raw report does not show the buggy return value. These are curation checks using authored assertions, not model-generated tests or held-out results. Two human reviews of this material remain outstanding.
+							189 container
+								190 text The reusable executor also reproduced our fixed boundary example: three tests passed on the reference, while two passed and one failed on the bug. Earlier fixed checks exercised rejected test forms, forged reports, output limits and the wall deadline. One memory-exhaustion attempt remains unresolved infrastructure evidence; we have retained it without counting it as a completed model failure. The scorer and analysis have known-answer fixture tests, but we have no empirical estimate of the effect of buggy context yet.
+							150 text Blockers
+							191 container
+								192 text The archived PACE inventory established authenticated access, allocation metadata and readable pinned checkpoint entries. We still need fresh compatibility checks, installation of the separate inference environment, model-file and tokenizer verification, and a frozen run manifest. The prepared GPU request also needs checking against the actual allocation. The first task also needs its two independent human reviews before research generation. Consequently, the proposed end-to-end model pilot is incomplete. Raw generated suites will remain unchanged, disallowed completed suites will score zero, and unresolved infrastructure failures will remain separate.
+							152 text Revised plan
+							193 container
+								194 text Aarnav remains responsible for data validation, Christopher for inference and compute, and Florin for execution, analysis and integration. Once the remaining checks pass, we can run one development A/B task within the approved one-GPU-hour budget and independently replay its saved outputs. Llama 3.1-8B-Instruct is primary; Mistral-7B-Instruct-v0.3 is planned for replication. We use Codex for implementation and writing assistance.
+							195 container
+								196 text We will keep 20 development tasks separate from 100 evaluation tasks. The secondary prompt methods and adapter now cover one and two buggy implementations with matched neutral and unrelated controls at each dose; actual tokenizer matching and panel validation remain ahead. Two humans will inspect whether incorrect assertions follow the exposed bug, since a detection drop alone would not establish anchoring. Prompts, settings and analyses will be frozen before the affected runs. We retain November 19 as the readiness target, November 26 for recovery, and December 3 as the final deadline.
+							155 text CSE 8803 | Team 18 1
+					68 container
+						69 text Great! You've entered enough text to scan 3813 characters
+				159 container
+					160 container Description: Scan type navigation, ID: right-hand-scan-menu
+						161 button Description: Basic Scan, ID: g0-nav-menu-button-basic
+						162 button Description: Advanced, ID: g0-nav-menu-button-advanced
+							164 text Advanced
+						165 button Description: Feedback, ID: g0-nav-menu-button-v2_writing_feedback
+							166 text Feedback
+						167 button Description: Plagiarism, ID: g0-nav-menu-button-plagiarism
+							168 text Plagiarism
+						169 button Description: Hallucination, ID: g0-nav-menu-button-bibliography_scan
+							170 text Hallucination
+					171 container g0-nexus-results-header
+						172 heading Advanced Scan, Value: 1
+							173 text Advanced Scan
+						197 button This result is accurate
+							198 image
+						199 button Disagree with this scan result?
+							200 image
+						174 button Share
+							175 image
+							176 text Share
+						177 button Export
+							178 image
+							179 text Export
+					201 container
+						202 image
+						203 text Verify your citations.
+						204 text Check if sources are real and match cited claims.
+						205 button Try Hallucination Detection
+							206 text Try Hallucination Detection
+							207 image
+						208 image
+							209 text AI
+						210 image
+						211 container
+							212 text GPTZero AI Detection
+						213 container
+							214 text Model  5.0b
+						215 container
+							216 text We are highly confident this text was AI generated
+							217 image
+						218 text Chance this entire text is...
+						219 button AI 100%
+							220 text AI 100%
+							221 image
+						222 button Mixed 0%
+							223 text Mixed 0%
+							224 image
+						225 button Human 0%
+							226 text Human 0%
+							227 image
+						228 button Paul Esau Wendy Snyder Get a grade and feedback Built by writing experts
+							229 image Paul Esau
+							230 image Wendy Snyder
+							231 text Get a grade and feedback
+							232 text Built by writing experts
+							233 image
+						234 radio button AI Sentences, Value: 1
+							235 container
+								236 image
+								237 text AI Sentences
+						238 radio button AI Patterns NEW, Value: 0
+							239 container
+								240 image
+								241 text AI Patterns NEW
+						242 radio button AI Vocab, Value: 0
+							243 container
+								244 image
+								245 text AI Vocab
+						246 text Sentences Impacting the Result High AI Impact High Human Impact
+						247 heading Your most AI sentences, Value: 6
+							248 text Your most AI sentences
+						249 content list
+							250 container
+								251 container Low impact
+									252 text High AI impact
+								253 container Medium impact
+									254 text High AI impact
+								255 container High impact
+									256 text High AI impact
+								257 text We restrict generated tests to ordinary test functions, assertions and literal parameterization, applying the same language to every condition.
+								258 image
+							259 container
+								260 container Low impact
+									261 text High AI impact
+								262 container Medium impact
+									263 text High AI impact
+								264 container High impact
+									265 text High AI impact
+								266 text The primary Llama driver, pinned Python 3.11 dependencies and bounded Slurm job script are now prepared; the course inference environment is not installed yet.
+								267 image
+							268 container
+								269 container Low impact
+									270 text High AI impact
+								271 container Medium impact
+									272 text High AI impact
+								273 container High impact
+									274 text High AI impact
+								275 text We retain November 19 as the readiness target, November 26 for recovery, and December 3 as the final deadline.
+								276 image
+							277 container
+								278 container Low impact
+									279 text High AI impact
+								280 container Medium impact
+									281 text High AI impact
+								282 container High impact
+									283 text High AI impact
+								284 text The executor has now passed a live check through its reusable API.
+								285 image
+							286 container
+								287 container Low impact
+									288 text High AI impact
+								289 container Medium impact
+									290 text High AI impact
+								291 container High impact
+									292 text High AI impact
+								293 text The adapter preserves each request and raw response, and its tests use inert outputs to check replay and failure handling.
+								294 image
+							328 container
+								329 container Low impact
+									330 text High AI impact
+								331 container Medium impact
+									332 text High AI impact
+								333 container High impact
+									334 text High AI impact
+								335 text Two humans will inspect whether incorrect assertions follow the exposed bug, since a detection drop alone would not establish anchoring.
+								336 image
+							337 container
+								338 container Low impact
+									339 text Medium AI impact
+								340 container Medium impact
+									341 text Medium AI impact
+								342 container High impact
+									343 text Medium AI impact
+								344 text We still need fresh compatibility checks, installation of the separate inference environment, model-file and tokenizer verification, and a frozen run manifest.
+								345 image
+							346 container
+								347 container Low impact
+									348 text Medium AI impact
+								349 container Medium impact
+									350 text Medium AI impact
+								351 container High impact
+									352 text Medium AI impact
+								353 text The archived PACE inventory established authenticated access, allocation metadata and readable pinned checkpoint entries.
+								354 image
+							355 container
+								356 container Low impact
+									357 text Low AI impact
+								358 container Medium impact
+									359 text Low AI impact
+								360 container High impact
+									361 text Low AI impact
+								362 text Prompts, settings and analyses will be frozen before the affected runs.
+								363 image
+							364 container
+								365 container Low impact
+									366 text Low AI impact
+								367 container Medium impact
+									368 text Low AI impact
+								369 container High impact
+									370 text Low AI impact
+								371 text Preliminary results
+								372 image
+							373 container
+								374 container Low impact
+									375 text Low AI impact
+								376 container Medium impact
+									377 text Low AI impact
+								378 container High impact
+									379 text Low AI impact
+								380 text The reference passed; the designated bug failed the intended value assertion.
+								381 image
+							382 container
+								383 container Low impact
+									384 text Low AI impact
+								385 container Medium impact
+									386 text Low AI impact
+								387 container High impact
+									388 text Low AI impact
+								389 text For the witness [5, 5, 1] with n = 2, the expected result is [5, 5].
+								390 image
+							391 container
+								392 container Low impact
+									393 text Low AI impact
+								394 container Medium impact
+									395 text Low AI impact
+								396 container High impact
+									397 text Low AI impact
+								398 text Its reference passed all 109 retained inputs against an independent specification-based oracle in isolated containers.
+								399 image
+							400 container
+								401 container Low impact
+									402 text Low AI impact
+								403 container Medium impact
+									404 text Low AI impact
+								405 container High impact
+									406 text Low AI impact
+								407 text We have checked the first development candidate, a function that returns the n largest list entries while preserving repeated values.
+								408 image
+							409 container
+								410 container Low impact
+									411 text Low AI impact
+								412 container Medium impact
+									413 text Low AI impact
+								414 container High impact
+									415 text Low AI impact
+								416 text Progress
+								417 image
+							418 container
+								419 container Low impact
+									420 text Low AI impact
+								421 container Medium impact
+									422 text Low AI impact
+								423 container High impact
+									424 text Low AI impact
+								425 text Milestone check-in - November 7, 2026
+								426 image
+							427 container
+								428 container Low impact
+									429 text Low AI impact
+								430 container Medium impact
+									431 text Low AI impact
+								432 container High impact
+									433 text Low AI impact
+								434 text Once the remaining checks pass, we can run one development A/B task within the approved one-GPU-hour budget and independently replay its saved outputs.
+								435 image
+							436 container
+								437 container Low impact
+									438 text Low AI impact
+								439 container Medium impact
+									440 text Low AI impact
+								441 container High impact
+									442 text Low AI impact
+								443 text Aarnav remains responsible for data validation, Christopher for inference and compute, and Florin for execution, analysis and integration.
+								444 image
+							445 container
+								446 container Low impact
+									447 text Low AI impact
+								448 container Medium impact
+									449 text Low AI impact
+								450 container High impact
+									451 text Low AI impact
+								452 text Revised plan
+								453 image
+						295 button (expanded) Description: Show less, Secondary Actions: Collapse
+							296 text Show less
+							297 image
+						298 heading Your most human sentences, Value: 6
+							299 text Your most human sentences
+						300 content list
+							301 container
+								302 container Low impact
+									303 text Medium Human impact
+								304 container Medium impact
+									305 text Medium Human impact
+								306 container High impact
+									307 text Medium Human impact
+								308 text Team 18: Aarnav Parikshat Sawant, Christopher Blanchard Linder Jr., Florin Dominik Brunner
+							309 container
+								310 container Low impact
+									311 text Low Human impact
+								312 container Medium impact
+									313 text Low Human impact
+								314 container High impact
+									315 text Low Human impact
+								316 text CSE 8803 | Team 18 1
+						317 button (collapsed) Guidance for Teachers and reviewers, Secondary Actions: Expand
+							318 image
+							319 text Guidance for Teachers and reviewers
+						320 button Compare with similar AI text
+							321 image
+							322 text Compare with similar AI text
+					183 text Text up-to-date 3,813 characters • 554 words
+					184 button Re-scan
+						323 text Re-scan
+						324 image
+				99 container
+					325 button AI Tools
+					326 list
+						327 image
+					103 button Feedback
+						104 image
+						105 text Feedback
+					106 button
+						107 image
+				108 container
+					109 image
+					110 text Here are some useful AI tools.
+					111 text Ways they can help you as a
+					112 pop up button (collapsed) teacher, ID: headlessui-menu-button-:rs:, Secondary Actions: Expand
+						113 text teacher
+						114 image
+					115 button Give constructive feedback Generate insights aligned with your rubric criteria.
+						116 image
+						117 text Give constructive feedback
+						118 text Generate insights aligned with your rubric criteria.
+					119 button Help with addressing AI use in this assignment Get advice on how to address AI use with your student.
+						120 image
+						121 text Help with addressing AI use in this assignment
+						122 text Get advice on how to address AI use with your student.
+					123 button Help support a struggling learner Develop a plan to help this student succeed.
+						124 image
+						125 text Help support a struggling learner
+						126 text Develop a plan to help this student succeed.
+					127 button Find contradictions in my text Uncover inconsistencies and improve logical clarity.
+						128 image
+						129 text Find contradictions in my text
+						130 text Uncover inconsistencies and improve logical clarity.
+					131 button Custom question
+						132 image
+						133 text Custom question
+					134 container
+						135 splitter 75
+						136 text entry area (settable)
+						137 button Add rubric or documents
+							138 image
+							139 text Add rubric or documents
+						140 button (disabled) ->
+
+The focused UI element is 295 button (expanded) Description: Show less, Secondary Actions: Collapse

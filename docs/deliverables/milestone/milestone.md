@@ -6,7 +6,7 @@ Milestone check-in - November 7, 2026
 
 ## Progress
 
-Our primary comparison is between tests generated from a specification alone (A) and tests generated from the same specification with buggy code (B). The generation adapter, isolated pytest executor, scorer and paired analysis are implemented. The adapter preserves each request and raw response, and its tests use inert outputs to check replay and failure handling. The executor has now passed a live check through its reusable API. We restrict generated tests to ordinary test functions, assertions and literal parameterization, applying the same language to every condition.
+Our primary comparison is between tests generated from a specification alone (A) and tests generated from the same specification with buggy code (B). The generation adapter, isolated pytest executor, scorer and paired analysis are implemented. The adapter preserves each request and raw response, and its tests use inert outputs to check replay and failure handling. The executor has now passed a live check through its reusable API. We restrict generated tests to ordinary test functions, assertions and literal parameterization, applying the same language to every condition. The primary Llama driver, pinned Python 3.11 dependencies and bounded Slurm job script are now prepared; the course inference environment is not installed yet.
 
 ## Preliminary results
 
@@ -16,7 +16,7 @@ The reusable executor also reproduced our fixed boundary example: three tests pa
 
 ## Blockers
 
-PACE authentication, allocation metadata and read access to the pinned checkpoints now work. We still need the separate course inference environment, model-file and tokenizer verification, and a concrete GPU request and run manifest. The first task also needs its two independent human reviews before research generation. Consequently, the proposed end-to-end model pilot is incomplete. Raw generated suites will remain unchanged, disallowed completed suites will score zero, and unresolved infrastructure failures will remain separate.
+The archived PACE inventory established authenticated access, allocation metadata and readable pinned checkpoint entries. We still need fresh compatibility checks, installation of the separate inference environment, model-file and tokenizer verification, and a frozen run manifest. The prepared GPU request also needs checking against the actual allocation. The first task also needs its two independent human reviews before research generation. Consequently, the proposed end-to-end model pilot is incomplete. Raw generated suites will remain unchanged, disallowed completed suites will score zero, and unresolved infrastructure failures will remain separate.
 
 ## Revised plan
 
