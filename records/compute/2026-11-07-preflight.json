@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "evidence_type": "compute_preflight",
+  "task": "T004",
+  "operator": "florinbrunner",
+  "operator_session": "c3bddb26-3d95-4db4-971d-783e43c076a2",
+  "accountable_human": "Christopher",
+  "recorded_at": "2026-11-07T06:24:37Z",
+  "decision": "no-go",
+  "launch_authorized": false,
+  "evidence_status": "Current read-only gateway observations plus explicitly historical PACE inventory; no current course model/runtime validation",
+  "observations": [
+    {
+      "command": "route -n get 178.156.208.107; route -n get default",
+      "exit_code": 0,
+      "selected_result": "Both observed Mac routes use en0. No Mac VPN connection or route mutation was made."
+    },
+    {
+      "command": "ssh -o BatchMode=yes -o ConnectTimeout=10 -o ControlMaster=no -o ControlPath=none factcheck-hetzner 'hostname; id -un; sudo -n /usr/local/sbin/tid-pace-policy-check'",
+      "exit_code": 1,
+      "stdout": "benchmark-node-01\npipeline_user\n",
+      "stderr": "sudo: a password is required\n",
+      "meaning": "Gateway SSH works; required protected policy check was blocked by authentication before PACE access."
+    },
+    {
+      "command": "Read-only ip netns list, stat and selected installed helper source inspection on factcheck-hetzner",
+      "exit_code": 0,
+      "selected_result": "tid-pace exists; policy/connect helpers are root-owned mode 755; namespace handle and VPN PID file exist. Policy helper requires root and compares stateless nftables policy to a protected expected fingerprint."
+    },
+    {
+      "command": "Read-only ps for the PID named by /run/tid-pace-vpn.pid and ip -4 route get 1.1.1.1 on factcheck-hetzner",
+      "exit_code": 0,
+      "selected_result": "PID 22072 names openconnect; public host route uses eth0. Presence is not proof of current VPN authentication or isolation."
+    }
+  ],
+  "unverified": [
+    "Current protected namespace firewall fingerprint, tunnel routes, IPv4/IPv6/DNS isolation and tunnel-loss behavior",
+    "PACE authentication through a separate confined course SSH session",
+    "Current PACE association, exact GPU resource names/availability, quota and course namespace access",
+    "Current model entitlement, read permissions and actual course loader/tokenizer/environment compatibility",
+    "Measured startup, prefill and throughput; inclusive pilot completion forecast",
+    "First dataset task isolated validation evidence and two actual human approvals",
+    "Reviewed generation adapter and exact positive run manifest"
+  ],
+  "historical_inventory": {
+    "observed_on": "2026-11-06",
+    "source": "docs/operations/compute-preflight.md#historical-direct-vpn-inventory--november-6-2026",
+    "account": "fbrunner3",
+    "slurm_account": "coc",
+    "qos": "coc-ice",
+    "partition": "coc-gpu",
+    "primary_model": "meta-llama/Llama-3.1-8B-Instruct",
+    "primary_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "current_runtime_verified": false
+  },
+  "pilot_budget": {
+    "owner_authorization": "https://github.com/florinbrunner/python-test-anchoring/issues/26#issuecomment-6696926353",
+    "gpu_count_maximum": 1,
+    "gpu_hours_total_maximum": 1,
+    "first_allocation_minutes_maximum": 60,
+    "accounting": "All allocations, model startup, failed attempts and replay consume this same ceiling. A retry receives only the remaining budget.",
+    "ab_three_seed_requests": 6,
+    "ab_maximum_output_tokens": 24576,
+    "abcd_three_seed_requests": 12,
+    "abcd_maximum_output_tokens": 49152,
+    "runtime_forecast": "Unavailable until measured course runtime; token maxima are not runtime evidence."
+  },
+  "proposed_namespace": {
+    "path": "/storage/ice1/6/2/fbrunner3/python-test-anchoring",
+    "status": "Proposed only; not verified, approved or created",
+    "owner": "florinbrunner",
+    "required_before_provisioning": "Lead namespace approval, current permissions/quota, owned environment and artifact retention; no shared T+ID mutations"
+  },
+  "scoring": {
+    "platform": "Verified Mac Docker boundary from merged T002",
+    "reference": "docs/operations/sandbox.md",
+    "limit": "Engineering proof does not authorize arbitrary dataset or model-output execution; retain exact reviewed registry/run gates."
+  },
+  "next_action": {
+    "human": "Florin authenticates the narrow gateway policy check in his terminal; a later separate confined PACE session may also need GT password/Duo.",
+    "command": "ssh -t factcheck-hetzner 'sudo /usr/local/sbin/tid-pace-policy-check'",
+    "lead": "After observing policy success, arrange separate course SSH authentication and finish the missing metadata/runtime gates; publish a new reviewed positive record rather than treating this no-go as authorization."
+  },
+  "side_effects": "No PACE login, job, model load/download, package install, environment activation, remote file write, helper execution with privilege, VPN restart or route/firewall/service change. Existing T+ID check-pace.sh was read only because it writes T+ID receipts.",
+  "attribution": "Codex prepared this record and operational prose from observed commands, the existing T+ID gateway runbook/helpers and project decisions. Agent observations are not human scientific validation."
+}
