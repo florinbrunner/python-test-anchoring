@@ -328,7 +328,13 @@ class AdapterTests(unittest.TestCase):
 
 class VllmTests(unittest.TestCase):
     def test_returned_outputs_survive_contract_failures_without_resampling(self):
-        for failure in ("prompt_ids", "multiple_outputs", "multiple_results"):
+        for failure in (
+            "prompt_ids",
+            "no_prompt_ids",
+            "no_output_ids",
+            "multiple_outputs",
+            "multiple_results",
+        ):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as temporary:
                 root = Path(temporary)
                 tokenizer = ChatTokenizer(FakeTokenizer(), sha_text(FakeTokenizer.chat_template))
@@ -358,6 +364,10 @@ class VllmTests(unittest.TestCase):
                     else manifest["requests"][0]["prompt_token_ids"],
                     outputs=outputs,
                 )
+                if failure == "no_prompt_ids":
+                    result.prompt_token_ids = None
+                if failure == "no_output_ids":
+                    outputs[0].token_ids = None
                 returned = [result, deepcopy(result)] if failure == "multiple_results" else [result]
 
                 def generate(*args, _calls=calls, _returned=returned, **kwargs):

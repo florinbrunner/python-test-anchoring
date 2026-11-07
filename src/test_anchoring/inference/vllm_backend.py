@@ -61,11 +61,13 @@ class VllmBackend:
         returned = {
             "results": [
                 {
-                    "prompt_token_ids": list(result.prompt_token_ids),
+                    "prompt_token_ids": None
+                    if result.prompt_token_ids is None
+                    else list(result.prompt_token_ids),
                     "outputs": [
                         {
                             "text": output.text,
-                            "token_ids": list(output.token_ids),
+                            "token_ids": None if output.token_ids is None else list(output.token_ids),
                             "finish_reason": output.finish_reason,
                             "stop_reason": output.stop_reason,
                         }
@@ -77,7 +79,12 @@ class VllmBackend:
         }
         if len(results) != 1 or len(results[0].outputs) != 1:
             raise BackendContractError("backend must return exactly one output for one request", returned)
-        if tuple(results[0].prompt_token_ids) != request.prompt_token_ids:
+        if (
+            results[0].prompt_token_ids is None
+            or tuple(results[0].prompt_token_ids) != request.prompt_token_ids
+        ):
             raise BackendContractError("backend changed prompt token IDs", returned)
         output = results[0].outputs[0]
+        if output.token_ids is None:
+            raise BackendContractError("backend omitted output token IDs", returned)
         return BackendOutput(output.text, tuple(output.token_ids), output.finish_reason, output.stop_reason)
