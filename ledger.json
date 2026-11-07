@@ -34634,6 +34634,60 @@
         "task": "_catalog",
         "task_count": 34
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794095878,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 106,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "67358ff809253a9a91fc8cab483d480b30def10a5792e92f8e6baac19aaa69d6",
+              "id": "issue:106",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/106"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/106",
+          "version": "5a00591afeb16f13ac140264070cf57ab6c3bf5bdd67d1cb83b66faffa7a4b2e"
+        },
+        "issue": 106,
+        "note": "Agent-created test-only follow-up registered by independently reviewed PR107, merged into main and synchronized as T034. T032 active scope restored unchanged; failed PR105 catalog expansion never took effect in ledger. Next owner/action: one fresh Florin execution worker claims T034 to preserve prior-registry fixture and correct inert diagnostic tests, then T032 resumes after independent integration. No production/runtime/scientific authority change.",
+        "op": "fde3e141-291b-48c3-9691-f2e75219bc16",
+        "session": "89d675f1-50dd-4dcb-a408-21c096131d3e",
+        "task": "_intake",
+        "version": "5a00591afeb16f13ac140264070cf57ab6c3bf5bdd67d1cb83b66faffa7a4b2e"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794095878,
+            "disposition": "handled",
+            "issue": 106,
+            "note": "Agent-created test-only follow-up registered by independently reviewed PR107, merged into main and synchronized as T034. T032 active scope restored unchanged; failed PR105 catalog expansion never took effect in ledger. Next owner/action: one fresh Florin execution worker claims T034 to preserve prior-registry fixture and correct inert diagnostic tests, then T032 resumes after independent integration. No production/runtime/scientific authority change.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "67358ff809253a9a91fc8cab483d480b30def10a5792e92f8e6baac19aaa69d6",
+                "id": "issue:106",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/106"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/106",
+            "version": "5a00591afeb16f13ac140264070cf57ab6c3bf5bdd67d1cb83b66faffa7a4b2e"
+          }
+        },
+        "op": "fde3e141-291b-48c3-9691-f2e75219bc16",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -34744,13 +34798,24 @@
     },
     "106": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794096450,
-        "session": "89d675f1-50dd-4dcb-a408-21c096131d3e",
+        "at": 1794095878,
+        "disposition": "handled",
+        "issue": 106,
+        "note": "Agent-created test-only follow-up registered by independently reviewed PR107, merged into main and synchronized as T034. T032 active scope restored unchanged; failed PR105 catalog expansion never took effect in ledger. Next owner/action: one fresh Florin execution worker claims T034 to preserve prior-registry fixture and correct inert diagnostic tests, then T032 resumes after independent integration. No production/runtime/scientific authority change.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "67358ff809253a9a91fc8cab483d480b30def10a5792e92f8e6baac19aaa69d6",
+            "id": "issue:106",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/106"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/106",
         "version": "5a00591afeb16f13ac140264070cf57ab6c3bf5bdd67d1cb83b66faffa7a4b2e"
-      },
-      "receipt": null
+      }
     },
     "11": {
       "epoch": 1,
@@ -47048,6 +47113,35 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "fde3e141-291b-48c3-9691-f2e75219bc16": {
+      "fingerprint": "ae858ceab500343672819a64b7225b66f92a9367a2085f0fc1581d4fb38d71cd",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794095878,
+            "disposition": "handled",
+            "issue": 106,
+            "note": "Agent-created test-only follow-up registered by independently reviewed PR107, merged into main and synchronized as T034. T032 active scope restored unchanged; failed PR105 catalog expansion never took effect in ledger. Next owner/action: one fresh Florin execution worker claims T034 to preserve prior-registry fixture and correct inert diagnostic tests, then T032 resumes after independent integration. No production/runtime/scientific authority change.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "67358ff809253a9a91fc8cab483d480b30def10a5792e92f8e6baac19aaa69d6",
+                "id": "issue:106",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/106"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/106",
+            "version": "5a00591afeb16f13ac140264070cf57ab6c3bf5bdd67d1cb83b66faffa7a4b2e"
+          }
+        },
+        "op": "fde3e141-291b-48c3-9691-f2e75219bc16",
+        "task": "_intake"
       }
     },
     "fe0162be-01e6-4e8b-ab6a-f096e6fa1567": {
