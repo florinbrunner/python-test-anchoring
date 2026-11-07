@@ -16,25 +16,27 @@
     "src/test_anchoring/execution/restricted_report.py": "7044c94d8c010cccce04152eea1b8d055b327ccdfe32720eaf2f147e244db7ad",
     "src/test_anchoring/execution/restricted_runtime.py": "8a9e707796ff22eaa4711b4057df5433923c195241a8b798f2c1d08f2670ebf7"
   },
-  "host_inputs_sha256": {
-    "config/sandbox/restricted_malformed.py.txt": "58ace693477deb4200c66616f29cd0ec15435b01a89a9a52d7d6b52afea37000",
-    "config/sandbox/restricted_deadline.py.txt": "1b5c60f471d0076120fbd934a9af768f71ade9ef629ca635085687bfe626edd2",
-    "src/test_anchoring/execution/restricted_launcher.py": "e77c128488626271cdbd9956299b8f19b0d32abc4a62b627db9e06cc85bf6261",
-    "config/sandbox/restricted_parameterized.py.txt": "299f2ca973d2408d97dff1f0fe17cafb4059f51c3311f252358b79359b93c2ff",
-    "config/sandbox/restricted_skipped.py.txt": "dd66abbe2e418213b57e929ea5723d59d369f5b6fecce1b4e528b74b3e84c93b",
-    "src/test_anchoring/execution/preflight.py": "22853fca16e34dda7960d7239965a7d4859be70b7e1d7cca25057a341f2b199f",
-    "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
-    "src/test_anchoring/execution/restricted_image.py": "b13473fa6d85ee9a95ce214c0f65c3c92002dbc480384e7200457519ca004e07",
-    "config/sandbox/restricted_suite.py.txt": "f64b41ba6def5b76623e65a7f85603656f20294ca71e6dccd2def3c063fec2b6",
-    "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
-    "config/sandbox/restricted_over_limit.py.txt": "888d8ed2eb5064f3db5f83267b00e9fedee09241acb361895dce6e2bad776cf2",
-    "config/sandbox/restricted_plugin.py.txt": "5f8bd0108ec19184517bc6f48a43c0665d9fba411d0675a3f44a154ae203f270",
-    "config/sandbox/restricted_forgery.py.txt": "3089b33b0fecedd8fff5c17c718a0a16c46c2fc284e74d7bd04cc3b83ac0b057",
-    "config/sandbox/restricted_report_limit.py.txt": "dab05915c3348bc07d2516dc2ebb5b0f3791aa633e823586488fc67f88ddc149",
-    "config/sandbox/restricted_output_limit.py.txt": "c9cb925cfc5f0fed82d5622b9880688132e693eda47322af440ed58846559a0d",
-    "src/test_anchoring/execution/docker_probe.py": "280e306c56f9a56a2c5c7ae0019531c505b3c7322d5d05e5efb047c940819491"
-  },
   "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
   "build_receipt": "config/sandbox/restricted-build-03.json",
-  "prior_manifest": "config/sandbox/restricted-image.json"
+  "prior_manifest": "config/sandbox/restricted-image.json",
+  "host_input_digests": {
+    "config/sandbox/restricted_malformed.py.txt": "sha256:58ace693477deb4200c66616f29cd0ec15435b01a89a9a52d7d6b52afea37000",
+    "config/sandbox/restricted_deadline.py.txt": "sha256:1b5c60f471d0076120fbd934a9af768f71ade9ef629ca635085687bfe626edd2",
+    "src/test_anchoring/execution/restricted_launcher.py": "sha256:e77c128488626271cdbd9956299b8f19b0d32abc4a62b627db9e06cc85bf6261",
+    "config/sandbox/restricted_parameterized.py.txt": "sha256:299f2ca973d2408d97dff1f0fe17cafb4059f51c3311f252358b79359b93c2ff",
+    "config/sandbox/restricted_skipped.py.txt": "sha256:dd66abbe2e418213b57e929ea5723d59d369f5b6fecce1b4e528b74b3e84c93b",
+    "src/test_anchoring/execution/preflight.py": "sha256:22853fca16e34dda7960d7239965a7d4859be70b7e1d7cca25057a341f2b199f",
+    "config/sandbox/toy_bug.py.txt": "sha256:4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
+    "src/test_anchoring/execution/restricted_image.py": "sha256:b13473fa6d85ee9a95ce214c0f65c3c92002dbc480384e7200457519ca004e07",
+    "config/sandbox/restricted_suite.py.txt": "sha256:f64b41ba6def5b76623e65a7f85603656f20294ca71e6dccd2def3c063fec2b6",
+    "config/sandbox/toy_reference.py.txt": "sha256:5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
+    "config/sandbox/restricted_over_limit.py.txt": "sha256:888d8ed2eb5064f3db5f83267b00e9fedee09241acb361895dce6e2bad776cf2",
+    "config/sandbox/restricted_plugin.py.txt": "sha256:5f8bd0108ec19184517bc6f48a43c0665d9fba411d0675a3f44a154ae203f270",
+    "config/sandbox/restricted_forgery.py.txt": "sha256:3089b33b0fecedd8fff5c17c718a0a16c46c2fc284e74d7bd04cc3b83ac0b057",
+    "config/sandbox/restricted_report_limit.py.txt": "sha256:dab05915c3348bc07d2516dc2ebb5b0f3791aa633e823586488fc67f88ddc149",
+    "config/sandbox/restricted_output_limit.py.txt": "sha256:c9cb925cfc5f0fed82d5622b9880688132e693eda47322af440ed58846559a0d",
+    "src/test_anchoring/execution/docker_probe.py": "sha256:280e306c56f9a56a2c5c7ae0019531c505b3c7322d5d05e5efb047c940819491"
+  },
+  "archival_manifest": "Historical image and host metadata only; original executable manifest retained in Git at the accepted revision. Not a current launch manifest.",
+  "original_manifest_revision": "git-commit:6e23f49e158f4ce525feaf432f53cae84bda4b48"
 }

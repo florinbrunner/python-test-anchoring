@@ -47,6 +47,7 @@ HOST_INPUTS = {
     "config/sandbox/restricted_forgery.py.txt",
     "config/sandbox/restricted_output_limit.py.txt",
     "config/sandbox/restricted_report_limit.py.txt",
+    "config/sandbox/restricted_report_nodes.py.txt",
     "config/sandbox/restricted_deadline.py.txt",
 }
 

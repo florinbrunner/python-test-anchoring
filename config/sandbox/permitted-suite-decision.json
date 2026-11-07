@@ -3,7 +3,7 @@
   "human_approval": "Florin Dominik Brunner",
   "approval_receipt": "https://github.com/florinbrunner/python-test-anchoring/pull/49#issuecomment-6700521273",
   "proposal": "https://github.com/florinbrunner/python-test-anchoring/pull/49#issuecomment-6700512861",
-  "status": "Approved direction; fixed restricted launch and partial corpus/replay evidence recorded; report-limit/timeout proof and manifest-gated non-fixture execution remain engineering gaps, with research eligibility/freezes separately pending",
+  "status": "Approved direction; fixed launch, replay, grammar rejection and both inner output-bound proofs recorded; live wall-deadline proof, post-receipt OOM classification and manifest-gated non-fixture execution remain engineering gaps, with research eligibility/freezes separately pending",
   "research_exposure": "No prior project research generations; no affected request IDs exist. Fixed engineering fixtures are separate evidence.",
   "decision": "Use real pinned pytest on unchanged raw source within an explicitly restricted permitted format. Docker remains the isolation boundary; syntax restrictions alone are not a security guarantee.",
   "permitted": [
@@ -29,10 +29,10 @@
     "grammar_version": "restricted-pytest-v1-candidate",
     "component": "src/test_anchoring/execution/permitted.py",
     "contract": "docs/operations/sandbox.md#candidate-static-admission-contract",
-    "evidence": "Fixed trusted source fixtures and isolated fixed engineering launches in restricted-attempt-01.json and partial restricted-corpus-attempt-01.json; public/generated execution remains disabled",
+    "evidence": "Fixed trusted source fixtures and isolated engineering attempts recorded in restricted-attempt-01.json, restricted-corpus-attempt-01.json and restricted-limits-attempt-01.json; both continuation attempts truthfully retain their unexpected outcome; public/generated execution remains disabled",
     "public_execution_enabled": false,
     "transport": "framing.py and bounded stdin capture now exercised by six fixed frames in restricted-attempt-01.json; public execute remains disabled",
     "runtime": "restricted_runtime.py and restricted_report.py included in restricted-image.json; one isolated fixed engineering attempt verifies receipt/EOF, normal per-phase reports and two supported source collection-error cases; no public/generated execution",
-    "launcher": "Fixed launcher now supports the reviewed corpus mode using the unchanged pinned image. Parameterized reference/bug replay, five grammar rejection cases and transcript-limit proof passed; report-limit fixture completed normally, so the single attempt stopped before deadline. All twelve containers removed. Full T002 remains incomplete."
+    "launcher": "Unchanged pinned image used for reviewed fixed corpus and two-case limit modes. Replay, five rejection cases, transcript limit and final-report limit have actual evidence. Arithmetic fixture instead OOM-killed at 3.503 seconds, so live timeout proof is absent and existing adapter retained infrastructure_error. Three new containers removed; full T002 incomplete."
   }
 }

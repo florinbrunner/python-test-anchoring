@@ -658,7 +658,8 @@ were 0.150–0.244 seconds. No case was retried, repaired or regenerated.
 
 This is one fixed launch demonstration, not replay validation, the complete T002
 adversarial corpus, a development model pilot or a research result. The later corpus below records separate replay, rejection and transcript-bound
-observations. The active-at-stop timeout and final-report bound still lack live proof. T002 remains incomplete, and public `execute()` stays disabled.
+observations. The active-at-stop timeout still lacks live proof; the two-case continuation below
+records the final-report bound. T002 remains incomplete, and public `execute()` stays disabled.
 
 ## Restricted corpus continuation
 
@@ -671,8 +672,9 @@ notation, verified against accepted Git revision
 `ffe9c6a833c0265b9a5515386916e11eb8d20a93`. That revision retains the original
 executable manifest. The current archived metadata is not a launch manifest.
 The original raw attempt and build receipts remain unchanged. No image build is needed. The original
-mode fails closed against its archival manifest; only the reviewed corpus mode
-uses the new current manifest.
+mode fails closed against its archival manifest. The corpus manifest was runnable
+at accepted revision `6e23f49e158f4ce525feaf432f53cae84bda4b48`; it is now archived
+with the same verified, reversible historical host-fingerprint notation.
 
 The hand-authored corpus has these predeclared expected observations:
 
@@ -732,6 +734,57 @@ meaningful deterministic report-bound fixture before any new attempt. Select onl
 that diagnostic and the untouched deadline case in a reviewed next pass; do not
 rerun successful cases merely to reach them. Historical attempts must remain visible; a failed engineering expectation is not a model zero.
 
+## Two-case limit proof
+
+The report-ID diagnosis is explicit in
+[pytest 9.2.0 source](https://github.com/pytest-dev/pytest/blob/9.2.0/src/_pytest/python.py):
+`parametrize_long_str_id_strategy` defaults to `short`, which uses argument name
+and index for string values longer than 100 characters. This matches the actual
+`x0`–`x9` IDs in the failed report-limit fixture. No pytest setting is changed to
+make that old fixture pass.
+
+A new named [report-node fixture](../../config/sandbox/restricted_report_nodes.py.txt)
+uses one plain 20,005-character test name and a passing assertion. Its predicted
+name, collection name/node ID and three per-phase node IDs exceed the 64 KiB report
+bound even before other metadata; a static host test verifies that size without
+executing the fixture. The expected result is exactly `limited` / `report_limit`,
+not any generic invalid result. The first fixture and failed attempt remain intact.
+
+The fixed `--limits` mode selects only this new fixture and the unchanged, previously
+unexecuted [deadline fixture](../../config/sandbox/restricted_deadline.py.txt), after
+one fresh boundary probe. The
+[current limit manifest](../../config/sandbox/restricted-limits-image.json) pins
+those host inputs and the same image/runtime/profile. No rebuild, settings change,
+completed-case replay or arbitrary caller input is involved. Florin/T002 owns the
+new fixture and its eventual named receipt under the existing retention rules.
+The independently reviewed, single authorized
+[limit attempt](../../config/sandbox/restricted-limits-attempt-01.json) ran at
+23:20 ET on November 6, using three distinct probe/case containers:
+
+- The probe passed. The report-node fixture produced exactly `limited` /
+  `report_limit`; its compact receipt/final report totaled 1,128 bytes, and the
+  daemon exited normally after 0.195 seconds. This establishes the final-report
+  bound for that fixed fixture without changing the grammar or pytest settings.
+- The untouched arithmetic fixture reached the 256 MiB container memory bound
+  before the wall deadline. The daemon reported `OOMKilled: true`, exit 137 and
+  3.503 seconds of observed runtime. Its 3,890-byte frame was fully delivered;
+  only the matching 339-byte input receipt was returned. There was no final report
+  or timeout flag. The existing adapter conservatively retained
+  `infrastructure_error` / `restricted_outer_unresolved`.
+- The driver stopped with `complete: false` and exit 1. All three identities had
+  confirmed removal; the subsequent course-label listing was empty. No fixture
+  was tuned or retried. The original failed parameter-ID fixture and both earlier
+  attempts remain intact.
+
+The report-bound gap is now closed for this fixed case. Live receipt-gated timeout
+proof remains missing. The observed OOM also exposes an engineering distinction
+that needs review: a verified post-receipt resource kill must be considered separately
+from an observer/startup failure before research denominators can be finalized.
+This receipt preserves the current unresolved classification; it does not silently
+relabel OOM as timeout or model invalidity. A future bounded continuation must use a
+new reviewed low-memory CPU fixture, preserve this one, and avoid replaying completed
+proofs. No public or research execution was activated.
+
 ## Work remaining before any untrusted execution
 
 The platform, pinned image, registered lock and fixed trusted probe now exist.
@@ -750,8 +803,8 @@ environment for the reference and each defect/mutant. Bound outer log capture an
 disable persistent daemon log growth. Kill and verify removal of every descendant
 before marking cleanup complete; startup/daemon failures stay infrastructure errors.
 
-The next step is to close the remaining report-limit and timeout evidence gaps,
-then implement the
+The next step is to establish the remaining wall-deadline proof and review the
+observed post-receipt OOM classification, then implement the
 remaining manifest-gated non-fixture execution capability within T002. The current
 public `execute()` stub and toy-only selector are an engineering integration gap,
 not a human-validation prerequisite. A finite reviewed implementation-SHA/public-

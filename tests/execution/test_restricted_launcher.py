@@ -24,6 +24,7 @@ from src.test_anchoring.execution.restricted_image import (
 )
 from src.test_anchoring.execution.restricted_launcher import (
     CORPUS_CASES,
+    LIMIT_CASES,
     RUNTIME_COMMAND,
     DockerControl,
     _run_one,
@@ -355,3 +356,20 @@ class RestrictedCorpusTests(unittest.TestCase):
         changed["reports"][0]["outcome"] = "failed"
         second["raw_output"] = wire(request, changed).decode("latin-1")
         self.assertFalse(replay_equal(first, second))
+
+    def test_named_limit_selection_and_report_size_without_running_source(self):
+        self.assertEqual(LIMIT_CASES, ("report_nodes", "deadline"))
+        request = fixed_request("report_nodes")
+        admitted = admit_suite(request.suite, PUBLIC_FUNCTIONS)
+        self.assertEqual(admitted.predicted_cases, 1)
+        name, count = admitted.tests[0]
+        self.assertEqual(len(name), 20005)
+        nodeid = "test_suite.py::" + name
+        # Only the required name/node fields already exceed the report byte bound.
+        fields = {
+            "predicted": [{"name": name, "cases": count}],
+            "collection": [{"nodeid": nodeid, "name": name}],
+            "reports": [{"nodeid": nodeid, "when": phase} for phase in ("setup", "call", "teardown")],
+        }
+        self.assertGreater(len(json.dumps(fields).encode()), 65536)
+        self.assertLess(len(request.suite), 131072)
