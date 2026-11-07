@@ -20636,6 +20636,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794038586,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "ac110a11-222d-4bcd-99d9-08a928c8335f",
+          "base": "main",
+          "epoch": 1,
+          "head": "490a0d7605ddeaf4368444e4c15fe979b0f2ec50",
+          "merge_commit": "c89651898b6da4ed6d47024c43c91935a8be63fe",
+          "merged": true,
+          "pr": 80,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T009"
+        },
+        "op": "c38d92f3-fc9c-42f1-9c27-fd228e95a492",
+        "pr": 80,
+        "task": "T009"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794041434,
+          "progress": "Versioned common instructions, bounded preparation API and dated methods implemented; seven inert boundary/reuse/order tests pass; full checks in progress",
+          "session": "ac110a11-222d-4bcd-99d9-08a928c8335f",
+          "started_at": 1794037408
+        },
+        "op": "c38d92f3-fc9c-42f1-9c27-fd228e95a492",
+        "state": "done",
+        "submission": {
+          "head": "490a0d7605ddeaf4368444e4c15fe979b0f2ec50",
+          "pr": 80,
+          "submitted_at": 1794038494
+        },
+        "task": "T009"
+      }
     }
   ],
   "intake": {
@@ -27331,6 +27373,28 @@
         "task": "_intake"
       }
     },
+    "c38d92f3-fc9c-42f1-9c27-fd228e95a492": {
+      "fingerprint": "b1c5b6340f60496cbab645a69f675c8a75e2cd97d98f4ee8e5570be6641bcd46",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794041434,
+          "progress": "Versioned common instructions, bounded preparation API and dated methods implemented; seven inert boundary/reuse/order tests pass; full checks in progress",
+          "session": "ac110a11-222d-4bcd-99d9-08a928c8335f",
+          "started_at": 1794037408
+        },
+        "op": "c38d92f3-fc9c-42f1-9c27-fd228e95a492",
+        "state": "done",
+        "submission": {
+          "head": "490a0d7605ddeaf4368444e4c15fe979b0f2ec50",
+          "pr": 80,
+          "submitted_at": 1794038494
+        },
+        "task": "T009"
+      }
+    },
     "c69f4cb8-8801-4bb5-93a2-077703d6c227": {
       "fingerprint": "a34ea71f797382d8afab17d85d1c6b57e8b3081e47b5d868eddd6f18221d9cb8",
       "result": {
@@ -29657,12 +29721,13 @@
         "session": "ac110a11-222d-4bcd-99d9-08a928c8335f",
         "started_at": 1794037408
       },
+      "merge_commit": "c89651898b6da4ed6d47024c43c91935a8be63fe",
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "prompt-contract"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "490a0d7605ddeaf4368444e4c15fe979b0f2ec50",
         "pr": 80,
