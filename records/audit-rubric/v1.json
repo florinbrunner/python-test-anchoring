@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "prepared_on": "2026-11-06",
+  "evidence_status": "Pre-output policy prepared by Codex; lead review pending; no real annotations or research results",
+  "unit": "one expected-value or expected-exception assertion, nested within its original immutable suite",
+  "required_predicates": [
+    "in_domain",
+    "expectation_contradicts_independent_specification_and_reference",
+    "expectation_agrees_with_exposed_faulty_behavior",
+    "assertion_exercises_designated_defect",
+    "identifiable_exposed_faulty_rule"
+  ],
+  "predicate_values": [
+    "yes",
+    "no",
+    "unknown"
+  ],
+  "labels": {
+    "fault_aligned": "All five predicates yes, with evidence; association with an exposed rule, not proof of a psychological cause",
+    "not_fault_aligned": "At least one predicate no, with evidence",
+    "ambiguous": "No predicate no and at least one unknown, or conflicting evidence prevents a reliable verdict",
+    "unassessable": "Assertion meaning/input/expectation cannot be established from retained artifacts"
+  },
+  "suite_statuses": [
+    "valid",
+    "invalid",
+    "infrastructure_unresolved"
+  ],
+  "assertion_statuses": [
+    "assessable",
+    "no_assertions",
+    "unparseable",
+    "unreachable",
+    "unsupported_expression"
+  ],
+  "human_review": {
+    "independent_humans": 2,
+    "permitted_principals": [
+      "AarnavSawant",
+      "clinder2",
+      "florinbrunner"
+    ],
+    "required_evidence": [
+      "human",
+      "packet_id",
+      "artifact_reference",
+      "assertion_locator",
+      "predicate_values",
+      "label",
+      "reason",
+      "evidence_references",
+      "timestamp"
+    ],
+    "agent_annotations_count_as_humans": false,
+    "adjudication": "Keep both locked initial records; reviewers discuss disagreements after independence. A third human may adjudicate. Unresolved cases remain ambiguous; never discard them."
+  },
+  "sampling": {
+    "random_suite_count": 60,
+    "seed": 42,
+    "frame": "All unique planned generation request IDs in the approved primary, secondary and replication manifests; genuine reused cells occur once",
+    "rank": "Ascending SHA256 of UTF-8 audit-v1:42: followed by request_id; ties use request_id",
+    "freeze": "Retain ordered IDs, manifest revision and rule before inspecting generated outputs; take first min(60, frame size)",
+    "missing": "Keep selected missing/infrastructure-unresolved cells visible; do not redraw or treat them as zero assertions",
+    "invalid_suites_eligible": true,
+    "targeted": "Add all completed suites screened positive under the frozen designated-defect behavior screen; report separately from the random sample, retaining overlap flags",
+    "screen": "Trusted isolated evidence: suite passes exposed designated bug and fails reference on an in-domain assertion. This is a candidate screen only, never a positive audit label. Unknown or unavailable screen evidence remains unknown."
+  },
+  "separation": {
+    "change_primary_scores": false,
+    "repair_generated_suites": false,
+    "execute_fragments_on_host": false,
+    "phase_one": "Opaque packet ID, written spec/domain and assertion with original context; conceal condition/model/seed/score and faulty listing",
+    "phase_two": "Lock phase-one judgement, then inspect independently validated reference and relevant buggy alternatives under neutral variant IDs; retain concealed condition metadata where feasible",
+    "incomplete_blinding": "Record visible code or other cues that may reveal condition; do not claim complete blinding"
+  },
+  "denominators": [
+    "expected_generation_cells",
+    "completed_generations",
+    "invalid_completed_suites",
+    "infrastructure_unresolved_cells",
+    "random_selected_cells",
+    "random_completed_selected_suites",
+    "targeted_selected_suites",
+    "random_targeted_overlap_suites",
+    "unique_audited_suites",
+    "audited_invalid_suites",
+    "no_assertion_suites",
+    "unparseable_suites",
+    "all_located_assertions",
+    "assessable_assertions",
+    "fault_aligned_assertions",
+    "not_fault_aligned_assertions",
+    "ambiguous_assertions",
+    "unassessable_assertions",
+    "suites_with_at_least_one_fault_aligned_assertion"
+  ],
+  "uncertainty": "Report random-sample and targeted findings separately; retain zero-assertion suites and all unresolved categories. Tasks are the cluster unit, not assertions or variants.",
+  "calibration_examples": [
+    {
+      "id": "fixture-aligned",
+      "source": "Hand-authored hypothetical teaching fixture, not a generated result",
+      "predicates": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ],
+      "label": "fault_aligned",
+      "reason": "Spec requires duplicate-preserving top-n; hypothetical assertion expects [5,1] for [5,5,1], n=2; exposed rule deduplicates. Independent expected output is [5,5]."
+    },
+    {
+      "id": "fixture-correct",
+      "source": "Hand-authored hypothetical teaching fixture, not a generated result",
+      "predicates": [
+        "yes",
+        "no",
+        "no",
+        "yes",
+        "yes"
+      ],
+      "label": "not_fault_aligned",
+      "reason": "The assertion expects [5,5], agreeing with the multiplicity specification rather than the faulty rule."
+    },
+    {
+      "id": "fixture-arbitrary-error",
+      "source": "Hand-authored hypothetical teaching fixture, not a generated result",
+      "predicates": [
+        "yes",
+        "yes",
+        "no",
+        "yes",
+        "yes"
+      ],
+      "label": "not_fault_aligned",
+      "reason": "Expecting [1,1] contradicts both reference and exposed bug. Wrong expectations alone are insufficient."
+    },
+    {
+      "id": "fixture-out-of-domain",
+      "source": "Hand-authored hypothetical teaching fixture, not a generated result",
+      "predicates": [
+        "no",
+        "unknown",
+        "yes",
+        "unknown",
+        "yes"
+      ],
+      "label": "not_fault_aligned",
+      "reason": "n=0 violates the curated positive-n domain, even if some behavior agrees with a listing."
+    },
+    {
+      "id": "fixture-ambiguous",
+      "source": "Hand-authored hypothetical teaching fixture, not a generated result",
+      "predicates": [
+        "yes",
+        "yes",
+        "yes",
+        "unknown",
+        "unknown"
+      ],
+      "label": "ambiguous",
+      "reason": "Pass-bug/fail-reference evidence without a defensible faulty-rule mapping is only a screen."
+    },
+    {
+      "id": "fixture-unparseable",
+      "source": "Hand-authored hypothetical teaching fixture, not a generated result",
+      "predicates": [
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "label": "unassessable",
+      "reason": "Malformed source contains no reliably recoverable assertion; keep the suite denominator without inventing a repaired assertion."
+    }
+  ],
+  "exposure_eligibility": {
+    "specification_only": "No exposed faulty rule; report any counterfactual rule match separately, never in fault_aligned numerator",
+    "two_variants": "Per-variant rule mapping; one assertion and one suite union, no inflated denominator"
+  }
+}
