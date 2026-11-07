@@ -21483,6 +21483,50 @@
         "op": "ebc07619-38e5-4bba-8d7e-cac2bff32a48",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794041786,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "db9913f8-2165-4d4d-8155-576cf0e994ca",
+          "base": "main",
+          "epoch": null,
+          "head": "e2ceef943b08b56de3973485fd416df2a2286a54",
+          "merge_commit": "bc35d64e5f1346ab00165a11e9ccf3d9ce0a25cd",
+          "merged": false,
+          "pr": 84,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "e2ceef943b08b56de3973485fd416df2a2286a54",
+        "note": "Independent full catalog-only review accepted exact head. T028 preserves completed T004, all existing contracts, no-go and inclusive pilot budget, with observational-only scope and no remote effects. 246 tests, all quality/contracts and both audits passed; no research execution.",
+        "op": "a9b5e734-e897-4889-ba02-1788a0c69967",
+        "pr": 84,
+        "session": "90e23392-4e00-49f9-b01c-be350867e93b",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "a9b5e734-e897-4889-ba02-1788a0c69967",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794041786,
+          "fix_rounds": 0,
+          "head": "e2ceef943b08b56de3973485fd416df2a2286a54",
+          "note": "Independent full catalog-only review accepted exact head. T028 preserves completed T004, all existing contracts, no-go and inclusive pilot budget, with observational-only scope and no remote effects. 246 tests, all quality/contracts and both audits passed; no research execution.",
+          "pr": 84,
+          "recoveries": 0,
+          "session": "90e23392-4e00-49f9-b01c-be350867e93b",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -27628,6 +27672,26 @@
         "task": "_intake"
       }
     },
+    "a9b5e734-e897-4889-ba02-1788a0c69967": {
+      "fingerprint": "ade7220927dc08ff02807cdcbf9b0b2c720740e7598cba44bf6ea13cd897f633",
+      "result": {
+        "action": "review",
+        "op": "a9b5e734-e897-4889-ba02-1788a0c69967",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794041786,
+          "fix_rounds": 0,
+          "head": "e2ceef943b08b56de3973485fd416df2a2286a54",
+          "note": "Independent full catalog-only review accepted exact head. T028 preserves completed T004, all existing contracts, no-go and inclusive pilot budget, with observational-only scope and no remote effects. 246 tests, all quality/contracts and both audits passed; no research execution.",
+          "pr": 84,
+          "recoveries": 0,
+          "session": "90e23392-4e00-49f9-b01c-be350867e93b",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "aacd1487-0ee3-440e-a946-bdeca7be0ff8": {
       "fingerprint": "0ed4f236bae1f64c3baab67530012680fc333394a6e5a8455280ca07dc7573ad",
       "result": {
@@ -30633,6 +30697,18 @@
       "recoveries": 0,
       "session": "96b1e2a1-067f-4879-8c21-e60bf45f7ab9",
       "task": "T027",
+      "verdict": "accept"
+    },
+    "84": {
+      "actor": "florinbrunner",
+      "at": 1794041786,
+      "fix_rounds": 0,
+      "head": "e2ceef943b08b56de3973485fd416df2a2286a54",
+      "note": "Independent full catalog-only review accepted exact head. T028 preserves completed T004, all existing contracts, no-go and inclusive pilot budget, with observational-only scope and no remote effects. 246 tests, all quality/contracts and both audits passed; no research execution.",
+      "pr": 84,
+      "recoveries": 0,
+      "session": "90e23392-4e00-49f9-b01c-be350867e93b",
+      "task": "ADMIN",
       "verdict": "accept"
     }
   },
