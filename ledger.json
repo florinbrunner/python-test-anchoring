@@ -28080,6 +28080,60 @@
         "op": "5108b0ea-f8ee-4edc-986e-b53bcc1e18e7",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794081854,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 93,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "777fcfd570bc5f8395094e1ab9e46b4d939b1eaecbf0d553998c43d9a1411a03",
+              "id": "issue:93",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93",
+          "version": "1fd53f3da92d8c133fdb2939a35d5e6dd4bba4e4e1f2022758dc4bf8da9cb0a1"
+        },
+        "issue": 93,
+        "note": "Closure revision reconciled against actual merged PR95 at 600e6f9d5d8211f160057f39d9a6ee251ad5bfa1 and authoritative T031 done state, not inferred from Issue closure. Independently reviewed supplementary diagnostics retain original evidence; reference [5, 5] and bug [5, 1] observed in one isolated call each. Required CI and main CI pass. Lead owns final housekeeping; T031 implementation owner has stopped processes. T001 second human review remains with Aarnav; no new scientific approval or execution request.",
+        "op": "42ca850c-6c4f-40a9-a42c-4ccff16814b1",
+        "session": "264a5b61-98df-4ed0-8df6-2fe51a2f4963",
+        "task": "_intake",
+        "version": "1fd53f3da92d8c133fdb2939a35d5e6dd4bba4e4e1f2022758dc4bf8da9cb0a1"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794081854,
+            "disposition": "handled",
+            "issue": 93,
+            "note": "Closure revision reconciled against actual merged PR95 at 600e6f9d5d8211f160057f39d9a6ee251ad5bfa1 and authoritative T031 done state, not inferred from Issue closure. Independently reviewed supplementary diagnostics retain original evidence; reference [5, 5] and bug [5, 1] observed in one isolated call each. Required CI and main CI pass. Lead owns final housekeeping; T031 implementation owner has stopped processes. T001 second human review remains with Aarnav; no new scientific approval or execution request.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "777fcfd570bc5f8395094e1ab9e46b4d939b1eaecbf0d553998c43d9a1411a03",
+                "id": "issue:93",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93",
+            "version": "1fd53f3da92d8c133fdb2939a35d5e6dd4bba4e4e1f2022758dc4bf8da9cb0a1"
+          }
+        },
+        "op": "42ca850c-6c4f-40a9-a42c-4ccff16814b1",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -29177,28 +29231,23 @@
     },
     "93": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794082721,
-        "session": "264a5b61-98df-4ed0-8df6-2fe51a2f4963",
-        "version": "1fd53f3da92d8c133fdb2939a35d5e6dd4bba4e4e1f2022758dc4bf8da9cb0a1"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794080372,
+        "at": 1794081854,
         "disposition": "handled",
         "issue": 93,
-        "note": "Verified direct Florin authorization in chat turn01a1b77d-72a9-7761-ba12-4194b86bf4a9. PR94 merged reviewed catalog registration; catalog synchronized and T031 verified ready/claimable. Existing reporting chat owns fresh claim and isolated implementation; lead owns review before supplementary execution and final integration. Original evidence and T001 human gates unchanged.",
+        "note": "Closure revision reconciled against actual merged PR95 at 600e6f9d5d8211f160057f39d9a6ee251ad5bfa1 and authoritative T031 done state, not inferred from Issue closure. Independently reviewed supplementary diagnostics retain original evidence; reference [5, 5] and bug [5, 1] observed in one isolated call each. Required CI and main CI pass. Lead owns final housekeeping; T031 implementation owner has stopped processes. T001 second human review remains with Aarnav; no new scientific approval or execution request.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "a25f9ebc78196c43df88befd23adc9ff9e0511ab2613be72b65424b3d3114ffc",
+            "hash": "777fcfd570bc5f8395094e1ab9e46b4d939b1eaecbf0d553998c43d9a1411a03",
             "id": "issue:93",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93",
-        "version": "f67f35cb58a5b9769649860c5af38e98bb7244573ac599a67cd583377cb78f56"
+        "version": "1fd53f3da92d8c133fdb2939a35d5e6dd4bba4e4e1f2022758dc4bf8da9cb0a1"
       }
     }
   },
@@ -31947,6 +31996,35 @@
           }
         },
         "op": "40dceacb-4e6e-43fd-a911-49fe2ae88b3d",
+        "task": "_intake"
+      }
+    },
+    "42ca850c-6c4f-40a9-a42c-4ccff16814b1": {
+      "fingerprint": "19a8fab460344aef514eaf9da3f6b4ec56ca6e93993a7ac4656a5c3d62942f55",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794081854,
+            "disposition": "handled",
+            "issue": 93,
+            "note": "Closure revision reconciled against actual merged PR95 at 600e6f9d5d8211f160057f39d9a6ee251ad5bfa1 and authoritative T031 done state, not inferred from Issue closure. Independently reviewed supplementary diagnostics retain original evidence; reference [5, 5] and bug [5, 1] observed in one isolated call each. Required CI and main CI pass. Lead owns final housekeeping; T031 implementation owner has stopped processes. T001 second human review remains with Aarnav; no new scientific approval or execution request.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "777fcfd570bc5f8395094e1ab9e46b4d939b1eaecbf0d553998c43d9a1411a03",
+                "id": "issue:93",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/93",
+            "version": "1fd53f3da92d8c133fdb2939a35d5e6dd4bba4e4e1f2022758dc4bf8da9cb0a1"
+          }
+        },
+        "op": "42ca850c-6c4f-40a9-a42c-4ccff16814b1",
         "task": "_intake"
       }
     },
