@@ -23904,6 +23904,50 @@
         "submission": null,
         "task": "T029"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794044451,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
+          "base": "main",
+          "epoch": 1,
+          "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
+          "merge_commit": "018200b62b1630a4013ab11465ec8b7f086e00fb",
+          "merged": false,
+          "pr": 88,
+          "same_repository": true,
+          "state": "open",
+          "task": "T029"
+        },
+        "op": "aa909eb8-b93c-4b03-b3e3-b74ad687d79e",
+        "pr": 88,
+        "session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
+        "task": "T029"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794047742,
+          "progress": "198 target pins audited without suppression; driver and plan implemented. Independent precommit review identified expiry-per-request and revoked-auth cancellation fixes; correcting with regressions before final checks.",
+          "session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
+          "started_at": 1794043439
+        },
+        "op": "aa909eb8-b93c-4b03-b3e3-b74ad687d79e",
+        "state": "review",
+        "submission": {
+          "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
+          "pr": 88,
+          "submitted_at": 1794044451
+        },
+        "task": "T029"
+      }
     }
   ],
   "intake": {
@@ -30404,6 +30448,28 @@
         "task": "_review"
       }
     },
+    "aa909eb8-b93c-4b03-b3e3-b74ad687d79e": {
+      "fingerprint": "c03f724faa7745af7fa5df30bc4b43c0222f58d67fd05081a8d9073d2090bf38",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794047742,
+          "progress": "198 target pins audited without suppression; driver and plan implemented. Independent precommit review identified expiry-per-request and revoked-auth cancellation fixes; correcting with regressions before final checks.",
+          "session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
+          "started_at": 1794043439
+        },
+        "op": "aa909eb8-b93c-4b03-b3e3-b74ad687d79e",
+        "state": "review",
+        "submission": {
+          "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
+          "pr": 88,
+          "submitted_at": 1794044451
+        },
+        "task": "T029"
+      }
+    },
     "aacd1487-0ee3-440e-a946-bdeca7be0ff8": {
       "fingerprint": "0ed4f236bae1f64c3baab67530012680fc333394a6e5a8455280ca07dc7573ad",
       "result": {
@@ -34667,8 +34733,12 @@
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
+        "pr": 88,
+        "submitted_at": 1794044451
+      },
       "title": "Prepare the course inference environment and bounded pilot driver"
     }
   }
