@@ -1,0 +1,125 @@
+"""One-off read-only ZIP index measurement; never fetch/extract/execute members.
+
+Reproduce with Python 3.11+: python size-probe.py.txt ADVISORY_JSON OUTPUT_JSON
+Input is the reviewed PyPI selection advisory; output is exclusively created.
+Only ordinary single-disk, comment-free ZIP wheels are supported. Unsupported
+layouts fail without a full-download fallback. Range metadata is not a full
+wheel hash verification or an installed-filesystem size measurement.
+"""
+
+import concurrent.futures
+import hashlib
+import io
+import json
+import struct
+import sys
+import threading
+import time
+import urllib.parse
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+DEADLINE = time.monotonic() + 120
+MAX_INDEX = 8_000_000
+MAX_TOTAL = 64_000_000
+LOCK = threading.Lock()
+requested_bytes = 0
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def measure(package):
+    wheel = package["selected"]
+    row = {"name": package["name"], "filename": wheel["filename"]}
+    try:
+        url = urllib.parse.urlsplit(wheel["url"])
+        if (url.scheme != "https" or url.netloc != "files.pythonhosted.org"
+                or url.query or url.fragment or not url.path.endswith("/" + wheel["filename"])):
+            raise ValueError("Unexpected artifact URL")
+        total = wheel["size"]
+        if type(total) is not int or not 22 < total < 2**32:
+            raise ValueError("Unsupported artifact size")
+        opener = urllib.request.build_opener(NoRedirect())
+
+        def read_range(start, end):
+            global requested_bytes
+            length = end - start + 1
+            if not (0 <= start <= end < total and length <= MAX_INDEX):
+                raise ValueError("Range bound")
+            remaining = DEADLINE - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("Whole-probe deadline")
+            with LOCK:
+                if requested_bytes + length > MAX_TOTAL:
+                    raise ValueError("Aggregate range bound")
+                requested_bytes += length
+            req = urllib.request.Request(wheel["url"], headers={
+                "Range": f"bytes={start}-{end}", "Accept-Encoding": "identity"})
+            with opener.open(req, timeout=min(10, remaining)) as response:
+                if (response.status != 206 or response.headers.get("Content-Range")
+                        != f"bytes {start}-{end}/{total}"
+                        or response.headers.get("Content-Encoding", "identity") != "identity"):
+                    raise ValueError("Range response mismatch; no body read")
+                content = bytearray()
+                while len(content) <= length:
+                    if time.monotonic() >= DEADLINE:
+                        raise TimeoutError("Whole-probe deadline")
+                    chunk = response.read(min(65536, length + 1 - len(content)))
+                    if not chunk:
+                        break
+                    content.extend(chunk)
+                if len(content) != length:
+                    raise ValueError("Range length mismatch")
+                return bytes(content)
+
+        footer = read_range(total - 22, total - 1)
+        sig, disk, cd_disk, on_disk, count, size, offset, comment = struct.unpack("<4s4H2LH", footer)
+        if (sig != b"PK\x05\x06" or disk != 0 or cd_disk != 0 or comment != 0
+                or count != on_disk or not 0 < count < 65535
+                or not 0 < size <= MAX_INDEX or offset + size != total - 22):
+            raise ValueError("Unsupported ZIP directory layout")
+        central = read_range(offset, offset + size - 1)
+        # ZipFile computes its concatenation offset from the supplied directory
+        # and footer. Infolist reads only directory records; never open members.
+        with zipfile.ZipFile(io.BytesIO(central + footer)) as archive:
+            entries = archive.infolist()
+            if len(entries) != count or len({x.filename for x in entries}) != count:
+                raise ValueError("Directory count or duplicate mismatch")
+            if any(x.flag_bits & 1 for x in entries):
+                raise ValueError("Encrypted entry")
+            row.update(status="ok", compressed_wheel_bytes=total, entries=count,
+                       uncompressed_member_bytes=sum(x.file_size for x in entries),
+                       largest_member_bytes=max(x.file_size for x in entries),
+                       central_offset=offset, central_bytes=size, footer_bytes=22,
+                       central_sha256=hashlib.sha256(central).hexdigest(),
+                       footer_sha256=hashlib.sha256(footer).hexdigest())
+    except (OSError, ValueError, TimeoutError, zipfile.BadZipFile) as error:
+        row.update(status="unresolved", error_class=type(error).__name__)
+    return row
+
+
+if __name__ == "__main__":
+    source = Path(sys.argv[1])
+    output = Path(sys.argv[2])
+    if output.exists():
+        raise SystemExit("Refuse existing output")
+    data = json.loads(source.read_text())
+    if len(data["packages"]) != 198:
+        raise SystemExit("Unexpected package count")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        rows = list(pool.map(measure, data["packages"]))
+    result = {"observed_at": datetime.now(timezone.utc).isoformat(),
+              "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+              "probe_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              "requested_bytes": requested_bytes, "max_requested_bytes": MAX_TOTAL,
+              "unresolved": sum(x["status"] != "ok" for x in rows), "wheels": rows}
+    with output.open("x") as stream:
+        json.dump(result, stream, indent=2)
+        stream.write("\n")
+    print(json.dumps({"unresolved": result["unresolved"], "requested_bytes": requested_bytes,
+                      "uncompressed_member_bytes": sum(x.get("uncompressed_member_bytes", 0) for x in rows)}))
