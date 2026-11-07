@@ -9,14 +9,15 @@ from pathlib import Path
 from typing import Any
 
 from scripts.curation import validate_mbpp4 as common
+from src.test_anchoring.execution.curation_types import admit_request_suite, request_grammar
 from src.test_anchoring.execution.implementation_registry import parse_registry
-from src.test_anchoring.execution.permitted import SuiteRejected, admit_suite
 from src.test_anchoring.execution.preparation import ExecutionRequest
 
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = "records/curation/development-reference-validation"
 DRIVER = "scripts/curation/prepare_development_references.py"
 COMMIT = "git:da6188a610b828f838720f867c83dc12f20ad540"
+BASE_REGISTRY_SHA256 = "917fca84719091cdfbdb54c3e953f92b5b16ad77a4b7d0adaa9844ddaaf10d36"
 TASKS = (555, 77, 100, 567)
 PUBLIC = {555: "difference", 77: "is_Diff", 100: "next_smallest_palindrome", 567: "issort_list"}
 COUNTS = {555: (3, 103), 77: (3, 116), 100: (3, 102), 567: (3, 105)}
@@ -189,7 +190,10 @@ def suite(task: int, batch: list[dict[str, Any]]) -> bytes:
 
 def prepared() -> tuple[dict[str, Any], dict[str, bytes], list[ExecutionRequest]]:
     """Return exact artifacts and a non-executable plan; no source is evaluated."""
-    registry = common.json_value(read("config/sandbox/implementation-registry.json"))
+    registry_raw = read(f"{RECORDS}/registry-before.json")
+    if hashlib.sha256(registry_raw).hexdigest() != BASE_REGISTRY_SHA256:
+        raise ValueError("pre-activation registry identity changed")
+    registry = common.json_value(registry_raw)
     parse_registry(common.encoded(registry))
     artifacts: dict[str, bytes] = {}
     requests = []
@@ -208,18 +212,12 @@ def prepared() -> tuple[dict[str, Any], dict[str, bytes], list[ExecutionRequest]
             raw = suite(task, batch)
             name = f"config/sandbox/curation-development-mbpp{task}-suite-{index:02d}.py.txt"
             artifacts[name] = raw
-            admission = "ordinary grammar admitted"
-            try:
-                admitted = admit_suite(raw, (PUBLIC[task],))
-                if admitted.predicted_cases != len(batch):
-                    raise ValueError("fixture collection prediction differs")
-            except SuiteRejected as error:
-                if task not in (555, 100) or str(error) != "unapproved direct call":
-                    raise
-                admission = (
-                    "blocked: exact integer type assertion needs separately reviewed curation admission"
-                )
-            requests.append(ExecutionRequest(raw, reference))
+            request = ExecutionRequest(raw, reference)
+            admitted = admit_request_suite(request, (PUBLIC[task],))
+            if admitted.predicted_cases != len(batch):
+                raise ValueError("fixture collection prediction differs")
+            admission = request_grammar(request)
+            requests.append(request)
             schedule.append(
                 {
                     "request_index": len(schedule),
@@ -236,8 +234,10 @@ def prepared() -> tuple[dict[str, Any], dict[str, bytes], list[ExecutionRequest]
     proposed_registry = common.encoded(registry)
     parse_registry(proposed_registry)
     artifacts[f"{RECORDS}/proposed-registry.json"] = proposed_registry
+    if read("config/sandbox/implementation-registry.json") != proposed_registry:
+        raise ValueError("active registry must equal the exact four-reference proposal")
     plan = {
-        "version": 1,
+        "version": 2,
         "evidence_type": "fixed reference validation preparation; no execution evidence",
         "task": "T032",
         "candidate_commit": COMMIT,
@@ -256,8 +256,8 @@ def prepared() -> tuple[dict[str, Any], dict[str, bytes], list[ExecutionRequest]
         "request_count": len(schedule),
         "max_cases_per_request": 10,
         "schedule": schedule,
-        "blocker": "The ordinary suite grammar rejects exact integer type assertions. A separate exact-request curation admission prerequisite is required; no type approximation or source rewriting is permitted.",
-        "next_action": "Review the finite suite/implementation pairs independently, implement the separately scoped admission prerequisite, then bind registry/image/build/command and inspect actual runtime before any serial execution.",
+        "blocker": "Build and execution remain disabled pending independent exact-plan review.",
+        "next_action": "Review the fixed execution plan and operator, authorize one build, inspect its actual image, then separately authorize serial execution.",
         "evidence_limit": "Ordinary raw pytest reports establish observed assertion outcomes only. No generic same-call actual-value diagnostics are present; existing Mbpp/4 diagnostics remain unchanged.",
         "isolation": "Reuse the existing restricted runner/profile/probe/cleanup, at most 10 cases per serial request, no host execution or automatic retry. No build or execution is exposed by this preparation CLI.",
         "human_review": "T011 retains two distinct real humans' specification/reference verdicts before any defect preparation. These inactive packets and calculations grant no human approval.",

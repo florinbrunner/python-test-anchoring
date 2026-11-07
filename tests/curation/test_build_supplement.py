@@ -116,6 +116,50 @@ class SupplementBuildTests(unittest.TestCase):
                 process.assert_not_called()
             self.assertFalse((records / "build-01.json").exists())
 
+    def test_fixed_target_and_directory_cannot_redirect_existing_evidence(self):
+        with patch.object(build, "capture") as process:
+            with self.assertRaisesRegex(ValueError, "unknown fixed build target"):
+                build.build("unused", "unused", target="../../elsewhere")
+            process.assert_not_called()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            operator = root / "operator.py"
+            operator.write_bytes(b"inert identity")
+            old = root / build.RECORDS
+            old.mkdir(parents=True)
+            new = root / build.DEVELOPMENT_RECORDS
+            new.parent.mkdir(parents=True, exist_ok=True)
+            new.symlink_to(old, target_is_directory=True)
+            with (
+                patch.object(build, "ROOT", root),
+                patch.object(build, "__file__", str(operator)),
+                patch.object(build, "capture") as process,
+            ):
+                with self.assertRaisesRegex(ValueError, "ordinary in-checkout records directory"):
+                    build.build(
+                        build.digest(operator.read_bytes()), "unused", target="development-references"
+                    )
+                process.assert_not_called()
+            self.assertEqual(list(old.iterdir()), [])
+            new.unlink()
+            new.mkdir()
+            wrong_plan = {"build_target": "mbpp4-supplement", "build_authorized": True}
+            plan_raw = json.dumps(wrong_plan).encode()
+            (new / "execution-plan.json").write_bytes(plan_raw)
+            with (
+                patch.object(build, "ROOT", root),
+                patch.object(build, "__file__", str(operator)),
+                patch.object(build, "capture") as process,
+            ):
+                with self.assertRaisesRegex(ValueError, "reviewed build target differs"):
+                    build.build(
+                        build.digest(operator.read_bytes()),
+                        build.digest(plan_raw),
+                        target="development-references",
+                    )
+                process.assert_not_called()
+            self.assertFalse((new / "build-01.json").exists())
+
     def test_capacity_units_are_explicit_and_invalid_statistics_fail(self):
         self.assertEqual(build.memory_bytes("1.5 GiB"), 1.5 * 1024**3)
         self.assertEqual(build.memory_bytes("2MB"), 2_000_000)
@@ -124,11 +168,17 @@ class SupplementBuildTests(unittest.TestCase):
                 build.memory_bytes(invalid)
 
     def test_build_failure_keeps_owned_context_and_never_retries(self):
+        for target in ("mbpp4-supplement", "development-references"):
+            with self.subTest(target=target):
+                self.build_failure(target)
+
+    def build_failure(self, target):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             git_dir = root / ".git"
             git_dir.mkdir()
-            records = root / build.RECORDS
+            records_name = build.RECORDS if target == "mbpp4-supplement" else build.DEVELOPMENT_RECORDS
+            records = root / records_name
             records.mkdir(parents=True)
             config = root / "config/sandbox"
             config.mkdir(parents=True)
@@ -139,6 +189,8 @@ class SupplementBuildTests(unittest.TestCase):
             plugin_dir.mkdir()
             (plugin_dir / "docker-buildx").write_bytes(b"inert plugin identity")
             plan = {
+                "build_target": target,
+                "build_authorized": True,
                 "build_operator_sha256": build.digest(operator.read_bytes()),
                 "build_command": build.BUILD_COMMAND,
                 "base_image": build.BASE_IMAGE,
@@ -147,7 +199,8 @@ class SupplementBuildTests(unittest.TestCase):
                 "profile_sha256": build.digest(b"{}").removeprefix("sha256:"),
             }
             plan_raw = json.dumps(plan).encode()
-            (records / "plan.json").write_bytes(plan_raw)
+            plan_name = "plan.json" if target == "mbpp4-supplement" else "execution-plan.json"
+            (records / plan_name).write_bytes(plan_raw)
             commands = []
 
             class InertBuildControl(DockerControl):
@@ -199,7 +252,10 @@ class SupplementBuildTests(unittest.TestCase):
                 patch.object(build, "assess", return_value={"runtime_blockers": []}),
                 patch.object(build.shutil, "disk_usage", return_value=SimpleNamespace(free=6 * 1024**3)),
             ):
-                result = build.build(build.digest(operator.read_bytes()), build.digest(plan_raw))
+                result = build.build(
+                    build.digest(operator.read_bytes()), build.digest(plan_raw), target=target
+                )
+            self.assertEqual(result["receipt"], f"{records_name}/build-01.json")
             self.assertFalse(result["complete"])
             receipt = json.loads((records / "build-01.json").read_text())
             retained = [event for event in receipt["events"] if event["kind"] == "owned_context_retained"]

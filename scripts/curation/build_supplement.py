@@ -30,6 +30,7 @@ from src.test_anchoring.execution.restricted_launcher import DockerControl
 
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = "records/curation/validation-mbpp4/supplement-01"
+DEVELOPMENT_RECORDS = "records/curation/development-reference-validation"
 DOCKER = "/usr/local/bin/docker"
 ENDPOINT = "unix:///Users/florinbrunner/.docker/run/docker.sock"
 PLUGIN_DIRECTORY = Path("/Applications/Docker.app/Contents/Resources/cli-plugins")
@@ -200,14 +201,26 @@ class BuildControl(DockerControl):
         return result.output
 
 
-def build(reviewed_operator_sha256: str, reviewed_plan_sha256: str) -> dict[str, Any]:
+def build(
+    reviewed_operator_sha256: str, reviewed_plan_sha256: str, *, target: str = "mbpp4-supplement"
+) -> dict[str, Any]:
     """Build once from exact reviewed bytes; never update an image manifest or run Python in it."""
+    require(target in ("mbpp4-supplement", "development-references"), "unknown fixed build target")
+    records_name = RECORDS if target == "mbpp4-supplement" else DEVELOPMENT_RECORDS
+    plan_name = "plan.json" if target == "mbpp4-supplement" else "execution-plan.json"
     operator = ordinary_bytes(Path(__file__))
     require(digest(operator) == reviewed_operator_sha256, "operator differs from reviewed bytes")
-    records = ROOT / RECORDS
-    plan_raw = ordinary_bytes(records / "plan.json")
+    records = ROOT / records_name
+    require(
+        records.is_dir() and not records.is_symlink() and records.resolve().is_relative_to(ROOT.resolve()),
+        "ordinary in-checkout records directory required",
+    )
+    plan_raw = ordinary_bytes(records / plan_name)
     require(digest(plan_raw) == reviewed_plan_sha256, "plan differs from reviewed bytes")
     plan = json.loads(plan_raw, object_pairs_hook=unique_object)
+    if target == "development-references":
+        require(plan["build_target"] == target, "reviewed build target differs")
+        require(plan["build_authorized"] is True, "development reference build is not authorized")
     require(plan["build_operator_sha256"] == digest(operator), "plan pins a different operator")
     require(plan["build_command"] == BUILD_COMMAND, "build command differs from reviewed recipe")
     require(plan["base_image"] == BASE_IMAGE, "base differs from reviewed recipe")
@@ -232,6 +245,7 @@ def build(reviewed_operator_sha256: str, reviewed_plan_sha256: str) -> dict[str,
                 operator_path="scripts/curation/build_supplement.py",
                 plan_sha256=reviewed_plan_sha256,
                 research_approval=False,
+                build_target=target,
                 automatic_retry=False,
                 note="Exclusive attempt. Partial evidence remains reserved; no automatic retry.",
             )
@@ -262,7 +276,7 @@ def build(reviewed_operator_sha256: str, reviewed_plan_sha256: str) -> dict[str,
                         "source identity check failed",
                     )
                     if label == "checkout_status":
-                        allowed = {f"?? {RECORDS}/build-01.json"}
+                        allowed = {f"?? {records_name}/build-01.json"}
                         require(set(result.output.decode().splitlines()) <= allowed, "checkout has changes")
                 require(host_hashes() == plan["host_inputs_sha256"], "host control inputs changed")
                 require(
@@ -271,7 +285,7 @@ def build(reviewed_operator_sha256: str, reviewed_plan_sha256: str) -> dict[str,
                     "sandbox profile changed",
                 )
                 (ROOT / ".agent-state").mkdir(exist_ok=True)
-                context_root = Path(tempfile.mkdtemp(prefix="t031-build-01-", dir=ROOT / ".agent-state"))
+                context_root = Path(tempfile.mkdtemp(prefix=f"{target}-build-01-", dir=ROOT / ".agent-state"))
                 client = context_root / "client"
                 client.mkdir(mode=0o700)
                 plugin = PLUGIN_DIRECTORY / "docker-buildx"
@@ -427,15 +441,18 @@ def build(reviewed_operator_sha256: str, reviewed_plan_sha256: str) -> dict[str,
                             next_action="Lead reconciles daemon build state before removing this context or authorizing another attempt.",
                         )
                 receipt.finish(complete=complete, failure=failure)
-    return {"receipt": f"{RECORDS}/build-01.json", "complete": complete, "failure": failure}
+    return {"receipt": f"{records_name}/build-01.json", "complete": complete, "failure": failure}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reviewed-operator-sha256", required=True)
     parser.add_argument("--reviewed-plan-sha256", required=True)
+    parser.add_argument(
+        "--target", choices=("mbpp4-supplement", "development-references"), default="mbpp4-supplement"
+    )
     args = parser.parse_args()
-    result = build(args.reviewed_operator_sha256, args.reviewed_plan_sha256)
+    result = build(args.reviewed_operator_sha256, args.reviewed_plan_sha256, target=args.target)
     print(json.dumps(result, sort_keys=True))
     return 0 if result["complete"] else 1
 

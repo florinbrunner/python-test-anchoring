@@ -92,7 +92,7 @@ class DevelopmentReferenceTests(unittest.TestCase):
             with self.subTest(task=task, args=args), self.assertRaises(ValueError):
                 driver.oracle(task, args)
 
-    def test_type_requirement_is_preserved_and_not_claimed_admitted(self):
+    def test_type_requirement_preserved_and_admitted_only_by_bound_curation_route(self):
         plan, _, requests = driver.prepared()
         pending = 0
         for item, request in zip(plan["schedule"], requests, strict=True):
@@ -102,7 +102,7 @@ class DevelopmentReferenceTests(unittest.TestCase):
                 self.assertEqual(request.suite.count(b"assert type(actual) is int"), len(item["cases"]))
                 with self.assertRaisesRegex(SuiteRejected, "unapproved direct call"):
                     admit_suite(request.suite, (driver.PUBLIC[task],))
-                self.assertTrue(item["admission"].startswith("blocked:"))
+                self.assertEqual(item["admission"], "restricted-curation-int-v1")
             else:
                 self.assertNotIn(b"type(", request.suite)
                 self.assertEqual(
@@ -136,13 +136,13 @@ class DevelopmentReferenceTests(unittest.TestCase):
         with patch.object(driver, "read", return_value=b"{}"):
             with self.assertRaisesRegex(ValueError, "pinned packet/source identity mismatch"):
                 driver.sources(555)
-        with patch.object(driver, "admit_suite", side_effect=SuiteRejected("unexpected syntax")):
+        with patch.object(driver, "admit_request_suite", side_effect=SuiteRejected("unexpected syntax")):
             with self.assertRaisesRegex(SuiteRejected, "unexpected syntax"):
                 driver.prepared()
 
-    def test_registry_proposal_preserves_existing_entries_without_activation(self):
+    def test_registry_activation_preserves_existing_entries(self):
         plan, artifacts, _ = driver.prepared()
-        before = json.loads(driver.read("config/sandbox/implementation-registry.json"))
+        before = json.loads(driver.read(f"{driver.RECORDS}/registry-before.json"))
         proposed = artifacts[f"{driver.RECORDS}/proposed-registry.json"]
         after = json.loads(proposed)
         self.assertEqual(after["entries"][: len(before["entries"])], before["entries"])
@@ -151,10 +151,40 @@ class DevelopmentReferenceTests(unittest.TestCase):
             [x["public_functions"] for x in after["entries"][-4:]],
             [[driver.PUBLIC[task]] for task in driver.TASKS],
         )
+        self.assertEqual(proposed, driver.read("config/sandbox/implementation-registry.json"))
         self.assertEqual(
             plan["current_registry_sha256"],
             driver.common.digest(driver.read("config/sandbox/implementation-registry.json")),
         )
+
+    def test_partial_or_modified_registry_activation_is_refused(self):
+        read = driver.read
+        old = read(f"{driver.RECORDS}/registry-before.json")
+        current = json.loads(read("config/sandbox/implementation-registry.json"))
+        partial = copy.deepcopy(current)
+        partial["entries"].pop()
+        changed = copy.deepcopy(current)
+        changed["entries"][-1]["public_functions"] = ["wrong_interface"]
+        for raw in (old, driver.common.encoded(partial), driver.common.encoded(changed)):
+            with (
+                self.subTest(raw=raw),
+                patch.object(
+                    driver,
+                    "read",
+                    side_effect=lambda name, raw=raw: (
+                        raw if name == "config/sandbox/implementation-registry.json" else read(name)
+                    ),
+                ),
+            ):
+                with self.assertRaisesRegex(ValueError, "exact four-reference proposal"):
+                    driver.prepared()
+        with patch.object(
+            driver,
+            "read",
+            side_effect=lambda name: b"{}" if name.endswith("registry-before.json") else read(name),
+        ):
+            with self.assertRaisesRegex(ValueError, "pre-activation registry identity changed"):
+                driver.prepared()
 
     def test_plan_and_artifact_tampering_fail_before_execution(self):
         self.assertEqual(driver.verified_plan(), json.loads(driver.read(f"{driver.RECORDS}/plan.json")))

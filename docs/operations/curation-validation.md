@@ -264,33 +264,65 @@ uses sorted-copy equality, and its suite checks length, equality and each origin
 element's identity after a single call. Boolean return checks use identity.
 All of these are prepared expectations, not observed reference results.
 
-The integer suites preserve `assert type(actual) is int`. The ordinary restricted
-grammar does not admit that assertion. Their 24 exact suite/implementation pairs
-therefore remain blocked pending the separately registered T033 curation-only
-admission prerequisite. The other 25 suites pass inert grammar admission; this
-is not execution or permission to execute them independently of the fixed plan.
-No approximate type assertion, source wrapper or modified reference is substituted.
-The [proposed registry](../../records/curation/development-reference-validation/proposed-registry.json)
-adds only the four exact references; the active registry and image are unchanged.
+The integer suites preserve `assert type(actual) is int`. T033 admits only their
+24 exact suite/reference pairs through `restricted-curation-int-v1`; the 25 Boolean
+requests keep the ordinary grammar. All 49 source/suite pairs are byte-identical
+to preparation commit `ae125f442c780bf46dbb0e5f789cab655dfdbfa5`. Static admission
+is not execution evidence. The active registry contains exactly the four additions
+from the [proposal](../../records/curation/development-reference-validation/proposed-registry.json);
+the [prior registry](../../records/curation/development-reference-validation/registry-before.json)
+retains its exact earlier bytes. No source wrapper or modified reference is substituted.
 
-The preparation CLI verifies retained bytes and emits the plan only:
+The [execution plan](../../records/curation/development-reference-validation/execution-plan.json)
+pins the driver and build operator, transitive image inputs, host controls, profile,
+base image, commands and 49-request schedule. Both build and execution permissions
+remain false. Their gates reject before Docker or runtime access. The existing
+reusable image has not been advanced; a new image identity must come from an actual
+reviewed build, never a relabeling of the old image.
 
 ```sh
 python3 -m scripts.curation.prepare_development_references --plan
+python3 -m scripts.curation.validate_development_references --plan
 ```
 
-It exposes no build or execution command. After independent exact-request admission
-review, T032 must bind the actual registry, build inputs, image and command schedule
-and obtain independent plan review before using the existing verified isolation.
-Every request remains bounded to at most 10 cases, with raw/partial receipts,
-cleanup checks and no automatic retry or host fallback. Ordinary pytest receipts
-can establish assertion outcomes; no generic same-call actual-value diagnostics
-are provided. The existing Mbpp/4 diagnostic extension is unchanged.
+After independent exact-plan review and a separately committed build-authorization
+revision, use the plan's fixed operator command. Its `--target development-references`
+selects only this record directory. The default Mbpp/4 supplement target is unchanged.
+`$PLAN_SHA256` denotes the SHA256 of the exact execution-plan bytes; the operator hash
+is literal in that command. Both must match before the existing operator acquires its
+shared sandbox lock or runs the reviewed Buildx command. It retains capacity checks,
+private credential-free configuration, raw build output and service-preservation
+checks. The prior operator bytes are retained as [inert history](../../records/curation/development-reference-validation/build-supplement-before.py.txt).
 
-No source was imported, collected or executed for this preparation. Two distinct
-humans must still review each specification/reference with actual evidence before
-any defect is introduced. This is engineering preparation, not human approval,
-model output, held-out evidence or authorization of a research run. Preserve
-Austin et al. MBPP and Liu et al. EvalPlus attribution, the underlying CC-BY-4.0
-terms and retained release Apache-2.0 notice. Codex prepared the new oracles,
-fixtures and operational prose.
+The build does not authorize execution or write an image manifest automatically.
+The lead must inspect the actual image and build receipt, retain `image.json` in the
+T032 record directory, and separately review and activate execution. The eventual
+fixed command is:
+
+```sh
+"/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python" \
+  -m scripts.curation.validate_development_references --execute
+```
+
+That command uses the existing verified runtime, one isolation probe and 49 serial
+requests of at most 10 cases. It exclusively creates `attempt-01`, reserves each
+request in an exclusive intent file before calling the launcher, writes each raw
+receipt before interpreting it or starting the next request, and stops on any
+unexpected outcome, identity, boundary or cleanup evidence. The summary retains
+438 original inputs (434 proposed-domain and four upstream-only), 27 separate
+controls, and distinct started, retained, unstarted and unretained request counts.
+An intent without a receipt leaves execution and cleanup unresolved even if a hard
+interruption prevents the final summary. It does not prove the container started.
+Before/after shared-service snapshots and preparation identity checks must agree.
+An existing or partial attempt is never overwritten or retried automatically.
+
+No source was imported, collected or executed for this preparation, and no new
+image was built. Synthetic driver tests establish retention and refusal behavior
+only. Future ordinary assertion reports will lack generic same-call actual-value
+diagnostics; the Mbpp/4 diagnostic extension and historical evidence are unchanged.
+Two distinct humans must still review each specification/reference with actual
+evidence before any defect is introduced. This is engineering preparation, not
+human approval, model output, held-out evidence or authorization of a research run.
+Preserve Austin et al. MBPP and Liu et al. EvalPlus attribution, underlying CC-BY-4.0
+terms and the retained release Apache-2.0 notice. Codex prepared the new oracles,
+fixtures, driver and operational prose.
