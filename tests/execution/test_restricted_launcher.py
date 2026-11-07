@@ -36,9 +36,9 @@ from src.test_anchoring.execution.restricted_launcher import (
     restricted_create,
     verify_restricted_created,
 )
-from src.test_anchoring.execution.restricted_report import PUBLIC_FUNCTIONS, input_receipt
+from src.test_anchoring.execution.restricted_report import input_receipt
 from tests.execution.test_docker_probe import COMMAND, created, probe
-from tests.execution.test_restricted_report import fixture, wire
+from tests.execution.test_restricted_report import PUBLIC_FUNCTIONS, fixture, wire
 
 IDENTITY = "f" * 64
 IMAGE = "sha256:" + "a" * 64
@@ -115,9 +115,9 @@ class FakeControl(DockerControl):
         return [item]
 
 
-def run_fake(control, attached, *, case="reference"):
+def run_fake(control, attached, *, case="reference", request=None):
     if case != "probe":
-        size = len(frame_request(fixed_request(case)))
+        size = len(frame_request(request or fixed_request(case)))
         attached = replace(
             attached, input_requested=size, input_written=size if attached.input_complete else 0
         )
@@ -125,7 +125,7 @@ def run_fake(control, attached, *, case="reference"):
     def attach(arguments, **kwargs):
         control.events.append((arguments[5:], "attach"))
         if case != "probe":
-            assert kwargs["input_data"] == frame_request(fixed_request(case))
+            assert kwargs["input_data"] == frame_request(request or fixed_request(case))
             assert arguments[-2] == "--interactive"
         if attached.timed_out or attached.overflow or attached.input_error:
             kwargs["stop_before_reap"]()
@@ -146,6 +146,7 @@ def run_fake(control, attached, *, case="reference"):
             CONFIG / "seccomp.json",
             case,
             boundary_verified=True,
+            request=request,
         )
 
 
@@ -313,6 +314,23 @@ class RestrictedLauncherTests(unittest.TestCase):
         self.assertFalse(result["cleanup_confirmed"])
         self.assertEqual(result["outcome"]["status"], "infrastructure_error")
         self.assertFalse(any(argv[0] == "rm" for argv, _ in control.events))
+
+    def test_receipt_only_oom_in_reusable_path_remains_unresolved(self):
+        class OOMControl(FakeControl):
+            def metadata(self, arguments, *, seconds=10):
+                items = super().metadata(arguments, seconds=seconds)
+                if "State" in items[0]:
+                    items[0]["State"].update(OOMKilled=True, ExitCode=137)
+                return items
+
+        request = fixed_request("reference")
+        raw = json.dumps(input_receipt(request)).encode() + b"\n"
+        result = run_fake(OOMControl(), Capture(raw, 137, False, False), request=request)
+        self.assertTrue(result["outer_state"]["OOMKilled"])
+        self.assertTrue(result["cleanup_confirmed"])
+        self.assertEqual(result["raw_output"].encode("latin-1"), raw)
+        self.assertEqual(result["outcome"]["status"], "infrastructure_error")
+        self.assertFalse(result["outcome"]["trusted_outer_completion"])
 
 
 class RestrictedCorpusTests(unittest.TestCase):

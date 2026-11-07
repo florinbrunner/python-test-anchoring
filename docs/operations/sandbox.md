@@ -824,6 +824,75 @@ activation occurred. The earlier bigint OOM remains a separate retained unresolv
 observation, not relabeled by this successful diagnostic. All raw evidence and
 canonical outcomes survive the explicitly reversible archival digest notation.
 
+## Reusable request source and activation contract
+
+The new source keeps `ExecutionRequest` as unchanged suite/implementation bytes.
+`request_backend.run_request(request, purpose="pilot")` retains the entire outer
+receipt, including authorization identities, probe, raw execution output, cleanup
+and canonical outcome. `execute(request, purpose="pilot")` lazy-imports that
+backend and returns only `ExecutionEvidence`; callers retaining research evidence
+must retain the complete receipt. Neither path parses suite syntax on the host.
+
+The finite data-only [implementation registry](../../config/sandbox/implementation-registry.json)
+has `version: 1` and entries containing only `implementation_sha256` and
+`public_functions`. It initially registers the two vetted engineering toy sources.
+Duplicate/unknown identities, invalid interface names, nonordinary/outside-root
+files and malformed schemas fail closed. One shared loader supplies the exact
+interface to host, image runtime and report validator. Input receipts and final
+reports now bind `registry_sha256` as well as source/interface identity. Registry
+eligibility does not authorize a run, prove two-human scientific validation or
+permit a caller-selected image/path.
+
+Both explicit purposes use the same strict record contract:
+
+| Record | Pilot location | Evaluation location |
+| --- | --- | --- |
+| Authorization | `records/pilot/execution-authorization.json` | `config/freeze/execution-authorization.json` |
+| Frozen schedule | `records/pilot/execution-schedule.json` | `config/freeze/execution-schedule.json` |
+| Pinned image manifest | `records/pilot/sandbox-image.json` | `config/freeze/sandbox-image.json` |
+| Post-generation input index | `records/pilot/execution-inputs.json` | `records/runs/execution-inputs.json` |
+
+Authorization requires `version: 1`, the exact `purpose`, `image_manifest_sha256`,
+`registry_sha256`, `research_sha256`, `schedule_sha256` and nonempty `evidence`
+references with ordinary in-repository `path` and `sha256`. These digests bind the
+image manifest, registry, current `config/research.json`, frozen schedule and actual
+reviewed human/run records. Evaluation additionally requires
+`evaluation_enabled: true`. A purpose argument only selects the corresponding fixed
+gate; it is never approval. No environment or caller-approved boolean bypass exists.
+
+A schedule is `version: 1` plus `requests`, each with a unique generation
+`request_id` and nonempty unique `implementation_sha256s` drawn from the registry.
+One generated suite can therefore run against its reference, defect and registered
+mutants without inventing extra generation IDs. The later input index is
+`version: 1` plus `inputs`, each with unique scheduled `request_id`, `suite_sha256`
+and a hashed `generation_receipt` reference. That receipt must contain matching
+`request_id` and `suite_sha256`; it may retain additional generation provenance.
+The actual byte pair must match both the index and scheduled implementation list.
+Raw output hashes need not be known at the pre-generation freeze.
+
+Reviewed repository records form the authorization trust boundary. Hashes bind
+records; human names or approval booleans do not authenticate a person. T006/T013
+must verify the actual human/run evidence before authorizing records. T006 and
+T014–T016 own scheduling, attempt counts and immutable generation/index publication;
+this adapter does not claim or consume queue requests. Repeated identical byte pairs
+return all matching authorized request IDs so the coordinator can bind its own
+scheduled attempt without relabeling a generation.
+
+No activation files were created and no image was rebuilt or launched for this
+source change. Missing, changed or unknown records and source/registry mismatches
+fail before Docker; actual image identity is then checked against the pinned local
+image before container creation. The modified image inputs require a new reviewed
+build and bounded isolated API proof. Historical manifests/receipts retain their
+original executable forms at named accepted Git revisions; archived input-digest
+notation preserves their values and every raw output/canonical outcome.
+
+The earlier OOM is a supported unresolved-infrastructure disposition. Its receipt
+precedes trusted AST admission and pytest setup; daemon OOM proves resource
+exhaustion but does not establish the completed suite phase. An inert reusable-path
+regression verifies that receipt-only OOM never becomes timeout or model zero.
+T013 must freeze identical-artifact retry/missingness rules; scoring continues to
+block estimates containing unresolved cells. No additional OOM run is required.
+
 ## Work remaining before any untrusted execution
 
 The platform, pinned image, registered lock and fixed trusted probe now exist.
@@ -842,11 +911,10 @@ environment for the reference and each defect/mutant. Bound outer log capture an
 disable persistent daemon log growth. Kill and verify removal of every descendant
 before marking cleanup complete; startup/daemon failures stay infrastructure errors.
 
-The next step is to review the observed post-receipt OOM classification and
-implement the
-remaining manifest-gated non-fixture execution capability within T002. The current
-public `execute()` stub and toy-only selector are an engineering integration gap,
-not a human-validation prerequisite. A finite reviewed implementation-SHA/public-
+The next step is independent source review, a rebuilt registry-pinned image and
+a bounded isolated proof of the reusable request path. The source capability above
+has no current activation records or compatible rebuilt image; it is not yet a
+completed T002 engineering integration. A finite reviewed implementation-SHA/public-
 interface registry must be pinned into both host and image verification; unknown
 entries fail closed. Actual dataset registration and activation remain gated by
 the existing approvals. The current registry is only for reviewed engineering fixtures; dataset

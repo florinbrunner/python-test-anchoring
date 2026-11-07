@@ -43,6 +43,7 @@ def assess(server: dict[str, Any], security_options: list[str]) -> dict[str, obj
         blockers.append("runc predates CVE-2025-52881 fixes")
     if "name=seccomp,profile=unconfined" in security_options:
         blockers.append("daemon default seccomp is unconfined; explicit verified profile required")
+    runtime_blockers = list(blockers)
     blockers.append("no implemented and independently verified execution backend")
     return {
         "execution_enabled": False,
@@ -52,6 +53,7 @@ def assess(server: dict[str, Any], security_options: list[str]) -> dict[str, obj
         "runc": runc,
         "security_options": security_options,
         "blockers": blockers,
+        "runtime_blockers": runtime_blockers,
         "advisories": [DOCKER_ADVISORY, RUNC_ADVISORY],
     }
 

@@ -12,19 +12,11 @@ import re
 from typing import Any
 
 from .contract import ExecutionEvidence, Observation, classify
+from .implementation_registry import implementation_entry
 from .permitted import GRAMMAR_VERSION
 from .preparation import ExecutionRequest, prepare
 
 PYTEST_VERSION = "9.2.0"
-PUBLIC_FUNCTIONS = ("is_nonnegative",)
-# Exact previously reviewed engineering implementations; no dataset approval.
-# Neither variant label nor implementation source is exposed by this registry.
-IMPLEMENTATION_HASHES = frozenset(
-    {
-        "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
-        "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
-    }
-)
 REPORT_KIND = "restricted_pytest_v1_candidate"
 RECEIPT_KIND = "restricted_input_v1_candidate"
 REPORT_LIMIT = 65_536
@@ -33,6 +25,7 @@ TRANSCRIPT_LIMIT = 16_384
 REPORT_KEYS = {
     "kind",
     "grammar_version",
+    "registry_sha256",
     "suite_sha256",
     "implementation_sha256",
     "public_functions",
@@ -76,13 +69,14 @@ def _keys(value: Any, expected: set[str]) -> None:
 def input_receipt(request: ExecutionRequest) -> dict[str, object]:
     """Identity fields only; not authority to execute or evidence of containment."""
     prepared = prepare(request)
-    _require(prepared.implementation_sha256 in IMPLEMENTATION_HASHES, "unknown implementation")
+    entry = implementation_entry(prepared.implementation_sha256)
     return {
         "kind": RECEIPT_KIND,
         "grammar_version": GRAMMAR_VERSION,
+        "registry_sha256": entry.registry_sha256,
         "suite_sha256": prepared.suite_sha256,
         "implementation_sha256": prepared.implementation_sha256,
-        "public_functions": list(PUBLIC_FUNCTIONS),
+        "public_functions": list(entry.public_functions),
         "pytest_version": PYTEST_VERSION,
     }
 
@@ -97,7 +91,7 @@ def receipt_valid(raw: bytes, request: ExecutionRequest) -> bool:
         _require(type(raw) is bytes and len(raw) <= RECEIPT_LIMIT, "receipt limit")
         value = json.loads(raw.decode("utf-8"), object_pairs_hook=_object)
         return value == input_receipt(request)
-    except (ValueError, TypeError, UnicodeError, RecursionError):
+    except (OSError, ValueError, TypeError, UnicodeError, RecursionError):
         return False
 
 
@@ -109,13 +103,14 @@ def _details(raw: bytes, request: ExecutionRequest) -> tuple[str, int, int, int]
     report = json.loads(lines[1].decode("utf-8"), object_pairs_hook=_object)
     _keys(report, REPORT_KEYS)
     prepared = prepare(request)
-    _require(prepared.implementation_sha256 in IMPLEMENTATION_HASHES, "unknown implementation")
+    entry = implementation_entry(prepared.implementation_sha256)
     for key, expected in (
         ("kind", REPORT_KIND),
         ("grammar_version", GRAMMAR_VERSION),
+        ("registry_sha256", entry.registry_sha256),
         ("suite_sha256", prepared.suite_sha256),
         ("implementation_sha256", prepared.implementation_sha256),
-        ("public_functions", list(PUBLIC_FUNCTIONS)),
+        ("public_functions", list(entry.public_functions)),
         ("pytest_version", PYTEST_VERSION),
     ):
         _require(report[key] == expected, "report identity mismatch")
@@ -284,7 +279,7 @@ def report_evidence(
         return unresolved("restricted_outer_evidence_incomplete")
     try:
         disposition, collected, passed, failed = _details(raw, request)
-    except (ValueError, TypeError, KeyError, UnicodeError, RecursionError):
+    except (OSError, ValueError, TypeError, KeyError, UnicodeError, RecursionError):
         return unresolved("restricted_report_invalid")
     return classify(
         Observation(

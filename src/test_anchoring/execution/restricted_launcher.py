@@ -14,6 +14,8 @@ import sys
 import tempfile
 import time
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -33,7 +35,7 @@ from .docker_probe import (
 from .framing import frame_request
 from .preflight import _read_json, assess
 from .preparation import ExecutionRequest, prepare
-from .restricted_image import verify_manifest
+from .restricted_image import verify_inputs, verify_manifest
 from .restricted_report import receipt_valid, report_evidence
 
 CASES = ("reference", "bug", "late_import", "unhashable", "empty", "forbidden")
@@ -131,10 +133,14 @@ def _run_one(
     case: str,
     *,
     boundary_verified: bool,
+    request: ExecutionRequest | None = None,
 ) -> dict[str, Any]:
     """One fixed case with exact-ID removal before attach-client reap on faults."""
     probe = case == "probe"
-    request = None if probe else fixed_request(case)
+    supplied = request is not None
+    if supplied and probe:
+        raise ValueError("probe cannot carry a request")
+    request = None if probe else request if supplied else fixed_request(case)
     payload = None if request is None else frame_request(request)
     run = uuid.uuid4().hex
     name = f"course-t002-{run}"
@@ -151,7 +157,7 @@ def _run_one(
     error = "restricted_outer_unresolved"
     evidence: dict[str, Any] = {
         "case": case,
-        "execution_enabled": False,
+        "execution_enabled": supplied,
         "boundary_verified": False,
         "cleanup_confirmed": False,
         "image_id": image,
@@ -304,7 +310,9 @@ def _run_one(
     assert request is not None
     prepared = prepare(request)
     provenance = {
-        "backend": "fixed restricted engineering case; no model generation",
+        "backend": "authorized restricted request"
+        if supplied
+        else "fixed restricted engineering case; no model generation",
         "image_id": image,
         "profile_sha256": hashlib.sha256(profile_path.read_bytes()).hexdigest(),
         "container_id": container or "unresolved",
@@ -423,18 +431,12 @@ def replay_equal(first: dict[str, Any], second: dict[str, Any]) -> bool:
     return all(a[key] == b[key] for key in fields)
 
 
-def run_demonstration(
-    *, corpus: bool = False, limits: bool = False, deadline: bool = False
-) -> dict[str, Any]:
-    """Probe one pinned image, then fixed cases serially; no arbitrary input API."""
-    if sum((corpus, limits, deadline)) > 1:
-        raise ValueError("select exactly one fixed proof")
-    receipt: dict[str, Any] = {
-        "evidence_type": "fixed restricted engineering cases; no model results",
-        "execution_enabled": False,
-        "complete": False,
-        "cases": [],
-    }
+@contextmanager
+def verified_runtime(
+    manifest: dict[str, Any],
+) -> Iterator[tuple[DockerControl, str, dict[str, Any], Path, dict[str, Any]]]:
+    """Internal verified local boundary; caller must separately establish run authority."""
+    verify_inputs(manifest)
     git_dir = Path(
         subprocess.check_output(["git", "rev-parse", "--git-common-dir"], cwd=ROOT, text=True).strip()
     )
@@ -454,23 +456,10 @@ def run_demonstration(
         )
         server = control.metadata(["version", "--format", "{{json .Server}}"])
         security = control.metadata(["info", "--format", "{{json .SecurityOptions}}"])
-        if assess(server, security)["blockers"] != [
-            "no implemented and independently verified execution backend"
-        ]:
+        if assess(server, security)["runtime_blockers"]:
             raise ValueError("restricted runtime preflight blocked")
         if control.command(["ps", "-aq", "--filter", f"label={LABEL}"]).strip():
             raise ValueError("another course container exists")
-        manifest_name = (
-            "restricted-deadline-image.json"
-            if deadline
-            else "restricted-limits-image.json"
-            if limits
-            else "restricted-corpus-image.json"
-            if corpus
-            else "restricted-image.json"
-        )
-        manifest_path = CONFIG / manifest_name
-        manifest = json.loads(manifest_path.read_text())
         image = verify_manifest(manifest, control.metadata(["image", "inspect", manifest["image_id"]])[0])
         profile_bytes = (CONFIG / "seccomp.json").read_bytes()
         if hashlib.sha256(profile_bytes).hexdigest() != manifest["profile_sha256"]:
@@ -478,13 +467,46 @@ def run_demonstration(
         profile = json.loads(profile_bytes)
         profile_path = Path(temporary) / "seccomp.json"
         profile_path.write_bytes(profile_bytes)
-        receipt.update(
-            image_id=image,
-            inputs_sha256=manifest["inputs_sha256"],
-            host_inputs_sha256=manifest["host_inputs_sha256"],
-            profile_sha256=manifest["profile_sha256"],
-            server_engine=server["Version"],
+        yield (
+            control,
+            image,
+            profile,
+            profile_path,
+            {
+                "image_id": image,
+                "inputs_sha256": manifest["inputs_sha256"],
+                "host_inputs_sha256": manifest["host_inputs_sha256"],
+                "profile_sha256": manifest["profile_sha256"],
+                "server_engine": server["Version"],
+            },
         )
+
+
+def run_demonstration(
+    *, corpus: bool = False, limits: bool = False, deadline: bool = False
+) -> dict[str, Any]:
+    """Probe one pinned image, then fixed cases serially; no arbitrary input API."""
+    if sum((corpus, limits, deadline)) > 1:
+        raise ValueError("select exactly one fixed proof")
+    receipt: dict[str, Any] = {
+        "evidence_type": "fixed restricted engineering cases; no model results",
+        "execution_enabled": False,
+        "complete": False,
+        "cases": [],
+    }
+    manifest_name = (
+        "restricted-deadline-image.json"
+        if deadline
+        else "restricted-limits-image.json"
+        if limits
+        else "restricted-corpus-image.json"
+        if corpus
+        else "restricted-image.json"
+    )
+    manifest_path = CONFIG / manifest_name
+    manifest = json.loads(manifest_path.read_text())
+    with verified_runtime(manifest) as (control, image, profile, profile_path, metadata):
+        receipt.update(metadata)
         probe = _run_one(control, image, profile, profile_path, "probe", boundary_verified=False)
         receipt["probe"] = probe
         if not probe["boundary_verified"] or not probe["cleanup_confirmed"]:

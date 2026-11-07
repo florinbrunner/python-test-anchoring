@@ -1,4 +1,4 @@
-"""Prepare inert bytes and refuse execution until a verified backend is implemented."""
+"""Prepare inert bytes and adapt manifest-gated isolated execution."""
 
 from __future__ import annotations
 
@@ -49,22 +49,13 @@ def prepare(request: ExecutionRequest) -> PreparedRun:
     )
 
 
-def execute(request: ExecutionRequest) -> ExecutionEvidence:
-    """Fail closed. No environment flag, supplied report, or executable bypass exists.
+def execute(request: ExecutionRequest, *, purpose: str = "pilot") -> ExecutionEvidence:
+    """Use the fixed reviewed run gate; no caller authority flags or host fallback.
 
-    Collection is execution too. A later reviewed backend must establish its boundary
-    before accepting these bytes; this implementation starts no child process.
+    The import is lazy because preparation is also shipped in the isolated image.
+    Missing activation records return infrastructure evidence before Docker access.
+    Use run_request when the complete outer receipt must be retained.
     """
-    prepared = prepare(request)
-    return ExecutionEvidence(
-        status="infrastructure_error",
-        collected=0,
-        passed=0,
-        failed=0,
-        skipped=0,
-        trusted_outer_completion=False,
-        suite_sha256=prepared.suite_sha256,
-        implementation_sha256=prepared.implementation_sha256,
-        runtime_provenance={"backend": "unavailable", "contract_version": "1"},
-        reason="unverified_boundary",
-    )
+    from .request_backend import run_request
+
+    return ExecutionEvidence(**run_request(request, purpose=purpose)["outcome"])

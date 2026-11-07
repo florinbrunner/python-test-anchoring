@@ -3,19 +3,6 @@
   "base_image": "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
   "architecture": "arm64",
   "purpose": "Fixed report-node bound and untouched deadline proof using the unchanged reviewed image; public execute disabled",
-  "inputs_sha256": {
-    "config/sandbox/restricted.Dockerfile": "5a377fe3dd2eb33644ada50592eb840a25e3f94862dc32dfe78f5b5cdd505bca",
-    "config/sandbox/restricted_entry.py": "57479383dfc52f621cfdb8f092f21b4e1e844df701abde2bfb2dc8cd6f59d7e1",
-    "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
-    "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
-    "src/test_anchoring/execution/__init__.py": "673bf0b3b5b5b4e16d3ee4e0e69a0e5e8db50690fee93ebcbd1c727d12228e32",
-    "src/test_anchoring/execution/contract.py": "2ab595d13ec6f5a9f045735d9b76805419ae21b1fd40e85e3210338f018a3623",
-    "src/test_anchoring/execution/preparation.py": "fc30f4d7a8be3082f191521f7e25168d0175878e3d0ca65d35a6fbe68b5ad72a",
-    "src/test_anchoring/execution/framing.py": "ef038d3d86c192cfd1648034b135a57be51adc25d3d4a111271298edfd83228d",
-    "src/test_anchoring/execution/permitted.py": "21fa8f5f04c46a4b1d0ec9b6d00f5508369a309b5f800cf30f6443bc79482331",
-    "src/test_anchoring/execution/restricted_report.py": "7044c94d8c010cccce04152eea1b8d055b327ccdfe32720eaf2f147e244db7ad",
-    "src/test_anchoring/execution/restricted_runtime.py": "8a9e707796ff22eaa4711b4057df5433923c195241a8b798f2c1d08f2670ebf7"
-  },
   "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
   "build_receipt": "config/sandbox/restricted-build-03.json",
   "prior_manifest": "config/sandbox/restricted-corpus-image.json",
@@ -39,5 +26,20 @@
     "config/sandbox/restricted_over_limit.py.txt": "sha256:888d8ed2eb5064f3db5f83267b00e9fedee09241acb361895dce6e2bad776cf2"
   },
   "archival_manifest": "Historical image and host metadata only; original executable manifest retained in Git at the accepted revision. Not a current launch manifest.",
-  "original_manifest_revision": "git-commit:d9564312158e3c099891bd3176d4feb7bcb1b3f7"
+  "original_manifest_revision": "git-commit:d9564312158e3c099891bd3176d4feb7bcb1b3f7",
+  "input_digests": {
+    "config/sandbox/restricted.Dockerfile": "sha256:5a377fe3dd2eb33644ada50592eb840a25e3f94862dc32dfe78f5b5cdd505bca",
+    "config/sandbox/restricted_entry.py": "sha256:57479383dfc52f621cfdb8f092f21b4e1e844df701abde2bfb2dc8cd6f59d7e1",
+    "config/sandbox/probe.py": "sha256:e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+    "requirements/sandbox.txt": "sha256:8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+    "src/test_anchoring/execution/__init__.py": "sha256:673bf0b3b5b5b4e16d3ee4e0e69a0e5e8db50690fee93ebcbd1c727d12228e32",
+    "src/test_anchoring/execution/contract.py": "sha256:2ab595d13ec6f5a9f045735d9b76805419ae21b1fd40e85e3210338f018a3623",
+    "src/test_anchoring/execution/preparation.py": "sha256:fc30f4d7a8be3082f191521f7e25168d0175878e3d0ca65d35a6fbe68b5ad72a",
+    "src/test_anchoring/execution/framing.py": "sha256:ef038d3d86c192cfd1648034b135a57be51adc25d3d4a111271298edfd83228d",
+    "src/test_anchoring/execution/permitted.py": "sha256:21fa8f5f04c46a4b1d0ec9b6d00f5508369a309b5f800cf30f6443bc79482331",
+    "src/test_anchoring/execution/restricted_report.py": "sha256:7044c94d8c010cccce04152eea1b8d055b327ccdfe32720eaf2f147e244db7ad",
+    "src/test_anchoring/execution/restricted_runtime.py": "sha256:8a9e707796ff22eaa4711b4057df5433923c195241a8b798f2c1d08f2670ebf7"
+  },
+  "archival_input_notation": "Historical source/host digest values use explicit sha256: notation. Values were verified against accepted Git source; no raw outputs or canonical outcomes changed. This is archival metadata, not a current executable manifest.",
+  "source_snapshot_revision": "git-commit:9156afb61184653dbbc74bc1ebb75269e6226200"
 }

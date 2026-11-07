@@ -16,6 +16,7 @@ MODULES = (
     "preparation",
     "framing",
     "permitted",
+    "implementation_registry",
     "restricted_report",
     "restricted_runtime",
 )
@@ -24,6 +25,7 @@ SOURCE_MAP = {
     "config/sandbox/restricted_entry.py": "restricted_entry.py",
     "config/sandbox/probe.py": "probe.py",
     "requirements/sandbox.txt": "requirements.txt",
+    "config/sandbox/implementation-registry.json": "config/sandbox/implementation-registry.json",
     **{
         f"src/test_anchoring/execution/{name}.py": f"src/test_anchoring/execution/{name}.py"
         for name in MODULES
@@ -36,6 +38,7 @@ HOST_INPUTS = {
     "src/test_anchoring/execution/restricted_image.py",
     "src/test_anchoring/execution/docker_probe.py",
     "src/test_anchoring/execution/preflight.py",
+    "src/test_anchoring/execution/request_backend.py",
     "config/sandbox/restricted_suite.py.txt",
     "config/sandbox/toy_reference.py.txt",
     "config/sandbox/toy_bug.py.txt",
@@ -81,7 +84,7 @@ def prepare_context(destination: Path) -> dict[str, str]:
     return {path: hashlib.sha256(raw).hexdigest() for path, raw in snapshot.items()}
 
 
-def verify_manifest(manifest: dict[str, Any], image: dict[str, Any]) -> str:
+def verify_inputs(manifest: dict[str, Any]) -> str:
     """Pin source, base, profile and local image; not a runtime proof by itself."""
     expected = {path: hashlib.sha256(raw).hexdigest() for path, raw in source_snapshot().items()}
     identity = manifest["image_id"]
@@ -93,9 +96,18 @@ def verify_manifest(manifest: dict[str, Any], image: dict[str, Any]) -> str:
         or manifest["host_inputs_sha256"] != host_hashes()
         or manifest["profile_sha256"]
         != hashlib.sha256((ROOT / "config/sandbox/seccomp.json").read_bytes()).hexdigest()
-        or image["Id"] != identity
+    ):
+        raise ValueError("restricted image/source identity mismatch")
+    return identity
+
+
+def verify_manifest(manifest: dict[str, Any], image: dict[str, Any]) -> str:
+    """Verify local exact sources before trusting the actual Docker image identity."""
+    identity = verify_inputs(manifest)
+    if (
+        image["Id"] != identity
         or image["Architecture"] != "arm64"
         or image["Config"]["Labels"].get("org.gatech.team18.task") != "T002"
     ):
-        raise ValueError("restricted image/source identity mismatch")
+        raise ValueError("restricted image identity mismatch")
     return identity

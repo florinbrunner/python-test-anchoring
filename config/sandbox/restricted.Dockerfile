@@ -4,6 +4,7 @@ COPY requirements.txt /opt/team18/requirements.txt
 RUN python -m pip install --require-hashes --no-cache-dir --only-binary=:all: -r /opt/team18/requirements.txt
 COPY probe.py restricted_entry.py /opt/team18/
 COPY src /opt/team18/src
+COPY config /opt/team18/config
 ENV PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 GPG_KEY= PYTHON_SHA256= PYTHON_VERSION=3.12.16
 USER 65532:65532
 WORKDIR /tmp

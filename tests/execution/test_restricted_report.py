@@ -9,11 +9,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from src.test_anchoring.execution.contract import Observation
+from src.test_anchoring.execution.implementation_registry import implementation_entry, load_registry
 from src.test_anchoring.execution.permitted import GRAMMAR_VERSION, admit_suite
 from src.test_anchoring.execution.preparation import ExecutionRequest, execute, prepare
 from src.test_anchoring.execution.restricted_report import (
-    IMPLEMENTATION_HASHES,
-    PUBLIC_FUNCTIONS,
     PYTEST_VERSION,
     REPORT_KIND,
     input_receipt,
@@ -26,6 +25,9 @@ from src.test_anchoring.execution.restricted_runtime import (
     TranscriptLimit,
     limit_report,
 )
+
+PUBLIC_FUNCTIONS = ("is_nonnegative",)
+IMPLEMENTATION_HASHES = frozenset(entry.implementation_sha256 for entry in load_registry())
 
 CONFIG = Path(__file__).resolve().parents[2] / "config/sandbox"
 
@@ -52,6 +54,7 @@ def fixture():
     report = {
         "kind": REPORT_KIND,
         "grammar_version": GRAMMAR_VERSION,
+        "registry_sha256": implementation_entry(prepared.implementation_sha256).registry_sha256,
         "suite_sha256": prepared.suite_sha256,
         "implementation_sha256": prepared.implementation_sha256,
         "public_functions": list(PUBLIC_FUNCTIONS),

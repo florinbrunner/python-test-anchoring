@@ -1,4 +1,4 @@
-"""Fail-closed preparation and evidence contracts; no generated-code executor yet."""
+"""Exact-byte preparation and evidence contracts with fixed reviewed execution gates."""
 
 from .contract import ExecutionEvidence, Observation, classify
 from .preparation import ExecutionRequest, PreparedRun, execute, prepare

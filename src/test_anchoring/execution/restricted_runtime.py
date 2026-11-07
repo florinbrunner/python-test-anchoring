@@ -1,4 +1,4 @@
-"""Candidate image-only framed-input runner; no current image/launcher enables it.
+"""Image-only framed-input runner with a finite pinned implementation registry.
 
 Importing this module is inert. Never call main on the host or bypass its guard.
 Only the future independently verified pinned image may execute admitted suites.
@@ -17,11 +17,10 @@ from pathlib import Path
 from typing import Any
 
 from .framing import read_frame
+from .implementation_registry import implementation_entry
 from .permitted import GRAMMAR_VERSION, SuiteRejected, admit_suite
 from .preparation import prepare
 from .restricted_report import (
-    IMPLEMENTATION_HASHES,
-    PUBLIC_FUNCTIONS,
     PYTEST_VERSION,
     REPORT_KIND,
     REPORT_LIMIT,
@@ -134,8 +133,7 @@ def main() -> int:
         raise RuntimeError("external pytest configuration forbidden")
     request = read_frame(sys.stdin.buffer)
     prepared = prepare(request)
-    if prepared.implementation_sha256 not in IMPLEMENTATION_HASHES:
-        raise RuntimeError("implementation is not a reviewed engineering fixture")
+    entry = implementation_entry(prepared.implementation_sha256)
     pytest = importlib.import_module("pytest")
     if pytest.__version__ != PYTEST_VERSION:
         raise RuntimeError("pytest version mismatch")
@@ -145,9 +143,10 @@ def main() -> int:
     report: dict[str, Any] = {
         "kind": REPORT_KIND,
         "grammar_version": GRAMMAR_VERSION,
+        "registry_sha256": entry.registry_sha256,
         "suite_sha256": prepared.suite_sha256,
         "implementation_sha256": prepared.implementation_sha256,
-        "public_functions": list(PUBLIC_FUNCTIONS),
+        "public_functions": list(entry.public_functions),
         "pytest_version": PYTEST_VERSION,
         "disposition": "rejected",
         "reason": "grammar_rejected",
@@ -163,7 +162,7 @@ def main() -> int:
         "transcript_sha256": hashlib.sha256(b"").hexdigest(),
     }
     try:
-        admission = admit_suite(request.suite, PUBLIC_FUNCTIONS)
+        admission = admit_suite(request.suite, entry.public_functions)
     except SuiteRejected:
         pass
     else:

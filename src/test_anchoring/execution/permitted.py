@@ -336,14 +336,8 @@ class _Grammar:
         return count
 
 
-def admit_suite(raw: bytes, public_functions: tuple[str, ...]) -> SuiteAdmission:
-    """Parse unchanged bytes against a candidate grammar; never execute the suite.
-
-    ``public_functions`` is trusted manifest input, not supplied by generated code.
-    A caller must separately establish implementation eligibility, actual collection
-    matching this prediction, report integrity and verified isolation before scoring.
-    """
-    _require(type(raw) is bytes and len(raw) <= MAX_INPUT_BYTES, "bounded immutable bytes required")
+def validate_public_functions(public_functions: tuple[str, ...]) -> None:
+    """Validate trusted interface data before attributing any source rejection."""
     _require(
         type(public_functions) is tuple
         and bool(public_functions)
@@ -359,6 +353,17 @@ def admit_suite(raw: bytes, public_functions: tuple[str, ...]) -> SuiteAdmission
         ),
         "invalid trusted public interface",
     )
+
+
+def admit_suite(raw: bytes, public_functions: tuple[str, ...]) -> SuiteAdmission:
+    """Parse unchanged bytes against a candidate grammar; never execute the suite.
+
+    ``public_functions`` is trusted manifest input, not supplied by generated code.
+    A caller must separately establish implementation eligibility, actual collection
+    matching this prediction, report integrity and verified isolation before scoring.
+    """
+    _require(type(raw) is bytes and len(raw) <= MAX_INPUT_BYTES, "bounded immutable bytes required")
+    validate_public_functions(public_functions)
     try:
         encoding, _ = tokenize.detect_encoding(io.BytesIO(raw).readline)
         _require(encoding in {"utf-8", "utf-8-sig"}, "only UTF-8 source is permitted")
