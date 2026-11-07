@@ -9,6 +9,7 @@ from __future__ import annotations
 import fcntl
 import hashlib
 import json
+import math
 import os
 import re
 import selectors
@@ -21,6 +22,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
+from .framing import MAX_FRAME_BYTES
 from .preflight import _read_json, assess
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -92,52 +94,126 @@ def fixed_command(mode: str) -> list[str]:
 
 @dataclass(frozen=True)
 class Capture:
-    """Bounded combined client output; exit alone is not container completion."""
+    """Bounded client I/O; pipe delivery and exit do not prove container receipt."""
 
     output: bytes
     returncode: int
     timed_out: bool
     overflow: bool
+    input_requested: int = 0
+    input_written: int = 0
+    input_complete: bool = True
+    input_error: str | None = None
 
 
-def capture(arguments: list[str], *, env: dict[str, str], seconds: float = 10) -> Capture:
-    """Stream at most 64 KiB; kill/reap the CLI on timeout or overflow."""
+def capture(
+    arguments: list[str], *, env: dict[str, str], seconds: float = 10, input_data: bytes | None = None
+) -> Capture:
+    """Concurrently send bounded inert bytes and capture at most 64 KiB.
+
+    ``arguments`` and ``env`` must remain trusted caller constants, never model
+    output. Existing fixed launcher modes supply no input. A successful pipe write
+    is not a consumption acknowledgement. Incomplete delivery is infrastructure
+    evidence, not a model failure. Production input requires separate runtime review.
+    """
+    if input_data is not None and (type(input_data) is not bytes or len(input_data) > MAX_FRAME_BYTES):
+        raise ValueError("bounded immutable input bytes required")
+    if isinstance(seconds, bool) or not isinstance(seconds, (int, float)) or not math.isfinite(seconds):
+        raise ValueError("finite positive wall limit required")
+    if seconds <= 0 or seconds > 10:
+        raise ValueError("wall limit must be in (0, 10] seconds")
     deadline = time.monotonic() + seconds
     output = bytearray()
+    requested = len(input_data) if input_data is not None else 0
+    written = 0
+    input_error: str | None = None
     timed_out = overflow = False
     with subprocess.Popen(
-        arguments, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env
+        arguments,
+        stdin=subprocess.PIPE if input_data is not None else subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        env=env,
+        bufsize=0,
     ) as process:
         assert process.stdout is not None
         try:
             with selectors.DefaultSelector() as selector:
+                os.set_blocking(process.stdout.fileno(), False)
                 selector.register(process.stdout, selectors.EVENT_READ)
+                if process.stdin is not None:
+                    if requested:
+                        os.set_blocking(process.stdin.fileno(), False)
+                        selector.register(process.stdin, selectors.EVENT_WRITE)
+                    else:
+                        process.stdin.close()
                 while selector.get_map():
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         timed_out = True
                         break
-                    for key, _ in selector.select(remaining):
-                        chunk = os.read(key.fd, min(4096, OUTPUT_LIMIT + 1 - len(output)))
-                        if not chunk:
-                            selector.unregister(key.fileobj)
-                        else:
-                            output.extend(chunk)
-                            if len(output) > OUTPUT_LIMIT:
-                                overflow = True
+                    for key, events in selector.select(remaining):
+                        if time.monotonic() >= deadline:
+                            timed_out = True
+                            break
+                        if events & selectors.EVENT_READ:
+                            try:
+                                chunk = os.read(key.fd, min(4096, OUTPUT_LIMIT + 1 - len(output)))
+                            except (BlockingIOError, InterruptedError):
+                                continue
+                            if not chunk:
+                                selector.unregister(key.fileobj)
+                            else:
+                                output.extend(chunk)
+                                if len(output) > OUTPUT_LIMIT:
+                                    overflow = True
+                                    break
+                        if events & selectors.EVENT_WRITE:
+                            assert input_data is not None and process.stdin is not None
+                            try:
+                                amount = os.write(key.fd, input_data[written : written + 4096])
+                            except (BlockingIOError, InterruptedError):
+                                continue
+                            except BrokenPipeError:
+                                input_error = "broken_pipe"
                                 break
-                    if overflow:
+                            except OSError:
+                                input_error = "input_write_error"
+                                break
+                            if amount <= 0:
+                                input_error = "zero_byte_write"
+                                break
+                            written += amount
+                            if written == requested:
+                                selector.unregister(key.fileobj)
+                                process.stdin.close()
+                    if timed_out or overflow or input_error:
                         break
-            if not timed_out and not overflow:
-                try:
-                    process.wait(timeout=max(0.001, deadline - time.monotonic()))
-                except subprocess.TimeoutExpired:
+            if not timed_out and not overflow and input_error is None:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
                     timed_out = True
+                else:
+                    try:
+                        process.wait(timeout=remaining)
+                    except subprocess.TimeoutExpired:
+                        timed_out = True
         finally:
+            if process.stdin is not None:
+                process.stdin.close()
             if process.poll() is None:
                 process.kill()
             process.wait(timeout=2)
-    return Capture(bytes(output[:OUTPUT_LIMIT]), process.returncode, timed_out, overflow)
+    return Capture(
+        bytes(output[:OUTPUT_LIMIT]),
+        process.returncode,
+        timed_out,
+        overflow,
+        requested,
+        written,
+        written == requested,
+        input_error,
+    )
 
 
 def create_arguments(image: str, name: str, run: str, profile: Path, mode: str = "probe") -> list[str]:

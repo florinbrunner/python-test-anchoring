@@ -384,6 +384,53 @@ accepted syntax. Bounded exact-byte transport, pinned implementation eligibility
 inside-container admission, collection/report validation and live adversarial proof
 remain necessary before any generated execution. No research generations were run.
 
+## Candidate exact-byte transport
+
+[Framing](../../src/test_anchoring/execution/framing.py) and the optional stdin path
+in [bounded client capture](../../src/test_anchoring/execution/docker_probe.py) are
+implemented as separately tested components. No fixed launcher mode passes a
+payload, and no runtime image or public execution path uses them yet.
+
+`frame_request` carries only the current suite and implementation bytes. Its fixed
+80-byte network-order header contains the 8-byte `T18INP1\n` magic/version, two
+unsigned 32-bit lengths and each payload's 32-byte SHA256. Each source remains
+bounded at 131,072 bytes, so the entire frame is at most 262,224 bytes. There are no
+archive entries, filenames, task/reference labels or executable commands in it.
+The digests detect corruption and bind exact content; they do not authenticate an
+implementation, report or sender.
+
+`decode_frame` and the short-read-safe `read_frame` reject an unknown version,
+oversized declared lengths, truncation, hash mismatch and any trailing byte without
+parsing or normalizing source. Empty fields are transported faithfully; subsequent
+grammar validation handles an empty suite. The blocking stream reader requires EOF
+and relies on the future outer sandbox deadline to stop a sender that withholds
+bytes or EOF. A malformed frame is an infrastructure failure, not a model zero.
+
+`capture(..., input_data=frame)` checks immutable input and its cap before starting
+the trusted client. Nonblocking selector writes and combined stdout/stderr reads
+share one monotonic deadline of at most 10 seconds. Partial writes, EAGAIN and EINTR
+retain the offset; delivery closes stdin promptly. Broken pipes and other write
+errors stop the client. Timeout or output beyond 64 KiB also stops it, even when
+stdout has already closed. Cleanup kills and reaps the client, with a separate
+bounded two-second reap allowance; an unexpected observer/reap failure raises and
+cannot establish trusted completion. Container removal remains the outer launcher's
+separate obligation.
+
+Capture records requested/written byte counts, completion and input error alongside
+its existing output/exit/limit fields. Completion means only that the OS accepted
+the bytes into the client pipe, not that the container received or validated them.
+Incomplete delivery stays infrastructure evidence; only a fully delivered and
+verified package can support a later suite-invalid/model-zero observation. Source
+must never enter argv, environment variables or host mounts. Arguments and
+environment to the capture utility remain trusted caller constants.
+
+[Framing tests](../../tests/execution/test_framing.py) check byte preservation and
+whole-frame rejection. [I/O tests](../../tests/execution/test_input_capture.py) use
+only fixed trusted programs that read/hash inert payloads. They cover output-before-
+input backpressure, partial/EAGAIN/EINTR writes, an unread/closed stdin, a child that
+closes stdout but stalls, output limits and pre-launch caps. They do not execute any
+incoming Python and are not live Docker or scientific evidence.
+
 ## Work remaining before any untrusted execution
 
 The platform, pinned image, registered lock and fixed trusted probe now exist.
@@ -402,12 +449,13 @@ environment for the reference and each defect/mutant. Bound outer log capture an
 disable persistent daemon log growth. Kill and verify removal of every descendant
 before marking cleanup complete; startup/daemon failures stay infrastructure errors.
 
-The next implementation must enforce and independently validate the approved
-permitted-suite grammar and eligible implementation manifest, including empty,
-skipped-only, malformed, over-limit and forbidden inputs. Input transport should
-preserve exact bytes and resource bounds without creating an image for each request;
-a bounded framed stdin design needs separate input/output/deadline review. No host
-fallback is permitted, including collection. T002 acceptance and T006 remain blocked.
+The next implementation must connect and independently validate the existing static
+admission and framed transport components inside the sandbox, establish the eligible
+implementation manifest, and authenticate actual collection and reports. Empty,
+skipped-only, malformed, over-limit and forbidden inputs still need live runtime
+checks. The transport components alone do not establish container receipt or source
+execution safety. No host fallback is permitted, including collection. T002 acceptance
+and T006 remain blocked.
 
 ## Evidence and attribution
 
