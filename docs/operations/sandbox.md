@@ -1,7 +1,7 @@
 # Execution boundary and current no-go
 
 T002 is **incomplete**. The implementation prepares exact input bytes, validates
-execution records and reads runtime metadata. It does not collect or execute
+execution records and runs a fixed trusted Docker probe. It does not collect or execute
 Python suites. `execute()` always returns `infrastructure_error` with reason
 `unverified_boundary`; no configuration or environment flag enables execution.
 No generated suite or adversarial program has run on this Mac or in CI.
@@ -123,29 +123,92 @@ backend must establish the origin and integrity of its completion evidence outsi
 the untrusted process. The current API deliberately has no backend adapter that
 could turn a caller-supplied `boundary_verified` flag into permission to execute.
 
+## Trusted boundary probe on November 6
+
+[docker_probe.py](../../src/test_anchoring/execution/docker_probe.py) implements a real
+create/inspect/start/remove lifecycle for the fixed [probe](../../config/sandbox/probe.py).
+It accepts no caller source, command, image, environment or mount. Its result is
+engineering evidence for this exact runtime, image and policy; it is not a model
+pilot, research result or acceptance of arbitrary Python execution.
+
+Read-only capacity inspection found 14 Docker CPUs, 12.53 GB of VM memory and
+24 GiB of free host disk. The eight T+ID containers used about 982 MiB combined
+and less than 0.3% of one CPU at observation. The course runner serializes its
+containers across worktrees and refuses admission while another T002-labelled
+container exists. These readings do not reserve shared VM capacity. No existing
+container or daemon setting was changed.
+
+The project image uses official Python 3.12.16 arm64 by digest and the separately
+registered, hash-checked [sandbox lock](../../requirements/sandbox.txt). All five
+locked packages passed strict dependency audit. Python/base-image licenses remain
+upstream; pytest, pluggy and iniconfig use MIT, packaging uses Apache-2.0/BSD-2-Clause,
+and Pygments uses BSD-2-Clause. [image.json](../../config/sandbox/image.json) binds
+the immutable image ID and exact Dockerfile, probe and lock hashes. The runner
+checks those hashes before launch. This is not a complete OS vulnerability audit.
+
+The actual container settings enforce 1 CPU, 256 MiB memory with no swap, 32
+processes, a read-only root and a 16 MiB tmpfs. The outer observer caps combined
+output at 64 KiB and starts its 10 s deadline before attaching/starting the container.
+Timeout, output overflow or attach failure immediately requests removal of the
+exact container ID. A successful daemon query must then confirm absence; missing
+cleanup stays an infrastructure failure. Live resource-exhaustion checks remain
+outstanding.
+
+The fixed policy uses UID/GID 65532, no capabilities, no new privileges, disabled
+daemon logging, private IPC without `/dev/shm`, network mode `none` and an explicit
+default-deny arm64 seccomp profile. The profile denies sockets, process creation,
+namespace changes and privileged kernel interfaces. There are no host mounts,
+volumes or device requests. A clean Docker client configuration prevents proxy
+environment injection; the probe receives only four fixed environment variables.
+The runner verifies Docker's effective configuration before start. The trusted
+probe then checks cgroups, UID/capabilities, privilege/seccomp state, mount flags,
+socket denial, root-write denial, active network interfaces, routes and a tiny
+temporary-file round trip.
+
+Two initial probes failed on an inaccessible `/root/.aws` path; another failed
+because the kernel exposes inactive tunnel interfaces with `network=none`. The
+corrected probe checks active interfaces and IPv4 routes, with independent socket
+denial. No seccomp allowance was added. Every attempted probe container was removed
+and its absence verified. The successful [receipt](../../config/sandbox/probe-receipt.json)
+records exact provenance and effective limits. The current course image is retained
+for independent review; older course image IDs were removed after checking ownership.
+
+Florin/T002 owns this course image and its build inputs. Retain the image while
+this pinned probe is current, then remove only verified course-owned superseded
+images. Never prune shared T+ID images, volumes or build caches. Temporary build
+contexts and duplicate lock copies are removed after the recorded image is built.
+
+Run the fixed probe after reviewing the pinned image and current spare capacity:
+
+```sh
+python3 -m src.test_anchoring.execution.docker_probe
+```
+
+To rebuild, assemble a temporary directory with `Dockerfile`, `probe.py` and
+`.dockerignore` from `config/sandbox/`, and `requirements/sandbox.txt` copied as
+`requirements.txt`. Build with label `org.gatech.team18.task=T002`. Review and
+record the new immutable image ID and exact build-input hashes in `image.json`;
+a mutable tag never authorizes execution. Remove the temporary context afterward.
+
 ## Work remaining before any untrusted execution
 
-After the owner selects a platform, review its current advisories and record the
-actual server/kernel/runtime versions. Build a project-owned image from a digest
-with Python 3.12 and a separate pinned, hash-checked and audited pytest dependency
-lock. The dependency registration and image are not implemented by this draft.
-Use an explicit reviewed seccomp profile and verify it applies to each course
-container. Do not weaken shared daemon settings. The coordinated O007 upgrade above
+The platform, pinned image, registered lock and fixed trusted probe now exist.
+Review current advisories and actual runtime versions before extending the boundary.
+Do not weaken shared daemon settings. The coordinated O007 upgrade above
 is complete; any further shared
 runtime change or separate VM provisioning needs its own scoped owner decision.
 
-The proposed resource values in `status.json` are **not enforced or verified**:
-10 s wall time including collection, 1 CPU, 256 MiB memory, 32 processes, 16 MiB
-writable storage and 64 KiB combined output. A future launcher must verify effective
-limits, use a nonroot identity, drop capabilities, prevent privilege escalation,
-use a read-only root, bounded temporary storage and no network or host mounts.
-Expose no credentials, host home, repository, model cache, Docker socket or other
-run. Disable plugin autoload, ignore external pytest configuration and use a fresh
+The fixed probe verifies the effective resource settings above. Collection,
+pytest execution, adversarial behavior and report integrity remain unverified.
+A suite can forge an in-process pytest report or exit zero without completion;
+container isolation alone does not authenticate counts. Missing report integrity
+must stay unresolved infrastructure, not become an automatic model zero.
+Disable plugin autoload, ignore external pytest configuration and use a fresh
 environment for the reference and each defect/mutant. Bound outer log capture and
 disable persistent daemon log growth. Kill and verify removal of every descendant
 before marking cleanup complete; startup/daemon failures stay infrastructure errors.
 
-First run harmless trusted boundary probes. Only after those establish isolation,
+The harmless fixed probe is complete. Only after independent review,
 run the collection loop, abnormal zero exit, plugin injection, child survival,
 state leakage, empty/skipped/malformed/over-limit, resource exhaustion and network
 fixtures inside that boundary. Record exact input/image/profile hashes, commands,
@@ -159,8 +222,8 @@ and [preflight tests](../../tests/execution/test_preflight.py). They verify exac
 byte retention, fail-closed behavior, record invariants, synthetic abnormal-exit,
 timeout/cleanup and state-leakage observations, and metadata refusals. Attack source
 strings remain inert bytes. These tests are neither live adversarial validation,
-a development pilot nor research results. No pytest dependency is installed and no
-third-party runtime code is vendored here. Codex authored this engineering draft;
+a development pilot nor research results. Pytest is installed only in the project
+image; no third-party runtime source is vendored here. Codex authored this engineering draft;
 the linked Docker/runc advisories supply the version findings.
 
 Cross-module fixtures deserialize execution evidence through the actual scoring

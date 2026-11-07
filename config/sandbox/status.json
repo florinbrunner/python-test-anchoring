@@ -3,7 +3,7 @@
   "execution_enabled": false,
   "verified_backend": null,
   "observed_on": "2026-11-06",
-  "evidence_type": "read-only runtime metadata; no isolation acceptance run",
+  "evidence_type": "Runtime metadata and fixed trusted boundary probe; arbitrary suite execution remains disabled",
   "observations": {
     "docker_context": "desktop-linux",
     "docker_server": "29.9.2",
@@ -19,20 +19,10 @@
     "kernel": "7.0.14-linuxkit"
   },
   "blockers": [
-    "No independently verified disposable execution boundary",
-    "No registered pinned sandbox dependency lock or approved runtime image",
-    "No live adversarial collection, resource, cleanup or state-leakage evidence"
+    "No independently accepted arbitrary-suite execution boundary",
+    "No authenticated report design for arbitrary Python suites and implementations",
+    "No live adversarial collection, resource exhaustion, cleanup or state-leakage evidence"
   ],
-  "proposed_limits": {
-    "wall_seconds_including_collection": 10,
-    "max_collected_cases": 10,
-    "input_bytes_per_file": 131072,
-    "memory_bytes": 268435456,
-    "processes": 32,
-    "writable_disk_bytes": 16777216,
-    "combined_output_bytes": 65536,
-    "cpu_cores": 1
-  },
   "maintenance": {
     "owner": "florinbrunner / Team 18 lead",
     "decision": "https://github.com/florinbrunner/python-test-anchoring/issues/53",
@@ -49,5 +39,17 @@
     "isolation_accepted": false,
     "installer_checksum_source": "https://desktop.docker.com/mac/main/arm64/245422/checksums.txt",
     "temporary_database_storage": "The base container uses a data volume; seven port-suffixed containers use a 1 GiB /var/lib/postgresql/data tmpfs. Temporary database contents reset on restart; no byte-preservation claim is made for tmpfs. T+ID confirmed no active consumers and restart readiness before the update."
-  }
+  },
+  "configured_probe_limits": {
+    "wall_seconds_including_collection": 10,
+    "max_collected_cases": 10,
+    "input_bytes_per_file": 131072,
+    "memory_bytes": 268435456,
+    "processes": 32,
+    "writable_disk_bytes": 16777216,
+    "combined_output_bytes": 65536,
+    "cpu_cores": 1
+  },
+  "trusted_probe_receipt": "config/sandbox/probe-receipt.json",
+  "trusted_probe_image": "config/sandbox/image.json"
 }

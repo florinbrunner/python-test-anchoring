@@ -1,0 +1,423 @@
+"""Bounded Docker lifecycle for one immutable trusted probe; never accepts source.
+
+This establishes engineering evidence, not permission to execute generated suites.
+Docker exit and cleanup observations cannot authenticate arbitrary pytest reports.
+"""
+
+from __future__ import annotations
+
+import fcntl
+import hashlib
+import json
+import os
+import re
+import selectors
+import shutil
+import subprocess
+import tempfile
+import time
+import uuid
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any
+
+from .preflight import _read_json, assess
+
+ROOT = Path(__file__).resolve().parents[3]
+CONFIG = ROOT / "config/sandbox"
+BUILD_INPUTS = {"config/sandbox/Dockerfile", "config/sandbox/probe.py", "requirements/sandbox.txt"}
+LABEL = "org.gatech.team18.task=T002"
+MEMORY = 268_435_456
+TMPFS = "rw,noexec,nosuid,nodev,size=16777216,mode=1777"
+OUTPUT_LIMIT = 65_536
+PROBE_ENV = {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+}
+IMAGE_ENV = {
+    "PATH": PROBE_ENV["PATH"],
+    "LANG": "C.UTF-8",
+    "GPG_KEY": "",
+    "PYTHON_SHA256": "",
+    "PYTHON_VERSION": "3.12.16",
+}
+COMMAND = [
+    "-i",
+    *(f"{k}={v}" for k, v in PROBE_ENV.items()),
+    "/usr/local/bin/python",
+    "-I",
+    "-B",
+    "/opt/team18/probe.py",
+]
+
+
+@dataclass(frozen=True)
+class Capture:
+    """Bounded combined client output; exit alone is not container completion."""
+
+    output: bytes
+    returncode: int
+    timed_out: bool
+    overflow: bool
+
+
+def capture(arguments: list[str], *, env: dict[str, str], seconds: float = 10) -> Capture:
+    """Stream at most 64 KiB; kill/reap the CLI on timeout or overflow."""
+    deadline = time.monotonic() + seconds
+    output = bytearray()
+    timed_out = overflow = False
+    with subprocess.Popen(
+        arguments, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env
+    ) as process:
+        assert process.stdout is not None
+        try:
+            with selectors.DefaultSelector() as selector:
+                selector.register(process.stdout, selectors.EVENT_READ)
+                while selector.get_map():
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        timed_out = True
+                        break
+                    for key, _ in selector.select(remaining):
+                        chunk = os.read(key.fd, min(4096, OUTPUT_LIMIT + 1 - len(output)))
+                        if not chunk:
+                            selector.unregister(key.fileobj)
+                        else:
+                            output.extend(chunk)
+                            if len(output) > OUTPUT_LIMIT:
+                                overflow = True
+                                break
+                    if overflow:
+                        break
+            if not timed_out and not overflow:
+                try:
+                    process.wait(timeout=max(0.001, deadline - time.monotonic()))
+                except subprocess.TimeoutExpired:
+                    timed_out = True
+        finally:
+            if process.poll() is None:
+                process.kill()
+            process.wait(timeout=2)
+    return Capture(bytes(output[:OUTPUT_LIMIT]), process.returncode, timed_out, overflow)
+
+
+def create_arguments(image: str, name: str, run: str, profile: Path) -> list[str]:
+    """Fixed policy; no caller program, environment, mount or runtime override."""
+    return [
+        "create",
+        "--pull=never",
+        f"--name={name}",
+        f"--label={LABEL}",
+        f"--label=org.gatech.team18.run={run}",
+        "--cpus=1",
+        f"--memory={MEMORY}",
+        f"--memory-swap={MEMORY}",
+        "--pids-limit=32",
+        "--read-only",
+        f"--tmpfs=/tmp:{TMPFS}",
+        "--ipc=none",
+        "--network=none",
+        "--user=65532:65532",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        f"--security-opt=seccomp={profile}",
+        "--log-driver=none",
+        "--restart=no",
+        "--ulimit=nofile=64:64",
+        "--ulimit=core=0:0",
+        "--entrypoint=/usr/bin/env",
+        image,
+        *COMMAND,
+    ]
+
+
+def verify_created(item: dict[str, Any], *, image: str, name: str, run: str, profile: dict[str, Any]) -> None:
+    """Reject Docker defaults or injected configuration before any process starts."""
+    host, config = item["HostConfig"], item["Config"]
+    expected = {
+        "NanoCpus": 1_000_000_000,
+        "Memory": MEMORY,
+        "MemorySwap": MEMORY,
+        "PidsLimit": 32,
+        "ReadonlyRootfs": True,
+        "NetworkMode": "none",
+        "IpcMode": "none",
+        "Privileged": False,
+        "CapDrop": ["ALL"],
+        "Tmpfs": {"/tmp": TMPFS},
+        "LogConfig": {"Type": "none", "Config": {}},
+    }
+    for key, value in expected.items():
+        if host.get(key) != value:
+            raise ValueError(f"unexpected_container_{key}")
+    for key in (
+        "Binds",
+        "Mounts",
+        "Devices",
+        "DeviceRequests",
+        "CapAdd",
+        "PortBindings",
+        "Links",
+        "VolumesFrom",
+        "ExtraHosts",
+    ):
+        if host.get(key):
+            raise ValueError(f"unexpected_container_{key}")
+    if host.get("PidMode") or host.get("UsernsMode") or host.get("UTSMode"):
+        raise ValueError("unexpected_shared_namespace")
+    if host["RestartPolicy"]["Name"] != "no" or item["Mounts"]:
+        raise ValueError("unexpected_restart_or_mount")
+    if sorted(host["Ulimits"], key=lambda limit: limit["Name"]) != [
+        {"Name": "core", "Hard": 0, "Soft": 0},
+        {"Name": "nofile", "Hard": 64, "Soft": 64},
+    ]:
+        raise ValueError("unexpected_ulimits")
+    security = host["SecurityOpt"]
+    if len(security) != 2 or "no-new-privileges:true" not in security:
+        raise ValueError("unexpected_security_options")
+    applied = next(option.removeprefix("seccomp=") for option in security if option.startswith("seccomp="))
+    if json.loads(applied) != profile:
+        raise ValueError("unexpected_seccomp_profile")
+    env = dict(pair.split("=", 1) for pair in config["Env"])
+    if env != IMAGE_ENV or len(config["Env"]) != len(IMAGE_ENV):
+        raise ValueError("unexpected_container_environment")
+    if (
+        item["Image"] != image
+        or item["Name"] != f"/{name}"
+        or config["User"] != "65532:65532"
+        or config["Entrypoint"] != ["/usr/bin/env"]
+        or config["Cmd"] != COMMAND
+        or config["WorkingDir"] != "/tmp"
+        or config.get("Volumes")
+        or config.get("Healthcheck")
+        or config["Labels"].get("org.gatech.team18.task") != "T002"
+        or config["Labels"].get("org.gatech.team18.run") != run
+        or item["State"]["Status"] != "created"
+    ):
+        raise ValueError("unexpected_container_identity")
+
+
+def verify_probe(item: dict[str, Any]) -> None:
+    """Validate observations from the fixed trusted image only, never from a suite."""
+    expected = {
+        "kind": "trusted_boundary_probe_v1",
+        "python": "3.12.16",
+        "uid": 65532,
+        "gid": 65532,
+        "cap_effective": "0000000000000000",
+        "no_new_privileges": "1",
+        "seccomp": "2",
+        "limits": {
+            "memory.max": str(MEMORY),
+            "memory.swap.max": "0",
+            "pids.max": "32",
+            "cpu.max": "100000 100000",
+        },
+        "tmp_bytes": 16_777_216,
+        "fresh_tmp": True,
+        "tmp_roundtrip": True,
+        "root_write_denied": True,
+        "socket_denied": True,
+        "active_nonloopback_interfaces": [],
+        "ipv4_routes": [],
+        "dev_writable": False,
+        "environment": PROBE_ENV,
+        "host_paths_absent": True,
+    }
+    for key, value in expected.items():
+        if item.get(key) != value:
+            raise ValueError(f"probe_mismatch_{key}")
+    mounts = item["mounts"]
+    if "ro" not in mounts["/"]["options"].split(",") or "/dev/shm" in mounts:
+        raise ValueError("probe_mount_mismatch")
+    if mounts["/tmp"]["filesystem"] != "tmpfs" or not {"rw", "noexec", "nosuid", "nodev"}.issubset(
+        mounts["/tmp"]["options"].split(",")
+    ):
+        raise ValueError("probe_tmpfs_mismatch")
+
+
+def run_probe() -> dict[str, Any]:
+    """Run only the built-in trusted probe, serially across this repository's worktrees."""
+    evidence: dict[str, Any] = {
+        "execution_enabled": False,
+        "evidence_type": "trusted boundary probe",
+        "boundary_verified": False,
+        "cleanup_confirmed": False,
+    }
+    # Common Git directory makes this lock shared by all isolated worktrees.
+    git_dir = Path(
+        subprocess.check_output(["git", "rev-parse", "--git-common-dir"], cwd=ROOT, text=True).strip()
+    )
+    if not git_dir.is_absolute():
+        git_dir = ROOT / git_dir
+    with (
+        (git_dir / "team18-sandbox.lock").open("a") as lock,
+        tempfile.TemporaryDirectory(prefix="team18-docker-") as temporary,
+    ):
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        context = _read_json(["context", "inspect", "desktop-linux"])
+        endpoint = context[0]["Endpoints"]["docker"]["Host"]
+        if not isinstance(endpoint, str) or not endpoint.startswith("unix:///"):
+            raise ValueError("local_desktop_context_required")
+        binary = shutil.which("docker")
+        if binary is None:
+            raise ValueError("docker_unavailable")
+        env = {"PATH": os.defpath, "HOME": temporary}
+        base = [binary, "--config", temporary, "--host", endpoint]
+
+        def command(arguments: list[str]) -> bytes:
+            result = capture([*base, *arguments], env=env)
+            if result.returncode or result.timed_out or result.overflow:
+                raise ValueError("docker_control_failed")
+            return result.output
+
+        def metadata(arguments: list[str]) -> Any:
+            return json.loads(command(arguments))
+
+        server = metadata(["version", "--format", "{{json .Server}}"])
+        security = metadata(["info", "--format", "{{json .SecurityOptions}}"])
+        if assess(server, security)["blockers"] != [
+            "no implemented and independently verified execution backend"
+        ]:
+            raise ValueError("runtime_preflight_blocked")
+        if command(["ps", "-aq", "--filter", f"label={LABEL}"]).strip():
+            raise ValueError("another_course_container_exists")
+        manifest = json.loads((CONFIG / "image.json").read_text())
+        if set(manifest["inputs_sha256"]) != BUILD_INPUTS:
+            raise ValueError("image_build_input_set_changed")
+        for path, expected_digest in manifest["inputs_sha256"].items():
+            if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != expected_digest:
+                raise ValueError("image_build_inputs_changed")
+        image = manifest["image_id"]
+        if not re.fullmatch(r"sha256:[0-9a-f]{64}", image):
+            raise ValueError("immutable_image_required")
+        image_metadata = metadata(["image", "inspect", image])[0]
+        if image_metadata["Id"] != image or image_metadata["Architecture"] != "arm64":
+            raise ValueError("image_identity_mismatch")
+        profile_bytes = (CONFIG / "seccomp.json").read_bytes()
+        profile = json.loads(profile_bytes)
+        # Copy reviewed bytes to a private path so create and comparison use the same profile.
+        profile_path = Path(temporary) / "seccomp.json"
+        profile_path.write_bytes(profile_bytes)
+        evidence.update(
+            {
+                "image_id": image,
+                "profile_sha256": hashlib.sha256(profile_bytes).hexdigest(),
+                "server_engine": server["Version"],
+                "server_platform": server["Platform"]["Name"],
+                "build_inputs_sha256": manifest["inputs_sha256"],
+            }
+        )
+        run = uuid.uuid4().hex
+        name = f"course-t002-{run}"
+        container = ""
+        removed = False
+        try:
+            candidate = command(create_arguments(image, name, run, profile_path)).decode().strip()
+            if re.fullmatch(r"[0-9a-f]{64}", candidate) is None:
+                raise ValueError("invalid_container_identity")
+            container = candidate
+            evidence["container_id"] = container
+            created = metadata(["inspect", container])[0]
+            if created["Id"] != container:
+                raise ValueError("container_identity_mismatch")
+            verify_created(created, image=image, name=name, run=run, profile=profile)
+            started = time.monotonic()
+            result = capture([*base, "start", "--attach", container], env=env)
+            evidence["elapsed_seconds"] = round(time.monotonic() - started, 3)
+            evidence["capture"] = {k: v for k, v in asdict(result).items() if k != "output"}
+            if result.timed_out or result.overflow or result.returncode:
+                # Kill the owned container immediately, before any slow inspect/list call.
+                command(["rm", "--force", container])
+                removed = True
+                raise ValueError("probe_attach_failed_or_limit")
+            evidence["probe_output"] = result.output.decode("utf-8", errors="replace")
+            state = metadata(["inspect", container])[0]
+            if (
+                state["Id"] != container
+                or state["State"]["Running"]
+                or state["State"]["ExitCode"] != 0
+                or state["State"]["OOMKilled"]
+                or state["State"]["Error"]
+                or result.returncode
+                or result.timed_out
+                or result.overflow
+            ):
+                raise ValueError("probe_did_not_complete")
+            probe = json.loads(result.output)
+            evidence["probe"] = probe
+            verify_probe(probe)
+            del evidence["probe_output"]
+            evidence["boundary_verified"] = True
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            TypeError,
+            IndexError,
+            StopIteration,
+            subprocess.SubprocessError,
+        ) as error:
+            evidence["reason"] = str(error) if isinstance(error, ValueError) else "observer_failure"
+        finally:
+            # If create failed after daemon acceptance, recover by exact unique name and labels.
+            try:
+                if container:
+                    if not removed:
+                        command(["rm", "--force", container])
+                    remaining = command(["ps", "-aq", "--no-trunc", "--filter", f"id={container}"])
+                else:
+                    matches = (
+                        command(
+                            [
+                                "ps",
+                                "-aq",
+                                "--no-trunc",
+                                "--filter",
+                                f"name=^/{name}$",
+                                "--filter",
+                                f"label=org.gatech.team18.run={run}",
+                                "--filter",
+                                f"label={LABEL}",
+                            ]
+                        )
+                        .decode()
+                        .split()
+                    )
+                    for owned in matches:
+                        if re.fullmatch(r"[0-9a-f]{64}", owned) is None:
+                            raise ValueError("cleanup_identity_mismatch")
+                        recovered = metadata(["inspect", owned])[0]
+                        if (
+                            recovered["Name"] != f"/{name}"
+                            or recovered["Config"]["Labels"].get("org.gatech.team18.run") != run
+                            or recovered["Config"]["Labels"].get("org.gatech.team18.task") != "T002"
+                        ):
+                            raise ValueError("cleanup_identity_mismatch")
+                        command(["rm", "--force", owned])
+                        if command(["ps", "-aq", "--no-trunc", "--filter", f"id={owned}"]).strip():
+                            raise ValueError("cleanup_unconfirmed")
+                    remaining = command(["ps", "-aq", "--no-trunc", "--filter", f"name=^/{name}$"])
+                evidence["cleanup_confirmed"] = not remaining.strip()
+            except (OSError, ValueError, subprocess.SubprocessError):
+                evidence["cleanup_confirmed"] = False
+            if not evidence["cleanup_confirmed"]:
+                evidence["boundary_verified"] = False
+                evidence["reason"] = "cleanup_unconfirmed"
+    return evidence
+
+
+def main() -> int:
+    """Print compact evidence; no switch enables arbitrary source execution."""
+    try:
+        result = run_probe()
+    except (OSError, ValueError, KeyError, TypeError, IndexError, subprocess.SubprocessError):
+        result = {"execution_enabled": False, "boundary_verified": False, "reason": "probe_preflight_failed"}
+    print(json.dumps(result, indent=2))
+    return 0 if result.get("boundary_verified") and result.get("cleanup_confirmed") else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
