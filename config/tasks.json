@@ -816,5 +816,44 @@
     "gate": null,
     "milestone": "M1",
     "issue": 86
+  },
+  {
+    "id": "T030",
+    "title": "Verify PACE compatibility and prepare the course-owned environment",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P0",
+    "depends_on": [
+      "T029"
+    ],
+    "allowed_paths": [
+      "scripts/slurm/**",
+      "tests/inference/test_pilot_driver.py",
+      "tests/inference/test_pace_preflight.py",
+      "docs/operations/compute-preflight.md",
+      "docs/operations/inference.md",
+      "records/compute/**",
+      "requirements/inference.in",
+      "requirements/inference.txt",
+      "config/dependencies.json",
+      ".github/workflows/ci.yml",
+      "scripts/quality.py",
+      "tests/test_repository_policy.py"
+    ],
+    "resources": [
+      "inference-runtime",
+      "compute-preflight"
+    ],
+    "acceptance": [
+      "Prepare and independently review a bounded read-only compatibility collector using the existing confined gateway and separate course SSH sessions; preserve exact observations/statuses/hashes and no credentials, authentication output or overwrites; no shared gateway changes or Terminal automation bypass",
+      "Obtain actual current PACE glibc, available Python 3.11 interpreter, scheduler binary/version/NIL support, course-path ownership/content and quota evidence; distinguish login metadata from compute-node/GPU proof and wheel metadata from installed peak usage",
+      "Prepare exact wheel-only, hash-enforced, no-source-build installation/inventory commands within the approved course root and at most 20 GB total working ceiling; include realistic installation peak and cache budget, refuse incompatible platform or unexplained existing content, and obtain concrete lead plan review before remote writes",
+      "After compatible evidence and reviewed plan, provision only course-owned directories and environment without pip/user-site extras or modification/activation of T+ID environments; preserve exact installed interpreter/package/ABI observations and read-only checkpoint/upstream verification without loading models; any necessary dependency/driver adaptation must be justified by actual compatibility evidence and independently reviewed before use",
+      "Use meaningful inert regressions, make check and make audit, retain owned partial work on the existing PR when authentication is missing, and keep one concrete owner action in Issue29; missing authentication is not completed provisioning or runtime proof",
+      "No GPU reservation/launch, model load/download, new license, generated Python execution, paid API, new service or shared infrastructure mutation; keep historical records and all research settings, human data approvals, affirmative run-manifest and inclusive one-GPU-hour gates unchanged; record a precise compatibility no-go if the verified platform cannot safely support the reviewed plan"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 89
   }
 ]
