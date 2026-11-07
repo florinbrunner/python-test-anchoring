@@ -10,6 +10,7 @@ import sys
 import tempfile
 import time
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -47,6 +48,49 @@ def frame(data: dict) -> bytes:
 
 
 class PacePreflightTests(unittest.TestCase):
+    def test_producer_separates_unterminated_authentication_prompt(self):
+        for prompt in ["Password: ", "Password: \r", "Password: \r\n"]:
+            with self.subTest(prompt=repr(prompt)):
+                output = io.StringIO()
+                output.write(prompt)
+                with (
+                    patch.object(remote, "collect", return_value=sample()),
+                    patch.object(remote.signal, "signal"),
+                    patch.object(remote.signal, "alarm"),
+                    redirect_stdout(output),
+                ):
+                    remote.main()
+                capture = local.MetadataCapture()
+                content = output.getvalue().encode()
+                for start in range(0, len(content), 7):
+                    capture.feed(content[start : start + 7])
+                self.assertEqual(capture.result(), sample())
+                self.assertNotIn(b"Password", capture.payload)
+
+    def test_fixed_diagnostics_do_not_echo_external_exception_text(self):
+        capture = local.MetadataCapture()
+        capture.feed((remote.BEGIN + '\n{"secret": invalid}\n' + remote.END + "\n").encode())
+        with self.assertRaises(local.CollectionError) as invalid_json:
+            capture.result()
+        for error, expected in [
+            (invalid_json.exception, "Invalid metadata JSON"),
+            (local.CollectionError("Invalid metadata end"), "Invalid metadata end"),
+            (ValueError("secret authentication text"), "ValueError"),
+            (OSError("secret authentication text"), "OSError"),
+            (json.JSONDecodeError("secret authentication text", "secret", 0), "JSONDecodeError"),
+        ]:
+            with (
+                self.subTest(error=type(error).__name__),
+                patch.object(sys, "argv", ["pace_preflight", "collect", "--report", "/unused.json"]),
+                patch.object(local, "collect_report", side_effect=error),
+                self.assertRaises(SystemExit) as raised,
+            ):
+                local.main()
+            self.assertEqual(
+                str(raised.exception),
+                "Collection incomplete: " + expected + ". No successful report; tell the lead.",
+            )
+
     def test_split_markers_and_discard_authentication(self):
         capture = local.MetadataCapture()
         content = b"Password prompt and unrelated banner\r\n" + frame(sample()) + b"Session closed\n"
@@ -68,9 +112,42 @@ class PacePreflightTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 local.validate_metadata(data)
         data = sample()
-        data["commands"]["quota"]["stdout"] = "\x1b[0m"
+        data["commands"]["quota"]["stdout"] = "\x1b[2J"
         with self.assertRaises(ValueError):
             local.validate_metadata(data)
+
+    def test_quota_sgr_preserved_in_frame_and_json_evidence(self):
+        data = sample()
+        data["commands"]["quota"]["stdout"] = "\x1b[91mICE Storage\x1b[m\n\x1b[94m232 / 300 GB\x1b[m\n"
+        capture = local.MetadataCapture()
+        capture.feed(b"Password prompt\r\n" + frame(data))
+        recovered = capture.result()
+        self.assertEqual(recovered, data)
+        serialized = json.dumps(recovered)
+        self.assertNotIn("\x1b", serialized)
+        self.assertEqual(json.loads(serialized), data)
+        self.assertNotIn(b"Password", capture.payload)
+
+    def test_quota_other_controls_and_sgr_in_other_fields_refused(self):
+        for control in ["\x1b[2J", "\x1b]0;title\x07", "\x1b[31m\x08", "\x1b[?25l", "\x00"]:
+            with self.subTest(control=repr(control)):
+                data = sample()
+                data["commands"]["quota"]["stdout"] = control
+                with self.assertRaises(ValueError):
+                    local.validate_metadata(data)
+        for location in ["identity", "path", "argv", "other_stdout"]:
+            with self.subTest(location=location):
+                data = sample()
+                if location == "identity":
+                    data["identity"]["hostname"] = "\x1b[31mhost"
+                elif location == "path":
+                    data["known_python"]["realpath"] = "\x1b[31m/path"
+                elif location == "argv":
+                    data["commands"]["quota"]["argv"] = ["\x1b[31mquota"]
+                else:
+                    data["commands"]["slurm_help"]["stdout"] = "\x1b[31mhelp"
+                with self.assertRaises(ValueError):
+                    local.validate_metadata(data)
 
     def test_capture_memory_bound_before_and_inside_frame(self):
         for prefix in [b"", (remote.BEGIN + "\n").encode()]:

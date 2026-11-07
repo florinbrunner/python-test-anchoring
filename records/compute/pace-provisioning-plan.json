@@ -2,7 +2,7 @@
   "version": 1,
   "task": "T030",
   "owner": "Florin lead; Christopher accountable for inference",
-  "status": "Partial preparation; compatibility collection and provisioning pending",
+  "status": "Partial preparation; current login compatibility metadata recovered from owner transcript, provisioning pending",
   "recorded_date": "2026-11-07",
   "launch_authorized": false,
   "provisioning_authorized": false,
@@ -11,7 +11,7 @@
   "collector": {
     "payload": "scripts/slurm/pace_metadata.py",
     "transport": "scripts/slurm/pace_preflight.py",
-    "mode": "One owner-run terminal command after independent review of exact bytes; no SSH was executed by T030 preparation",
+    "mode": "Owner manually ran the reviewed helper; local validation rejected quota color controls and saved no report. Complete framed metadata was recovered locally with explicit transcript provenance.",
     "bounds": {
       "per_command_seconds": 12,
       "payload_seconds": 155,
@@ -20,9 +20,23 @@
       "metadata_bytes": 131072,
       "session_output_bytes": 262144
     },
-    "remaining_action": "Owner runs the reviewed helper once; lead validates the report, statuses and hashes before interpreting compatibility. Existing Issue29 owns authentication."
+    "remaining_action": "Lead reviews recovered metadata and corrected helper, then binds the remaining CPU-only provisioning gates. No repeat authentication is needed for these observations.",
+    "latest_attempt": {
+      "reported_date": "2026-11-07",
+      "observed_at": "2026-11-07T18:58:53.674112+00:00",
+      "evidence": "records/compute/2026-11-07-compatibility-transcript/observation.json",
+      "helper_version": "8730eee, exact full head in PR91 review comment 6705465250",
+      "outcome": "No original success report. Full owner transcript provides a complete frame with seven status ok/exit 0 metadata command records.",
+      "confirmed_rejection": "Original validator rejects ordinary SGR color escapes in quota stdout. Narrow validation now permits only quota SGR while retaining original JSON evidence and refusing other controls.",
+      "additional_correction": "Producer newline prevents a separately reproduced unterminated-prompt framing bug; fixed local diagnostics expose rejection reasons without external exception text.",
+      "scope": "Local recovery and inert checks only; no lead SSH, installation, allocation, model access or remote writes."
+    }
   },
   "historical_evidence": [
+    {
+      "path": "records/compute/2026-11-07-compatibility-transcript/observation.json",
+      "meaning": "Owner-transcript login metadata at 18:58 UTC: glibc 2.34, Python 3.11.9, Slurm 26.05.4, current quota and absent course root. Not an original collector-success receipt, NIL proof, compute-node runtime or installed course environment."
+    },
     {
       "path": "records/compute/2026-11-07-authenticated/observation.json",
       "meaning": "Authenticated login/quota/cache metadata at 08:52 UTC, not current compatibility or course runtime proof"
@@ -72,7 +86,7 @@
     "post_install": "Retain interpreter, package set, lock hash, Linux/glibc/SOABI and installed bytes. Package inventory and pip check are not CUDA driver compatibility or successful model loading. Heavy imports and GPU proof remain separately reviewed, resource-bound stages. Hash existing primary checkpoint files and verify independent upstream object identities read-only without loading or downloading; a self-hash alone is insufficient provenance.",
     "inference_lock_digest_record": "records/compute/inference-environment-plan.json"
   },
-  "next_action": "Lead independently reviews this partial PR and exact helper, then asks owner for one manual compatibility report through Issue29. Resume this same owned T030 workflow with that evidence; do not mark T030 complete before actual provisioning and required evidence.",
+  "next_action": "Lead reviews the corrected helper and recovered owner-transcript evidence; then resolves NIL support, CPU allocation and measured installation peak before binding/reviewing the exact provisioning script under the same T030 session/epoch. Do not repeat authentication for already recovered observations or mark T030 complete before provisioning.",
   "retention": {
     "review_by": "2026-11-08",
     "consumer": "T030 provisioning reviewer and T006 manifest owner",

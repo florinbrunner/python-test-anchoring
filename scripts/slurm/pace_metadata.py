@@ -243,7 +243,9 @@ def main() -> None:
         raise SystemExit("Read-only metadata collection incomplete") from None
     finally:
         signal.alarm(0)
-    print(BEGIN, flush=True)
+    # A terminal authentication prompt may not end in a newline. Keep BEGIN on
+    # its own line so strict framing can discard that prompt without saving it.
+    print("\n" + BEGIN, flush=True)
     print(json.dumps(result), flush=True)
     print(END, flush=True)
 

@@ -175,8 +175,31 @@ not establish the current course environment. A new fixed
 platform, interpreter, scheduler, quota and course-path evidence. It neither loads
 models nor submits jobs. Existing or dangling-symlink course roots are refused.
 
-After independent review of the exact helper bytes, Florin can manually run the
-[transport](../../scripts/slurm/pace_preflight.py) once from the owned T030 worktree:
+Florin ran the reviewed helper and supplied complete terminal output with an
+observation time of **18:58:53 UTC**. Local validation rejected ordinary quota
+color codes, so it saved no successful report. The lead recovered the exact framed
+[metadata](../../records/compute/2026-11-07-compatibility-transcript/metadata.json)
+locally. Its [provenance and limitations](../../records/compute/2026-11-07-compatibility-transcript/observation.json)
+distinguish owner-transcript evidence from an original collector-success receipt.
+Authentication/banner lines are excluded; original JSON escapes and statuses are
+preserved. All seven metadata command records report exit 0 and status `ok`.
+
+| Recovered observation | Remaining limit |
+| --- | --- |
+| Linux x86_64, glibc 2.34; Python 3.11.9 and `cpython-311-x86_64-linux-gnu` | Login compatibility, not an installed course environment or compute-node proof |
+| Slurm 26.05.4, account `coc`, QoS `coc-ice` | Both inspected man pages are missing; NIL support remains unverified |
+| Course root absent; parent UID 3030262, mode 0700, nonsymlink | No write test, creation or provisioning |
+| Scratch quota 232.0/300.0 GB and 126,083/1,000,000 files | Rounded user-wide usage, not reserved capacity or measured installation peak |
+
+No repeat authentication is needed for these observations. Lead review now owns the
+recovered evidence, corrected helper and remaining CPU-only provisioning plan.
+The corrected validator permits only quota SGR color escapes in a temporary view,
+preserves the original evidence, and still rejects other terminal controls. A
+producer newline and fixed local diagnostics address a separately reproduced
+prompt-framing defect and make future failures diagnosable.
+
+The existing manual [transport](../../scripts/slurm/pace_preflight.py) command is
+retained for a future evidence-driven refresh after review of its exact bytes:
 
 ```sh
 python3 -m scripts.slurm.pace_preflight collect --report '/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-compatibility-T030-e1.json'
@@ -189,8 +212,9 @@ services or shared environments. Per-command output/time, total stream bytes and
 whole-session time are bounded; only validated metadata between fixed markers is
 saved, with helper hashes and a 0600 exclusive report. Existing files or symlinked
 output paths are refused. Authentication text is displayed only, never saved.
-On failure, stop and give the lead the error class; do not replay blindly or send
-passwords. Issue #29 remains the single owner action for authentication.
+On failure, stop and give the lead only the final `Collection incomplete` line;
+it includes a fixed local reason when available and never copies captured output.
+Do not replay blindly or send authentication transcripts or passwords. Issue #29 remains the single owner action for authentication.
 
 The lead reviews the exact report and command statuses before interpreting it.
 Missing, truncated or failed observations remain unresolved. Login metadata and

@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import selectors
 import shlex
 import subprocess
@@ -23,6 +24,7 @@ from scripts.slurm import pace_metadata
 SESSION_SECONDS = 240
 REPORT_LIMIT = 131_072
 STREAM_LIMIT = 262_144
+QUOTA_SGR = re.compile(r"\x1b\[[0-9;]*m")
 EXPECTED_COMMANDS = {
     "python_identity",
     "quota",
@@ -32,6 +34,10 @@ EXPECTED_COMMANDS = {
     "partitions",
     "partition_policy",
 }
+
+
+class CollectionError(ValueError):
+    """A fixed, local diagnostic; never construct from captured or external text."""
 
 
 class MetadataCapture:
@@ -51,23 +57,26 @@ class MetadataCapture:
             line = line.rstrip(b"\r")
             if line == pace_metadata.BEGIN.encode():
                 if self.started:
-                    raise ValueError("Duplicate metadata frame")
+                    raise CollectionError("Duplicate metadata frame")
                 self.started = True
             elif line == pace_metadata.END.encode():
                 if not self.started or self.finished:
-                    raise ValueError("Invalid metadata end")
+                    raise CollectionError("Invalid metadata end")
                 self.finished = True
             elif self.started and not self.finished:
                 self.payload.extend(line + b"\n")
             if len(self.payload) > REPORT_LIMIT:
-                raise ValueError("Metadata exceeds capture bound")
+                raise CollectionError("Metadata exceeds capture bound")
         if len(self.pending) > REPORT_LIMIT:
-            raise ValueError("Stream line exceeds capture bound")
+            raise CollectionError("Stream line exceeds capture bound")
 
     def result(self) -> dict[str, Any]:
         if not self.finished:
-            raise ValueError("Incomplete metadata frame")
-        data = json.loads(self.payload)
+            raise CollectionError("Incomplete metadata frame")
+        try:
+            data = json.loads(self.payload)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            raise CollectionError("Invalid metadata JSON") from None
         validate_metadata(data)
         return data
 
@@ -87,71 +96,74 @@ def validate_metadata(data: Any) -> None:
         "runtime_verified",
     }
     if not isinstance(data, dict) or set(data) != fields or data["schema_version"] != 1:
-        raise ValueError("Unexpected metadata schema")
+        raise CollectionError("Unexpected metadata schema")
     if data["launch_authorized"] is not False or data["runtime_verified"] is not False:
-        raise ValueError("Inventory cannot authorize execution")
+        raise CollectionError("Inventory cannot authorize execution")
     if (
         set(data["identity"]) != {"hostname", "uid", "principal"}
         or data["identity"]["principal"] != "fbrunner3"
     ):
-        raise ValueError("Unexpected PACE identity")
+        raise CollectionError("Unexpected PACE identity")
     if set(data["platform"]) != {"system", "architecture", "libc"}:
-        raise ValueError("Unexpected platform fields")
+        raise CollectionError("Unexpected platform fields")
     if set(data["tools"]) != set(pace_metadata.TOOLS) or set(data["commands"]) != EXPECTED_COMMANDS:
-        raise ValueError("Unexpected inventory command")
+        raise CollectionError("Unexpected inventory command")
     if data["known_python"].get("path") != str(pace_metadata.KNOWN_PYTHON):
-        raise ValueError("Unexpected Python path")
+        raise CollectionError("Unexpected Python path")
     expected_paths = list(reversed((pace_metadata.COURSE, *pace_metadata.COURSE.parents)))
     if [row.get("path") for row in data["course_root"]["components"]] != list(map(str, expected_paths)):
-        raise ValueError("Unexpected course path")
+        raise CollectionError("Unexpected course path")
     path_fields = {"path", "exists", "symlink", "directory", "uid", "gid", "mode", "realpath", "error"}
     for row in [data["known_python"], *data["tools"].values(), *data["course_root"]["components"]]:
         if not isinstance(row, dict) or not set(row) <= path_fields:
-            raise ValueError("Unexpected path metadata")
+            raise CollectionError("Unexpected path metadata")
     if set(data["course_root"]) != {"components", "fresh_root_candidate", "existing_root_refused"}:
-        raise ValueError("Unexpected course metadata")
+        raise CollectionError("Unexpected course metadata")
     for command in data["commands"].values():
         if (
             not {"argv", "exit", "status", "stdout"}
             <= set(command)
             <= {"argv", "exit", "status", "stdout", "error"}
         ):
-            raise ValueError("Unexpected command result fields")
+            raise CollectionError("Unexpected command result fields")
         if command["status"] not in {"ok", "nonzero", "timeout", "output_limit", "error", "unavailable"}:
-            raise ValueError("Unexpected command status")
+            raise CollectionError("Unexpected command status")
         if (
             not isinstance(command["stdout"], str)
             or len(command["stdout"].encode()) > pace_metadata.OUTPUT_LIMIT * 3
         ):
-            raise ValueError("Command output exceeds bound")
+            raise CollectionError("Command output exceeds bound")
         if not isinstance(command["argv"], list) or len(command["argv"]) > 12:
-            raise ValueError("Unexpected command arguments")
+            raise CollectionError("Unexpected command arguments")
     docs = data["nil_documentation"]
     if set(docs) != {"documents", "support_verified"} or docs["support_verified"] is not False:
-        raise ValueError("Documentation requires independent review")
+        raise CollectionError("Documentation requires independent review")
     if len(docs["documents"]) > 2:
-        raise ValueError("Unexpected documentation count")
+        raise CollectionError("Unexpected documentation count")
     for row in docs["documents"]:
         if set(row) != {"path", "status", "nil_excerpt"}:
-            raise ValueError("Unexpected documentation metadata")
+            raise CollectionError("Unexpected documentation metadata")
 
-    # Permit only metadata primitives; refuse terminal control sequences and large leaves.
-    def walk(value: Any) -> None:
+    # Quota emits SGR colors even with a clean environment. Inspect a temporary
+    # view only; preserve its original bytes in the JSON evidence. Other fields
+    # and other terminal controls remain forbidden.
+    def walk(value: Any, path: tuple[str, ...] = ()) -> None:
         if isinstance(value, dict):
             for key, child in value.items():
                 if not isinstance(key, str):
-                    raise ValueError("Non-string metadata key")
-                walk(child)
+                    raise CollectionError("Non-string metadata key")
+                walk(child, (*path, key))
         elif isinstance(value, list):
             for child in value:
-                walk(child)
+                walk(child, (*path, "[]"))
         elif isinstance(value, str):
+            checked = QUOTA_SGR.sub("", value) if path == ("commands", "quota", "stdout") else value
             if len(value) > pace_metadata.OUTPUT_LIMIT or any(
-                ord(c) < 32 and c not in "\n\r\t" for c in value
+                ord(c) < 32 and c not in "\n\r\t" for c in checked
             ):
-                raise ValueError("Invalid metadata string")
+                raise CollectionError("Invalid metadata string")
         elif value is not None and not isinstance(value, (bool, int)):
-            raise ValueError("Invalid metadata value")
+            raise CollectionError("Invalid metadata value")
 
     walk(data)
 
@@ -228,13 +240,13 @@ def read_session(
                     continue
                 stream_bytes += len(chunk)
                 if stream_bytes > STREAM_LIMIT:
-                    raise ValueError("Whole-session output limit; no report saved")
+                    raise CollectionError("Whole-session output limit; no report saved")
                 display.write(chunk)
                 display.flush()
                 capture.feed(chunk)
         status = process.wait(timeout=max(0.001, deadline - time.monotonic()))
         if status:
-            raise ValueError("SSH session failed; no report saved")
+            raise CollectionError("SSH session failed; no report saved")
         return capture.result()
     finally:
         # Never signal the shared gateway, VPN PID, or another session's group.
@@ -251,7 +263,7 @@ def read_session(
 def report_directory(report: Path) -> int:
     """Keep an opened, non-symlink directory chain; never follow a raced parent."""
     if not report.is_absolute() or ".." in report.parts:
-        raise ValueError("Report must be an absolute canonical path")
+        raise CollectionError("Report must be an absolute canonical path")
     fd = os.open("/", os.O_RDONLY | os.O_DIRECTORY)
     try:
         for part in report.parent.parts[1:]:
@@ -270,7 +282,7 @@ def report_directory(report: Path) -> int:
 
 def collect_report(report: Path) -> None:
     if not sys.stdin.isatty():
-        raise ValueError("Run manually in a local terminal; authentication is never automated")
+        raise CollectionError("Run manually in a local terminal; authentication is never automated")
     directory = report_directory(report)
     try:
         source = Path(pace_metadata.__file__).read_text()
@@ -307,9 +319,11 @@ def main() -> None:
     try:
         collect_report(args.report)
     except (OSError, ValueError, TimeoutError, subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
-        # Do not serialize subprocess/authentication output or a traceback.
+        # Only our fixed local messages are safe. Generic exceptions may contain
+        # captured JSON, authentication output, paths or other external text.
+        reason = str(exc) if type(exc) is CollectionError else type(exc).__name__
         raise SystemExit(
-            "Collection incomplete: " + type(exc).__name__ + ". No successful report; tell the lead."
+            "Collection incomplete: " + reason + ". No successful report; tell the lead."
         ) from None
 
 
