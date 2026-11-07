@@ -33209,6 +33209,50 @@
         "op": "0d6e0493-b921-4fe8-a2ea-ef3a4e278d4d",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794094311,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "608f0d70-6ac4-46ca-9c94-0757c46e9b6a",
+          "base": "main",
+          "epoch": 1,
+          "head": "8cc9c76f5078e080153f1fd03f288ac43ff8a337",
+          "merge_commit": "81c3771997d277b5043f387f3600587f6cc7e546",
+          "merged": false,
+          "pr": 104,
+          "same_repository": true,
+          "state": "open",
+          "task": "T033"
+        },
+        "op": "564cf82b-6325-4538-9c1b-5751b966b2b5",
+        "pr": 104,
+        "session": "608f0d70-6ac4-46ca-9c94-0757c46e9b6a",
+        "task": "T033"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794097416,
+          "progress": "claimed",
+          "session": "608f0d70-6ac4-46ca-9c94-0757c46e9b6a",
+          "started_at": 1794093816
+        },
+        "op": "564cf82b-6325-4538-9c1b-5751b966b2b5",
+        "state": "review",
+        "submission": {
+          "head": "8cc9c76f5078e080153f1fd03f288ac43ff8a337",
+          "pr": 104,
+          "submitted_at": 1794094311
+        },
+        "task": "T033"
+      }
     }
   ],
   "intake": {
@@ -38513,6 +38557,28 @@
         },
         "op": "5632d5c2-08bf-40c4-bc35-b7467a9b3ef4",
         "task": "_intake"
+      }
+    },
+    "564cf82b-6325-4538-9c1b-5751b966b2b5": {
+      "fingerprint": "7a838c233929d7a23cc4eb44b0efb8d5e6cee384480a2638aceaa292b47f49b8",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794097416,
+          "progress": "claimed",
+          "session": "608f0d70-6ac4-46ca-9c94-0757c46e9b6a",
+          "started_at": 1794093816
+        },
+        "op": "564cf82b-6325-4538-9c1b-5751b966b2b5",
+        "state": "review",
+        "submission": {
+          "head": "8cc9c76f5078e080153f1fd03f288ac43ff8a337",
+          "pr": 104,
+          "submitted_at": 1794094311
+        },
+        "task": "T033"
       }
     },
     "56918abd-4870-4672-8f29-5d6fd2602d85": {
@@ -47440,8 +47506,12 @@
       "resources": [
         "execution-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "8cc9c76f5078e080153f1fd03f288ac43ff8a337",
+        "pr": 104,
+        "submitted_at": 1794094311
+      },
       "title": "Admit exact integer type checks for fixed curation requests"
     }
   }
