@@ -13326,6 +13326,50 @@
         "submission": null,
         "task": "T008"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794027531,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e8d9d0b5-317b-495d-9daa-c67e79b3f1ee",
+          "base": "main",
+          "epoch": null,
+          "head": "e9268970c9815108ef194a3f4e0f5788a22e3700",
+          "merge_commit": "96d6d7fe2fd248663b7d5024624f1edb6143e5ad",
+          "merged": false,
+          "pr": 67,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "e9268970c9815108ef194a3f4e0f5788a22e3700",
+        "note": "Independent exact-head review accepted all three files. Verified official dataset provenance through fresh reviewer f5093cee-5400-4dc9-9ae4-c0e6c93eb66c; independently passed seven repository-policy tests and exercised the actual secret scanner against exact PR65 curation bytes. Only the known public digest in its exact nested field/path/release and detector/line is accepted. Three source digests are recomputed, not trusted from manifests. Full 104 tests and both audits pass; no runtime or research authority added.",
+        "op": "d1e8edd3-e53b-4f0a-a72b-82bf0ef2dfe1",
+        "pr": 67,
+        "session": "1669a28e-3974-48a1-b5a5-3c90cc720665",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "d1e8edd3-e53b-4f0a-a72b-82bf0ef2dfe1",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794027531,
+          "fix_rounds": 0,
+          "head": "e9268970c9815108ef194a3f4e0f5788a22e3700",
+          "note": "Independent exact-head review accepted all three files. Verified official dataset provenance through fresh reviewer f5093cee-5400-4dc9-9ae4-c0e6c93eb66c; independently passed seven repository-policy tests and exercised the actual secret scanner against exact PR65 curation bytes. Only the known public digest in its exact nested field/path/release and detector/line is accepted. Three source digests are recomputed, not trusted from manifests. Full 104 tests and both audits pass; no runtime or research authority added.",
+          "pr": 67,
+          "recoveries": 0,
+          "session": "1669a28e-3974-48a1-b5a5-3c90cc720665",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -17986,6 +18030,26 @@
         "task": "_intake"
       }
     },
+    "d1e8edd3-e53b-4f0a-a72b-82bf0ef2dfe1": {
+      "fingerprint": "bf780303eec749fba4dfd3cbd8daef36334af78e33e0fbbb667980397c3f88e7",
+      "result": {
+        "action": "review",
+        "op": "d1e8edd3-e53b-4f0a-a72b-82bf0ef2dfe1",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794027531,
+          "fix_rounds": 0,
+          "head": "e9268970c9815108ef194a3f4e0f5788a22e3700",
+          "note": "Independent exact-head review accepted all three files. Verified official dataset provenance through fresh reviewer f5093cee-5400-4dc9-9ae4-c0e6c93eb66c; independently passed seven repository-policy tests and exercised the actual secret scanner against exact PR65 curation bytes. Only the known public digest in its exact nested field/path/release and detector/line is accepted. Three source digests are recomputed, not trusted from manifests. Full 104 tests and both audits pass; no runtime or research authority added.",
+          "pr": 67,
+          "recoveries": 0,
+          "session": "1669a28e-3974-48a1-b5a5-3c90cc720665",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "d7a0108a-effb-451f-9df2-a33a783fe31a": {
       "fingerprint": "9b2059e00b34831c1f4b5eae8953d1df9d8d8bd73b7b3651a3939741662782c9",
       "result": {
@@ -19006,6 +19070,18 @@
       "pr": 64,
       "recoveries": 0,
       "session": "eec7e84d-b093-469f-997b-17798d96c4c2",
+      "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "67": {
+      "actor": "florinbrunner",
+      "at": 1794027531,
+      "fix_rounds": 0,
+      "head": "e9268970c9815108ef194a3f4e0f5788a22e3700",
+      "note": "Independent exact-head review accepted all three files. Verified official dataset provenance through fresh reviewer f5093cee-5400-4dc9-9ae4-c0e6c93eb66c; independently passed seven repository-policy tests and exercised the actual secret scanner against exact PR65 curation bytes. Only the known public digest in its exact nested field/path/release and detector/line is accepted. Three source digests are recomputed, not trusted from manifests. Full 104 tests and both audits pass; no runtime or research authority added.",
+      "pr": 67,
+      "recoveries": 0,
+      "session": "1669a28e-3974-48a1-b5a5-3c90cc720665",
       "task": "ADMIN",
       "verdict": "accept"
     }
