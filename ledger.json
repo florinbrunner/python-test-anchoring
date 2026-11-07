@@ -13970,6 +13970,50 @@
         },
         "task": "T008"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794027928,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "d8661c7a-cafc-452f-b73d-ca869b596d49",
+          "base": "main",
+          "epoch": 1,
+          "head": "541d29760c0fe0179f634e411852569c1dd232d9",
+          "merge_commit": "348fccdb02c9a06914d45ba3386a2033b7eb4633",
+          "merged": false,
+          "pr": 52,
+          "same_repository": true,
+          "state": "open",
+          "task": "T007"
+        },
+        "op": "51586dc6-c448-4e5f-98a3-50da9d7ba2d9",
+        "pr": 52,
+        "session": "d8661c7a-cafc-452f-b73d-ca869b596d49",
+        "task": "T007"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794012687,
+          "progress": "claimed",
+          "session": "d8661c7a-cafc-452f-b73d-ca869b596d49",
+          "started_at": 1794009087
+        },
+        "op": "51586dc6-c448-4e5f-98a3-50da9d7ba2d9",
+        "state": "review",
+        "submission": {
+          "head": "541d29760c0fe0179f634e411852569c1dd232d9",
+          "pr": 52,
+          "submitted_at": 1794027928
+        },
+        "task": "T007"
+      }
     }
   ],
   "intake": {
@@ -16652,6 +16696,28 @@
         },
         "op": "508e1121-f72e-441b-84a6-f8db9419c1e8",
         "task": "_intake"
+      }
+    },
+    "51586dc6-c448-4e5f-98a3-50da9d7ba2d9": {
+      "fingerprint": "8bcdab18dd05c0d1af2d3e35af521d37e56c4c57bfb92b67ea310fdeb15d7130",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794012687,
+          "progress": "claimed",
+          "session": "d8661c7a-cafc-452f-b73d-ca869b596d49",
+          "started_at": 1794009087
+        },
+        "op": "51586dc6-c448-4e5f-98a3-50da9d7ba2d9",
+        "state": "review",
+        "submission": {
+          "head": "541d29760c0fe0179f634e411852569c1dd232d9",
+          "pr": 52,
+          "submitted_at": 1794027928
+        },
+        "task": "T007"
       }
     },
     "559b1cd6-73df-4100-8036-f81801b7b89d": {
@@ -20270,7 +20336,7 @@
       "submission": {
         "head": "541d29760c0fe0179f634e411852569c1dd232d9",
         "pr": 52,
-        "submitted_at": 1794018504
+        "submitted_at": 1794027928
       },
       "title": "Prepare one-page milestone and single-submitter handoff"
     },
