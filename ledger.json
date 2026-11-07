@@ -15348,6 +15348,50 @@
         "submission": null,
         "task": "T004"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794032921,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c3bddb26-3d95-4db4-971d-783e43c076a2",
+          "base": "main",
+          "epoch": 1,
+          "head": "17df7ac582a4147f2d7d6aa8cf131e9ac3df40f6",
+          "merge_commit": "a0d1522ef320be7255fee7a3274036ba62b15bad",
+          "merged": false,
+          "pr": 70,
+          "same_repository": true,
+          "state": "open",
+          "task": "T004"
+        },
+        "op": "2c4c34c4-eb27-422c-9302-f8e415d08764",
+        "pr": 70,
+        "session": "c3bddb26-3d95-4db4-971d-783e43c076a2",
+        "task": "T004"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794036146,
+          "progress": "claimed",
+          "session": "c3bddb26-3d95-4db4-971d-783e43c076a2",
+          "started_at": 1794032546
+        },
+        "op": "2c4c34c4-eb27-422c-9302-f8e415d08764",
+        "state": "review",
+        "submission": {
+          "head": "17df7ac582a4147f2d7d6aa8cf131e9ac3df40f6",
+          "pr": 70,
+          "submitted_at": 1794032921
+        },
+        "task": "T004"
+      }
     }
   ],
   "intake": {
@@ -17136,6 +17180,28 @@
         },
         "op": "2adabd07-64b9-4528-b19c-5a24db992840",
         "task": "_intake"
+      }
+    },
+    "2c4c34c4-eb27-422c-9302-f8e415d08764": {
+      "fingerprint": "c6f62ca70f54648a2e689475135047223f0041b0ed7fd625f1b7b79acca4b5fd",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794036146,
+          "progress": "claimed",
+          "session": "c3bddb26-3d95-4db4-971d-783e43c076a2",
+          "started_at": 1794032546
+        },
+        "op": "2c4c34c4-eb27-422c-9302-f8e415d08764",
+        "state": "review",
+        "submission": {
+          "head": "17df7ac582a4147f2d7d6aa8cf131e9ac3df40f6",
+          "pr": 70,
+          "submitted_at": 1794032921
+        },
+        "task": "T004"
       }
     },
     "2df2be52-edf5-4ad4-9537-cbf252b40366": {
@@ -22323,8 +22389,12 @@
       "resources": [
         "compute-preflight"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "17df7ac582a4147f2d7d6aa8cf131e9ac3df40f6",
+        "pr": 70,
+        "submitted_at": 1794032921
+      },
       "title": "Verify ICE/model/sandbox access and authorize bounded development pilot"
     },
     "T005": {
