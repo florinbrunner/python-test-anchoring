@@ -18716,6 +18716,60 @@
         "op": "f7627d8a-829b-421a-936e-c2ac68f66c1b",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794035653,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 74,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "190aaf67ad5dae5762da137d84bf017ed34236baaffd3ccd10b2089b64d6226e",
+              "id": "issue:74",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/74"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/74",
+          "version": "a4e3b99fb470495dc90b3ebe38774538d1de3255777e27db09172b98b3950146"
+        },
+        "issue": 74,
+        "note": "T026 is done in remote ledger following merged PR76 at main0761971fb33d15081154193c867f57465bdedcd0, independent review and required CI. Issue closure matches completion. Owned branch/worktree cleanup already completed; no further action.",
+        "op": "982a1656-3943-4c19-8497-492fb2c29b78",
+        "session": "74bdbba7-0e22-4dcc-8aeb-fd9be5685069",
+        "task": "_intake",
+        "version": "a4e3b99fb470495dc90b3ebe38774538d1de3255777e27db09172b98b3950146"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794035653,
+            "disposition": "handled",
+            "issue": 74,
+            "note": "T026 is done in remote ledger following merged PR76 at main0761971fb33d15081154193c867f57465bdedcd0, independent review and required CI. Issue closure matches completion. Owned branch/worktree cleanup already completed; no further action.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "190aaf67ad5dae5762da137d84bf017ed34236baaffd3ccd10b2089b64d6226e",
+                "id": "issue:74",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/74"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/74",
+            "version": "a4e3b99fb470495dc90b3ebe38774538d1de3255777e27db09172b98b3950146"
+          }
+        },
+        "op": "982a1656-3943-4c19-8497-492fb2c29b78",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -19596,13 +19650,24 @@
     },
     "74": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794036517,
-        "session": "74bdbba7-0e22-4dcc-8aeb-fd9be5685069",
+        "at": 1794035653,
+        "disposition": "handled",
+        "issue": 74,
+        "note": "T026 is done in remote ledger following merged PR76 at main0761971fb33d15081154193c867f57465bdedcd0, independent review and required CI. Issue closure matches completion. Owned branch/worktree cleanup already completed; no further action.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "190aaf67ad5dae5762da137d84bf017ed34236baaffd3ccd10b2089b64d6226e",
+            "id": "issue:74",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/74"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/74",
         "version": "a4e3b99fb470495dc90b3ebe38774538d1de3255777e27db09172b98b3950146"
-      },
-      "receipt": null
+      }
     },
     "8": {
       "epoch": 2,
@@ -23783,6 +23848,35 @@
           }
         },
         "op": "97ceb030-8813-4310-ae2d-b2b9051f73cb",
+        "task": "_intake"
+      }
+    },
+    "982a1656-3943-4c19-8497-492fb2c29b78": {
+      "fingerprint": "7fe9c97c65d7e67be7e5caf740c2d95b2d50ba84ec7e08f4ea0c22f5b76b557f",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794035653,
+            "disposition": "handled",
+            "issue": 74,
+            "note": "T026 is done in remote ledger following merged PR76 at main0761971fb33d15081154193c867f57465bdedcd0, independent review and required CI. Issue closure matches completion. Owned branch/worktree cleanup already completed; no further action.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "190aaf67ad5dae5762da137d84bf017ed34236baaffd3ccd10b2089b64d6226e",
+                "id": "issue:74",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/74"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/74",
+            "version": "a4e3b99fb470495dc90b3ebe38774538d1de3255777e27db09172b98b3950146"
+          }
+        },
+        "op": "982a1656-3943-4c19-8497-492fb2c29b78",
         "task": "_intake"
       }
     },
