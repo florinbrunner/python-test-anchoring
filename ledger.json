@@ -26503,12 +26503,101 @@
         "op": "aac72b38-966f-4942-a9fe-c422583dc90d",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794078442,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 1,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "5edf353feef4d767ebd987b9afe99459d934f894216448228453bb31ee524739",
+              "id": "issue:1",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1"
+            },
+            {
+              "author": "AarnavSawant",
+              "hash": "55f5e02a70b8f80fec9e805aaa492b707764a7814765f5519dc814121cb3fd95",
+              "id": 6702475876,
+              "updated_at": "2026-11-07T04:52:14Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6702475876"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "a63b2d8812ed4ac2098d40351dc56c7380b8bac8e1efd21996bd0ff9226ced09",
+              "id": 6711550421,
+              "updated_at": "2026-11-07T18:47:55Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6711550421"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "78fdd309e32a0f540f554e1e739cc562df12355647209231d40d0b88f04a9d7c",
+              "id": 6711559505,
+              "updated_at": "2026-11-07T18:48:45Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6711559505"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1",
+          "version": "e46db67a098f8bfb242f97a67f03928a9abe56855930ee8ef016574d06a3036f"
+        },
+        "issue": 1,
+        "op": "dfdc922b-1226-4ef5-8dfc-a5a6ba4081d1",
+        "session": "ae250459-97ed-4a7b-b3aa-c39c6d54b207",
+        "task": "_intake",
+        "version": "e46db67a098f8bfb242f97a67f03928a9abe56855930ee8ef016574d06a3036f"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794079342,
+            "session": "ae250459-97ed-4a7b-b3aa-c39c6d54b207",
+            "version": "e46db67a098f8bfb242f97a67f03928a9abe56855930ee8ef016574d06a3036f"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794027361,
+            "disposition": "handled",
+            "issue": 1,
+            "note": "Independently verified public release checksum/provenance and engineering PR65 head f88b7fecd393a419f77d022845e739b32b24d148; nine host-safe tests passed and no blocking source findings. Review and concrete next steps are in PR65. Lead owns narrow ADMIN scanner correction for exact provenance field; Aarnav retains original digest, merges that reviewed correction, reruns checks and resubmits. T001 stays incomplete pending two actual human reviews and verified isolated reference/witness evidence. Agent comment is progress evidence, not human approval.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5edf353feef4d767ebd987b9afe99459d934f894216448228453bb31ee524739",
+                "id": "issue:1",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "55f5e02a70b8f80fec9e805aaa492b707764a7814765f5519dc814121cb3fd95",
+                "id": 6702475876,
+                "updated_at": "2026-11-07T04:52:14Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6702475876"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1",
+            "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
+          }
+        },
+        "op": "dfdc922b-1226-4ef5-8dfc-a5a6ba4081d1",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
     "1": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794079342,
+        "session": "ae250459-97ed-4a7b-b3aa-c39c6d54b207",
+        "version": "e46db67a098f8bfb242f97a67f03928a9abe56855930ee8ef016574d06a3036f"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794027361,
@@ -35387,6 +35476,47 @@
           "submitted_at": 1794008786
         },
         "task": "T002"
+      }
+    },
+    "dfdc922b-1226-4ef5-8dfc-a5a6ba4081d1": {
+      "fingerprint": "fe0fb01095963cfb464a8c1101c26fe74de8a73590109b7e48365eabfd570b58",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794079342,
+            "session": "ae250459-97ed-4a7b-b3aa-c39c6d54b207",
+            "version": "e46db67a098f8bfb242f97a67f03928a9abe56855930ee8ef016574d06a3036f"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794027361,
+            "disposition": "handled",
+            "issue": 1,
+            "note": "Independently verified public release checksum/provenance and engineering PR65 head f88b7fecd393a419f77d022845e739b32b24d148; nine host-safe tests passed and no blocking source findings. Review and concrete next steps are in PR65. Lead owns narrow ADMIN scanner correction for exact provenance field; Aarnav retains original digest, merges that reviewed correction, reruns checks and resubmits. T001 stays incomplete pending two actual human reviews and verified isolated reference/witness evidence. Agent comment is progress evidence, not human approval.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5edf353feef4d767ebd987b9afe99459d934f894216448228453bb31ee524739",
+                "id": "issue:1",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "55f5e02a70b8f80fec9e805aaa492b707764a7814765f5519dc814121cb3fd95",
+                "id": 6702475876,
+                "updated_at": "2026-11-07T04:52:14Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6702475876"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/1",
+            "version": "3ae108521d10366c3b052a9e239e6d2e6ac77dee13585ec916f1a15229b469e3"
+          }
+        },
+        "op": "dfdc922b-1226-4ef5-8dfc-a5a6ba4081d1",
+        "task": "_intake"
       }
     },
     "e036149f-2573-490a-a189-e7610b7c6238": {
