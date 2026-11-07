@@ -334,3 +334,19 @@ controller retains failed attempts and staging, refuses reuse, and does not star
 the target interpreter after installation. A successful inert inventory would
 still leave dependency, ABI, checkpoint and model-runtime verification outstanding.
 No actual course installation or CPU allocation has occurred in this local work.
+
+The [local exporter](../../scripts/slurm/pace_export.py) prepares only the fixed
+controller input set under `course/checkouts/pilot`, with its canonical manifest
+and allocation-evidence record beside the course tree. Every input must match the
+recorded Git commit and a per-file SHA256 digest. Local Git reads have all transports
+disabled, including implicit fetches in partial clones. The exporter refuses an
+existing destination, extra files, links and changed inputs; created files are
+read-only, and failed attempts remain available for reconciliation. Filesystem
+deadlines are cooperative, so stalled I/O still needs external supervision.
+
+An allocation-evidence hash and justification bind the supplied record without
+establishing its truth or applicability. The bundle is for independent review;
+there is no transport or job launcher. Christopher's next claimed T030 attempt
+will take the remaining preparation and provisioning work after the lead closes
+and reopens the current attempt. Owner-controlled PACE access, the course storage
+ceiling and scientific gates remain unchanged.

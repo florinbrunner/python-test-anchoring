@@ -23,6 +23,7 @@ from types import SimpleNamespace
 from typing import Any
 from unittest.mock import patch
 
+from scripts.slurm import pace_export as export
 from scripts.slurm import pace_install as install
 from scripts.slurm import pace_layout as layout
 from scripts.slurm import pace_metadata as remote
@@ -1135,6 +1136,199 @@ class InstallerControllerTests(unittest.TestCase):
                 provision._command(["/inert"], time.monotonic() + 1, receipt=receipt)
             self.assertEqual(json.loads(receipt.read_text())["output"], "partial")
             self.assertEqual(stat.S_IMODE(receipt.stat().st_mode), 0o444)
+
+
+class PreparedExportTests(unittest.TestCase):
+    def test_git_refuses_missing_objects_with_transports_blocked_and_no_inherited_policy(self):
+        calls = []
+
+        def unavailable(argv, **kwargs):
+            calls.append((argv, kwargs))
+            return subprocess.CompletedProcess(argv, 1, stdout=b"")
+
+        with (
+            patch.dict(os.environ, {"GIT_ALLOW_PROTOCOL": "https:file", "INERT_EXPORT_ENV": "inherited"}),
+            patch.object(export.subprocess, "run", side_effect=unavailable),
+            self.assertRaisesRegex(ValueError, "provenance unavailable"),
+        ):
+            export._git(Path("/inert"), ["ls-tree", "HEAD"], time.monotonic() + 5)
+        self.assertEqual(len(calls), 1)
+        environment = calls[0][1]["env"]
+        self.assertEqual(environment["GIT_ALLOW_PROTOCOL"], "")
+        self.assertNotIn("INERT_EXPORT_ENV", environment)
+        self.assertEqual(calls[0][1]["stdin"], subprocess.DEVNULL)
+        self.assertLessEqual(calls[0][1]["timeout"], 5)
+
+    def arguments(self, root):
+        evidence = root / "allocation-input.json"
+        evidence.write_bytes(b'{"fixture":"inert filesystem-policy evidence"}\n')
+        return {
+            "allocation_unit_upper_bound": 65536,
+            "allocation_evidence": evidence,
+            "allocation_evidence_sha256": hashlib.sha256(evidence.read_bytes()).hexdigest(),
+            "allocation_justification": "Inert test fixture; not an observed filesystem bound.",
+        }
+
+    def source(self, root):
+        source = root / "source"
+        original = Path(__file__).resolve().parents[2]
+        for name in provision.FILES:
+            target = source / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((original / name).read_bytes())
+        environment = {
+            "PATH": os.defpath,
+            "HOME": "/nonexistent",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_AUTHOR_NAME": "Inert Fixture",
+            "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
+            "GIT_COMMITTER_NAME": "Inert Fixture",
+            "GIT_COMMITTER_EMAIL": "fixture@example.invalid",
+        }
+        for args in (["init", "--quiet"], ["add", "."], ["commit", "--quiet", "-m", "inert fixture"]):
+            subprocess.run(
+                ["/usr/bin/git", "-C", str(source), *args],
+                env=environment,
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=5,
+            )
+        return source
+
+    def test_exact_committed_export_has_deterministic_external_binding(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = self.source(root)
+            (source / "unrelated.env").write_text("INERT_ENV=excluded")
+            arguments = self.arguments(root)
+            old = os.umask(0)
+            try:
+                first = export.export_prepared(source, root / "first", **arguments)
+                second = export.export_prepared(source, root / "second", **arguments)
+            finally:
+                os.umask(old)
+            self.assertEqual(first.manifest_sha256, second.manifest_sha256)
+            self.assertEqual(
+                export.load_binding(first.bundle, manifest_sha256=first.manifest_sha256), first.inputs
+            )
+            course = first.bundle / "course"
+            checkout = course / "checkouts/pilot"
+            actual = {p.relative_to(checkout).as_posix() for p in checkout.rglob("*") if p.is_file()}
+            self.assertEqual(actual, provision.FILES)
+            with patch.object(provision, "COURSE", course), patch.object(provision, "CHECKOUT", checkout):
+                provision._verify_inputs(first.inputs, first.inputs.digest(), prepared_only=True)
+            for path in first.bundle.rglob("*"):
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o700 if path.is_dir() else 0o444)
+            manifest = json.loads((first.bundle / "manifest.json").read_bytes())
+            self.assertEqual(
+                manifest["total_input_bytes"], sum((source / name).stat().st_size for name in provision.FILES)
+            )
+            self.assertEqual(
+                manifest["allocation_basis"]["evidence_sha256"], arguments["allocation_evidence_sha256"]
+            )
+
+    def test_source_changes_and_links_are_refused_before_creation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = self.source(root)
+            arguments = self.arguments(root)
+            file = source / "requirements/dev.txt"
+            original = file.read_bytes()
+            for kind in ("changed", "symlink", "hardlink", "oversize"):
+                file.unlink()
+                if kind == "symlink":
+                    target = root / "linked"
+                    target.write_bytes(original)
+                    file.symlink_to(target)
+                elif kind == "hardlink":
+                    target = root / "hardlinked"
+                    target.write_bytes(original)
+                    os.link(target, file)
+                else:
+                    file.write_bytes(b"changed" if kind == "changed" else b"x" * (wheels.MAX_RECORD + 1))
+                destination = root / kind
+                with self.subTest(kind=kind), self.assertRaises((ValueError, OSError)):
+                    export.export_prepared(source, destination, **arguments)
+                self.assertFalse(destination.exists())
+
+    def test_invalid_evidence_budget_and_existing_destination_are_not_reused(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = self.source(root)
+            arguments = self.arguments(root)
+            for changes in (
+                {"allocation_evidence_sha256": "0" * 64},
+                {"allocation_unit_upper_bound": 12345},
+                {"allocation_justification": ""},
+            ):
+                with self.subTest(changes=changes), self.assertRaises(ValueError):
+                    export.export_prepared(source, root / "absent", **(arguments | changes))
+                self.assertFalse((root / "absent").exists())
+            with patch.object(export, "MAX_SOURCE_BYTES", 1), self.assertRaises(ValueError):
+                export.export_prepared(source, root / "absent", **arguments)
+            existing = root / "existing"
+            existing.mkdir()
+            (existing / "keep").write_text("owned content")
+            with self.assertRaises(FileExistsError):
+                export.export_prepared(source, existing, **arguments)
+            self.assertEqual([p.name for p in existing.iterdir()], ["keep"])
+            self.assertEqual((existing / "keep").read_text(), "owned content")
+
+    def test_partial_write_retains_failure_without_completion_or_retry(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = self.source(root)
+            arguments = self.arguments(root)
+            destination = root / "partial"
+            original_write = export._write
+            copied: list[str] = []
+
+            def fail(root_fd, name, raw):
+                if len(copied) == 2 and name != "failure.json":
+                    raise OSError("inert failure")
+                original_write(root_fd, name, raw)
+                copied.append(name)
+
+            with patch.object(export, "_write", side_effect=fail), self.assertRaises(OSError):
+                export.export_prepared(source, destination, **arguments)
+            self.assertEqual(sum(path.is_file() for path in (destination / "course").rglob("*")), 2)
+            self.assertTrue((destination / "failure.json").exists())
+            self.assertFalse((destination / "manifest.json").exists())
+            with self.assertRaises(FileExistsError):
+                export.export_prepared(source, destination, **arguments)
+            with self.assertRaises(ValueError):
+                export.load_binding(destination, manifest_sha256="0" * 64)
+
+    def test_binding_refuses_changed_evidence_extra_content_and_file_directory_swap(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = self.source(root)
+            arguments = self.arguments(root)
+            for change in ("evidence", "extra", "directory", "manifest", "file"):
+                result = export.export_prepared(source, root / change, **arguments)
+                checkout = result.bundle / "course/checkouts/pilot"
+                if change == "evidence":
+                    path = result.bundle / "allocation-evidence"
+                    path.chmod(0o600)
+                    path.write_text("changed")
+                elif change == "extra":
+                    (checkout / "unexplained").mkdir()
+                elif change == "directory":
+                    path = checkout / "requirements/dev.txt"
+                    path.unlink()
+                    path.mkdir(mode=0o700)
+                else:
+                    path = (
+                        result.bundle / "manifest.json"
+                        if change == "manifest"
+                        else checkout / "requirements/dev.txt"
+                    )
+                    path.chmod(0o600)
+                    path.write_text("changed")
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    export.load_binding(result.bundle, manifest_sha256=result.manifest_sha256)
 
 
 class InstallationLayoutTests(unittest.TestCase):
