@@ -25148,6 +25148,31 @@
         "task": "_catalog",
         "task_count": 30
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794045458,
+      "command": {
+        "action": "claim",
+        "op": "e46f5dd8-6a38-4510-b286-a26fb3b553bf",
+        "session": "09f60f46-0680-45de-9763-23be9cbdd36b",
+        "task": "T030"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794049058,
+          "progress": "claimed",
+          "session": "09f60f46-0680-45de-9763-23be9cbdd36b",
+          "started_at": 1794045458
+        },
+        "op": "e46f5dd8-6a38-4510-b286-a26fb3b553bf",
+        "state": "leased",
+        "submission": null,
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -33494,6 +33519,24 @@
         "task": "T005"
       }
     },
+    "e46f5dd8-6a38-4510-b286-a26fb3b553bf": {
+      "fingerprint": "a6d3bb37e981e199f6c82c6b172e12c5ea670a6b0eadfc37a0c4875f0d65d51f",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794049058,
+          "progress": "claimed",
+          "session": "09f60f46-0680-45de-9763-23be9cbdd36b",
+          "started_at": 1794045458
+        },
+        "op": "e46f5dd8-6a38-4510-b286-a26fb3b553bf",
+        "state": "leased",
+        "submission": null,
+        "task": "T030"
+      }
+    },
     "e56485d3-4dbd-41b8-ad65-e2d9bb62feb1": {
       "fingerprint": "3aa01294105f6870bfd5986d3bc92b7ad93ca1a06e716268fff3903fbca6f48c",
       "result": {
@@ -36174,20 +36217,26 @@
       "depends_on": [
         "T029"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T030",
       "issue": 89,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794049058,
+        "progress": "claimed",
+        "session": "09f60f46-0680-45de-9763-23be9cbdd36b",
+        "started_at": 1794045458
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Verify PACE compatibility and prepare the course-owned environment"
     }
