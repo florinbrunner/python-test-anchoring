@@ -7,6 +7,13 @@
       "owner": "florinbrunner",
       "python": "3.12",
       "purpose": "Local and CI quality tools; no model runtime"
+    },
+    {
+      "input": "requirements/sandbox.in",
+      "lock": "requirements/sandbox.txt",
+      "owner": "florinbrunner",
+      "python": "3.12",
+      "purpose": "Separate pytest environment for the project-owned isolated execution image; not the host or model runtime"
     }
   ]
 }
