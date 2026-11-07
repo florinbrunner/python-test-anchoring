@@ -17,6 +17,7 @@ CATEGORIES = ("arithmetic", "boundary", "collection", "conditional")
 PRIOR_EXPOSURE = frozenset({"Mbpp/2", "Mbpp/3", "Mbpp/4", "Mbpp/601"})
 FIXED_TASK = "Mbpp/4"
 QUOTA = 5
+EVALUATION_RESERVE = 100
 RANK_PREFIX = "development-v1:42:"
 
 
@@ -49,10 +50,16 @@ def inspect_progress(order: Sequence[str], decisions: Sequence[Mapping[str, Any]
         raise ValueError("Candidate order must be unique and exclude all prior exposure")
     if len(decisions) > len(ids):
         raise ValueError("Decision ledger exceeds candidate order")
+    if len(ids) - len(decisions) < EVALUATION_RESERVE:
+        raise ValueError(
+            "Preserve at least 100 uninspected source IDs; reconcile any excess exposure by amendment"
+        )
     retained: dict[str, list[str]] = {category: [] for category in CATEGORIES}
     retained["collection"].append(FIXED_TASK)
     exposed = set(PRIOR_EXPOSURE)
     for expected_id, decision in zip(ids, decisions, strict=False):
+        if all(len(v) == QUOTA for v in retained.values()):
+            raise ValueError("Roster already complete; preserve any extra exposure in a reviewed amendment")
         exact_keys(dict(decision), {"task_id", "disposition", "category", "reason"}, "decision")
         if decision["task_id"] != expected_id:
             raise ValueError("Decisions must follow the complete frozen-order prefix without gaps")
@@ -71,11 +78,14 @@ def inspect_progress(order: Sequence[str], decisions: Sequence[Mapping[str, Any]
             retained[category].append(expected_id)
         else:
             raise ValueError("Disposition must be retain or reject")
+    complete = all(len(v) == QUOTA for v in retained.values())
     return {
         "retained": retained,
         "exposed_task_ids": sorted(exposed),
-        "next_task_id": ids[len(decisions)] if len(decisions) < len(ids) else None,
-        "candidate_roster_complete": all(len(v) == QUOTA for v in retained.values()),
+        "next_task_id": (
+            ids[len(decisions)] if not complete and len(ids) - len(decisions) > EVALUATION_RESERVE else None
+        ),
+        "candidate_roster_complete": complete,
     }
 
 

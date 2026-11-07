@@ -57,7 +57,9 @@ with a clear independent in-domain witness. Do not introduce defects until the
 specification/reference review stage is complete. A passing model test or failure
 rate is never a selection criterion.
 
-Traverse the entire frozen order sequentially, inspecting only the next candidate.
+Traverse the frozen order sequentially, inspecting only the next candidate, and
+stop immediately when all four category quotas fill. Leave the remaining suffix
+uninspected so it can remain eligible for later evaluation selection.
 Before moving on, append its disposition to
 [decisions.json](../../records/curation/development-v1/decisions.json), including
 ID, retain/reject, category or null for unresolved classification, and a concrete
@@ -68,7 +70,13 @@ incompatible isolation or an already full category; keep the reason and exposure
 Do not silently skip, reshuffle or substitute tasks. If a retained candidate later
 fails validation, stop and obtain a dated lead-reviewed amendment preserving the
 original record; this first implementation does not support silent replacement.
-If the source is exhausted before all quotas fill, report infeasibility.
+Stop before another inspection would leave fewer than 100 unexposed source IDs.
+If that limit is reached before all quotas fill, report selection infeasibility
+without inspecting the reserved suffix. This minimum pool does not guarantee
+100 feasible evaluation tasks. The selector returns no next candidate once the
+roster is complete or only 100 candidates remain uninspected, and refuses surplus
+decisions or decisions consuming that reserve. If a body was nevertheless observed, stop and record that exposure in a
+dated lead-reviewed amendment; do not delete or conceal it to restore eligibility.
 
 Every inspected candidate, including rejected ones, enters development exposure.
 T012 must union this ledger with the four legacy exposures and all other project

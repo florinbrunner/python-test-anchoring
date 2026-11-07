@@ -30,7 +30,7 @@ class DevelopmentSelectionTests(unittest.TestCase):
                 candidate_order(bad)
 
     def test_rejection_stays_exposed_and_missing_prefix_is_refused(self):
-        order = ["Mbpp/10", "Mbpp/11"]
+        order = [f"Mbpp/{v}" for v in range(10, 112)]
         decision: dict[str, Any] = {
             "task_id": "Mbpp/10",
             "disposition": "reject",
@@ -56,8 +56,28 @@ class DevelopmentSelectionTests(unittest.TestCase):
                 check_evaluation_exposure(progress, ids)
         check_evaluation_exposure(progress, ["Mbpp/12"])
 
+    def test_rejections_stop_before_consuming_evaluation_reserve(self):
+        order = [f"Mbpp/{v}" for v in range(10, 130)]
+        decisions = [
+            {
+                "task_id": task_id,
+                "disposition": "reject",
+                "category": None,
+                "reason": "Unresolved domain; synthetic selection fixture",
+            }
+            for task_id in order[:20]
+        ]
+        progress = inspect_progress(order, decisions)
+        self.assertFalse(progress["candidate_roster_complete"])
+        self.assertIsNone(progress["next_task_id"])
+        self.assertTrue(set(order[:20]).issubset(progress["exposed_task_ids"]))
+        check_evaluation_exposure(progress, order[20:])
+        self.assertEqual(len(order[20:]), 100)
+        with self.assertRaisesRegex(ValueError, "100 uninspected"):
+            inspect_progress(order, decisions + [{**decisions[0], "task_id": order[20]}])
+
     def test_category_balance_includes_existing_collection_and_requires_all_records(self):
-        order = [f"Mbpp/{v}" for v in range(10, 35)]
+        order = [f"Mbpp/{v}" for v in range(10, 150)]
         decisions: list[dict[str, Any]] = []
         for category in CATEGORIES:
             for _ in range(4 if category == "collection" else 5):
@@ -71,18 +91,23 @@ class DevelopmentSelectionTests(unittest.TestCase):
                 )
         progress = inspect_progress(order, decisions)
         self.assertTrue(progress["candidate_roster_complete"])
+        self.assertIsNone(progress["next_task_id"])
+        self.assertTrue(set(order[19:]).isdisjoint(progress["exposed_task_ids"]))
         self.assertEqual({k: len(v) for k, v in progress["retained"].items()}, dict.fromkeys(CATEGORIES, 5))
         with self.assertRaisesRegex(ValueError, "Exactly twenty"):
             approve_panel(order, decisions, [])
         with self.assertRaisesRegex(ValueError, "quotas"):
             approve_panel(order, decisions[:-1], [])
-        extra = {
+        extra: dict[str, Any] = {
             "task_id": order[19],
             "disposition": "retain",
             "category": "collection",
             "reason": "Over quota",
         }
-        with self.assertRaisesRegex(ValueError, "quota"):
+        with self.assertRaisesRegex(ValueError, "Roster already complete"):
+            inspect_progress(order, decisions + [extra])
+        extra.update(disposition="reject", category=None, reason="Accidental extra inspection")
+        with self.assertRaisesRegex(ValueError, "reviewed amendment"):
             inspect_progress(order, decisions + [extra])
         unknown = deepcopy(decisions)
         unknown[0]["category"] = "easy"
@@ -90,7 +115,7 @@ class DevelopmentSelectionTests(unittest.TestCase):
             inspect_progress(order, unknown)
 
     def test_full_panel_refuses_unreviewed_wrong_category_or_repeated_record(self):
-        order = [f"Mbpp/{v}" for v in range(10, 29)]
+        order = [f"Mbpp/{v}" for v in range(10, 129)]
         decisions: list[dict[str, Any]] = []
         for category in CATEGORIES:
             for _ in range(4 if category == "collection" else 5):
