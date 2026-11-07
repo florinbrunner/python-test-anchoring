@@ -1,0 +1,61 @@
+{
+  "case": "request",
+  "execution_enabled": true,
+  "boundary_verified": true,
+  "cleanup_confirmed": true,
+  "image_id": "sha256:0b9d5ab5c3d375fca7832530730caf6a278170b9e3ae02d51092a9ee2c9b0b9d",
+  "container_name": "course-t002-df94413c5dea40338a24f3a835bd545c",
+  "run_id": "df94413c5dea40338a24f3a835bd545c",
+  "container_id": "719703d5c01e55e22f8bb559af118b2a2826c315f852c6a546787bf524b8d061",
+  "configuration_verified": true,
+  "elapsed_seconds": 0.2,
+  "outer_state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-11-07T07:23:23.931759923Z",
+    "FinishedAt": "2026-11-07T07:23:24.085624798Z"
+  },
+  "capture": {
+    "returncode": 0,
+    "timed_out": false,
+    "overflow": false,
+    "input_requested": 431,
+    "input_written": 431,
+    "input_complete": true,
+    "input_error": null,
+    "client_reaped": true
+  },
+  "raw_output": "{\"grammar_version\": \"restricted-pytest-v1-candidate\", \"implementation_sha256\": \"1aab02958bdf122c0bcd2594b0855e54e46f97fd20bca941b7fd67af91cbbbed\", \"kind\": \"restricted_input_v1_candidate\", \"public_functions\": [\"heap_queue_largest\"], \"pytest_version\": \"9.2.0\", \"registry_sha256\": \"917fca84719091cdfbdb54c3e953f92b5b16ad77a4b7d0adaa9844ddaaf10d36\", \"suite_sha256\": \"07668b5948da2ea65d1953d487259c178ee9b59a60607a4551a3c3b39d33abfe\"}\n{\"collection\": [{\"name\": \"test_witness_000\", \"nodeid\": \"test_suite.py::test_witness_000\"}], \"collection_completed\": true, \"collection_failures\": [], \"disposition\": \"completed\", \"grammar_version\": \"restricted-pytest-v1-candidate\", \"implementation_sha256\": \"1aab02958bdf122c0bcd2594b0855e54e46f97fd20bca941b7fd67af91cbbbed\", \"kind\": \"restricted_pytest_v1_candidate\", \"predicted\": [{\"cases\": 1, \"name\": \"test_witness_000\"}], \"public_functions\": [\"heap_queue_largest\"], \"pytest_exit_code\": 1, \"pytest_version\": \"9.2.0\", \"reason\": null, \"registry_sha256\": \"917fca84719091cdfbdb54c3e953f92b5b16ad77a4b7d0adaa9844ddaaf10d36\", \"reports\": [{\"nodeid\": \"test_suite.py::test_witness_000\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_witness_000\", \"outcome\": \"failed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_witness_000\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}], \"suite_completed\": true, \"suite_sha256\": \"07668b5948da2ea65d1953d487259c178ee9b59a60607a4551a3c3b39d33abfe\", \"transcript\": \"F                                                                        [100%]\\n=================================== FAILURES ===================================\\n_______________________________ test_witness_000 _______________________________\\ntest_suite.py:9: in test_witness_000\\n    assert actual == [5, 5]\\n           ^^^^^^^^^^^^^^^^\\nE   AssertionError\\n=========================== short test summary info ============================\\nFAILED test_suite.py::test_witness_000 - AssertionError\\n1 failed in 0.00s\\n\", \"transcript_complete\": true, \"transcript_sha256\": \"710c7d908e9f20442ed8d66c5c2486f1baf5addc73c8332688639472ddc9ce8b\"}\n",
+  "raw_output_encoding": "latin-1",
+  "output_sha256": "sha256:1911ea6f503549ee22eae0f5e4c8dcccc1ec8bcc802985af6aa4f07dea2aae98",
+  "active_at_stop": false,
+  "removal_response_uncertain": false,
+  "outcome": {
+    "status": "failed",
+    "collected": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "trusted_outer_completion": true,
+    "suite_sha256": "07668b5948da2ea65d1953d487259c178ee9b59a60607a4551a3c3b39d33abfe",
+    "implementation_sha256": "1aab02958bdf122c0bcd2594b0855e54e46f97fd20bca941b7fd67af91cbbbed",
+    "runtime_provenance": {
+      "backend": "authorized restricted request",
+      "image_id": "sha256:0b9d5ab5c3d375fca7832530730caf6a278170b9e3ae02d51092a9ee2c9b0b9d",
+      "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+      "container_id": "719703d5c01e55e22f8bb559af118b2a2826c315f852c6a546787bf524b8d061"
+    },
+    "reason": null
+  },
+  "archival_identifiers": {
+    "original_metadata_digest": "sha256:b71c702bf5e52e1943b8507b33d7918f46d22404d2ffb26a62dbec977a1020e5",
+    "normalization": "Only outer output_sha256 gained sha256:. Remove this field and that prefix; json.dumps(indent=2, ensure_ascii=False, allow_nan=False) plus newline reconstructs the original metadata. Raw output is unchanged."
+  }
+}

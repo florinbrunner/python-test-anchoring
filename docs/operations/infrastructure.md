@@ -12,15 +12,21 @@ permits planning a move to `factcheck-hetzner` or `sf-hetzner-2` if cost warrant
 Both already host private runners and services; existing workloads take priority.
 No runner or host configuration changes were made for this contingency.
 
+On November 7, 2026, Florin approved **$25 total paid GitHub CI** for this project
+through December 3, 2026, in the same decision Issue. The ceiling includes charges
+already incurred and project-attributed Actions compute, artifact and cache storage.
+It is the total project budget, not an additional $25 or a configured platform cap.
+
 During normal lead passes, at most daily while CI is active, check actual account
 usage, project-attributed cost and projected spend against the owner's CI budget
 and remaining shared allowance. Include artifact/cache storage; moving compute
 alone does not eliminate those charges. Use current [GitHub billing information](https://docs.github.com/en/billing/concepts/product-billing/github-actions),
-not assumed prices or a repository-only allowance. If budget is unset, record one
-Owner Inbox item when paid usage or forecast allowance exhaustion becomes material;
+not assumed prices or a repository-only allowance. Allow for billing lag and queued
+work when forecasting; stop new paid hosted project jobs before the forecast would
+exhaust the remaining project budget. Any increase needs a new owner decision;
 do not silently increase account spending limits. First remove redundant runs and
 excess storage without weakening required checks. This is a lead responsibility,
-not an installed billing monitor or automatic migration.
+not an installed billing monitor, automatic migration or account-wide spending cap.
 
 A migration PR must record the chosen host, accountable owner, measured allocation,
 existing-workload reserve and rollback. Read-only inventory must cover representative

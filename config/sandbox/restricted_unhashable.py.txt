@@ -1,0 +1,5 @@
+from implementation import is_nonnegative
+import pytest
+@pytest.mark.parametrize('x', [{[]}])
+def test_x(x):
+    assert is_nonnegative(x)
