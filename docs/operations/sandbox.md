@@ -11,10 +11,11 @@ No generated suite or adversarial program has run on this Mac or in CI.
 Read-only `docker version`, `docker info`, context inspection and image metadata
 identified Docker Desktop 4.38.0 (181591), Engine 27.5.1, runc 1.1.12 and kernel
 6.12.5-linuxkit. The explicit local `desktop-linux` context uses a Unix socket.
-The daemon reports `name=seccomp,profile=unconfined` and `name=cgroupns`.
-A cached `python:3.12-slim` image reports Python 3.12.15. Its presence does not
+The daemon then reported `name=seccomp,profile=unconfined` and `name=cgroupns`.
+A cached `python:3.12-slim` image reported Python 3.12.15. Its presence does not
 establish a pinned, audited sandbox environment or a usable isolation boundary.
-The dated compact snapshot is in [status.json](../../config/sandbox/status.json).
+The updated observations and upgrade receipt are in
+[status.json](../../config/sandbox/status.json); the initial versions remain above.
 
 Docker's [CVE-2025-9074 advisory](https://docs.docker.com/security/security-announcements/#docker-desktop-4443-security-update-cve-2025-9074)
 reports that affected containers could reach the Engine without a socket mount;
@@ -22,15 +23,16 @@ Docker Desktop 4.44.3 fixes that issue. The observed server predates that fix.
 The [runc CVE-2025-52881 advisory](https://github.com/opencontainers/runc/security/advisories/GHSA-cgrx-mc8f-2prm)
 also includes the observed runc version in its affected range. No exploitability
 claim for a proposed restricted configuration is made: its mitigations have not
-been verified. These findings are sufficient to reject this runtime for T002 now.
+been verified. These findings rejected that initial runtime for T002.
 The cited patched versions are specific advisory fixes, not a complete safety baseline.
 
 A read-only inventory found eight running containers: `tid-test-pg` and
 `tid-test-pg-55433` through `tid-test-pg-55439`. Seven reported 2 days uptime and
 the last reported 45 hours. Compose project labels were empty; T+ID ownership is
 inferred from names. A Docker restart or upgrade could disrupt these workloads.
-No containers, images, daemon settings, services or shared assets were changed.
-The lead owns the platform decision and coordination with their owner.
+During that initial preflight, no containers, images, daemon settings, services or
+shared assets were changed. The lead deferred runtime changes until the owner
+decision and coordination described below.
 
 Run the repeatable negative preflight from the checkout root:
 
@@ -57,15 +59,16 @@ The separately downloaded official Apple silicon installer matched Docker's SHA2
 and both that app and the installed app passed signature verification and Apple
 notarization assessment with Docker Inc Team ID `9BNSXJN65R`. The resulting runtime
 reports Engine 29.9.2, runc 1.5.2, kernel 7.0.14-linuxkit and built-in seccomp.
-The compact receipt and immutable vendor installer/checksum URLs are retained in
-[status.json](../../config/sandbox/status.json).
+The compact receipt and version-specific vendor installer/checksum URLs are retained
+in [status.json](../../config/sandbox/status.json). The measured SHA256 is retained
+in [O007's completed upgrade receipt](https://github.com/florinbrunner/python-test-anchoring/issues/53).
 
 All eight PostgreSQL containers restarted automatically. Their exact container IDs,
 image IDs, mounts, port bindings and restart policies match the pre-upgrade inventory.
 The base instance uses a data volume. The seven port-suffixed instances instead
 use a 1 GiB tmpfs at `/var/lib/postgresql/data`; their temporary database contents
-reset during restart. The preservation check covers container objects/configuration
-and the durable volume, not byte preservation of tmpfs contents. T+ID had confirmed
+reset during restart. The comparison establishes unchanged container configuration
+and volume identity, not byte preservation of database contents. T+ID had confirmed
 these lane databases had no active consumers and were safe to restart.
 Its bounded read-only SQL identity/readiness check passed on ports
 55432–55439 before and after the update. At 7:24 p.m. ET, its operations owner also
