@@ -47,7 +47,7 @@ additional task families need explicit predicates and corresponding tests.
 ## Candidate and independent witness
 
 The function is `heap_queue_largest(nums: list, n: int) -> list`, imported from
-`target`. Inputs are finite lists of exact Python integers and an exact integer
+`implementation`. Inputs are finite lists of exact Python integers and an exact integer
 `n` satisfying `0 < n < len(nums)`. Boolean values are explicitly excluded.
 Negative values and duplicates are permitted. Return a new list of the `n` largest
 values in descending order, preserving multiplicity and leaving `nums` unchanged.
