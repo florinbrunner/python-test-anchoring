@@ -1,0 +1,9 @@
+# Linux x86_64 / CPython 3.11 only; PyPI wheels, metadata resolution only on Mac.
+# Direct projects: vLLM and transformers Apache-2.0; Torch license expression
+# is retained in records/compute/inference-environment-plan.json.
+vllm==0.33.0
+torch==2.14.0
+transformers==5.20.1
+
+# Security pin; vLLM's Python >3.11 setuptools cap conflicts with patched releases.
+setuptools==84.2.1

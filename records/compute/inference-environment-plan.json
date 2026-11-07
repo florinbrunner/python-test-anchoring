@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "task": "T029",
+  "owner": "Florin lead; Christopher accountable inference lane",
+  "status": "prepared; not provisioned or runtime verified",
+  "recorded_at": "2026-11-07T09:30:12.747933+00:00",
+  "runtime_verified": false,
+  "launch_authorized": false,
+  "target": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "3.11",
+    "glibc_minimum": "2.31",
+    "accelerator": "NVIDIA CUDA; exact driver/wheel binary compatibility remains to verify"
+  },
+  "input": "requirements/inference.in",
+  "lock": "requirements/inference.txt",
+  "packages": [
+    {
+      "name": "vllm",
+      "version": "0.33.0",
+      "source": "https://pypi.org/pypi/vllm/0.33.0/json",
+      "license": "Apache-2.0",
+      "requires_python": "<3.15,>=3.11"
+    },
+    {
+      "name": "torch",
+      "version": "2.14.0",
+      "source": "https://pypi.org/pypi/torch/2.14.0/json",
+      "license": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT",
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "transformers",
+      "version": "5.20.1",
+      "source": "https://pypi.org/pypi/transformers/5.20.1/json",
+      "license": "Apache 2.0 License",
+      "requires_python": ">=3.10.0"
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "source": "https://pypi.org/pypi/setuptools/84.2.1/json",
+      "license": "MIT",
+      "requires_python": ">=3.10"
+    }
+  ],
+  "resolver": {
+    "name": "uv",
+    "version": "0.13.6",
+    "command": "uv --no-config pip compile requirements/inference.in --python-version 3.11 --python-platform x86_64-manylinux_2_31 --generate-hashes --only-binary :all: --default-index https://pypi.org/simple --no-cache --output-file requirements/inference.txt",
+    "source": "https://pypi.org/simple",
+    "notes": "UV index environment overrides unset for resolution. Metadata and hashes only; no runtime packages installed, source builds, models or GPU execution. Marker-free output is a single-target lock, not portable installation requirements."
+  },
+  "selection": {
+    "python": "Python 3.12 candidate required vulnerable setuptools below 81 through vLLM; Python 3.11 is supported and permits patched setuptools 84.2.1 without overrides or suppressed findings.",
+    "glibc": "Wheel-only resolution at glibc 2.28 failed because the required llguidance 1.7.x wheel targets glibc 2.31. Actual PACE node glibc must meet this requirement before provisioning.",
+    "cuda": "Resolved wheel metadata includes CUDA 13-family packages. Upstream installation page wording is not a substitute for the installed Torch/vLLM binary version and actual node driver test. No runtime compatibility claim."
+  },
+  "audit": {
+    "mode": "all resolved pins; no markers; --require-hashes --disable-pip --strict",
+    "status": "All 198 resolved pins passed the advisory audit on November 7, 2026; Linux Python 3.11 CI must also pass before integration. No packages were installed.",
+    "target_pin_count": 198,
+    "host_limit": "Mac advisory check deliberately queries every marker-free pin, including Linux-only dependencies. It does not test Linux wheel installability, binary linking or model loading. Linux x86_64 CI repeats with Python 3.11; no GPU packages are installed by audit.",
+    "rejected_candidate": {
+      "python": "3.12",
+      "setuptools": "80.10.2",
+      "advisories": [
+        "PYSEC-2026-3447",
+        "GHSA-xmj3-9gf7-h52w"
+      ],
+      "disposition": "Not selected; no suppression or dependency override"
+    }
+  },
+  "sources": [
+    "https://docs.vllm.ai/en/v0.33.0/getting_started/installation/gpu/",
+    "https://docs.astral.sh/uv/reference/cli/#uv-pip-compile",
+    "https://pypi.org/pypi/vllm/0.33.0/json",
+    "https://pypi.org/pypi/llguidance/1.7.6/json",
+    "https://github.com/pypa/pip-audit"
+  ],
+  "remaining_gates": [
+    "Verify actual PACE glibc, Python interpreter identity, NVIDIA driver and selected GPU compatibility before separate provisioning",
+    "Install only into an approved course-owned namespace, with wheel hashes enforced and shared T+ID assets read-only",
+    "Retain exact installed distribution inventory and interpreter/runtime metadata; bind their hashes to the reviewed manifest environment digest",
+    "Verify checkpoint/tokenizer content and upstream provenance and complete two-human data validation",
+    "Positive reviewed compute/run authorization and complete one-GPU-hour accounting remain required"
+  ],
+  "retention": {
+    "owner": "Florin lead",
+    "purpose": "Record dependency choice, rejected vulnerable candidate and unverified runtime limits",
+    "consumer": "T029 reviewer and future provisioning/run reviewer",
+    "review_by": "2026-11-08",
+    "disposition": "Retain reviewed plan with project evidence through grading; delete local resolution/audit logs after outcomes are retained"
+  },
+  "lock_sha256": "sha256:070d99017cdd6a47317d663a034844bc5660ca3a49d5435301ca97731ae017f2",
+  "input_sha256": "sha256:d47f093ebc09a5449f9e0a0434e3d678d85d5a1b028376a68bc1a6ae34b6e2a1"
+}
