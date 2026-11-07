@@ -78,6 +78,10 @@ def main() -> None:
         "config/sandbox/Dockerfile",
         "config/sandbox/probe.py",
         "config/sandbox/seccomp.json",
+        "config/sandbox/toy_reference.py.txt",
+        "config/sandbox/toy_bug.py.txt",
+        "config/sandbox/toy_suite.py.txt",
+        "config/sandbox/toy_runner.py",
         "requirements/sandbox.txt",
     ):
         if name in paths:
