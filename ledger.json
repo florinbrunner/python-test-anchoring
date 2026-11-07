@@ -21319,6 +21319,102 @@
         "op": "5632d5c2-08bf-40c4-bc35-b7467a9b3ef4",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794040601,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "waiting",
+        "epoch": 3,
+        "evidence": {
+          "issue": 29,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "0fd3702a20d61ca433c352317829475040a0e0f7d2815cfdc8151a8cfbbd2863",
+              "id": "issue:29",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "136b0229877b6981ad99340c6e621a6abc0af2347539a592b374e03ad021732b",
+              "id": 6697942631,
+              "updated_at": "2026-11-06T23:02:03Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6697942631"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "4667a61d538060df609b48de832d45db9104d1c489ef1936c5c7896880606bb1",
+              "id": 6703477489,
+              "updated_at": "2026-11-07T06:40:11Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6703477489"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "c842719e85b4697ee42c47327be2955a8e5c8c5d88d084ff97104216b8cfebfb",
+              "id": 6704500839,
+              "updated_at": "2026-11-07T08:35:35Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6704500839"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29",
+          "version": "7d6eb4666f0c676e1d7a13758411135cb004549e1ecd2d02468684c91fc39534"
+        },
+        "issue": 29,
+        "note": "Owner-reported successful policy and PACE login recorded in comment 6704500839; existing gateway permission remains unchanged. Reviewed local helper is ready, with no report yet. Next owner Florin runs .agent-state/pace-inventory.py in local Terminal; lead inspects its JSON and prepares a reviewed compute follow-up. No shared changes, GPU launch, model-runtime proof or human approval implied.",
+        "op": "a3fb93df-a96d-4b6b-932a-b944997332e1",
+        "session": "71bcc574-e252-4601-be4a-84c758d1bd1d",
+        "task": "_intake",
+        "version": "7d6eb4666f0c676e1d7a13758411135cb004549e1ecd2d02468684c91fc39534"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794040601,
+            "disposition": "waiting",
+            "issue": 29,
+            "note": "Owner-reported successful policy and PACE login recorded in comment 6704500839; existing gateway permission remains unchanged. Reviewed local helper is ready, with no report yet. Next owner Florin runs .agent-state/pace-inventory.py in local Terminal; lead inspects its JSON and prepares a reviewed compute follow-up. No shared changes, GPU launch, model-runtime proof or human approval implied.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "0fd3702a20d61ca433c352317829475040a0e0f7d2815cfdc8151a8cfbbd2863",
+                "id": "issue:29",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "136b0229877b6981ad99340c6e621a6abc0af2347539a592b374e03ad021732b",
+                "id": 6697942631,
+                "updated_at": "2026-11-06T23:02:03Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6697942631"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "4667a61d538060df609b48de832d45db9104d1c489ef1936c5c7896880606bb1",
+                "id": 6703477489,
+                "updated_at": "2026-11-07T06:40:11Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6703477489"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "c842719e85b4697ee42c47327be2955a8e5c8c5d88d084ff97104216b8cfebfb",
+                "id": 6704500839,
+                "updated_at": "2026-11-07T08:35:35Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6704500839"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29",
+            "version": "7d6eb4666f0c676e1d7a13758411135cb004549e1ecd2d02468684c91fc39534"
+          }
+        },
+        "op": "a3fb93df-a96d-4b6b-932a-b944997332e1",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -21877,18 +21973,13 @@
     },
     "29": {
       "epoch": 3,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794041461,
-        "session": "71bcc574-e252-4601-be4a-84c758d1bd1d",
-        "version": "7d6eb4666f0c676e1d7a13758411135cb004549e1ecd2d02468684c91fc39534"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794033919,
+        "at": 1794040601,
         "disposition": "waiting",
         "issue": 29,
-        "note": "Existing owner gateway permission remains approved; agent preflight update documents interactive sudo/PACE authentication still needed, not a new permission decision. PR70 records no-go without shared-host changes. Next owner Florin authenticates when available; lead resumes confined read-only checks afterward, while T025 proceeds offline.",
+        "note": "Owner-reported successful policy and PACE login recorded in comment 6704500839; existing gateway permission remains unchanged. Reviewed local helper is ready, with no report yet. Next owner Florin runs .agent-state/pace-inventory.py in local Terminal; lead inspects its JSON and prepares a reviewed compute follow-up. No shared changes, GPU launch, model-runtime proof or human approval implied.",
         "sources": [
           {
             "author": "florinbrunner",
@@ -21909,10 +22000,17 @@
             "id": 6703477489,
             "updated_at": "2026-11-07T06:40:11Z",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6703477489"
+          },
+          {
+            "author": "florinbrunner",
+            "hash": "c842719e85b4697ee42c47327be2955a8e5c8c5d88d084ff97104216b8cfebfb",
+            "id": 6704500839,
+            "updated_at": "2026-11-07T08:35:35Z",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6704500839"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29",
-        "version": "ad8f73b28bc627b980c02f9541865acb108335aadd7f8f176dca2e2c11eec53d"
+        "version": "7d6eb4666f0c676e1d7a13758411135cb004549e1ecd2d02468684c91fc39534"
       }
     },
     "3": {
@@ -27275,6 +27373,56 @@
           }
         },
         "op": "a33536fe-eb0a-40c7-bcf6-815de12191ec",
+        "task": "_intake"
+      }
+    },
+    "a3fb93df-a96d-4b6b-932a-b944997332e1": {
+      "fingerprint": "43078a8afc8ebe5562344a7c9ebb1d4bb7bbff36aa4774d28e6b452f04d25950",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794040601,
+            "disposition": "waiting",
+            "issue": 29,
+            "note": "Owner-reported successful policy and PACE login recorded in comment 6704500839; existing gateway permission remains unchanged. Reviewed local helper is ready, with no report yet. Next owner Florin runs .agent-state/pace-inventory.py in local Terminal; lead inspects its JSON and prepares a reviewed compute follow-up. No shared changes, GPU launch, model-runtime proof or human approval implied.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "0fd3702a20d61ca433c352317829475040a0e0f7d2815cfdc8151a8cfbbd2863",
+                "id": "issue:29",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "136b0229877b6981ad99340c6e621a6abc0af2347539a592b374e03ad021732b",
+                "id": 6697942631,
+                "updated_at": "2026-11-06T23:02:03Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6697942631"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "4667a61d538060df609b48de832d45db9104d1c489ef1936c5c7896880606bb1",
+                "id": 6703477489,
+                "updated_at": "2026-11-07T06:40:11Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6703477489"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "c842719e85b4697ee42c47327be2955a8e5c8c5d88d084ff97104216b8cfebfb",
+                "id": 6704500839,
+                "updated_at": "2026-11-07T08:35:35Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6704500839"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/29",
+            "version": "7d6eb4666f0c676e1d7a13758411135cb004549e1ecd2d02468684c91fc39534"
+          }
+        },
+        "op": "a3fb93df-a96d-4b6b-932a-b944997332e1",
         "task": "_intake"
       }
     },
