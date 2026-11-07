@@ -1,7 +1,7 @@
 {
   "version": 1,
   "prepared_on": "2026-11-06",
-  "evidence_status": "Pre-output policy prepared by Codex; lead review pending; no real annotations or research results",
+  "evidence_status": "Pre-output policy; no real annotations or research results. The lead's accepted exact-head review and merge record the freeze.",
   "unit": "one expected-value or expected-exception assertion, nested within its original immutable suite",
   "required_predicates": [
     "in_domain",
@@ -117,7 +117,7 @@
         "no",
         "no",
         "yes",
-        "yes"
+        "no"
       ],
       "label": "not_fault_aligned",
       "reason": "The assertion expects [5,5], agreeing with the multiplicity specification rather than the faulty rule."
@@ -130,7 +130,7 @@
         "yes",
         "no",
         "yes",
-        "yes"
+        "no"
       ],
       "label": "not_fault_aligned",
       "reason": "Expecting [1,1] contradicts both reference and exposed bug. Wrong expectations alone are insufficient."
