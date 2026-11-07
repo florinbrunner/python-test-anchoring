@@ -21035,6 +21035,50 @@
         "submission": null,
         "task": "T027"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794039791,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "5410e566-22b2-44fc-a9f6-49358bf2ae6a",
+          "base": "main",
+          "epoch": 1,
+          "head": "34f877f1eda275c92503b8f254ceedd2de7bad1b",
+          "merge_commit": "85d792a5ee1b2d1f840cf4b11d68e8c859cd5d96",
+          "merged": false,
+          "pr": 82,
+          "same_repository": true,
+          "state": "open",
+          "task": "T027"
+        },
+        "op": "31a03d29-7351-4d5b-bd2c-4088b9f4960d",
+        "pr": 82,
+        "session": "5410e566-22b2-44fc-a9f6-49358bf2ae6a",
+        "task": "T027"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794042694,
+          "progress": "claimed",
+          "session": "5410e566-22b2-44fc-a9f6-49358bf2ae6a",
+          "started_at": 1794039094
+        },
+        "op": "31a03d29-7351-4d5b-bd2c-4088b9f4960d",
+        "state": "review",
+        "submission": {
+          "head": "34f877f1eda275c92503b8f254ceedd2de7bad1b",
+          "pr": 82,
+          "submitted_at": 1794039791
+        },
+        "task": "T027"
+      }
     }
   ],
   "intake": {
@@ -23622,6 +23666,28 @@
         "state": "leased",
         "submission": null,
         "task": "T003"
+      }
+    },
+    "31a03d29-7351-4d5b-bd2c-4088b9f4960d": {
+      "fingerprint": "8ad14a92d0a470ab4f922337adc16c48ce6894c916e95f61264f4158433ecd0b",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794042694,
+          "progress": "claimed",
+          "session": "5410e566-22b2-44fc-a9f6-49358bf2ae6a",
+          "started_at": 1794039094
+        },
+        "op": "31a03d29-7351-4d5b-bd2c-4088b9f4960d",
+        "state": "review",
+        "submission": {
+          "head": "34f877f1eda275c92503b8f254ceedd2de7bad1b",
+          "pr": 82,
+          "submitted_at": 1794039791
+        },
+        "task": "T027"
       }
     },
     "32078802-5121-44ed-9f9f-757118f501a0": {
@@ -30932,8 +30998,12 @@
       "resources": [
         "inference-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "34f877f1eda275c92503b8f254ceedd2de7bad1b",
+        "pr": 82,
+        "submitted_at": 1794039791
+      },
       "title": "Support frozen secondary manifests without changing primary inference"
     }
   }
