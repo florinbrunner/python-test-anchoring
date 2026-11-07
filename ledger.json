@@ -13057,6 +13057,50 @@
         "op": "00aee998-fc70-45c9-a421-c50a4f41d77f",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "AarnavSawant",
+      "at": 1794027206,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "811df31a-5be3-47f7-9163-ae143941a627",
+          "base": "main",
+          "epoch": 1,
+          "head": "f88b7fecd393a419f77d022845e739b32b24d148",
+          "merge_commit": "31b6ec7695cb6bf50410b0180b45f25ae8163d1d",
+          "merged": false,
+          "pr": 65,
+          "same_repository": true,
+          "state": "open",
+          "task": "T001"
+        },
+        "op": "7cdb6bcb-9668-488e-982d-42e9a89e2135",
+        "pr": 65,
+        "session": "811df31a-5be3-47f7-9163-ae143941a627",
+        "task": "T001"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794030421,
+          "progress": "claimed",
+          "session": "811df31a-5be3-47f7-9163-ae143941a627",
+          "started_at": 1794026821
+        },
+        "op": "7cdb6bcb-9668-488e-982d-42e9a89e2135",
+        "state": "review",
+        "submission": {
+          "head": "f88b7fecd393a419f77d022845e739b32b24d148",
+          "pr": 65,
+          "submitted_at": 1794027206
+        },
+        "task": "T001"
+      }
     }
   ],
   "intake": {
@@ -16186,6 +16230,28 @@
         "task": "_review"
       }
     },
+    "7cdb6bcb-9668-488e-982d-42e9a89e2135": {
+      "fingerprint": "655e334112cf24dd7537f6a5378bcf1faccfdbdb013738ecee511c485bd58f8a",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794030421,
+          "progress": "claimed",
+          "session": "811df31a-5be3-47f7-9163-ae143941a627",
+          "started_at": 1794026821
+        },
+        "op": "7cdb6bcb-9668-488e-982d-42e9a89e2135",
+        "state": "review",
+        "submission": {
+          "head": "f88b7fecd393a419f77d022845e739b32b24d148",
+          "pr": 65,
+          "submitted_at": 1794027206
+        },
+        "task": "T001"
+      }
+    },
     "7d29d507-b7de-4130-a04c-6f306886eec9": {
       "fingerprint": "7de4e623e46778c6d3b194829e3e0f8347a10d4e0d463b2b187e30e6c3c88ce4",
       "result": {
@@ -18616,8 +18682,12 @@
       "resources": [
         "data-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "f88b7fecd393a419f77d022845e739b32b24d148",
+        "pr": 65,
+        "submitted_at": 1794027206
+      },
       "title": "Review one development task and define data contracts"
     },
     "T002": {
