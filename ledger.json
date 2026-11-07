@@ -30597,6 +30597,50 @@
         },
         "task": "T011"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794091868,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "clinder2",
+          "author_session": "23fad868-9971-4741-bb1c-68301ddf876d",
+          "base": "main",
+          "epoch": 4,
+          "head": "42080506a5fe3a8ecf5e00900e5cb517f307b22d",
+          "merge_commit": "5b145c926fdb252ca8ad624040a4b49130d9ac3b",
+          "merged": false,
+          "pr": 96,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "head": "42080506a5fe3a8ecf5e00900e5cb517f307b22d",
+        "note": "Fresh read-only reviewer 5c73fb74-147f-4f5a-8ec3-4eb64bf0b559 confirms exact 42080506a5fe3a8ecf5e00900e5cb517f307b22d: held-job binding slice has no remaining scoped blocker, but full T030 is incomplete. pace-provisioning-plan.json explicitly leaves provisioning/launch/runtime false; pace_export is local only and pace_provision.run_prepared requires a reviewed launcher proving actual CPU-job membership, whole-job enforcement and independently justified filesystem allocation bounds. Next: connect existing export/controller through one bounded CPU-only transport/launcher with inert refusal/recovery checks, make check/audit and exact-head independent plan review before live effects. Remaining acceptance: fresh CPU admission/quota/filesystem evidence, actual course-only install/package/dependency/ABI observations and read-only checkpoint/upstream verification. Recovered 18:58 compatibility metadata needs no repeat collection for offline work. Preserve 20 GB ceiling and all compute/scientific gates. First consolidated return of remaining scope; no new defect alleged in accepted binding slice.",
+        "op": "dcd45f98-c639-4290-941b-2ad5d058368c",
+        "pr": 96,
+        "session": "5c73fb74-147f-4f5a-8ec3-4eb64bf0b559",
+        "task": "_review",
+        "verdict": "changes"
+      },
+      "result": {
+        "action": "review",
+        "op": "dcd45f98-c639-4290-941b-2ad5d058368c",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794091868,
+          "fix_rounds": 1,
+          "head": "42080506a5fe3a8ecf5e00900e5cb517f307b22d",
+          "note": "Fresh read-only reviewer 5c73fb74-147f-4f5a-8ec3-4eb64bf0b559 confirms exact 42080506a5fe3a8ecf5e00900e5cb517f307b22d: held-job binding slice has no remaining scoped blocker, but full T030 is incomplete. pace-provisioning-plan.json explicitly leaves provisioning/launch/runtime false; pace_export is local only and pace_provision.run_prepared requires a reviewed launcher proving actual CPU-job membership, whole-job enforcement and independently justified filesystem allocation bounds. Next: connect existing export/controller through one bounded CPU-only transport/launcher with inert refusal/recovery checks, make check/audit and exact-head independent plan review before live effects. Remaining acceptance: fresh CPU admission/quota/filesystem evidence, actual course-only install/package/dependency/ABI observations and read-only checkpoint/upstream verification. Recovered 18:58 compatibility metadata needs no repeat collection for offline work. Preserve 20 GB ceiling and all compute/scientific gates. First consolidated return of remaining scope; no new defect alleged in accepted binding slice.",
+          "pr": 96,
+          "recoveries": 0,
+          "session": "5c73fb74-147f-4f5a-8ec3-4eb64bf0b559",
+          "task": "T030",
+          "verdict": "changes"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -40937,6 +40981,26 @@
         "task": "T007"
       }
     },
+    "dcd45f98-c639-4290-941b-2ad5d058368c": {
+      "fingerprint": "3e5e50fc846fa0e90b28dbd1abfe2aa6acd5f1177348107deebb39f6e31c544e",
+      "result": {
+        "action": "review",
+        "op": "dcd45f98-c639-4290-941b-2ad5d058368c",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794091868,
+          "fix_rounds": 1,
+          "head": "42080506a5fe3a8ecf5e00900e5cb517f307b22d",
+          "note": "Fresh read-only reviewer 5c73fb74-147f-4f5a-8ec3-4eb64bf0b559 confirms exact 42080506a5fe3a8ecf5e00900e5cb517f307b22d: held-job binding slice has no remaining scoped blocker, but full T030 is incomplete. pace-provisioning-plan.json explicitly leaves provisioning/launch/runtime false; pace_export is local only and pace_provision.run_prepared requires a reviewed launcher proving actual CPU-job membership, whole-job enforcement and independently justified filesystem allocation bounds. Next: connect existing export/controller through one bounded CPU-only transport/launcher with inert refusal/recovery checks, make check/audit and exact-head independent plan review before live effects. Remaining acceptance: fresh CPU admission/quota/filesystem evidence, actual course-only install/package/dependency/ABI observations and read-only checkpoint/upstream verification. Recovered 18:58 compatibility metadata needs no repeat collection for offline work. Preserve 20 GB ceiling and all compute/scientific gates. First consolidated return of remaining scope; no new defect alleged in accepted binding slice.",
+          "pr": 96,
+          "recoveries": 0,
+          "session": "5c73fb74-147f-4f5a-8ec3-4eb64bf0b559",
+          "task": "T030",
+          "verdict": "changes"
+        },
+        "task": "_review"
+      }
+    },
     "defebbdb-bb62-4c8f-b081-b38cd007aa8a": {
       "fingerprint": "d296362af35c1a19e5d7651e344c8d9ae414dd0c4cd2a1cb9d88bde7cabf3480",
       "result": {
@@ -43038,6 +43102,18 @@
       "task": "T031",
       "verdict": "accept"
     },
+    "96": {
+      "actor": "florinbrunner",
+      "at": 1794091868,
+      "fix_rounds": 1,
+      "head": "42080506a5fe3a8ecf5e00900e5cb517f307b22d",
+      "note": "Fresh read-only reviewer 5c73fb74-147f-4f5a-8ec3-4eb64bf0b559 confirms exact 42080506a5fe3a8ecf5e00900e5cb517f307b22d: held-job binding slice has no remaining scoped blocker, but full T030 is incomplete. pace-provisioning-plan.json explicitly leaves provisioning/launch/runtime false; pace_export is local only and pace_provision.run_prepared requires a reviewed launcher proving actual CPU-job membership, whole-job enforcement and independently justified filesystem allocation bounds. Next: connect existing export/controller through one bounded CPU-only transport/launcher with inert refusal/recovery checks, make check/audit and exact-head independent plan review before live effects. Remaining acceptance: fresh CPU admission/quota/filesystem evidence, actual course-only install/package/dependency/ABI observations and read-only checkpoint/upstream verification. Recovered 18:58 compatibility metadata needs no repeat collection for offline work. Preserve 20 GB ceiling and all compute/scientific gates. First consolidated return of remaining scope; no new defect alleged in accepted binding slice.",
+      "pr": 96,
+      "recoveries": 0,
+      "session": "5c73fb74-147f-4f5a-8ec3-4eb64bf0b559",
+      "task": "T030",
+      "verdict": "changes"
+    },
     "97": {
       "actor": "florinbrunner",
       "at": 1794088321,
@@ -44228,7 +44304,7 @@
       ],
       "state": "review",
       "submission": {
-        "head": "011f55233fd3f9bc5909fcab51889120dee57c7c",
+        "head": "42080506a5fe3a8ecf5e00900e5cb517f307b22d",
         "pr": 96,
         "submitted_at": 1794088327
       },
