@@ -35,8 +35,9 @@ never truncated. Settings remain temperature 0.7, top-p 0.95 and 4,096 output to
 for the approved restricted pytest language. It is not a frozen research prompt.
 The lead must review and record the exact prompt wording before affected runs;
 T009 freezes the evaluation prompt. No examples or execution feedback are inserted.
-The initial adapter supports A/B/C/D only; secondary controls need their separately
-reviewed manifests and cannot be silently mapped onto a primary condition.
+The primary adapter accepts A/B/C/D only. The separate secondary path below uses
+T009's versioned preparation contract and its own reviewed manifest and launch
+records; it cannot silently map a control onto a primary condition.
 
 ## Admission and runtime
 
@@ -113,3 +114,72 @@ to the receipt's `request_id` and `suite_sha256`; an infrastructure receipt with
 suite hash is unresolved, not a completed zero-score test suite. T006 constructs and
 reviews that index separately and performs all generated-code collection/execution
 inside verified isolation.
+
+## Secondary freeze and admission
+
+[`secondary.py`](../../src/test_anchoring/inference/secondary.py) consumes T009's
+[`prepare_task`](../../prompts/secondary.py) contract. `make_secondary_manifest`
+accepts 12 public panel entries, each with `public`, `contexts`, `category_index`,
+`category_rank` and `material_sha256`. It checks every entry before calling the
+supplied tokenizer. Four categories each contain three tasks in task-ID order;
+the complete schedule retains all seven conditions and seeds 11, 22 and 33.
+Exact block and rendered counts must match within each dose. Token IDs, prompt
+bytes, block orders and the fixed 4,096 + 4,096 context budget are retained.
+
+T013 freezes this schedule before primary outputs exist. The manifest therefore
+pins the exact primary evaluation manifest file and canonical hashes, plus the
+original request ID and ordinal for every A/B reuse. It does not require receipts
+at preparation time. `primary_manifest_file_sha256` covers the actual serialized
+primary file bytes, which may differ from its canonical object hash. Both are
+verified at admission. Every A maps to primary A and every B1 maps to primary B,
+with exact task, seed, public material, messages, rendered prompt, token IDs,
+model/tokenizer/environment and sampling identity. The primary model is used;
+`research.secondary_model` belongs to the separate second-model replication.
+
+After T014, the lead publishes the secondary launch records at these fixed paths:
+
+| Record | Path |
+| --- | --- |
+| Frozen secondary manifest | `config/freeze/secondary/generation-manifest.json` |
+| Secondary authorization | `config/freeze/secondary/generation-authorization.json` |
+| Reviewed original receipt inventory | `config/freeze/secondary/reuse-receipts.json` |
+
+The authorization uses the existing version-1 schema and `purpose: evaluation`.
+The same approved-model, registered-settings, affirmative compute-preflight,
+research hash and `evaluation_enabled` checks apply. Its hash-bound evidence must
+contain at least four distinct, canonical paths: the preflight, actual secondary
+freeze, receipt inventory and human/run approval evidence. Exactly one record
+has `evidence_type: secondary_freeze`, `method_id: all-feedback-v1`, `frozen: true`
+and `manifest_sha256` equal to the secondary manifest's file hash. This record
+binds the actual T012/T013 materials and tokenizer/environment freeze; the method
+and template alone are insufficient. As on the primary path, the lead reviews
+the scientific meaning of these records, including two-human validation,
+licenses, actual feasibility and the inclusive run budget. No activation records
+are added by this implementation.
+
+The receipt inventory has `version: 1`, `secondary_manifest_sha256` and
+`primary_manifest_sha256` (both canonical manifest hashes), and `receipts` with
+exactly 72 entries. Each entry contains `request_id` and `receipt_sha256`, binding
+the exact bytes of an original completed receipt. `authorize_secondary` verifies
+all 72 sources before admitting any shard, including sources outside that shard.
+It derives source paths from the validated primary manifest hash and ordinal,
+checks the original attempt, raw output and suite, and rejects path aliases and
+symlinked parents. Missing, interrupted, changed or infrastructure-failed sources
+stop admission; they never become extra calls. Empty and malformed completed
+outputs remain eligible for exact reuse. They are not repaired or executed.
+
+`run_secondary_shard(root, shard=..., backend_factory=...)` uses the existing
+immutable writer and rechecks admission before each new call. The 252 scheduled
+cells comprise 72 reuses and 180 explicit new calls. A reused result has the
+secondary cell's `request_id`, the original `generation_request_id`, `status:
+reused`, the unchanged `source_receipt` and its `source_receipt_sha256`. It creates
+no new generation attempt or suite. Consumers count each secondary cell once
+and use the original generation ID when deduplicating generations or assertion
+audit samples. New calls retain their frozen secondary ordinals and use
+`records/runs/secondary-generations/<canonical-manifest-hash>/`; their receipts
+and interrupted/failure behavior are the same as on the primary path. A shard
+containing only reuses never constructs a backend.
+
+The integration tests use synthetic tokenizers, authored inert text and temporary
+review records. They establish engineering behavior only; actual tokenizer
+feasibility, human validation, approved compute and the T013 freeze remain required.
