@@ -1,0 +1,13 @@
+from implementation import is_nonnegative
+
+
+def test_negative() -> None:
+    assert is_nonnegative(-1) is False
+
+
+def test_zero() -> None:
+    assert is_nonnegative(0) is True
+
+
+def test_positive() -> None:
+    assert is_nonnegative(7) is True

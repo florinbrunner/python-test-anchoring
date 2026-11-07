@@ -1,0 +1,890 @@
+{
+  "version": 1,
+  "evidence_type": "T025 bounded image build; no research activation",
+  "events": [
+    {
+      "at": "2026-11-07T07:22:13.642546+00:00",
+      "automatic_retry": false,
+      "kind": "reservation",
+      "note": "Append-only receipt. A truncated file is a partial attempt, never permission to retry.",
+      "operator_sha256": "sha256:378b5642ef5e6c6719325c47849f3ddb967becac7b59fa08bcbb6003a7bb9583",
+      "operator_source_utf8": "\"\"\"One reviewed T025 image build only; never run candidate source or advance pins.\"\"\"\n\nimport argparse\nimport fcntl\nimport hashlib\nimport json\nimport os\nimport re\nimport shutil\nimport sys\nimport tempfile\nimport time\nfrom dataclasses import asdict\nfrom datetime import UTC, datetime\nfrom pathlib import Path\n\nsys.dont_write_bytecode = True\nROOT = Path(__file__).resolve().parents[1]\nsys.path.insert(0, str(ROOT))\nfrom src.test_anchoring.execution.docker_probe import LABEL, capture\nfrom src.test_anchoring.execution.preflight import assess\nfrom src.test_anchoring.execution.restricted_image import (\n    BASE_IMAGE,\n    host_hashes,\n    prepare_context,\n    verify_manifest,\n)\n\nSOURCE = \"git:6f26d11fa950947cd182478b23423c3eaebbd6f4\"\nPLAN_SHA = \"sha256:b2c406aec905ae8a9feafbdbd33b0c1a4ee45be093a491ccb24e5a01636c612e\"\nPLAN = ROOT / \"records/curation/validation-mbpp4/plan.json\"\nRECEIPT = ROOT / \"records/curation/validation-mbpp4/build-03.json\"\nENDPOINT = \"unix:///Users/florinbrunner/.docker/run/docker.sock\"\nDOCKER = \"/usr/local/bin/docker\"\nEXPECTED_COMMAND = [\n    DOCKER, \"--config\", \"$BUILD/client\", \"--host\", ENDPOINT,\n    \"buildx\", \"build\", \"--builder\", \"default\", \"--load\", \"--pull=false\",\n    \"--network=default\", \"--progress=plain\", \"--iidfile\", \"$BUILD/image-id\", \"$BUILD/context\",\n]\nTID_FORMAT = (\n    '{\"name\":{{json .Name}},\"id\":\"docker-container:{{.Id}}\",'\n    '\"image\":{{json .Image}},\"running\":{{json .State.Running}},'\n    '\"started_at\":{{json .State.StartedAt}},\"restart_count\":{{json .RestartCount}},'\n    '\"health\":{{with index .State \"Health\"}}{{json .Status}}{{else}}null{{end}},'\n    '\"mounts\":[{{range $i,$m := .Mounts}}{{if $i}},{{end}}'\n    '{\"type\":{{json $m.Type}},\"source\":{{json $m.Source}},'\n    '\"destination\":{{json $m.Destination}},\"rw\":{{json $m.RW}}}{{end}}],'\n    '\"ports\":{{json .NetworkSettings.Ports}},\"restart_policy\":{{json .HostConfig.RestartPolicy}}}'\n)\nIMAGE_FORMAT = (\n    '{\"Id\":{{json .Id}},\"Architecture\":{{json .Architecture}},\"Size\":{{json .Size}},'\n    '\"RepoDigests\":{{json .RepoDigests}},\"Config\":{'\n    '\"Labels\":{{json .Config.Labels}},\"User\":{{json .Config.User}},'\n    '\"WorkingDir\":{{json .Config.WorkingDir}},\"Entrypoint\":{{json .Config.Entrypoint}}}}'\n)\n\n\ndef now():\n    return datetime.now(UTC).isoformat()\n\n\ndef digest(raw):\n    return \"sha256:\" + hashlib.sha256(raw).hexdigest()\n\n\ndef require(condition, message):\n    if not condition:\n        raise RuntimeError(message)\n\n\ndef memory_bytes(value):\n    match = re.fullmatch(r\"([0-9.]+)\\s*(B|kB|MB|GB|KiB|MiB|GiB)\", value.strip())\n    require(match is not None, \"unrecognized Docker memory statistic\")\n    scale = {\"B\": 1, \"kB\": 1000, \"MB\": 10**6, \"GB\": 10**9,\n             \"KiB\": 1024, \"MiB\": 1024**2, \"GiB\": 1024**3}\n    return float(match[1]) * scale[match[2]]\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--reviewed-operator-sha256\", required=True)\n    args = parser.parse_args()\n    operator = Path(__file__).read_bytes()\n    require(digest(operator) == args.reviewed_operator_sha256, \"operator differs from reviewed bytes\")\n    os.chdir(ROOT)\n    plan_raw = PLAN.read_bytes()\n    require(digest(plan_raw) == PLAN_SHA, \"plan differs from accepted bytes\")\n    plan = json.loads(plan_raw)\n    require(plan[\"build_command\"] == EXPECTED_COMMAND, \"build command differs from accepted plan\")\n    require(plan[\"base_image\"] == BASE_IMAGE, \"base differs from reviewed recipe\")\n    minimal_env = {\"PATH\": os.defpath, \"HOME\": str(ROOT / \".agent-state\")}\n    located = capture([\"/usr/bin/git\", \"rev-parse\", \"--path-format=absolute\", \"--git-common-dir\"],\n                      env=minimal_env, seconds=10)\n    require(not located.returncode and not located.timed_out and not located.overflow\n            and located.client_reaped, \"cannot locate shared sandbox lock\")\n    git_dir = Path(located.output.decode().strip())\n    require(git_dir.is_absolute() and git_dir.is_dir(), \"invalid common Git directory\")\n    with (git_dir / \"team18-sandbox.lock\").open(\"a\") as lock:\n        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)\n        # Exclusive creation reserves this attempt permanently, including on a crash.\n        with RECEIPT.open(\"xb\") as receipt:\n            receipt.write(b'{\"version\":1,\"evidence_type\":\"T025 bounded image build; no research activation\",\"events\":[\\n')\n            first = True\n\n            def event(kind, **value):\n                nonlocal first\n                receipt.write((\"\" if first else \",\\n\").encode())\n                receipt.write(json.dumps({\"at\": now(), \"kind\": kind, **value}, sort_keys=True).encode())\n                receipt.flush()\n                os.fsync(receipt.fileno())\n                first = False\n\n            def run(label, argv, env, *, checked=True):\n                event(\"command_started\", label=label, argv=argv)\n                started = time.monotonic()\n                result = capture(argv, env=env, seconds=10)\n                flags = asdict(result)\n                flags.pop(\"output\")\n                event(\"command_finished\", label=label, capture=flags,\n                      elapsed_seconds=time.monotonic() - started,\n                      raw_output_latin1=result.output.decode(\"latin-1\"),\n                      output_sha256=digest(result.output))\n                if checked:\n                    require(result.returncode == 0 and not result.timed_out and not result.overflow\n                            and result.client_reaped and result.input_error is None,\n                            f\"{label}: bounded command failed or incomplete\")\n                return result\n\n            build = None\n            before = None\n            complete = False\n            launched = False\n            failure = None\n            docker = None\n            env = minimal_env\n            try:\n                event(\"reservation\", source_commit=SOURCE, plan_sha256=PLAN_SHA,\n                      operator_sha256=digest(operator), operator_source_utf8=operator.decode(),\n                      research_approval=False, automatic_retry=False,\n                      note=\"Append-only receipt. A truncated file is a partial attempt, never permission to retry.\")\n                head = run(\"source_head\", [\"/usr/bin/git\", \"log\", \"-1\", \"--format=git:%H\"], env).output.decode().strip()\n                require(head == SOURCE, \"checkout differs from accepted source\")\n                status = run(\"checkout_status\", [\"/usr/bin/git\", \"status\", \"--porcelain\", \"--untracked-files=all\"], env)\n                allowed = \"?? \" + str(RECEIPT.relative_to(ROOT))\n                prior = ROOT / \"records/curation/validation-mbpp4/build-01.json\"\n                require(digest(prior.read_bytes()) == \"sha256:84504b426f8b89c706b93b82c9526956d8e01ee46ae0fa1fc9b30968c5361a13\",\n                        \"reconciled prior preflight failure receipt changed\")\n                prior2 = ROOT / \"records/curation/validation-mbpp4/build-02.json\"\n                require(digest(prior2.read_bytes()) == \"sha256:58eee81a73818327a602090afd8b2cb76a6c468c1dad22a9e40885dc8c5dcfe0\",\n                        \"reconciled second preflight failure receipt changed\")\n                require(all(line in (allowed, \"?? records/curation/validation-mbpp4/build-01.json\",\n                                    \"?? records/curation/validation-mbpp4/build-02.json\") for line in status.output.decode().splitlines()),\n                        \"checkout has unrelated changes\")\n                require(host_hashes() == plan[\"host_inputs_sha256\"], \"host control inputs changed\")\n                require(digest((ROOT / \"config/sandbox/seccomp.json\").read_bytes())\n                        == \"sha256:\" + plan[\"profile_sha256\"], \"sandbox profile changed\")\n                require(digest((ROOT / \"scripts/curation/validate_mbpp4.py\").read_bytes())\n                        == plan[\"driver_sha256\"], \"curation driver changed\")\n                build = Path(tempfile.mkdtemp(prefix=\"t025-build-03-\", dir=ROOT / \".agent-state\"))\n                client = build / \"client\"\n                client.mkdir(mode=0o700)\n                plugin_dir = Path(\"/Applications/Docker.app/Contents/Resources/cli-plugins\")\n                require((plugin_dir / \"docker-buildx\").is_file(), \"existing Docker Desktop Buildx plugin missing\")\n                client_config = {\"cliPluginsExtraDirs\": [str(plugin_dir)]}\n                (client / \"config.json\").write_text(json.dumps(client_config))\n                event(\"credential_free_client\", config=client_config,\n                      buildx_binary_sha256=digest((plugin_dir / \"docker-buildx\").read_bytes()))\n                context = build / \"context\"\n                context.mkdir(mode=0o700)\n                require(prepare_context(context) == plan[\"inputs_sha256\"], \"prepared image inputs changed\")\n                env = {\"PATH\": os.defpath, \"HOME\": str(client)}\n                docker = [DOCKER, \"--config\", str(client), \"--host\", ENDPOINT]\n                event(\"context\", owned_path=str(build), inputs_sha256=plan[\"inputs_sha256\"],\n                      host_inputs_sha256=plan[\"host_inputs_sha256\"], base_image=BASE_IMAGE,\n                      environment=env, disposition=\"Remove on verified success; otherwise lead reconciles before removal or retry.\")\n\n                def read_json(label, arguments):\n                    return json.loads(run(label, [*docker, *arguments], env).output)\n\n                def tid_snapshot(label):\n                    names = run(label + \"_names\", [*docker, \"ps\", \"-a\", \"--filter\", \"name=tid-\", \"--format\", \"{{.Names}}\"], env)\n                    actual = sorted(names.output.decode().splitlines())\n                    historical = json.loads((ROOT / \"config/sandbox/reusable-build-02.json\").read_bytes())\n                    expected = sorted(item[\"name\"].lstrip(\"/\") for item in historical[\"tid_after\"])\n                    require(actual == expected, \"T+ID container set changed; review current baseline\")\n                    raw = run(label, [*docker, \"inspect\", \"--format\", TID_FORMAT, *actual], env).output\n                    return sorted((json.loads(line) for line in raw.splitlines()), key=lambda row: row[\"name\"])\n\n                def course_snapshot(label):\n                    return run(label, [*docker, \"ps\", \"-aq\", \"--no-trunc\", \"--filter\", f\"label={LABEL}\"], env).output.decode().splitlines()\n\n                before = tid_snapshot(\"tid_before\")\n                require(all(row[\"running\"] and row[\"health\"] in (None, \"healthy\") for row in before),\n                        \"T+ID service already stopped or unhealthy\")\n                require(not course_snapshot(\"course_before\"), \"another course container exists\")\n                server = read_json(\"server_version\", [\"version\", \"--format\", \"{{json .Server}}\"])\n                security = read_json(\"server_security\", [\"info\", \"--format\", \"{{json .SecurityOptions}}\"])\n                require(not assess(server, security)[\"runtime_blockers\"], \"current Docker platform is blocked\")\n                daemon = read_json(\"daemon_capacity\", [\"info\", \"--format\", '{\"memory\":{{.MemTotal}},\"cpus\":{{.NCPU}}}'])\n                stats_raw = run(\"running_stats\", [*docker, \"stats\", \"--no-stream\", \"--format\",\n                    '{\"name\":{{json .Name}},\"cpu\":{{json .CPUPerc}},\"memory\":{{json .MemUsage}}}'], env).output\n                stats = [json.loads(line) for line in stats_raw.splitlines()]\n                require({row[\"name\"].lstrip(\"/\") for row in before}.issubset({row[\"name\"] for row in stats}),\n                        \"capacity statistics omit a running T+ID service\")\n                used_memory = sum(memory_bytes(row[\"memory\"].split(\"/\")[0]) for row in stats)\n                used_cpus = sum(float(row[\"cpu\"].removesuffix(\"%\")) / 100 for row in stats)\n                spare_memory = daemon[\"memory\"] - used_memory\n                spare_cpus = daemon[\"cpus\"] - used_cpus\n                disk_free = shutil.disk_usage(ROOT).free\n                event(\"capacity\", daemon=daemon, running_stats=stats, spare_memory_estimate=spare_memory,\n                      spare_cpus_estimate=spare_cpus, host_disk_free_bytes=disk_free,\n                      minimums={\"spare_memory_bytes\": 2 * 1024**3, \"spare_cpus\": 2, \"host_disk_free_bytes\": 5 * 1024**3},\n                      limitation=\"Container statistics are a sample, not a VM-wide reservation; host free disk does not prove free space inside the Docker disk image.\")\n                require(spare_memory >= 2 * 1024**3 and spare_cpus >= 2 and disk_free >= 5 * 1024**3,\n                        \"insufficient observed spare capacity for one small cached build\")\n                run(\"buildx_version\", [*docker, \"buildx\", \"version\"], env)\n                cache_raw = run(\"builder_cache\", [*docker, \"buildx\", \"du\", \"--builder\", \"default\", \"--format\", \"json\"], env).output\n                cache = [json.loads(line) for line in cache_raw.splitlines()]\n                pinned_description = \"pulled from docker.io/library/\" + BASE_IMAGE\n                base_cache = [row for row in cache if row.get(\"Description\") == pinned_description and row.get(\"Mutable\") is False]\n                require(bool(base_cache), \"exact pinned base absent from current BuildKit cache\")\n                event(\"pinned_base_cache_verified\", records=base_cache,\n                      limitation=\"BuildKit cache presence is not a separately tagged image or a guarantee of reuse; immutable FROM digest and actual build output remain authoritative.\")\n                argv = [part.replace(\"$BUILD\", str(build)) for part in EXPECTED_COMMAND]\n                event(\"build_intent\", command_template=EXPECTED_COMMAND, argv=argv,\n                      build_network=\"default for unchanged approved hash-locked dependencies; no runtime is launched\",\n                      timeout_semantics=\"CLI termination does not establish daemon build cancellation; no automatic retry.\")\n                launched = True\n                run(\"build\", argv, env)\n                identity_path = build / \"image-id\"\n                require(identity_path.is_file() and not identity_path.is_symlink() and identity_path.stat().st_size <= 80,\n                        \"build returned no bounded ordinary image identity file\")\n                identity = identity_path.read_text().strip()\n                require(re.fullmatch(r\"sha256:[0-9a-f]{64}\", identity) is not None, \"invalid observed image identity\")\n                image = read_json(\"built_image\", [\"image\", \"inspect\", \"--format\", IMAGE_FORMAT, identity])\n                manifest = {key: plan[key] for key in (\"base_image\", \"inputs_sha256\", \"host_inputs_sha256\", \"profile_sha256\")}\n                manifest[\"image_id\"] = identity\n                verify_manifest(manifest, image)\n                require(image[\"Config\"][\"User\"] == \"65532:65532\" and image[\"Config\"][\"WorkingDir\"] == \"/tmp\"\n                        and image[\"Config\"][\"Entrypoint\"] == [\"/usr/bin/env\"], \"built image runtime configuration differs\")\n                event(\"image_verified\", image_id=identity, observed=image, candidate_manifest=manifest,\n                      manifest_advanced=False, runtime_verified=False)\n                complete = True\n            except BaseException as error:\n                failure = f\"{type(error).__name__}: {error}\"\n                event(\"failure\", error=failure, build_started=launched,\n                      daemon_build_state=\"unresolved; reconcile before retry\" if launched else \"not launched\")\n            finally:\n                if docker is not None and before is not None:\n                    try:\n                        after = tid_snapshot(\"tid_after\")\n                        remaining = course_snapshot(\"course_after\")\n                        unchanged = after == before\n                        event(\"preservation\", tid_unchanged=unchanged,\n                              remaining_course_containers=[\"docker-container:\" + value for value in remaining],\n                              host_disk_free_bytes=shutil.disk_usage(ROOT).free)\n                        require(unchanged and not remaining, \"service baseline changed or course containers remain\")\n                    except BaseException as error:\n                        complete = False\n                        failure = failure or f\"{type(error).__name__}: {error}\"\n                        event(\"postflight_failure\", error=f\"{type(error).__name__}: {error}\")\n                if build is not None:\n                    if complete or not launched:\n                        try:\n                            shutil.rmtree(build)\n                            event(\"owned_context_removed\", path=str(build))\n                        except OSError as error:\n                            complete = False\n                            failure = failure or f\"owned context cleanup: {error}\"\n                            event(\"owned_context_retained\", path=str(build), error=str(error))\n                    else:\n                        event(\"owned_context_retained\", path=str(build), owner=\"Florin lead\",\n                              next_action=\"Reconcile daemon-side build from this receipt and retained context before any retry, then remove this owned context.\")\n                receipt.write((\"\\n],\" + json.dumps({\"complete\": complete, \"finished_at\": now(),\n                    \"failure\": failure, \"automatic_retry\": False, \"manifest_advanced\": False})[1:]).encode())\n                receipt.write(b\"\\n\")\n                receipt.flush()\n                os.fsync(receipt.fileno())\n                os.fchmod(receipt.fileno(), 0o444)\n            print(json.dumps({\"receipt\": str(RECEIPT), \"complete\": complete, \"failure\": failure}))\n            return 0 if complete else 1\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n",
+      "plan_sha256": "sha256:b2c406aec905ae8a9feafbdbd33b0c1a4ee45be093a491ccb24e5a01636c612e",
+      "research_approval": false,
+      "source_commit": "git:6f26d11fa950947cd182478b23423c3eaebbd6f4"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "log",
+        "-1",
+        "--format=git:%H"
+      ],
+      "at": "2026-11-07T07:22:13.642870+00:00",
+      "kind": "command_started",
+      "label": "source_head"
+    },
+    {
+      "at": "2026-11-07T07:22:13.653165+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.010235374997137114,
+      "kind": "command_finished",
+      "label": "source_head",
+      "output_sha256": "sha256:d5b07e9ace0f561e9fe5e3392690448495e996fe006ce6b8f697d2562a64b228",
+      "raw_output_latin1": "git:6f26d11fa950947cd182478b23423c3eaebbd6f4\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "at": "2026-11-07T07:22:13.653263+00:00",
+      "kind": "command_started",
+      "label": "checkout_status"
+    },
+    {
+      "at": "2026-11-07T07:22:13.663472+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.010156999982427806,
+      "kind": "command_finished",
+      "label": "checkout_status",
+      "output_sha256": "sha256:7381a11f635cfc0906a5315f30f9e7372f9f6ede9a01cde20e3c3477c4ecfdf5",
+      "raw_output_latin1": "?? records/curation/validation-mbpp4/build-01.json\n?? records/curation/validation-mbpp4/build-02.json\n?? records/curation/validation-mbpp4/build-03.json\n"
+    },
+    {
+      "at": "2026-11-07T07:22:13.697064+00:00",
+      "buildx_binary_sha256": "sha256:c9b80299e87424ea661ae3898139044fe5457432003f71ea69bb225df87563a6",
+      "config": {
+        "cliPluginsExtraDirs": [
+          "/Applications/Docker.app/Contents/Resources/cli-plugins"
+        ]
+      },
+      "kind": "credential_free_client"
+    },
+    {
+      "at": "2026-11-07T07:22:13.700014+00:00",
+      "base_image": "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+      "disposition": "Remove on verified success; otherwise lead reconciles before removal or retry.",
+      "environment": {
+        "HOME": "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "PATH": "/bin:/usr/bin"
+      },
+      "host_inputs_sha256": {
+        "config/sandbox/restricted_deadline.py.txt": "1b5c60f471d0076120fbd934a9af768f71ade9ef629ca635085687bfe626edd2",
+        "config/sandbox/restricted_deadline_sum.py.txt": "db5f77368212ecf5c88629c6d0f199e41e07a14924bd4a9195616f376eb37750",
+        "config/sandbox/restricted_forgery.py.txt": "3089b33b0fecedd8fff5c17c718a0a16c46c2fc284e74d7bd04cc3b83ac0b057",
+        "config/sandbox/restricted_malformed.py.txt": "58ace693477deb4200c66616f29cd0ec15435b01a89a9a52d7d6b52afea37000",
+        "config/sandbox/restricted_output_limit.py.txt": "c9cb925cfc5f0fed82d5622b9880688132e693eda47322af440ed58846559a0d",
+        "config/sandbox/restricted_over_limit.py.txt": "888d8ed2eb5064f3db5f83267b00e9fedee09241acb361895dce6e2bad776cf2",
+        "config/sandbox/restricted_parameterized.py.txt": "299f2ca973d2408d97dff1f0fe17cafb4059f51c3311f252358b79359b93c2ff",
+        "config/sandbox/restricted_plugin.py.txt": "5f8bd0108ec19184517bc6f48a43c0665d9fba411d0675a3f44a154ae203f270",
+        "config/sandbox/restricted_report_limit.py.txt": "dab05915c3348bc07d2516dc2ebb5b0f3791aa633e823586488fc67f88ddc149",
+        "config/sandbox/restricted_report_nodes.py.txt": "81367d6b1a68a154d2beef8645ec64c56f41d466a477e6deb4465e9a3562696e",
+        "config/sandbox/restricted_skipped.py.txt": "dd66abbe2e418213b57e929ea5723d59d369f5b6fecce1b4e528b74b3e84c93b",
+        "config/sandbox/restricted_suite.py.txt": "f64b41ba6def5b76623e65a7f85603656f20294ca71e6dccd2def3c063fec2b6",
+        "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
+        "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
+        "src/test_anchoring/execution/docker_probe.py": "280e306c56f9a56a2c5c7ae0019531c505b3c7322d5d05e5efb047c940819491",
+        "src/test_anchoring/execution/preflight.py": "b28df51c32dad4da0839bb94634533716ce9168470e6c534c7e56d2496e91f27",
+        "src/test_anchoring/execution/request_backend.py": "e7fbed347a785014ee200d941e7fb433f665b543a0f5e696ec39648663c7b521",
+        "src/test_anchoring/execution/restricted_image.py": "815e93a8ea44b510c47bfd351384c6c556c490693e9870ba6fc5774d9b2353ab",
+        "src/test_anchoring/execution/restricted_launcher.py": "2a5193a2986d9ec9b5512fb25af282c92436d9af33c329bba5e2741508e0d451"
+      },
+      "inputs_sha256": {
+        "config/sandbox/implementation-registry.json": "917fca84719091cdfbdb54c3e953f92b5b16ad77a4b7d0adaa9844ddaaf10d36",
+        "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+        "config/sandbox/restricted.Dockerfile": "c199970529bbd9b44382b6ac67eddcfc8d56af9e9f3e1fe227ddefd8df42f03a",
+        "config/sandbox/restricted_entry.py": "57479383dfc52f621cfdb8f092f21b4e1e844df701abde2bfb2dc8cd6f59d7e1",
+        "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+        "src/test_anchoring/execution/__init__.py": "2fa8b8ef9e1fe322f074bae6c6c1b3323b8a3a0143133b746fbe7125e02518a9",
+        "src/test_anchoring/execution/contract.py": "2ab595d13ec6f5a9f045735d9b76805419ae21b1fd40e85e3210338f018a3623",
+        "src/test_anchoring/execution/framing.py": "ef038d3d86c192cfd1648034b135a57be51adc25d3d4a111271298edfd83228d",
+        "src/test_anchoring/execution/implementation_registry.py": "6b453bcb3ea502595a23447d6f53007d2db62d5d375e86a09501835f0f7bb76a",
+        "src/test_anchoring/execution/permitted.py": "090a823da0efbe0d57aaf6908e92b8560dbe811495601abf7dd1ad2d8f5682ba",
+        "src/test_anchoring/execution/preparation.py": "0a88c8169b1e52fb1cd405b12a6f2ed0602098d6f49f911bb09ac7b3faaba49f",
+        "src/test_anchoring/execution/restricted_report.py": "34870caec0619aac71de61aabbfef75aa12ac8bf25827f6b6814d570adce5f3d",
+        "src/test_anchoring/execution/restricted_runtime.py": "2fb1b9d2bca9778eea773f653526ac0dd8401015267aa9ad8acf6ce3d518deaf"
+      },
+      "kind": "context",
+      "owned_path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "ps",
+        "-a",
+        "--filter",
+        "name=tid-",
+        "--format",
+        "{{.Names}}"
+      ],
+      "at": "2026-11-07T07:22:13.700091+00:00",
+      "kind": "command_started",
+      "label": "tid_before_names"
+    },
+    {
+      "at": "2026-11-07T07:22:13.720332+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.020177124999463558,
+      "kind": "command_finished",
+      "label": "tid_before_names",
+      "output_sha256": "sha256:2e3dee4796e9da4273f5fdab494898501234b781090dccf8a2adc68b17767faa",
+      "raw_output_latin1": "tid-test-pg-55439\ntid-test-pg-55438\ntid-test-pg-55437\ntid-test-pg-55436\ntid-test-pg-55435\ntid-test-pg-55434\ntid-test-pg-55433\ntid-test-pg\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "inspect",
+        "--format",
+        "{\"name\":{{json .Name}},\"id\":\"docker-container:{{.Id}}\",\"image\":{{json .Image}},\"running\":{{json .State.Running}},\"started_at\":{{json .State.StartedAt}},\"restart_count\":{{json .RestartCount}},\"health\":{{with index .State \"Health\"}}{{json .Status}}{{else}}null{{end}},\"mounts\":[{{range $i,$m := .Mounts}}{{if $i}},{{end}}{\"type\":{{json $m.Type}},\"source\":{{json $m.Source}},\"destination\":{{json $m.Destination}},\"rw\":{{json $m.RW}}}{{end}}],\"ports\":{{json .NetworkSettings.Ports}},\"restart_policy\":{{json .HostConfig.RestartPolicy}}}",
+        "tid-test-pg",
+        "tid-test-pg-55433",
+        "tid-test-pg-55434",
+        "tid-test-pg-55435",
+        "tid-test-pg-55436",
+        "tid-test-pg-55437",
+        "tid-test-pg-55438",
+        "tid-test-pg-55439"
+      ],
+      "at": "2026-11-07T07:22:13.720954+00:00",
+      "kind": "command_started",
+      "label": "tid_before"
+    },
+    {
+      "at": "2026-11-07T07:22:13.751466+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.030412624997552484,
+      "kind": "command_finished",
+      "label": "tid_before",
+      "output_sha256": "sha256:e58110b7417503c4d524ddcd1c345760e5dd652e61f6b7e3a80d8bad0fe81eb9",
+      "raw_output_path": "records/curation/validation-mbpp4/build-03-tid-before.jsonl"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "ps",
+        "-aq",
+        "--no-trunc",
+        "--filter",
+        "label=org.gatech.team18.task=T002"
+      ],
+      "at": "2026-11-07T07:22:13.751720+00:00",
+      "kind": "command_started",
+      "label": "course_before"
+    },
+    {
+      "at": "2026-11-07T07:22:13.766763+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.014967458002502099,
+      "kind": "command_finished",
+      "label": "course_before",
+      "output_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_output_latin1": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "version",
+        "--format",
+        "{{json .Server}}"
+      ],
+      "at": "2026-11-07T07:22:13.766914+00:00",
+      "kind": "command_started",
+      "label": "server_version"
+    },
+    {
+      "at": "2026-11-07T07:22:13.784072+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.0170557500096038,
+      "kind": "command_finished",
+      "label": "server_version",
+      "output_sha256": "sha256:f3c1f1c21845b837770ea989cf8e87a0c367375bcaf9cd05cacab8e3a629be1d",
+      "raw_output_latin1": "{\"Platform\":{\"Name\":\"Docker Desktop 4.98.0 (245422)\"},\"Version\":\"29.9.2\",\"ApiVersion\":\"1.56\",\"MinAPIVersion\":\"1.40\",\"Os\":\"linux\",\"Arch\":\"arm64\",\"Components\":[{\"Name\":\"Engine\",\"Version\":\"29.9.2\",\"Details\":{\"ApiVersion\":\"1.56\",\"Arch\":\"arm64\",\"BuildTime\":\"Tue Oct 20 18:44:14 2026\",\"Experimental\":\"false\",\"GitCommit\":\"0367cbe\",\"GoVersion\":\"go1.26.10\",\"KernelVersion\":\"7.0.14-linuxkit\",\"MinAPIVersion\":\"1.40\",\"Module\":\"github.com/moby/moby/v2\",\"ModuleVersion\":\"v2.0.0+unknown\",\"Os\":\"linux\"}},{\"Name\":\"containerd\",\"Version\":\"v2.4.2\",\"Details\":{\"GitCommit\":\"b7a25261e029d68978bbf290df0a62fc819b3c51\"}},{\"Name\":\"runc\",\"Version\":\"1.5.2\",\"Details\":{\"GitCommit\":\"v1.5.2-0-g29dd3dc2\"}},{\"Name\":\"docker-init\",\"Version\":\"0.19.0\",\"Details\":{\"GitCommit\":\"de40ad0\"}}],\"GitCommit\":\"0367cbe\",\"GoVersion\":\"go1.26.10\",\"KernelVersion\":\"7.0.14-linuxkit\",\"BuildTime\":\"2026-10-20T18:44:14.000000000+00:00\"}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "info",
+        "--format",
+        "{{json .SecurityOptions}}"
+      ],
+      "at": "2026-11-07T07:22:13.784244+00:00",
+      "kind": "command_started",
+      "label": "server_security"
+    },
+    {
+      "at": "2026-11-07T07:22:14.334064+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.5497131670126691,
+      "kind": "command_finished",
+      "label": "server_security",
+      "output_sha256": "sha256:4ee116007ae00bf2c86ad040e719a37b68c0dd08160d5667bf9458b7a5678566",
+      "raw_output_latin1": "[\"name=seccomp,profile=builtin\",\"name=cgroupns\"]\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "info",
+        "--format",
+        "{\"memory\":{{.MemTotal}},\"cpus\":{{.NCPU}}}"
+      ],
+      "at": "2026-11-07T07:22:14.334447+00:00",
+      "kind": "command_started",
+      "label": "daemon_capacity"
+    },
+    {
+      "at": "2026-11-07T07:22:14.429260+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.09472187500796281,
+      "kind": "command_finished",
+      "label": "daemon_capacity",
+      "output_sha256": "sha256:6e24d21c30f91faf4e9ef1136166add18a7626617bb9a404e0ac40d3efad6c23",
+      "raw_output_latin1": "{\"memory\":12525776896,\"cpus\":14}\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "stats",
+        "--no-stream",
+        "--format",
+        "{\"name\":{{json .Name}},\"cpu\":{{json .CPUPerc}},\"memory\":{{json .MemUsage}}}"
+      ],
+      "at": "2026-11-07T07:22:14.429415+00:00",
+      "kind": "command_started",
+      "label": "running_stats"
+    },
+    {
+      "at": "2026-11-07T07:22:16.501542+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 2.071965500013903,
+      "kind": "command_finished",
+      "label": "running_stats",
+      "output_sha256": "sha256:00b6fabb887a252ad99035e6d62f044ca2ba3cb181ae373670818fe5b347dd16",
+      "raw_output_latin1": "{\"name\":\"tid-test-pg-55439\",\"cpu\":\"0.00%\",\"memory\":\"74.51MiB / 11.67GiB\"}\n{\"name\":\"tid-test-pg-55438\",\"cpu\":\"0.00%\",\"memory\":\"89.05MiB / 11.67GiB\"}\n{\"name\":\"tid-test-pg-55437\",\"cpu\":\"0.03%\",\"memory\":\"587.9MiB / 11.67GiB\"}\n{\"name\":\"tid-test-pg-55436\",\"cpu\":\"0.01%\",\"memory\":\"678.6MiB / 11.67GiB\"}\n{\"name\":\"tid-test-pg-55435\",\"cpu\":\"0.00%\",\"memory\":\"467.7MiB / 11.67GiB\"}\n{\"name\":\"tid-test-pg-55434\",\"cpu\":\"0.01%\",\"memory\":\"324.4MiB / 11.67GiB\"}\n{\"name\":\"tid-test-pg-55433\",\"cpu\":\"0.00%\",\"memory\":\"419.7MiB / 11.67GiB\"}\n{\"name\":\"tid-test-pg\",\"cpu\":\"0.00%\",\"memory\":\"329MiB / 11.67GiB\"}\n"
+    },
+    {
+      "at": "2026-11-07T07:22:16.503552+00:00",
+      "daemon": {
+        "cpus": 14,
+        "memory": 12525776896
+      },
+      "host_disk_free_bytes": 22160121856,
+      "kind": "capacity",
+      "limitation": "Container statistics are a sample, not a VM-wide reservation; host free disk does not prove free space inside the Docker disk image.",
+      "minimums": {
+        "host_disk_free_bytes": 5368709120,
+        "spare_cpus": 2,
+        "spare_memory_bytes": 2147483648
+      },
+      "running_stats": [
+        {
+          "cpu": "0.00%",
+          "memory": "74.51MiB / 11.67GiB",
+          "name": "tid-test-pg-55439"
+        },
+        {
+          "cpu": "0.00%",
+          "memory": "89.05MiB / 11.67GiB",
+          "name": "tid-test-pg-55438"
+        },
+        {
+          "cpu": "0.03%",
+          "memory": "587.9MiB / 11.67GiB",
+          "name": "tid-test-pg-55437"
+        },
+        {
+          "cpu": "0.01%",
+          "memory": "678.6MiB / 11.67GiB",
+          "name": "tid-test-pg-55436"
+        },
+        {
+          "cpu": "0.00%",
+          "memory": "467.7MiB / 11.67GiB",
+          "name": "tid-test-pg-55435"
+        },
+        {
+          "cpu": "0.01%",
+          "memory": "324.4MiB / 11.67GiB",
+          "name": "tid-test-pg-55434"
+        },
+        {
+          "cpu": "0.00%",
+          "memory": "419.7MiB / 11.67GiB",
+          "name": "tid-test-pg-55433"
+        },
+        {
+          "cpu": "0.00%",
+          "memory": "329MiB / 11.67GiB",
+          "name": "tid-test-pg"
+        }
+      ],
+      "spare_cpus_estimate": 13.9995,
+      "spare_memory_estimate": 9410604400.64
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "buildx",
+        "version"
+      ],
+      "at": "2026-11-07T07:22:16.503866+00:00",
+      "kind": "command_started",
+      "label": "buildx_version"
+    },
+    {
+      "at": "2026-11-07T07:22:16.591967+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.08792541699949652,
+      "kind": "command_finished",
+      "label": "buildx_version",
+      "output_sha256": "sha256:d9cf3efe6fd516633e6deaa14313c3c8f4871ad6afb520815fee9ef161901bdc",
+      "raw_output_latin1": "github.com/docker/buildx v0.38.1 0dbe87f36ed472fe36b6796c3f70b4210a731fc5\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "buildx",
+        "du",
+        "--builder",
+        "default",
+        "--format",
+        "json"
+      ],
+      "at": "2026-11-07T07:22:16.592272+00:00",
+      "kind": "command_started",
+      "label": "builder_cache"
+    },
+    {
+      "at": "2026-11-07T07:22:16.659594+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.06720358299207874,
+      "kind": "command_finished",
+      "label": "builder_cache",
+      "output_sha256": "sha256:f8fa885d40fe8df72d265ac6c43bc817c155e21b76aacdd9fc06588809236cf0",
+      "raw_output_latin1": "{\"CreatedAt\":\"2026-11-07 01:02:21.905803382 +0000 UTC\",\"Description\":\"pulled from docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd\",\"ID\":\"57ygcwnkb91bacxxjc7ydfjq4\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":null,\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-24 05:23:08.056489846 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"5fheygys0gjnk3mm98na6qqda\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"0B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-22 22:10:58.894831219 +0000 UTC\",\"Description\":\"pulled from docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d\",\"ID\":\"5jqxml8suoau2i2pnitcbzwoz\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":false,\"Parents\":null,\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:52:34.330724804 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"8tf0y5yd6ynqjxom0xmd8m24d\",\"LastUsedAt\":\"5 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"0B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-22 22:11:19.821286965 +0000 UTC\",\"Description\":\"[3/3] WORKDIR /work\",\"ID\":\"a8rncwg7ondb5fksxnw6xtmut\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":false,\"Parents\":[\"zd96ieit12a302uo73w3fintb\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:24:50.86342359 +0000 UTC\",\"Description\":\"[6/6] WORKDIR /tmp\",\"ID\":\"b3oqer78g1f8zh9uh9uikr2k2\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"kdhjej8d2a9jy0xukjcmuzity\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-22 22:10:58.901976969 +0000 UTC\",\"Description\":\"pulled from docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d\",\"ID\":\"djbzrs24kclwlwbup1dixezis\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":false,\"Parents\":[\"oyipwlg9i3jwx7128qxa2pgvz\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 03:42:37.251930847 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"dvoe1bsw5kyv8mpwtpluanvs4\",\"LastUsedAt\":\"4 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"0B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 05:10:59.223434884 +0000 UTC\",\"Description\":\"[7/7] WORKDIR /tmp\",\"ID\":\"fl4jbwz578bwo1a5qvtl0t2qd\",\"LastUsedAt\":\"2 hours ago\",\"Mutable\":false,\"Parents\":[\"wf1e64leci045qexo369vsyo8\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:05:01.122002012 +0000 UTC\",\"Description\":\"[5/5] WORKDIR /tmp\",\"ID\":\"fpr8ouomhmfmysr8sx13x01dq\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"2ndq5yn2wghwmg9c8rlevwgoh\"],\"Reclaimable\":true,\"Shared\":false,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 03:40:46.633508795 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"i4fjbn7xd6grbylo9xjpr32hv\",\"LastUsedAt\":\"4 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"0B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-22 22:10:49.487547298 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"ixhnmpqsy89lev7ll7hnm5aha\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"0B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-24 05:28:52.428469047 +0000 UTC\",\"Description\":\"[5/5] WORKDIR /work\",\"ID\":\"j4p9cxbfscuhfwv4vohi3dvgc\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":false,\"Parents\":[\"clm0877a149osvmw8flxrcf11\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:02:21.907268549 +0000 UTC\",\"Description\":\"pulled from docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd\",\"ID\":\"jgpphar18axw23wofa59xfwh3\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"57ygcwnkb91bacxxjc7ydfjq4\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:03:20.453683798 +0000 UTC\",\"Description\":\"[5/5] WORKDIR /tmp\",\"ID\":\"jwe89ptenm9xkq6nuk4zx3vty\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"uf3mzrqmi7zk32hldsmlg2d53\"],\"Reclaimable\":true,\"Shared\":false,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:02:21.91073109 +0000 UTC\",\"Description\":\"pulled from docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd\",\"ID\":\"lqyjndh8xt33vj8sqyw34e4q3\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"vm99a0euzddfcdct9rmxo1bp8\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":2}\n{\"CreatedAt\":\"2026-10-22 22:10:58.897694136 +0000 UTC\",\"Description\":\"pulled from docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d\",\"ID\":\"mnmeeh509m3m8x3q885mpunvx\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":false,\"Parents\":[\"xstkxp0ul8adjmc0huj052c74\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-22 22:10:58.900455386 +0000 UTC\",\"Description\":\"pulled from docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d\",\"ID\":\"oyipwlg9i3jwx7128qxa2pgvz\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":false,\"Parents\":[\"mnmeeh509m3m8x3q885mpunvx\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 05:10:59.170538051 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"pap9wkimojqmiawgfnzc0wqcn\",\"LastUsedAt\":\"2 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"0B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 03:42:37.31248593 +0000 UTC\",\"Description\":\"[6/6] WORKDIR /tmp\",\"ID\":\"q0uqm2i9usjlc1tuw8lmqytc4\",\"LastUsedAt\":\"4 hours ago\",\"Mutable\":false,\"Parents\":[\"keocgw020azlb5wzi9318gaux\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:47:16.581368629 +0000 UTC\",\"Description\":\"[5/5] WORKDIR /tmp\",\"ID\":\"q1ry0lz80lne0n0ef9q8m51ta\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"xic6abwpirwkjrof848r8eo85\"],\"Reclaimable\":true,\"Shared\":false,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:52:34.364691429 +0000 UTC\",\"Description\":\"[5/5] WORKDIR /tmp\",\"ID\":\"smii0v9ewjuz61akgdjgy11g7\",\"LastUsedAt\":\"5 hours ago\",\"Mutable\":false,\"Parents\":[\"w3z30bbhe2d5bb3f4jr2u7a32\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:24:51.139303673 +0000 UTC\",\"Description\":\"[6/6] WORKDIR /tmp\",\"ID\":\"to9xzaya389olhfues05h3lkx\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"mw88z322sg94dlvzphi1nuqsc\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:02:21.909084549 +0000 UTC\",\"Description\":\"pulled from docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd\",\"ID\":\"vm99a0euzddfcdct9rmxo1bp8\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"jgpphar18axw23wofa59xfwh3\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-22 22:10:58.896368928 +0000 UTC\",\"Description\":\"pulled from docker.io/library/node:22-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d\",\"ID\":\"xstkxp0ul8adjmc0huj052c74\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":false,\"Parents\":[\"5jqxml8suoau2i2pnitcbzwoz\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:47:16.538417213 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"z5vsv3zt47jkvkkcm0jenypy7\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"0B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:04:05.692344014 +0000 UTC\",\"Description\":\"[5/5] WORKDIR /tmp\",\"ID\":\"zck3pmdhqa7q88zy9l7v71ye0\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"xa3lfesucsszplzntonds1psd\"],\"Reclaimable\":true,\"Shared\":false,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:02:25.106945842 +0000 UTC\",\"Description\":\"[5/5] WORKDIR /tmp\",\"ID\":\"zvyfelyawyfhri64edb7mtr8d\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"7ru9kuaerv99g0lb0w59yk280\"],\"Reclaimable\":true,\"Shared\":false,\"Size\":\"0B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:02:18.869417256 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"qa7s1r1026xqivp86m35218ow\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"42B\",\"Type\":\"source.local\",\"UsageCount\":4}\n{\"CreatedAt\":\"2026-11-07 01:24:50.810328173 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"3b0jhfwef3v7rwanxjva86d3d\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"99B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:24:51.107406673 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"g7bf32wikfi5kgzarwp6rvsn4\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"99B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 05:10:59.214531759 +0000 UTC\",\"Description\":\"[6/7] COPY config /opt/team18/config\",\"ID\":\"wf1e64leci045qexo369vsyo8\",\"LastUsedAt\":\"2 hours ago\",\"Mutable\":false,\"Parents\":[\"ncnlgeroczlxuqcd9g2955glf\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"384B\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:02:17.861555005 +0000 UTC\",\"Description\":\"local source for dockerfile\",\"ID\":\"jppo2sb88j82rlv01tio3hg4k\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"485B\",\"Type\":\"source.local\",\"UsageCount\":4}\n{\"CreatedAt\":\"2026-11-07 01:47:15.903588296 +0000 UTC\",\"Description\":\"local source for dockerfile\",\"ID\":\"j2gn4ocw6yxeu3m1i07a60xhh\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"496B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:52:34.320549679 +0000 UTC\",\"Description\":\"local source for dockerfile\",\"ID\":\"vj68vtc1sltuta4i28yeuckcj\",\"LastUsedAt\":\"5 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"496B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 03:42:37.23538593 +0000 UTC\",\"Description\":\"local source for dockerfile\",\"ID\":\"n54qc3cb401k7j7t66fcfii9z\",\"LastUsedAt\":\"4 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"522B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 03:40:45.986409295 +0000 UTC\",\"Description\":\"local source for dockerfile\",\"ID\":\"wui92zxnkgvgiwrfd1w6bijre\",\"LastUsedAt\":\"4 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"522B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 05:10:58.588533217 +0000 UTC\",\"Description\":\"local source for dockerfile\",\"ID\":\"rw1z6b7am15q1g7iu1by842ou\",\"LastUsedAt\":\"2 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"553B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:24:50.129878006 +0000 UTC\",\"Description\":\"local source for dockerfile\",\"ID\":\"c7u4l26dh70l8s17s9gbtbam6\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"557B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:24:51.096879965 +0000 UTC\",\"Description\":\"local source for dockerfile\",\"ID\":\"xunelk8v84qs9eqeayskifoe4\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"557B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-22 22:10:43.793639837 +0000 UTC\",\"Description\":\"local source for dockerfile\",\"ID\":\"i7iyljajgz2o6x2g497ecnf9f\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"901B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-25 07:13:53.117342463 +0000 UTC\",\"Description\":\"local source for dockerfile\",\"ID\":\"xjqnedl23rhiz7so7ychrb18m\",\"LastUsedAt\":\"13 days ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"937B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-24 05:23:03.177986219 +0000 UTC\",\"Description\":\"local source for dockerfile\",\"ID\":\"g7wqik60a3aemfaaerz4bmlj7\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"976B\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:04:58.783350844 +0000 UTC\",\"Description\":\"[2/5] COPY requirements.txt /opt/team18/requirements.txt\",\"ID\":\"diq2ik3cgbnncxxbrfd6fhfaf\",\"LastUsedAt\":\"4 hours ago\",\"Mutable\":false,\"Parents\":[\"lqyjndh8xt33vj8sqyw34e4q3\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"1.246kB\",\"Type\":\"regular\",\"UsageCount\":2}\n{\"CreatedAt\":\"2026-11-07 01:02:22.180658757 +0000 UTC\",\"Description\":\"[2/5] COPY requirements.txt /opt/team18/requirements.txt\",\"ID\":\"y27trjbt7lkiqedij5a91xheo\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"lqyjndh8xt33vj8sqyw34e4q3\"],\"Reclaimable\":true,\"Shared\":false,\"Size\":\"1.251kB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:03:20.443564548 +0000 UTC\",\"Description\":\"[4/5] COPY probe.py /opt/team18/probe.py\",\"ID\":\"uf3mzrqmi7zk32hldsmlg2d53\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"gsvwoqt23xzl1rbqi70yymkwb\"],\"Reclaimable\":true,\"Shared\":false,\"Size\":\"2.413kB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:02:25.09875955 +0000 UTC\",\"Description\":\"[4/5] COPY probe.py /opt/team18/probe.py\",\"ID\":\"7ru9kuaerv99g0lb0w59yk280\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"gsvwoqt23xzl1rbqi70yymkwb\"],\"Reclaimable\":true,\"Shared\":false,\"Size\":\"2.427kB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:05:01.115065345 +0000 UTC\",\"Description\":\"[4/5] COPY probe.py /opt/team18/probe.py\",\"ID\":\"2ndq5yn2wghwmg9c8rlevwgoh\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"slmg8kybvhjkkqncvxuu0t8fg\"],\"Reclaimable\":true,\"Shared\":false,\"Size\":\"2.77kB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:04:05.68420243 +0000 UTC\",\"Description\":\"[4/5] COPY probe.py /opt/team18/probe.py\",\"ID\":\"xa3lfesucsszplzntonds1psd\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"gsvwoqt23xzl1rbqi70yymkwb\"],\"Reclaimable\":true,\"Shared\":false,\"Size\":\"2.77kB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:24:50.839786423 +0000 UTC\",\"Description\":\"[4/6] COPY probe.py /opt/team18/probe.py\",\"ID\":\"nfmfghuorwi4uidwsu1jwhinh\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"slmg8kybvhjkkqncvxuu0t8fg\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"2.89kB\",\"Type\":\"regular\",\"UsageCount\":2}\n{\"CreatedAt\":\"2026-11-07 03:42:37.286745222 +0000 UTC\",\"Description\":\"[4/6] COPY probe.py restricted_entry.py /opt/team18/\",\"ID\":\"p1cwp39al5xpqi7n80tw0wecm\",\"LastUsedAt\":\"2 hours ago\",\"Mutable\":false,\"Parents\":[\"slmg8kybvhjkkqncvxuu0t8fg\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"3.159kB\",\"Type\":\"regular\",\"UsageCount\":2}\n{\"CreatedAt\":\"2026-11-07 01:02:18.881657797 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"991r1mri2baq0u96fcdi63uoq\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"3.678kB\",\"Type\":\"source.local\",\"UsageCount\":4}\n{\"CreatedAt\":\"2026-11-07 01:24:51.13106384 +0000 UTC\",\"Description\":\"[5/6] COPY toy_runner.py implementation.py.txt test_suite.py.txt /opt/team18/\",\"ID\":\"mw88z322sg94dlvzphi1nuqsc\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"nfmfghuorwi4uidwsu1jwhinh\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"3.835kB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:24:50.854802007 +0000 UTC\",\"Description\":\"[5/6] COPY toy_runner.py implementation.py.txt test_suite.py.txt /opt/team18/\",\"ID\":\"kdhjej8d2a9jy0xukjcmuzity\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"nfmfghuorwi4uidwsu1jwhinh\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"3.836kB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:47:16.572997796 +0000 UTC\",\"Description\":\"[4/5] COPY probe.py boundary_runner.py /opt/team18/\",\"ID\":\"xic6abwpirwkjrof848r8eo85\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"slmg8kybvhjkkqncvxuu0t8fg\"],\"Reclaimable\":true,\"Shared\":false,\"Size\":\"7.025kB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:52:34.356265888 +0000 UTC\",\"Description\":\"[4/5] COPY probe.py boundary_runner.py /opt/team18/\",\"ID\":\"w3z30bbhe2d5bb3f4jr2u7a32\",\"LastUsedAt\":\"5 hours ago\",\"Mutable\":false,\"Parents\":[\"slmg8kybvhjkkqncvxuu0t8fg\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"7.043kB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:24:51.114722173 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"m5q2sjpj3sn8511236znmar6t\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"7.971kB\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:24:50.823990465 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"h74ec0qxyqvqp32zbyc0a536d\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"7.972kB\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:47:16.553381046 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"0xj6x4fp7nswzfg4vxzhtq4c1\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"8.271kB\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:52:34.339607304 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"tdnjasp8mvbovd7fdxknhaedr\",\"LastUsedAt\":\"5 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"8.289kB\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 03:42:37.30285493 +0000 UTC\",\"Description\":\"[5/6] COPY src /opt/team18/src\",\"ID\":\"keocgw020azlb5wzi9318gaux\",\"LastUsedAt\":\"4 hours ago\",\"Mutable\":false,\"Parents\":[\"p1cwp39al5xpqi7n80tw0wecm\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"51.09kB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 05:10:59.203495842 +0000 UTC\",\"Description\":\"[5/7] COPY src /opt/team18/src\",\"ID\":\"ncnlgeroczlxuqcd9g2955glf\",\"LastUsedAt\":\"2 hours ago\",\"Mutable\":false,\"Parents\":[\"p1cwp39al5xpqi7n80tw0wecm\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"54kB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 03:42:37.261303305 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"nvs5xesiyj9s037v4kw0rwvkf\",\"LastUsedAt\":\"4 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"55.49kB\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 03:40:46.65509242 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"rovomhnx82ltaoh67qte60pph\",\"LastUsedAt\":\"4 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"55.49kB\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 05:10:59.181917634 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"pa3czn4dav3x5y3j16cn6j04r\",\"LastUsedAt\":\"2 hours ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"58.79kB\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-24 05:23:08.124711346 +0000 UTC\",\"Description\":\"[3/5] COPY pyproject.toml uv.lock /opt/sf-deps/\",\"ID\":\"3nlx5j0h74ytuobm7u2mow3sm\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":false,\"Parents\":[\"zd96ieit12a302uo73w3fintb\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"487.6kB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-24 05:23:08.066489388 +0000 UTC\",\"Description\":\"local source for context\",\"ID\":\"rbx89baxzfhyiui0htc66r2s9\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":true,\"Parents\":null,\"Reclaimable\":true,\"Shared\":false,\"Size\":\"487.6kB\",\"Type\":\"source.local\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-11-07 01:02:25.089199717 +0000 UTC\",\"Description\":\"mount / from exec /bin/sh -c python -m pip install --require-hashes --no-cache-dir --only-binary=:all: -r /opt/team18/requirements.txt\",\"ID\":\"gsvwoqt23xzl1rbqi70yymkwb\",\"LastUsedAt\":\"6 hours ago\",\"Mutable\":false,\"Parents\":[\"y27trjbt7lkiqedij5a91xheo\"],\"Reclaimable\":true,\"Shared\":false,\"Size\":\"21MB\",\"Type\":\"regular\",\"UsageCount\":3}\n{\"CreatedAt\":\"2026-11-07 01:05:01.106236762 +0000 UTC\",\"Description\":\"mount / from exec /bin/sh -c python -m pip install --require-hashes --no-cache-dir --only-binary=:all: -r /opt/team18/requirements.txt\",\"ID\":\"slmg8kybvhjkkqncvxuu0t8fg\",\"LastUsedAt\":\"4 hours ago\",\"Mutable\":false,\"Parents\":[\"diq2ik3cgbnncxxbrfd6fhfaf\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"21MB\",\"Type\":\"regular\",\"UsageCount\":5}\n{\"CreatedAt\":\"2026-10-24 05:28:52.374877881 +0000 UTC\",\"Description\":\"mount / from exec /bin/sh -c python3 -m venv /opt/uvtool  \\u0026\\u0026 /opt/uvtool/bin/pip install --no-cache-dir uv==0.13.0  \\u0026\\u0026 cd /opt/sf-deps  \\u0026\\u0026 UV_PYTHON_INSTALL_DIR=/opt/python UV_PROJECT_ENVIRONMENT=/opt/venv UV_NO_CACHE=1     /opt/uvtool/bin/uv sync --locked --python 3.14 --no-install-project --no-default-groups       --group test --group crypto --group app --group recorders --group research --group property  \\u0026\\u0026 rm -rf /opt/uvtool \\u0026\\u0026 chmod -R a+rX /opt/python /opt/venv\",\"ID\":\"clm0877a149osvmw8flxrcf11\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":false,\"Parents\":[\"3nlx5j0h74ytuobm7u2mow3sm\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"454.8MB\",\"Type\":\"regular\",\"UsageCount\":1}\n{\"CreatedAt\":\"2026-10-22 22:11:19.797113965 +0000 UTC\",\"Description\":\"mount / from exec /bin/sh -c apt-get update  \\u0026\\u0026 apt-get install -y --no-install-recommends git python3 python3-venv ca-certificates bubblewrap  \\u0026\\u0026 rm -rf /var/lib/apt/lists/*  \\u0026\\u0026 npm install -g @openai/codex@0.163.0  \\u0026\\u0026 git config --system --add safe.directory '*'\",\"ID\":\"zd96ieit12a302uo73w3fintb\",\"LastUsedAt\":\"2 weeks ago\",\"Mutable\":false,\"Parents\":[\"djbzrs24kclwlwbup1dixezis\"],\"Reclaimable\":true,\"Shared\":true,\"Size\":\"698.5MB\",\"Type\":\"regular\",\"UsageCount\":1}\n"
+    },
+    {
+      "at": "2026-11-07T07:22:16.660007+00:00",
+      "kind": "pinned_base_cache_verified",
+      "limitation": "BuildKit cache presence is not a separately tagged image or a guarantee of reuse; immutable FROM digest and actual build output remain authoritative.",
+      "records": [
+        {
+          "CreatedAt": "2026-11-07 01:02:21.905803382 +0000 UTC",
+          "Description": "pulled from docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+          "ID": "57ygcwnkb91bacxxjc7ydfjq4",
+          "LastUsedAt": "6 hours ago",
+          "Mutable": false,
+          "Parents": null,
+          "Reclaimable": true,
+          "Shared": true,
+          "Size": "0B",
+          "Type": "regular",
+          "UsageCount": 1
+        },
+        {
+          "CreatedAt": "2026-11-07 01:02:21.907268549 +0000 UTC",
+          "Description": "pulled from docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+          "ID": "jgpphar18axw23wofa59xfwh3",
+          "LastUsedAt": "6 hours ago",
+          "Mutable": false,
+          "Parents": [
+            "57ygcwnkb91bacxxjc7ydfjq4"
+          ],
+          "Reclaimable": true,
+          "Shared": true,
+          "Size": "0B",
+          "Type": "regular",
+          "UsageCount": 1
+        },
+        {
+          "CreatedAt": "2026-11-07 01:02:21.91073109 +0000 UTC",
+          "Description": "pulled from docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+          "ID": "lqyjndh8xt33vj8sqyw34e4q3",
+          "LastUsedAt": "6 hours ago",
+          "Mutable": false,
+          "Parents": [
+            "vm99a0euzddfcdct9rmxo1bp8"
+          ],
+          "Reclaimable": true,
+          "Shared": true,
+          "Size": "0B",
+          "Type": "regular",
+          "UsageCount": 2
+        },
+        {
+          "CreatedAt": "2026-11-07 01:02:21.909084549 +0000 UTC",
+          "Description": "pulled from docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+          "ID": "vm99a0euzddfcdct9rmxo1bp8",
+          "LastUsedAt": "6 hours ago",
+          "Mutable": false,
+          "Parents": [
+            "jgpphar18axw23wofa59xfwh3"
+          ],
+          "Reclaimable": true,
+          "Shared": true,
+          "Size": "0B",
+          "Type": "regular",
+          "UsageCount": 1
+        }
+      ]
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "buildx",
+        "build",
+        "--builder",
+        "default",
+        "--load",
+        "--pull=false",
+        "--network=default",
+        "--progress=plain",
+        "--iidfile",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/image-id",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/context"
+      ],
+      "at": "2026-11-07T07:22:16.660139+00:00",
+      "build_network": "default for unchanged approved hash-locked dependencies; no runtime is launched",
+      "command_template": [
+        "/usr/local/bin/docker",
+        "--config",
+        "$BUILD/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "buildx",
+        "build",
+        "--builder",
+        "default",
+        "--load",
+        "--pull=false",
+        "--network=default",
+        "--progress=plain",
+        "--iidfile",
+        "$BUILD/image-id",
+        "$BUILD/context"
+      ],
+      "kind": "build_intent",
+      "timeout_semantics": "CLI termination does not establish daemon build cancellation; no automatic retry."
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "buildx",
+        "build",
+        "--builder",
+        "default",
+        "--load",
+        "--pull=false",
+        "--network=default",
+        "--progress=plain",
+        "--iidfile",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/image-id",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/context"
+      ],
+      "at": "2026-11-07T07:22:16.660202+00:00",
+      "kind": "command_started",
+      "label": "build"
+    },
+    {
+      "at": "2026-11-07T07:22:17.674022+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 1.0137399999948684,
+      "kind": "command_finished",
+      "label": "build",
+      "output_sha256": "sha256:d1eb71c6a20bcc828b81601d459b3c791afc6430da36a1191ec23a1baa8c533a",
+      "raw_output_latin1": "#0 building with \"default\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 DONE 0.0s\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 592B done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd\n#2 DONE 0.8s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [1/7] FROM docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 60.13kB done\n#5 DONE 0.0s\n\n#6 [4/7] COPY probe.py restricted_entry.py /opt/team18/\n#6 CACHED\n\n#7 [2/7] COPY requirements.txt /opt/team18/requirements.txt\n#7 CACHED\n\n#8 [3/7] RUN python -m pip install --require-hashes --no-cache-dir --only-binary=:all: -r /opt/team18/requirements.txt\n#8 CACHED\n\n#9 [5/7] COPY src /opt/team18/src\n#9 CACHED\n\n#10 [6/7] COPY config /opt/team18/config\n#10 DONE 0.0s\n\n#11 [7/7] WORKDIR /tmp\n#11 DONE 0.0s\n\n#12 exporting to image\n#12 exporting layers done\n#12 writing image sha256:0b9d5ab5c3d375fca7832530730caf6a278170b9e3ae02d51092a9ee2c9b0b9d done\n#12 DONE 0.0s\n\n \u001b[33m1 warning found (use docker --debug to expand):\n\u001b[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV \"GPG_KEY\") (line 8)\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "image",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Architecture\":{{json .Architecture}},\"Size\":{{json .Size}},\"RepoDigests\":{{json .RepoDigests}},\"Config\":{\"Labels\":{{json .Config.Labels}},\"User\":{{json .Config.User}},\"WorkingDir\":{{json .Config.WorkingDir}},\"Entrypoint\":{{json .Config.Entrypoint}}}}",
+        "sha256:0b9d5ab5c3d375fca7832530730caf6a278170b9e3ae02d51092a9ee2c9b0b9d"
+      ],
+      "at": "2026-11-07T07:22:17.674452+00:00",
+      "kind": "command_started",
+      "label": "built_image"
+    },
+    {
+      "at": "2026-11-07T07:22:17.692371+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.017833749996498227,
+      "kind": "command_finished",
+      "label": "built_image",
+      "output_sha256": "sha256:262cab19d7634aadf34aa5f7ab2b57b2a32cf2b41341b38f84b9bdfc4f6ab772",
+      "raw_output_latin1": "{\"Id\":\"sha256:0b9d5ab5c3d375fca7832530730caf6a278170b9e3ae02d51092a9ee2c9b0b9d\",\"Architecture\":\"arm64\",\"Size\":165666643,\"RepoDigests\":[],\"Config\":{\"Labels\":{\"org.gatech.team18.task\":\"T002\"},\"User\":\"65532:65532\",\"WorkingDir\":\"/tmp\",\"Entrypoint\":[\"/usr/bin/env\"]}}\n"
+    },
+    {
+      "at": "2026-11-07T07:22:17.694386+00:00",
+      "candidate_manifest": {
+        "base_image": "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+        "host_inputs_sha256": {
+          "config/sandbox/restricted_deadline.py.txt": "1b5c60f471d0076120fbd934a9af768f71ade9ef629ca635085687bfe626edd2",
+          "config/sandbox/restricted_deadline_sum.py.txt": "db5f77368212ecf5c88629c6d0f199e41e07a14924bd4a9195616f376eb37750",
+          "config/sandbox/restricted_forgery.py.txt": "3089b33b0fecedd8fff5c17c718a0a16c46c2fc284e74d7bd04cc3b83ac0b057",
+          "config/sandbox/restricted_malformed.py.txt": "58ace693477deb4200c66616f29cd0ec15435b01a89a9a52d7d6b52afea37000",
+          "config/sandbox/restricted_output_limit.py.txt": "c9cb925cfc5f0fed82d5622b9880688132e693eda47322af440ed58846559a0d",
+          "config/sandbox/restricted_over_limit.py.txt": "888d8ed2eb5064f3db5f83267b00e9fedee09241acb361895dce6e2bad776cf2",
+          "config/sandbox/restricted_parameterized.py.txt": "299f2ca973d2408d97dff1f0fe17cafb4059f51c3311f252358b79359b93c2ff",
+          "config/sandbox/restricted_plugin.py.txt": "5f8bd0108ec19184517bc6f48a43c0665d9fba411d0675a3f44a154ae203f270",
+          "config/sandbox/restricted_report_limit.py.txt": "dab05915c3348bc07d2516dc2ebb5b0f3791aa633e823586488fc67f88ddc149",
+          "config/sandbox/restricted_report_nodes.py.txt": "81367d6b1a68a154d2beef8645ec64c56f41d466a477e6deb4465e9a3562696e",
+          "config/sandbox/restricted_skipped.py.txt": "dd66abbe2e418213b57e929ea5723d59d369f5b6fecce1b4e528b74b3e84c93b",
+          "config/sandbox/restricted_suite.py.txt": "f64b41ba6def5b76623e65a7f85603656f20294ca71e6dccd2def3c063fec2b6",
+          "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
+          "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
+          "src/test_anchoring/execution/docker_probe.py": "280e306c56f9a56a2c5c7ae0019531c505b3c7322d5d05e5efb047c940819491",
+          "src/test_anchoring/execution/preflight.py": "b28df51c32dad4da0839bb94634533716ce9168470e6c534c7e56d2496e91f27",
+          "src/test_anchoring/execution/request_backend.py": "e7fbed347a785014ee200d941e7fb433f665b543a0f5e696ec39648663c7b521",
+          "src/test_anchoring/execution/restricted_image.py": "815e93a8ea44b510c47bfd351384c6c556c490693e9870ba6fc5774d9b2353ab",
+          "src/test_anchoring/execution/restricted_launcher.py": "2a5193a2986d9ec9b5512fb25af282c92436d9af33c329bba5e2741508e0d451"
+        },
+        "image_id": "sha256:0b9d5ab5c3d375fca7832530730caf6a278170b9e3ae02d51092a9ee2c9b0b9d",
+        "inputs_sha256": {
+          "config/sandbox/implementation-registry.json": "917fca84719091cdfbdb54c3e953f92b5b16ad77a4b7d0adaa9844ddaaf10d36",
+          "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+          "config/sandbox/restricted.Dockerfile": "c199970529bbd9b44382b6ac67eddcfc8d56af9e9f3e1fe227ddefd8df42f03a",
+          "config/sandbox/restricted_entry.py": "57479383dfc52f621cfdb8f092f21b4e1e844df701abde2bfb2dc8cd6f59d7e1",
+          "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+          "src/test_anchoring/execution/__init__.py": "2fa8b8ef9e1fe322f074bae6c6c1b3323b8a3a0143133b746fbe7125e02518a9",
+          "src/test_anchoring/execution/contract.py": "2ab595d13ec6f5a9f045735d9b76805419ae21b1fd40e85e3210338f018a3623",
+          "src/test_anchoring/execution/framing.py": "ef038d3d86c192cfd1648034b135a57be51adc25d3d4a111271298edfd83228d",
+          "src/test_anchoring/execution/implementation_registry.py": "6b453bcb3ea502595a23447d6f53007d2db62d5d375e86a09501835f0f7bb76a",
+          "src/test_anchoring/execution/permitted.py": "090a823da0efbe0d57aaf6908e92b8560dbe811495601abf7dd1ad2d8f5682ba",
+          "src/test_anchoring/execution/preparation.py": "0a88c8169b1e52fb1cd405b12a6f2ed0602098d6f49f911bb09ac7b3faaba49f",
+          "src/test_anchoring/execution/restricted_report.py": "34870caec0619aac71de61aabbfef75aa12ac8bf25827f6b6814d570adce5f3d",
+          "src/test_anchoring/execution/restricted_runtime.py": "2fb1b9d2bca9778eea773f653526ac0dd8401015267aa9ad8acf6ce3d518deaf"
+        },
+        "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b"
+      },
+      "image_id": "sha256:0b9d5ab5c3d375fca7832530730caf6a278170b9e3ae02d51092a9ee2c9b0b9d",
+      "kind": "image_verified",
+      "manifest_advanced": false,
+      "observed": {
+        "Architecture": "arm64",
+        "Config": {
+          "Entrypoint": [
+            "/usr/bin/env"
+          ],
+          "Labels": {
+            "org.gatech.team18.task": "T002"
+          },
+          "User": "65532:65532",
+          "WorkingDir": "/tmp"
+        },
+        "Id": "sha256:0b9d5ab5c3d375fca7832530730caf6a278170b9e3ae02d51092a9ee2c9b0b9d",
+        "RepoDigests": [],
+        "Size": 165666643
+      },
+      "runtime_verified": false
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "ps",
+        "-a",
+        "--filter",
+        "name=tid-",
+        "--format",
+        "{{.Names}}"
+      ],
+      "at": "2026-11-07T07:22:17.694488+00:00",
+      "kind": "command_started",
+      "label": "tid_after_names"
+    },
+    {
+      "at": "2026-11-07T07:22:17.713244+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.01867629200569354,
+      "kind": "command_finished",
+      "label": "tid_after_names",
+      "output_sha256": "sha256:2e3dee4796e9da4273f5fdab494898501234b781090dccf8a2adc68b17767faa",
+      "raw_output_latin1": "tid-test-pg-55439\ntid-test-pg-55438\ntid-test-pg-55437\ntid-test-pg-55436\ntid-test-pg-55435\ntid-test-pg-55434\ntid-test-pg-55433\ntid-test-pg\n"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "inspect",
+        "--format",
+        "{\"name\":{{json .Name}},\"id\":\"docker-container:{{.Id}}\",\"image\":{{json .Image}},\"running\":{{json .State.Running}},\"started_at\":{{json .State.StartedAt}},\"restart_count\":{{json .RestartCount}},\"health\":{{with index .State \"Health\"}}{{json .Status}}{{else}}null{{end}},\"mounts\":[{{range $i,$m := .Mounts}}{{if $i}},{{end}}{\"type\":{{json $m.Type}},\"source\":{{json $m.Source}},\"destination\":{{json $m.Destination}},\"rw\":{{json $m.RW}}}{{end}}],\"ports\":{{json .NetworkSettings.Ports}},\"restart_policy\":{{json .HostConfig.RestartPolicy}}}",
+        "tid-test-pg",
+        "tid-test-pg-55433",
+        "tid-test-pg-55434",
+        "tid-test-pg-55435",
+        "tid-test-pg-55436",
+        "tid-test-pg-55437",
+        "tid-test-pg-55438",
+        "tid-test-pg-55439"
+      ],
+      "at": "2026-11-07T07:22:17.713586+00:00",
+      "kind": "command_started",
+      "label": "tid_after"
+    },
+    {
+      "at": "2026-11-07T07:22:17.739780+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.02610162500059232,
+      "kind": "command_finished",
+      "label": "tid_after",
+      "output_sha256": "sha256:e58110b7417503c4d524ddcd1c345760e5dd652e61f6b7e3a80d8bad0fe81eb9",
+      "raw_output_path": "records/curation/validation-mbpp4/build-03-tid-after.jsonl"
+    },
+    {
+      "argv": [
+        "/usr/local/bin/docker",
+        "--config",
+        "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx/client",
+        "--host",
+        "unix:///Users/florinbrunner/.docker/run/docker.sock",
+        "ps",
+        "-aq",
+        "--no-trunc",
+        "--filter",
+        "label=org.gatech.team18.task=T002"
+      ],
+      "at": "2026-11-07T07:22:17.740045+00:00",
+      "kind": "command_started",
+      "label": "course_after"
+    },
+    {
+      "at": "2026-11-07T07:22:17.756227+00:00",
+      "capture": {
+        "client_reaped": true,
+        "input_complete": true,
+        "input_error": null,
+        "input_requested": 0,
+        "input_written": 0,
+        "overflow": false,
+        "returncode": 0,
+        "timed_out": false
+      },
+      "elapsed_seconds": 0.016062374983448535,
+      "kind": "command_finished",
+      "label": "course_after",
+      "output_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_output_latin1": ""
+    },
+    {
+      "at": "2026-11-07T07:22:17.756415+00:00",
+      "host_disk_free_bytes": 22159396864,
+      "kind": "preservation",
+      "remaining_course_containers": [],
+      "tid_unchanged": true
+    },
+    {
+      "at": "2026-11-07T07:22:17.758551+00:00",
+      "kind": "owned_context_removed",
+      "path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.worktrees/T025-e1-e4c05333/.agent-state/t025-build-03-5wvrkdkx"
+    }
+  ],
+  "complete": true,
+  "finished_at": "2026-11-07T07:22:17.758596+00:00",
+  "failure": null,
+  "automatic_retry": false,
+  "manifest_advanced": false,
+  "archival_metadata": {
+    "original_metadata_digest": "sha256:e4aa5180ecaa7ddf0767cba3909a631d5ede9cea982d9323081c8d681e47b2e4",
+    "original_prefix": "{\"version\":1,\"evidence_type\":\"T025 bounded image build; no research activation\",\"events\":[\n",
+    "original_suffix": "\n],\"complete\": true, \"finished_at\": \"2026-11-07T07:22:17.758596+00:00\", \"failure\": null, \"automatic_retry\": false, \"manifest_advanced\": false}\n",
+    "sidecar_event_indices": [
+      10,
+      36
+    ],
+    "reconstruction": "For each listed event replace raw_output_path with raw_output_latin1 decoded from exact sidecar bytes. Serialize each restored event with json.dumps(sort_keys=True) default settings, join with comma plus newline, prepend original_prefix and append original_suffix. Raw outputs and their hashes are unchanged."
+  }
+}

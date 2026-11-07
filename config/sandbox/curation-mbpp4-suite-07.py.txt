@@ -1,0 +1,81 @@
+from implementation import heap_queue_largest
+
+def test_plus_067():
+    nums = [101, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
+    original = nums[:]
+    actual = heap_queue_largest(nums, 5)
+    assert nums == original
+    assert actual is not nums
+    assert actual == [1000, 900, 800, 700, 600]
+
+def test_plus_068():
+    nums = [100, 200, 400, 500, 600, 800, 900, 1000]
+    original = nums[:]
+    actual = heap_queue_largest(nums, 5)
+    assert nums == original
+    assert actual is not nums
+    assert actual == [1000, 900, 800, 600, 500]
+
+def test_plus_069():
+    nums = [1000, 900, 800, 700, 600, 21, 500, 400, 300, 200, 100]
+    original = nums[:]
+    actual = heap_queue_largest(nums, 5)
+    assert nums == original
+    assert actual is not nums
+    assert actual == [1000, 900, 800, 700, 600]
+
+def test_plus_070():
+    nums = [1000, 900, 800, 700, 600, 21, 500, 400, 300, 199, 800, 100]
+    original = nums[:]
+    actual = heap_queue_largest(nums, 9)
+    assert nums == original
+    assert actual is not nums
+    assert actual == [1000, 900, 800, 800, 700, 600, 500, 400, 300]
+
+def test_plus_071():
+    nums = [8, 7, 6, 5, 5, 4, 2, 0]
+    original = nums[:]
+    actual = heap_queue_largest(nums, 2)
+    assert nums == original
+    assert actual is not nums
+    assert actual == [8, 7]
+
+def test_plus_072():
+    nums = [100, 200, 300, 400, 500, 599, 700, 800, 900, 1000]
+    original = nums[:]
+    actual = heap_queue_largest(nums, 1)
+    assert nums == original
+    assert actual is not nums
+    assert actual == [1000]
+
+def test_plus_073():
+    nums = [1, 3, 5, 7, 21, 11, 13, 15, 17, 19, 21, 23, 25, 21]
+    original = nums[:]
+    actual = heap_queue_largest(nums, 7)
+    assert nums == original
+    assert actual is not nums
+    assert actual == [25, 23, 21, 21, 21, 19, 17]
+
+def test_plus_074():
+    nums = [1000, 8, 7, 6, 5, 4, 3, 2, 1, 6, 5]
+    original = nums[:]
+    actual = heap_queue_largest(nums, 9)
+    assert nums == original
+    assert actual is not nums
+    assert actual == [1000, 8, 7, 6, 6, 5, 5, 4, 3]
+
+def test_plus_075():
+    nums = [101, 100, 200, 300, 3, 400, 500, 600, 700, 800, 900, 1000]
+    original = nums[:]
+    actual = heap_queue_largest(nums, 5)
+    assert nums == original
+    assert actual is not nums
+    assert actual == [1000, 900, 800, 700, 600]
+
+def test_plus_076():
+    nums = [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 40, 24, 25]
+    original = nums[:]
+    actual = heap_queue_largest(nums, 7)
+    assert nums == original
+    assert actual is not nums
+    assert actual == [40, 25, 24, 23, 21, 19, 17]

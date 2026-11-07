@@ -1,0 +1,5 @@
+from implementation import is_nonnegative
+import pytest
+@pytest.mark.parametrize("x", [-4, -3, -2, -1, 0, 0, 1, 2, 3, 4])
+def test_boundary(x):
+    assert is_nonnegative(x) == (x >= 0)

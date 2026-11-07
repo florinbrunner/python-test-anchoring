@@ -212,7 +212,7 @@
   },
   {
     "id": "T009",
-    "title": "Freeze all-feedback secondary design and prompt contracts",
+    "title": "Freeze all-feedback methods and prompt preparation contracts",
     "lane": "inference",
     "human_owner": "Christopher",
     "priority": "P0",
@@ -228,8 +228,10 @@
     ],
     "acceptance": [
       "Preserve primary A-D; 12-task balanced secondary panel: one/two alternative buggy implementations x relevant/unrelated/neutral contexts",
-      "Match actual tokenizer counts and block structure, counterbalance variant order; no reference/witness leakage",
-      "Freeze donor assignment, task selection and contrasts before outputs; report feasibility if 8192 context exceeded",
+      "Version prompt templates and preparation rules for actual tokenizer length and block matching, order counterbalancing and strict generation-only fields; reject reference/witness leakage",
+      "Freeze deterministic task selection, replacement and donor assignment methods and secondary contrasts before outputs; T012 fixes the actual materials and assignments",
+      "Implement preparation checks for exact rendered token counts and 8192 total context with 4096 output tokens; no silent truncation, budget reduction or fixture-based claims of actual tokenizer feasibility",
+      "Keep method/template readiness distinct from T013's actual panel, tokenizer and environment freeze; preserve all 7 conditions, 252 cells, 72 exact A/B reuses and 180 additional generations",
       "Full all-feedback scope includes multiple buggy context; no silent demotion"
     ],
     "gate": null,
@@ -306,7 +308,7 @@
     ],
     "acceptance": [
       "100 held-out task specs/references/designated bugs, 20 dev disjoint, two human approvals each",
-      "12 panel tasks 3/category, B2 independent validated defect, controls and replacements fixed before generation",
+      "Freeze the actual 12 panel tasks, 3/category, with independently validated B2 defects, unrelated/neutral donor materials and assignments, counterbalanced variant order and replacements before outputs under T009's methods",
       "Only approved generation fields leave evaluator bundle; agent accounts are not substitutes for two humans"
     ],
     "gate": null,
@@ -328,7 +330,8 @@
       "T009",
       "T010",
       "T012",
-      "T017"
+      "T017",
+      "T027"
     ],
     "allowed_paths": [
       "config/research.json",
@@ -343,6 +346,7 @@
     ],
     "acceptance": [
       "Lead approves frozen protocol and precise revisions/software/hardware/request shards; preserve required two-human data validation",
+      "Bind T012's actual panel and assignments, T009's versioned prompt contract and T027's reviewed integration to actual tokenizer revisions/files, chat template, fully rendered token counts, matching residuals and environment hashes; verify every prompt fits 8192 total context with 4096 output tokens before generation",
       "Record any observed development/evaluation data before changes; hash all artifacts",
       "Resolve over-limit collection, nondeterminism, attribution rules and inclusive budget before eval",
       "Enable evaluation only by reviewed config change; unchanged primary or explicit dated deviation"
@@ -654,5 +658,124 @@
     "gate": null,
     "milestone": "M1",
     "issue": 42
+  },
+  {
+    "id": "T025",
+    "title": "Validate the first curation candidate in verified isolation",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T002"
+    ],
+    "allowed_paths": [
+      "config/sandbox/implementation-registry.json",
+      "config/sandbox/reusable-image.json",
+      "config/sandbox/curation-mbpp4-*.py.txt",
+      "scripts/curation/**",
+      "tests/curation/**",
+      "records/curation/validation-mbpp4/**",
+      "docs/operations/curation-validation.md"
+    ],
+    "resources": [
+      "curation-validation"
+    ],
+    "acceptance": [
+      "Pin and verify the exact candidate commit and material SHA-256 from PR #65 as recorded in Issue #71, with asset/version and source indices; reject identity mismatches before validation",
+      "Preserve all 109 inputs (3 base and 106 plus) in source order; compare the reference and designated bug with an independent written-spec oracle and verify the supplied witness",
+      "Use one fixed curation-validation driver, at most 10 cases per bounded request and serial containers; lead reviews the concrete pinned image rebuild and command plan before local isolated execution",
+      "Reuse existing verified isolation, profile, probe, report and cleanup enforcement; no host execution or fallback, generic backend, authority bypass or new approval framework",
+      "Retain immutable partial and raw receipts, exact commands, image/source identities and all failures; no automatic retries or outcome-based filtering",
+      "Use inert regression tests; label execution evidence curation validation, not a model pilot, held-out result, research finding or human approval; T001 retains its owner and two actual human reviews",
+      "No GPU launch, model download, shared-infrastructure change or changed research eligibility; restrict reusable-image.json edits to pinning the reviewed rebuilt image; make check and make audit pass"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 71
+  },
+  {
+    "id": "T026",
+    "title": "Make registry tests support reviewed candidate additions",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T002"
+    ],
+    "allowed_paths": [
+      "tests/execution/test_request_backend.py",
+      "tests/execution/test_restricted_report.py"
+    ],
+    "resources": [
+      "registry-tests"
+    ],
+    "acceptance": [
+      "Remove assumptions that the live registry contains exactly two entries while preserving checks for the original toy bytes and public interfaces",
+      "Preserve finite explicit registry validation, unknown-entry rejection and strict duplicate, schema and size parsing checks",
+      "Add a meaningful inert regression for an explicit additional registry entry; registration does not grant execution approval and stored candidate Python never executes",
+      "Keep engineering authorization independently pinned to the original byte pairs; no runtime, registry data, gate, approval or research changes",
+      "Change only the two assigned test files without widening active T025 scope or ADMIN permissions; make check and make audit pass and obtain independent review before integration"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 74
+  },
+  {
+    "id": "T027",
+    "title": "Support frozen secondary manifests without changing primary inference",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P1",
+    "depends_on": [
+      "T003",
+      "T009"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/**",
+      "tests/inference/**",
+      "docs/operations/inference.md"
+    ],
+    "resources": [
+      "inference-contract"
+    ],
+    "acceptance": [
+      "Consume T009's versioned secondary preparation contract through the existing authorization path; require reviewed secondary authorization and actual frozen manifest evidence before generation, preserving the primary A-D validator and rejecting secondary conditions on that path",
+      "Retain strict generation-only fields, independent human validation and generation gates; no references, witnesses, hidden tests or execution feedback reach tokenization or generation",
+      "Preserve all 7 secondary conditions and the 12-task, 3-seed panel: 252 cells, 72 exact A/B reuses and 180 explicit additional calls; verify reuse by exact prompt/model/settings/seed identity and count each reused cell once",
+      "Retain the approved model and sampling settings, exact rendered token evidence, 8192 total context and 4096 output tokens; no silent truncation, altered budgets or weakened primary validation",
+      "Preserve immutable raw outputs and failed attempts, fixed request IDs/shards/seeds, interrupted-attempt handling and no outcome-based regeneration",
+      "Use meaningful inert integration tests; no GPU/model download, paid API, new service or generation launch, and no changes to research configuration, authorization gates or human-review requirements"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 78
+  },
+  {
+    "id": "T028",
+    "title": "Reconcile authenticated PACE inventory and remaining pilot gates",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P0",
+    "depends_on": [
+      "T004"
+    ],
+    "allowed_paths": [
+      "docs/operations/compute-preflight.md",
+      "records/compute/**"
+    ],
+    "resources": [
+      "compute-preflight"
+    ],
+    "acceptance": [
+      "Preserve the authenticated November 7 08:52 UTC metadata report and reviewed helper with exact source hashes, provenance and observation time; retain the earlier T004 no-go unchanged as historical evidence",
+      "Update the canonical preflight with actual coc/coc-ice access, partition policy, user quota, course-path and pinned-cache observations; distinguish node RAM from GPU VRAM, filesystem capacity from user quota and readable links from verified checkpoint contents",
+      "Record owner-reported existing Llama license acceptance for Florin without claiming new acceptance, other teammate entitlement, model load, human scientific validation or positive launch authority",
+      "Keep the pilot no-go until exact suitable GPU resources, course namespace/environment, model/tokenizer integrity and compatibility, two-human data approval and reviewed run manifest are established; retain the already approved inclusive one-GPU-hour cap",
+      "Provide concrete next owners/actions and retention disposition for temporary evidence; make check and make audit pass; no extra tests for this observational documentation change",
+      "No remote commands, provisioning, model load/download, installs, jobs, cache/shared-host changes, research config or authorization-gate changes; completion records metadata progress only"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 83
   }
 ]
