@@ -14494,6 +14494,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794028872,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+          "base": "main",
+          "epoch": 1,
+          "head": "c6cd22f3819b5ab1b9b381dfd1ca33b22bb8ecb0",
+          "merge_commit": "7698bfe17f02211672c6f0be1c102c26e3ee2f04",
+          "merged": true,
+          "pr": 49,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T002"
+        },
+        "op": "799718e7-acef-4bd8-86d4-6479f72dea21",
+        "pr": 49,
+        "task": "T002"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794012105,
+          "progress": "Implemented exact-byte preparation and outcome contract; live Docker inspection found Desktop 4.38.0 and vulnerable runc 1.1.12, so execution remains fail-closed while adding preflight/tests",
+          "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+          "started_at": 1794008303
+        },
+        "op": "799718e7-acef-4bd8-86d4-6479f72dea21",
+        "state": "done",
+        "submission": {
+          "head": "c6cd22f3819b5ab1b9b381dfd1ca33b22bb8ecb0",
+          "pr": 49,
+          "submitted_at": 1794028667
+        },
+        "task": "T002"
+      }
     }
   ],
   "intake": {
@@ -18030,6 +18072,28 @@
         "task": "_review"
       }
     },
+    "799718e7-acef-4bd8-86d4-6479f72dea21": {
+      "fingerprint": "b31927a257cddb5693e216f0d7a710584201016d4dcffa892588b99139db6028",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794012105,
+          "progress": "Implemented exact-byte preparation and outcome contract; live Docker inspection found Desktop 4.38.0 and vulnerable runc 1.1.12, so execution remains fail-closed while adding preflight/tests",
+          "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+          "started_at": 1794008303
+        },
+        "op": "799718e7-acef-4bd8-86d4-6479f72dea21",
+        "state": "done",
+        "submission": {
+          "head": "c6cd22f3819b5ab1b9b381dfd1ca33b22bb8ecb0",
+          "pr": 49,
+          "submitted_at": 1794028667
+        },
+        "task": "T002"
+      }
+    },
     "7ae1a1e0-91cf-4f88-bff6-a7bfb748fb03": {
       "fingerprint": "830777903287171c1ab7647aa0af64b3fc497622e0317a295767151a21a56aaf",
       "result": {
@@ -20898,12 +20962,13 @@
         "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
         "started_at": 1794008303
       },
+      "merge_commit": "7698bfe17f02211672c6f0be1c102c26e3ee2f04",
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "execution-contract"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "c6cd22f3819b5ab1b9b381dfd1ca33b22bb8ecb0",
         "pr": 49,
