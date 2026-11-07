@@ -29317,6 +29317,74 @@
         "op": "e4f46cf5-21b3-430c-b292-ddeda8b6fe7c",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794088192,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 34,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "428d5c6b1bc93db7714e9158e04bf5e90ee5e67f995c43bf1bc4334db985eab4",
+              "id": "issue:34",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/34"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ea33c8ec939482b2da88db155d19768a0379eed890387aa8d8eecba5b7c422fd",
+              "id": 6713434617,
+              "updated_at": "2026-11-07T21:46:50Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/34#issuecomment-6713434617"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/34",
+          "version": "4ba9861ef19f1217b7f2df1bc479d599d8ce0442f9688fad8fc4fff6ea71250e"
+        },
+        "issue": 34,
+        "note": "Reconciled authorized maintenance intent in comment 6713434617. Existing ADMIN scope permits exact scanner/test/standards paths. Worker session d0a06123-f233-4729-aae0-a2769970545c owns isolated admin/florinbrunner/34-candidate-review-digest implementation; root owns independent exact-head review, required checks and serial integration. Only recomputed candidate digest in actual review fields may be exempted; human provenance/run gates remain separate.",
+        "op": "aa0e3070-b5cb-459c-b10c-940dd2f564d0",
+        "session": "8753158e-3985-4ed9-9080-d3d6ce031339",
+        "task": "_intake",
+        "version": "4ba9861ef19f1217b7f2df1bc479d599d8ce0442f9688fad8fc4fff6ea71250e"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794088192,
+            "disposition": "handled",
+            "issue": 34,
+            "note": "Reconciled authorized maintenance intent in comment 6713434617. Existing ADMIN scope permits exact scanner/test/standards paths. Worker session d0a06123-f233-4729-aae0-a2769970545c owns isolated admin/florinbrunner/34-candidate-review-digest implementation; root owns independent exact-head review, required checks and serial integration. Only recomputed candidate digest in actual review fields may be exempted; human provenance/run gates remain separate.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "428d5c6b1bc93db7714e9158e04bf5e90ee5e67f995c43bf1bc4334db985eab4",
+                "id": "issue:34",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/34"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ea33c8ec939482b2da88db155d19768a0379eed890387aa8d8eecba5b7c422fd",
+                "id": 6713434617,
+                "updated_at": "2026-11-07T21:46:50Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/34#issuecomment-6713434617"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/34",
+            "version": "4ba9861ef19f1217b7f2df1bc479d599d8ce0442f9688fad8fc4fff6ea71250e"
+          }
+        },
+        "op": "aa0e3070-b5cb-459c-b10c-940dd2f564d0",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -29999,28 +30067,30 @@
     },
     "34": {
       "epoch": 1,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794089058,
-        "session": "8753158e-3985-4ed9-9080-d3d6ce031339",
-        "version": "4ba9861ef19f1217b7f2df1bc479d599d8ce0442f9688fad8fc4fff6ea71250e"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794003869,
-        "disposition": "baseline",
+        "at": 1794088192,
+        "disposition": "handled",
         "issue": 34,
-        "note": "Existing setup issue; future comments remain pending",
+        "note": "Reconciled authorized maintenance intent in comment 6713434617. Existing ADMIN scope permits exact scanner/test/standards paths. Worker session d0a06123-f233-4729-aae0-a2769970545c owns isolated admin/florinbrunner/34-candidate-review-digest implementation; root owns independent exact-head review, required checks and serial integration. Only recomputed candidate digest in actual review fields may be exempted; human provenance/run gates remain separate.",
         "sources": [
           {
             "author": "florinbrunner",
             "hash": "428d5c6b1bc93db7714e9158e04bf5e90ee5e67f995c43bf1bc4334db985eab4",
             "id": "issue:34",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/34"
+          },
+          {
+            "author": "florinbrunner",
+            "hash": "ea33c8ec939482b2da88db155d19768a0379eed890387aa8d8eecba5b7c422fd",
+            "id": 6713434617,
+            "updated_at": "2026-11-07T21:46:50Z",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/34#issuecomment-6713434617"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/34",
-        "version": "ca62c9ed66c2290d302090997a5c15fec8767ece24ad4462924892d9b01b0de5"
+        "version": "4ba9861ef19f1217b7f2df1bc479d599d8ce0442f9688fad8fc4fff6ea71250e"
       }
     },
     "37": {
@@ -37275,6 +37345,42 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "aa0e3070-b5cb-459c-b10c-940dd2f564d0": {
+      "fingerprint": "a7006c544f8548551a659fa0fab105fd7311bac31df5069c07574e8b6ae2e72b",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794088192,
+            "disposition": "handled",
+            "issue": 34,
+            "note": "Reconciled authorized maintenance intent in comment 6713434617. Existing ADMIN scope permits exact scanner/test/standards paths. Worker session d0a06123-f233-4729-aae0-a2769970545c owns isolated admin/florinbrunner/34-candidate-review-digest implementation; root owns independent exact-head review, required checks and serial integration. Only recomputed candidate digest in actual review fields may be exempted; human provenance/run gates remain separate.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "428d5c6b1bc93db7714e9158e04bf5e90ee5e67f995c43bf1bc4334db985eab4",
+                "id": "issue:34",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/34"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ea33c8ec939482b2da88db155d19768a0379eed890387aa8d8eecba5b7c422fd",
+                "id": 6713434617,
+                "updated_at": "2026-11-07T21:46:50Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/34#issuecomment-6713434617"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/34",
+            "version": "4ba9861ef19f1217b7f2df1bc479d599d8ce0442f9688fad8fc4fff6ea71250e"
+          }
+        },
+        "op": "aa0e3070-b5cb-459c-b10c-940dd2f564d0",
+        "task": "_intake"
       }
     },
     "aa5b7f0d-d4dc-4bae-b2b5-0c4debe6a412": {
