@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "public": {
+    "task_id": "Mbpp/4",
+    "split": "development",
+    "specification": "Return the n largest integers from nums as a new list in descending order. Preserve multiplicities: repeated values count separately. Do not mutate nums.",
+    "entry_point": "heap_queue_largest",
+    "signature": "heap_queue_largest(nums: list, n: int) -> list",
+    "imports": [
+      "from target import heap_queue_largest"
+    ],
+    "domain": {
+      "id": "integer_list_top_n_v1",
+      "description": "nums is a finite Python list of integers (excluding bool); n is an integer (excluding bool) with 0 < n < len(nums). Negative integers and repeated values are permitted."
+    },
+    "output": "A Python list of exactly n integers, in descending order, retaining duplicates."
+  },
+  "evaluator": {
+    "reference": "\nimport heapq as hq\ndef heap_queue_largest(nums: list,n: int) -> list:\n  largest_nums = hq.nlargest(n, nums)\n  return largest_nums\n",
+    "designated_bug": {
+      "id": "Mbpp/4-collection-dedup-v1",
+      "category": "collection",
+      "source": "import heapq as hq\n\ndef heap_queue_largest(nums: list, n: int) -> list:\n    return hq.nlargest(n, set(nums))\n",
+      "faulty_rule": "Deduplicates nums before selecting n largest values; multiplicities required by the specification are lost."
+    },
+    "witness": {
+      "args": [
+        [
+          5,
+          5,
+          1
+        ],
+        2
+      ],
+      "expected": [
+        5,
+        5
+      ],
+      "buggy_expected": [
+        5,
+        1
+      ],
+      "independent_reason": "The two largest positions in [5,5,1] both contain 5. A set retains only one 5, so selecting two distinct values instead returns [5,1]. Derived independently from the multiplicity contract, without executing either stored implementation."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "Apache-2.0; retained MBPPPlus-LICENSE.txt from the pinned upstream release commit. Upstream authors retain their rights.",
+      "changes": "Task Mbpp/4 only; original source record retained as parsed JSON. Written contract clarifies ordering, multiplicity and non-mutation; excludes bool accepted incidentally by isinstance(int). New designated set-dedup defect and independent witness authored with Codex assistance; no model outputs used."
+    },
+    "rejected_ambiguities": [
+      "Mbpp/2 inspected first: set intersection converted to tuple leaves output order unspecified; not selected for this deterministic development contract.",
+      "Mbpp/3 prompt/reference inspected while choosing a simple candidate; Mbpp/4 offers a direct ordered collection contract.",
+      "Mbpp/4: n <= 0 and n >= len(nums) rejected as outside upstream contract, even if heapq defines behavior.",
+      "Mbpp/4: bool inputs rejected explicitly despite Python bool being an int subtype. Unordered outputs, duplicate removal and in-place mutation are not permitted interpretations."
+    ],
+    "exposure": [
+      "2026-11-06: Codex inspected full Mbpp/2 record and prompt/reference/base tests for Mbpp/3 and Mbpp/4; all three IDs are development-exposed and must be excluded from any held-out pool.",
+      "2026-11-06: Mbpp/4 full upstream record retained for human review; upstream inputs are evaluator-only. No other task records or model outputs inspected. Decompressed release traversed mechanically to locate these IDs; no other records retained or displayed.",
+      "No execution of upstream, designated-bug or generated research Python; syntax compilation only. Two human specification/reference/witness approvals remain pending."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/2",
+      "Mbpp/3",
+      "Mbpp/4"
+    ]
+  },
+  "reviews": []
+}

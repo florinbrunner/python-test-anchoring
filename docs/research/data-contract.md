@@ -1,0 +1,122 @@
+# Development task and data boundary
+
+T001 prepares one MBPP+ development candidate, `Mbpp/4`, from EvalPlus MBPP+
+v0.2.0. This is a curation packet and engineering contract, not a research result.
+**Two distinct human reviews remain pending.** Do not use it for generation or
+research execution until their actual evidence has been recorded and reviewed.
+
+## Record and usage
+
+The version 1 record is
+[mbpp-4-development.json](../../records/curation/mbpp-4-development.json).
+[contracts.py](../../src/test_anchoring/data/contracts.py) loads and validates it
+without importing or executing its stored Python. Development requires Python 3.12;
+the contract uses the standard library only.
+
+```python
+from src.test_anchoring.data import load_task, validate_disjoint
+
+task = load_task("records/curation/mbpp-4-development.json")
+print(task.material_sha256)
+preview = task.generation_bundle("A", preparation=True)
+validate_disjoint([task], [])
+# task.generation_bundle("A") raises until two content-bound human reviews exist.
+```
+
+`preparation=True` exists only for boundary inspection and adapter development.
+It is not a run authorization. Future generation entry points must use the default
+approval gate and the separately approved run manifest. A valid data record alone
+does not grant compute, sandbox, protocol or license permissions.
+
+The public contract contains only task ID, split, written specification, entry
+point, signature, import instructions, domain and output requirements. A/C share
+identical task fields. B/D add only the designated buggy listing; critical
+instructions belong to the separate prompt contract. The listing has no comments
+or docstrings. Unknown public fields fail validation. Evaluator data, provenance,
+review labels, witness inputs and outputs, upstream assertions, reference source
+and exposure history never enter a generation bundle. Bundles are deep copies.
+No raw upstream prompt is passed through: it contains an assertion example.
+
+The evaluator bundle retains the reference, designated defect and explanation,
+independent witness, provenance, rejected ambiguities, exposure IDs and reviews.
+The loader checks syntax by parsing/compilation only; **compilation is not execution,
+reference correctness, a sandbox proof or a human scientific validation**. This
+first contract implements just the named `integer_list_top_n_v1` domain predicate;
+additional task families need explicit predicates and corresponding tests.
+
+## Candidate and independent witness
+
+The function is `heap_queue_largest(nums: list, n: int) -> list`, imported from
+`target`. Inputs are finite lists of exact Python integers and an exact integer
+`n` satisfying `0 < n < len(nums)`. Boolean values are explicitly excluded.
+Negative values and duplicates are permitted. Return a new list of the `n` largest
+values in descending order, preserving multiplicity and leaving `nums` unchanged.
+
+The original reference uses `heapq.nlargest`. The new collection defect applies
+`set(nums)` before selection. Independently of running either implementation,
+`nums=[5,5,1], n=2` requires `[5,5]`: the two greatest positions both contain 5.
+The deduplicated collection is `{1,5}`, whose two greatest values are `[5,1]`.
+The witness is in-domain and attributes the difference to duplicate removal.
+This is evaluator-only reasoning; it must not accompany a generation request.
+
+All 3 upstream base inputs and 106 plus inputs satisfy the curated predicate.
+Tests verify that fact without executing upstream assertions or implementation
+source. Reference agreement with retained upstream tests, defect behavior and
+non-mutation remain checks for the verified sandbox and human review; none are
+reported as executed here. Generated suites must always use the T002 isolated
+collection/execution path, with no host fallback.
+
+## Selection, exposure and provenance
+
+The source record is retained in
+[mbpp-4-upstream.json](../../records/curation/mbpp-4-upstream.json). It was extracted
+from the official [v0.2.0 asset](https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz),
+whose SHA256 is stored in the task record. The release tag resolves to commit
+`64fc4195b858a17cdfdb3324f0baf37939144e14`. The original bytes were decompressed
+and traversed mechanically; only selected development records were inspected.
+The retained JSON preserves the selected source fields and values, not original
+serialization bytes. The bulk dataset was not retained.
+
+The release repository's [Apache-2.0 license](https://github.com/evalplus/mbppplus_release/blob/64fc4195b858a17cdfdb3324f0baf37939144e14/LICENSE)
+is retained as [MBPPPlus-LICENSE.txt](../../records/curation/MBPPPlus-LICENSE.txt).
+Credit the MBPP authors Austin et al. and EvalPlus authors Liu et al.; the original
+reference and test inputs belong to their respective authors. This private project
+adds contract clarifications, an injected defect, witness, boundary code and tests
+with Codex assistance. The broader license/literature audit belongs to T008.
+
+No selection depended on model outputs. `Mbpp/2` was inspected first and rejected
+because the set-to-tuple reference leaves output order unspecified. `Mbpp/3` was
+also inspected while comparing simple candidates. `Mbpp/4` supplies a clear ordered
+collection contract. These three task IDs are development-exposed permanently;
+T011/T012 must exclude all three from evaluation, including rejected candidates.
+`validate_disjoint` rejects duplicate identities, split mismatch and evaluation
+IDs listed in development exposure records. It checks supplied records; later
+curation must carry forward the complete exposure register, not omit rejected IDs.
+This selection is one preparation candidate, not a frozen 20/100 sampling policy.
+
+## Human review and revision procedure
+
+1. Two different team members independently read the public specification and
+   domain before using the defect explanation. Compare them with the retained
+   upstream contract; consider duplicates, negatives, Boolean exclusion, `n`
+   boundaries, descending order and input mutation. Reject unresolved ambiguity.
+2. Each human independently checks the reference using retained base/plus tests
+   through verified isolation, then verifies the compile-valid injected defect and
+   an in-domain witness. Preserve actual execution evidence or record the blocker.
+   An agent may prepare evidence but cannot impersonate either human.
+3. Each human posts their own explicit specification/reference and witness verdict
+   on Issue #1, identifying the material digest and evidence. If unavailable, leave
+   the record pending. Do not infer approval from an agent comment or task claim.
+4. After verifying the linked human evidence, add one review per person with their
+   registered handle, `material_sha256`, `specification: true`, `witness: true` and
+   project `evidence_url`. These are attestations, not cryptographic identity proof;
+   the lead checks authorship/content of the linked evidence. Synthetic review
+   fixtures in unit tests are never copied into the real record.
+5. The digest covers version, public and evaluator records using sorted compact
+   UTF-8 JSON, excluding only reviews. Any material change invalidates existing
+   reviews and requires re-review. A rejected candidate stays in exposure history.
+   Queue completion still belongs to the lead; an engineering PR alone does not
+   satisfy the two-human acceptance criterion or authorize a research run.
+
+No human review, model run, reference execution or coursework submission is claimed
+by this packet. The pending human gate must remain visible in its PR and Issue.
