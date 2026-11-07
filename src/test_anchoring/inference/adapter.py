@@ -132,6 +132,14 @@ class BackendOutput:
     stop_reason: str | int | None
 
 
+class BackendContractError(ValueError):
+    """A backend returned data that must survive a failed contract check."""
+
+    def __init__(self, message: str, returned: dict[str, Any]) -> None:
+        super().__init__(message)
+        self.returned = returned
+
+
 class Backend(Protocol):
     def generate(self, request: GenerationInput) -> BackendOutput: ...
 
@@ -290,9 +298,15 @@ def run_shard(
                     status = "completed"
                 except Exception as exc:
                     if not (directory / "backend-output.json").exists():
+                        failure_output: dict[str, Any] = {
+                            "error_type": type(exc).__name__,
+                            "message": str(exc),
+                        }
+                        if isinstance(exc, BackendContractError):
+                            failure_output["returned"] = exc.returned
                         write_once(
                             directory / "backend-output.json",
-                            canonical({"error_type": type(exc).__name__, "message": str(exc)}),
+                            canonical(failure_output),
                         )
                     write_once(
                         directory / "failure.json",

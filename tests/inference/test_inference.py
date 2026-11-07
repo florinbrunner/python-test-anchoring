@@ -327,6 +327,72 @@ class AdapterTests(unittest.TestCase):
 
 
 class VllmTests(unittest.TestCase):
+    def test_returned_outputs_survive_contract_failures_without_resampling(self):
+        for failure in ("prompt_ids", "multiple_outputs", "multiple_results"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                tokenizer = ChatTokenizer(FakeTokenizer(), sha_text(FakeTokenizer.chat_template))
+                manifest = make_manifest(**(fixtures() | {"tokenizer": tokenizer}))
+                activate_fixture(root, manifest)
+                calls: list[Any] = []
+                outputs = [
+                    SimpleNamespace(
+                        text="retained-output-sentinel",
+                        token_ids=[7],
+                        finish_reason="length",
+                        stop_reason=None,
+                    )
+                ]
+                if failure == "multiple_outputs":
+                    outputs.append(
+                        SimpleNamespace(
+                            text="second-output-sentinel",
+                            token_ids=[8],
+                            finish_reason="stop",
+                            stop_reason=9,
+                        )
+                    )
+                result = SimpleNamespace(
+                    prompt_token_ids=[999]
+                    if failure == "prompt_ids"
+                    else manifest["requests"][0]["prompt_token_ids"],
+                    outputs=outputs,
+                )
+                returned = [result, deepcopy(result)] if failure == "multiple_results" else [result]
+
+                def generate(*args, _calls=calls, _returned=returned, **kwargs):
+                    _calls.append((args, kwargs))
+                    return _returned
+
+                backend = VllmBackend(SimpleNamespace(generate=generate), tokenizer, lambda **kw: kw)
+
+                def factory(_: dict[str, Any], value: VllmBackend = backend) -> VllmBackend:
+                    return value
+
+                receipts = run_shard(root, purpose="pilot", shard=0, backend_factory=factory)
+                self.assertEqual(receipts[0]["status"], "infrastructure_error")
+                directory = root / "records/pilot/generations" / manifest_digest(manifest) / "00000000"
+                raw = json.loads((directory / "backend-output.json").read_text())
+                expected = [
+                    {
+                        "prompt_token_ids": item.prompt_token_ids,
+                        "outputs": [vars(output) for output in item.outputs],
+                    }
+                    for item in returned
+                ]
+                self.assertEqual(raw["returned"], {"results": expected})
+                self.assertFalse((directory / "suite.py").exists())
+                self.assertEqual(
+                    run_shard(
+                        root,
+                        purpose="pilot",
+                        shard=0,
+                        backend_factory=lambda _: self.fail("replay constructed backend"),
+                    ),
+                    receipts,
+                )
+                self.assertEqual(len(calls), 1)
+
     def test_tokenizer_and_sampling_contract_without_loading_runtime(self):
         tokenizer = ChatTokenizer(FakeTokenizer(), sha_text(FakeTokenizer.chat_template))
         manifest = make_manifest(**(fixtures() | {"tokenizer": tokenizer}))

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from .adapter import BackendOutput, GenerationInput
+from .adapter import BackendContractError, BackendOutput, GenerationInput
 from .manifest import sha_text
 
 
@@ -56,9 +56,28 @@ class VllmBackend:
             sampling_params=params,
             use_tqdm=False,
         )
+        # Capture every returned output before checking cardinality or identity.
+        # A runtime contract failure must not discard text already generated.
+        returned = {
+            "results": [
+                {
+                    "prompt_token_ids": list(result.prompt_token_ids),
+                    "outputs": [
+                        {
+                            "text": output.text,
+                            "token_ids": list(output.token_ids),
+                            "finish_reason": output.finish_reason,
+                            "stop_reason": output.stop_reason,
+                        }
+                        for output in result.outputs
+                    ],
+                }
+                for result in results
+            ]
+        }
         if len(results) != 1 or len(results[0].outputs) != 1:
-            raise ValueError("backend must return exactly one output for one request")
+            raise BackendContractError("backend must return exactly one output for one request", returned)
         if tuple(results[0].prompt_token_ids) != request.prompt_token_ids:
-            raise ValueError("backend changed prompt token IDs")
+            raise BackendContractError("backend changed prompt token IDs", returned)
         output = results[0].outputs[0]
         return BackendOutput(output.text, tuple(output.token_ids), output.finish_reason, output.stop_reason)
