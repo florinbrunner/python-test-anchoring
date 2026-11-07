@@ -19852,6 +19852,31 @@
         "task": "_catalog",
         "task_count": 27
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794037408,
+      "command": {
+        "action": "claim",
+        "op": "4fa61b06-0463-4e35-9536-5953128bd267",
+        "session": "ac110a11-222d-4bcd-99d9-08a928c8335f",
+        "task": "T009"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794041008,
+          "progress": "claimed",
+          "session": "ac110a11-222d-4bcd-99d9-08a928c8335f",
+          "started_at": 1794037408
+        },
+        "op": "4fa61b06-0463-4e35-9536-5953128bd267",
+        "state": "leased",
+        "submission": null,
+        "task": "T009"
+      }
     }
   ],
   "intake": {
@@ -23234,6 +23259,24 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "4fa61b06-0463-4e35-9536-5953128bd267": {
+      "fingerprint": "18b0e9e65b5e721e413f0fc0cee6dbeacf84b6e5a1b06562356ad00c93d7b291",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794041008,
+          "progress": "claimed",
+          "session": "ac110a11-222d-4bcd-99d9-08a928c8335f",
+          "started_at": 1794037408
+        },
+        "op": "4fa61b06-0463-4e35-9536-5953128bd267",
+        "state": "leased",
+        "submission": null,
+        "task": "T009"
       }
     },
     "50256aa8-c9ca-4c86-9854-0eaca153af7e": {
@@ -28398,19 +28441,25 @@
         "tests/prompts/**"
       ],
       "depends_on": [],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T009",
       "issue": 9,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794041008,
+        "progress": "claimed",
+        "session": "ac110a11-222d-4bcd-99d9-08a928c8335f",
+        "started_at": 1794037408
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "prompt-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Freeze all-feedback methods and prompt preparation contracts"
     },
