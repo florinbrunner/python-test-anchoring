@@ -15,9 +15,11 @@ import re
 import selectors
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 import uuid
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -104,10 +106,16 @@ class Capture:
     input_written: int = 0
     input_complete: bool = True
     input_error: str | None = None
+    client_reaped: bool = True
 
 
 def capture(
-    arguments: list[str], *, env: dict[str, str], seconds: float = 10, input_data: bytes | None = None
+    arguments: list[str],
+    *,
+    env: dict[str, str],
+    seconds: float = 10,
+    input_data: bytes | None = None,
+    stop_before_reap: Callable[[], None] | None = None,
 ) -> Capture:
     """Concurrently send bounded inert bytes and capture at most 64 KiB.
 
@@ -128,91 +136,105 @@ def capture(
     written = 0
     input_error: str | None = None
     timed_out = overflow = False
-    with subprocess.Popen(
+    process = subprocess.Popen(
         arguments,
         stdin=subprocess.PIPE if input_data is not None else subprocess.DEVNULL,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         env=env,
         bufsize=0,
-    ) as process:
-        assert process.stdout is not None
-        try:
-            with selectors.DefaultSelector() as selector:
-                os.set_blocking(process.stdout.fileno(), False)
-                selector.register(process.stdout, selectors.EVENT_READ)
-                if process.stdin is not None:
-                    if requested:
-                        os.set_blocking(process.stdin.fileno(), False)
-                        selector.register(process.stdin, selectors.EVENT_WRITE)
-                    else:
-                        process.stdin.close()
-                while selector.get_map():
-                    remaining = deadline - time.monotonic()
-                    if remaining <= 0:
-                        timed_out = True
-                        break
-                    for key, events in selector.select(remaining):
-                        if time.monotonic() >= deadline:
-                            timed_out = True
-                            break
-                        if events & selectors.EVENT_READ:
-                            try:
-                                chunk = os.read(key.fd, min(4096, OUTPUT_LIMIT + 1 - len(output)))
-                            except (BlockingIOError, InterruptedError):
-                                continue
-                            if not chunk:
-                                selector.unregister(key.fileobj)
-                            else:
-                                output.extend(chunk)
-                                if len(output) > OUTPUT_LIMIT:
-                                    overflow = True
-                                    break
-                        if events & selectors.EVENT_WRITE:
-                            assert input_data is not None and process.stdin is not None
-                            try:
-                                amount = os.write(key.fd, input_data[written : written + 4096])
-                            except (BlockingIOError, InterruptedError):
-                                continue
-                            except BrokenPipeError:
-                                input_error = "broken_pipe"
-                                break
-                            except OSError:
-                                input_error = "input_write_error"
-                                break
-                            if amount <= 0:
-                                input_error = "zero_byte_write"
-                                break
-                            written += amount
-                            if written == requested:
-                                selector.unregister(key.fileobj)
-                                process.stdin.close()
-                    if timed_out or overflow or input_error:
-                        break
-            if not timed_out and not overflow and input_error is None:
+    )
+    assert process.stdout is not None
+    try:
+        with selectors.DefaultSelector() as selector:
+            os.set_blocking(process.stdout.fileno(), False)
+            selector.register(process.stdout, selectors.EVENT_READ)
+            if process.stdin is not None:
+                if requested:
+                    os.set_blocking(process.stdin.fileno(), False)
+                    selector.register(process.stdin, selectors.EVENT_WRITE)
+                else:
+                    process.stdin.close()
+            while selector.get_map():
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     timed_out = True
-                else:
-                    try:
-                        process.wait(timeout=remaining)
-                    except subprocess.TimeoutExpired:
+                    break
+                for key, events in selector.select(remaining):
+                    if time.monotonic() >= deadline:
                         timed_out = True
+                        break
+                    if events & selectors.EVENT_READ:
+                        try:
+                            chunk = os.read(key.fd, min(4096, OUTPUT_LIMIT + 1 - len(output)))
+                        except (BlockingIOError, InterruptedError):
+                            continue
+                        if not chunk:
+                            selector.unregister(key.fileobj)
+                        else:
+                            output.extend(chunk)
+                            if len(output) > OUTPUT_LIMIT:
+                                overflow = True
+                                break
+                    if events & selectors.EVENT_WRITE:
+                        assert input_data is not None and process.stdin is not None
+                        try:
+                            amount = os.write(key.fd, input_data[written : written + 4096])
+                        except (BlockingIOError, InterruptedError):
+                            continue
+                        except BrokenPipeError:
+                            input_error = "broken_pipe"
+                            break
+                        except OSError:
+                            input_error = "input_write_error"
+                            break
+                        if amount <= 0:
+                            input_error = "zero_byte_write"
+                            break
+                        written += amount
+                        if written == requested:
+                            selector.unregister(key.fileobj)
+                            process.stdin.close()
+                if timed_out or overflow or input_error:
+                    break
+        if not timed_out and not overflow and input_error is None:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                timed_out = True
+            else:
+                try:
+                    process.wait(timeout=remaining)
+                except subprocess.TimeoutExpired:
+                    timed_out = True
+    finally:
+        # Stop the container before potentially slow/unreliable client reaping.
+        # Never enter Popen.__exit__, whose unconditional wait has no deadline.
+        try:
+            if stop_before_reap is not None and (timed_out or overflow or input_error or sys.exc_info()[0]):
+                stop_before_reap()
         finally:
             if process.stdin is not None:
                 process.stdin.close()
             if process.poll() is None:
                 process.kill()
-            process.wait(timeout=2)
+            client_reaped = True
+            try:
+                process.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                client_reaped = False
+            finally:
+                if process.stdout is not None:
+                    process.stdout.close()
     return Capture(
         bytes(output[:OUTPUT_LIMIT]),
-        process.returncode,
+        process.returncode if process.returncode is not None else -1,
         timed_out,
         overflow,
         requested,
         written,
         written == requested,
         input_error,
+        client_reaped,
     )
 
 

@@ -1,0 +1,308 @@
+"""Fake Docker control and inert image fixtures; no container or source execution."""
+
+import copy
+import hashlib
+import json
+import subprocess
+import tempfile
+import unittest
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import MagicMock, patch
+
+from src.test_anchoring.execution.docker_probe import CONFIG, Capture, capture
+from src.test_anchoring.execution.framing import frame_request
+from src.test_anchoring.execution.restricted_image import (
+    BASE_IMAGE,
+    SOURCE_MAP,
+    host_hashes,
+    prepare_context,
+    source_snapshot,
+    verify_manifest,
+)
+from src.test_anchoring.execution.restricted_launcher import (
+    RUNTIME_COMMAND,
+    DockerControl,
+    _run_one,
+    fixed_request,
+    restricted_create,
+    verify_restricted_created,
+)
+from src.test_anchoring.execution.restricted_report import input_receipt
+from tests.execution.test_docker_probe import COMMAND, created, probe
+from tests.execution.test_restricted_report import fixture, wire
+
+IDENTITY = "f" * 64
+IMAGE = "sha256:" + "a" * 64
+
+
+class FakeControl(DockerControl):
+    def __init__(
+        self,
+        *,
+        still_present=False,
+        bad_state=False,
+        foreign=False,
+        inactive=False,
+        lost_remove=False,
+        lost_create=False,
+    ):
+        super().__init__(["docker", "--config", "/private", "--host", "unix:///fake"], {})
+        self.events = []
+        self.inspections = 0
+        self.still_present = still_present
+        self.bad_state = bad_state
+        self.foreign = foreign
+        self.inactive = inactive
+        self.lost_remove = lost_remove
+        self.lost_create = lost_create
+        self.is_probe = False
+
+    def command(self, arguments, *, seconds=10):
+        self.events.append((arguments, seconds))
+        if arguments[0] == "create":
+            if self.lost_create:
+                raise ValueError("create response unavailable")
+            self.is_probe = arguments[-1] == COMMAND[-1]
+            return IDENTITY.encode()
+        if arguments[0] == "kill":
+            if self.inactive:
+                raise ValueError("container was no longer active")
+            return IDENTITY.encode()
+        if arguments[0] == "rm":
+            if self.lost_remove:
+                raise ValueError("response lost after actual removal")
+            return IDENTITY.encode()
+        if arguments[0] == "ps":
+            return IDENTITY.encode() if self.still_present else b""
+        raise AssertionError(arguments)
+
+    def metadata(self, arguments, *, seconds=10):
+        self.events.append((arguments, seconds))
+        self.inspections += 1
+        if self.lost_create:
+            raise ValueError("delayed create identity not yet resolved")
+        item = created()
+        item.update(Id=IDENTITY, Image=IMAGE)
+        item["Config"].update(
+            Cmd=COMMAND if self.is_probe else RUNTIME_COMMAND,
+            OpenStdin=not self.is_probe,
+            StdinOnce=not self.is_probe,
+            Tty=False,
+            AttachStdin=not self.is_probe,
+            AttachStdout=True,
+            AttachStderr=True,
+        )
+        if self.foreign:
+            item["Config"]["Labels"]["org.gatech.team18.task"] = "other-project"
+        if self.inspections > 1 and arguments[-1] == IDENTITY:
+            item["State"] = {
+                "Status": "exited",
+                "Running": self.bad_state,
+                "Pid": 0,
+                "ExitCode": 0,
+                "OOMKilled": False,
+                "Error": "",
+            }
+        return [item]
+
+
+def run_fake(control, attached, *, case="reference"):
+    if case != "probe":
+        size = len(frame_request(fixed_request(case)))
+        attached = replace(
+            attached, input_requested=size, input_written=size if attached.input_complete else 0
+        )
+
+    def attach(arguments, **kwargs):
+        control.events.append((arguments[5:], "attach"))
+        if case != "probe":
+            assert kwargs["input_data"] == frame_request(fixed_request(case))
+            assert arguments[-2] == "--interactive"
+        if attached.timed_out or attached.overflow or attached.input_error:
+            kwargs["stop_before_reap"]()
+            control.events.append((["fake-client-reap"], "reap"))
+        return attached
+
+    with (
+        patch(
+            "src.test_anchoring.execution.restricted_launcher.uuid.uuid4",
+            return_value=SimpleNamespace(hex="fixture"),
+        ),
+        patch("src.test_anchoring.execution.restricted_launcher.capture", side_effect=attach),
+    ):
+        return _run_one(
+            control,
+            IMAGE,
+            json.loads((CONFIG / "seccomp.json").read_text()),
+            CONFIG / "seccomp.json",
+            case,
+            boundary_verified=True,
+        )
+
+
+class RestrictedLauncherTests(unittest.TestCase):
+    def test_context_has_only_verified_transitive_sources_and_manifest_rejects_drift(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary)
+            hashes = prepare_context(target)
+            self.assertEqual(
+                {str(p.relative_to(target)) for p in target.rglob("*") if p.is_file()},
+                set(SOURCE_MAP.values()),
+            )
+            for source, destination in SOURCE_MAP.items():
+                self.assertEqual(
+                    hashlib.sha256((target / destination).read_bytes()).hexdigest(), hashes[source]
+                )
+            self.assertFalse(any("toy_" in p or "restricted_suite" in p for p in SOURCE_MAP))
+            with self.assertRaises(ValueError):
+                prepare_context(target)
+        manifest = {
+            "image_id": IMAGE,
+            "base_image": BASE_IMAGE,
+            "inputs_sha256": {p: hashlib.sha256(b).hexdigest() for p, b in source_snapshot().items()},
+            "host_inputs_sha256": host_hashes(),
+            "profile_sha256": hashlib.sha256((CONFIG / "seccomp.json").read_bytes()).hexdigest(),
+        }
+        image = {
+            "Id": IMAGE,
+            "Architecture": "arm64",
+            "Config": {"Labels": {"org.gatech.team18.task": "T002"}},
+        }
+        self.assertEqual(verify_manifest(manifest, image), IMAGE)
+        for key, value in (
+            ("inputs_sha256", {}),
+            ("host_inputs_sha256", {}),
+            ("profile_sha256", "wrong"),
+            ("base_image", "mutable"),
+        ):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_manifest({**manifest, key: value}, image)
+
+    def test_interactive_create_and_inspection_bind_eof_and_fixed_command(self):
+        arguments = restricted_create(
+            IMAGE, "course-t002-fixture", "fixture", CONFIG / "seccomp.json", probe=False
+        )
+        for arg in ("--interactive", "--attach=stdin", "--attach=stdout", "--attach=stderr", "--pull=never"):
+            self.assertIn(arg, arguments)
+        control = FakeControl()
+        item = control.metadata(["inspect", IDENTITY])[0]
+
+        def verify(value):
+            verify_restricted_created(
+                value,
+                image=IMAGE,
+                name="course-t002-fixture",
+                run="fixture",
+                profile=json.loads((CONFIG / "seccomp.json").read_text()),
+                probe=False,
+            )
+
+        verify(item)
+        for key in ("OpenStdin", "StdinOnce", "AttachStdin", "AttachStdout", "AttachStderr", "Tty"):
+            changed = copy.deepcopy(item)
+            changed["Config"][key] = not changed["Config"][key]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify(changed)
+        with self.assertRaises(ValueError):
+            fixed_request("/tmp/unknown.py")
+
+    def test_completed_report_requires_daemon_exit_and_confirmed_removal(self):
+        request, _, report = fixture()
+        attached = Capture(wire(request, report), 0, False, False)
+        for options in ({}, {"bad_state": True}, {"still_present": True}):
+            control = FakeControl(**options)
+            outcome = run_fake(control, attached)
+            self.assertEqual(outcome["outcome"]["status"], "infrastructure_error" if options else "passed")
+            self.assertIn((["rm", "--force", IDENTITY], 1), control.events)
+            self.assertEqual(outcome["raw_output"].encode("latin-1"), attached.output)
+
+    def test_limit_removes_before_client_reap_and_needs_exact_complete_receipt(self):
+        receipt = json.dumps(input_receipt(fixed_request("reference"))).encode() + b"\n"
+        for raw, delivered, expected in (
+            (receipt, True, "timeout"),
+            (b"", True, "infrastructure_error"),
+            (receipt, False, "infrastructure_error"),
+            (receipt[:-1], True, "infrastructure_error"),
+        ):
+            control = FakeControl()
+            outcome = run_fake(control, Capture(raw, -9, True, False, input_complete=delivered))
+            self.assertEqual(outcome["outcome"]["status"], expected)
+            removal = next(i for i, (argv, _) in enumerate(control.events) if argv[0] == "rm")
+            reap = next(i for i, (argv, _) in enumerate(control.events) if argv[0] == "fake-client-reap")
+            self.assertLess(removal, reap)
+        outcome = run_fake(FakeControl(), Capture(receipt, -1, True, False, client_reaped=False))
+        self.assertEqual(outcome["outcome"]["status"], "infrastructure_error")
+
+    def test_foreign_identity_is_never_removed_and_probe_checks_live_shape(self):
+        control = FakeControl(foreign=True)
+        outcome = run_fake(control, Capture(b"", 0, False, False))
+        self.assertFalse(outcome["cleanup_confirmed"])
+        self.assertFalse(any(argv[0] == "rm" for argv, _ in control.events))
+        outcome = run_fake(
+            FakeControl(), Capture(json.dumps(probe()).encode(), 0, False, False), case="probe"
+        )
+        self.assertTrue(outcome["boundary_verified"])
+
+    def test_unreaped_capture_stops_owner_first_without_context_wait(self):
+        events = []
+        process = MagicMock()
+        process.stdin = None
+        process.stdout.fileno.return_value = 123
+        process.poll.return_value = None
+        process.returncode = None
+
+        def wait(*, timeout):
+            events.append(("wait", timeout))
+            raise subprocess.TimeoutExpired("fixed-client", timeout)
+
+        process.wait.side_effect = wait
+        process.kill.side_effect = lambda: events.append(("kill", None))
+        selector = MagicMock()
+        selector.__enter__.return_value.get_map.return_value = {}
+        with (
+            patch("src.test_anchoring.execution.docker_probe.subprocess.Popen", return_value=process),
+            patch(
+                "src.test_anchoring.execution.docker_probe.selectors.DefaultSelector", return_value=selector
+            ),
+            patch("src.test_anchoring.execution.docker_probe.os.set_blocking"),
+        ):
+            result = capture(
+                ["fixed-client"],
+                env={},
+                seconds=0.1,
+                stop_before_reap=lambda: events.append(("remove", None)),
+            )
+        process.__enter__.assert_not_called()
+        process.__exit__.assert_not_called()
+        self.assertFalse(result.client_reaped)
+        self.assertEqual(result.returncode, -1)
+        self.assertLess(events.index(("remove", None)), events.index(("kill", None)))
+        self.assertEqual(events[-1], ("wait", 2))
+
+    def test_hung_attach_after_completion_and_missing_active_proof_stay_infrastructure(self):
+        request, _, report = fixture()
+        for control, raw in (
+            (FakeControl(), wire(request, report)),
+            (FakeControl(inactive=True), json.dumps(input_receipt(request)).encode() + b"\n"),
+        ):
+            result = run_fake(control, Capture(raw, -9, True, False))
+            self.assertEqual(result["outcome"]["status"], "infrastructure_error")
+            self.assertTrue(result["cleanup_confirmed"])
+        control = FakeControl(lost_remove=True)
+        result = run_fake(control, Capture(wire(request, report), 0, False, False))
+        self.assertTrue(result["cleanup_confirmed"])
+        self.assertTrue(result["removal_response_uncertain"])
+        self.assertEqual(result["outcome"]["status"], "infrastructure_error")
+        self.assertEqual(sum(argv[0] == "rm" for argv, _ in control.events), 1)
+
+    def test_ambiguous_create_retains_exact_owned_name_and_run_for_later_reconciliation(self):
+        control = FakeControl(lost_create=True)
+        result = run_fake(control, Capture(b"", 0, False, False))
+        self.assertEqual(result["container_name"], "course-t002-fixture")
+        self.assertEqual(result["run_id"], "fixture")
+        self.assertNotIn("container_id", result)
+        self.assertFalse(result["cleanup_confirmed"])
+        self.assertEqual(result["outcome"]["status"], "infrastructure_error")
+        self.assertFalse(any(argv[0] == "rm" for argv, _ in control.events))

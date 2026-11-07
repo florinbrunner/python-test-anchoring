@@ -2,7 +2,8 @@
 
 T002 is **incomplete**. The implementation prepares exact input bytes, validates
 execution records and supports fixed trusted Docker probes and an image-baked toy
-pytest demonstration, plus reviewed fixed adversarial boundary fixtures. It does not accept arbitrary suites. `execute()` always returns `infrastructure_error` with reason
+pytest demonstration, plus reviewed fixed adversarial boundary fixtures and the restricted engineering
+path below. It does not accept arbitrary suites. `execute()` always returns `infrastructure_error` with reason
 `unverified_boundary`; no configuration or environment flag enables execution.
 No generated suite has run on this Mac or in CI. The fixed adversarial programs
 described below ran only inside the pinned Docker boundary.
@@ -380,16 +381,17 @@ The candidate details for T009/T013 to freeze are:
 
 These are candidate grammar semantics, not a completed prompt/evaluator freeze.
 Ordinary Python runtime errors and resource exhaustion remain possible even for
-accepted syntax. Bounded exact-byte transport, pinned implementation eligibility,
-inside-container admission, collection/report validation and live adversarial proof
-remain necessary before any generated execution. No research generations were run.
+accepted syntax. The fixed engineering path below now connects these components;
+dataset implementation eligibility, broader adversarial proof and evaluator/prompt
+freeze remain necessary before generated execution. No research generations were run.
 
 ## Candidate exact-byte transport
 
 [Framing](../../src/test_anchoring/execution/framing.py) and the optional stdin path
 in [bounded client capture](../../src/test_anchoring/execution/docker_probe.py) are
-implemented as separately tested components. No fixed launcher mode passes a
-payload, and no runtime image or public execution path uses them yet.
+implemented as separately tested components. The original fixed launcher modes
+remain unchanged. The separate restricted launcher below now passes only reviewed
+engineering fixtures through this transport; public execution remains disabled.
 
 `frame_request` carries only the current suite and implementation bytes. Its fixed
 80-byte network-order header contains the 8-byte `T18INP1\n` magic/version, two
@@ -435,7 +437,7 @@ incoming Python and are not live Docker or scientific evidence.
 
 The [image-only runtime source](../../src/test_anchoring/execution/restricted_runtime.py)
 now connects framed bytes, the existing static admission and real pinned pytest.
-It has not been included in a built image, invoked, or enabled by any launcher.
+Its first built image and fixed isolated invocation are recorded below.
 Public `execute()` and all prior fixed modes and receipts remain unchanged.
 Host tests use inert JSON reports and parse fixed trusted strings only.
 
@@ -486,20 +488,178 @@ session completion recorded, and pytest exit 2. No human traceback text is parse
 unknown report shapes or harness/library paths remain infrastructure. The adapter
 uses pytest's [structured report](https://docs.pytest.org/en/stable/_modules/_pytest/reports.html)
 and [exception-location](https://docs.pytest.org/en/stable/_modules/_pytest/_code/code.html)
-fields, whose actual pinned-runtime shapes still require live verification.
+fields. The two supported collection-error shapes were observed in the first fixed
+run below; this does not establish coverage of every possible pytest failure.
 A complete grammar-rejection, explicit known-output-limit or source-attributed
 collection-error report becomes model invalidity only after the outer gates.
 
 The separate [restricted engineering suite](../../config/sandbox/restricted_suite.py.txt)
 is hand-authored without test annotations, as required by the candidate grammar.
-It is a new fixture for later live verification, not a repaired generated suite.
+It is the fixture used in the first restricted live demonstration below, not a
+repaired generated suite.
 The original annotated toy suite and its prior execution receipts are preserved.
-The subsequent pinned-pytest live checks must also cover two separately authored
+The first pinned-pytest live checks also covered two separately authored
 admitted edge cases: a parameterized function before its later `import pytest`,
 and an unhashable literal in a parameter row. The host tests only parse those fixed
-strings and validate synthetic callback reports; they never execute the cases or
-silently narrow the grammar to exclude them. No new live proof, generated execution
-or two-human dataset validation is claimed.
+strings and validate synthetic callback reports; the actual cases ran exclusively
+inside the verified image. The grammar was not narrowed to exclude them. No generated
+execution or two-human dataset validation is claimed.
+
+## Candidate fixed restricted launcher and image recipe
+
+The [fixed launcher](../../src/test_anchoring/execution/restricted_launcher.py)
+and [context helper](../../src/test_anchoring/execution/restricted_image.py) are
+implemented for the fixed engineering path. The public executor and earlier fixed
+launch modes remain unchanged. Fake Docker controls and inert image/report fixtures
+exercise failure paths; the separate live receipt below establishes only its named
+actual stdin, pytest and cleanup observations.
+
+The launcher accepts only six named engineering cases: the separate restricted suite
+against each existing toy implementation, the two collection-error edge cases above,
+an empty suite and a forbidden import. It has no caller-source, command, image,
+mount or environment override. Before those cases, a fresh probe must pass in the
+same pinned image/profile. Each case uses a new container and exact immutable frame.
+The manifest separately pins image build inputs, host launcher/control/fixture inputs
+and the profile; host-only fixture files never enter the image. No scores or research
+results are inferred from this demonstration.
+
+Runtime creation explicitly attaches stdin/stdout/stderr with interactive input.
+Before starting, the observer checks the installed daemon's `OpenStdin=true`,
+`StdinOnce=true`, `Tty=false` and all three attachment flags, together with the full
+existing security policy, exact image, environment, entrypoint and command. The
+probe keeps stdin closed. Runtime start uses both `--attach` and `--interactive`.
+Actual delivery counts, a complete matching input receipt and daemon observations
+remain necessary; these flags alone do not prove EOF reached the runtime.
+
+Attach I/O and exit observation share a single 10 s deadline. On timeout, overflow,
+incomplete input or observer failure, the observer requests exact-ID KILL and then
+force-removes the owned container before waiting to reap its Docker client. Only a
+successful exact-ID kill response establishes that the daemon found it active. The capture helper no longer enters
+`Popen.__exit__`, whose final wait is unbounded. A two-second failed client reap
+returns explicit `client_reaped=false` and nonzero status, so legacy callers also
+fail closed. Control cleanup has separately bounded calls and must confirm exact-ID
+removal and absence; a failed removal/reap is infrastructure, never a test result.
+Unknown or foreign create identities are never deleted. A lost create response
+retains the generated name/run ID and requires exact name/labels/ID reconciliation
+before cleanup can be claimed. A lost
+remove response is reconciled by exact-ID absence before any retry; verified absence
+can establish cleanup while the uncertain response still keeps the result unresolved.
+
+Only a verified post-receipt source-phase timeout can become model invalidity from
+an attach deadline: the exact receipt must be the entire output and the daemon must
+confirm it found that container active when killed. A partial/final report or error
+tail makes the attach timeout ambiguous and therefore infrastructure. Known inner
+output limits use the strict final-report path; outer capture overflow stays
+infrastructure. Missing/bad receipts, incomplete byte delivery, uncertain client health,
+late/running/inconsistent daemon state or uncertain cleanup stay infrastructure.
+Ordinary completion requires a daemon-confirmed exit before the deadline, followed
+by confirmed removal and strict final-report validation. Returned capture bytes and partial dispositions are retained in a reversible
+encoding. A raised observer/callback failure stays an explicit unresolved attempt
+and may lack returned output; no missing bytes are reconstructed.
+
+The minimal build recipe is [restricted.Dockerfile](../../config/sandbox/restricted.Dockerfile).
+`prepare_context` copies only its fixed input map into a new empty owned temporary
+directory: that Dockerfile, the audited requirements lock, probe, entrypoint and seven
+transitive execution modules. It excludes toy source, variant labels, credentials,
+Git metadata and the rest of the repository. It returns the exact source hashes;
+these must match the copied context and current reviewed source after the build.
+
+Before any build, inspect the approved immutable base and existing BuildKit cache
+read-only through the explicit Unix Docker endpoint with an empty temporary client
+configuration. Build only the reviewed minimal context with `--pull=false` and an owned `--iidfile`,
+preferring the already-approved cached base and unchanged hash-locked dependency
+layer. The initial cache-first attempt used `--network=none`; its observed cache
+miss and the independently reviewed `--network=default` correction are recorded
+below. Do not repeat that known failed recipe blindly. `--network=none` controls RUN steps,
+not registry resolution; `--pull=false` alone does not promise zero downloads when
+the canonical base is absent. Any needed explicit refetch must use that same approved
+immutable base digest or the existing exact audited dependency lock, with bounded
+execution and an honest receipt. Do not substitute a base, add packages/models,
+accept new licenses or alter shared builder/daemon settings.
+
+The November 6 ET read-only check found the canonical base reference absent from
+Docker's image store, while `buildx du` identified four cache records for that exact
+base digest and two matching hash-locked pip-install layers. Image-store absence is
+therefore not proof of a BuildKit cache miss. No build/fetch was attempted before
+source review; the actual subsequent build must record cache and download behavior.
+
+After a reviewed build, inspect the resulting immutable image ID/architecture/owner
+label and write `config/sandbox/restricted-image.json` with `image_id`, `base_image`,
+`inputs_sha256`, `host_inputs_sha256` from `host_hashes()`, and the exact
+`profile_sha256`. The successful manifest and all three build attempts are recorded below; the
+read-only cache inventory alone did not establish an applicable installation-layer hit.
+Remove only the owned temporary context/IID file after the durable receipt; retain
+only the current course-owned image under the existing disposition policy. Review
+and record source acceptance before running the fixed demonstration. Its first real EOF, callback, collection-error and cleanup observations are
+recorded below; later coverage must preserve its limitations.
+
+## First restricted engineering build and execution
+
+Florin's lead authorized the reviewed source and one fixed demonstration on
+November 6 ET. Fresh reviewer session `6373aec1-de0c-4225-8dbc-dac263e6dd33`
+accepted the exact source fingerprints before any build or new container. The
+[image manifest](../../config/sandbox/restricted-image.json) pins immutable image
+`sha256:e552c8ce8419ddc8ab4a2cc8a9f62cc55b24022f93537cb5d4bf87895357eb75`,
+arm64 architecture, all build/host inputs and the unchanged seccomp profile.
+The image is 165,662,993 bytes, with existing base/dependency layers shared.
+
+Three bounded build attempts are retained:
+
+- [Build 01](../../config/sandbox/restricted-build-01.json) failed before building:
+  the isolated empty Docker client configuration hid the installed buildx plugin,
+  and the legacy builder rejected `--progress`. No image or test container resulted.
+- [Build 02](../../config/sandbox/restricted-build-02.json) used a reviewed temporary
+  config containing only `cliPluginsExtraDirs` for the signed installed Docker.app
+  plugin directory. Explicit `buildx build --builder default --load` resolved the
+  approved base and cached requirements COPY, but the pip RUN missed cache under
+  `--network=none` and failed DNS. No package or version was substituted.
+- [Build 03](../../config/sandbox/restricted-build-03.json) changed only build-stage
+  networking to `--network=default`, under explicit lead authorization and independent
+  command review. Both requirements COPY and the exact hash-locked pip RUN were
+  cached; the log shows no wheel download. Runtime networking remains `none`.
+  The verified image was produced successfully. Both failed builds remain visible.
+
+All three receipts preserve raw build output and algorithm-qualified archival
+fingerprints. The temporary contexts, isolated client configurations and IID files
+were disposed of after recording results. No shared Docker configuration, service,
+image pruning or dependency changes occurred. The build warning about `GPG_KEY`
+refers to the existing deliberate empty environment value, not a supplied credential.
+
+The sole [restricted attempt](../../config/sandbox/restricted-attempt-01.json)
+ran at 22:43 ET on November 6. It first passed the boundary probe, then executed
+six separately hand-authored engineering cases in fresh containers:
+
+| Case | Actual result |
+| --- | --- |
+| Restricted reference | Three collected tests, all three passed |
+| Restricted known bug | Three collected; two passed and only `test_zero` failed |
+| Pytest import after decorator | Suite-attributed collection error at `/tmp/test_suite.py`, line 2; invalid |
+| Unhashable parameter literal | Suite-attributed collection error at `/tmp/test_suite.py`, line 3; invalid |
+| Empty suite | Whole-suite grammar rejection; invalid |
+| Forbidden import | Whole-suite grammar rejection; invalid |
+
+The exact already-executed inline inputs are retained as
+[late import](../../config/sandbox/restricted_late_import.py.txt),
+[unhashable literal](../../config/sandbox/restricted_unhashable.py.txt),
+[empty suite](../../config/sandbox/restricted_empty.py.txt) and
+[forbidden import](../../config/sandbox/restricted_forbidden.py.txt) byte artifacts.
+Each matches both the reviewed driver's literal and its recorded outcome hash;
+writing these provenance files did not execute or change a case. Florin/T002 owns
+them. Retain them with this historical attempt; later source changes do not replace
+its exact inputs. They are hand-authored fixtures, not repaired model output.
+
+Every runtime frame was fully written, acknowledged by its exact input receipt and
+followed by a validated final report. This establishes actual interactive delivery
+and EOF for those six frames, not every failure mode. Collection phase accounting
+and the supported structured collection-error callbacks matched the candidate
+contract. All seven probe/case containers had distinct IDs and confirmed removal;
+a subsequent course-label listing was empty. Individual attached runtime durations
+were 0.150–0.244 seconds. No case was retried, repaired or regenerated.
+
+This is one fixed launch demonstration, not replay validation, the complete T002
+adversarial corpus, a development model pilot or a research result. The new active-at-
+stop timeout classification and inner/outer output-limit paths still need their own
+live proof. T002 remains incomplete, and public `execute()` stays disabled.
 
 ## Work remaining before any untrusted execution
 
@@ -519,12 +679,12 @@ environment for the reference and each defect/mutant. Bound outer log capture an
 disable persistent daemon log growth. Kill and verify removal of every descendant
 before marking cleanup complete; startup/daemon failures stay infrastructure errors.
 
-The next implementation must package and independently verify the candidate runtime
-in a pinned image, connect it to a bounded fixed launcher and retain live restricted-suite
-evidence. The current registry is only for reviewed engineering fixtures; dataset
-implementation eligibility and two-human scientific validation remain separate. Empty,
-skipped-only, malformed, over-limit and forbidden inputs still need live runtime
-checks. The transport components alone do not establish container receipt or source
+The next step is to complete independent evidence review, then extend the fixed
+restricted corpus to the remaining timeout, output-limit, over-limit, parameterization,
+forgery and replay cases before any public execution decision. The current registry is only for reviewed engineering fixtures; dataset
+implementation eligibility and two-human scientific validation remain separate. Broader malformed, skipped/forgery and over-limit inputs still need live runtime
+checks beyond the exact empty, forbidden and two collection-error cases recorded
+above. The transport components alone do not establish container receipt or source
 execution safety. No host fallback is permitted, including collection. T002 acceptance
 and T006 remain blocked.
 
