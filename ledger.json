@@ -14102,6 +14102,50 @@
         },
         "task": "T002"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794028177,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "ace354b6-eeae-4ec1-8230-e0fd0ffeac33",
+          "base": "main",
+          "epoch": 1,
+          "head": "cbc2f40f1c90aa70fffad04294e35d15e33945ba",
+          "merge_commit": "e06de10cab208c8b1186edfaa99c40ac7b9d15f9",
+          "merged": false,
+          "pr": 66,
+          "same_repository": true,
+          "state": "open",
+          "task": "T010"
+        },
+        "head": "cbc2f40f1c90aa70fffad04294e35d15e33945ba",
+        "note": "Lead reviewed both complete files against T010 and existing metrics: all five explicit predicates, genuinely independent human annotations, phased blinding, ambiguity, invalid/missing suites, immutable scoring and separate random/targeted denominators are preserved. Minor calibration/status patch independently accepted by fresh session 29dc50f4-605f-4fca-a7f3-99ca92b79862 at this exact head. Existing checks and audits pass; no actual human annotation or research result asserted. This exact-head acceptance and merge freeze the routine procedure before affected runs.",
+        "op": "6410a943-f231-4b5d-8f7b-e53b1169d1c5",
+        "pr": 66,
+        "session": "4e70a668-d3fc-4148-b9ee-875c72722c71",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "6410a943-f231-4b5d-8f7b-e53b1169d1c5",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794028177,
+          "fix_rounds": 0,
+          "head": "cbc2f40f1c90aa70fffad04294e35d15e33945ba",
+          "note": "Lead reviewed both complete files against T010 and existing metrics: all five explicit predicates, genuinely independent human annotations, phased blinding, ambiguity, invalid/missing suites, immutable scoring and separate random/targeted denominators are preserved. Minor calibration/status patch independently accepted by fresh session 29dc50f4-605f-4fca-a7f3-99ca92b79862 at this exact head. Existing checks and audits pass; no actual human annotation or research result asserted. This exact-head acceptance and merge freeze the routine procedure before affected runs.",
+          "pr": 66,
+          "recoveries": 0,
+          "session": "4e70a668-d3fc-4148-b9ee-875c72722c71",
+          "task": "T010",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -17191,6 +17235,26 @@
         "task": "_intake"
       }
     },
+    "6410a943-f231-4b5d-8f7b-e53b1169d1c5": {
+      "fingerprint": "e9614b15509ab73229367c758a502116835d3b7305794645f5a30094f0d233e9",
+      "result": {
+        "action": "review",
+        "op": "6410a943-f231-4b5d-8f7b-e53b1169d1c5",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794028177,
+          "fix_rounds": 0,
+          "head": "cbc2f40f1c90aa70fffad04294e35d15e33945ba",
+          "note": "Lead reviewed both complete files against T010 and existing metrics: all five explicit predicates, genuinely independent human annotations, phased blinding, ambiguity, invalid/missing suites, immutable scoring and separate random/targeted denominators are preserved. Minor calibration/status patch independently accepted by fresh session 29dc50f4-605f-4fca-a7f3-99ca92b79862 at this exact head. Existing checks and audits pass; no actual human annotation or research result asserted. This exact-head acceptance and merge freeze the routine procedure before affected runs.",
+          "pr": 66,
+          "recoveries": 0,
+          "session": "4e70a668-d3fc-4148-b9ee-875c72722c71",
+          "task": "T010",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "66e14982-4ce4-40b7-a983-0ce186db911c": {
       "fingerprint": "e19aaccfe3e0c5ce1360808d73d4b82a40b5d1cc4faec9c89dbae195a8ad7374",
       "result": {
@@ -20202,6 +20266,18 @@
       "task": "ADMIN",
       "verdict": "accept"
     },
+    "66": {
+      "actor": "florinbrunner",
+      "at": 1794028177,
+      "fix_rounds": 0,
+      "head": "cbc2f40f1c90aa70fffad04294e35d15e33945ba",
+      "note": "Lead reviewed both complete files against T010 and existing metrics: all five explicit predicates, genuinely independent human annotations, phased blinding, ambiguity, invalid/missing suites, immutable scoring and separate random/targeted denominators are preserved. Minor calibration/status patch independently accepted by fresh session 29dc50f4-605f-4fca-a7f3-99ca92b79862 at this exact head. Existing checks and audits pass; no actual human annotation or research result asserted. This exact-head acceptance and merge freeze the routine procedure before affected runs.",
+      "pr": 66,
+      "recoveries": 0,
+      "session": "4e70a668-d3fc-4148-b9ee-875c72722c71",
+      "task": "T010",
+      "verdict": "accept"
+    },
     "67": {
       "actor": "florinbrunner",
       "at": 1794027531,
@@ -20572,7 +20648,7 @@
       ],
       "state": "review",
       "submission": {
-        "head": "9e542d3860b241da4201cf1e67f6eb32d0fe0768",
+        "head": "cbc2f40f1c90aa70fffad04294e35d15e33945ba",
         "pr": 66,
         "submitted_at": 1794027480
       },
