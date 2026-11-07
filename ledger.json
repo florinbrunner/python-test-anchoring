@@ -25885,6 +25885,50 @@
         "op": "0555b671-f387-4966-a649-84c0a47fdc99",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794072931,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "f7d61d1b-2bf7-4038-aa3b-a55f33a27dca",
+          "base": "main",
+          "epoch": 1,
+          "head": "d80cd9834f5e3eee32fdbba29080c6160d7c009e",
+          "merge_commit": "d547dac078f994f0e5cbc9ef11f8136303baf039",
+          "merged": false,
+          "pr": 92,
+          "same_repository": true,
+          "state": "open",
+          "task": "T023"
+        },
+        "op": "8a7a5d1d-048f-4648-913e-f8582c2c6c5b",
+        "pr": 92,
+        "session": "f7d61d1b-2bf7-4038-aa3b-a55f33a27dca",
+        "task": "T023"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794076326,
+          "progress": "claimed",
+          "session": "f7d61d1b-2bf7-4038-aa3b-a55f33a27dca",
+          "started_at": 1794072726
+        },
+        "op": "8a7a5d1d-048f-4648-913e-f8582c2c6c5b",
+        "state": "review",
+        "submission": {
+          "head": "d80cd9834f5e3eee32fdbba29080c6160d7c009e",
+          "pr": 92,
+          "submitted_at": 1794072931
+        },
+        "task": "T023"
+      }
     }
   ],
   "intake": {
@@ -31803,6 +31847,28 @@
         "task": "_intake"
       }
     },
+    "8a7a5d1d-048f-4648-913e-f8582c2c6c5b": {
+      "fingerprint": "fa17df2a0393d574fdfc8f6602fb5d70d1645456dd2a133d35a81df6747637fe",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794076326,
+          "progress": "claimed",
+          "session": "f7d61d1b-2bf7-4038-aa3b-a55f33a27dca",
+          "started_at": 1794072726
+        },
+        "op": "8a7a5d1d-048f-4648-913e-f8582c2c6c5b",
+        "state": "review",
+        "submission": {
+          "head": "d80cd9834f5e3eee32fdbba29080c6160d7c009e",
+          "pr": 92,
+          "submitted_at": 1794072931
+        },
+        "task": "T023"
+      }
+    },
     "8b6e5f9b-33a3-44f0-aac4-fdfbc55cec06": {
       "fingerprint": "5bf1d9999ca78a5d1cadee3b72eb2017a7ca72933bf595786b55ea43bba83555",
       "result": {
@@ -37022,8 +37088,12 @@
       "resources": [
         "membership"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "d80cd9834f5e3eee32fdbba29080c6160d7c009e",
+        "pr": 92,
+        "submitted_at": 1794072931
+      },
       "title": "Enroll teammates and validate first independent review"
     },
     "T024": {
