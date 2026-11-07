@@ -22823,6 +22823,60 @@
         "op": "8d3331ea-124c-43f4-80fb-ad6f685fc517",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794042941,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 83,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "1b00c4ad35f2cb15ae39d6f3d940c4ec0d8ac8b52bd099d381fc0d02cbabceae",
+              "id": "issue:83",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/83"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/83",
+          "version": "f11cf6920c5fa6ea5054aae9bb213c360210c374571e5ec4a434c851a306d872"
+        },
+        "issue": 83,
+        "note": "Agent-authored task closure reconciled: PR85 exact head merged as 2c5528d; T028 ledger done, main CI passed. Archived report/helper verified bytewise and originals deleted; owned merged worktree/branch cleaned. Florin lead owns next registration/dispatch of bounded environment preparation in Issue86; no launch or human data approval implied.",
+        "op": "c7fdc670-2a48-4d62-a2a5-881bff2760de",
+        "session": "80fb4abe-dda3-469a-947f-38fe31f5c4d2",
+        "task": "_intake",
+        "version": "f11cf6920c5fa6ea5054aae9bb213c360210c374571e5ec4a434c851a306d872"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794042941,
+            "disposition": "handled",
+            "issue": 83,
+            "note": "Agent-authored task closure reconciled: PR85 exact head merged as 2c5528d; T028 ledger done, main CI passed. Archived report/helper verified bytewise and originals deleted; owned merged worktree/branch cleaned. Florin lead owns next registration/dispatch of bounded environment preparation in Issue86; no launch or human data approval implied.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "1b00c4ad35f2cb15ae39d6f3d940c4ec0d8ac8b52bd099d381fc0d02cbabceae",
+                "id": "issue:83",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/83"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/83",
+            "version": "f11cf6920c5fa6ea5054aae9bb213c360210c374571e5ec4a434c851a306d872"
+          }
+        },
+        "op": "c7fdc670-2a48-4d62-a2a5-881bff2760de",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -23794,13 +23848,24 @@
     },
     "83": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794043815,
-        "session": "80fb4abe-dda3-469a-947f-38fe31f5c4d2",
+        "at": 1794042941,
+        "disposition": "handled",
+        "issue": 83,
+        "note": "Agent-authored task closure reconciled: PR85 exact head merged as 2c5528d; T028 ledger done, main CI passed. Archived report/helper verified bytewise and originals deleted; owned merged worktree/branch cleaned. Florin lead owns next registration/dispatch of bounded environment preparation in Issue86; no launch or human data approval implied.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "1b00c4ad35f2cb15ae39d6f3d940c4ec0d8ac8b52bd099d381fc0d02cbabceae",
+            "id": "issue:83",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/83"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/83",
         "version": "f11cf6920c5fa6ea5054aae9bb213c360210c374571e5ec4a434c851a306d872"
-      },
-      "receipt": null
+      }
     },
     "9": {
       "epoch": 5,
@@ -30219,6 +30284,35 @@
         "state": "leased",
         "submission": null,
         "task": "T020"
+      }
+    },
+    "c7fdc670-2a48-4d62-a2a5-881bff2760de": {
+      "fingerprint": "ce402d499236123d4907256f798ea8b380788f67fbd913b85fa45302c4b663fc",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794042941,
+            "disposition": "handled",
+            "issue": 83,
+            "note": "Agent-authored task closure reconciled: PR85 exact head merged as 2c5528d; T028 ledger done, main CI passed. Archived report/helper verified bytewise and originals deleted; owned merged worktree/branch cleaned. Florin lead owns next registration/dispatch of bounded environment preparation in Issue86; no launch or human data approval implied.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "1b00c4ad35f2cb15ae39d6f3d940c4ec0d8ac8b52bd099d381fc0d02cbabceae",
+                "id": "issue:83",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/83"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/83",
+            "version": "f11cf6920c5fa6ea5054aae9bb213c360210c374571e5ec4a434c851a306d872"
+          }
+        },
+        "op": "c7fdc670-2a48-4d62-a2a5-881bff2760de",
+        "task": "_intake"
       }
     },
     "c87e214e-7e27-4bb4-9e86-75a56ffeb848": {
