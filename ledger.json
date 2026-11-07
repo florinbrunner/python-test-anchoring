@@ -29226,6 +29226,97 @@
         "op": "1720f293-2db5-4f65-86aa-10cfe63ec9d7",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794088165,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 89,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "3ece816aa8e0f0bc9b609b3cc7ba860d9c91685c090f17e91f93f66d052a6169",
+              "id": "issue:89",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "23b732fdc42a4ba07ee769f6ca6262a168ca174f409a7a78c2f104f0267bd8b9",
+              "id": 6713128462,
+              "updated_at": "2026-11-07T21:17:06Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89#issuecomment-6713128462"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "34500cad25159eac1c53dba9ec945f282809ba83bd35f7c7885e2bbedd570000",
+              "id": 6713165929,
+              "updated_at": "2026-11-07T21:20:43Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89#issuecomment-6713165929"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "a48303b13ba8530c74f3630fb996b41076f1eb402f70b4b628468b7df5cee0e0",
+              "id": 6713451605,
+              "updated_at": "2026-11-07T21:48:31Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89#issuecomment-6713451605"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89",
+          "version": "449ab6e29e13547823cc9c450e9b9d650d081c76ced8e6db7dd490544e0341f5"
+        },
+        "issue": 89,
+        "op": "e4f46cf5-21b3-430c-b292-ddeda8b6fe7c",
+        "session": "55f54c62-60c8-4fc1-a27d-07043f2a4ce7",
+        "task": "_intake",
+        "version": "449ab6e29e13547823cc9c450e9b9d650d081c76ced8e6db7dd490544e0341f5"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794089065,
+            "session": "55f54c62-60c8-4fc1-a27d-07043f2a4ce7",
+            "version": "449ab6e29e13547823cc9c450e9b9d650d081c76ced8e6db7dd490544e0341f5"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794086505,
+            "disposition": "waiting",
+            "issue": 89,
+            "note": "Christopher claimed T030 under clinder2 at epoch 3, but copied lead handoff session UUID instead of generating a fresh one. Concrete correction retained at issuecomment-6713165929: Christopher stops/preserves, reconciles live authority, releases matching lease with own credentials, and reclaims with newly generated session/op and owned isolated branch. Lead does not touch or reclaim his lease; useful old branch and scoped evidence retained. Next lead pass verifies correction before downstream integration. No user decision or new compute authority required.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3ece816aa8e0f0bc9b609b3cc7ba860d9c91685c090f17e91f93f66d052a6169",
+                "id": "issue:89",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "23b732fdc42a4ba07ee769f6ca6262a168ca174f409a7a78c2f104f0267bd8b9",
+                "id": 6713128462,
+                "updated_at": "2026-11-07T21:17:06Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89#issuecomment-6713128462"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "34500cad25159eac1c53dba9ec945f282809ba83bd35f7c7885e2bbedd570000",
+                "id": 6713165929,
+                "updated_at": "2026-11-07T21:20:43Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89#issuecomment-6713165929"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89",
+            "version": "e097b7bbb89e60cf9a8a0aa601080259fb061f5e6bf729f7f2145362f70f5ac1"
+          }
+        },
+        "op": "e4f46cf5-21b3-430c-b292-ddeda8b6fe7c",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -30290,8 +30381,13 @@
       }
     },
     "89": {
-      "epoch": 3,
-      "lease": null,
+      "epoch": 4,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794089065,
+        "session": "55f54c62-60c8-4fc1-a27d-07043f2a4ce7",
+        "version": "449ab6e29e13547823cc9c450e9b9d650d081c76ced8e6db7dd490544e0341f5"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794086505,
@@ -39273,6 +39369,54 @@
         "state": "leased",
         "submission": null,
         "task": "T030"
+      }
+    },
+    "e4f46cf5-21b3-430c-b292-ddeda8b6fe7c": {
+      "fingerprint": "d0e9733fbe6722a5abbcf5d8595670d9fde8bb723066c65d9e4accf8777f9c57",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794089065,
+            "session": "55f54c62-60c8-4fc1-a27d-07043f2a4ce7",
+            "version": "449ab6e29e13547823cc9c450e9b9d650d081c76ced8e6db7dd490544e0341f5"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794086505,
+            "disposition": "waiting",
+            "issue": 89,
+            "note": "Christopher claimed T030 under clinder2 at epoch 3, but copied lead handoff session UUID instead of generating a fresh one. Concrete correction retained at issuecomment-6713165929: Christopher stops/preserves, reconciles live authority, releases matching lease with own credentials, and reclaims with newly generated session/op and owned isolated branch. Lead does not touch or reclaim his lease; useful old branch and scoped evidence retained. Next lead pass verifies correction before downstream integration. No user decision or new compute authority required.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3ece816aa8e0f0bc9b609b3cc7ba860d9c91685c090f17e91f93f66d052a6169",
+                "id": "issue:89",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "23b732fdc42a4ba07ee769f6ca6262a168ca174f409a7a78c2f104f0267bd8b9",
+                "id": 6713128462,
+                "updated_at": "2026-11-07T21:17:06Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89#issuecomment-6713128462"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "34500cad25159eac1c53dba9ec945f282809ba83bd35f7c7885e2bbedd570000",
+                "id": 6713165929,
+                "updated_at": "2026-11-07T21:20:43Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89#issuecomment-6713165929"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/89",
+            "version": "e097b7bbb89e60cf9a8a0aa601080259fb061f5e6bf729f7f2145362f70f5ac1"
+          }
+        },
+        "op": "e4f46cf5-21b3-430c-b292-ddeda8b6fe7c",
+        "task": "_intake"
       }
     },
     "e56485d3-4dbd-41b8-ad65-e2d9bb62feb1": {
