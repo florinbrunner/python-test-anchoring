@@ -11,6 +11,7 @@ from typing import Any
 from unittest.mock import patch
 
 from src.test_anchoring.execution.implementation_registry import (
+    REGISTRY_LIMIT,
     implementation_entry,
     load_registry,
     parse_registry,
@@ -215,20 +216,28 @@ class RequestBackendTests(unittest.TestCase):
                 runner.assert_not_called()
 
     def test_registry_is_finite_strict_and_has_no_import_side_effect_authority(self):
-        entries = load_registry()
-        self.assertEqual(len(entries), 2)
+        identity = prepare(fixed_request("reference")).implementation_sha256
         value = {
             "version": 1,
             "entries": [
                 {
-                    "implementation_sha256": entries[0].implementation_sha256,
+                    "implementation_sha256": identity,
                     "public_functions": ["is_nonnegative"],
                 }
             ],
         }
+        parsed = parse_registry(json.dumps(value).encode())
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0].implementation_sha256, identity)
+        self.assertEqual(parsed[0].public_functions, ("is_nonnegative",))
         for mutate in (
             lambda v: v["entries"].append(v["entries"][0]),
             lambda v: v["entries"][0].update(public_functions=["pytest_generate_tests"]),
+            lambda v: v["entries"][0].update(implementation_sha256="*"),
+            lambda v: v["entries"][0].update(approved=True),
+            lambda v: v["entries"][0].update(public_functions=["x" * 513]),
+            lambda v: v.update(entries=[]),
+            lambda v: v.update(entries=[{}] * 4097),
             lambda v: v.update(approved=True),
         ):
             changed = copy.deepcopy(value)
@@ -237,8 +246,59 @@ class RequestBackendTests(unittest.TestCase):
                 parse_registry(json.dumps(changed).encode())
         with self.assertRaises(ValueError):
             parse_registry(b'{"version":1,"version":1,"entries":[]}')
+        with self.assertRaisesRegex(ValueError, "registry byte bound"):
+            parse_registry(b" " * (REGISTRY_LIMIT + 1))
         with self.assertRaises(ValueError):
             implementation_entry("0" * 64)
+
+    def test_additional_explicit_entry_does_not_authorize_engineering_execution(self):
+        implementation = b"def is_nonnegative(value):\n    return value > -1\n"
+        identity = hashlib.sha256(implementation).hexdigest()
+        existing = load_registry()
+        self.assertNotIn(identity, {entry.implementation_sha256 for entry in existing})
+        value = {
+            "version": 1,
+            "entries": [
+                {
+                    "implementation_sha256": entry.implementation_sha256,
+                    "public_functions": list(entry.public_functions),
+                }
+                for entry in existing
+            ]
+            + [{"implementation_sha256": identity, "public_functions": ["is_nonnegative"]}],
+        }
+        entries = parse_registry(json.dumps(value).encode())
+        self.assertEqual(len(entries), len(existing) + 1)
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            patch("src.test_anchoring.execution.implementation_registry.load_registry", return_value=entries),
+            patch("src.test_anchoring.execution.request_backend.load_registry", return_value=entries),
+            patch(f"{__name__}.load_registry", return_value=entries),
+            patch("src.test_anchoring.execution.request_backend.ROOT", Path(temp)),
+            patch("src.test_anchoring.execution.request_backend.verify_inputs"),
+            patch(
+                "src.test_anchoring.execution.request_backend.verified_runtime",
+                side_effect=AssertionError("unexpected runtime"),
+            ) as runtime,
+            patch("subprocess.Popen", side_effect=AssertionError("unexpected process")) as process,
+        ):
+            self.assertEqual(implementation_entry(identity).public_functions, ("is_nonnegative",))
+            with self.assertRaises(ValueError):
+                implementation_entry("0" * 64)
+            request, _, _ = gate(Path(temp), "engineering")
+            schedule = json.loads(
+                (Path(temp) / GATES["engineering"][0] / "execution-schedule.json").read_text()
+            )
+            self.assertIn(identity, schedule["requests"][0]["implementation_sha256s"])
+            self.assertEqual(authorize(request, "engineering")[1]["purpose"], "engineering")
+            candidate = ExecutionRequest(request.suite, implementation)
+            with self.assertRaisesRegex(ValueError, "independently pinned"):
+                authorize(candidate, "engineering")
+            result = run_request(candidate, purpose="engineering")
+            self.assertFalse(result["execution_authorized"])
+            self.assertEqual(result["outcome"]["status"], "infrastructure_error")
+            runtime.assert_not_called()
+            process.assert_not_called()
 
     def test_absent_gates_and_unknown_implementations_never_touch_docker(self):
         with (
