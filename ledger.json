@@ -12901,6 +12901,31 @@
         },
         "task": "T002"
       }
+    },
+    {
+      "actor": "AarnavSawant",
+      "at": 1794026821,
+      "command": {
+        "action": "claim",
+        "op": "118fc7eb-4608-46e8-923b-64e22caf15fb",
+        "session": "811df31a-5be3-47f7-9163-ae143941a627",
+        "task": "T001"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794030421,
+          "progress": "claimed",
+          "session": "811df31a-5be3-47f7-9163-ae143941a627",
+          "started_at": 1794026821
+        },
+        "op": "118fc7eb-4608-46e8-923b-64e22caf15fb",
+        "state": "leased",
+        "submission": null,
+        "task": "T001"
+      }
     }
   ],
   "intake": {
@@ -13932,6 +13957,24 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "118fc7eb-4608-46e8-923b-64e22caf15fb": {
+      "fingerprint": "c896b02c0887e08abd26eb54c3f219f8f4815187f38280f57f6a18b7dbc0bbbb",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794030421,
+          "progress": "claimed",
+          "session": "811df31a-5be3-47f7-9163-ae143941a627",
+          "started_at": 1794026821
+        },
+        "op": "118fc7eb-4608-46e8-923b-64e22caf15fb",
+        "state": "leased",
+        "submission": null,
+        "task": "T001"
       }
     },
     "11d9b4ef-dfe0-45e9-985b-d8165dc2f8ad": {
@@ -18347,19 +18390,25 @@
         "records/curation/**"
       ],
       "depends_on": [],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T001",
       "issue": 1,
       "lane": "data",
-      "lease": null,
+      "lease": {
+        "actor": "AarnavSawant",
+        "expires_at": 1794030421,
+        "progress": "claimed",
+        "session": "811df31a-5be3-47f7-9163-ae143941a627",
+        "started_at": 1794026821
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "data-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Review one development task and define data contracts"
     },
