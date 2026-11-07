@@ -15692,6 +15692,69 @@
         "op": "40ca3c1f-dcba-4240-b4e9-7e0baa6af46b",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794033271,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 47,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "443af2e9c270346453fc4153bc6dae7e0d9bf055b1852757308cbaf906e5a4fa",
+              "id": "issue:47",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ba629f93a2104ece2b9c1fd5c926045cd21697cf13c1839d09cb15c5bafb5a5d",
+              "id": 6703311441,
+              "updated_at": "2026-11-07T06:21:48Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6703311441"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47",
+          "version": "7cdc411703e38719094ca3077060c30218348c81712a04b12b35b1d2a98e105c"
+        },
+        "issue": 47,
+        "op": "457d4dd9-2cab-42bd-9aa6-af6ee38c4840",
+        "session": "9d40e538-693a-47b9-a026-6447800aaa34",
+        "task": "_intake",
+        "version": "7cdc411703e38719094ca3077060c30218348c81712a04b12b35b1d2a98e105c"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794034171,
+            "session": "9d40e538-693a-47b9-a026-6447800aaa34",
+            "version": "7cdc411703e38719094ca3077060c30218348c81712a04b12b35b1d2a98e105c"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794008703,
+            "disposition": "handled",
+            "issue": 47,
+            "note": "Explicit owner activation from lead chat recorded in Issue #47 and merged PR #48. Saved existing heartbeat verified ACTIVE as Team 18 lead loop at 15-minute cadence, with two initial workers and review priority. T002 and T005 claimed under independent sessions; unchanged compute/spending/human-validation gates. Lead owns continuing review, task reconciliation and replenishment.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "443af2e9c270346453fc4153bc6dae7e0d9bf055b1852757308cbaf906e5a4fa",
+                "id": "issue:47",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47",
+            "version": "437ebae1f1ccf00eacd01f722d604b0cd162df8a1cee37b0b964d4234f5166e1"
+          }
+        },
+        "op": "457d4dd9-2cab-42bd-9aa6-af6ee38c4840",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -16410,8 +16473,13 @@
       }
     },
     "47": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794034171,
+        "session": "9d40e538-693a-47b9-a026-6447800aaa34",
+        "version": "7cdc411703e38719094ca3077060c30218348c81712a04b12b35b1d2a98e105c"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794008703,
@@ -18322,6 +18390,40 @@
           }
         },
         "op": "4403e817-2737-4f21-8f00-1bae791d8ed4",
+        "task": "_intake"
+      }
+    },
+    "457d4dd9-2cab-42bd-9aa6-af6ee38c4840": {
+      "fingerprint": "06328c37d29330e5c1451b63ae00fcb3724235ba0209a7b58c1f7da628cc82cc",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794034171,
+            "session": "9d40e538-693a-47b9-a026-6447800aaa34",
+            "version": "7cdc411703e38719094ca3077060c30218348c81712a04b12b35b1d2a98e105c"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794008703,
+            "disposition": "handled",
+            "issue": 47,
+            "note": "Explicit owner activation from lead chat recorded in Issue #47 and merged PR #48. Saved existing heartbeat verified ACTIVE as Team 18 lead loop at 15-minute cadence, with two initial workers and review priority. T002 and T005 claimed under independent sessions; unchanged compute/spending/human-validation gates. Lead owns continuing review, task reconciliation and replenishment.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "443af2e9c270346453fc4153bc6dae7e0d9bf055b1852757308cbaf906e5a4fa",
+                "id": "issue:47",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47",
+            "version": "437ebae1f1ccf00eacd01f722d604b0cd162df8a1cee37b0b964d4234f5166e1"
+          }
+        },
+        "op": "457d4dd9-2cab-42bd-9aa6-af6ee38c4840",
         "task": "_intake"
       }
     },
