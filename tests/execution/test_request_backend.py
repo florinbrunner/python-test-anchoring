@@ -273,6 +273,7 @@ class RequestBackendTests(unittest.TestCase):
             tempfile.TemporaryDirectory() as temp,
             patch("src.test_anchoring.execution.implementation_registry.load_registry", return_value=entries),
             patch("src.test_anchoring.execution.request_backend.load_registry", return_value=entries),
+            patch(f"{__name__}.load_registry", return_value=entries),
             patch("src.test_anchoring.execution.request_backend.ROOT", Path(temp)),
             patch("src.test_anchoring.execution.request_backend.verify_inputs"),
             patch(
@@ -285,6 +286,10 @@ class RequestBackendTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 implementation_entry("0" * 64)
             request, _, _ = gate(Path(temp), "engineering")
+            schedule = json.loads(
+                (Path(temp) / GATES["engineering"][0] / "execution-schedule.json").read_text()
+            )
+            self.assertIn(identity, schedule["requests"][0]["implementation_sha256s"])
             self.assertEqual(authorize(request, "engineering")[1]["purpose"], "engineering")
             candidate = ExecutionRequest(request.suite, implementation)
             with self.assertRaisesRegex(ValueError, "independently pinned"):
