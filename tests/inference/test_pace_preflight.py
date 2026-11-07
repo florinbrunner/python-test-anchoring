@@ -2,20 +2,29 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import os
+import shutil
+import stat
+import struct
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
+import zipfile
 from contextlib import redirect_stdout
+from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
 from unittest.mock import patch
 
 from scripts.slurm import pace_metadata as remote
 from scripts.slurm import pace_preflight as local
+from scripts.slurm import pace_wheels as wheels
 
 
 def sample() -> dict:
@@ -262,6 +271,272 @@ class PacePreflightTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "manually"):
                 local.collect_report(Path("/not-created.json"))
             spawn.assert_not_called()
+
+
+class WheelStageTests(unittest.TestCase):
+    def fixture(self, names=("fixture/data.txt",), mode=None):
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for name in names:
+                info = zipfile.ZipInfo(name)
+                if mode is not None:
+                    info.create_system = 3
+                    info.external_attr = mode << 16
+                archive.writestr(info, b"inert content")
+        data = output.getvalue()
+        footer = data[-22:]
+        fields = struct.unpack("<4s4H2LH", footer)
+        central = data[fields[6] : fields[6] + fields[5]]
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            entries = archive.infolist()
+        filename = "fixture-1.0-py3-none-any.whl"
+        wheel = wheels.Wheel(
+            "fixture",
+            "1.0",
+            filename,
+            "https://files.pythonhosted.org/packages/aa/bb/" + "c" * 60 + "/" + filename,
+            hashlib.sha256(data).hexdigest(),
+            len(data),
+            len(entries),
+            sum(x.file_size for x in entries),
+            max(x.file_size for x in entries),
+            fields[6],
+            fields[5],
+            hashlib.sha256(central).hexdigest(),
+            hashlib.sha256(footer).hexdigest(),
+        )
+        return data, wheel
+
+    def response(self, data, wheel, **overrides):
+        class Response(io.BytesIO):
+            status = 200
+            headers = {"Content-Length": str(wheel.size)}
+
+            def geturl(self):
+                return wheel.url
+
+        response = Response(data)
+        for key, value in overrides.items():
+            setattr(response, key, value)
+        return response
+
+    def stage(self, data, wheel, directory, **kwargs):
+        with patch.object(
+            wheels.urllib.request.OpenerDirector, "open", return_value=self.response(data, wheel)
+        ):
+            return wheels.stage_wheel(
+                wheel,
+                directory,
+                deadline=time.monotonic() + 10,
+                max_allocated_bytes=kwargs.get("budget", 2_000_000),
+            )
+
+    def test_reviewed_inventory_is_complete_and_independently_bound(self):
+        root = Path(__file__).resolve().parents[2]
+        evidence = root / "records/compute/2026-11-07-wheel-admission"
+        digest = hashlib.sha256((evidence / "SHA256SUMS").read_bytes()).hexdigest()
+        inventory = wheels.load_inventory(
+            evidence, root / "requirements/inference.txt", manifest_sha256=digest
+        )
+        self.assertEqual(len(inventory), 198)
+        self.assertEqual(sum(w.size for w in inventory), 4_264_939_436)
+        self.assertEqual(sum(w.unpacked_bytes for w in inventory), 9_272_255_489)
+        with self.assertRaisesRegex(ValueError, "binding"):
+            wheels.load_inventory(evidence, root / "requirements/inference.txt", manifest_sha256="0" * 64)
+        with tempfile.TemporaryDirectory() as temp:
+            copy = Path(temp).resolve() / "evidence"
+            shutil.copytree(evidence, copy)
+            (copy / "selection.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                wheels.load_inventory(copy, root / "requirements/inference.txt", manifest_sha256=digest)
+
+    def test_good_wheel_is_verified_without_extracting_or_reusing(self):
+        data, wheel = self.fixture()
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp).resolve()
+            destination = self.stage(data, wheel, directory)
+            self.assertEqual(destination.read_bytes(), data)
+            self.assertEqual(list(directory.iterdir()), [destination])
+            self.assertEqual(stat.S_IMODE(destination.stat().st_mode), 0o600)
+            with patch.object(wheels.urllib.request.OpenerDirector, "open") as opener:
+                with self.assertRaises(FileExistsError):
+                    wheels.stage_wheel(
+                        wheel, directory, deadline=time.monotonic() + 10, max_allocated_bytes=2_000_000
+                    )
+                opener.assert_not_called()
+
+    def test_failed_download_is_retained_and_never_exceeds_declared_length(self):
+        data, wheel = self.fixture()
+        for payload, candidate, reason in [
+            (data[:-1], wheel, "size"),
+            (data + b"unexpected", wheel, "Oversized"),
+            (data[:-1] + b"x", wheel, "hash"),
+            (data, replace(wheel, sha256="0" * 64), "hash"),
+        ]:
+            with self.subTest(reason=reason), tempfile.TemporaryDirectory() as temp:
+                directory = Path(temp).resolve()
+                with self.assertRaisesRegex(ValueError, reason):
+                    self.stage(payload, candidate, directory)
+                self.assertLessEqual((directory / wheel.filename).stat().st_size, wheel.size)
+
+    def test_response_contract_refuses_redirect_range_and_encoding_before_body(self):
+        data, wheel = self.fixture()
+        cases: list[dict[str, Any]] = [
+            {"status": 206},
+            {"status": 302},
+            {"geturl": lambda: "https://example.com/"},
+            {"headers": {}},
+            {"headers": {"Content-Length": str(wheel.size), "Content-Encoding": "gzip"}},
+            {"headers": {"Content-Length": str(wheel.size), "Transfer-Encoding": "chunked"}},
+        ]
+        for changes in cases:
+            with self.subTest(changes=changes), tempfile.TemporaryDirectory() as temp:
+                response = self.response(data, wheel, **changes)
+                with patch.object(wheels.urllib.request.OpenerDirector, "open", return_value=response):
+                    with self.assertRaisesRegex(ValueError, "response"):
+                        wheels.stage_wheel(
+                            wheel,
+                            Path(temp).resolve(),
+                            deadline=time.monotonic() + 10,
+                            max_allocated_bytes=2_000_000,
+                        )
+                self.assertEqual((Path(temp) / wheel.filename).stat().st_size, 0)
+        with self.assertRaisesRegex(ValueError, "redirect"):
+            wheels._NoRedirect().redirect_request(None)
+
+    def test_deadline_rechecked_after_blocking_read_before_write(self):
+        data, wheel = self.fixture()
+        current = [10.0]
+        response = self.response(data, wheel)
+        original = response.read
+
+        def delayed_read(size):
+            current[0] = 21.0
+            return original(size)
+
+        response.read = delayed_read
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp).resolve()
+            with (
+                patch.object(wheels.time, "monotonic", side_effect=lambda: current[0]),
+                patch.object(wheels.urllib.request.OpenerDirector, "open", return_value=response),
+                self.assertRaisesRegex(ValueError, "deadline"),
+            ):
+                wheels.stage_wheel(wheel, directory, deadline=20.0, max_allocated_bytes=2_000_000)
+            self.assertEqual((directory / wheel.filename).stat().st_size, 0)
+
+    def test_dangerous_paths_special_entries_and_wrong_expansion_are_refused(self):
+        for names, mode in [
+            (("../escape",), None),
+            (("/escape",), None),
+            (("a//b",), None),
+            (("C:escape",), None),
+            (("a\\b",), None),
+            (("a", "a/b"), None),
+            (("link",), stat.S_IFLNK | 0o777),
+            (("fifo",), stat.S_IFIFO | 0o600),
+        ]:
+            with self.subTest(names=names, mode=mode), tempfile.TemporaryDirectory() as temp:
+                data, wheel = self.fixture(names, mode)
+                with self.assertRaises(ValueError):
+                    self.stage(data, wheel, Path(temp).resolve())
+        data, wheel = self.fixture()
+        for changed in [
+            replace(wheel, unpacked_bytes=wheel.unpacked_bytes + 1),
+            replace(wheel, central_sha256="0" * 64),
+        ]:
+            with tempfile.TemporaryDirectory() as temp, self.assertRaises(ValueError):
+                self.stage(data, changed, Path(temp).resolve())
+        with self.assertWarns(UserWarning):
+            data, wheel = self.fixture(("duplicate", "duplicate"))
+        with tempfile.TemporaryDirectory() as temp, self.assertRaisesRegex(ValueError, "duplicate"):
+            self.stage(data, wheel, Path(temp).resolve())
+
+    def test_deadline_budget_url_and_private_path_fail_before_network(self):
+        data, wheel = self.fixture()
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp).resolve()
+            with patch.object(wheels.urllib.request.OpenerDirector, "open") as opener:
+                for deadline, budget in [(time.monotonic() - 1, 2_000_000), (time.monotonic() + 10, 1)]:
+                    with self.assertRaises(ValueError):
+                        wheels.stage_wheel(wheel, directory, deadline=deadline, max_allocated_bytes=budget)
+                with self.assertRaisesRegex(ValueError, "URL"):
+                    wheels.stage_wheel(
+                        replace(wheel, url="https://example.com/a.whl"),
+                        directory,
+                        deadline=time.monotonic() + 10,
+                        max_allocated_bytes=2_000_000,
+                    )
+                directory.chmod(0o755)
+                with self.assertRaisesRegex(ValueError, "private"):
+                    self.stage(data, wheel, directory)
+                opener.assert_not_called()
+            self.assertEqual(list(directory.iterdir()), [])
+
+    def test_symlinks_hardlinks_and_sparse_logical_usage_are_refused_or_counted(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            stage = root / "stage"
+            stage.mkdir(mode=0o700)
+            target = root / "target"
+            target.write_bytes(b"keep")
+            link = stage / "link"
+            link.symlink_to(target)
+            with self.assertRaises(ValueError):
+                wheels.allocated_bytes(stage)
+            link.unlink()
+            os.link(target, link)
+            with self.assertRaises(ValueError):
+                wheels.allocated_bytes(stage)
+            link.unlink()
+            with (stage / "sparse").open("wb") as stream:
+                stream.truncate(1_000_000)
+            self.assertGreaterEqual(wheels.allocated_bytes(stage), 1_000_000)
+            alias = root / "alias"
+            alias.symlink_to(stage)
+            with self.assertRaises(OSError):
+                wheels.allocated_bytes(alias)
+            self.assertEqual(target.read_bytes(), b"keep")
+
+    def test_preallocation_cannot_hide_another_files_delayed_allocation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp).resolve()
+            delayed = directory / "delayed"
+            delayed.write_bytes(b"x" * 8192)
+            preallocated = directory / "preallocated"
+            preallocated.touch()
+            delayed_inode = delayed.stat().st_ino
+            preallocated_inode = preallocated.stat().st_ino
+            original = os.fstat
+
+            def mixed_views(fd):
+                info = original(fd)
+                if info.st_ino not in (delayed_inode, preallocated_inode):
+                    return info
+                fields = {
+                    key: getattr(info, key)
+                    for key in ("st_size", "st_mode", "st_uid", "st_dev", "st_ino", "st_nlink")
+                }
+                fields["st_blocks"] = 0 if info.st_ino == delayed_inode else 16
+                return SimpleNamespace(**fields)
+
+            with patch.object(wheels.os, "fstat", side_effect=mixed_views):
+                self.assertGreaterEqual(wheels.allocated_bytes(directory), 20_480)
+
+    def test_tree_scan_count_does_not_grow_with_download_chunks(self):
+        data, wheel = self.fixture()
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp).resolve()
+            (directory / "previous-wheel").write_bytes(b"retained")
+            with (
+                patch.object(wheels, "CHUNK", 32),
+                patch.object(wheels, "_usage", wraps=wheels._usage) as scans,
+            ):
+                result = self.stage(data, wheel, directory)
+            self.assertGreater(len(data), 3 * 32)
+            self.assertEqual(scans.call_count, 2)
+            self.assertEqual(result.read_bytes(), data)
+            self.assertEqual((directory / "previous-wheel").read_bytes(), b"retained")
 
 
 if __name__ == "__main__":

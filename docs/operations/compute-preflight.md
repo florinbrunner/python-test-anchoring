@@ -256,3 +256,21 @@ block accounting and fresh quota checks. Actual installed peak remains unknown;
 unexpected sizes or files stop provisioning. The next lead action is implementation
 and independent review of that bounded installer, including its bootstrap. No
 repeat authentication is needed while this local work proceeds.
+
+The [staging component](../../scripts/slurm/pace_wheels.py) binds the retained
+inventory to a separately reviewed manifest digest, downloads only exact wheel
+URLs into exclusive private files, checks full hashes and admitted ZIP metadata,
+and retains partial failures. Its fixture tests use inert bytes; no real wheel
+has been downloaded with it. This component has no remote CLI and requires the
+caller to establish authority, CPU admission, quota and process supervision.
+
+The [bootstrap observation](../../records/compute/2026-11-07-installer-bootstrap/observation.json)
+binds the already pinned pip 26.3 wheel: 1,950,951 compressed bytes and 6,187,545
+declared member bytes. The installer must invoke the fresh venv interpreter
+directly with isolated flags; pip's `--python` re-execution drops those interpreter
+flags. Later target-interpreter starts can execute installed `.pth` files, so
+metadata inventory uses the trusted base interpreter with site initialization
+disabled and an explicit target site-packages path. Remaining orchestration must
+also handle the expected venv `lib64` link, verify filesystem allocation units and
+fresh user quota, and bound installation writes. A polling monitor is not a hard
+aggregate filesystem quota.
