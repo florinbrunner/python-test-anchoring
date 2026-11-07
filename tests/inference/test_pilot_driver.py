@@ -43,6 +43,14 @@ def scheduler():
     )
 
 
+def held_scheduler(reason="JobHeldUser"):
+    return (
+        scheduler()
+        .replace("JobState=RUNNING", f"JobState=PENDING Reason={reason}")
+        .replace("AllocTRES=", "ReqTRES=")
+    )
+
+
 class PilotDriverTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -123,6 +131,17 @@ class PilotDriverTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pilot.check_job(job(), scheduler() + "\n" + scheduler())
 
+    def test_held_job_requires_exact_pending_user_hold_and_requested_resources(self):
+        self.assertEqual(pilot.check_job(job(), held_scheduler(), running=False, held=True), 3510)
+        for output in (
+            held_scheduler("Resources"),
+            held_scheduler().replace("JobState=PENDING", "JobState=RUNNING"),
+            held_scheduler().replace("ReqTRES=cpu=8,mem=32G,node=1,gres/gpu=1", "ReqTRES=cpu=8,mem=32G,node=1,gres/gpu=2"),
+            held_scheduler() + "\n" + held_scheduler(),
+        ):
+            with self.subTest(output=output), self.assertRaises(ValueError):
+                pilot.check_job(job(), output, running=False, held=True)
+
     def test_allocation_replay_same_identity_only_and_partial_record_is_not_retry(self):
         pilot.reserve_allocation(self.runtime, "a" * 64)
         pilot.reserve_allocation(self.runtime, "a" * 64)
@@ -135,6 +154,44 @@ class PilotDriverTests(unittest.TestCase):
             path.write_bytes(content)
             with self.assertRaises((ValueError, json.JSONDecodeError)):
                 pilot.reserve_allocation(self.runtime, "a" * 64)
+
+    def test_bind_persists_exact_job_and_budget_before_held_state_check_and_is_idempotent(self):
+        path = self.course / "state/pilot-allocation.json"
+
+        def observe(job_value):
+            self.assertTrue(path.is_file())
+            self.assertEqual(json.loads(path.read_text())["job"], job_value)
+            return held_scheduler()
+
+        with (
+            patch.object(pilot, "observe_job", side_effect=observe),
+            patch.object(pilot.subprocess, "run") as submit_or_release,
+        ):
+            pilot.bind_recorded(self.root)
+            first = path.read_bytes()
+            pilot.bind_recorded(self.root)
+
+        self.assertEqual(path.read_bytes(), first)
+        value = json.loads(first)
+        self.assertEqual(value["budget"], self.runtime["budget"])
+        self.assertEqual(
+            value["runtime_sha256"], hashlib.sha256((self.root / pilot.RUNTIME).read_bytes()).hexdigest()
+        )
+        submit_or_release.assert_not_called()
+
+    def test_failed_held_check_retains_record_for_cancellation(self):
+        path = self.course / "state/pilot-allocation.json"
+        with patch.object(pilot, "observe_job", return_value=held_scheduler("Resources")):
+            with self.assertRaisesRegex(ValueError, "user hold"):
+                pilot.bind_recorded(self.root)
+
+        self.assertTrue(path.is_file())
+        with (
+            patch.object(pilot, "observe_job", return_value=held_scheduler("Resources")),
+            patch.object(pilot.subprocess, "run") as cancel,
+        ):
+            pilot.cancel_recorded()
+        self.assertEqual(cancel.call_args.args[0], ["/usr/bin/scancel", "--clusters", "ice-slurm", "12345"])
 
     def test_complete_replay_does_not_rehash_or_construct_model(self):
         backend = FakeBackend()

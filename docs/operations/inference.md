@@ -239,8 +239,21 @@ caches go under the course root before any heavyweight import.
 The operational sequence is deliberately one job: review the concrete plan, persist
 its launch intent and budget reservation, submit the held script once, reconcile
 its returned job ID, bind that ID in the reviewed runtime record, then release only
-that held job. A lost submission response requires looking up the unique name and
-principal; it does not authorize a second submission. The script's `#SBATCH` values
+that held job. After updating the runtime authorization with the exact returned or
+reconciled job ID and rebinding the generation authorization to its byte hash, run
+`python -m scripts.slurm.pilot bind --root CHECKOUT`. `bind` writes the immutable
+`state/pilot-allocation.json` first, then requires exactly one scheduler row for
+that ID, the reviewed owner/name/resources/budget, `JobState=PENDING`, and
+`Reason=JobHeldUser`. It never submits or releases. Only after it succeeds may the
+lead release that exact ID. If binding or another pre-release check fails, the held
+job and allocation receipt remain available to
+`python -m scripts.slurm.pilot cancel --root CHECKOUT`; cancellation rechecks the
+recorded ID/name/principal before `scancel` and does not require active generation
+authorization. A retry of `bind` is idempotent for the same runtime/job/budget and
+refuses a different record. If the `sbatch` response is lost, do not resubmit:
+reconcile the unique job name and principal, proceed only with one exact matching
+job ID, and stop with the job held if zero or multiple candidates remain. The
+script's `#SBATCH` values
 are literal, and `--no-requeue` prevents hidden restart allocations. `--export=NIL` avoids
 Slurm's implicit login-environment import; the script sets `/usr/bin:/bin` as PATH
 and uses an absolute course interpreter. The prepared driver uses
