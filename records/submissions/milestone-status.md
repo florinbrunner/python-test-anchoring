@@ -1,6 +1,6 @@
 # Milestone preparation and submission status
 
-Updated November 7, 2026 for the 08:00 ET refresh. T007 remains in review under
+Updated November 7, 2026 for the 12:00 ET evidence reconciliation. T007 remains in review under
 session `d8661c7a-cafc-452f-b73d-ca869b596d49`, epoch 1, in
 [PR 52](https://github.com/florinbrunner/python-test-anchoring/pull/52).
 
@@ -41,6 +41,15 @@ remains in force; document refreshes do not authorize research execution.
 
 ## Current artifact and detector check
 
+The noon check found no new code, receipts, human reviews or compatibility evidence
+that changes the milestone claims. The source and PDF are byte-for-byte unchanged
+from 08:00 ET. Fresh reviewer `4a496c9c-f95d-4ad7-bb89-9f4db9ac3d79` checked the
+current facts, one-page layout and all six retained evidence hashes. Regenerating
+the extraction reproduced the saved text exactly, and all 554 PDF words match the
+submitted text. No new detector scan was run; the report below remains the earlier
+08:00 observation for these exact bytes. The noon disposition and actual completion
+time are recorded in the [refresh record](milestone-refresh.json).
+
 The [08:00 refresh record](milestone-revisions/06-refresh-0800/scan.json) binds the
 source, one-page PDF, exact extraction, submitted text, UI observation and screenshot.
 The PDF has 10.5-point body text and 554 extracted words including title, authors and
@@ -56,7 +65,7 @@ eleven Low AI impact. Full hover coverage remains unknown. This is an exact text
 reported Chrome upload-permission limitation was not re-prompted. Detector results
 do not establish authorship or correctness; Human classification was not achieved.
 The three substantive detector-informed rewrites were exhausted before this refresh.
-This was a factual update, with no arbitrary changes to chase the detector.
+The 08:00 revision was a factual update, with no arbitrary changes to chase the detector.
 
 Codex used the write-like-florin skill for prose and the PDF skill for rendering
 and visual checks. The submission explicitly discloses implementation and writing
@@ -65,7 +74,7 @@ Agent artifact review is not human approval or full T007 acceptance.
 
 ## Schedule and retention
 
-The existing lead heartbeat owns the remaining 12:00, 16:00 and final 20:00 ET
+The existing lead heartbeat owns the remaining 16:00 and final 20:00 ET
 slots on November 7. It processes only the latest due unfinished slot, preserves
 human edits and records actual completion time if delayed. It requires the Mac and
 app to be available. No duplicate monitor or coursework upload is authorized.

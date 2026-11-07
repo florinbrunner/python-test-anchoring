@@ -15,9 +15,9 @@
     "final_slot": "2026-11-07T20:00:00-05:00",
     "driver": "Existing lead heartbeat aligned to quarter-hours"
   },
-  "completed_slot": "2026-11-07T08:00:00-05:00",
-  "completed_at": "2026-11-07T13:10:12.121682+00:00",
-  "completion_kind": "Scheduled factual refresh; exact final text-control scan complete; Human classification not achieved",
+  "completed_slot": "2026-11-07T12:00:00-05:00",
+  "completed_at": "2026-11-07T17:02:57.768411+00:00",
+  "completion_kind": "Scheduled evidence reconciliation; source and PDF unchanged; prior exact text-control scan retained",
   "source": {
     "path": "docs/deliverables/milestone/milestone.md",
     "sha256": "sha256:c49eaec65fc63ae7dc9b7c6b00391bec80d77d39bde21a68f443d07eff33a401"
@@ -116,5 +116,37 @@
     "Use only verified evidence and preserve fixture, development and held-out distinctions.",
     "Stop all milestone refreshes after the final scheduled slot.",
     "Refreshes do not authorize new research runs or coursework submission."
-  ]
+  ],
+  "latest_reconciliation": {
+    "scheduled_slot": "2026-11-07T12:00:00-05:00",
+    "completed_at": "2026-11-07T17:02:57.768411+00:00",
+    "operation": "cf2a9204-bbd0-4d32-9a5c-40f8c648ddcc",
+    "reviewed_submission": "https://github.com/florinbrunner/python-test-anchoring/commit/2eb48045e9901e3fb95f50f926867d5b79293b9c",
+    "main_commit": "https://github.com/florinbrunner/python-test-anchoring/commit/a916a2a58828e979bf100c3f4096a5ab78332116",
+    "decision": "No new code, receipts, human review or compatibility evidence changes the milestone claims; preserve the current source and PDF.",
+    "intake_pending": 0,
+    "submission_heads_unchanged": [
+      52,
+      54,
+      65,
+      91
+    ],
+    "compatibility_report_available": false,
+    "artifact_changed": false,
+    "source_sha256": "sha256:c49eaec65fc63ae7dc9b7c6b00391bec80d77d39bde21a68f443d07eff33a401",
+    "pdf_sha256": "sha256:29028c75ffad33d2f8867f5bab51d39d6554ede43cc7ccc9148e6ec9e980dde8",
+    "scan_disposition": "No new scan: exact source, PDF, extraction and submitted text match the 08:00 ET artifact; retained report is an earlier observation, not a noon scan.",
+    "retained_scan_record": "records/submissions/milestone-revisions/06-refresh-0800/scan.json",
+    "scoped_artifact_review": {
+      "reviewer_session": "4a496c9c-f95d-4ad7-bb89-9f4db9ac3d79",
+      "verdict": "accept",
+      "scope": "Current facts and one-page PDF layout independently checked; all six retained evidence hashes and exact extraction/submitted-text identity verified.",
+      "human_approval": false,
+      "full_task_complete": false
+    },
+    "main_ci": {
+      "run": "https://github.com/florinbrunner/python-test-anchoring/actions/runs/42385002450",
+      "conclusion": "success"
+    }
+  }
 }
