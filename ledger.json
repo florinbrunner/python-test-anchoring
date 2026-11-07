@@ -22917,6 +22917,50 @@
         "op": "88043d38-d087-4d05-861d-47a1c4a0cd00",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794043257,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "7d52b0d8-601a-4c83-8952-9115427ba37a",
+          "base": "main",
+          "epoch": null,
+          "head": "f66b802944ee4f2bf0804e2b0bcf4d84dbb97828",
+          "merge_commit": "85fac2d3959a7bed5ee5d0dc07bbc261bfbac323",
+          "merged": false,
+          "pr": 87,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "f66b802944ee4f2bf0804e2b0bcf4d84dbb97828",
+        "note": "Independent exact-head review accepted the one-file catalog append. All 28 previous task definitions remain unchanged; dependency DAG and scoped path ownership verified. T029 enables bounded offline runtime/driver preparation while preserving human data validation, existing launch authorization, one-GPU-hour accounting and shared-infrastructure boundaries. 246 tests, full quality/contracts and both audits passed. No execution or provisioning authorized by this registration.",
+        "op": "9d558c97-eb59-40a2-a059-4b0a33dc0d96",
+        "pr": 87,
+        "session": "f540e6d2-b347-45fa-a5ac-85236ddb2a03",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "9d558c97-eb59-40a2-a059-4b0a33dc0d96",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794043257,
+          "fix_rounds": 0,
+          "head": "f66b802944ee4f2bf0804e2b0bcf4d84dbb97828",
+          "note": "Independent exact-head review accepted the one-file catalog append. All 28 previous task definitions remain unchanged; dependency DAG and scoped path ownership verified. T029 enables bounded offline runtime/driver preparation while preserving human data validation, existing launch authorization, one-GPU-hour accounting and shared-infrastructure boundaries. 246 tests, full quality/contracts and both audits passed. No execution or provisioning authorized by this registration.",
+          "pr": 87,
+          "recoveries": 0,
+          "session": "f540e6d2-b347-45fa-a5ac-85236ddb2a03",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -28921,6 +28965,26 @@
         "task": "_intake"
       }
     },
+    "9d558c97-eb59-40a2-a059-4b0a33dc0d96": {
+      "fingerprint": "d6ee9a9883aef6b8249c2bfaa7cfeb5ad37bb0e75b27f97e2b769b507276238e",
+      "result": {
+        "action": "review",
+        "op": "9d558c97-eb59-40a2-a059-4b0a33dc0d96",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794043257,
+          "fix_rounds": 0,
+          "head": "f66b802944ee4f2bf0804e2b0bcf4d84dbb97828",
+          "note": "Independent exact-head review accepted the one-file catalog append. All 28 previous task definitions remain unchanged; dependency DAG and scoped path ownership verified. T029 enables bounded offline runtime/driver preparation while preserving human data validation, existing launch authorization, one-GPU-hour accounting and shared-infrastructure boundaries. 246 tests, full quality/contracts and both audits passed. No execution or provisioning authorized by this registration.",
+          "pr": 87,
+          "recoveries": 0,
+          "session": "f540e6d2-b347-45fa-a5ac-85236ddb2a03",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "9d650fac-6553-4cd3-af67-1575bbe9e404": {
       "fingerprint": "4507ba1de394991f185afdc2fde758faa272962a64d93f130f6ddf9fb45594bf",
       "result": {
@@ -32461,6 +32525,18 @@
       "recoveries": 0,
       "session": "09aff459-d302-4fd5-9943-637515910f46",
       "task": "T028",
+      "verdict": "accept"
+    },
+    "87": {
+      "actor": "florinbrunner",
+      "at": 1794043257,
+      "fix_rounds": 0,
+      "head": "f66b802944ee4f2bf0804e2b0bcf4d84dbb97828",
+      "note": "Independent exact-head review accepted the one-file catalog append. All 28 previous task definitions remain unchanged; dependency DAG and scoped path ownership verified. T029 enables bounded offline runtime/driver preparation while preserving human data validation, existing launch authorization, one-GPU-hour accounting and shared-infrastructure boundaries. 246 tests, full quality/contracts and both audits passed. No execution or provisioning authorized by this registration.",
+      "pr": 87,
+      "recoveries": 0,
+      "session": "f540e6d2-b347-45fa-a5ac-85236ddb2a03",
+      "task": "ADMIN",
       "verdict": "accept"
     }
   },
