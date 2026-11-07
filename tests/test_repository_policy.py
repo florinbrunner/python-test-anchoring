@@ -10,17 +10,42 @@ from typing import Any
 from unittest.mock import patch
 
 from scripts.quality import (
+    HISTORICAL_SANDBOX_SOURCES,
     MBPP_ASSET_SHA256,
     MBPP_ASSET_URL,
     MBPP_ASSET_VERSION,
+    historical_sandbox_digests,
     quality_paths,
     sandbox_fixture_digests,
+    target_lock_pins,
 )
 from scripts.quality import main as quality_main
 from scripts.repository_policy import check_branch, owner_for
 
 
 class QualityInventoryTests(unittest.TestCase):
+    def test_historical_source_digests_require_exact_reviewed_archive(self):
+        root = Path(__file__).resolve().parents[1]
+        raw = (root / HISTORICAL_SANDBOX_SOURCES).read_bytes()
+        sources = json.loads(raw)["sources"]
+        expected = {hashlib.sha256(source.encode()).hexdigest() for source in sources.values()}
+        self.assertEqual(historical_sandbox_digests(root), expected)
+        with tempfile.TemporaryDirectory() as temporary:
+            alternate = Path(temporary)
+            destination = alternate / HISTORICAL_SANDBOX_SOURCES
+            destination.parent.mkdir(parents=True)
+            destination.write_bytes(raw)
+            self.assertEqual(historical_sandbox_digests(alternate), expected)
+            changed = json.loads(raw)
+            changed["sources"][next(iter(sources))] = "arbitrary unverified input"
+            destination.write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "independently verified"):
+                historical_sandbox_digests(alternate)
+            destination.unlink()
+            destination.symlink_to(root / HISTORICAL_SANDBOX_SOURCES)
+            with self.assertRaisesRegex(ValueError, "regular file"):
+                historical_sandbox_digests(alternate)
+
     def test_new_source_is_checked_before_staging_without_ignored_or_deleted_files(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -232,3 +257,60 @@ class OwnershipTests(unittest.TestCase):
         pr["title"] = "wip"
         with self.assertRaises(AssertionError):
             check_branch(pr, "ADMIN", "a1234567")
+
+
+class TargetLockAuditTests(unittest.TestCase):
+    def test_every_linux_dependency_remains_in_audit_without_host_markers(self):
+        digest = "a" * 64
+        lock = f"# resolved for Linux\nnvidia-cublas-cu13==13.1.0 \\\n    --hash=sha256:{digest}\ntorch==2.14.0 \\\n    --hash=sha256:{digest}\n"
+        self.assertEqual(target_lock_pins(lock), {"nvidia-cublas-cu13": "13.1.0", "torch": "2.14.0"})
+
+    def test_reject_marker_option_duplicate_missing_hash_and_unpinned(self):
+        digest = "a" * 64
+        good = f"package==1.0 \\\n    --hash=sha256:{digest}\n"
+        for bad in [
+            good.replace("package==1.0", 'package==1.0; sys_platform == "linux"'),
+            "--index-url https://example.com\n" + good,
+            good + good.replace("package", "PACKAGE"),
+            "package==1.0\nother==2.0\n    --hash=sha256:" + digest,
+            good.replace("==", ">="),
+            "# empty\n",
+            good.replace(digest, "a" * 63),
+        ]:
+            with self.subTest(lock=bad), self.assertRaises(ValueError):
+                target_lock_pins(bad)
+
+    def test_target_audit_checks_all_pins_and_rejects_markers_before_invocation(self):
+        digest = "a" * 64
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "config").mkdir()
+            item = {
+                "python": "3.11",
+                "target": "linux-x86_64",
+                "audit": "all-resolved-pins",
+                "lock": "target.txt",
+            }
+            (root / "config/dependencies.json").write_text(json.dumps({"environments": [item]}))
+            for marker in [False, True]:
+                line = "linux-only==1.0" + ('; sys_platform == "linux"' if marker else "")
+                (root / "target.txt").write_text(f"{line} \\\n    --hash=sha256:{digest}\n")
+                with (
+                    self.subTest(marker=marker),
+                    patch("scripts.quality.ROOT", root),
+                    patch("scripts.quality.quality_paths", return_value=[]),
+                    patch("scripts.quality.run") as invoke,
+                    patch("sys.argv", ["quality.py", "audit"]),
+                    patch("sys.stdout", new_callable=io.StringIO),
+                ):
+                    if marker:
+                        with self.assertRaisesRegex(ValueError, "marker-free"):
+                            quality_main()
+                        invoke.assert_not_called()
+                    else:
+                        quality_main()
+                        command = invoke.call_args.args[0]
+                        self.assertIn("--disable-pip", command)
+                        self.assertIn("--require-hashes", command)
+                        self.assertIn("--strict", command)
+                        self.assertEqual(command[-2:], ["-r", "target.txt"])

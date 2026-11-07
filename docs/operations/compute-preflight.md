@@ -1,56 +1,79 @@
 # Course compute preflight
 
-## Current decision — November 7, 2026
+## Current decision — November 7, 2026, after authenticated inventory
 
-**No-go for a model pilot.** The existing confined gateway is reachable, but its
-required root-protected isolation check needs human sudo authentication. The
-[current observation record](../../records/compute/2026-11-07-preflight.json)
-has `launch_authorized: false`. Completing this preflight task does not authorize
-T006, a GPU reservation, a model load or a download.
+**No-go for a model pilot.** Florin completed the manually authenticated PACE
+inventory at **08:52:28 UTC**. Authentication and metadata collection are now
+established for that session; the exact GPU, course environment, checkpoint
+integrity, two-human data reviews and reviewed run manifest remain unresolved.
+The [new observation](../../records/compute/2026-11-07-authenticated/observation.json)
+retains `launch_authorized: false` and `runtime_verified_for_this_project: false`.
+T028 completion does not authorize T006, a GPU reservation, a model load or a download.
 
-Florin's lead allocated T004 preparation to a Florin-owned agent in
-[Issue #47](https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6703311441).
-Christopher remains the accountable compute owner. These checks used a separate
-Mac-to-gateway SSH process with `BatchMode=yes`, a 10-second connection timeout,
-`ControlMaster=no` and `ControlPath=none`; no existing SSH control session was reused.
+Christopher remains the accountable compute owner, with temporary Florin-agent
+coverage recorded in [Issue #83](https://github.com/florinbrunner/python-test-anchoring/issues/83).
+The [raw report](../../records/compute/2026-11-07-authenticated/pace-inventory.json)
+and [reviewed helper](../../records/compute/2026-11-07-authenticated/pace-inventory.py.txt)
+are archived byte for byte, with [SHA-256 checksums](../../records/compute/2026-11-07-authenticated/SHA256SUMS).
+The helper is inert archival evidence and was not executed by T028. The earlier
+[T004 no-go record](../../records/compute/2026-11-07-preflight.json) remains unchanged.
+
+Successful report production by this exact helper supports success of its preceding
+protected policy check, live VPN PID check and tunnel-route checks for both PACE
+endpoints in the authenticated session. This is an inference from the helper and
+[owner-reported completion](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6704741567);
+the report does not separately retain those outputs or authentication output.
+It does not establish fresh forbidden-destination, IPv6/DNS or tunnel-loss tests.
+No repeated authentication request is needed for this completed inventory.
 
 | Current observation | Meaning and limit |
 | --- | --- |
-| Mac route to the gateway and default route use `en0` | This SSH connection stays on the ordinary Mac interface; no Mac GT VPN connection was started |
-| Gateway login succeeds as `pipeline_user` on `benchmark-node-01` | Gateway access works; this is not PACE authentication |
-| `tid-pace` namespace and a live `openconnect` PID exist | Presence alone does not verify current firewall policy, route confinement or successful VPN authentication |
-| Gateway public route uses `eth0` | Ordinary host traffic is not routed into the PACE namespace by this observed route |
-| `sudo -n /usr/local/sbin/tid-pace-policy-check` exits 1 with `sudo: a password is required` | Current protected policy verification is unavailable to this noninteractive session; stop before PACE access |
+| Login `login-ice-gnr-1.pace.gatech.edu`, principal `fbrunner3` | Authenticated PACE access succeeded for the observed session |
+| Association `ice-slurm`, account `coc`, QoS `coc-ice` | The account association was observed; it does not reserve capacity |
+| `coc-gpu` is UP; 1-hour default, 16-hour maximum | The existing course pilot remains capped at one GPU-hour despite the larger partition maximum |
+| Configured GPU types include `rtx_6000`, `a40`, `a100`, `mi210`, `v100` and `l40s` | `sinfo` used `%N\|%t\|%G\|%m`; `%m` reports node RAM, not GPU VRAM. Mixed or idle nodes and configured GRES counts do not establish a free, suitable GPU |
+| No `fbrunner3` jobs listed | Point-in-time queue observation, not scheduling or completion-time evidence |
+| Scratch usage 232.0/300.0 GB; 126,083/1,000,000 files | Approximately 68 GB remained across the user's existing work, not reserved for this project. Raw quota formatting and statuses are preserved; `df` capacity belongs to the shared filesystem |
+| Home usage 7.1/30.0 GB | Observed user quota, not a course storage allocation |
+| Proposed course root absent; parent reported writable | An `os.access` check, not a write test, namespace approval or provisioned environment |
+| Both pinned model snapshot directories exist; all listed files are readable symlinks with successful `stat()` | Metadata does not prove content hashes, exact targets, completeness or compatible model loading |
+| Llama has four weight files totaling 16,060,556,376 bytes, plus listed config/index/tokenizer files | The primary revision remains pinned; checkpoint contents and actual course runtime are unverified |
+| Mistral has native `consolidated.safetensors`, `params.json` and `tokenizer.model.v3` | Native-format metadata is known; no loader/tokenizer compatibility proof or `tokenizer.json` was observed |
 
-The installed policy helper compares the namespace's stateless `tid_pace_only`
-nftables table with a root-protected expected fingerprint. Its readable source and
-root ownership were inspected; its check did **not** pass because it was not run
-with the required authentication. No forbidden-destination probes or tunnel-loss
-test were performed, and the October T+ID proof remains historical evidence.
-Do not infer present IPv4/IPv6/DNS confinement from namespace or process presence.
+Florin explicitly confirmed that the applicable Meta Llama license was already
+accepted for the account used by T+ID. The [lead's provenance comment](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6704741567)
+records that chat attestation. This covers Florin's existing account; it does not
+record a new acceptance or establish another teammate's entitlement. Existing
+course model-use approval supports read-only cache use. No cache or environment
+modification, download or new license acceptance occurred in this follow-up.
 
-The next human step is the narrow policy check, without reconnecting GlobalProtect
-or restarting the existing VPN:
+## Remaining owners and actions
 
-```sh
-ssh -t factcheck-hetzner 'sudo /usr/local/sbin/tid-pace-policy-check'
-```
+| Owner | Required action before launch |
+| --- | --- |
+| Christopher, with temporary Florin-agent coverage coordinated by the lead | Verify the exact GPU type and at least 40 GB of VRAM, current schedulability, GRES/constraint names, account/QoS and CPU/RAM request. The inventory cannot supply these proofs |
+| Florin lead, with Christopher accountable for compute | Approve the course namespace, explicit capacity allowance within the shared user quota and retention plan before separate provisioning |
+| Christopher, with lead review of the concrete preparation plan | Prepare a separately owned, pinned and audited inference environment; verify checkpoint/tokenizer content hashes, exact target provenance, completeness and loader compatibility under the approved run plan. Confirm entitlement for any additional executing account |
+| Aarnav, the T001 dataset owner, and two distinct human reviewers | Record both actual human reviews of the specification, reference and defect witness using the retained isolated validation evidence |
+| Florin lead and Christopher | Review the exact manifest, generation-only requests, approved data, model/tokenizer/environment revisions, commands, request schedule, scoring bindings and inclusive cost accounting; authorize launch only after all gates are satisfied |
 
-Florin enters the gateway sudo password only in his terminal, never in chat or a
-record. A later dedicated course SSH session may also require GT password/Duo.
-Policy success must be observed before that session; do not reuse a T+ID control
-socket or claim that one terminal's sudo authentication unlocks another session.
-If noninteractive sudo remains unavailable, the lead needs a dedicated interactive
-course preflight session in which Florin completes sudo and any PACE password/Duo.
-The login check must retain the installed helper's policy, live-PID and both
-PACE-endpoint tunnel-route checks, then use SSH with `-F /dev/null`,
-`ControlMaster=no`, `ControlPath=none`, `ForwardAgent=no`, strict host-key checking
-and `/root/tid-pace/known-hosts`. Run only `hostname; id -un` first, followed by the
-reviewed metadata commands in that same authorized session. Do not change sudoers,
-copy credentials or assume an existing T+ID control socket grants course access.
-The T+ID `check-pace.sh` wrapper removes/writes its own project receipts, so it was
-read but not executed. Recovery of a missing/failed policy or tunnel needs its
-separately scoped owner action, not an automatic restart or firewall exception.
+[T003/T027](inference.md) now provide the reviewed generation adapter and separate
+secondary preparation path. [T025](curation-validation.md) completed all 109
+reference cases and the designated-defect witness in verified isolation. Those
+engineering prerequisites are complete; **the two actual human data reviews are
+still pending**. Neither agent review nor this inventory supplies them.
+
+The proposed root remains
+`/storage/ice1/6/2/fbrunner3/python-test-anchoring`, with course-owned environment,
+logs and output directories beneath it. It was not created. Preserve T+ID's
+existing environment and cache contents. Readable cache symlinks do not constitute
+a self-contained snapshot; copying links alone is not an integrity check.
+
+The original local helper/report remain lead-owned until reviewed integration
+verifies these archived bytes and checksums, then the lead deletes the temporary
+originals. Disposition review is due November 8. The observation records the exact
+source paths, owner, consumer, retention and early-supersession condition. Retain
+the committed historical evidence through submission and grading.
 
 ## Bounded pilot preparation
 
@@ -62,28 +85,13 @@ environment revisions, exact commands and complete cost accounting. The first
 model remains the pinned Llama revision below. A no-go record never substitutes for
 those positive checks.
 
-Propose `/storage/ice1/6/2/fbrunner3/python-test-anchoring` as a separate course root,
-with owned environment and output directories beneath it. This path was not checked
-or created. The lead must approve the namespace and verify quota, permissions and
-retention before provisioning. Preserve T+ID's existing environment/cache contents;
-any shared-cache use must have read-only access and approved model entitlement.
-Cache presence does not prove the account's license acceptance or permission for
-another teammate. No new license was accepted during this preflight.
-
-After authentication, refresh only the needed PACE metadata: current `coc` account
-and `coc-ice` QoS association, `coc-gpu` partition policy, an exact schedulable GPU
-type with at least 40 GB, storage/quota and read access to the pinned model files.
-Then construct a separately owned, pinned and audited inference environment and
-verify its loader/tokenizer compatibility within the approved run plan. Do not
-activate or modify the historical T+ID environment to obtain that proof.
-
 The intended Slurm allocation is one node, one verified GPU of at least 40 GB and
 at most 60 minutes. Exact GRES/constraint names, CPU/RAM request and job command
-must use the refreshed policy and reviewed T003 adapter; none is assumed runnable
-here. Every allocation, startup, failed attempt and replay consumes the same
-one-GPU-hour ceiling; a retry receives only its remaining budget. Use course-owned
-logs, atomic per-request outputs and cancellation of only the recorded course job.
-Do not hold an idle interactive allocation or launch another job to hide a failure.
+must use the refreshed policy and reviewed adapter; none is assumed runnable here.
+Every allocation, startup, failed attempt and replay consumes the same one-GPU-hour
+ceiling; a retry receives only its remaining budget. Use course-owned logs, atomic
+per-request outputs and cancellation of only the recorded course job. Do not hold
+an idle interactive allocation or launch another job to hide a failure.
 
 For one task with all three registered seeds, A/B has six generations and at most
 24,576 output tokens; A–D has twelve and at most 49,152. Runtime throughput, prefill,
@@ -91,16 +99,41 @@ model startup and queue delay are still unmeasured for this course environment, 
 these token counts do not establish a completion-time forecast. Choose the smallest
 manifest that the measured setup can fit; retain failed attempts and stop within
 the inclusive ceiling rather than silently extending it. No Slurm script was
-submitted or presented as ready before the adapter/runtime facts exist.
+submitted or presented as ready by T028.
 
-Scoring can use the verified Mac Docker boundary from
-[T002](sandbox.md), including its restricted pytest format and real reusable API
-proof. PACE's missing Apptainer observation is therefore not itself a scoring
-blocker. T002 does not authorize arbitrary candidate execution: the first dataset
-task still needs the separately reviewed validation path, isolated witness evidence
-and two actual human approvals. T003 generation preparation and T004 authentication
-work can proceed independently of those signatures. T006 remains gated until all
-required evidence and the run manifest are positively reviewed.
+Scoring can use the verified Mac Docker boundary from [T002](sandbox.md), including
+its restricted pytest format and real reusable API proof. PACE's missing Apptainer
+observation is therefore not itself a scoring blocker. The exact reviewed registry
+and run gates still apply to candidate or generated Python. T006 remains gated
+until all required evidence and the run manifest are positively reviewed.
+
+## Prepared course runtime and next action
+
+[T029's concrete plan](../../records/compute/pilot-runtime-plan.json) and
+[environment record](../../records/compute/inference-environment-plan.json) now
+specify the separate course namespace, a 20 GB provisioning ceiling, the fully
+pinned Python 3.11 inference environment, primary Llama driver and one held A100
+job. These are preparation artifacts, not evidence of installation or a model run.
+The ceiling includes 12 GB for the environment, 6 GB for writable caches and 2 GB
+for checkout/logs/results; copying model weights is excluded. Refresh user quota
+and check actual package sizes before provisioning; abort rather than spill into
+T+ID's allocation or remove its files.
+
+Florin's lead owns review of the concrete provisioning/run plan; Christopher remains
+accountable for compute. The next effects require the existing scoped authority
+and actual compatibility checks, followed by the two human dataset approvals and
+frozen manifest. [The runtime instructions](inference.md#prepared-pace-pilot-runtime)
+describe the one-job binding, retained budget record, exact-byte model verification
+and failure handling. Historical no-go observations stay unchanged. No new human
+budget approval is needed within the already approved inclusive one-GPU-hour cap.
+
+## Historical gateway check — November 7, 2026, before authentication
+
+The [T004 observation](../../records/compute/2026-11-07-preflight.json) recorded
+working Mac-to-gateway access but stopped at `sudo: a password is required` before
+PACE login. Namespace and process presence alone did not verify current confinement.
+That no-go correctly described the earlier session. The later authenticated metadata
+observation above advances that evidence without rewriting it or authorizing launch.
 
 ## Historical direct-VPN inventory — November 6, 2026
 
@@ -127,8 +160,6 @@ Observed T+ID root: `/storage/ice1/6/2/fbrunner3/tid-lab`; environment
 `venvs/vllm-0.31.0`; models under `cache/huggingface/hub`. These are existing assets
 owned by another project, not writable destinations for course work.
 
-Next T004 records a course-specific directory, current quota, job policy, approved
-pilot cap, model/license/access checks for each teammate, and environment construction.
 Native Mistral weights/tokenizer require matching loader settings; do not assume the
 HF tokenizer.json path. Hash files and lock the actual environment before evaluation.
 Cache presence and prior serving evidence do not prove present runtime feasibility.

@@ -1,0 +1,209 @@
+{
+  "observed_utc": "2026-11-07T08:52:28.476845+00:00",
+  "commands": {
+    "hostname": {
+      "argv": [
+        "hostname"
+      ],
+      "exit": 0,
+      "stdout": "login-ice-gnr-1.pace.gatech.edu\n",
+      "stderr": "",
+      "truncated": false
+    },
+    "principal": {
+      "argv": [
+        "id",
+        "-un"
+      ],
+      "exit": 0,
+      "stdout": "fbrunner3\n",
+      "stderr": "",
+      "truncated": false
+    },
+    "association": {
+      "argv": [
+        "sacctmgr",
+        "-nP",
+        "show",
+        "assoc",
+        "where",
+        "user=fbrunner3",
+        "format=Cluster,Account,Partition,QOS"
+      ],
+      "exit": 0,
+      "stdout": "ice-slurm|coc||coc-ice\n",
+      "stderr": "",
+      "truncated": false
+    },
+    "gpu_partition": {
+      "argv": [
+        "scontrol",
+        "show",
+        "partition",
+        "coc-gpu"
+      ],
+      "exit": 0,
+      "stdout": "PartitionName=coc-gpu\n   AllowGroups=ALL AllowAccounts=ALL AllowQos=ice-pace-staff,coc-ice,coc-students,coc-grade\n   AllocNodes=ALL Default=NO QoS=coc-gpu\n   DefaultTime=01:00:00 DisableRootJobs=NO Exclusive=NO GraceTime=0 Hidden=NO\n   MaxNodes=UNLIMITED MaxTime=16:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED\n   NodeSets=gpu-v100,gpu-rtx6000,gpu-a40,gpu-a100,gpu-mi210,gpu-l40s\n   Nodes=atl1-1-01-005-5-0,atl1-1-01-005-7-0,atl1-1-01-005-9-0,atl1-1-01-005-11-0,atl1-1-01-005-13-0,atl1-1-01-005-15-0,atl1-1-01-005-17-0,atl1-1-01-005-19-0,atl1-1-02-009-31-0,atl1-1-02-009-32-0,atl1-1-02-009-33-0,atl1-1-02-010-31-0,atl1-1-02-010-32-0,atl1-1-02-010-33-0,atl1-1-02-010-34-0,atl1-1-02-010-35-0,atl1-1-02-010-36-0,atl1-1-02-011-31-0,atl1-1-02-011-32-0,atl1-1-03-004-21-0,atl1-1-03-004-23-0,atl1-1-03-004-25-0,atl1-1-03-004-27-0,atl1-1-03-007-33-0,atl1-1-03-007-35-0\n   PriorityJobFactor=1 PriorityTier=10 RootOnly=NO ReqResv=NO OverSubscribe=NO\n   OverTimeLimit=NONE PreemptMode=REQUEUE\n   State=UP TotalCPUs=1080 TotalNodes=25 SelectTypeParameters=NONE\n   JobDefaults=(null)\n   DefMemPerCPU=4096 MaxMemPerNode=UNLIMITED\n   TRES=cpu=1080,mem=12217000M,node=25,billing=1080,gres/gpu=78,gres/gpu:a100=8,gres/gpu:a40=4,gres/gpu:l40s=32,gres/gpu:mi210=4,gres/gpu:rtx_6000=8,gres/gpu:v100=22\n\n",
+      "stderr": "",
+      "truncated": false
+    },
+    "gpu_nodes": {
+      "argv": [
+        "sinfo",
+        "-N",
+        "-h",
+        "-p",
+        "coc-gpu",
+        "-o",
+        "%N|%t|%G|%m"
+      ],
+      "exit": 0,
+      "stdout": "atl1-1-01-005-5-0|mix|gpu:rtx_6000:4(S:0-1)|385000\natl1-1-01-005-7-0|mix|gpu:rtx_6000:4(S:0-1)|385000\natl1-1-01-005-9-0|mix|gpu:a40:2(S:2,5)|515000\natl1-1-01-005-11-0|mix|gpu:a40:2(S:2,5)|515000\natl1-1-01-005-13-0|mix-|gpu:a100:2(S:2,5)|515000\natl1-1-01-005-15-0|mix-|gpu:a100:2(S:2,5)|515000\natl1-1-01-005-17-0|idle|gpu:mi210:2|515000\natl1-1-01-005-19-0|idle|gpu:mi210:2|515000\natl1-1-02-009-31-0|mix|gpu:v100:2(S:0-1)|385000\natl1-1-02-009-32-0|mix|gpu:v100:2(S:0-1)|385000\natl1-1-02-009-33-0|mix|gpu:v100:2(S:0-1)|385000\natl1-1-02-010-31-0|idle|gpu:v100:2(S:0-1)|385000\natl1-1-02-010-32-0|idle|gpu:v100:2(S:0-1)|385000\natl1-1-02-010-33-0|idle|gpu:v100:2(S:0-1)|385000\natl1-1-02-010-34-0|idle|gpu:v100:2(S:0-1)|385000\natl1-1-02-010-35-0|idle|gpu:v100:2(S:0-1)|385000\natl1-1-02-010-36-0|idle|gpu:v100:2(S:0-1)|385000\natl1-1-02-011-31-0|mix|gpu:v100:2(S:0-1)|385000\natl1-1-02-011-32-0|mix|gpu:v100:2(S:0-1)|385000\natl1-1-03-004-21-0|mix|gpu:l40s:8(S:0-3)|773000\natl1-1-03-004-23-0|drain|gpu:l40s:8(S:0-3)|773000\natl1-1-03-004-25-0|mix-|gpu:l40s:8(S:0-3)|773000\natl1-1-03-004-27-0|mix-|gpu:l40s:8(S:0-3)|773000\natl1-1-03-007-33-0|mix-|gpu:a100:2(S:2,5)|515000\natl1-1-03-007-35-0|mix-|gpu:a100:2(S:2,5)|515000\n",
+      "stderr": "",
+      "truncated": false
+    },
+    "own_jobs": {
+      "argv": [
+        "squeue",
+        "-h",
+        "-u",
+        "fbrunner3",
+        "-o",
+        "%i|%P|%T|%M|%l|%R"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "truncated": false
+    },
+    "quota": {
+      "argv": [
+        "pace-quota"
+      ],
+      "exit": 0,
+      "stdout": "\nGathering storage and job accounting information for user: fbrunner3\n\n  ** Please note that the information and display format of this tool **\n  ** is subject to change and should *not* be used for scripting.    **\n\n\n\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\n                                          Welcome to the ICE Cluster!                                           \n================================================================================================================\u001b[m\n\u001b[94m * Your Name (as PACE knows it)          :   \u001b[mFlorin Dominik Brunner        \n\u001b[94m * UserID                                :   \u001b[m3030262                       \n\u001b[94m * Username                              :   \u001b[mfbrunner3                     \n\u001b[94m * Your Email (for PACE contact)         :   \u001b[m                              \n\n\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\n                                                  ICE Storage                                                   \n================================================================================================================\u001b[m\nFilesystem                                             Usage (GB)    Limit      %   File Count      Limit      %\nHome:/home/hice1/fbrunner3                                    7.1     30.0  23.8%   \nScratch:/storage/ice1/6/2/fbrunner3                         232.0    300.0  77.3%       126083    1000000  12.6%   \n",
+      "stderr": "",
+      "truncated": false
+    },
+    "filesystem": {
+      "argv": [
+        "df",
+        "-h",
+        "/storage/ice1/6/2/fbrunner3"
+      ],
+      "exit": 0,
+      "stdout": "Filesystem                                                                     Size  Used Avail Use% Mounted on\n172.27.64.26@o2ib,172.27.68.89@o2ib:172.27.64.27@o2ib,172.27.68.90@o2ib:/ice1  4.3P  235T  3.8P   6% /storage/ice1\n",
+      "stderr": "",
+      "truncated": false
+    }
+  },
+  "course_root": {
+    "path": "/storage/ice1/6/2/fbrunner3/python-test-anchoring",
+    "exists": false,
+    "parent_writable": true
+  },
+  "cached_models": [
+    {
+      "path": "/storage/ice1/6/2/fbrunner3/tid-lab/cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+      "exists": true,
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 855,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "generation_config.json",
+          "bytes": 184,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "model-00001-of-00004.safetensors",
+          "bytes": 4976698672,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "model-00002-of-00004.safetensors",
+          "bytes": 4999802720,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "model-00003-of-00004.safetensors",
+          "bytes": 4915916176,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "model-00004-of-00004.safetensors",
+          "bytes": 1168138808,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "model.safetensors.index.json",
+          "bytes": 23950,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "special_tokens_map.json",
+          "bytes": 296,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 9085657,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "tokenizer_config.json",
+          "bytes": 55351,
+          "readable": true,
+          "symlink": true
+        }
+      ]
+    },
+    {
+      "path": "/storage/ice1/6/2/fbrunner3/tid-lab/cache/huggingface/hub/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "exists": true,
+      "files": [
+        {
+          "name": "config.json",
+          "bytes": 601,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "consolidated.safetensors",
+          "bytes": 14496078512,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "generation_config.json",
+          "bytes": 116,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "params.json",
+          "bytes": 202,
+          "readable": true,
+          "symlink": true
+        },
+        {
+          "name": "tokenizer.model.v3",
+          "bytes": 587404,
+          "readable": true,
+          "symlink": true
+        }
+      ]
+    }
+  ]
+}

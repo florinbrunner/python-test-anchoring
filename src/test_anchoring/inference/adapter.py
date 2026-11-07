@@ -52,7 +52,18 @@ def authorize(root: Path, purpose: str) -> tuple[dict[str, Any], dict[str, Any]]
     """
     if purpose not in GATES:
         raise ValueError("unknown generation purpose")
-    gate = GATES[purpose]
+    return _authorize_records(root, purpose, GATES[purpose], manifest_digest)
+
+
+def _authorize_records(
+    root: Path,
+    purpose: str,
+    gate: str,
+    identify: Callable[[Any], str],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Shared reviewed-record checks; callers fix their gate and strict validator."""
+    if purpose not in GATES:
+        raise ValueError("unknown generation purpose")
     approval, approval_sha = read_record(root, f"{gate}/generation-authorization.json")
     keys(approval, {"version", "purpose", "manifest_sha256", "research_sha256", "evidence"}, "authorization")
     if type(approval["version"]) is not int or approval["version"] != 1 or approval["purpose"] != purpose:
@@ -63,7 +74,7 @@ def authorize(root: Path, purpose: str) -> tuple[dict[str, Any], dict[str, Any]]
     if purpose == "evaluation" and research.get("evaluation_enabled") is not True:
         raise ValueError("evaluation is not frozen and enabled")
     manifest, file_sha = read_record(root, f"{gate}/generation-manifest.json", limit=MANIFEST_LIMIT)
-    identity = manifest_digest(manifest)
+    identity = identify(manifest)
     if file_sha != approval["manifest_sha256"] or manifest["purpose"] != purpose:
         raise ValueError("frozen generation manifest mismatch")
     primary = research["primary"]
@@ -166,9 +177,17 @@ def write_once(path: Path, raw: bytes) -> None:
         os.unlink(temporary)
 
 
-def completed(directory: Path, request: dict[str, Any], manifest_sha: str) -> dict[str, Any]:
+def completed(
+    directory: Path,
+    request: dict[str, Any],
+    manifest_sha: str,
+    *,
+    receipt_sha256: str | None = None,
+) -> dict[str, Any]:
     """Interrupted or modified artifacts never cause automatic regeneration."""
-    receipt, _ = read_record(directory, "receipt.json")
+    receipt, receipt_sha = read_record(directory, "receipt.json")
+    if receipt_sha256 is not None and receipt_sha != receipt_sha256:
+        raise ValueError("reviewed source receipt changed")
     attempt, _ = read_record(directory, "attempt.json")
     if (
         attempt.get("request") != request
@@ -212,7 +231,24 @@ def run_shard(
     is not called before current reviewed-record checks pass. An unresolved attempt
     stops replay; failed attempts are retained and are never retried for quality.
     """
-    manifest, authority = authorize(root, purpose)
+
+    def admit() -> tuple[dict[str, Any], dict[str, Any], dict[int, dict[str, Any]]]:
+        manifest, authority = authorize(root, purpose)
+        return manifest, authority, {}
+
+    return _run_shard(root, purpose, shard, backend_factory, admit, "generations")
+
+
+def _run_shard(
+    root: Path,
+    purpose: str,
+    shard: int,
+    backend_factory: Callable[[dict[str, Any]], Backend],
+    admit: Callable[[], tuple[dict[str, Any], dict[str, Any], dict[int, dict[str, Any]]]],
+    collection: str,
+) -> list[dict[str, Any]]:
+    """Shared durable writer; admission supplies verified, artifact-free reused cells."""
+    manifest, authority, reused = admit()
     if type(shard) is not int or shard < 0:
         raise ValueError("invalid shard")
     requests = [row for row in manifest["requests"] if row["shard"] == shard]
@@ -220,7 +256,7 @@ def run_shard(
         raise ValueError("shard absent from manifest")
     identity = authority["manifest_sha256"]
     output_scope = "records/pilot" if purpose == "pilot" else "records/runs"
-    output = root / output_scope / "generations" / identity
+    output = root / output_scope / collection / identity
     # Check each component before creating anything; no write through an existing
     # symlink, even if it points back into the checkout.
     cursor = root
@@ -235,10 +271,12 @@ def run_shard(
         raise ValueError("symlinked output lock")
     with lock_path.open("a+b") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        retained: dict[int, dict[str, Any]] = {}
+        retained: dict[int, dict[str, Any]] = dict(reused)
         for request in requests:
             directory = output / f"{request['ordinal']:08d}"
             if directory.exists():
+                if request["ordinal"] in reused:
+                    raise ValueError("reused cell must not have a new generation attempt")
                 if directory.is_symlink():
                     raise ValueError("symlinked attempt")
                 retained[request["ordinal"]] = completed(directory, request, identity)
@@ -250,8 +288,8 @@ def run_shard(
                 receipt = retained[ordinal]
             else:
                 # Recheck activation immediately before a new effect, including retries.
-                current_manifest, current = authorize(root, purpose)
-                if current != authority or current_manifest != manifest:
+                current_manifest, current, current_reused = admit()
+                if current != authority or current_manifest != manifest or current_reused != reused:
                     raise ValueError("authorization changed during shard")
                 directory = output / f"{ordinal:08d}"
                 directory.mkdir()

@@ -21,6 +21,35 @@ MBPP_ASSET_VERSION = "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14"
 MBPP_ASSET_SHA256 = (
     "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"  # pragma: allowlist secret
 )
+HISTORICAL_SANDBOX_SOURCES = "records/curation/validation-mbpp4/supplement-01/historical-sources.json"
+HISTORICAL_SANDBOX_IDENTITY = "sha256:0f18e831e96c3d00dd31a028a2153beff1ba7b2a463185bca421804613695459"
+
+
+def historical_sandbox_digests(root: Path = ROOT) -> set[str]:
+    """Recompute only independently verified historical source bytes, never manifest hashes."""
+    path = root / HISTORICAL_SANDBOX_SOURCES
+    # Small synthetic repositories in scanner tests need not contain this archive.
+    if not path.exists():
+        return set()
+    if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
+        raise ValueError("historical source archive must be an in-checkout regular file")
+    with path.open("rb") as stream:
+        raw = stream.read(100_001)
+    if len(raw) > 100_000 or "sha256:" + hashlib.sha256(raw).hexdigest() != HISTORICAL_SANDBOX_IDENTITY:
+        raise ValueError("historical source archive differs from independently verified bytes")
+    sources = json.loads(raw)["sources"]
+    expected = {
+        "src/test_anchoring/execution/restricted_image.py",
+        "src/test_anchoring/execution/restricted_report.py",
+        "src/test_anchoring/execution/restricted_runtime.py",
+    }
+    if (
+        type(sources) is not dict
+        or set(sources) != expected
+        or any(type(v) is not str for v in sources.values())
+    ):
+        raise ValueError("historical source archive schema differs")
+    return {hashlib.sha256(source.encode()).hexdigest() for source in sources.values()}
 
 
 def verified_dataset_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
@@ -82,6 +111,35 @@ def sandbox_fixture_digests(paths: list[str], root: Path = ROOT) -> set[str]:
     }
 
 
+def target_lock_pins(text: str) -> dict[str, str]:
+    """Reject host markers/options so auditing a target lock cannot omit any pin."""
+    pins: dict[str, str] = {}
+    current: str | None = None
+    hashed = False
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.endswith("\\"):
+            line = line[:-1].rstrip()
+        pin = re.fullmatch(r"([A-Za-z0-9][A-Za-z0-9._-]*)==([A-Za-z0-9][A-Za-z0-9._+-]*)", line)
+        if pin:
+            if current is not None and not hashed:
+                raise ValueError("Target dependency lacks an integrity hash")
+            current = re.sub(r"[-_.]+", "-", pin[1]).lower()
+            if current in pins:
+                raise ValueError("Duplicate target dependency")
+            pins[current] = pin[2]
+            hashed = False
+        elif re.fullmatch(r"--hash=sha256:[0-9a-f]{64}", line) and current is not None:
+            hashed = True
+        else:
+            raise ValueError("Target lock requires marker-free exact pins and SHA256 hashes only")
+    if not pins or not hashed:
+        raise ValueError("Target lock is empty or lacks an integrity hash")
+    return pins
+
+
 def run(args: list[str]) -> None:
     subprocess.run(args, cwd=ROOT, check=True)
 
@@ -99,7 +157,19 @@ def main() -> None:
     if mode == "audit":
         environments = json.loads((ROOT / "config/dependencies.json").read_text())["environments"]
         for item in environments:
-            if item["python"] != f"{sys.version_info.major}.{sys.version_info.minor}":
+            if "target" in item:
+                if item.get("audit") != "all-resolved-pins":
+                    raise SystemExit("Target environment requires all-resolved-pins audit")
+                pins = target_lock_pins((ROOT / item["lock"]).read_text())
+                print(
+                    f"Auditing all {len(pins)} resolved pins for {item['target']}; "
+                    "no host markers, installation or runtime validation",
+                    flush=True,
+                )
+            if (
+                "target" not in item
+                and item["python"] != f"{sys.version_info.major}.{sys.version_info.minor}"
+            ):
                 raise SystemExit(
                     f"Audit {item['lock']} with Python {item['python']}; extend the CI environment matrix before adding it"
                 )
@@ -145,6 +215,7 @@ def main() -> None:
     source_hashes = json.loads((ROOT / "records/source-hashes.json").read_text())
     public = {hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in source_hashes}
     public.update(sandbox_fixture_digests(paths, ROOT))
+    public.update(historical_sandbox_digests(ROOT))
     # Recompute these tracked build inputs; never trust a digest supplied by a manifest.
     for name in (
         "config/sandbox/Dockerfile",
@@ -159,6 +230,7 @@ def main() -> None:
         "requirements/sandbox.txt",
         "src/test_anchoring/execution/__init__.py",
         "src/test_anchoring/execution/contract.py",
+        "src/test_anchoring/execution/curation_diagnostics.py",
         "src/test_anchoring/execution/docker_probe.py",
         "src/test_anchoring/execution/framing.py",
         "src/test_anchoring/execution/implementation_registry.py",

@@ -16,11 +16,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from .curation_diagnostics import WitnessObserver, diagnostic_request
 from .framing import read_frame
 from .implementation_registry import implementation_entry
 from .permitted import GRAMMAR_VERSION, SuiteRejected, admit_suite
 from .preparation import prepare
 from .restricted_report import (
+    CURATION_REPORT_KIND,
     PYTEST_VERSION,
     REPORT_KIND,
     REPORT_LIMIT,
@@ -121,6 +123,8 @@ def limit_report(report: dict[str, Any], reason: str, transcript: str) -> None:
             "transcript_sha256": hashlib.sha256(prefix.encode("utf-8")).hexdigest(),
         }
     )
+    if report["kind"] == CURATION_REPORT_KIND:
+        report["curation_diagnostic"] = None
 
 
 def main() -> int:
@@ -134,6 +138,11 @@ def main() -> int:
     request = read_frame(sys.stdin.buffer)
     prepared = prepare(request)
     entry = implementation_entry(prepared.implementation_sha256)
+    observer = (
+        WitnessObserver()
+        if diagnostic_request(prepared.suite_sha256, prepared.implementation_sha256)
+        else None
+    )
     pytest = importlib.import_module("pytest")
     if pytest.__version__ != PYTEST_VERSION:
         raise RuntimeError("pytest version mismatch")
@@ -141,7 +150,7 @@ def main() -> int:
     sys.stdout.buffer.write(receipt)
     sys.stdout.buffer.flush()
     report: dict[str, Any] = {
-        "kind": REPORT_KIND,
+        "kind": CURATION_REPORT_KIND if observer is not None else REPORT_KIND,
         "grammar_version": GRAMMAR_VERSION,
         "registry_sha256": entry.registry_sha256,
         "suite_sha256": prepared.suite_sha256,
@@ -161,6 +170,8 @@ def main() -> int:
         "transcript_complete": True,
         "transcript_sha256": hashlib.sha256(b"").hexdigest(),
     }
+    if observer is not None:
+        report["curation_diagnostic"] = None
     try:
         admission = admit_suite(request.suite, entry.public_functions)
     except SuiteRejected:
@@ -188,7 +199,11 @@ def main() -> int:
         ]
         exit_code = None
         try:
-            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+            with (
+                contextlib.redirect_stdout(output),
+                contextlib.redirect_stderr(output),
+                observer.observe() if observer is not None else contextlib.nullcontext(),
+            ):
                 exit_code = int(pytest.main(arguments, plugins=[reporter]))
         except TranscriptLimit:
             pass
@@ -208,6 +223,8 @@ def main() -> int:
                 "transcript_sha256": hashlib.sha256(transcript.encode("utf-8")).hexdigest(),
             }
         )
+        if observer is not None and not reporter.collection_failures:
+            report["curation_diagnostic"] = observer.result()
         if output.exceeded:
             limit_report(report, "transcript_limit", transcript)
     encoded = json.dumps(report, ensure_ascii=False, sort_keys=True).encode("utf-8")
