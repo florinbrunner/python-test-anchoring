@@ -22325,6 +22325,31 @@
         "task": "_catalog",
         "task_count": 28
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794041988,
+      "command": {
+        "action": "claim",
+        "op": "543294ed-53d8-41a7-b770-3be5a7e4d4db",
+        "session": "f5285171-50a0-44ef-bab3-b6ab5bc65e8a",
+        "task": "T028"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794045588,
+          "progress": "claimed",
+          "session": "f5285171-50a0-44ef-bab3-b6ab5bc65e8a",
+          "started_at": 1794041988
+        },
+        "op": "543294ed-53d8-41a7-b770-3be5a7e4d4db",
+        "state": "leased",
+        "submission": null,
+        "task": "T028"
+      }
     }
   ],
   "intake": {
@@ -26097,6 +26122,24 @@
         "state": "leased",
         "submission": null,
         "task": "T025"
+      }
+    },
+    "543294ed-53d8-41a7-b770-3be5a7e4d4db": {
+      "fingerprint": "59211d5e095cdf5b4b0e582b480564adc02f8e6be85113a1458a6103d513062f",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794045588,
+          "progress": "claimed",
+          "session": "f5285171-50a0-44ef-bab3-b6ab5bc65e8a",
+          "started_at": 1794041988
+        },
+        "op": "543294ed-53d8-41a7-b770-3be5a7e4d4db",
+        "state": "leased",
+        "submission": null,
+        "task": "T028"
       }
     },
     "559b1cd6-73df-4100-8036-f81801b7b89d": {
@@ -32546,19 +32589,25 @@
       "depends_on": [
         "T004"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T028",
       "issue": 83,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794045588,
+        "progress": "claimed",
+        "session": "f5285171-50a0-44ef-bab3-b6ab5bc65e8a",
+        "started_at": 1794041988
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "compute-preflight"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Reconcile authenticated PACE inventory and remaining pilot gates"
     }
