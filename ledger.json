@@ -19877,6 +19877,83 @@
         "submission": null,
         "task": "T009"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794037445,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 9,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
+              "id": "issue:9",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+              "id": 6700705856,
+              "updated_at": "2026-11-07T02:00:04Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "3db2dd3247db6bf773f237ac1d076f675983113f67c5329d1af08ec7ac632c44",
+              "id": 6704022553,
+              "updated_at": "2026-11-07T07:39:45Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6704022553"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+          "version": "4f4461d99e14f088cefe341de2f34e2a4afc4d18e11e576ec4f77009f8977730"
+        },
+        "issue": 9,
+        "op": "c177c7b2-3145-40ab-bbec-c45409e29839",
+        "session": "fe4c4399-805d-46c2-baac-b96c7f5b6ba8",
+        "task": "_intake",
+        "version": "4f4461d99e14f088cefe341de2f34e2a4afc4d18e11e576ec4f77009f8977730"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794038345,
+            "session": "fe4c4399-805d-46c2-baac-b96c7f5b6ba8",
+            "version": "4f4461d99e14f088cefe341de2f34e2a4afc4d18e11e576ec4f77009f8977730"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794016862,
+            "disposition": "handled",
+            "issue": 9,
+            "note": "Agent handoff at issue 9 comment 6700705856 matches the owner decision independently received in this lead chat and recorded in PR49 comment 6700521273. T002 exact head 31ccf7c retains the dated decision; Christopher/T009 must incorporate the final reviewed contract into prompts, and T013 must freeze its version before generation. No human validation, generated execution or compute authority inferred from this agent comment.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
+                "id": "issue:9",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+                "id": 6700705856,
+                "updated_at": "2026-11-07T02:00:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+            "version": "7862971bf6d0e7ad443c21c9ad2aefefa85f4c3c7370bec7e036f52073558e84"
+          }
+        },
+        "op": "c177c7b2-3145-40ab-bbec-c45409e29839",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -20798,8 +20875,13 @@
       }
     },
     "9": {
-      "epoch": 2,
-      "lease": null,
+      "epoch": 3,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794038345,
+        "session": "fe4c4399-805d-46c2-baac-b96c7f5b6ba8",
+        "version": "4f4461d99e14f088cefe341de2f34e2a4afc4d18e11e576ec4f77009f8977730"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794016862,
@@ -26203,6 +26285,47 @@
           }
         },
         "op": "bdab7e10-1340-44ad-8416-9a7ad0c90d63",
+        "task": "_intake"
+      }
+    },
+    "c177c7b2-3145-40ab-bbec-c45409e29839": {
+      "fingerprint": "cf1043f191661969eb0939699c0df8f823185fd97408cf5fb9fa3dcad82f92b2",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794038345,
+            "session": "fe4c4399-805d-46c2-baac-b96c7f5b6ba8",
+            "version": "4f4461d99e14f088cefe341de2f34e2a4afc4d18e11e576ec4f77009f8977730"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794016862,
+            "disposition": "handled",
+            "issue": 9,
+            "note": "Agent handoff at issue 9 comment 6700705856 matches the owner decision independently received in this lead chat and recorded in PR49 comment 6700521273. T002 exact head 31ccf7c retains the dated decision; Christopher/T009 must incorporate the final reviewed contract into prompts, and T013 must freeze its version before generation. No human validation, generated execution or compute authority inferred from this agent comment.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "68edf532f6a98ede07bb69879755c570ca85288bd90d0fbeebb2f25789dfeb82",
+                "id": "issue:9",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+                "id": 6700705856,
+                "updated_at": "2026-11-07T02:00:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+            "version": "7862971bf6d0e7ad443c21c9ad2aefefa85f4c3c7370bec7e036f52073558e84"
+          }
+        },
+        "op": "c177c7b2-3145-40ab-bbec-c45409e29839",
         "task": "_intake"
       }
     },
