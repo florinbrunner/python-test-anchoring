@@ -4,12 +4,19 @@ import json
 import subprocess
 import tempfile
 import unittest
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
+from scripts.quality import (
+    MBPP_ASSET_SHA256,
+    MBPP_ASSET_URL,
+    MBPP_ASSET_VERSION,
+    quality_paths,
+    sandbox_fixture_digests,
+)
 from scripts.quality import main as quality_main
-from scripts.quality import quality_paths, sandbox_fixture_digests
 from scripts.repository_policy import check_branch, owner_for
 
 
@@ -53,7 +60,12 @@ class QualityInventoryTests(unittest.TestCase):
                 "config/sandbox/nested/retained.py.txt": b"nested input\n",
                 "config/sandbox/arbitrary.txt": b"other input\n",
             }
-            for name, raw in fixture_files.items():
+            build_files = {
+                "config/sandbox/implementation-registry.json": b'{"implementations": []}\n',
+                "src/test_anchoring/execution/implementation_registry.py": b"registry = {}\n",
+                "src/test_anchoring/execution/request_backend.py": b"backend = None\n",
+            }
+            for name, raw in (fixture_files | build_files).items():
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(raw)
@@ -71,6 +83,10 @@ class QualityInventoryTests(unittest.TestCase):
                 if name != "config/sandbox/retained.py.txt"
             ] + [manifest_digest, hashlib.sha256(b"unknown secret candidate").hexdigest()]
             cases = [("Hex High Entropy String", direct, False)]
+            cases += [
+                ("Hex High Entropy String", hashlib.sha256(raw).hexdigest(), False)
+                for raw in build_files.values()
+            ]
             cases += [("Hex High Entropy String", value, True) for value in rejected]
             cases.append(("Other Secret Type", direct, True))
             for detector, value, must_fail in cases:
@@ -96,6 +112,80 @@ class QualityInventoryTests(unittest.TestCase):
                     else:
                         quality_main()
                     self.assertTrue(all(f"./{name}" in scan.call_args.args[0] for name in paths))
+
+    def test_public_dataset_digest_is_bound_to_exact_provenance_and_finding(self):
+        record = {
+            "evaluator": {
+                "provenance": {
+                    "source_url": MBPP_ASSET_URL,
+                    "version": MBPP_ASSET_VERSION,
+                    "asset_sha256": MBPP_ASSET_SHA256,
+                }
+            }
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "records/curation").mkdir(parents=True)
+            (root / "config").mkdir()
+            (root / "records/source-hashes.json").write_text("{}")
+            (root / "config/models.json").write_text('{"approved_models": {}}')
+            cases = [
+                "verified",
+                "different-path",
+                "different-detector",
+                "different-digest",
+                "different-url",
+                "different-version",
+                "different-field",
+                "different-line",
+                "duplicate-value",
+                "compact-ambiguous-line",
+            ]
+            for case in cases:
+                data: dict[str, Any] = deepcopy(record)
+                provenance = data["evaluator"]["provenance"]
+                name = "records/curation/mbpp-4-development.json"
+                digest = MBPP_ASSET_SHA256
+                detector = "Hex High Entropy String"
+                if case == "different-path":
+                    name = "records/curation/another-development.json"
+                elif case == "different-detector":
+                    detector = "Other Secret Type"
+                elif case == "different-digest":
+                    digest = hashlib.sha256(b"unverified declared dataset hash").hexdigest()
+                    provenance["asset_sha256"] = digest
+                elif case == "different-url":
+                    provenance["source_url"] = "https://example.com/unverified"
+                elif case == "different-version":
+                    provenance["version"] = "unverified version"
+                elif case == "different-field":
+                    data["asset_sha256"] = provenance.pop("asset_sha256")
+                elif case == "duplicate-value":
+                    data["unrelated_field"] = digest
+                text = json.dumps(data, indent=None if case == "compact-ambiguous-line" else 2)
+                (root / name).write_text(text)
+                line = next(i for i, value in enumerate(text.splitlines(), 1) if digest in value)
+                finding = {
+                    "type": detector,
+                    "hashed_secret": hashlib.sha1(digest.encode()).hexdigest(),
+                    "line_number": line + (case == "different-line"),
+                }
+                result = json.dumps({"results": {name: [finding]}}).encode()
+                with (
+                    self.subTest(case=case),
+                    patch("scripts.quality.ROOT", root),
+                    patch("scripts.quality.quality_paths", return_value=[name]),
+                    patch("scripts.quality.run"),
+                    patch("scripts.quality.subprocess.check_output", return_value=result),
+                    patch("sys.argv", ["quality.py", "check"]),
+                    patch("sys.stderr", new_callable=io.StringIO),
+                ):
+                    if case == "verified":
+                        quality_main()
+                    else:
+                        with self.assertRaises(SystemExit) as failure:
+                            quality_main()
+                        self.assertEqual(failure.exception.code, 1)
 
 
 class OwnershipTests(unittest.TestCase):

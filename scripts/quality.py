@@ -6,12 +6,55 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.repository_policy import ROOT
+
+# Official release independently downloaded and verified during PR #65 review.
+MBPP_ASSET_URL = "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz"
+MBPP_ASSET_VERSION = "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14"
+MBPP_ASSET_SHA256 = (
+    "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"  # pragma: allowlist secret
+)
+
+
+def verified_dataset_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Recognize one verified public checksum at its exact provenance field and line."""
+    if (
+        name != "records/curation/mbpp-4-development.json"
+        or entry["type"] != "Hex High Entropy String"
+        or entry["hashed_secret"] != hashlib.sha1(MBPP_ASSET_SHA256.encode()).hexdigest()
+    ):
+        return False
+    try:
+        text = (root / name).read_text()
+        provenance = json.loads(text)["evaluator"]["provenance"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    if not isinstance(provenance, dict) or any(
+        provenance.get(key) != value
+        for key, value in {
+            "source_url": MBPP_ASSET_URL,
+            "version": MBPP_ASSET_VERSION,
+            "asset_sha256": MBPP_ASSET_SHA256,
+        }.items()
+    ):
+        return False
+    lines = text.splitlines()
+    line_number = entry["line_number"]
+    # Ambiguous/repeated occurrences fail closed, including a second field on one line.
+    return (
+        text.count(MBPP_ASSET_SHA256) == 1
+        and isinstance(line_number, int)
+        and 1 <= line_number <= len(lines)
+        and re.fullmatch(rf'\s*"asset_sha256"\s*:\s*"{MBPP_ASSET_SHA256}"\s*,?\s*', lines[line_number - 1])
+        is not None
+    )
 
 
 def quality_paths(root: Path = ROOT) -> list[str]:
@@ -107,6 +150,7 @@ def main() -> None:
         "config/sandbox/Dockerfile",
         "config/sandbox/boundary.Dockerfile",
         "config/sandbox/boundary_runner.py",
+        "config/sandbox/implementation-registry.json",
         "config/sandbox/probe.py",
         "config/sandbox/restricted.Dockerfile",
         "config/sandbox/restricted_entry.py",
@@ -117,9 +161,11 @@ def main() -> None:
         "src/test_anchoring/execution/contract.py",
         "src/test_anchoring/execution/docker_probe.py",
         "src/test_anchoring/execution/framing.py",
+        "src/test_anchoring/execution/implementation_registry.py",
         "src/test_anchoring/execution/permitted.py",
         "src/test_anchoring/execution/preflight.py",
         "src/test_anchoring/execution/preparation.py",
+        "src/test_anchoring/execution/request_backend.py",
         "src/test_anchoring/execution/restricted_image.py",
         "src/test_anchoring/execution/restricted_launcher.py",
         "src/test_anchoring/execution/restricted_report.py",
@@ -136,6 +182,7 @@ def main() -> None:
             if not (
                 entry["type"] == "Hex High Entropy String" and entry["hashed_secret"] in public_fingerprints
             )
+            and not verified_dataset_finding(name, entry, ROOT)
         ]
         for name, entries in findings.items()
     }
