@@ -15244,6 +15244,60 @@
         "op": "da235e0a-6e0a-4019-85f2-ee2a4bcf7d5b",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794031689,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 3,
+        "evidence": {
+          "issue": 40,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "3d8ca7b7d573fbe485ecb045de4a92aeb1ad5fb1f260e7c57b380fe87b26a5da",
+              "id": "issue:40",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/40"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/40",
+          "version": "5d2509b22e736d0d9338486c97769b18943066613fd3c992db69a2c88df4d063"
+        },
+        "issue": 40,
+        "note": "Florin directly selected Up to $25 total in the lead chat on November 7. Reconciled into Issue40 and independently reviewed PR69, merged fcab9d3ccb4c8151b1dc03384fa83174dbe6bda0. Ceiling covers prior paid usage and project Actions compute/storage through December 3; no platform hard cap or extra allowance asserted. Issue resolved, branch cleaned. Next owner/action: lead checks actual cost and queued-work forecast during normal passes and stops new paid jobs before budget exhaustion; shared-host fallback retains capacity/isolation gates.",
+        "op": "aacd1487-0ee3-440e-a946-bdeca7be0ff8",
+        "session": "225988c6-4785-4a7f-950f-c59dfff3e7e8",
+        "task": "_intake",
+        "version": "5d2509b22e736d0d9338486c97769b18943066613fd3c992db69a2c88df4d063"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794031689,
+            "disposition": "handled",
+            "issue": 40,
+            "note": "Florin directly selected Up to $25 total in the lead chat on November 7. Reconciled into Issue40 and independently reviewed PR69, merged fcab9d3ccb4c8151b1dc03384fa83174dbe6bda0. Ceiling covers prior paid usage and project Actions compute/storage through December 3; no platform hard cap or extra allowance asserted. Issue resolved, branch cleaned. Next owner/action: lead checks actual cost and queued-work forecast during normal passes and stops new paid jobs before budget exhaustion; shared-host fallback retains capacity/isolation gates.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3d8ca7b7d573fbe485ecb045de4a92aeb1ad5fb1f260e7c57b380fe87b26a5da",
+                "id": "issue:40",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/40"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/40",
+            "version": "5d2509b22e736d0d9338486c97769b18943066613fd3c992db69a2c88df4d063"
+          }
+        },
+        "op": "aacd1487-0ee3-440e-a946-bdeca7be0ff8",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -15914,28 +15968,23 @@
     },
     "40": {
       "epoch": 3,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794032580,
-        "session": "225988c6-4785-4a7f-950f-c59dfff3e7e8",
-        "version": "5d2509b22e736d0d9338486c97769b18943066613fd3c992db69a2c88df4d063"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794027871,
-        "disposition": "waiting",
+        "at": 1794031689,
+        "disposition": "handled",
         "issue": 40,
-        "note": "Owner budget question retained in existing Issue40 after 15 minutes without a reply. Browser billing verified $2.95 project-attributed Actions Linux billed usage at 04:57 UTC; account allowance remains unverified. Florin owns total project budget selection, including existing spend; lead owns daily cost reconciliation and removal of redundant runs. No spending setting, token scope or runner was changed; silence grants no new purchase.",
+        "note": "Florin directly selected Up to $25 total in the lead chat on November 7. Reconciled into Issue40 and independently reviewed PR69, merged fcab9d3ccb4c8151b1dc03384fa83174dbe6bda0. Ceiling covers prior paid usage and project Actions compute/storage through December 3; no platform hard cap or extra allowance asserted. Issue resolved, branch cleaned. Next owner/action: lead checks actual cost and queued-work forecast during normal passes and stops new paid jobs before budget exhaustion; shared-host fallback retains capacity/isolation gates.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "c9bf114d52c59e03d61dd7386ecd4920b9021e4fc310271fce264ccd6b60715f",
+            "hash": "3d8ca7b7d573fbe485ecb045de4a92aeb1ad5fb1f260e7c57b380fe87b26a5da",
             "id": "issue:40",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/40"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/40",
-        "version": "25db92ce7be97a26052b69031ff0b68aa864b1d1552859da0432fb02e807146e"
+        "version": "5d2509b22e736d0d9338486c97769b18943066613fd3c992db69a2c88df4d063"
       }
     },
     "42": {
@@ -19904,6 +19953,35 @@
           }
         },
         "op": "a7ce9ea9-1f11-4d2c-99da-62a50df53660",
+        "task": "_intake"
+      }
+    },
+    "aacd1487-0ee3-440e-a946-bdeca7be0ff8": {
+      "fingerprint": "0ed4f236bae1f64c3baab67530012680fc333394a6e5a8455280ca07dc7573ad",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794031689,
+            "disposition": "handled",
+            "issue": 40,
+            "note": "Florin directly selected Up to $25 total in the lead chat on November 7. Reconciled into Issue40 and independently reviewed PR69, merged fcab9d3ccb4c8151b1dc03384fa83174dbe6bda0. Ceiling covers prior paid usage and project Actions compute/storage through December 3; no platform hard cap or extra allowance asserted. Issue resolved, branch cleaned. Next owner/action: lead checks actual cost and queued-work forecast during normal passes and stops new paid jobs before budget exhaustion; shared-host fallback retains capacity/isolation gates.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3d8ca7b7d573fbe485ecb045de4a92aeb1ad5fb1f260e7c57b380fe87b26a5da",
+                "id": "issue:40",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/40"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/40",
+            "version": "5d2509b22e736d0d9338486c97769b18943066613fd3c992db69a2c88df4d063"
+          }
+        },
+        "op": "aacd1487-0ee3-440e-a946-bdeca7be0ff8",
         "task": "_intake"
       }
     },
