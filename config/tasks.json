@@ -654,5 +654,39 @@
     "gate": null,
     "milestone": "M1",
     "issue": 42
+  },
+  {
+    "id": "T025",
+    "title": "Validate the first curation candidate in verified isolation",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T002"
+    ],
+    "allowed_paths": [
+      "config/sandbox/implementation-registry.json",
+      "config/sandbox/reusable-image.json",
+      "config/sandbox/curation-mbpp4-*.py.txt",
+      "scripts/curation/**",
+      "tests/curation/**",
+      "records/curation/validation-mbpp4/**",
+      "docs/operations/curation-validation.md"
+    ],
+    "resources": [
+      "curation-validation"
+    ],
+    "acceptance": [
+      "Pin and verify the exact candidate commit and material SHA-256 from PR #65 as recorded in Issue #71, with asset/version and source indices; reject identity mismatches before validation",
+      "Preserve all 109 inputs (3 base and 106 plus) in source order; compare the reference and designated bug with an independent written-spec oracle and verify the supplied witness",
+      "Use one fixed curation-validation driver, at most 10 cases per bounded request and serial containers; lead reviews the concrete pinned image rebuild and command plan before local isolated execution",
+      "Reuse existing verified isolation, profile, probe, report and cleanup enforcement; no host execution or fallback, generic backend, authority bypass or new approval framework",
+      "Retain immutable partial and raw receipts, exact commands, image/source identities and all failures; no automatic retries or outcome-based filtering",
+      "Use inert regression tests; label execution evidence curation validation, not a model pilot, held-out result, research finding or human approval; T001 retains its owner and two actual human reviews",
+      "No GPU launch, model download, shared-infrastructure change or changed research eligibility; restrict reusable-image.json edits to pinning the reviewed rebuilt image; make check and make audit pass"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 71
   }
 ]
