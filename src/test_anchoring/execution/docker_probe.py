@@ -25,7 +25,14 @@ from .preflight import _read_json, assess
 
 ROOT = Path(__file__).resolve().parents[3]
 CONFIG = ROOT / "config/sandbox"
-BUILD_INPUTS = {"config/sandbox/Dockerfile", "config/sandbox/probe.py", "requirements/sandbox.txt"}
+COMMON_INPUTS = {
+    "config/sandbox/Dockerfile",
+    "config/sandbox/probe.py",
+    "requirements/sandbox.txt",
+    "config/sandbox/toy_runner.py",
+    "config/sandbox/toy_suite.py.txt",
+}
+BUILD_INPUTS = COMMON_INPUTS | {"config/sandbox/toy_reference.py.txt"}
 LABEL = "org.gatech.team18.task=T002"
 MEMORY = 268_435_456
 TMPFS = "rw,noexec,nosuid,nodev,size=16777216,mode=1777"
@@ -51,6 +58,14 @@ COMMAND = [
     "-B",
     "/opt/team18/probe.py",
 ]
+FIXED_MODES = {"probe", "bug-probe", "toy-reference", "toy-bug"}
+
+
+def fixed_command(mode: str) -> list[str]:
+    """Resolve only reviewed built-in entrypoints; never accept a caller command."""
+    if mode not in FIXED_MODES:
+        raise ValueError("unsupported_fixed_mode")
+    return [*COMMAND[:-1], "/opt/team18/toy_runner.py"] if mode.startswith("toy-") else COMMAND
 
 
 @dataclass(frozen=True)
@@ -103,7 +118,7 @@ def capture(arguments: list[str], *, env: dict[str, str], seconds: float = 10) -
     return Capture(bytes(output[:OUTPUT_LIMIT]), process.returncode, timed_out, overflow)
 
 
-def create_arguments(image: str, name: str, run: str, profile: Path) -> list[str]:
+def create_arguments(image: str, name: str, run: str, profile: Path, mode: str = "probe") -> list[str]:
     """Fixed policy; no caller program, environment, mount or runtime override."""
     return [
         "create",
@@ -129,11 +144,13 @@ def create_arguments(image: str, name: str, run: str, profile: Path) -> list[str
         "--ulimit=core=0:0",
         "--entrypoint=/usr/bin/env",
         image,
-        *COMMAND,
+        *fixed_command(mode),
     ]
 
 
-def verify_created(item: dict[str, Any], *, image: str, name: str, run: str, profile: dict[str, Any]) -> None:
+def verify_created(
+    item: dict[str, Any], *, image: str, name: str, run: str, profile: dict[str, Any], mode: str = "probe"
+) -> None:
     """Reject Docker defaults or injected configuration before any process starts."""
     host, config = item["HostConfig"], item["Config"]
     expected = {
@@ -188,7 +205,7 @@ def verify_created(item: dict[str, Any], *, image: str, name: str, run: str, pro
         or item["Name"] != f"/{name}"
         or config["User"] != "65532:65532"
         or config["Entrypoint"] != ["/usr/bin/env"]
-        or config["Cmd"] != COMMAND
+        or config["Cmd"] != fixed_command(mode)
         or config["WorkingDir"] != "/tmp"
         or config.get("Volumes")
         or config.get("Healthcheck")
@@ -238,11 +255,13 @@ def verify_probe(item: dict[str, Any]) -> None:
         raise ValueError("probe_tmpfs_mismatch")
 
 
-def run_probe() -> dict[str, Any]:
-    """Run only the built-in trusted probe, serially across this repository's worktrees."""
+def _run_fixed(mode: str) -> dict[str, Any]:
+    """Run a reviewed built-in entrypoint, serially across this repository's worktrees."""
+    fixed_command(mode)
+    is_bug = mode in {"bug-probe", "toy-bug"}
     evidence: dict[str, Any] = {
         "execution_enabled": False,
-        "evidence_type": "trusted boundary probe",
+        "evidence_type": "trusted toy execution" if mode.startswith("toy-") else "trusted boundary probe",
         "boundary_verified": False,
         "cleanup_confirmed": False,
     }
@@ -284,8 +303,9 @@ def run_probe() -> dict[str, Any]:
             raise ValueError("runtime_preflight_blocked")
         if command(["ps", "-aq", "--filter", f"label={LABEL}"]).strip():
             raise ValueError("another_course_container_exists")
-        manifest = json.loads((CONFIG / "image.json").read_text())
-        if set(manifest["inputs_sha256"]) != BUILD_INPUTS:
+        manifest = json.loads((CONFIG / ("toy-bug-image.json" if is_bug else "image.json")).read_text())
+        expected_inputs = COMMON_INPUTS | {f"config/sandbox/toy_{'bug' if is_bug else 'reference'}.py.txt"}
+        if set(manifest["inputs_sha256"]) != expected_inputs:
             raise ValueError("image_build_input_set_changed")
         for path, expected_digest in manifest["inputs_sha256"].items():
             if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != expected_digest:
@@ -315,7 +335,7 @@ def run_probe() -> dict[str, Any]:
         container = ""
         removed = False
         try:
-            candidate = command(create_arguments(image, name, run, profile_path)).decode().strip()
+            candidate = command(create_arguments(image, name, run, profile_path, mode)).decode().strip()
             if re.fullmatch(r"[0-9a-f]{64}", candidate) is None:
                 raise ValueError("invalid_container_identity")
             container = candidate
@@ -323,7 +343,7 @@ def run_probe() -> dict[str, Any]:
             created = metadata(["inspect", container])[0]
             if created["Id"] != container:
                 raise ValueError("container_identity_mismatch")
-            verify_created(created, image=image, name=name, run=run, profile=profile)
+            verify_created(created, image=image, name=name, run=run, profile=profile, mode=mode)
             started = time.monotonic()
             result = capture([*base, "start", "--attach", container], env=env)
             evidence["elapsed_seconds"] = round(time.monotonic() - started, 3)
@@ -346,9 +366,12 @@ def run_probe() -> dict[str, Any]:
                 or result.overflow
             ):
                 raise ValueError("probe_did_not_complete")
-            probe = json.loads(result.output)
+            report = json.loads(result.output)
+            probe = report["boundary"] if mode.startswith("toy-") else report
             evidence["probe"] = probe
             verify_probe(probe)
+            if mode.startswith("toy-"):
+                evidence["trusted_toy_report"] = report
             del evidence["probe_output"]
             evidence["boundary_verified"] = True
         except (
@@ -410,6 +433,11 @@ def run_probe() -> dict[str, Any]:
                 evidence["boundary_verified"] = False
                 evidence["reason"] = "cleanup_unconfirmed"
     return evidence
+
+
+def run_probe() -> dict[str, Any]:
+    """Run the fixed boundary probe in the pinned reference image."""
+    return _run_fixed("probe")
 
 
 def main() -> int:

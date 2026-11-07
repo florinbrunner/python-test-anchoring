@@ -1,8 +1,8 @@
 # Execution boundary and current no-go
 
 T002 is **incomplete**. The implementation prepares exact input bytes, validates
-execution records and runs a fixed trusted Docker probe. It does not collect or execute
-Python suites. `execute()` always returns `infrastructure_error` with reason
+execution records and supports fixed trusted Docker probes and an image-baked toy
+pytest demonstration. It does not accept arbitrary suites. `execute()` always returns `infrastructure_error` with reason
 `unverified_boundary`; no configuration or environment flag enables execution.
 No generated suite or adversarial program has run on this Mac or in CI.
 
@@ -138,12 +138,13 @@ containers across worktrees and refuses admission while another T002-labelled
 container exists. These readings do not reserve shared VM capacity. No existing
 container or daemon setting was changed.
 
-The project image uses official Python 3.12.16 arm64 by digest and the separately
+The project images use official Python 3.12.16 arm64 by digest and the separately
 registered, hash-checked [sandbox lock](../../requirements/sandbox.txt). All five
 locked packages passed strict dependency audit. Python/base-image licenses remain
 upstream; pytest, pluggy and iniconfig use MIT, packaging uses Apache-2.0/BSD-2-Clause,
-and Pygments uses BSD-2-Clause. [image.json](../../config/sandbox/image.json) binds
-the immutable image ID and exact Dockerfile, probe and lock hashes. The runner
+and Pygments uses BSD-2-Clause. [image.json](../../config/sandbox/image.json) and
+[toy-bug-image.json](../../config/sandbox/toy-bug-image.json) bind the immutable
+image IDs and exact Dockerfile, probe, lock and selected fixture hashes. The runner
 checks those hashes before launch. This is not a complete OS vulnerability audit.
 
 The actual container settings enforce 1 CPU, 256 MiB memory with no swap, 32
@@ -168,13 +169,16 @@ temporary-file round trip.
 Two initial probes failed on an inaccessible `/root/.aws` path; another failed
 because the kernel exposes inactive tunnel interfaces with `network=none`. The
 corrected probe checks active interfaces and IPv4 routes, with independent socket
-denial. No seccomp allowance was added. Every attempted probe container was removed
+denial. Those corrections added no seccomp allowance. The later trusted pytest
+demonstration adds only `chdir`, approved for working-directory management within
+the existing filesystem boundary; both image probes must pass under that profile.
+Every attempted probe container was removed
 and its absence verified. The successful [receipt](../../config/sandbox/probe-receipt.json)
-records exact provenance and effective limits. The current course image is retained
+records exact provenance and effective limits. The current course images are retained
 for independent review; older course image IDs were removed after checking ownership.
 
-Florin/T002 owns this course image and its build inputs. Retain the image while
-this pinned probe is current, then remove only verified course-owned superseded
+Florin/T002 owns these course images and their build inputs. Retain them while
+this pinned fixture is current, then remove only verified course-owned superseded
 images. Never prune shared T+ID images, volumes or build caches. Temporary build
 contexts and duplicate lock copies are removed after the recorded image is built.
 
@@ -184,11 +188,60 @@ Run the fixed probe after reviewing the pinned image and current spare capacity:
 python3 -m src.test_anchoring.execution.docker_probe
 ```
 
-To rebuild, assemble a temporary directory with `Dockerfile`, `probe.py` and
-`.dockerignore` from `config/sandbox/`, and `requirements/sandbox.txt` copied as
-`requirements.txt`. Build with label `org.gatech.team18.task=T002`. Review and
-record the new immutable image ID and exact build-input hashes in `image.json`;
-a mutable tag never authorizes execution. Remove the temporary context afterward.
+To rebuild each image, assemble a separate minimal temporary context:
+
+| Repository source | Build-context name |
+| --- | --- |
+| `config/sandbox/Dockerfile`, `.dockerignore`, `probe.py`, `toy_runner.py` | Same filename |
+| `requirements/sandbox.txt` | `requirements.txt` |
+| `config/sandbox/toy_suite.py.txt` | `test_suite.py.txt` |
+| Exactly one of `toy_reference.py.txt` or `toy_bug.py.txt` from `config/sandbox/` | `implementation.py.txt` |
+
+Build with label `org.gatech.team18.task=T002`. Review and record each new immutable
+image ID and exact source hashes in `image.json` or `toy-bug-image.json`. Never put
+both implementations in one context or image. A mutable tag does not authorize
+execution. Remove temporary contexts afterward; retain only the current owned images.
+
+## Fixed trusted toy harness
+
+The [toy runner](../../config/sandbox/toy_runner.py) runs the same three literal
+tests against one image-baked implementation of `is_nonnegative(int)`. The reference
+uses `>= 0`; the known toy bug uses `> 0`. The suite checks -1, 0 and 7, so the
+expected reference result is three passes and the expected bug result is two passes
+with the zero-input assertion failing. This hand-authored engineering example is
+not a dataset task and has no model generation or claimed two-human validation.
+
+The two images share their Python/pytest layers but contain only their selected
+neutral-named implementation, the identical suite and trusted runner. Container
+arguments and environment are identical. The outer observer chooses the immutable
+image; neither an inner mode flag nor a sibling implementation is exposed.
+The runner copies exact source bytes into `/tmp`, disables external configuration
+and plugin discovery, then invokes real pytest. Its trusted reporter records every
+setup/call/teardown outcome and completion. Trust applies only to these reviewed,
+image-bound source bytes; it does not extend to arbitrary pytest reports.
+
+[trusted_toy.py](../../src/test_anchoring/execution/trusted_toy.py) first probes both
+images, then runs two reference/bug pairs in four fresh containers. It constructs
+the actual execution evidence, serializes it through `EvaluationRecord.from_dict`
+and calls the existing scorer. A score of 1 requires the exact zero-input failure
+and explicit known-toy attribution. Replay compares outcomes and image/source/profile
+identities while allowing timing and console-duration differences. Any unresolved
+run stops later launches and retains a partial receipt.
+
+```sh
+python3 -m src.test_anchoring.execution.trusted_toy
+```
+
+This command has no arbitrary source, path, command, image or environment override.
+The first authorized demonstration passed on November 6: both reference executions
+passed all three cases, and both bug executions passed two cases and failed only
+`test_zero`. The existing scorer returned 1 for each pair. Outcomes and per-variant
+image/source/profile identities matched across replay; all four execution containers
+had different IDs and confirmed cleanup. The complete
+[engineering receipt](../../config/sandbox/toy-receipt.json) retains bounded raw
+pytest transcripts, content digests, phase reports, actual execution/scoring records,
+boundary probes and container identities. No failed toy attempt was discarded or
+silently retried. T002 and T006 remain incomplete.
 
 ## Work remaining before any untrusted execution
 
@@ -198,8 +251,8 @@ Do not weaken shared daemon settings. The coordinated O007 upgrade above
 is complete; any further shared
 runtime change or separate VM provisioning needs its own scoped owner decision.
 
-The fixed probe verifies the effective resource settings above. Collection,
-pytest execution, adversarial behavior and report integrity remain unverified.
+The fixed probe verifies the effective resource settings above. Arbitrary-suite
+collection, adversarial behavior and report integrity remain unverified.
 A suite can forge an in-process pytest report or exit zero without completion;
 container isolation alone does not authenticate counts. Missing report integrity
 must stay unresolved infrastructure, not become an automatic model zero.

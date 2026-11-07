@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 
-def main() -> None:
+def observe() -> dict[str, object]:
     """Observe effective restrictions with only harmless bounded operations."""
     status = dict(line.split(":", 1) for line in Path("/proc/self/status").read_text().splitlines())
     cgroup = Path("/sys/fs/cgroup")
@@ -66,7 +66,12 @@ def main() -> None:
             Path(p).exists() for p in ("/var/run/docker.sock", "/Users", "/workspace")
         ),
     }
-    print(json.dumps(evidence, sort_keys=True))
+    return evidence
+
+
+def main() -> None:
+    """Emit only the fixed trusted boundary observations."""
+    print(json.dumps(observe(), sort_keys=True))
 
 
 if __name__ == "__main__":

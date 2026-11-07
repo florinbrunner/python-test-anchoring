@@ -3,7 +3,7 @@
   "execution_enabled": false,
   "verified_backend": null,
   "observed_on": "2026-11-06",
-  "evidence_type": "Runtime metadata and fixed trusted boundary probe; arbitrary suite execution remains disabled",
+  "evidence_type": "Fixed trusted boundary probes and image-baked toy pytest/scorer replay; arbitrary suite execution remains disabled",
   "observations": {
     "docker_context": "desktop-linux",
     "docker_server": "29.9.2",
@@ -51,5 +51,7 @@
     "cpu_cores": 1
   },
   "trusted_probe_receipt": "config/sandbox/probe-receipt.json",
-  "trusted_probe_image": "config/sandbox/image.json"
+  "trusted_probe_image": "config/sandbox/image.json",
+  "trusted_harness_receipt": "config/sandbox/toy-receipt.json",
+  "trusted_bug_image": "config/sandbox/toy-bug-image.json"
 }

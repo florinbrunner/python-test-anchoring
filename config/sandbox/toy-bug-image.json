@@ -1,0 +1,14 @@
+{
+  "image_id": "sha256:52e237f166dd97ac6103f03e17ed4844038bcac534eadb307765b580791b1bd9",
+  "base_image": "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+  "architecture": "arm64",
+  "purpose": "Fixed trusted boundary and bug toy; arbitrary suite execution disabled",
+  "inputs_sha256": {
+    "config/sandbox/Dockerfile": "ae4afa8d85f0b3cd1d7e75b8d6aace93ec6fc8b45f3380e1226fa008f52cb8e3",
+    "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+    "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+    "config/sandbox/toy_runner.py": "8ba0a9cfe58fbec234a3c9b36c1262d7fa7e94a7182e8cb4d2ab5001fd17f40a",
+    "config/sandbox/toy_suite.py.txt": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+    "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072"
+  }
+}

@@ -3,17 +3,20 @@
   "evidence_type": "trusted boundary probe",
   "boundary_verified": true,
   "cleanup_confirmed": true,
-  "image_id": "sha256:0ab470bdbb64ff18457e11520075ac13d4fed12815e3e3b4cd170c8d4c85684a",
-  "profile_sha256": "a8aa2b97f1e98e424c199376426d292e7a2c9c0e8db2648e7a9713ae6431c81f",
+  "image_id": "sha256:7947f1fde6c3cfab2a7acf3281dc65077a63f556688e8986f72b986ca2c91db9",
+  "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
   "server_engine": "29.9.2",
   "server_platform": "Docker Desktop 4.98.0 (245422)",
   "build_inputs_sha256": {
-    "config/sandbox/Dockerfile": "db220b43bd542b07f95bbb37bfd0c2c59a85293681ede6e8b4239242ef4af6e1",
-    "config/sandbox/probe.py": "73ca2de72ad09de77b6c0dcb346e27a36c1ee8ccd2225d61aa76ec910ae0eda3",
-    "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d"
+    "config/sandbox/Dockerfile": "ae4afa8d85f0b3cd1d7e75b8d6aace93ec6fc8b45f3380e1226fa008f52cb8e3",
+    "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+    "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+    "config/sandbox/toy_runner.py": "8ba0a9cfe58fbec234a3c9b36c1262d7fa7e94a7182e8cb4d2ab5001fd17f40a",
+    "config/sandbox/toy_suite.py.txt": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+    "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3"
   },
-  "container_id": "b1901ab9db27689ee55cf262cd5c4147d7fc445c13830d67ace63da7fce5a8fb",
-  "elapsed_seconds": 0.088,
+  "container_id": "9edda021c8c3081f3c7ba6696cc441e49756ba6890d8b20fa35f7008483385bd",
+  "elapsed_seconds": 0.084,
   "capture": {
     "returncode": 0,
     "timed_out": false,
@@ -79,8 +82,5 @@
     "tmp_bytes": 16777216,
     "tmp_roundtrip": true,
     "uid": 65532
-  },
-  "observed_on": "2026-11-06",
-  "command": "python3 -m src.test_anchoring.execution.docker_probe",
-  "scope": "Fixed trusted probe only; generated suite execution remains disabled"
+  }
 }

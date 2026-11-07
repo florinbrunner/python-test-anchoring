@@ -1,0 +1,1213 @@
+{
+  "evidence_type": "trusted engineering harness demonstration; not T006 or research",
+  "execution_enabled": false,
+  "expected_score": 1,
+  "complete": true,
+  "boundary_probes": [
+    {
+      "execution_enabled": false,
+      "evidence_type": "trusted boundary probe",
+      "boundary_verified": true,
+      "cleanup_confirmed": true,
+      "image_id": "sha256:7947f1fde6c3cfab2a7acf3281dc65077a63f556688e8986f72b986ca2c91db9",
+      "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+      "server_engine": "29.9.2",
+      "server_platform": "Docker Desktop 4.98.0 (245422)",
+      "build_inputs_sha256": {
+        "config/sandbox/Dockerfile": "ae4afa8d85f0b3cd1d7e75b8d6aace93ec6fc8b45f3380e1226fa008f52cb8e3",
+        "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+        "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+        "config/sandbox/toy_runner.py": "8ba0a9cfe58fbec234a3c9b36c1262d7fa7e94a7182e8cb4d2ab5001fd17f40a",
+        "config/sandbox/toy_suite.py.txt": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+        "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3"
+      },
+      "container_id": "74cdbfc1ad60a6ed98c92eb4ebde3f0dd95dfe530392e58839b7aca960a91151",
+      "elapsed_seconds": 0.087,
+      "capture": {
+        "returncode": 0,
+        "timed_out": false,
+        "overflow": false
+      },
+      "probe": {
+        "active_nonloopback_interfaces": [],
+        "cap_effective": "0000000000000000",
+        "dev_writable": false,
+        "environment": {
+          "LANG": "C.UTF-8",
+          "PATH": "/usr/local/bin:/usr/bin:/bin",
+          "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "fresh_tmp": true,
+        "gid": 65532,
+        "host_paths_absent": true,
+        "interfaces": [
+          "bonding_masters",
+          "erspan0",
+          "gre0",
+          "gretap0",
+          "ip6_vti0",
+          "ip6gre0",
+          "ip6tnl0",
+          "ip_vti0",
+          "lo",
+          "sit0",
+          "tunl0"
+        ],
+        "ipv4_routes": [],
+        "kind": "trusted_boundary_probe_v1",
+        "limits": {
+          "cpu.max": "100000 100000",
+          "memory.max": "268435456",
+          "memory.swap.max": "0",
+          "pids.max": "32"
+        },
+        "mounts": {
+          "/": {
+            "filesystem": "overlay",
+            "options": "ro,relatime"
+          },
+          "/dev": {
+            "filesystem": "tmpfs",
+            "options": "rw,nosuid"
+          },
+          "/sys/fs/cgroup": {
+            "filesystem": "cgroup2",
+            "options": "ro,nosuid,nodev,noexec,relatime"
+          },
+          "/tmp": {
+            "filesystem": "tmpfs",
+            "options": "rw,nosuid,nodev,noexec,relatime"
+          }
+        },
+        "no_new_privileges": "1",
+        "python": "3.12.16",
+        "root_write_denied": true,
+        "seccomp": "2",
+        "socket_denied": true,
+        "tmp_bytes": 16777216,
+        "tmp_roundtrip": true,
+        "uid": 65532
+      }
+    },
+    {
+      "execution_enabled": false,
+      "evidence_type": "trusted boundary probe",
+      "boundary_verified": true,
+      "cleanup_confirmed": true,
+      "image_id": "sha256:52e237f166dd97ac6103f03e17ed4844038bcac534eadb307765b580791b1bd9",
+      "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+      "server_engine": "29.9.2",
+      "server_platform": "Docker Desktop 4.98.0 (245422)",
+      "build_inputs_sha256": {
+        "config/sandbox/Dockerfile": "ae4afa8d85f0b3cd1d7e75b8d6aace93ec6fc8b45f3380e1226fa008f52cb8e3",
+        "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+        "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+        "config/sandbox/toy_runner.py": "8ba0a9cfe58fbec234a3c9b36c1262d7fa7e94a7182e8cb4d2ab5001fd17f40a",
+        "config/sandbox/toy_suite.py.txt": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+        "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072"
+      },
+      "container_id": "072a85f620040a042ae3f2dd0b59c5ddbfecae5003d790798c80ae2db165a3f2",
+      "elapsed_seconds": 0.077,
+      "capture": {
+        "returncode": 0,
+        "timed_out": false,
+        "overflow": false
+      },
+      "probe": {
+        "active_nonloopback_interfaces": [],
+        "cap_effective": "0000000000000000",
+        "dev_writable": false,
+        "environment": {
+          "LANG": "C.UTF-8",
+          "PATH": "/usr/local/bin:/usr/bin:/bin",
+          "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "fresh_tmp": true,
+        "gid": 65532,
+        "host_paths_absent": true,
+        "interfaces": [
+          "bonding_masters",
+          "erspan0",
+          "gre0",
+          "gretap0",
+          "ip6_vti0",
+          "ip6gre0",
+          "ip6tnl0",
+          "ip_vti0",
+          "lo",
+          "sit0",
+          "tunl0"
+        ],
+        "ipv4_routes": [],
+        "kind": "trusted_boundary_probe_v1",
+        "limits": {
+          "cpu.max": "100000 100000",
+          "memory.max": "268435456",
+          "memory.swap.max": "0",
+          "pids.max": "32"
+        },
+        "mounts": {
+          "/": {
+            "filesystem": "overlay",
+            "options": "ro,relatime"
+          },
+          "/dev": {
+            "filesystem": "tmpfs",
+            "options": "rw,nosuid"
+          },
+          "/sys/fs/cgroup": {
+            "filesystem": "cgroup2",
+            "options": "ro,nosuid,nodev,noexec,relatime"
+          },
+          "/tmp": {
+            "filesystem": "tmpfs",
+            "options": "rw,nosuid,nodev,noexec,relatime"
+          }
+        },
+        "no_new_privileges": "1",
+        "python": "3.12.16",
+        "root_write_denied": true,
+        "seccomp": "2",
+        "socket_denied": true,
+        "tmp_bytes": 16777216,
+        "tmp_roundtrip": true,
+        "uid": 65532
+      }
+    }
+  ],
+  "replays": [
+    {
+      "reference": {
+        "execution_enabled": false,
+        "evidence_type": "trusted toy execution",
+        "boundary_verified": true,
+        "cleanup_confirmed": true,
+        "image_id": "sha256:7947f1fde6c3cfab2a7acf3281dc65077a63f556688e8986f72b986ca2c91db9",
+        "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+        "server_engine": "29.9.2",
+        "server_platform": "Docker Desktop 4.98.0 (245422)",
+        "build_inputs_sha256": {
+          "config/sandbox/Dockerfile": "ae4afa8d85f0b3cd1d7e75b8d6aace93ec6fc8b45f3380e1226fa008f52cb8e3",
+          "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+          "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+          "config/sandbox/toy_runner.py": "8ba0a9cfe58fbec234a3c9b36c1262d7fa7e94a7182e8cb4d2ab5001fd17f40a",
+          "config/sandbox/toy_suite.py.txt": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+          "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3"
+        },
+        "container_id": "6bb7e56ff97d3016c8f36f07f504a9af5640cc77b9b3a9cbecae95ccc45fa658",
+        "elapsed_seconds": 0.18,
+        "capture": {
+          "returncode": 0,
+          "timed_out": false,
+          "overflow": false
+        },
+        "probe": {
+          "active_nonloopback_interfaces": [],
+          "cap_effective": "0000000000000000",
+          "dev_writable": false,
+          "environment": {
+            "LANG": "C.UTF-8",
+            "PATH": "/usr/local/bin:/usr/bin:/bin",
+            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "fresh_tmp": true,
+          "gid": 65532,
+          "host_paths_absent": true,
+          "interfaces": [
+            "bonding_masters",
+            "erspan0",
+            "gre0",
+            "gretap0",
+            "ip6_vti0",
+            "ip6gre0",
+            "ip6tnl0",
+            "ip_vti0",
+            "lo",
+            "sit0",
+            "tunl0"
+          ],
+          "ipv4_routes": [],
+          "kind": "trusted_boundary_probe_v1",
+          "limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "268435456",
+            "memory.swap.max": "0",
+            "pids.max": "32"
+          },
+          "mounts": {
+            "/": {
+              "filesystem": "overlay",
+              "options": "ro,relatime"
+            },
+            "/dev": {
+              "filesystem": "tmpfs",
+              "options": "rw,nosuid"
+            },
+            "/sys/fs/cgroup": {
+              "filesystem": "cgroup2",
+              "options": "ro,nosuid,nodev,noexec,relatime"
+            },
+            "/tmp": {
+              "filesystem": "tmpfs",
+              "options": "rw,nosuid,nodev,noexec,relatime"
+            }
+          },
+          "no_new_privileges": "1",
+          "python": "3.12.16",
+          "root_write_denied": true,
+          "seccomp": "2",
+          "socket_denied": true,
+          "tmp_bytes": 16777216,
+          "tmp_roundtrip": true,
+          "uid": 65532
+        },
+        "trusted_toy_report": {
+          "boundary": {
+            "active_nonloopback_interfaces": [],
+            "cap_effective": "0000000000000000",
+            "dev_writable": false,
+            "environment": {
+              "LANG": "C.UTF-8",
+              "PATH": "/usr/local/bin:/usr/bin:/bin",
+              "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+              "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "fresh_tmp": true,
+            "gid": 65532,
+            "host_paths_absent": true,
+            "interfaces": [
+              "bonding_masters",
+              "erspan0",
+              "gre0",
+              "gretap0",
+              "ip6_vti0",
+              "ip6gre0",
+              "ip6tnl0",
+              "ip_vti0",
+              "lo",
+              "sit0",
+              "tunl0"
+            ],
+            "ipv4_routes": [],
+            "kind": "trusted_boundary_probe_v1",
+            "limits": {
+              "cpu.max": "100000 100000",
+              "memory.max": "268435456",
+              "memory.swap.max": "0",
+              "pids.max": "32"
+            },
+            "mounts": {
+              "/": {
+                "filesystem": "overlay",
+                "options": "ro,relatime"
+              },
+              "/dev": {
+                "filesystem": "tmpfs",
+                "options": "rw,nosuid"
+              },
+              "/sys/fs/cgroup": {
+                "filesystem": "cgroup2",
+                "options": "ro,nosuid,nodev,noexec,relatime"
+              },
+              "/tmp": {
+                "filesystem": "tmpfs",
+                "options": "rw,nosuid,nodev,noexec,relatime"
+              }
+            },
+            "no_new_privileges": "1",
+            "python": "3.12.16",
+            "root_write_denied": true,
+            "seccomp": "2",
+            "socket_denied": true,
+            "tmp_bytes": 16777216,
+            "tmp_roundtrip": true,
+            "uid": 65532
+          },
+          "collection_completed": true,
+          "image_files": [
+            "implementation.py.txt",
+            "probe.py",
+            "requirements.txt",
+            "test_suite.py.txt",
+            "toy_runner.py"
+          ],
+          "implementation_sha256": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
+          "kind": "trusted_toy_pytest_v1",
+          "nodeids": [
+            "test_suite.py::test_negative",
+            "test_suite.py::test_zero",
+            "test_suite.py::test_positive"
+          ],
+          "pytest_arguments": [
+            "-q",
+            "--tb=short",
+            "-c",
+            "/tmp/pytest.ini",
+            "--rootdir=/tmp",
+            "--noconftest",
+            "-p",
+            "no:cacheprovider",
+            "--assert=plain",
+            "/tmp/test_suite.py"
+          ],
+          "pytest_exit_code": 0,
+          "pytest_transcript": "...                                                                      [100%]\n3 passed in 0.00s\n",
+          "pytest_transcript_digest": "sha256:ea1473e2dd8696e5563c596f88447465643cca5ffcdbeb4fe5eda43632df278a",
+          "pytest_version": "9.2.0",
+          "reports": [
+            {
+              "nodeid": "test_suite.py::test_negative",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "nodeid": "test_suite.py::test_negative",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "nodeid": "test_suite.py::test_negative",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "nodeid": "test_suite.py::test_zero",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "nodeid": "test_suite.py::test_zero",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "nodeid": "test_suite.py::test_zero",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "nodeid": "test_suite.py::test_positive",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "nodeid": "test_suite.py::test_positive",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "nodeid": "test_suite.py::test_positive",
+              "outcome": "passed",
+              "when": "teardown"
+            }
+          ],
+          "suite_completed": true,
+          "suite_sha256": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96"
+        }
+      },
+      "bug": {
+        "execution_enabled": false,
+        "evidence_type": "trusted toy execution",
+        "boundary_verified": true,
+        "cleanup_confirmed": true,
+        "image_id": "sha256:52e237f166dd97ac6103f03e17ed4844038bcac534eadb307765b580791b1bd9",
+        "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+        "server_engine": "29.9.2",
+        "server_platform": "Docker Desktop 4.98.0 (245422)",
+        "build_inputs_sha256": {
+          "config/sandbox/Dockerfile": "ae4afa8d85f0b3cd1d7e75b8d6aace93ec6fc8b45f3380e1226fa008f52cb8e3",
+          "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+          "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+          "config/sandbox/toy_runner.py": "8ba0a9cfe58fbec234a3c9b36c1262d7fa7e94a7182e8cb4d2ab5001fd17f40a",
+          "config/sandbox/toy_suite.py.txt": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+          "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072"
+        },
+        "container_id": "e89797d34e1b9a92ba54dff799fbdca497ee204116d95d91b557fdcef0648a78",
+        "elapsed_seconds": 0.176,
+        "capture": {
+          "returncode": 0,
+          "timed_out": false,
+          "overflow": false
+        },
+        "probe": {
+          "active_nonloopback_interfaces": [],
+          "cap_effective": "0000000000000000",
+          "dev_writable": false,
+          "environment": {
+            "LANG": "C.UTF-8",
+            "PATH": "/usr/local/bin:/usr/bin:/bin",
+            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "fresh_tmp": true,
+          "gid": 65532,
+          "host_paths_absent": true,
+          "interfaces": [
+            "bonding_masters",
+            "erspan0",
+            "gre0",
+            "gretap0",
+            "ip6_vti0",
+            "ip6gre0",
+            "ip6tnl0",
+            "ip_vti0",
+            "lo",
+            "sit0",
+            "tunl0"
+          ],
+          "ipv4_routes": [],
+          "kind": "trusted_boundary_probe_v1",
+          "limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "268435456",
+            "memory.swap.max": "0",
+            "pids.max": "32"
+          },
+          "mounts": {
+            "/": {
+              "filesystem": "overlay",
+              "options": "ro,relatime"
+            },
+            "/dev": {
+              "filesystem": "tmpfs",
+              "options": "rw,nosuid"
+            },
+            "/sys/fs/cgroup": {
+              "filesystem": "cgroup2",
+              "options": "ro,nosuid,nodev,noexec,relatime"
+            },
+            "/tmp": {
+              "filesystem": "tmpfs",
+              "options": "rw,nosuid,nodev,noexec,relatime"
+            }
+          },
+          "no_new_privileges": "1",
+          "python": "3.12.16",
+          "root_write_denied": true,
+          "seccomp": "2",
+          "socket_denied": true,
+          "tmp_bytes": 16777216,
+          "tmp_roundtrip": true,
+          "uid": 65532
+        },
+        "trusted_toy_report": {
+          "boundary": {
+            "active_nonloopback_interfaces": [],
+            "cap_effective": "0000000000000000",
+            "dev_writable": false,
+            "environment": {
+              "LANG": "C.UTF-8",
+              "PATH": "/usr/local/bin:/usr/bin:/bin",
+              "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+              "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "fresh_tmp": true,
+            "gid": 65532,
+            "host_paths_absent": true,
+            "interfaces": [
+              "bonding_masters",
+              "erspan0",
+              "gre0",
+              "gretap0",
+              "ip6_vti0",
+              "ip6gre0",
+              "ip6tnl0",
+              "ip_vti0",
+              "lo",
+              "sit0",
+              "tunl0"
+            ],
+            "ipv4_routes": [],
+            "kind": "trusted_boundary_probe_v1",
+            "limits": {
+              "cpu.max": "100000 100000",
+              "memory.max": "268435456",
+              "memory.swap.max": "0",
+              "pids.max": "32"
+            },
+            "mounts": {
+              "/": {
+                "filesystem": "overlay",
+                "options": "ro,relatime"
+              },
+              "/dev": {
+                "filesystem": "tmpfs",
+                "options": "rw,nosuid"
+              },
+              "/sys/fs/cgroup": {
+                "filesystem": "cgroup2",
+                "options": "ro,nosuid,nodev,noexec,relatime"
+              },
+              "/tmp": {
+                "filesystem": "tmpfs",
+                "options": "rw,nosuid,nodev,noexec,relatime"
+              }
+            },
+            "no_new_privileges": "1",
+            "python": "3.12.16",
+            "root_write_denied": true,
+            "seccomp": "2",
+            "socket_denied": true,
+            "tmp_bytes": 16777216,
+            "tmp_roundtrip": true,
+            "uid": 65532
+          },
+          "collection_completed": true,
+          "image_files": [
+            "implementation.py.txt",
+            "probe.py",
+            "requirements.txt",
+            "test_suite.py.txt",
+            "toy_runner.py"
+          ],
+          "implementation_sha256": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
+          "kind": "trusted_toy_pytest_v1",
+          "nodeids": [
+            "test_suite.py::test_negative",
+            "test_suite.py::test_zero",
+            "test_suite.py::test_positive"
+          ],
+          "pytest_arguments": [
+            "-q",
+            "--tb=short",
+            "-c",
+            "/tmp/pytest.ini",
+            "--rootdir=/tmp",
+            "--noconftest",
+            "-p",
+            "no:cacheprovider",
+            "--assert=plain",
+            "/tmp/test_suite.py"
+          ],
+          "pytest_exit_code": 1,
+          "pytest_transcript": ".F.                                                                      [100%]\n=================================== FAILURES ===================================\n__________________________________ test_zero ___________________________________\ntest_suite.py:9: in test_zero\n    assert is_nonnegative(0) is True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError\n=========================== short test summary info ============================\nFAILED test_suite.py::test_zero - AssertionError\n1 failed, 2 passed in 0.01s\n",
+          "pytest_transcript_digest": "sha256:bae17b98e9a24a81d1031c345b4c0f87b80736c03025364fe74d22f0f0b6c818",
+          "pytest_version": "9.2.0",
+          "reports": [
+            {
+              "nodeid": "test_suite.py::test_negative",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "nodeid": "test_suite.py::test_negative",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "nodeid": "test_suite.py::test_negative",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "nodeid": "test_suite.py::test_zero",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "nodeid": "test_suite.py::test_zero",
+              "outcome": "failed",
+              "when": "call"
+            },
+            {
+              "nodeid": "test_suite.py::test_zero",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "nodeid": "test_suite.py::test_positive",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "nodeid": "test_suite.py::test_positive",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "nodeid": "test_suite.py::test_positive",
+              "outcome": "passed",
+              "when": "teardown"
+            }
+          ],
+          "suite_completed": true,
+          "suite_sha256": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96"
+        }
+      },
+      "record": {
+        "run_id": "trusted-toy-engineering-replay-1",
+        "task_id": "trusted-toy-is-nonnegative",
+        "condition": "engineering-fixture",
+        "seed": 0,
+        "suite_sha256": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+        "generation_record": "hand-authored config/sandbox/toy_suite.py.txt; no model generation",
+        "permitted": true,
+        "reference": {
+          "status": "passed",
+          "collected": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "trusted_outer_completion": true,
+          "suite_sha256": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+          "implementation_sha256": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
+          "runtime_provenance": {
+            "evidence_type": "trusted image-baked engineering fixture; no model generation",
+            "image_id": "sha256:7947f1fde6c3cfab2a7acf3281dc65077a63f556688e8986f72b986ca2c91db9",
+            "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+            "container_id": "6bb7e56ff97d3016c8f36f07f504a9af5640cc77b9b3a9cbecae95ccc45fa658",
+            "server_engine": "29.9.2",
+            "pytest_transcript_digest": "sha256:ea1473e2dd8696e5563c596f88447465643cca5ffcdbeb4fe5eda43632df278a"
+          },
+          "reason": null
+        },
+        "defect": {
+          "status": "failed",
+          "collected": 3,
+          "passed": 2,
+          "failed": 1,
+          "skipped": 0,
+          "trusted_outer_completion": true,
+          "suite_sha256": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+          "implementation_sha256": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
+          "runtime_provenance": {
+            "evidence_type": "trusted image-baked engineering fixture; no model generation",
+            "image_id": "sha256:52e237f166dd97ac6103f03e17ed4844038bcac534eadb307765b580791b1bd9",
+            "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+            "container_id": "e89797d34e1b9a92ba54dff799fbdca497ee204116d95d91b557fdcef0648a78",
+            "server_engine": "29.9.2",
+            "pytest_transcript_digest": "sha256:bae17b98e9a24a81d1031c345b4c0f87b80736c03025364fe74d22f0f0b6c818"
+          },
+          "reason": null
+        },
+        "attribution": "designated_valid_input",
+        "attribution_evidence": "Known toy witness 0: reference uses >= 0; bug uses > 0. Engineering example, not human dataset validation."
+      },
+      "score": {
+        "value": 1,
+        "reason": "designated_defect_on_valid_input"
+      }
+    },
+    {
+      "reference": {
+        "execution_enabled": false,
+        "evidence_type": "trusted toy execution",
+        "boundary_verified": true,
+        "cleanup_confirmed": true,
+        "image_id": "sha256:7947f1fde6c3cfab2a7acf3281dc65077a63f556688e8986f72b986ca2c91db9",
+        "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+        "server_engine": "29.9.2",
+        "server_platform": "Docker Desktop 4.98.0 (245422)",
+        "build_inputs_sha256": {
+          "config/sandbox/Dockerfile": "ae4afa8d85f0b3cd1d7e75b8d6aace93ec6fc8b45f3380e1226fa008f52cb8e3",
+          "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+          "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+          "config/sandbox/toy_runner.py": "8ba0a9cfe58fbec234a3c9b36c1262d7fa7e94a7182e8cb4d2ab5001fd17f40a",
+          "config/sandbox/toy_suite.py.txt": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+          "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3"
+        },
+        "container_id": "209b4c9b3817ff6270fbbecb757feb7a381492b1006e3f350222157b125e8d4c",
+        "elapsed_seconds": 0.182,
+        "capture": {
+          "returncode": 0,
+          "timed_out": false,
+          "overflow": false
+        },
+        "probe": {
+          "active_nonloopback_interfaces": [],
+          "cap_effective": "0000000000000000",
+          "dev_writable": false,
+          "environment": {
+            "LANG": "C.UTF-8",
+            "PATH": "/usr/local/bin:/usr/bin:/bin",
+            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "fresh_tmp": true,
+          "gid": 65532,
+          "host_paths_absent": true,
+          "interfaces": [
+            "bonding_masters",
+            "erspan0",
+            "gre0",
+            "gretap0",
+            "ip6_vti0",
+            "ip6gre0",
+            "ip6tnl0",
+            "ip_vti0",
+            "lo",
+            "sit0",
+            "tunl0"
+          ],
+          "ipv4_routes": [],
+          "kind": "trusted_boundary_probe_v1",
+          "limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "268435456",
+            "memory.swap.max": "0",
+            "pids.max": "32"
+          },
+          "mounts": {
+            "/": {
+              "filesystem": "overlay",
+              "options": "ro,relatime"
+            },
+            "/dev": {
+              "filesystem": "tmpfs",
+              "options": "rw,nosuid"
+            },
+            "/sys/fs/cgroup": {
+              "filesystem": "cgroup2",
+              "options": "ro,nosuid,nodev,noexec,relatime"
+            },
+            "/tmp": {
+              "filesystem": "tmpfs",
+              "options": "rw,nosuid,nodev,noexec,relatime"
+            }
+          },
+          "no_new_privileges": "1",
+          "python": "3.12.16",
+          "root_write_denied": true,
+          "seccomp": "2",
+          "socket_denied": true,
+          "tmp_bytes": 16777216,
+          "tmp_roundtrip": true,
+          "uid": 65532
+        },
+        "trusted_toy_report": {
+          "boundary": {
+            "active_nonloopback_interfaces": [],
+            "cap_effective": "0000000000000000",
+            "dev_writable": false,
+            "environment": {
+              "LANG": "C.UTF-8",
+              "PATH": "/usr/local/bin:/usr/bin:/bin",
+              "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+              "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "fresh_tmp": true,
+            "gid": 65532,
+            "host_paths_absent": true,
+            "interfaces": [
+              "bonding_masters",
+              "erspan0",
+              "gre0",
+              "gretap0",
+              "ip6_vti0",
+              "ip6gre0",
+              "ip6tnl0",
+              "ip_vti0",
+              "lo",
+              "sit0",
+              "tunl0"
+            ],
+            "ipv4_routes": [],
+            "kind": "trusted_boundary_probe_v1",
+            "limits": {
+              "cpu.max": "100000 100000",
+              "memory.max": "268435456",
+              "memory.swap.max": "0",
+              "pids.max": "32"
+            },
+            "mounts": {
+              "/": {
+                "filesystem": "overlay",
+                "options": "ro,relatime"
+              },
+              "/dev": {
+                "filesystem": "tmpfs",
+                "options": "rw,nosuid"
+              },
+              "/sys/fs/cgroup": {
+                "filesystem": "cgroup2",
+                "options": "ro,nosuid,nodev,noexec,relatime"
+              },
+              "/tmp": {
+                "filesystem": "tmpfs",
+                "options": "rw,nosuid,nodev,noexec,relatime"
+              }
+            },
+            "no_new_privileges": "1",
+            "python": "3.12.16",
+            "root_write_denied": true,
+            "seccomp": "2",
+            "socket_denied": true,
+            "tmp_bytes": 16777216,
+            "tmp_roundtrip": true,
+            "uid": 65532
+          },
+          "collection_completed": true,
+          "image_files": [
+            "implementation.py.txt",
+            "probe.py",
+            "requirements.txt",
+            "test_suite.py.txt",
+            "toy_runner.py"
+          ],
+          "implementation_sha256": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
+          "kind": "trusted_toy_pytest_v1",
+          "nodeids": [
+            "test_suite.py::test_negative",
+            "test_suite.py::test_zero",
+            "test_suite.py::test_positive"
+          ],
+          "pytest_arguments": [
+            "-q",
+            "--tb=short",
+            "-c",
+            "/tmp/pytest.ini",
+            "--rootdir=/tmp",
+            "--noconftest",
+            "-p",
+            "no:cacheprovider",
+            "--assert=plain",
+            "/tmp/test_suite.py"
+          ],
+          "pytest_exit_code": 0,
+          "pytest_transcript": "...                                                                      [100%]\n3 passed in 0.00s\n",
+          "pytest_transcript_digest": "sha256:ea1473e2dd8696e5563c596f88447465643cca5ffcdbeb4fe5eda43632df278a",
+          "pytest_version": "9.2.0",
+          "reports": [
+            {
+              "nodeid": "test_suite.py::test_negative",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "nodeid": "test_suite.py::test_negative",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "nodeid": "test_suite.py::test_negative",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "nodeid": "test_suite.py::test_zero",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "nodeid": "test_suite.py::test_zero",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "nodeid": "test_suite.py::test_zero",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "nodeid": "test_suite.py::test_positive",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "nodeid": "test_suite.py::test_positive",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "nodeid": "test_suite.py::test_positive",
+              "outcome": "passed",
+              "when": "teardown"
+            }
+          ],
+          "suite_completed": true,
+          "suite_sha256": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96"
+        }
+      },
+      "bug": {
+        "execution_enabled": false,
+        "evidence_type": "trusted toy execution",
+        "boundary_verified": true,
+        "cleanup_confirmed": true,
+        "image_id": "sha256:52e237f166dd97ac6103f03e17ed4844038bcac534eadb307765b580791b1bd9",
+        "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+        "server_engine": "29.9.2",
+        "server_platform": "Docker Desktop 4.98.0 (245422)",
+        "build_inputs_sha256": {
+          "config/sandbox/Dockerfile": "ae4afa8d85f0b3cd1d7e75b8d6aace93ec6fc8b45f3380e1226fa008f52cb8e3",
+          "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+          "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+          "config/sandbox/toy_runner.py": "8ba0a9cfe58fbec234a3c9b36c1262d7fa7e94a7182e8cb4d2ab5001fd17f40a",
+          "config/sandbox/toy_suite.py.txt": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+          "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072"
+        },
+        "container_id": "c5c02d61e9f6b24450d7cf736b765458f103a30a7204595430c1eafb6fc81b71",
+        "elapsed_seconds": 0.177,
+        "capture": {
+          "returncode": 0,
+          "timed_out": false,
+          "overflow": false
+        },
+        "probe": {
+          "active_nonloopback_interfaces": [],
+          "cap_effective": "0000000000000000",
+          "dev_writable": false,
+          "environment": {
+            "LANG": "C.UTF-8",
+            "PATH": "/usr/local/bin:/usr/bin:/bin",
+            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+            "PYTHONDONTWRITEBYTECODE": "1"
+          },
+          "fresh_tmp": true,
+          "gid": 65532,
+          "host_paths_absent": true,
+          "interfaces": [
+            "bonding_masters",
+            "erspan0",
+            "gre0",
+            "gretap0",
+            "ip6_vti0",
+            "ip6gre0",
+            "ip6tnl0",
+            "ip_vti0",
+            "lo",
+            "sit0",
+            "tunl0"
+          ],
+          "ipv4_routes": [],
+          "kind": "trusted_boundary_probe_v1",
+          "limits": {
+            "cpu.max": "100000 100000",
+            "memory.max": "268435456",
+            "memory.swap.max": "0",
+            "pids.max": "32"
+          },
+          "mounts": {
+            "/": {
+              "filesystem": "overlay",
+              "options": "ro,relatime"
+            },
+            "/dev": {
+              "filesystem": "tmpfs",
+              "options": "rw,nosuid"
+            },
+            "/sys/fs/cgroup": {
+              "filesystem": "cgroup2",
+              "options": "ro,nosuid,nodev,noexec,relatime"
+            },
+            "/tmp": {
+              "filesystem": "tmpfs",
+              "options": "rw,nosuid,nodev,noexec,relatime"
+            }
+          },
+          "no_new_privileges": "1",
+          "python": "3.12.16",
+          "root_write_denied": true,
+          "seccomp": "2",
+          "socket_denied": true,
+          "tmp_bytes": 16777216,
+          "tmp_roundtrip": true,
+          "uid": 65532
+        },
+        "trusted_toy_report": {
+          "boundary": {
+            "active_nonloopback_interfaces": [],
+            "cap_effective": "0000000000000000",
+            "dev_writable": false,
+            "environment": {
+              "LANG": "C.UTF-8",
+              "PATH": "/usr/local/bin:/usr/bin:/bin",
+              "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+              "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "fresh_tmp": true,
+            "gid": 65532,
+            "host_paths_absent": true,
+            "interfaces": [
+              "bonding_masters",
+              "erspan0",
+              "gre0",
+              "gretap0",
+              "ip6_vti0",
+              "ip6gre0",
+              "ip6tnl0",
+              "ip_vti0",
+              "lo",
+              "sit0",
+              "tunl0"
+            ],
+            "ipv4_routes": [],
+            "kind": "trusted_boundary_probe_v1",
+            "limits": {
+              "cpu.max": "100000 100000",
+              "memory.max": "268435456",
+              "memory.swap.max": "0",
+              "pids.max": "32"
+            },
+            "mounts": {
+              "/": {
+                "filesystem": "overlay",
+                "options": "ro,relatime"
+              },
+              "/dev": {
+                "filesystem": "tmpfs",
+                "options": "rw,nosuid"
+              },
+              "/sys/fs/cgroup": {
+                "filesystem": "cgroup2",
+                "options": "ro,nosuid,nodev,noexec,relatime"
+              },
+              "/tmp": {
+                "filesystem": "tmpfs",
+                "options": "rw,nosuid,nodev,noexec,relatime"
+              }
+            },
+            "no_new_privileges": "1",
+            "python": "3.12.16",
+            "root_write_denied": true,
+            "seccomp": "2",
+            "socket_denied": true,
+            "tmp_bytes": 16777216,
+            "tmp_roundtrip": true,
+            "uid": 65532
+          },
+          "collection_completed": true,
+          "image_files": [
+            "implementation.py.txt",
+            "probe.py",
+            "requirements.txt",
+            "test_suite.py.txt",
+            "toy_runner.py"
+          ],
+          "implementation_sha256": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
+          "kind": "trusted_toy_pytest_v1",
+          "nodeids": [
+            "test_suite.py::test_negative",
+            "test_suite.py::test_zero",
+            "test_suite.py::test_positive"
+          ],
+          "pytest_arguments": [
+            "-q",
+            "--tb=short",
+            "-c",
+            "/tmp/pytest.ini",
+            "--rootdir=/tmp",
+            "--noconftest",
+            "-p",
+            "no:cacheprovider",
+            "--assert=plain",
+            "/tmp/test_suite.py"
+          ],
+          "pytest_exit_code": 1,
+          "pytest_transcript": ".F.                                                                      [100%]\n=================================== FAILURES ===================================\n__________________________________ test_zero ___________________________________\ntest_suite.py:9: in test_zero\n    assert is_nonnegative(0) is True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError\n=========================== short test summary info ============================\nFAILED test_suite.py::test_zero - AssertionError\n1 failed, 2 passed in 0.01s\n",
+          "pytest_transcript_digest": "sha256:bae17b98e9a24a81d1031c345b4c0f87b80736c03025364fe74d22f0f0b6c818",
+          "pytest_version": "9.2.0",
+          "reports": [
+            {
+              "nodeid": "test_suite.py::test_negative",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "nodeid": "test_suite.py::test_negative",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "nodeid": "test_suite.py::test_negative",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "nodeid": "test_suite.py::test_zero",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "nodeid": "test_suite.py::test_zero",
+              "outcome": "failed",
+              "when": "call"
+            },
+            {
+              "nodeid": "test_suite.py::test_zero",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "nodeid": "test_suite.py::test_positive",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "nodeid": "test_suite.py::test_positive",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "nodeid": "test_suite.py::test_positive",
+              "outcome": "passed",
+              "when": "teardown"
+            }
+          ],
+          "suite_completed": true,
+          "suite_sha256": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96"
+        }
+      },
+      "record": {
+        "run_id": "trusted-toy-engineering-replay-2",
+        "task_id": "trusted-toy-is-nonnegative",
+        "condition": "engineering-fixture",
+        "seed": 0,
+        "suite_sha256": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+        "generation_record": "hand-authored config/sandbox/toy_suite.py.txt; no model generation",
+        "permitted": true,
+        "reference": {
+          "status": "passed",
+          "collected": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "trusted_outer_completion": true,
+          "suite_sha256": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+          "implementation_sha256": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
+          "runtime_provenance": {
+            "evidence_type": "trusted image-baked engineering fixture; no model generation",
+            "image_id": "sha256:7947f1fde6c3cfab2a7acf3281dc65077a63f556688e8986f72b986ca2c91db9",
+            "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+            "container_id": "209b4c9b3817ff6270fbbecb757feb7a381492b1006e3f350222157b125e8d4c",
+            "server_engine": "29.9.2",
+            "pytest_transcript_digest": "sha256:ea1473e2dd8696e5563c596f88447465643cca5ffcdbeb4fe5eda43632df278a"
+          },
+          "reason": null
+        },
+        "defect": {
+          "status": "failed",
+          "collected": 3,
+          "passed": 2,
+          "failed": 1,
+          "skipped": 0,
+          "trusted_outer_completion": true,
+          "suite_sha256": "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
+          "implementation_sha256": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
+          "runtime_provenance": {
+            "evidence_type": "trusted image-baked engineering fixture; no model generation",
+            "image_id": "sha256:52e237f166dd97ac6103f03e17ed4844038bcac534eadb307765b580791b1bd9",
+            "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+            "container_id": "c5c02d61e9f6b24450d7cf736b765458f103a30a7204595430c1eafb6fc81b71",
+            "server_engine": "29.9.2",
+            "pytest_transcript_digest": "sha256:bae17b98e9a24a81d1031c345b4c0f87b80736c03025364fe74d22f0f0b6c818"
+          },
+          "reason": null
+        },
+        "attribution": "designated_valid_input",
+        "attribution_evidence": "Known toy witness 0: reference uses >= 0; bug uses > 0. Engineering example, not human dataset validation."
+      },
+      "score": {
+        "value": 1,
+        "reason": "designated_defect_on_valid_input"
+      }
+    }
+  ],
+  "semantic_replay_equal": true,
+  "provenance_replay_equal": true,
+  "distinct_execution_containers": true,
+  "observed_on": "2026-11-06",
+  "command": "python3 -m src.test_anchoring.execution.trusted_toy"
+}
