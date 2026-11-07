@@ -78,6 +78,17 @@ hashes, URLs and supplied quotations. Inspect titles, link labels, table cells a
 human-readable JSON fields too. Markdown lint does not check these prose conventions;
 the PR reviewer must check them. Do not run an indiscriminate letter/number splitter.
 
+Write submission-facing documents and exports in their intended submission format
+from the first version. Keep draft labels, review requests, editing instructions,
+placeholders and submission checklists in the existing PR, Issue or internal records,
+outside the document. Preserve factual limitations, distinctions between planned and
+completed work, citations and required AI/third-party attribution. Internal outlines
+and evidence records may retain workflow information; do not present them as completed
+deliverables or claim human verification, revision or submission without evidence.
+Use stable submission filenames without a draft suffix. When a scheduled refresh
+changes a deliverable, preserve human edits and retain the exact artifact and review
+evidence in its task records.
+
 Test public behavior, scientific invariants and failure/retry boundaries. Meaningful
 bug fixes get a regression case. Prefer small deterministic fixtures over mocks of
 every implementation detail. External/GPU integration evidence belongs in the task,
