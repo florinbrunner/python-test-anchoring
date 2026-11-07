@@ -15,6 +15,8 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from .domains import DOMAIN_IDS, accepts_input, accepts_output
+
 HUMANS = {"AarnavSawant", "clinder2", "florinbrunner"}
 PUBLIC = {"task_id", "split", "specification", "entry_point", "signature", "imports", "domain", "output"}
 PRIVATE = {
@@ -87,7 +89,7 @@ class DataTask:
         if not isinstance(public["imports"], list) or not all(isinstance(v, str) for v in public["imports"]):
             raise ValueError("imports must be a list of text")
         exact_keys(public["domain"], {"id", "description"}, "domain")
-        if public["domain"]["id"] != "integer_list_top_n_v1":
+        if public["domain"]["id"] not in DOMAIN_IDS:
             raise ValueError("Unsupported executable domain predicate")
         text(public["domain"]["description"], "domain description")
         source(evaluator["reference"], public["entry_point"])
@@ -103,8 +105,8 @@ class DataTask:
         if not self.in_domain(witness["args"]):
             raise ValueError("Witness is outside the declared domain")
         for key in {"expected", "buggy_expected"}:
-            if not isinstance(witness[key], list) or not all(type(v) is int for v in witness[key]):
-                raise ValueError("Witness outputs must be integer lists")
+            if not accepts_output(public["domain"]["id"], witness[key]):
+                raise ValueError("Witness output has the wrong declared result type")
         if witness["expected"] == witness["buggy_expected"]:
             raise ValueError("Witness must distinguish reference and designated bug")
         text(witness["independent_reason"], "independent witness reasoning")
@@ -157,16 +159,8 @@ class DataTask:
         return len(self._record["reviews"]) >= 2
 
     def in_domain(self, args: Any) -> bool:
-        """Exact integers only; bool is deliberately excluded from this curated task."""
-        if not isinstance(args, (list, tuple)) or len(args) != 2:
-            return False
-        nums, n = args
-        return (
-            isinstance(nums, list)
-            and all(type(v) is int for v in nums)
-            and type(n) is int
-            and 0 < n < len(nums)
-        )
+        """Check the declared family without executing either implementation."""
+        return accepts_input(self._record["public"]["domain"]["id"], args)
 
     def generation_bundle(self, condition: str, *, preparation: bool = False) -> dict[str, Any]:
         """Allowlist A/B/C/D content. Preparation must never be used for model runs.
