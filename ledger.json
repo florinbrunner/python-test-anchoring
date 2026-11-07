@@ -11615,6 +11615,50 @@
         },
         "task": "T002"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794024648,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+          "base": "main",
+          "epoch": 1,
+          "head": "6e23f49e158f4ce525feaf432f53cae84bda4b48",
+          "merge_commit": "ca899820ec574e49f03a4874c2780b5cb8033a73",
+          "merged": false,
+          "pr": 49,
+          "same_repository": true,
+          "state": "open",
+          "task": "T002"
+        },
+        "op": "1bcfc1a2-6188-4d88-9be1-3dbff3fca31c",
+        "pr": 49,
+        "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+        "task": "T002"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794012105,
+          "progress": "Implemented exact-byte preparation and outcome contract; live Docker inspection found Desktop 4.38.0 and vulnerable runc 1.1.12, so execution remains fail-closed while adding preflight/tests",
+          "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+          "started_at": 1794008303
+        },
+        "op": "1bcfc1a2-6188-4d88-9be1-3dbff3fca31c",
+        "state": "review",
+        "submission": {
+          "head": "6e23f49e158f4ce525feaf432f53cae84bda4b48",
+          "pr": 49,
+          "submitted_at": 1794024648
+        },
+        "task": "T002"
+      }
     }
   ],
   "intake": {
@@ -12901,6 +12945,28 @@
         },
         "op": "1ae93af7-1aae-46a2-9739-e6c62bc42c56",
         "task": "_intake"
+      }
+    },
+    "1bcfc1a2-6188-4d88-9be1-3dbff3fca31c": {
+      "fingerprint": "35aa9c3b838de0c8cca154acca451f83cb295aa72fff7ae483d5a6a0194e44c3",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794012105,
+          "progress": "Implemented exact-byte preparation and outcome contract; live Docker inspection found Desktop 4.38.0 and vulnerable runc 1.1.12, so execution remains fail-closed while adding preflight/tests",
+          "session": "8317216f-dc18-41fb-af08-0d7690ee8ca8",
+          "started_at": 1794008303
+        },
+        "op": "1bcfc1a2-6188-4d88-9be1-3dbff3fca31c",
+        "state": "review",
+        "submission": {
+          "head": "6e23f49e158f4ce525feaf432f53cae84bda4b48",
+          "pr": 49,
+          "submitted_at": 1794024648
+        },
+        "task": "T002"
       }
     },
     "1cf91282-a722-4dd0-b7d7-d08e674c5184": {
@@ -16759,9 +16825,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "ffe9c6a833c0265b9a5515386916e11eb8d20a93",
+        "head": "6e23f49e158f4ce525feaf432f53cae84bda4b48",
         "pr": 49,
-        "submitted_at": 1794023776
+        "submitted_at": 1794024648
       },
       "title": "Implement isolated execution and adversarial scorer fixtures"
     },
