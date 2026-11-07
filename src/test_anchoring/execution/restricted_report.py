@@ -12,12 +12,14 @@ import re
 from typing import Any
 
 from .contract import ExecutionEvidence, Observation, classify
+from .curation_diagnostics import diagnostic_request, validate_diagnostic
 from .implementation_registry import implementation_entry
 from .permitted import GRAMMAR_VERSION
 from .preparation import ExecutionRequest, prepare
 
 PYTEST_VERSION = "9.2.0"
 REPORT_KIND = "restricted_pytest_v1_candidate"
+CURATION_REPORT_KIND = "restricted_pytest_curation_diagnostic_v1"
 RECEIPT_KIND = "restricted_input_v1_candidate"
 REPORT_LIMIT = 65_536
 RECEIPT_LIMIT = 1024
@@ -101,11 +103,18 @@ def _details(raw: bytes, request: ExecutionRequest) -> tuple[str, int, int, int]
     lines = raw.splitlines()
     _require(len(lines) == 2 and receipt_valid(lines[0], request), "input receipt missing/mismatch")
     report = json.loads(lines[1].decode("utf-8"), object_pairs_hook=_object)
-    _keys(report, REPORT_KEYS)
+    _require(type(report) is dict, "report object")
+    diagnostic = report.get("kind") == CURATION_REPORT_KIND
+    _keys(report, REPORT_KEYS | {"curation_diagnostic"} if diagnostic else REPORT_KEYS)
     prepared = prepare(request)
+    if diagnostic:
+        _require(
+            diagnostic_request(prepared.suite_sha256, prepared.implementation_sha256),
+            "curation diagnostics outside fixed witness request",
+        )
     entry = implementation_entry(prepared.implementation_sha256)
     for key, expected in (
-        ("kind", REPORT_KIND),
+        ("kind", CURATION_REPORT_KIND if diagnostic else REPORT_KIND),
         ("grammar_version", GRAMMAR_VERSION),
         ("registry_sha256", entry.registry_sha256),
         ("suite_sha256", prepared.suite_sha256),
@@ -127,6 +136,7 @@ def _details(raw: bytes, request: ExecutionRequest) -> tuple[str, int, int, int]
     for key in ("predicted", "collection", "reports", "collection_failures"):
         _require(type(report[key]) is list, "sequence type")
     if report["disposition"] in ("rejected", "limited"):
+        _require(not diagnostic or report["curation_diagnostic"] is None, "unexecuted diagnostic values")
         rejected = report["disposition"] == "rejected"
         _require(
             (
@@ -174,6 +184,7 @@ def _details(raw: bytes, request: ExecutionRequest) -> tuple[str, int, int, int]
         expanded.extend([name] * cases)
     _require(1 <= len(expanded) <= 10, "prediction total")
     if collection_invalid:
+        _require(not diagnostic or report["curation_diagnostic"] is None, "uncollected diagnostic values")
         _require(
             not report["collection"]
             and not report["reports"]
@@ -232,7 +243,25 @@ def _details(raw: bytes, request: ExecutionRequest) -> tuple[str, int, int, int]
         type(report["pytest_exit_code"]) is int and report["pytest_exit_code"] == (1 if failed else 0),
         "pytest exit mismatch",
     )
+    if diagnostic:
+        _require(
+            names == ["test_witness_000"] and nodes == ["test_suite.py::test_witness_000"],
+            "curation diagnostic test identity",
+        )
+        validate_diagnostic(report["curation_diagnostic"], "failed" if failed else "passed")
     return "completed", len(nodes), passed, failed
+
+
+def read_curation_diagnostic(raw: bytes, request: ExecutionRequest) -> dict[str, Any]:
+    """Read validated supplementary values; outer completion remains separately required."""
+    disposition, _, _, _ = _details(raw, request)
+    report = json.loads(raw.splitlines()[1].decode("utf-8"), object_pairs_hook=_object)
+    _require(
+        disposition == "completed" and report["kind"] == CURATION_REPORT_KIND,
+        "supplementary curation diagnostic report required",
+    )
+    value: dict[str, Any] = report["curation_diagnostic"]
+    return value
 
 
 def report_evidence(

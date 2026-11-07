@@ -10,9 +10,11 @@ from typing import Any
 from unittest.mock import patch
 
 from scripts.quality import (
+    HISTORICAL_SANDBOX_SOURCES,
     MBPP_ASSET_SHA256,
     MBPP_ASSET_URL,
     MBPP_ASSET_VERSION,
+    historical_sandbox_digests,
     quality_paths,
     sandbox_fixture_digests,
     target_lock_pins,
@@ -22,6 +24,28 @@ from scripts.repository_policy import check_branch, owner_for
 
 
 class QualityInventoryTests(unittest.TestCase):
+    def test_historical_source_digests_require_exact_reviewed_archive(self):
+        root = Path(__file__).resolve().parents[1]
+        raw = (root / HISTORICAL_SANDBOX_SOURCES).read_bytes()
+        sources = json.loads(raw)["sources"]
+        expected = {hashlib.sha256(source.encode()).hexdigest() for source in sources.values()}
+        self.assertEqual(historical_sandbox_digests(root), expected)
+        with tempfile.TemporaryDirectory() as temporary:
+            alternate = Path(temporary)
+            destination = alternate / HISTORICAL_SANDBOX_SOURCES
+            destination.parent.mkdir(parents=True)
+            destination.write_bytes(raw)
+            self.assertEqual(historical_sandbox_digests(alternate), expected)
+            changed = json.loads(raw)
+            changed["sources"][next(iter(sources))] = "arbitrary unverified input"
+            destination.write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "independently verified"):
+                historical_sandbox_digests(alternate)
+            destination.unlink()
+            destination.symlink_to(root / HISTORICAL_SANDBOX_SOURCES)
+            with self.assertRaisesRegex(ValueError, "regular file"):
+                historical_sandbox_digests(alternate)
+
     def test_new_source_is_checked_before_staging_without_ignored_or_deleted_files(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

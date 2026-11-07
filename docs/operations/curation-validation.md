@@ -165,3 +165,67 @@ not establish actual sandbox or reference/witness behavior. The original MBPP an
 MBPP+ attribution remains in the pinned T001 candidate; Codex authored this driver,
 its assertion literals and operational documentation. Humans must verify the
 scientific evidence and understand these contributions before submission.
+
+## Supplementary same-call diagnostics
+
+On November 7, 2026, Florin authorized [T031 / Issue #93](https://github.com/florinbrunner/python-test-anchoring/issues/93)
+to retain the missing return values in one supplementary reference/bug witness
+validation. This is a dated diagnostic amendment for the already exposed development
+candidate. It does not change candidate material, the oracle, the original witness
+suite, model generation, scoring, or human review requirements. All 109 original
+inputs and the original validation records remain unchanged.
+
+The [supplementary plan](../../records/curation/validation-mbpp4/supplement-01/plan.json)
+pins the current reporter, driver, build operator, unchanged witness/implementation
+bytes, image and host inputs, command, and a fixed schedule of one isolation probe
+followed by two witness requests. It also inventories every original evidence file
+by digest. No additional input cases or automatic retries are included.
+
+The image-owned observer activates only for the exact authored Mbpp/4 witness paired
+with either approved implementation digest. It observes the test's existing local
+values and counts the implementation call; it neither changes the suite nor invokes
+the function again. It captures the expected value separately from the observed
+actual value, input preservation, object identity, reached checks, and the failed
+check. Later checks after a failure are explicitly recorded as not reached. Values
+must be small exact built-in integer lists. Unsupported values, missing/repeated
+calls, unexpected exceptions, or inconsistent diagnostics remain unresolved.
+
+These reports use `restricted_pytest_curation_diagnostic_v1`. Ordinary restricted
+reports keep their existing schema, and the reader continues to accept the original
+v1 curation reports as evidence without return-value diagnostics. The observer
+refuses an existing tracer and restores tracing in all exit paths. It runs only
+inside the existing verified, resource-limited isolation. Diagnostic evidence stays
+in evaluator records and is never supplied to generation.
+
+The new [build operator](../../scripts/curation/build_supplement.py) requires the
+independently reviewed operator and plan digests on its command line. It retains
+the original pinned base and dependency recipe, a private credential-free client
+configuration, measured capacity checks, the shared sandbox lock, exact build output,
+and before/after service snapshots. A started but incomplete build retains its owned
+context for reconciliation; it is never retried automatically. New manifests are
+written only after reviewing the actual image identity. No historical image manifest
+is changed to match the new source.
+
+After exact-head review and image verification, run the pinned command once:
+
+```sh
+"/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python" \
+  -m scripts.curation.supplement_mbpp4 --execute
+```
+
+The [supplementary driver](../../scripts/curation/supplement_mbpp4.py) exclusively
+creates `supplement-01/attempt-01/`, retaining each raw receipt before interpreting
+it or starting the next request. It stops on unresolved boundary, outcome, identity,
+diagnostic, or cleanup evidence. It verifies original-file preservation and the
+unchanged shared-service baseline. Partial and unexpected records remain available;
+the driver refuses to overwrite or repeat this attempt.
+
+Original replay still uses its pinned historical checkout and image. The new
+[historical source archive](../../records/curation/validation-mbpp4/supplement-01/historical-sources.json)
+retains the three source files changed by this reporting amendment as inert text.
+Their exact archive identity is independently checked before the scanner recomputes
+historical source digests. This preserves the existing evidence without weakening
+secret scanning or trusting arbitrary manifest values.
+
+Codex authored this reporting amendment and its code. The supplemental evidence is
+curation validation, not a model result, held-out finding, or additional human review.

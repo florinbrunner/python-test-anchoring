@@ -21,6 +21,35 @@ MBPP_ASSET_VERSION = "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14"
 MBPP_ASSET_SHA256 = (
     "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"  # pragma: allowlist secret
 )
+HISTORICAL_SANDBOX_SOURCES = "records/curation/validation-mbpp4/supplement-01/historical-sources.json"
+HISTORICAL_SANDBOX_IDENTITY = "sha256:0f18e831e96c3d00dd31a028a2153beff1ba7b2a463185bca421804613695459"
+
+
+def historical_sandbox_digests(root: Path = ROOT) -> set[str]:
+    """Recompute only independently verified historical source bytes, never manifest hashes."""
+    path = root / HISTORICAL_SANDBOX_SOURCES
+    # Small synthetic repositories in scanner tests need not contain this archive.
+    if not path.exists():
+        return set()
+    if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
+        raise ValueError("historical source archive must be an in-checkout regular file")
+    with path.open("rb") as stream:
+        raw = stream.read(100_001)
+    if len(raw) > 100_000 or "sha256:" + hashlib.sha256(raw).hexdigest() != HISTORICAL_SANDBOX_IDENTITY:
+        raise ValueError("historical source archive differs from independently verified bytes")
+    sources = json.loads(raw)["sources"]
+    expected = {
+        "src/test_anchoring/execution/restricted_image.py",
+        "src/test_anchoring/execution/restricted_report.py",
+        "src/test_anchoring/execution/restricted_runtime.py",
+    }
+    if (
+        type(sources) is not dict
+        or set(sources) != expected
+        or any(type(v) is not str for v in sources.values())
+    ):
+        raise ValueError("historical source archive schema differs")
+    return {hashlib.sha256(source.encode()).hexdigest() for source in sources.values()}
 
 
 def verified_dataset_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
@@ -186,6 +215,7 @@ def main() -> None:
     source_hashes = json.loads((ROOT / "records/source-hashes.json").read_text())
     public = {hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in source_hashes}
     public.update(sandbox_fixture_digests(paths, ROOT))
+    public.update(historical_sandbox_digests(ROOT))
     # Recompute these tracked build inputs; never trust a digest supplied by a manifest.
     for name in (
         "config/sandbox/Dockerfile",
@@ -200,6 +230,7 @@ def main() -> None:
         "requirements/sandbox.txt",
         "src/test_anchoring/execution/__init__.py",
         "src/test_anchoring/execution/contract.py",
+        "src/test_anchoring/execution/curation_diagnostics.py",
         "src/test_anchoring/execution/docker_probe.py",
         "src/test_anchoring/execution/framing.py",
         "src/test_anchoring/execution/implementation_registry.py",
