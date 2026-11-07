@@ -13926,6 +13926,50 @@
         "op": "f3a4c9cd-249b-4074-8120-1e1f005250eb",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "AarnavSawant",
+      "at": 1794027922,
+      "command": {
+        "action": "submit",
+        "epoch": 3,
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "04d33de4-8769-44fb-83db-a7eca28490f2",
+          "base": "main",
+          "epoch": 3,
+          "head": "e137fdd2e035ab9351ca649f906665bb69cc4e3a",
+          "merge_commit": "d9b26bec334c0973cf5d34ead6d1598131c5b135",
+          "merged": false,
+          "pr": 68,
+          "same_repository": true,
+          "state": "open",
+          "task": "T008"
+        },
+        "op": "f991af74-d9ad-429c-a1cc-52c4d138e41d",
+        "pr": 68,
+        "session": "04d33de4-8769-44fb-83db-a7eca28490f2",
+        "task": "T008"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 3,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794031092,
+          "progress": "claimed",
+          "session": "04d33de4-8769-44fb-83db-a7eca28490f2",
+          "started_at": 1794027492
+        },
+        "op": "f991af74-d9ad-429c-a1cc-52c4d138e41d",
+        "state": "review",
+        "submission": {
+          "head": "e137fdd2e035ab9351ca649f906665bb69cc4e3a",
+          "pr": 68,
+          "submitted_at": 1794027922
+        },
+        "task": "T008"
+      }
     }
   ],
   "intake": {
@@ -19513,6 +19557,28 @@
         "task": "_intake"
       }
     },
+    "f991af74-d9ad-429c-a1cc-52c4d138e41d": {
+      "fingerprint": "1f1e7d1a5cf730595a15c0bf4ee55fa96c064608a90030edec9c6b77d97795ed",
+      "result": {
+        "action": "submit",
+        "epoch": 3,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794031092,
+          "progress": "claimed",
+          "session": "04d33de4-8769-44fb-83db-a7eca28490f2",
+          "started_at": 1794027492
+        },
+        "op": "f991af74-d9ad-429c-a1cc-52c4d138e41d",
+        "state": "review",
+        "submission": {
+          "head": "e137fdd2e035ab9351ca649f906665bb69cc4e3a",
+          "pr": 68,
+          "submitted_at": 1794027922
+        },
+        "task": "T008"
+      }
+    },
     "f9cf29e0-39e5-42b0-ad5c-97bb3eba131d": {
       "fingerprint": "17bbe22cfa1a20abe8391c541f5e36032ae776611db8bc32c1399c427be138fe",
       "result": {
@@ -20238,8 +20304,12 @@
       "resources": [
         "literature"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "e137fdd2e035ab9351ca649f906665bb69cc4e3a",
+        "pr": 68,
+        "submitted_at": 1794027922
+      },
       "title": "Verify related work and third-party licenses"
     },
     "T009": {
