@@ -2,8 +2,9 @@
 
 T001 prepares one MBPP+ development candidate, `Mbpp/4`, from EvalPlus MBPP+
 v0.2.0. This is a curation packet and engineering contract, not a research result.
-**Two distinct human reviews remain pending.** Do not use it for generation or
-research execution until their actual evidence has been recorded and reviewed.
+**Florin’s first human review is recorded; a second distinct human verdict remains
+pending.** Do not use it for generation or research execution until both humans’
+actual evidence has been recorded and reviewed.
 
 ## Record and usage
 
@@ -62,8 +63,8 @@ This is evaluator-only reasoning; it must not accompany a generation request.
 All 3 upstream base inputs and 106 plus inputs satisfy the curated predicate.
 Tests verify that fact without executing upstream assertions or implementation
 source. The lead has since supplied the isolated reference/witness evidence linked below;
-this author did not execute stored implementations. Human verification remains
-pending. Generated suites must always use the T002 isolated
+this author did not execute stored implementations. The second human verification
+remains pending. Generated suites must always use the T002 isolated
 collection/execution path, with no host fallback.
 
 ## Retained isolated validation evidence
@@ -82,17 +83,41 @@ The summary is complete: all 13 planned requests were retained, covering all
 109 original reference inputs plus separate reference and bug witness requests.
 The reference passed the retained inputs and witness; the bug failed the intended
 value assertion after its non-mutation and new-object checks passed. The raw report
-does not display the bug's return value: `[5,1]` is still source-derived, not an
-observed output. No cases were dropped or regenerated. The validation account
+does not display the bug's return value: `[5,1]` was source-derived in that
+original record. The supplementary run below separately observes the value. No
+cases were dropped or regenerated. The validation account
 records cleanup of all 14 containers, unchanged identities for eight unrelated
 services, and two retained pre-build inspection failures before the successful build.
 
 This evidence was produced by the lead's verified isolated path. No execution was
 repeated here. It is curation evidence, not a model pilot, a held-out result, an
 approval to generate or either of the two required human signatures. Both humans
-must independently inspect the specification/reference/witness and these records;
-keep `reviews` empty until their actual, content-bound evidence exists. The existing
-generation gate and exposure exclusions remain unchanged.
+must independently inspect the specification/reference/witness and these records.
+The existing generation gate and exposure exclusions remain unchanged.
+
+The merged T031 / [PR #95](https://github.com/florinbrunner/python-test-anchoring/pull/95)
+adds [supplementary same-call diagnostics](https://github.com/florinbrunner/python-test-anchoring/blob/600e6f9d5d8211f160057f39d9a6ee251ad5bfa1/docs/operations/curation-validation.md#supplementary-same-call-diagnostics),
+with a pinned [summary](https://github.com/florinbrunner/python-test-anchoring/blob/600e6f9d5d8211f160057f39d9a6ee251ad5bfa1/records/curation/validation-mbpp4/supplement-01/attempt-01/summary.json)
+and raw [reference](https://github.com/florinbrunner/python-test-anchoring/blob/600e6f9d5d8211f160057f39d9a6ee251ad5bfa1/records/curation/validation-mbpp4/supplement-01/attempt-01/request-00.json)
+and [bug receipts](https://github.com/florinbrunner/python-test-anchoring/blob/600e6f9d5d8211f160057f39d9a6ee251ad5bfa1/records/curation/validation-mbpp4/supplement-01/attempt-01/request-01.json).
+For the unchanged witness, this separate isolated run directly observed `[5, 5]`
+from the reference and `[5, 1]` from the designated bug. Each implementation was
+called once; both preserved the input and returned a new object. The value check
+was the only bug failure. The probe and two request containers were cleaned up;
+all 29 original evidence files and the shared-service baseline remained unchanged.
+The original report still omits return values; its bytes have not been replaced.
+
+The supplement binds to the unchanged candidate material digest
+`d17673f905dc3befce4ccf1db39023270bffa866a3992ab922cc9a6892d2e782`.
+It is curation evidence, not model output, a held-out result or human approval.
+[Florin’s recorded first human review](https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6711550421)
+explicitly approves the specification, reference and defect witness for this digest,
+with the original evidence limits understood. That comment transcribes Florin’s
+explicit human answers; it is not an independent agent approval. A second distinct
+human verdict is still required. This documentation update leaves candidate and
+witness bytes, including the record’s empty `reviews` list, unchanged. Verified
+content-bound attestations must be entered through the review procedure below
+before generation can pass its existing two-human gate.
 
 ## Selection, exposure and provenance
 
@@ -151,7 +176,8 @@ This selection is one preparation candidate, not a frozen 20/100 sampling policy
    Queue completion still belongs to the lead; an engineering PR alone does not
    satisfy the two-human acceptance criterion or authorize a research run.
 
-No human review, model run or coursework submission is claimed by this packet.
+Only Florin’s linked first human review is recorded here; no second human review,
+model run or coursework submission is claimed by this packet.
 Technical reference/witness execution is attributed to the retained lead evidence
 above; no new execution occurred in this author update. The pending human gate
 must remain visible in its PR and Issue.
