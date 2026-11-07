@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "evidence_type": "compute_preflight",
+  "task": "T028",
+  "operator": "florinbrunner",
+  "operator_session": "f5285171-50a0-44ef-bab3-b6ab5bc65e8a",
+  "accountable_human": "Christopher",
+  "coverage_authorization": "https://github.com/florinbrunner/python-test-anchoring/issues/83",
+  "recorded_at": "2026-11-07T09:02:06.745707+00:00",
+  "observed_at": "2026-11-07T08:52:28.476845+00:00",
+  "decision": "no-go",
+  "launch_authorized": false,
+  "runtime_verified_for_this_project": false,
+  "evidence_status": "Authenticated metadata observation; no model run, model-content verification, GPU reservation or scientific approval",
+  "historical_record": "records/compute/2026-11-07-preflight.json",
+  "provenance": {
+    "owner": "Florin",
+    "collection_session": "c91afc28-6464-4d17-9e29-145f58817cd0",
+    "owner_report": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6704741567",
+    "collection": "Florin manually authenticated and ran the independently reviewed helper. The lead read its saved report. T028 only reads and archives the supplied local files; it does not execute the helper or issue remote commands.",
+    "checksum_manifest": "./SHA256SUMS",
+    "checksum_algorithm": "SHA-256",
+    "checksum_verification": "Source digests were independently recomputed before copying and matched the exact hashes supplied in the T028 assignment. Archived bytes were compared with the originals. The checksum manifest is adjacent to this observation; its entries use paths relative to its own directory.",
+    "sources": [
+      {
+        "original_path": ".agent-state/pace-inventory-c91afc28.json",
+        "retained_path": "records/compute/2026-11-07-authenticated/pace-inventory.json",
+        "bytes": 11267,
+        "preservation": "Original report bytes, including raw quota ANSI escapes, command statuses and truncation flags; no normalization or redaction"
+      },
+      {
+        "original_path": ".agent-state/pace-inventory.py",
+        "retained_path": "records/compute/2026-11-07-authenticated/pace-inventory.py.txt",
+        "bytes": 5665,
+        "preservation": "Original helper bytes under an inert archival suffix; not executable project tooling"
+      }
+    ],
+    "authentication_evidence_limit": "Successful production of the report by this exact helper supports success of its preceding protected policy check, live-PID check and both PACE endpoint tunnel-route checks in that session. This is an inference from the helper and owner-reported completion; the JSON does not separately retain those checks or authentication output. It does not establish new forbidden-destination, IPv6/DNS or tunnel-loss tests."
+  },
+  "observations": {
+    "commands": "All eight recorded metadata commands exited 0 with empty stderr and truncated false. Exact argv, stdout and statuses remain in the raw report.",
+    "hostname": "login-ice-gnr-1.pace.gatech.edu",
+    "principal": "fbrunner3",
+    "slurm": {
+      "cluster": "ice-slurm",
+      "account": "coc",
+      "association_qos": "coc-ice",
+      "partition": "coc-gpu",
+      "partition_state": "UP",
+      "partition_qos": "coc-gpu",
+      "allowed_qos": [
+        "ice-pace-staff",
+        "coc-ice",
+        "coc-students",
+        "coc-grade"
+      ],
+      "default_time": "01:00:00",
+      "maximum_time": "16:00:00",
+      "configured_gpu_types": [
+        "rtx_6000",
+        "a40",
+        "a100",
+        "mi210",
+        "v100",
+        "l40s"
+      ],
+      "own_jobs_listed": 0,
+      "gpu_vram_verified": false,
+      "suitable_gpu_schedulability_verified": false,
+      "limit": "sinfo %m is node RAM, not GPU VRAM. Configured GRES totals, mixed or idle nodes and an empty personal queue do not prove free GPUs, exact suitable VRAM, scheduling success or a runtime forecast."
+    },
+    "quota": {
+      "source": "Displayed pace-quota values; the tool warns its display is subject to change and should not be used for scripting",
+      "scratch_path": "/storage/ice1/6/2/fbrunner3",
+      "scratch_used_gb_displayed": "232.0",
+      "scratch_limit_gb_displayed": "300.0",
+      "scratch_used_percent_displayed": "77.3%",
+      "scratch_approximate_remaining_gb": 68,
+      "scratch_files_displayed": 126083,
+      "scratch_file_limit_displayed": 1000000,
+      "home_used_gb_displayed": "7.1",
+      "home_limit_gb_displayed": "30.0",
+      "limit": "Rounded user-wide quota shared with existing work, not a course reservation. df shows shared filesystem capacity, not the user allowance. No new project allocation is established."
+    },
+    "course_root": {
+      "path": "/storage/ice1/6/2/fbrunner3/python-test-anchoring",
+      "exists": false,
+      "parent_writable": true,
+      "limit": "os.access metadata only; no write test, creation, approved namespace, course environment or reserved capacity"
+    },
+    "cached_models": [
+      {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "weight_files": 4,
+        "weight_bytes_total": 16060556376,
+        "listed_files": 10,
+        "tokenizer_file": "tokenizer.json"
+      },
+      {
+        "model": "mistralai/Mistral-7B-Instruct-v0.3",
+        "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+        "weight_files": 1,
+        "weight_bytes_total": 14496078512,
+        "listed_files": 5,
+        "tokenizer_file": "tokenizer.model.v3",
+        "format": "Native consolidated.safetensors and params.json; loader/tokenizer compatibility unverified"
+      }
+    ],
+    "cache_limit": "Both pinned snapshot directories exist under the existing T+ID cache. Every listed entry is a symlink with a successful stat and readable access check. Sizes and revision directory names do not establish content hashes, exact target provenance, completeness or runtime compatibility. No model contents were loaded or hashed. Copying links alone would not yield a self-contained snapshot."
+  },
+  "license_attestation": {
+    "source": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6704741567",
+    "attesting_human": "Florin",
+    "status": "Owner explicitly confirmed in the project chat that the applicable Meta Llama license was already accepted for the account used by T+ID; the linked lead comment records that chat provenance",
+    "scope": "Owner attestation for Florin's existing account, not agent acceptance, a new acceptance event or entitlement for other teammates. Existing course model-use approval supports read-only use; shared cache/environment modification remains unauthorized.",
+    "new_license_accepted": false
+  },
+  "completed_engineering_prerequisites": [
+    {
+      "tasks": [
+        "T003",
+        "T027"
+      ],
+      "reference": "docs/operations/inference.md",
+      "status": "Reviewed generation adapter and separate secondary preparation path merged; no live course model runtime proved"
+    },
+    {
+      "tasks": [
+        "T025"
+      ],
+      "reference": "docs/operations/curation-validation.md",
+      "status": "All 109 reference cases and the designated-defect witness validated in verified isolation; two actual human data reviews remain pending"
+    },
+    {
+      "tasks": [
+        "T002"
+      ],
+      "reference": "docs/operations/sandbox.md",
+      "status": "Reviewed Mac Docker scoring boundary; PACE Apptainer absence is not itself a scoring blocker"
+    }
+  ],
+  "remaining_actions": [
+    {
+      "owner": "Christopher, with temporary Florin-agent coverage coordinated by the lead",
+      "action": "Bind exact GPU type, verified VRAM of at least 40 GB, GRES/constraint names, account/QoS and CPU/RAM request to current scheduler policy and feasible availability; metadata alone does not reserve a GPU"
+    },
+    {
+      "owner": "Florin lead, with Christopher accountable for compute",
+      "action": "Approve the proposed course namespace, explicit user-quota allowance and retention plan before separate provisioning; keep existing T+ID cache and environment read-only"
+    },
+    {
+      "owner": "Christopher, with the lead approving the concrete preparation plan",
+      "action": "Prepare a separately owned, pinned and audited course environment; verify model/tokenizer content hashes, target provenance and completeness, and actual loader/tokenizer compatibility under the approved run plan; confirm entitlement for any additional executing account"
+    },
+    {
+      "owner": "Aarnav, the T001 dataset owner, and two distinct human reviewers",
+      "action": "Review the specification, reference and defect witness against retained T025 evidence and record two actual human approvals; agent engineering reviews do not supply them"
+    },
+    {
+      "owner": "Florin lead and Christopher",
+      "action": "Review the exact generation-only manifest, approved data, model/tokenizer/environment revisions, commands, request schedule, isolation/scoring bindings and inclusive budget accounting; retain a positive launch record only after every gate is met"
+    }
+  ],
+  "pilot_budget": {
+    "owner_authorization": "https://github.com/florinbrunner/python-test-anchoring/issues/26#issuecomment-6696926353",
+    "gpu_count_maximum": 1,
+    "gpu_hours_total_maximum": 1,
+    "first_allocation_minutes_maximum": 60,
+    "accounting": "All allocations, model startup, failed attempts and replay consume the same inclusive ceiling. A retry receives only the remaining budget. No repeat approval of this existing cap is needed.",
+    "runtime_forecast": "Unmeasured; request/token maxima do not establish completion time"
+  },
+  "retention": {
+    "owner": "Florin lead",
+    "purpose": "Preserve the exact metadata observation and reviewed collection helper for reproducible interpretation and T028 review",
+    "consumers": [
+      "T028 reviewer and lead",
+      "Christopher compute owner",
+      "Subsequent pilot-manifest review"
+    ],
+    "created_on": "2026-11-07",
+    "disposition_review_by": "2026-11-08",
+    "temporary_sources": "The two original .agent-state files remain lead-owned. After reviewed integration and verification of the retained bytes and hashes, the lead deletes those originals; the T028 worker does not delete them.",
+    "temporary_expiration": "2026-11-08 disposition review; a deadline alone does not authorize loss of the sole evidence copy",
+    "early_supersession": "Verified reviewed incorporation into Git supersedes the temporary originals immediately once consumer needs and stopped processes are confirmed",
+    "durable_location": "records/compute/2026-11-07-authenticated/ in the project repository; access follows repository permissions",
+    "durable_retention": "Retain with project evidence through submission and grading; later observations supersede operational decisions, not these historical bytes"
+  },
+  "side_effects": "T028 performed local reading, byte-preserving archival and documentation only. No remote commands, jobs, model load/download, package install, environment activation, provisioning, cache/shared-host mutation, new license acceptance or research/authorization-gate changes.",
+  "attribution": "Codex prepared this observation and operational prose from the supplied exact helper/report, the owner chat attestation recorded in Issue #29, and existing reviewed project records. This is engineering evidence, not human scientific validation or a model/held-out result."
+}

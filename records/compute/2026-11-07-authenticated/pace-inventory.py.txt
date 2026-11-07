@@ -1,0 +1,118 @@
+"""Owner: Florin / lead session c91afc28-6464-4d17-9e29-145f58817cd0, Issue #29.
+
+One manually authenticated, read-only inventory. No jobs, installs or remote writes.
+Retain this helper/report until the reviewed compute follow-up incorporates them,
+then delete; review disposition by 2026-11-08. Never retain authentication output.
+"""
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+
+BEGIN = "COURSE_METADATA_BEGIN_c91afc28"
+END = "COURSE_METADATA_END_c91afc28"
+REPORT = Path(__file__).with_name("pace-inventory-c91afc28.json")
+if REPORT.exists():
+    raise SystemExit("Report already exists; let the lead inspect it before repeating.")
+remote_python = r'''
+import datetime, json, os, pathlib, subprocess
+result = {"observed_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "commands": {}}
+checks = {
+    "hostname": ["hostname"],
+    "principal": ["id", "-un"],
+    "association": ["sacctmgr", "-nP", "show", "assoc", "where", "user=fbrunner3", "format=Cluster,Account,Partition,QOS"],
+    "gpu_partition": ["scontrol", "show", "partition", "coc-gpu"],
+    "gpu_nodes": ["sinfo", "-N", "-h", "-p", "coc-gpu", "-o", "%N|%t|%G|%m"],
+    "own_jobs": ["squeue", "-h", "-u", "fbrunner3", "-o", "%i|%P|%T|%M|%l|%R"],
+    "quota": ["pace-quota"],
+    "filesystem": ["df", "-h", "/storage/ice1/6/2/fbrunner3"],
+}
+for name, args in checks.items():
+    try:
+        p = subprocess.run(args, text=True, capture_output=True, timeout=30)
+        result["commands"][name] = {"argv": args, "exit": p.returncode, "stdout": p.stdout[:16384], "stderr": p.stderr[:2048], "truncated": len(p.stdout)>16384 or len(p.stderr)>2048}
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        result["commands"][name] = {"argv": args, "error": type(exc).__name__}
+base = pathlib.Path("/storage/ice1/6/2/fbrunner3")
+result["course_root"] = {"path": str(base / "python-test-anchoring"), "exists": (base / "python-test-anchoring").exists(), "parent_writable": os.access(base, os.W_OK)}
+result["cached_models"] = []
+for model, revision in [("meta-llama--Llama-3.1-8B-Instruct", "0e9e39f249a16976918f6564b8830bc894c89659"), ("mistralai--Mistral-7B-Instruct-v0.3", "c170c708c41dac9275d15a8fff4eca08d52bab71")]:
+    path = base / "tid-lab/cache/huggingface/hub" / ("models--" + model) / "snapshots" / revision
+    row = {"path": str(path), "exists": path.is_dir(), "files": []}
+    if path.is_dir():
+        for f in sorted(path.iterdir()):
+            try:
+                row["files"].append({"name": f.name, "bytes": f.stat().st_size, "readable": os.access(f, os.R_OK), "symlink": f.is_symlink()})
+            except OSError as exc:
+                row["files"].append({"name": f.name, "error": type(exc).__name__})
+    result["cached_models"].append(row)
+print("COURSE_METADATA_BEGIN_c91afc28", flush=True)
+print(json.dumps(result, indent=2), flush=True)
+print("COURSE_METADATA_END_c91afc28", flush=True)
+'''
+inner = ["ip", "netns", "exec", "tid-pace", "ssh", "-F", "/dev/null",
+         "-o", "ControlMaster=no", "-o", "ControlPath=none", "-o", "ForwardAgent=no",
+         "-o", "StrictHostKeyChecking=yes", "-o", "UserKnownHostsFile=/root/tid-pace/known-hosts",
+         "-o", "ConnectTimeout=15", "fbrunner3@login-ice.pace.gatech.edu",
+         "PYTHONDONTWRITEBYTECODE=1 python3 -c " + shlex.quote(remote_python)]
+gateway = '''set -euo pipefail
+/usr/local/sbin/tid-pace-policy-check
+test -f /run/tid-pace-vpn.pid
+kill -0 "$(cat /run/tid-pace-vpn.pid)"
+for endpoint in 128.61.254.151 128.61.254.154; do
+  ip netns exec tid-pace ip -4 route get "$endpoint" | grep -q "dev tid-pace-tun"
+done
+exec ''' + shlex.join(inner)
+command = ["ssh", "-t", "-o", "ControlMaster=no", "-o", "ControlPath=none",
+           "-o", "ForwardAgent=no", "-o", "StrictHostKeyChecking=yes",
+           "-o", "ConnectTimeout=10", "factcheck-hetzner", "sudo bash -c " + shlex.quote(gateway)]
+print("Read-only PACE inventory. Enter credentials only at the terminal prompts.", flush=True)
+process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+assert process.stdout is not None
+tail = b""
+payload = bytearray()
+started = False
+finished = False
+try:
+    for chunk in iter(lambda: os.read(process.stdout.fileno(), 4096), b""):
+        sys.stdout.buffer.write(chunk)
+        sys.stdout.buffer.flush()
+        if not started:
+            tail = (tail + chunk)
+            marker = tail.find(BEGIN.encode())
+            if marker < 0:
+                tail = tail[-len(BEGIN):]
+                continue
+            started = True
+            chunk = tail[marker + len(BEGIN):]
+            tail = b""
+        if not finished:
+            payload.extend(chunk)
+            marker = payload.find(END.encode())
+            if marker >= 0:
+                del payload[marker:]
+                finished = True
+            if len(payload) > 256 * 1024:
+                raise SystemExit("Inventory exceeded its capture bound; no report saved.")
+    status = process.wait(timeout=10)
+except KeyboardInterrupt:
+    raise SystemExit("Inventory interrupted; no report saved.") from None
+finally:
+    if process.poll() is None:
+        process.terminate()
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait(timeout=5)
+    process.stdout.close()
+if status or not finished:
+    raise SystemExit("Inventory did not complete; no report saved. Report the error to the lead.")
+data = json.loads(payload.decode().strip())
+os.umask(0o077)
+with REPORT.open("x") as f:
+    json.dump(data, f, indent=2)
+    f.write("\n")
+print("\nInventory saved: " + str(REPORT))
