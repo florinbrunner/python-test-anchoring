@@ -16,6 +16,32 @@ Florin [authorized implementation after setup](https://github.com/florinbrunner/
 on November 6. His [lead loop](lead-loop.md) starts with two implementation workers;
 review/integration has priority and existing compute/scientific gates remain.
 
+## Verified enrollment and path custody
+
+Both teammates have accepted repository write access and posted initialization
+reports using their own GitHub identities: [Aarnav](https://github.com/florinbrunner/python-test-anchoring/issues/23#issuecomment-6702426623)
+and [Christopher](https://github.com/florinbrunner/python-test-anchoring/issues/23#issuecomment-6710607481).
+The [November 7 enrollment record](../../records/onboarding/2026-11-07-enrollment.json)
+records the observed permissions, first-login evidence and protected-branch checks.
+Both principals were already queue members; Florin remains the sole maintainer.
+
+The [ownership registry](../../config/ownership.json) and generated
+[CODEOWNERS](../../.github/CODEOWNERS) assign data contracts, curation and audit paths
+to Aarnav, and inference, prompts, compute and run-evidence paths to Christopher.
+The task catalog supplies the lane basis for each specific rule. Florin retains
+shared governance, execution, metrics and integration paths, including mixed
+attribution, secondary-panel, pilot, reproduction and submission records. Task
+scope may cross those paths under the existing owner agreement; registry custody
+does not transfer a live lease or the retained T030 review handoff.
+
+These are operational enrollment and engineering review assignments. They do not
+approve scientific data, alter research freezes, grant compute authority or record
+human authorship review. Required human validation remains independent. Christopher
+reported no native recurring schedule control in his app; enrollment creates no
+schedule and makes no claim that his agent continues after the session stops.
+
+## Owner decisions
+
 Resolved in this setup: private `florinbrunner/python-test-anchoring`; all feedback
 prioritized including multiple buggy context; starting from scratch; milestone
 extended with about 32 hours remaining; PACE access exists and was checked; Qwen
@@ -28,7 +54,7 @@ The November 6–7 replies resolve or narrow the following items:
 | ID | Recorded decision / remaining work | Next action / owner |
 | --- | --- | --- |
 | [O001](https://github.com/florinbrunner/python-test-anchoring/issues/24#issuecomment-6696660350) | Accept Florin's one-week extension and approximately 32-hour window as stated | No deadline-verification request; T007/T022 coordinate a single submitter |
-| [O002](https://github.com/florinbrunner/python-test-anchoring/issues/25#issuecomment-6696847257) | Aarnav: `AarnavSawant`; Christopher: `clinder2`; availability unknown | T023 uses these supplied handles after setup; agent work need not wait for schedules |
+| [O002](https://github.com/florinbrunner/python-test-anchoring/issues/25#issuecomment-6696847257) | Aarnav: `AarnavSawant`; Christopher: `clinder2`; availability unknown | Both handles are enrolled with verified first-login evidence; agent work need not wait for schedules |
 | [O003](https://github.com/florinbrunner/python-test-anchoring/issues/26#issuecomment-6696926353) | Small measured development pilot authorized | Lead sets first-pilot cap at one GPU-hour, one GPU; Florin's Codex operates after T002/T004 and a run manifest; no launch in setup |
 | [O004](https://github.com/florinbrunner/python-test-anchoring/issues/27) | Google Drive selected for durable artifacts; walkthrough supplied | Confirm Drive account/access and team sharing identities; register ownership, hashes and retention before upload |
 | [O005](https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380) | Agents prepare and provisionally review when humans are unavailable; video comes after other deliverables are finished | Track genuinely required human checks here; lead rechecks them all before submission |

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "task": "T023",
+  "recorded_at": "2026-11-07T17:34:05.719466+00:00",
+  "recorded_by": {
+    "actor": "florinbrunner",
+    "session": "f7d61d1b-2bf7-4038-aa3b-a55f33a27dca",
+    "epoch": 1
+  },
+  "purpose": "Verified operational enrollment and lane path-custody transfer after accepted invitations and own-account agent initialization.",
+  "principals": [
+    {
+      "login": "AarnavSawant",
+      "permission": "write",
+      "pending_invitation": false,
+      "initialization": "https://github.com/florinbrunner/python-test-anchoring/issues/23#issuecomment-6702426623",
+      "source_kind": "Agent initialization under teammate GitHub identity",
+      "reported_platform": "macOS",
+      "reported_python": "3.12",
+      "reported_checks": [
+        "bootstrap",
+        "make check",
+        "make audit",
+        "queue access"
+      ],
+      "lease_protocol_evidence": "Own T001 epoch 1 claim and submitted PR 65 under session 811df31a-5be3-47f7-9163-ae143941a627"
+    },
+    {
+      "login": "clinder2",
+      "permission": "write",
+      "pending_invitation": false,
+      "initialization": "https://github.com/florinbrunner/python-test-anchoring/issues/23#issuecomment-6710607481",
+      "source_kind": "Agent initialization under teammate GitHub identity",
+      "reported_platform": "macOS",
+      "reported_python": "3.12.3",
+      "reported_checks": [
+        "bootstrap",
+        "make check",
+        "make audit",
+        "queue access"
+      ],
+      "lease_protocol_evidence": "Reconciled completed tasks, blocked dependencies and existing Florin-owned T030 review; did not claim duplicate work",
+      "scheduler_observation": "No native recurring schedule control reported; no schedule created by enrollment"
+    }
+  ],
+  "verification": {
+    "method": "Authenticated GitHub collaborator-permission and invitation APIs, current Issue 23 source text and authoritative task ledger",
+    "pending_invitations": [],
+    "members": [
+      "florinbrunner",
+      "AarnavSawant",
+      "clinder2"
+    ],
+    "maintainers": [
+      "florinbrunner"
+    ]
+  },
+  "protected_main": {
+    "required_checks": [
+      "tests",
+      "hygiene",
+      "governance",
+      "quality",
+      "dependencies"
+    ],
+    "strict_checks": true,
+    "enforce_admins": true,
+    "allow_force_pushes": false,
+    "allow_deletions": false,
+    "required_conversation_resolution": true,
+    "required_native_approvals": 0,
+    "require_code_owner_reviews": false,
+    "review_authority": "Lead ledger acceptance of exact head; a distinct reviewer session for lead-authored work"
+  },
+  "review_workflow_evidence": {
+    "pr": "https://github.com/florinbrunner/python-test-anchoring/pull/45",
+    "reviewed_commit": "https://github.com/florinbrunner/python-test-anchoring/commit/1e33010fa451e9bbb5c0fca42d81da9b13e9cafa",
+    "reviewer_session": "a1634f59-bba9-41fa-880b-aa542bda4e63",
+    "ledger_verdict": "accept",
+    "ci_run": "https://github.com/florinbrunner/python-test-anchoring/actions/runs/42309997360",
+    "ci_conclusion": "success",
+    "merged": true,
+    "scope": "Prior independent pre-registration review exercised the protected PR workflow; current ownership transfer still requires its own exact-head review and required CI."
+  },
+  "path_custody": {
+    "registry": "config/ownership.json",
+    "generated_view": ".github/CODEOWNERS",
+    "basis": "Named human lanes and specific task allowed_paths; shared cross-lane paths retain Florin custody",
+    "live_tasks_reassigned": false
+  },
+  "limits": [
+    "Agent reports establish operational first-login evidence, not human scientific validation or authorship review.",
+    "Membership, path custody and review routing grant no GPU, model download, paid service or shared-infrastructure authority.",
+    "No invitation, permission, maintainer, branch-protection or scheduling change is made here.",
+    "Existing task leases and submitted heads remain authoritative; no T030 branch takeover."
+  ]
+}
