@@ -169,7 +169,7 @@ def collect() -> dict[str, Any]:
     deadline = time.monotonic() + TOTAL_SECONDS
     result: dict[str, Any] = {
         "schema_version": 1,
-        "observed_utc": datetime.datetime.now(datetime.UTC).isoformat(),
+        "observed_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),  # noqa: UP017 - Python 3.7+ bootstrap
         "identity": {"hostname": platform.node(), "uid": os.getuid(), "principal": ""},
         "platform": {
             "system": platform.system(),
