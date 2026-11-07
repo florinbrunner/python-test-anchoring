@@ -28918,6 +28918,31 @@
         "submission": null,
         "task": "T030"
       }
+    },
+    {
+      "actor": "clinder2",
+      "at": 1794086573,
+      "command": {
+        "action": "claim",
+        "op": "c5752236-6123-44e4-b1c7-f7750777636d",
+        "session": "23fad868-9971-4741-bb1c-68301ddf876d",
+        "task": "T030"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 4,
+        "lease": {
+          "actor": "clinder2",
+          "expires_at": 1794090173,
+          "progress": "claimed",
+          "session": "23fad868-9971-4741-bb1c-68301ddf876d",
+          "started_at": 1794086573
+        },
+        "op": "c5752236-6123-44e4-b1c7-f7750777636d",
+        "state": "leased",
+        "submission": null,
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -37759,6 +37784,24 @@
         "task": "T009"
       }
     },
+    "c5752236-6123-44e4-b1c7-f7750777636d": {
+      "fingerprint": "aaa4e8d800b44e7ebd1f19ead1a070e31b315b0bb8b2bb1f21475a10112804fb",
+      "result": {
+        "action": "claim",
+        "epoch": 4,
+        "lease": {
+          "actor": "clinder2",
+          "expires_at": 1794090173,
+          "progress": "claimed",
+          "session": "23fad868-9971-4741-bb1c-68301ddf876d",
+          "started_at": 1794086573
+        },
+        "op": "c5752236-6123-44e4-b1c7-f7750777636d",
+        "state": "leased",
+        "submission": null,
+        "task": "T030"
+      }
+    },
     "c69f4cb8-8801-4bb5-93a2-077703d6c227": {
       "fingerprint": "a34ea71f797382d8afab17d85d1c6b57e8b3081e47b5d868eddd6f18221d9cb8",
       "result": {
@@ -41581,20 +41624,26 @@
       "depends_on": [
         "T029"
       ],
-      "epoch": 3,
+      "epoch": 4,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T030",
       "issue": 89,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "clinder2",
+        "expires_at": 1794090173,
+        "progress": "claimed",
+        "session": "23fad868-9971-4741-bb1c-68301ddf876d",
+        "started_at": 1794086573
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Verify PACE compatibility and prepare the course-owned environment"
     },
