@@ -22877,6 +22877,46 @@
         "op": "c7fdc670-2a48-4d62-a2a5-881bff2760de",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794043122,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 86,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "df8d500d6898aa5736b8a09cf05f4ae953a1b6049df888d273c6c2cdea3d3f02",
+              "id": "issue:86",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/86"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/86",
+          "version": "77128f7f4121ce89abcc86f11a621f8f82c303ff617a53ef0e9ccc7e67611aae"
+        },
+        "issue": 86,
+        "op": "88043d38-d087-4d05-861d-47a1c4a0cd00",
+        "session": "d45d3ad9-3ac9-42a8-95bd-963a3eb180f5",
+        "task": "_intake",
+        "version": "77128f7f4121ce89abcc86f11a621f8f82c303ff617a53ef0e9ccc7e67611aae"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 1,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794044022,
+            "session": "d45d3ad9-3ac9-42a8-95bd-963a3eb180f5",
+            "version": "77128f7f4121ce89abcc86f11a621f8f82c303ff617a53ef0e9ccc7e67611aae"
+          },
+          "receipt": null
+        },
+        "op": "88043d38-d087-4d05-861d-47a1c4a0cd00",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -23866,6 +23906,16 @@
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/83",
         "version": "f11cf6920c5fa6ea5054aae9bb213c360210c374571e5ec4a434c851a306d872"
       }
+    },
+    "86": {
+      "epoch": 1,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794044022,
+        "session": "d45d3ad9-3ac9-42a8-95bd-963a3eb180f5",
+        "version": "77128f7f4121ce89abcc86f11a621f8f82c303ff617a53ef0e9ccc7e67611aae"
+      },
+      "receipt": null
     },
     "9": {
       "epoch": 5,
@@ -28292,6 +28342,24 @@
           }
         },
         "op": "87c9acc3-dc62-4964-82bc-88d80df9ae19",
+        "task": "_intake"
+      }
+    },
+    "88043d38-d087-4d05-861d-47a1c4a0cd00": {
+      "fingerprint": "c5baae9a7e331355dd59b6cb782f4d91c523bee284fe7d57ea48f8bf1e33eff2",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 1,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794044022,
+            "session": "d45d3ad9-3ac9-42a8-95bd-963a3eb180f5",
+            "version": "77128f7f4121ce89abcc86f11a621f8f82c303ff617a53ef0e9ccc7e67611aae"
+          },
+          "receipt": null
+        },
+        "op": "88043d38-d087-4d05-861d-47a1c4a0cd00",
         "task": "_intake"
       }
     },
