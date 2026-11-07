@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import io
 import json
@@ -23,8 +24,10 @@ from typing import Any
 from unittest.mock import patch
 
 from scripts.slurm import pace_install as install
+from scripts.slurm import pace_layout as layout
 from scripts.slurm import pace_metadata as remote
 from scripts.slurm import pace_preflight as local
+from scripts.slurm import pace_provision as provision
 from scripts.slurm import pace_runtime as runtime
 from scripts.slurm import pace_wheels as wheels
 
@@ -954,6 +957,288 @@ class InstallerRuntimeTests(unittest.TestCase):
                     root.chmod(0o777)
                 with self.assertRaises((ValueError, OSError)):
                     self.usage(root)
+
+
+class InstallerControllerTests(unittest.TestCase):
+    def quota(self):
+        path = (
+            Path(__file__).resolve().parents[2]
+            / "records/compute/2026-11-07-compatibility-transcript/metadata.json"
+        )
+        return json.loads(path.read_text())["commands"]["quota"]["stdout"]
+
+    def job(self):
+        return "JobId=123 UserId=fbrunner3(3030262) JobState=RUNNING Partition=coc-cpu Account=coc QOS=coc-ice NumNodes=1 NumCPUs=2 Requeue=0 Restarts=0 NodeList=ice-node TimeLimit=00:30:00 RunTime=00:01:00 MinMemoryNode=8G AllocTRES=cpu=2,mem=8G,node=1,billing=2"
+
+    def test_reviewed_rounding_bound_charges_existing_entries_without_hiding_blocks(self):
+        snapshot = runtime.AllocationSnapshot(1_000_000, 10, 4096, False)
+        self.assertEqual(provision._charged(snapshot, 65536), 1_000_000 + 10 * (65536 - 4096))
+        self.assertEqual(provision._charged(snapshot, 4096), 1_000_000)
+        with self.assertRaises(ValueError):
+            provision._charged(snapshot, 2048)
+
+    def test_private_umask_is_inherited_and_restored_on_failure(self):
+        old = os.umask(0)
+        try:
+
+            def fail(*args, **kwargs):
+                observed = os.umask(0o077)
+                self.assertEqual(observed, 0o077)
+                raise ValueError("inert refusal")
+
+            with (
+                patch.object(provision, "_run_prepared", side_effect=fail),
+                self.assertRaisesRegex(ValueError, "inert"),
+            ):
+                provision.run_prepared(
+                    provision.ReviewedInputs({}, 4096), reviewed_sha256="0" * 64, job_id="123"
+                )
+            restored = os.umask(0o077)
+            self.assertEqual(restored, 0)
+        finally:
+            os.umask(old)
+
+    def test_quota_uses_conservative_units_and_refuses_changed_schema(self):
+        quota = self.quota()
+        free, entries = provision.quota_headroom(quota)
+        self.assertGreater(free, 20_000_000_000)
+        self.assertLess(free, 68_000_000_000)
+        self.assertEqual(entries, 873917)
+        for bad in (
+            quota.replace("(GB)", "(GiB)"),
+            quota.replace("3030262", "1"),
+            quota + "\nScratch:unexpected\n",
+            quota + "\x1b[2J",
+            quota.replace("232.0", "nan"),
+        ):
+            with self.subTest(bad=bad[-50:]), self.assertRaises(ValueError):
+                provision.quota_headroom(bad)
+
+    def test_actual_job_requires_cpu_identity_restart_and_resource_matches(self):
+        self.assertEqual(provision.job_admission(self.job(), "123", "ice-node.example"), 1740)
+        for old, new in [
+            ("RUNNING", "PENDING"),
+            ("Restarts=0", "Restarts=1"),
+            ("Requeue=0", "Requeue=1"),
+            ("NumCPUs=2", "NumCPUs=4"),
+            ("NodeList=ice-node", "NodeList=login-node"),
+            ("8G", "16G"),
+            ("coc-cpu", "coc-gpu"),
+            ("cpu=2,mem=8G,node=1,billing=2", "cpu=2,mem=8G,node=1,gres/gpu=1"),
+        ]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                provision.job_admission(self.job().replace(old, new), "123", "ice-node")
+        with self.assertRaises(ValueError):
+            provision.job_admission(self.job() + " JobId=123", "123", "ice-node")
+
+    def prepared(self, root):
+        source = Path(__file__).resolve().parents[2]
+        checkout = root / "checkouts/pilot"
+        files = {}
+        for name in provision.FILES:
+            target = checkout / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            raw = (source / name).read_bytes()
+            target.write_bytes(raw)
+            files[name] = hashlib.sha256(raw).hexdigest()
+        return checkout, provision.ReviewedInputs(files, 4096)
+
+    def admission(self):
+        return provision.Admission(
+            "123", "ice-node", 1740, 50_000_000_000, 800_000, 4096, time.monotonic(), self.job(), self.quota()
+        )
+
+    def test_changed_export_and_extra_content_refused_before_attempt(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            checkout, inputs = self.prepared(root)
+            with patch.object(provision, "COURSE", root), patch.object(provision, "CHECKOUT", checkout):
+                provision._verify_inputs(inputs, inputs.digest(), prepared_only=True)
+                (checkout / "extra.py").write_text("inert")
+                with self.assertRaisesRegex(ValueError, "Unexplained"):
+                    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True)
+                (checkout / "extra.py").unlink()
+                (checkout / "requirements/inference.txt").write_text("changed")
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True)
+            self.assertFalse(list(root.glob("attempt-*")))
+
+    def test_controller_runs_pip_once_and_never_starts_target_after_install(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            checkout, inputs = self.prepared(root)
+            commands = []
+
+            def command(argv, deadline, **kwargs):
+                commands.append(argv)
+                if "venv" in argv:
+                    (root / "venvs/inference/lib/python3.11/site-packages").mkdir(parents=True)
+                return runtime.CommandResult("ok", 0, b"{}", True, True, None)
+
+            with (
+                patch.object(provision, "COURSE", root),
+                patch.object(provision, "CHECKOUT", checkout),
+                patch.object(provision, "_target"),
+                patch.object(provision, "fresh_admission", return_value=self.admission()),
+                patch.object(provision, "_command", side_effect=command),
+                patch.object(provision, "_venv_admission"),
+                patch.object(provision.metadata, "KNOWN_PYTHON", Path(sys.executable)),
+            ):
+                attempt = provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
+                with self.assertRaisesRegex(ValueError, "preparation"):
+                    provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
+            pip = [i for i, c in enumerate(commands) if "install" in c]
+            self.assertEqual(len(pip), 1)
+            self.assertIn("--require-hashes", commands[pip[0]])
+            self.assertIn("--no-deps", commands[pip[0]])
+            self.assertEqual(
+                [c[-2] for c in commands if "-c" in c], ["stage", "extract", "layout", "inventory"]
+            )
+            self.assertEqual(commands[-1][0], str(Path(sys.executable)))
+            self.assertNotIn(str(root / "venvs/inference/bin/python"), [c[0] for c in commands[pip[0] + 1 :]])
+            self.assertFalse(json.loads((attempt / "outcome.json").read_text())["runtime_verified"])
+
+    def test_failed_phase_preserves_attempt_and_prevents_pip_or_retry(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            checkout, inputs = self.prepared(root)
+
+            def fail(argv, deadline, **kwargs):
+                (root / "staging/wheels/partial").write_bytes(b"inert partial")
+                raise ValueError("inert stage failure")
+
+            with (
+                patch.object(provision, "COURSE", root),
+                patch.object(provision, "CHECKOUT", checkout),
+                patch.object(provision, "_target"),
+                patch.object(provision, "fresh_admission", return_value=self.admission()),
+                patch.object(provision, "_command", side_effect=fail) as command,
+            ):
+                with self.assertRaisesRegex(ValueError, "inert stage"):
+                    provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
+                self.assertEqual(command.call_count, 1)
+                with self.assertRaises(ValueError):
+                    provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
+            attempts = list(root.glob("attempt-*"))
+            self.assertEqual(len(attempts), 1)
+            self.assertTrue((attempts[0] / "failure.json").exists())
+            self.assertEqual((root / "staging/wheels/partial").read_bytes(), b"inert partial")
+
+    def test_failed_command_receipt_keeps_bounded_output_before_refusal(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            receipt = Path(temporary) / "command.json"
+            result = runtime.CommandResult("timeout", -9, b"partial", True, True, 123)
+            with (
+                patch.object(provision.runtime, "run_command", return_value=result),
+                self.assertRaisesRegex(ValueError, "cleanly"),
+            ):
+                provision._command(["/inert"], time.monotonic() + 1, receipt=receipt)
+            self.assertEqual(json.loads(receipt.read_text())["output"], "partial")
+            self.assertEqual(stat.S_IMODE(receipt.stat().st_mode), 0o444)
+
+
+class InstallationLayoutTests(unittest.TestCase):
+    def fixture(self, extra=None, *, name="fixture", bad_record=False):
+        info = f"{name}-1.0.dist-info"
+        members = {
+            f"{name}/data.txt": b"inert",
+            f"{info}/WHEEL": b"Wheel-Version: 1.0\nRoot-Is-Purelib: true\n",
+            f"{info}/entry_points.txt": f"[console_scripts]\n{name}-tool = {name}.main:main\n".encode(),
+        }
+        members.update(extra or {})
+        record = io.StringIO()
+        writer = csv.writer(record)
+        for item in [*members, f"{info}/RECORD"]:
+            writer.writerow([item, "", ""])
+        if bad_record:
+            writer.writerow(["../../escape", "", ""])
+        members[f"{info}/RECORD"] = record.getvalue().encode()
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w") as archive:
+            for path, data in members.items():
+                archive.writestr(path, data)
+        raw = output.getvalue()
+        footer = raw[-22:]
+        fields = struct.unpack("<4s4H2LH", footer)
+        central = raw[fields[6] : fields[6] + fields[5]]
+        filename = f"{name}-1.0-py3-none-any.whl"
+        wheel = wheels.Wheel(
+            name,
+            "1.0",
+            filename,
+            "https://files.pythonhosted.org/packages/aa/bb/" + "c" * 60 + "/" + filename,
+            hashlib.sha256(raw).hexdigest(),
+            len(raw),
+            len(members),
+            sum(map(len, members.values())),
+            max(map(len, members.values())),
+            fields[6],
+            fields[5],
+            hashlib.sha256(central).hexdigest(),
+            hashlib.sha256(footer).hexdigest(),
+        )
+        return raw, wheel
+
+    def target(self, root):
+        target = root / "venv"
+        (target / "lib/python3.11/site-packages").mkdir(parents=True)
+        (target / "bin").mkdir()
+        (target / "bin/python3.11").write_bytes(b"inert interpreter")
+        return target
+
+    def estimate(self, root, target, fixtures, unit=4096):
+        staged = []
+        for raw, wheel in fixtures:
+            path = root / wheel.filename
+            path.write_bytes(raw)
+            staged.append((path, wheel))
+        return layout.estimate_installation(
+            staged, target, allocation_unit=unit, deadline=time.monotonic() + 5
+        )
+
+    def test_layout_admits_wheel_schemes_and_nested_metadata_with_conservative_rounding(self):
+        fixture = self.fixture(
+            {
+                "fixture-1.0.data/data/share/f.txt": b"inert",
+                "fixture-1.0.data/headers/header.h": b"inert",
+                "fixture-1.0.data/scripts/extra-tool": b"#!/usr/bin/python\n",
+                "fixture/_vendor/inner.dist-info/METADATA": b"Name: inner\n",
+            }
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            target = self.target(root)
+            small = self.estimate(root, target, [fixture])
+            large = self.estimate(root, target, [fixture], 65536)
+            self.assertGreater(large.additional_bytes, small.additional_bytes)
+            self.assertEqual(small.wheel_count, 1)
+            self.assertGreater(small.additional_entries, small.member_count)
+            self.assertFalse((target / "share").exists())
+
+    def test_layout_refuses_clobber_collisions_bad_record_and_nonempty_target(self):
+        cases = [
+            self.fixture({"fixture-1.0.data/data/bin/python3.11": b"bad"}),
+            self.fixture({"fixture-1.0.data/unknown/file": b"bad"}),
+            self.fixture(bad_record=True),
+        ]
+        for fixture in cases:
+            with tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                target = self.target(root)
+                with self.assertRaises(ValueError):
+                    self.estimate(root, target, [fixture])
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            target = self.target(root)
+            fixtures = [
+                self.fixture({"shared/data": b"a"}),
+                self.fixture({"shared/data": b"b"}, name="other"),
+            ]
+            with self.assertRaises(ValueError):
+                self.estimate(root, target, fixtures)
+            (target / "lib/python3.11/site-packages/extra").write_bytes(b"existing")
+            with self.assertRaises(ValueError):
+                self.estimate(root, target, [self.fixture()])
 
 
 if __name__ == "__main__":

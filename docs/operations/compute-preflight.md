@@ -314,3 +314,23 @@ the provisional 1 GB filesystem allowance. These upper bounds do not establish
 the actual peak or a platform no-go; they explain why the aggregate planning
 estimate cannot authorize installation. Fresh allocation-unit and quota evidence,
 the exact staged indices and a bound on generated files remain required.
+
+The installation-layout estimator now maps fully verified staged wheels into the
+fixed Python 3.11 venv scheme. It refuses protected-path and cross-wheel collisions,
+requires empty site-packages, and reserves rounded files, directories, entry-point
+wrappers, generated metadata and adjacent temporary files. Its additional estimate
+must be combined with existing course usage and reserved logs/results before pip.
+The filesystem allocation upper bound needs supporting evidence; a fragment size
+reported by `statvfs` alone does not establish that bound.
+
+The callable controller integrates these checks. It expects a separately reviewed
+preparation step to create only the exact minimal, hash-bound
+checkout under the new course root, and requires actual CPU job, quota, path and
+filesystem admission. It provides no SSH, export transport or submission launcher.
+Hashes identify reviewed inputs; they do not grant execution authority. The
+launcher must also establish actual process membership in the allocated job; a
+running job record on the same host does not prove that membership. The
+controller retains failed attempts and staging, refuses reuse, and does not start
+the target interpreter after installation. A successful inert inventory would
+still leave dependency, ABI, checkpoint and model-runtime verification outstanding.
+No actual course installation or CPU allocation has occurred in this local work.
