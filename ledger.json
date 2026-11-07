@@ -28550,6 +28550,38 @@
         "op": "40063df0-9c9e-40d8-ae4a-0c71edeb92dd",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794086204,
+      "command": {
+        "action": "reopen",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "09f60f46-0680-45de-9763-23be9cbdd36b",
+          "base": "main",
+          "epoch": 1,
+          "head": "934b92d2bd8fd5b8fecbc0ae8746c6edab4f78dc",
+          "merge_commit": "ff6af11cbaff9d00f9bfe3ba6d2ec178bb1679f0",
+          "merged": false,
+          "pr": 91,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T030"
+        },
+        "note": "Florin explicitly requested transfer to Christopher after this bounded pass. PR91 closed unmerged at 934b92d2bd8fd5b8fecbc0ae8746c6edab4f78dc; branch retained, all writers/processes stopped, clean worktree, scoped exporter review and 343 Linux tests verified. Reopen for clinder2 first pickup with own fresh session/epoch and new PR; remaining transport, allocation evidence, CPU launch supervision and real provisioning require reviewed implementation and existing gates. No task completion or lead reclaim.",
+        "op": "711b6810-37b5-4053-802d-bbbb166619d6",
+        "task": "T030"
+      },
+      "result": {
+        "action": "reopen",
+        "epoch": 2,
+        "lease": null,
+        "op": "711b6810-37b5-4053-802d-bbbb166619d6",
+        "state": "ready",
+        "submission": null,
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -34196,6 +34228,18 @@
           "submitted_at": 1794034695
         },
         "task": "T025"
+      }
+    },
+    "711b6810-37b5-4053-802d-bbbb166619d6": {
+      "fingerprint": "7d67ca3cfd05c001c70535be40c45c2a6f9ce8d2f0c587375dec556cedd6d492",
+      "result": {
+        "action": "reopen",
+        "epoch": 2,
+        "lease": null,
+        "op": "711b6810-37b5-4053-802d-bbbb166619d6",
+        "state": "ready",
+        "submission": null,
+        "task": "T030"
       }
     },
     "718f8ff3-f0d3-418e-a505-2b94b2ca39f8": {
@@ -41003,31 +41047,21 @@
       "depends_on": [
         "T029"
       ],
-      "epoch": 1,
+      "epoch": 2,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T030",
       "issue": 89,
       "lane": "inference",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794049491,
-        "progress": "Bounded read-only collector and nine inert transport/path/timeout regressions implemented; incorporating independent review and preparing CPU-only provisioning plan; no remote commands executed",
-        "session": "09f60f46-0680-45de-9763-23be9cbdd36b",
-        "started_at": 1794045458
-      },
+      "lease": null,
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "review",
-      "submission": {
-        "head": "934b92d2bd8fd5b8fecbc0ae8746c6edab4f78dc",
-        "pr": 91,
-        "submitted_at": 1794086061
-      },
+      "state": "ready",
+      "submission": null,
       "title": "Verify PACE compatibility and prepare the course-owned environment"
     },
     "T031": {
