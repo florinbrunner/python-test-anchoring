@@ -1002,3 +1002,31 @@ Cross-module fixtures deserialize execution evidence through the actual scoring
 record type. Verified timeouts and abnormal suite exits count as zero; missing
 cleanup, observer health or outer disposition remain unresolved. This guards the
 denominator boundary without executing any generated source.
+
+### Fixed curation integer checks
+
+T033 adds `restricted-curation-int-v1` admission and
+`restricted_pytest_curation_int_v1` reports for 24 exact suite/reference byte pairs
+from the reviewed T032 preparation commit
+`ae125f442c780bf46dbb0e5f789cab655dfdbfa5` ([PR #103 scoped review](https://github.com/florinbrunner/python-test-anchoring/pull/103#issuecomment-6714409632)).
+These are Mbpp/555 and Mbpp/100 suites 00–11. The finite authorization in
+`curation_types.py` is part of the image source snapshot. The corresponding inert
+`.py.txt` test archive preserves the reviewed bytes for independent hash checks;
+it is never imported, collected or executed by host tests. Four additional inert
+`pr102-*.py.txt` files retain the prior admission/runtime/report/image source from
+main `6c12e49fcd7c13ef5314cfd0a339ae530a950f87` so the secret scanner can
+recompute historical build-record hashes after this change. These archive paths
+are finite scanner inputs and grant no curation admission.
+
+Only this exact pair route adds a standalone `assert type(actual) is int`, where
+`actual` is an already bound local. `type` and `int` cannot be rebound, aliased or
+used for general reflection. Alternate expressions and assertion messages are
+refused. Ordinary `admit_suite` remains unchanged and rejects these type checks.
+Receipt grammar and report kind must agree with the exact request pair; registry
+membership, file names, task labels and caller flags grant no extension. The
+existing Mbpp/4 diagnostic contract remains separate.
+
+These checks are curation preparation, not model-generation results or execution
+approval. Changed suite or implementation bytes require review before changing
+this finite authorization. T032 retains registry, build and isolated validation
+ownership and must refresh its build/plan identities after normal integration.
