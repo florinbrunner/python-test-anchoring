@@ -25764,6 +25764,31 @@
         "op": "3373882f-962d-4fa4-9469-8561d514669b",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794072726,
+      "command": {
+        "action": "claim",
+        "op": "56918abd-4870-4672-8f29-5d6fd2602d85",
+        "session": "f7d61d1b-2bf7-4038-aa3b-a55f33a27dca",
+        "task": "T023"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794076326,
+          "progress": "claimed",
+          "session": "f7d61d1b-2bf7-4038-aa3b-a55f33a27dca",
+          "started_at": 1794072726
+        },
+        "op": "56918abd-4870-4672-8f29-5d6fd2602d85",
+        "state": "leased",
+        "submission": null,
+        "task": "T023"
+      }
     }
   ],
   "intake": {
@@ -30065,6 +30090,24 @@
         },
         "op": "5632d5c2-08bf-40c4-bc35-b7467a9b3ef4",
         "task": "_intake"
+      }
+    },
+    "56918abd-4870-4672-8f29-5d6fd2602d85": {
+      "fingerprint": "ed1037e945d18226ff9cad50a23578e2707d9c383299a8025f54edeb59eb6687",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794076326,
+          "progress": "claimed",
+          "session": "f7d61d1b-2bf7-4038-aa3b-a55f33a27dca",
+          "started_at": 1794072726
+        },
+        "op": "56918abd-4870-4672-8f29-5d6fd2602d85",
+        "state": "leased",
+        "submission": null,
+        "task": "T023"
       }
     },
     "570a8caf-498a-4725-9860-04458365944f": {
@@ -36813,19 +36856,25 @@
         "config/ownership.json"
       ],
       "depends_on": [],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T023",
       "issue": 23,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794076326,
+        "progress": "claimed",
+        "session": "f7d61d1b-2bf7-4038-aa3b-a55f33a27dca",
+        "started_at": 1794072726
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "membership"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Enroll teammates and validate first independent review"
     },
