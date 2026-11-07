@@ -363,6 +363,7 @@ def run_probe() -> dict[str, Any]:
             evidence["reason"] = str(error) if isinstance(error, ValueError) else "observer_failure"
         finally:
             # If create failed after daemon acceptance, recover by exact unique name and labels.
+            identity_resolved = bool(container)
             try:
                 if container:
                     if not removed:
@@ -399,8 +400,10 @@ def run_probe() -> dict[str, Any]:
                         command(["rm", "--force", owned])
                         if command(["ps", "-aq", "--no-trunc", "--filter", f"id={owned}"]).strip():
                             raise ValueError("cleanup_unconfirmed")
+                        identity_resolved = True
                     remaining = command(["ps", "-aq", "--no-trunc", "--filter", f"name=^/{name}$"])
-                evidence["cleanup_confirmed"] = not remaining.strip()
+                # An empty listing cannot rule out a delayed server-side create.
+                evidence["cleanup_confirmed"] = identity_resolved and not remaining.strip()
             except (OSError, ValueError, subprocess.SubprocessError):
                 evidence["cleanup_confirmed"] = False
             if not evidence["cleanup_confirmed"]:

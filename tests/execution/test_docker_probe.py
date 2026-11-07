@@ -104,6 +104,35 @@ def probe():
 
 
 class DockerProbeTests(unittest.TestCase):
+    def test_ambiguous_create_cannot_claim_cleanup_from_empty_listing(self):
+        image = json.loads((CONFIG / "image.json").read_text())["image_id"]
+        server = {
+            "Version": "29.9.2",
+            "Platform": {"Name": "Docker Desktop 4.98.0"},
+            "Components": [{"Name": "runc", "Version": "1.5.2"}],
+        }
+        replies = [
+            Capture(json.dumps(server).encode(), 0, False, False),
+            Capture(b'["name=seccomp,profile=builtin"]', 0, False, False),
+            Capture(b"", 0, False, False),
+            Capture(json.dumps([{"Id": image, "Architecture": "arm64"}]).encode(), 0, False, False),
+            Capture(b"", -9, True, False),
+            Capture(b"", 0, False, False),
+            Capture(b"", 0, False, False),
+        ]
+        with (
+            patch("src.test_anchoring.execution.docker_probe.capture", side_effect=replies),
+            patch("src.test_anchoring.execution.docker_probe.shutil.which", return_value="/docker"),
+            patch(
+                "src.test_anchoring.execution.docker_probe._read_json",
+                return_value=[{"Endpoints": {"docker": {"Host": "unix:///fixture.sock"}}}],
+            ),
+        ):
+            result = run_probe()
+        self.assertFalse(result["boundary_verified"])
+        self.assertFalse(result["cleanup_confirmed"])
+        self.assertEqual(result["reason"], "cleanup_unconfirmed")
+
     def test_timeout_removes_exact_id_before_inspection_and_requires_absence(self):
         image = json.loads((CONFIG / "image.json").read_text())["image_id"]
         identity = "f" * 64
