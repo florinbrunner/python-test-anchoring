@@ -119,7 +119,7 @@ def suite(cases: list[dict[str, Any]]) -> bytes:
                 "",
             ]
         )
-    return ("\n".join(lines) + "\n").encode()
+    return "\n".join(lines).encode()
 
 
 def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
