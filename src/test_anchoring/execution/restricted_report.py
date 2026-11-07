@@ -13,8 +13,8 @@ from typing import Any
 
 from .contract import ExecutionEvidence, Observation, classify
 from .curation_diagnostics import diagnostic_request, validate_diagnostic
+from .curation_types import CURATION_GRAMMAR_VERSION, CURATION_TYPE_REPORT_KIND, request_grammar
 from .implementation_registry import implementation_entry
-from .permitted import GRAMMAR_VERSION
 from .preparation import ExecutionRequest, prepare
 
 PYTEST_VERSION = "9.2.0"
@@ -74,7 +74,7 @@ def input_receipt(request: ExecutionRequest) -> dict[str, object]:
     entry = implementation_entry(prepared.implementation_sha256)
     return {
         "kind": RECEIPT_KIND,
-        "grammar_version": GRAMMAR_VERSION,
+        "grammar_version": request_grammar(request),
         "registry_sha256": entry.registry_sha256,
         "suite_sha256": prepared.suite_sha256,
         "implementation_sha256": prepared.implementation_sha256,
@@ -113,9 +113,11 @@ def _details(raw: bytes, request: ExecutionRequest) -> tuple[str, int, int, int]
             "curation diagnostics outside fixed witness request",
         )
     entry = implementation_entry(prepared.implementation_sha256)
+    grammar_version = request_grammar(request)
+    kind = CURATION_TYPE_REPORT_KIND if grammar_version == CURATION_GRAMMAR_VERSION else REPORT_KIND
     for key, expected in (
-        ("kind", CURATION_REPORT_KIND if diagnostic else REPORT_KIND),
-        ("grammar_version", GRAMMAR_VERSION),
+        ("kind", CURATION_REPORT_KIND if diagnostic else kind),
+        ("grammar_version", grammar_version),
         ("registry_sha256", entry.registry_sha256),
         ("suite_sha256", prepared.suite_sha256),
         ("implementation_sha256", prepared.implementation_sha256),

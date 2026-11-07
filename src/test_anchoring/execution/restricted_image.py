@@ -18,6 +18,7 @@ MODULES = (
     "permitted",
     "implementation_registry",
     "curation_diagnostics",
+    "curation_types",
     "restricted_report",
     "restricted_runtime",
 )
