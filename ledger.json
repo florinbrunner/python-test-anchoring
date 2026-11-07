@@ -22350,6 +22350,50 @@
         "submission": null,
         "task": "T028"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794042359,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "f5285171-50a0-44ef-bab3-b6ab5bc65e8a",
+          "base": "main",
+          "epoch": 1,
+          "head": "077eb7538a9c854a4e4e1f09c33729e4bdd45073",
+          "merge_commit": "75691518e8481843ddeb5b89fee3eb91a59ec0d6",
+          "merged": false,
+          "pr": 85,
+          "same_repository": true,
+          "state": "open",
+          "task": "T028"
+        },
+        "op": "00ee9f9a-7963-40c4-97ae-5f77bdc9c8f7",
+        "pr": 85,
+        "session": "f5285171-50a0-44ef-bab3-b6ab5bc65e8a",
+        "task": "T028"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794045588,
+          "progress": "claimed",
+          "session": "f5285171-50a0-44ef-bab3-b6ab5bc65e8a",
+          "started_at": 1794041988
+        },
+        "op": "00ee9f9a-7963-40c4-97ae-5f77bdc9c8f7",
+        "state": "review",
+        "submission": {
+          "head": "077eb7538a9c854a4e4e1f09c33729e4bdd45073",
+          "pr": 85,
+          "submitted_at": 1794042359
+        },
+        "task": "T028"
+      }
     }
   ],
   "intake": {
@@ -23401,6 +23445,28 @@
         },
         "op": "00aee998-fc70-45c9-a421-c50a4f41d77f",
         "task": "_intake"
+      }
+    },
+    "00ee9f9a-7963-40c4-97ae-5f77bdc9c8f7": {
+      "fingerprint": "4249fb7a6e17931ac3b5b110d53cdfae80ce211c1e64f995a99a2abe8634878e",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794045588,
+          "progress": "claimed",
+          "session": "f5285171-50a0-44ef-bab3-b6ab5bc65e8a",
+          "started_at": 1794041988
+        },
+        "op": "00ee9f9a-7963-40c4-97ae-5f77bdc9c8f7",
+        "state": "review",
+        "submission": {
+          "head": "077eb7538a9c854a4e4e1f09c33729e4bdd45073",
+          "pr": 85,
+          "submitted_at": 1794042359
+        },
+        "task": "T028"
       }
     },
     "0107ff1c-2936-4c85-a468-d0b039273597": {
@@ -32607,8 +32673,12 @@
       "resources": [
         "compute-preflight"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "077eb7538a9c854a4e4e1f09c33729e4bdd45073",
+        "pr": 85,
+        "submitted_at": 1794042359
+      },
       "title": "Reconcile authenticated PACE inventory and remaining pilot gates"
     }
   }
