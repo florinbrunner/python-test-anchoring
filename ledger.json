@@ -20928,6 +20928,88 @@
         "op": "bf11ea68-8a42-4fbc-800d-449df2605066",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794038781,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 5,
+        "evidence": {
+          "issue": 9,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "512c2ebb7325642935c6cc7c7d7322ed3925a90291fd0d735f6b0a7b26ade642",
+              "id": "issue:9",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+              "id": 6700705856,
+              "updated_at": "2026-11-07T02:00:04Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "3db2dd3247db6bf773f237ac1d076f675983113f67c5329d1af08ec7ac632c44",
+              "id": 6704022553,
+              "updated_at": "2026-11-07T07:39:45Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6704022553"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+          "version": "9aa64836871af62ae5ffce5726f68c26396dcf0813391d1adf02068da2653433"
+        },
+        "issue": 9,
+        "note": "Agent-authored completed-task view matches merged catalog and PR #80; no new owner decision or run authority. T009 remains done. Next implementation is T027; T012 materials and T013 actual freeze remain separate.",
+        "op": "2a14635b-8a1f-4c79-b0f6-9265c4994ea7",
+        "session": "0b789ed1-165c-459e-a7c1-3fcecaf0badb",
+        "task": "_intake",
+        "version": "9aa64836871af62ae5ffce5726f68c26396dcf0813391d1adf02068da2653433"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 5,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794038781,
+            "disposition": "handled",
+            "issue": 9,
+            "note": "Agent-authored completed-task view matches merged catalog and PR #80; no new owner decision or run authority. T009 remains done. Next implementation is T027; T012 materials and T013 actual freeze remain separate.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "512c2ebb7325642935c6cc7c7d7322ed3925a90291fd0d735f6b0a7b26ade642",
+                "id": "issue:9",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+                "id": 6700705856,
+                "updated_at": "2026-11-07T02:00:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "3db2dd3247db6bf773f237ac1d076f675983113f67c5329d1af08ec7ac632c44",
+                "id": 6704022553,
+                "updated_at": "2026-11-07T07:39:45Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6704022553"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+            "version": "9aa64836871af62ae5ffce5726f68c26396dcf0813391d1adf02068da2653433"
+          }
+        },
+        "op": "2a14635b-8a1f-4c79-b0f6-9265c4994ea7",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -21878,22 +21960,17 @@
     },
     "9": {
       "epoch": 5,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794039638,
-        "session": "0b789ed1-165c-459e-a7c1-3fcecaf0badb",
-        "version": "9aa64836871af62ae5ffce5726f68c26396dcf0813391d1adf02068da2653433"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794038700,
+        "at": 1794038781,
         "disposition": "handled",
         "issue": 9,
-        "note": "T009 closure reconciled against PR #80 exact-head acceptance, all five CI checks and ledger completion at c896518. All 232 tests and both audits passed; owned branch/worktree disposed. Method/template freeze is complete; T027 is ready for runtime integration, T012 actual materials and T013 tokenizer/final freeze remain required. Existing body criteria are superseded by reviewed staging decision #78; normal integration view refresh will mirror the merged catalog.",
+        "note": "Agent-authored completed-task view matches merged catalog and PR #80; no new owner decision or run authority. T009 remains done. Next implementation is T027; T012 materials and T013 actual freeze remain separate.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "a44273e0a46fa7cd0be2710206a25dfb06741dfe44cdcf8ff68e6fc84e2ece79",
+            "hash": "512c2ebb7325642935c6cc7c7d7322ed3925a90291fd0d735f6b0a7b26ade642",
             "id": "issue:9",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
           },
@@ -21913,7 +21990,7 @@
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
-        "version": "28ab4a96a2e30d7d1947afa4c012bb4feabf429a996233a24a51cecf0953988c"
+        "version": "9aa64836871af62ae5ffce5726f68c26396dcf0813391d1adf02068da2653433"
       }
     }
   },
@@ -23145,6 +23222,49 @@
           }
         },
         "op": "29fcba18-c642-4137-92c6-0ae1cad87e86",
+        "task": "_intake"
+      }
+    },
+    "2a14635b-8a1f-4c79-b0f6-9265c4994ea7": {
+      "fingerprint": "1c69e19831ece5522dc846b1da8bfcded34b52597e27cea68439e14f9caa9dca",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 5,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794038781,
+            "disposition": "handled",
+            "issue": 9,
+            "note": "Agent-authored completed-task view matches merged catalog and PR #80; no new owner decision or run authority. T009 remains done. Next implementation is T027; T012 materials and T013 actual freeze remain separate.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "512c2ebb7325642935c6cc7c7d7322ed3925a90291fd0d735f6b0a7b26ade642",
+                "id": "issue:9",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "973eb17b285f8a0436aeb6ccc16fabedc7dd574e2a9edb2b132fd8ac7adf992d",
+                "id": 6700705856,
+                "updated_at": "2026-11-07T02:00:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6700705856"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "3db2dd3247db6bf773f237ac1d076f675983113f67c5329d1af08ec7ac632c44",
+                "id": 6704022553,
+                "updated_at": "2026-11-07T07:39:45Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9#issuecomment-6704022553"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/9",
+            "version": "9aa64836871af62ae5ffce5726f68c26396dcf0813391d1adf02068da2653433"
+          }
+        },
+        "op": "2a14635b-8a1f-4c79-b0f6-9265c4994ea7",
         "task": "_intake"
       }
     },
