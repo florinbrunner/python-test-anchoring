@@ -178,9 +178,9 @@ class _Grammar:
         elif isinstance(node, ast.Subscript):
             self.expr(node.value, bound)
             if isinstance(node.slice, ast.Slice):
-                for item in (node.slice.lower, node.slice.upper, node.slice.step):
-                    if item is not None:
-                        self.expr(item, bound)
+                for slice_part in (node.slice.lower, node.slice.upper, node.slice.step):
+                    if slice_part is not None:
+                        self.expr(slice_part, bound)
             else:
                 self.expr(node.slice, bound)
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
@@ -297,7 +297,7 @@ class _Grammar:
             argnames, rows = decorator.args
             string_names = isinstance(argnames, ast.Constant) and type(argnames.value) is str
             if string_names:
-                assert isinstance(argnames, ast.Constant)
+                assert isinstance(argnames, ast.Constant) and isinstance(argnames.value, str)
                 parameters = [name.strip() for name in argnames.value.split(",")]
             else:
                 _require(isinstance(argnames, (ast.List, ast.Tuple)), "literal argnames required")
@@ -306,7 +306,11 @@ class _Grammar:
                     all(isinstance(arg, ast.Constant) and type(arg.value) is str for arg in argnames.elts),
                     "literal argnames required",
                 )
-                parameters = [arg.value for arg in argnames.elts if isinstance(arg, ast.Constant)]
+                parameters = [
+                    arg.value
+                    for arg in argnames.elts
+                    if isinstance(arg, ast.Constant) and isinstance(arg.value, str)
+                ]
             _require(
                 bool(parameters)
                 and len(parameters) == len(set(parameters))
