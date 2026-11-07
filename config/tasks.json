@@ -916,8 +916,7 @@
       "records/curation/development-reference-validation/**",
       "docs/operations/curation-validation.md",
       "scripts/quality.py",
-      "tests/test_repository_policy.py",
-      "tests/execution/test_curation_diagnostics.py"
+      "tests/test_repository_policy.py"
     ],
     "resources": [
       "curation-validation"
@@ -966,5 +965,32 @@
     "gate": null,
     "milestone": "M2",
     "issue": 101
+  },
+  {
+    "id": "T034",
+    "title": "Bind historical diagnostic tests to their original registry",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T031",
+      "T033"
+    ],
+    "allowed_paths": [
+      "tests/execution/test_curation_diagnostics.py",
+      "tests/execution/curation_diagnostic_inputs/registry-before-development.json"
+    ],
+    "resources": [
+      "execution-contract"
+    ],
+    "acceptance": [
+      "Retain the exact implementation registry from main d3ebe7f826e57805fa9c7c96d49e717c31c504cb as one inert fixture, independently of unmerged T032 files; preserve historical Mbpp/4 reports and every source/suite byte",
+      "Read immutable legacy reports with the original registry path scoped to tests; bind only in-memory synthetic current diagnostic reports to the live registry and require a valid baseline before corruption variants so unrelated registry mismatch cannot mask the diagnostic checks",
+      "Demonstrate historical identity and current diagnostic failure boundaries with inert tests, make check and make audit; obtain fresh exact-head review before T032 normally merges the correction",
+      "Test-only prerequisite: do not alter production reader identity, runtime behavior, historical evidence or research contracts; no research Python execution/import/collection, image build, container, model/GPU/shared infrastructure operation or human/scientific authority"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 106
   }
 ]
