@@ -13370,6 +13370,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "AarnavSawant",
+      "at": 1794027675,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "811df31a-5be3-47f7-9163-ae143941a627",
+          "base": "main",
+          "epoch": 1,
+          "head": "dbdde44e54ed3de7f8e2f6f1e67e7cd6914eaa3e",
+          "merge_commit": "5c88331eec38ec7094c4b4f0f67671edc8958f06",
+          "merged": false,
+          "pr": 65,
+          "same_repository": true,
+          "state": "open",
+          "task": "T001"
+        },
+        "op": "4942b7bd-09da-4680-a07a-35fbe6bfbb32",
+        "pr": 65,
+        "session": "811df31a-5be3-47f7-9163-ae143941a627",
+        "task": "T001"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794030421,
+          "progress": "claimed",
+          "session": "811df31a-5be3-47f7-9163-ae143941a627",
+          "started_at": 1794026821
+        },
+        "op": "4942b7bd-09da-4680-a07a-35fbe6bfbb32",
+        "state": "review",
+        "submission": {
+          "head": "dbdde44e54ed3de7f8e2f6f1e67e7cd6914eaa3e",
+          "pr": 65,
+          "submitted_at": 1794027675
+        },
+        "task": "T001"
+      }
     }
   ],
   "intake": {
@@ -15729,6 +15773,28 @@
           "submitted_at": 1794026747
         },
         "task": "T002"
+      }
+    },
+    "4942b7bd-09da-4680-a07a-35fbe6bfbb32": {
+      "fingerprint": "b28492f25994ba7af18fd71e57a92757658c2becdc692aeb86cb430002ca5906",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794030421,
+          "progress": "claimed",
+          "session": "811df31a-5be3-47f7-9163-ae143941a627",
+          "started_at": 1794026821
+        },
+        "op": "4942b7bd-09da-4680-a07a-35fbe6bfbb32",
+        "state": "review",
+        "submission": {
+          "head": "dbdde44e54ed3de7f8e2f6f1e67e7cd6914eaa3e",
+          "pr": 65,
+          "submitted_at": 1794027675
+        },
+        "task": "T001"
       }
     },
     "4a31763f-7da0-4daa-9eb4-7e1f69a0a74d": {
@@ -19120,9 +19186,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "f88b7fecd393a419f77d022845e739b32b24d148",
+        "head": "dbdde44e54ed3de7f8e2f6f1e67e7cd6914eaa3e",
         "pr": 65,
-        "submitted_at": 1794027206
+        "submitted_at": 1794027675
       },
       "title": "Review one development task and define data contracts"
     },
