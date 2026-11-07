@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "method_id": "all-feedback-v1",
+  "method_date": "2026-11-07",
+  "status": "Method and template contract; effective on lead acceptance and merge, not a material or runtime freeze",
+  "instructions": "prompts/standard-v1.json",
+  "preparation": "prompts/secondary.py",
+  "conditions": ["A", "B1", "U1", "N1", "B2-context", "U2", "N2"],
+  "panel_tasks": 12,
+  "categories": 4,
+  "tasks_per_category": 3,
+  "seeds": [11, 22, 33],
+  "cells": 252,
+  "exact_primary_reuses": 72,
+  "additional_generations": 180,
+  "additional_max_output_tokens": 737280,
+  "max_input_tokens": 4096,
+  "max_output_tokens": 4096,
+  "max_context_tokens": 8192,
+  "matching": "Exact isolated block counts for slot balance and authoritative exact fully rendered chat token counts within each dose and seed; reject any residual",
+  "selection": "Sort the frozen eligible evaluation roster by category label then task ID in Unicode code-point order; take the first three feasible tasks per category",
+  "replacement": "Before any panel output, replace an ineligible task with the next feasible task in the same frozen category order; retain every exclusion and reason",
+  "donors": "Freeze approved candidate texts before matching; enumerate distinct unrelated donor pairs then neutral pairs by candidate ID in Unicode code-point order; choose the first complete assignment passing both block orders",
+  "order": "Reverse the canonical B1/B2 slot order when (category_index + category_rank + seed_index) modulo 2 is 1; apply the same permutation to U2 and N2",
+  "contrasts": [
+    "B1 - A",
+    "B1 - U1",
+    "B1 - N1",
+    "B2-context - U2",
+    "B2-context - N2",
+    "(B2-context - B1) - (U2 - U1)",
+    "(B2-context - B1) - (N2 - N1)"
+  ],
+  "endpoints": ["B1 detection", "B2 detection", "Equal-weight mean of B1 and B2 detection within task"],
+  "remaining_stages": {
+    "T012": "Actual panel, two-human B1/B2 validation, complete approved donor materials, assignments and replacement log",
+    "T027": "Secondary manifest admission, exact primary reuse verification and runtime wiring",
+    "T013": "Actual tokenizer and environment, both-order feasibility, exact prompts and token IDs, complete request schedule and lead freeze before outputs"
+  },
+  "actual_tokenizer_feasibility": null,
+  "generation_authorized": false
+}
