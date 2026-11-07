@@ -69,10 +69,19 @@ def main() -> None:
         cwd=ROOT,
     )
     findings = json.loads(result)["results"]
-    # Only exact public model revisions and recomputed source digests are allowed;
+    # Only exact public model revisions and recomputed source/build digests are allowed;
     # never ignore an entire config file or unknown high-entropy value.
     source_hashes = json.loads((ROOT / "records/source-hashes.json").read_text())
     public = {hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in source_hashes}
+    # Recompute these tracked build inputs; never trust a digest supplied by a manifest.
+    for name in (
+        "config/sandbox/Dockerfile",
+        "config/sandbox/probe.py",
+        "config/sandbox/seccomp.json",
+        "requirements/sandbox.txt",
+    ):
+        if name in paths:
+            public.add(hashlib.sha256((ROOT / name).read_bytes()).hexdigest())
     public.update(json.loads((ROOT / "config/models.json").read_text())["approved_models"].values())
     public_fingerprints = {hashlib.sha1(value.encode()).hexdigest() for value in public}
     findings = {
