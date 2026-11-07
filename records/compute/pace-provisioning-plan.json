@@ -2,7 +2,7 @@
   "version": 1,
   "task": "T030",
   "owner": "Florin lead; Christopher accountable for inference",
-  "status": "Partial preparation; current login compatibility metadata recovered from owner transcript, provisioning pending",
+  "status": "Partial preparation; login metadata recovered, exact wheel inventory and phased storage estimate recorded, executable installer and provisioning pending",
   "recorded_date": "2026-11-07",
   "launch_authorized": false,
   "provisioning_authorized": false,
@@ -20,7 +20,7 @@
       "metadata_bytes": 131072,
       "session_output_bytes": 262144
     },
-    "remaining_action": "Lead reviews recovered metadata and corrected helper, then binds the remaining CPU-only provisioning gates. No repeat authentication is needed for these observations.",
+    "remaining_action": "Corrected helper and recovered transcript passed independent limited review at PR91 head 779bb600. Lead now binds the exact CPU-only provisioning script; no repeat collection is needed for these observations.",
     "latest_attempt": {
       "reported_date": "2026-11-07",
       "observed_at": "2026-11-07T18:58:53.674112+00:00",
@@ -54,39 +54,48 @@
   "admission_before_writes": [
     "Matching live T030 authority, independently reviewed collector report, Linux x86_64 and glibc at least 2.31, trusted executable Python 3.11 with compatible SOABI",
     "Inspect all course-root path components, UID/modes and fresh quota; refuse any root already present including empty directories or dangling symlinks until its contents and owner are explicitly reconciled. Do not delete or reuse unexplained content.",
-    "Review actual sbatch/scontrol/scancel/sinfo paths and version plus installed NIL documentation; absence or truncated output is unresolved, not support. Any pilot path correction requires evidence and review.",
-    "Select a confirmed permitted CPU-only partition/account/QoS, with no GPU GRES, bounded 2 CPUs/8 GiB/30 minutes and no requeue. Exact partition remains unknown. Never install packages on the login node.",
+    "Use observed Slurm 26.05.4 executable paths. Version-matched upstream NIL documentation is accepted for script preparation separately from missing installed manpages; site behavior remains untested. Retain both evidence sources and refuse restart before installation writes.",
+    "Candidate: coc-cpu partition, coc account and coc-ice QoS, supported by recovered association/partition metadata. Confirm current scheduler admission and account/QoS ceilings for 2 CPUs, 8 GiB and 30 minutes, no GPU GRES and no requeue. Never install packages on the login node.",
     "Lead reviews a fully bound installation command/script and storage admission before course writes or CPU submission. This record is not a runnable allocation request or authorization."
   ],
   "capacity": {
     "ceiling_bytes": 20000000000,
-    "compressed_wheel_bytes": null,
-    "installed_uncompressed_bytes": null,
-    "largest_unpacked_wheel_bytes": null,
-    "installer_and_staging_bytes": null,
+    "evidence": "records/compute/2026-11-07-wheel-admission/observation.json",
+    "compressed_wheel_bytes": 4264939436,
+    "declared_uncompressed_member_bytes": 9272255489,
+    "largest_declared_uncompressed_wheel_bytes": 1144089514,
+    "installed_allocated_bytes": null,
+    "installer_venv_staging_allowance_bytes": 256000000,
+    "filesystem_metadata_slack_allowance_bytes": 1000000000,
     "existing_course_bytes": null,
     "runtime_cache_reserve_bytes": 6000000000,
     "checkout_logs_results_reserve_bytes": 2000000000,
-    "peak_formula": "existing course bytes + compressed wheels + installed bytes + largest unpacked wheel + installer/staging + checkout/log/result reserve; account for filesystem allocation overhead and simultaneous temporary copies, and retain runtime cache reserve after wheel disposal",
-    "admission": "Unknown is unknown. The earlier 12 GB environment split is a proposed allowance, not a measured size. Obtain exact target wheel names/hash/size and inspect wheel uncompressed sizes before installation. Do not download a wheelhouse until compressed-size budget is admitted. Do not install until peak plus overhead fits 20 GB and refreshed user quota. Stop on uncertainty or excess; no shared-cache spill or cleanup of other projects.",
-    "monitoring": "Future reviewed installer must check only course-owned paths before every bounded stage and package batch, use course TMPDIR and no pip cache, and stop before its admitted budget is exhausted. Retain partial course artifacts with owner/next action until reconciled; do not retry implicitly."
+    "installation_phase_budget_bytes": 17937284439,
+    "runtime_phase_budget_bytes": 18528255489,
+    "admission": "Provisional metadata-based plan, not observed installed usage. The 198 selected wheels match existing locked hashes; ZIP footer/index metadata supplies declared expansion sizes. Install while runtime caches remain empty; only enable their 6 GB allowance after verified disposal of the exact owned wheelhouse/staging. Allocated blocks, inode use and fresh quota still require checks; no shared-cache spill or cleanup of other projects.",
+    "monitoring": "The future reviewed installer must use an exclusively created course root, course TMPDIR, no pip cache or bytecode compilation, exact whole-wheel hashes, and bounded stages with allocated-block accounting. Enforce both phase budgets within 20 GB; stop on unexpected files or size. Retain partial course artifacts with owner/next action until reconciled; do not retry implicitly."
   },
   "installation_plan": {
     "inference_lock": "requirements/inference.txt",
     "installer": "Use pip 26.3 already pinned and audited in requirements/dev.txt, extracted from its hash-verified wheel into a course-only temporary installer directory. No ensurepip, system pip mutation, user site, T+ID activation or pip package in the target environment. Obtain wheel URL/hash/size through reviewed package metadata before downloading. Bootstrap extraction/command remains to bind and review after compatibility evidence.",
     "command_templates": [
       "KNOWN_PYTHON -I -B -m venv --without-pip COURSE/venvs/inference",
-      "KNOWN_PYTHON -I -B COURSE/staging/pip/pip/__pip-runner__.py --isolated --disable-pip-version-check --python COURSE/venvs/inference/bin/python download --require-hashes --only-binary=:all: --no-deps --no-cache-dir --index-url https://pypi.org/simple --dest COURSE/staging/wheels -r COURSE/checkouts/pilot/requirements/inference.txt",
+      "KNOWN_PYTHON -I -B COURSE/staging/pip/pip/__pip-runner__.py --isolated --disable-pip-version-check --python COURSE/venvs/inference/bin/python download --require-hashes --only-binary=:all: --no-deps --no-cache-dir --no-index --dest COURSE/staging/wheels -r COURSE/staging/selected-wheels.txt",
       "KNOWN_PYTHON -I -B COURSE/staging/pip/pip/__pip-runner__.py --isolated --disable-pip-version-check --python COURSE/venvs/inference/bin/python install --require-hashes --only-binary=:all: --no-deps --no-compile --no-cache-dir --no-index --find-links COURSE/staging/wheels -r COURSE/checkouts/pilot/requirements/inference.txt",
       "KNOWN_PYTHON -I -B COURSE/staging/pip/pip/__pip-runner__.py --isolated --disable-pip-version-check --python COURSE/venvs/inference/bin/python check",
       "COURSE/venvs/inference/bin/python -I -B -c 'import importlib.metadata,json,platform,sys; print(json.dumps({\"python\":sys.version,\"executable\":sys.executable,\"prefix\":sys.prefix,\"libc\":platform.libc_ver(),\"distributions\":sorted((d.metadata[\"Name\"],d.version) for d in importlib.metadata.distributions())},sort_keys=True))'"
     ],
-    "template_status": "Not executable as written: KNOWN_PYTHON, COURSE, exact wheel inventory, peak allowance, clean environment, CPU partition and package-stage resource monitor must be bound in the next reviewed script. No provisioning claim is made by these templates.",
+    "template_status": "Not executable as written: bind KNOWN_PYTHON and COURSE; generate selected-wheels.txt with exactly one reviewed URL/hash per package rather than resolving alternate platform wheels; bind the installer wheel, clean environment, CPU admission and allocated-block stage limits. Inventory selection and phase allowances are recorded, but no provisioning or installed-size claim is made.",
     "environment": "Construct an explicit minimal job environment after NIL support is established. HOME, XDG_CACHE_HOME, HF_HOME, TMPDIR, TORCHINDUCTOR_CACHE_DIR, TRITON_CACHE_DIR and VLLM_CACHE_ROOT must be course-owned. No PYTHONPATH, PYTHONHOME, LD_PRELOAD, shared caches or inherited credentials. Compare exact normalized distribution names/versions to all 198 lock pins; pip/setuptools extras must not silently appear.",
     "post_install": "Retain interpreter, package set, lock hash, Linux/glibc/SOABI and installed bytes. Package inventory and pip check are not CUDA driver compatibility or successful model loading. Heavy imports and GPU proof remain separately reviewed, resource-bound stages. Hash existing primary checkpoint files and verify independent upstream object identities read-only without loading or downloading; a self-hash alone is insufficient provenance.",
-    "inference_lock_digest_record": "records/compute/inference-environment-plan.json"
+    "inference_lock_digest_record": "records/compute/inference-environment-plan.json",
+    "wheel_inventory": "records/compute/2026-11-07-wheel-admission/selection.json",
+    "wheel_hash_manifest": {
+      "directory": "records/compute/2026-11-07-wheel-admission",
+      "file": "WHEEL_SHA256SUMS"
+    }
   },
-  "next_action": "Lead reviews the corrected helper and recovered owner-transcript evidence; then resolves NIL support, CPU allocation and measured installation peak before binding/reviewing the exact provisioning script under the same T030 session/epoch. Do not repeat authentication for already recovered observations or mark T030 complete before provisioning.",
+  "next_action": "Lead implements and independently reviews the exact course-only CPU installer against the retained inventory and phase budgets under the existing T030 session/epoch. Fresh remote admission checks and manual authentication occur only once that concrete next action is ready. Do not repeat collection of recovered observations or mark T030 complete before provisioning.",
   "retention": {
     "review_by": "2026-11-08",
     "consumer": "T030 provisioning reviewer and T006 manifest owner",

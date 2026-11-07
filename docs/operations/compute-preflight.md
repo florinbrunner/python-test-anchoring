@@ -168,7 +168,7 @@ A documented no-go is an acceptable preflight result and does not authorize a jo
 ## T030 compatibility collection and provisioning boundary
 
 The [partial provisioning plan](../../records/compute/pace-provisioning-plan.json)
-keeps unknown installation sizes and runtime compatibility explicit. Historical
+keeps actual installed sizes and runtime compatibility unresolved. Historical
 T+ID observations already identify the likely system Python and platform; they do
 not establish the current course environment. A new fixed
 [metadata payload](../../scripts/slurm/pace_metadata.py) collects only the missing
@@ -222,11 +222,37 @@ installed Slurm documentation do not establish compute-node CUDA compatibility.
 The helper preserves historical evidence and does not activate generation.
 
 Installation must happen inside a separately reviewed, bounded **CPU-only Slurm
-allocation**, following the existing T+ID installation policy. No CPU partition is
-assumed authorized yet, and no allocation is submitted by this preparation. The
-plan records wheel-only, hash-enforced installation commands and a pip-free target
-environment, but the exact bootstrap and CPU allocation still require evidence.
-The 20 GB ceiling includes compressed wheels, installed/unpacked files, staging,
-existing usage and retained working space. The earlier 12 GB environment allowance
-is unmeasured; it must not be presented as proof that installation fits. Unknown
-peak size, incompatible binaries or unexplained course files stop provisioning.
+allocation**, following the existing T+ID installation policy. Recovered metadata
+supports `coc-cpu` / `coc` / `coc-ice` as a candidate for 2 CPUs, 8 GiB and 30 minutes,
+with no GPU GRES. Current account/QoS ceilings and scheduler admission still need
+checking. No allocation has been submitted.
+
+The lead accepts the [version-matched upstream Slurm manual](https://raw.githubusercontent.com/SchedMD/slurm/slurm-26-05-4-1/doc/man/man1/sbatch.1)
+and [implementation](https://raw.githubusercontent.com/SchedMD/slurm/slurm-26-05-4-1/src/sbatch/sbatch.c)
+for preparing NIL behavior: retain Slurm/SPANK variables, avoid implicit login
+environment retrieval, use absolute paths and construct a minimal installer
+environment explicitly. This does not change the missing-manpage observation or
+prove site behavior. A site requeue override can defeat `--no-requeue`; the exact
+installer must refuse restart counts and existing installation state before writes.
+
+The [wheel admission record](../../records/compute/2026-11-07-wheel-admission/observation.json)
+retains 198 compatible wheels, each with a hash from the existing lock, and the
+bounded ZIP index probe used to calculate declared expansion sizes. The probe
+fetched only footer/index metadata; it did not fetch complete wheels, extract
+members, install packages or verify whole-wheel hashes.
+
+| Storage component or phase | Bytes | Evidence or constraint |
+| --- | ---: | --- |
+| Compressed wheel inventory | 4,264,939,436 | Official release metadata |
+| Declared uncompressed members | 9,272,255,489 | ZIP central directories; not allocated disk usage |
+| Largest expanded wheel temporary allowance | 1,144,089,514 | Torch declared member total |
+| Installation phase budget | 17,937,284,439 | Includes the above, 256 MB installer/venv allowance, 1 GB filesystem slack and 2 GB checkout/log/results; runtime caches stay empty |
+| Runtime phase budget | 18,528,255,489 | Includes 6 GB runtime caches after exact owned wheelhouse/staging disposal |
+
+Both provisional phase budgets fit the unchanged 20 GB ceiling. Keeping the full
+wheelhouse alongside the full runtime cache would exceed it even before overhead.
+The exact installer must enforce phase separation, whole-wheel hashes, allocated
+block accounting and fresh quota checks. Actual installed peak remains unknown;
+unexpected sizes or files stop provisioning. The next lead action is implementation
+and independent review of that bounded installer, including its bootstrap. No
+repeat authentication is needed while this local work proceeds.
