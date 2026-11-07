@@ -33427,6 +33427,62 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794095286,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 101,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "b58d71d68932a0c465938b1da5b26fff0300a664a87e6e263ee7c1f3a337cc3f",
+              "id": "issue:101",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/101"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/101",
+          "version": "272a7425c41dc7d97510caaaaa71d4f90436243ad44e2fc9b6caa2d05ab70842"
+        },
+        "issue": 101,
+        "op": "2388a9d6-4ec7-4eae-bec9-a975131566cc",
+        "session": "ab65adbe-eac6-49bd-ba11-de703b2c1ff5",
+        "task": "_intake",
+        "version": "272a7425c41dc7d97510caaaaa71d4f90436243ad44e2fc9b6caa2d05ab70842"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794096186,
+            "session": "ab65adbe-eac6-49bd-ba11-de703b2c1ff5",
+            "version": "272a7425c41dc7d97510caaaaa71d4f90436243ad44e2fc9b6caa2d05ab70842"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794093594,
+            "disposition": "handled",
+            "issue": 101,
+            "note": "Agent-authored execution prerequisite, not human approval. Independently reviewed catalog PR102 merged at 6c12e49 and synchronized as T033. Next owner/action: lead reviews T032 fixed partial source/suite commit, then dispatches one execution-contract worker to claim T033 and bind only those exact pairs. Default generated-suite grammar and scientific gates remain unchanged; T032 owns scanner paths until its current preparation handoff.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "07cd95375fe687dcf7687deaf6f2431a9b67c27bfa1c15af022fc2ed2c8b2b45",
+                "id": "issue:101",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/101"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/101",
+            "version": "a70fd5f28618bb53a16ce384943b3af01a28eab53bfa32f61b7d63bc9b49dfae"
+          }
+        },
+        "op": "2388a9d6-4ec7-4eae-bec9-a975131566cc",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -33515,8 +33571,13 @@
       }
     },
     "101": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794096186,
+        "session": "ab65adbe-eac6-49bd-ba11-de703b2c1ff5",
+        "version": "272a7425c41dc7d97510caaaaa71d4f90436243ad44e2fc9b6caa2d05ab70842"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794093594,
@@ -36325,6 +36386,40 @@
           }
         },
         "op": "23731041-2325-4c71-ae1c-9aa8c5acc767",
+        "task": "_intake"
+      }
+    },
+    "2388a9d6-4ec7-4eae-bec9-a975131566cc": {
+      "fingerprint": "eb6c83a9b561be0016a0e66b4ff79607f34e5687ed22f31160199fb6edff1ba8",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794096186,
+            "session": "ab65adbe-eac6-49bd-ba11-de703b2c1ff5",
+            "version": "272a7425c41dc7d97510caaaaa71d4f90436243ad44e2fc9b6caa2d05ab70842"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794093594,
+            "disposition": "handled",
+            "issue": 101,
+            "note": "Agent-authored execution prerequisite, not human approval. Independently reviewed catalog PR102 merged at 6c12e49 and synchronized as T033. Next owner/action: lead reviews T032 fixed partial source/suite commit, then dispatches one execution-contract worker to claim T033 and bind only those exact pairs. Default generated-suite grammar and scientific gates remain unchanged; T032 owns scanner paths until its current preparation handoff.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "07cd95375fe687dcf7687deaf6f2431a9b67c27bfa1c15af022fc2ed2c8b2b45",
+                "id": "issue:101",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/101"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/101",
+            "version": "a70fd5f28618bb53a16ce384943b3af01a28eab53bfa32f61b7d63bc9b49dfae"
+          }
+        },
+        "op": "2388a9d6-4ec7-4eae-bec9-a975131566cc",
         "task": "_intake"
       }
     },
