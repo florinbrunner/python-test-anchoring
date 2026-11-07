@@ -25,6 +25,7 @@ from unittest.mock import patch
 from scripts.slurm import pace_install as install
 from scripts.slurm import pace_metadata as remote
 from scripts.slurm import pace_preflight as local
+from scripts.slurm import pace_runtime as runtime
 from scripts.slurm import pace_wheels as wheels
 
 
@@ -746,6 +747,213 @@ class InstallerPrimitiveTests(unittest.TestCase):
                         os.link(outside, first)
                 with self.assertRaises((OSError, ValueError)):
                     self.inventory(site, lock, digest)
+
+
+class InstallerRuntimeTests(unittest.TestCase):
+    def command(self, root, source, **kwargs):
+        return runtime.run_command(
+            [sys.executable, "-I", "-S", "-B", "-c", source],
+            env=kwargs.get("env", {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}),
+            cwd=root,
+            deadline=time.monotonic() + kwargs.get("seconds", 3),
+            max_output_bytes=kwargs.get("limit", 4096),
+        )
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "PACE/Linux waitid(WNOWAIT) required")
+    def test_process_output_is_combined_and_environment_is_explicit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            with patch.dict(os.environ, {"TEAM18_INHERITED_MARKER": "must-not-leak"}):
+                result = self.command(
+                    root,
+                    "import os; os.write(1,b'out'); os.write(2,b'err'); assert 'TEAM18_INHERITED_MARKER' not in os.environ",
+                )
+            self.assertEqual(result.status, "ok")
+            self.assertEqual(result.output, b"outerr")
+            self.assertEqual(result.returncode, 0)
+            self.assertTrue(result.group_cleanup_signalled)
+            self.assertTrue(result.direct_child_reaped)
+            with self.assertRaises(ChildProcessError):
+                os.waitpid(result.pid, os.WNOHANG)
+            failed = self.command(root, "raise SystemExit(7)")
+            self.assertEqual((failed.status, failed.returncode), ("nonzero", 7))
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "PACE/Linux waitid(WNOWAIT) required")
+    def test_process_timeout_and_output_limit_keep_partial_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            result = self.command(
+                root,
+                "import os,time; open('partial','w').write('retained'); os.write(1,b'ready'); time.sleep(30)",
+                seconds=0.3,
+            )
+            self.assertEqual(result.status, "timeout")
+            self.assertEqual(result.output, b"ready")
+            self.assertTrue(result.group_cleanup_signalled)
+            self.assertTrue(result.direct_child_reaped)
+            self.assertEqual((root / "partial").read_text(), "retained")
+            overflow = self.command(root, "import os; os.write(2,b'x'*100000)", limit=17)
+            self.assertEqual(overflow.status, "output_limit")
+            self.assertEqual(overflow.output, b"x" * 17)
+            self.assertTrue(overflow.group_cleanup_signalled)
+            self.assertTrue(overflow.direct_child_reaped)
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "PACE/Linux waitid(WNOWAIT) required")
+    def test_exited_leader_and_term_ignoring_descendant_cannot_hold_pipe_forever(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = "import os,signal,time; child=os.fork(); os._exit(0) if child else None; signal.signal(signal.SIGTERM,signal.SIG_IGN); os.write(1,b'child'); time.sleep(30)"
+            start = time.monotonic()
+            result = self.command(root, source, seconds=0.3)
+            self.assertLess(time.monotonic() - start, 3)
+            self.assertEqual((result.status, result.returncode), ("timeout", 0))
+            self.assertEqual(result.output, b"child")
+            self.assertTrue(result.group_cleanup_signalled)
+            self.assertTrue(result.direct_child_reaped)
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "PACE/Linux waitid(WNOWAIT) required")
+    def test_supervisor_cleans_on_io_error_and_reports_incomplete_reap(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            real_read = os.read
+            reads = 0
+
+            def fail_stream(fd, count):
+                nonlocal reads
+                reads += 1
+                # Popen uses os.read for its internal exec-error pipe first.
+                if reads > 1:
+                    raise OSError("inert secret diagnostic must not be returned")
+                return real_read(fd, count)
+
+            with patch.object(runtime.os, "read", side_effect=fail_stream):
+                result = self.command(root, "import os,time; os.write(1,b'x'); time.sleep(30)")
+            self.assertEqual(result.status, "error")
+            self.assertEqual(result.output, b"")
+            self.assertTrue(result.group_cleanup_signalled)
+            self.assertTrue(result.direct_child_reaped)
+            real_stop = runtime._stop
+
+            def incomplete(process):
+                self.assertEqual(real_stop(process), (True, True))
+                return True, False
+
+            with patch.object(runtime, "_stop", side_effect=incomplete):
+                result = self.command(root, "pass")
+            self.assertEqual(result.status, "cleanup_incomplete")
+            self.assertFalse(result.direct_child_reaped)
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "PACE/Linux waitid(WNOWAIT) required")
+    def test_output_eof_waits_for_real_exit_without_reaping_early(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            result = self.command(
+                root, "import os,time; os.close(1); os.close(2); time.sleep(0.1); raise SystemExit(7)"
+            )
+            self.assertEqual((result.status, result.returncode), ("nonzero", 7))
+            result = self.command(
+                root, "import os,time; os.close(1); os.close(2); time.sleep(30)", seconds=0.1
+            )
+            self.assertEqual(result.status, "timeout")
+            for _ in range(8):
+                result = self.command(root, "pass")
+                self.assertEqual((result.status, result.returncode), ("ok", 0))
+
+    def test_cleanup_reaps_with_finite_grace_even_when_group_signal_fails(self):
+        process = unittest.mock.Mock()
+        process.pid = 123456
+        process.wait.side_effect = subprocess.TimeoutExpired("inert", 2)
+        with patch.object(runtime.os, "killpg", side_effect=PermissionError("inert")):
+            self.assertEqual(runtime._stop(process), (False, False))
+        process.wait.assert_called_once_with(timeout=runtime.KILL_GRACE_SECONDS)
+
+    def test_supervisor_rejects_unsafe_inputs_before_starting(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            with patch.object(runtime.subprocess, "Popen", side_effect=AssertionError("no start")):
+                for kwargs in (
+                    {"env": {"PYTHONPATH": str(root)}},
+                    {"env": {"UNAPPROVED_ENVIRONMENT_KEY": "inert"}},
+                    {"seconds": -1},
+                    {"seconds": float("nan")},
+                    {"limit": 0},
+                ):
+                    with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                        self.command(root, "pass", **kwargs)
+
+    def tree(self, root):
+        (root / "venvs/inference/lib").mkdir(parents=True)
+        (root / "venvs/inference/lib/data").write_bytes(b"a")
+        (root / "venvs/inference/lib64").symlink_to("lib")
+
+    def usage(self, root, **kwargs):
+        return runtime.course_allocation(
+            root,
+            deadline=kwargs.get("deadline", time.monotonic() + 5),
+            max_allocated_bytes=kwargs.get("budget", 20_000_000_000),
+            max_entries=kwargs.get("entries", 100),
+        )
+
+    def test_course_counts_expected_link_itself_and_never_follows_it(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            self.tree(root)
+            snapshot = self.usage(root)
+            self.assertEqual(snapshot.entries, 6)
+            self.assertTrue(snapshot.expected_venv_link)
+            block = snapshot.allocation_unit
+            expected = sum(
+                wheels._entry_bytes(p.lstat(), block)
+                for p in (
+                    root,
+                    root / "venvs",
+                    root / "venvs/inference",
+                    root / "venvs/inference/lib",
+                    root / "venvs/inference/lib/data",
+                    root / "venvs/inference/lib64",
+                )
+            )
+            self.assertEqual(snapshot.bytes, expected)
+            with self.assertRaisesRegex(ValueError, "limit"):
+                self.usage(root, budget=snapshot.bytes - 1)
+            with self.assertRaisesRegex(ValueError, "limit"):
+                self.usage(root, entries=5)
+            with self.assertRaisesRegex(ValueError, "expired"):
+                self.usage(root, deadline=time.monotonic() - 1)
+
+    def test_course_refuses_other_links_special_files_hardlinks_and_writable_content(self):
+        for fault in (
+            "extra_link",
+            "wrong_target",
+            "missing_lib",
+            "lib_is_link",
+            "hardlink",
+            "fifo",
+            "writable",
+            "unsafe_root",
+        ):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                self.tree(root)
+                if fault == "extra_link":
+                    (root / "other").symlink_to("venvs/inference/lib")
+                elif fault == "wrong_target":
+                    (root / "venvs/inference/lib64").unlink()
+                    (root / "venvs/inference/lib64").symlink_to("../inference/lib")
+                elif fault in ("missing_lib", "lib_is_link"):
+                    shutil.rmtree(root / "venvs/inference/lib")
+                    if fault == "lib_is_link":
+                        (root / "venvs/inference/lib").symlink_to("../../")
+                elif fault == "hardlink":
+                    os.link(root / "venvs/inference/lib/data", root / "copy")
+                elif fault == "fifo":
+                    os.mkfifo(root / "fifo")
+                elif fault == "writable":
+                    (root / "venvs/inference/lib/data").chmod(0o666)
+                else:
+                    root.chmod(0o777)
+                with self.assertRaises((ValueError, OSError)):
+                    self.usage(root)
 
 
 if __name__ == "__main__":

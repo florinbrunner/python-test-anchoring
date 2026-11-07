@@ -61,7 +61,9 @@ modification, download or new license acceptance occurred in this follow-up.
 secondary preparation path. [T025](curation-validation.md) completed all 109
 reference cases and the designated-defect witness in verified isolation. Those
 engineering prerequisites are complete; **the two actual human data reviews are
-still pending**. Neither agent review nor this inventory supplies them.
+not yet both complete**. Florin's [recorded human review](https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6711550421)
+supplies the first review; Aarnav has the second review action. Neither agent
+review nor this inventory supplies that remaining human judgment.
 
 The proposed root remains
 `/storage/ice1/6/2/fbrunner3/python-test-anchoring`, with course-owned environment,
@@ -285,6 +287,24 @@ It does not start the target interpreter or process `.pth` files. Metadata hashe
 and `Requires-Dist` fields are retained for later dependency review; a matching
 inventory is not dependency, ABI or model-runtime proof. These are callable
 components without a provisioning CLI, tested with inert synthetic files.
+
+The [runtime component](../../scripts/slurm/pace_runtime.py) supervises one reviewed
+installer command on Linux with an explicit environment, combined output limit,
+deadline and owned process-group cleanup. It waits for exit without reaping the
+direct child before signalling its group; an output stream closing early cannot
+cause a normal command to be killed as if it had finished. Platforms without this
+non-reaping wait operation are refused before spawning. The helper neither retries
+commands nor deletes their partial files. Its result distinguishes group signalling
+from direct-child reaping and does not prove that every descendant has exited;
+this is not isolation for hostile code. The caller must bind the reviewed command,
+course-owned paths and fresh admission before use.
+
+Its course-tree snapshot counts each entry's allocated blocks or rounded logical
+size, whichever is larger. It permits only `venvs/inference/lib64 -> lib`, charges
+the link itself without following it, and requires a real owned sibling directory.
+Other links, hardlinked files, mounts, unsafe permissions and special files are
+refused. A snapshot does not reserve user quota or establish the installation peak;
+blocking filesystem operations still need outer process supervision.
 
 Installation admission must use the fully verified staged wheels to account for
 each member, implicit directory and pip-generated metadata before starting pip.

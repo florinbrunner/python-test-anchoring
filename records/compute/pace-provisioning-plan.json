@@ -2,7 +2,7 @@
   "version": 1,
   "task": "T030",
   "owner": "Florin lead; Christopher accountable for inference",
-  "status": "Partial preparation; recovered login metadata and staging/bootstrap/inventory primitives; integrated installer, fresh admission and provisioning pending",
+  "status": "Partial preparation; recovered login metadata and tested staging/bootstrap/inventory/supervision/accounting components; integrated installer, fresh admission and provisioning pending",
   "recorded_date": "2026-11-07",
   "launch_authorized": false,
   "provisioning_authorized": false,
@@ -94,9 +94,11 @@
     },
     "bootstrap_evidence": "records/compute/2026-11-07-installer-bootstrap/observation.json",
     "wheel_staging": "scripts/slurm/pace_wheels.py provides separately reviewed primitives for the bound inventory, exclusive byte/hash-limited staging and safe ZIP metadata checks. Caller must bind fresh task/allocation/path/quota authority and hard process supervision; these primitives have no remote CLI and grant no provisioning authority.",
-    "metadata_inventory": "scripts/slurm/pace_install.py reads bounded explicit dist-info/METADATA files with no target-interpreter startup, .pth processing or installed imports. It requires exact normalized correspondence to all 198 lock pins, preserves metadata hashes and Requires-Dist data, and refuses missing/duplicate/extra distribution identities. This establishes package inventory only when used on actual installed files; dependency, ABI and runtime checks remain separate."
+    "metadata_inventory": "scripts/slurm/pace_install.py reads bounded explicit dist-info/METADATA files with no target-interpreter startup, .pth processing or installed imports. It requires exact normalized correspondence to all 198 lock pins, preserves metadata hashes and Requires-Dist data, and refuses missing/duplicate/extra distribution identities. This establishes package inventory only when used on actual installed files; dependency, ABI and runtime checks remain separate.",
+    "process_supervision": "scripts/slurm/pace_runtime.py supervises one reviewed Linux command with an explicit restricted environment, combined output limit and deadline. A non-reaping wait retains the direct child identity until owned group signalling, then bounded reaping; unsupported platforms are refused before spawn. Group-signalling and direct-child-reaping results remain separate and do not prove every descendant exited or provide hostile-code isolation. No retry or partial-file deletion. The controller binds reviewed argv, course-owned environment paths and current admission.",
+    "course_accounting": "scripts/slurm/pace_runtime.py provides a bounded-entry course-tree snapshot using per-entry maximum allocated blocks and rounded logical size. Only the exact venvs/inference/lib64 -> lib link is allowed without following it, with its own allocation charged and a real owned sibling lib required. Other symlinks, hardlinked files, mounts, unsafe modes and special files are refused. This snapshot is neither a peak reservation nor an aggregate user quota; blocking filesystem I/O requires outer process supervision."
   },
-  "next_action": "Lead connects the reviewed staging, bootstrap extraction and inert inventory to a fully bound CPU-only installer: fresh path/user-quota/filesystem and scheduler/job admission, staged-wheel installation-peak calculation, expected venv-link accounting, hard process supervision, one-process installation and retained actual package/ABI/allocation evidence. No remote effect or repeated authentication until the concrete script is ready. Preserve T030 session/epoch and incomplete status.",
+  "next_action": "Lead integrates the tested components into one CPU-only installer controller: fresh path/user-quota/filesystem and actual scheduler/job admission; verified staged-member destination and generated-file peak bounds; explicit clean environment; one pip invocation into an empty venv; immutable receipts and actual package/ABI/allocation evidence. No remote effect or repeated authentication until this concrete path is independently reviewed. Preserve T030 session/epoch and incomplete status.",
   "retention": {
     "review_by": "2026-11-08",
     "consumer": "T030 provisioning reviewer and T006 manifest owner",
