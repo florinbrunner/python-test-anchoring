@@ -855,5 +855,45 @@
     "gate": null,
     "milestone": "M1",
     "issue": 89
+  },
+  {
+    "id": "T031",
+    "title": "Report bounded witness diagnostics and retain supplementary Mbpp/4 evidence",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T025"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/execution/**",
+      "tests/execution/**",
+      "scripts/curation/**",
+      "tests/curation/**",
+      "scripts/sandbox/**",
+      "config/sandbox/reusable-image.json",
+      "config/sandbox/implementation-registry.json",
+      "config/sandbox/curation-mbpp4-*.py.txt",
+      "records/curation/validation-mbpp4/supplement-01/**",
+      "docs/operations/curation-validation.md",
+      "docs/operations/sandbox.md",
+      "scripts/quality.py",
+      "tests/test_repository_policy.py"
+    ],
+    "resources": [
+      "execution-contract",
+      "curation-validation"
+    ],
+    "acceptance": [
+      "Capture bounded structured expected value, actual return value and failed check from the same isolated curation witness call; preserve strict report parsing and existing scoring semantics, and do not rerun the function merely to obtain diagnostics",
+      "Preserve the exact PR65 candidate/material identity, original attempt-01 and all 109 case records unchanged; retain new raw and partial receipts, source/image/command identities and observed-versus-derived distinctions in the separate supplement-01 directory",
+      "Independently review and pin the revised reporter, image and exact command before one supplementary reference and designated-bug witness validation inside the existing verified isolation; enforce network, credential, mount, time, memory, process, output and cleanup boundaries with no host fallback or automatic retry",
+      "Keep this a curation reporting correction, not generated-suite repair, favorable-result selection, a model or held-out result, additional generation feedback or human approval; no need to repeat all 109 cases solely for this omission; T001 keeps Aarnav and the two distinct human review requirement",
+      "Use meaningful inert refusal/diagnostic regression checks plus make check and make audit; restrict reusable-image.json and registry edits to binding the reviewed reporter/image and unchanged candidate for this supplementary validation; any source-digest policy change must recognize only verified exact public/source identities with regression coverage, never blanket-baseline findings or weaken credential scanning",
+      "Florin-authorized existing reporting chat owns implementation under a fresh atomic claim and isolated worktree; lead owns independent review/integration; no concurrent duplicate implementation, GPU/model work, changed research configuration, shared infrastructure change, coursework submission or new correspondence"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 93
   }
 ]
