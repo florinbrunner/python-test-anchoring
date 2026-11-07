@@ -688,5 +688,32 @@
     "gate": null,
     "milestone": "M1",
     "issue": 71
+  },
+  {
+    "id": "T026",
+    "title": "Make registry tests support reviewed candidate additions",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T002"
+    ],
+    "allowed_paths": [
+      "tests/execution/test_request_backend.py",
+      "tests/execution/test_restricted_report.py"
+    ],
+    "resources": [
+      "registry-tests"
+    ],
+    "acceptance": [
+      "Remove assumptions that the live registry contains exactly two entries while preserving checks for the original toy bytes and public interfaces",
+      "Preserve finite explicit registry validation, unknown-entry rejection and strict duplicate, schema and size parsing checks",
+      "Add a meaningful inert regression for an explicit additional registry entry; registration does not grant execution approval and stored candidate Python never executes",
+      "Keep engineering authorization independently pinned to the original byte pairs; no runtime, registry data, gate, approval or research changes",
+      "Change only the two assigned test files without widening active T025 scope or ADMIN permissions; make check and make audit pass and obtain independent review before integration"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 74
   }
 ]

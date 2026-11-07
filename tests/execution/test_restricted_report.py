@@ -27,7 +27,6 @@ from src.test_anchoring.execution.restricted_runtime import (
 )
 
 PUBLIC_FUNCTIONS = ("is_nonnegative",)
-IMPLEMENTATION_HASHES = frozenset(entry.implementation_sha256 for entry in load_registry())
 
 CONFIG = Path(__file__).resolve().parents[2] / "config/sandbox"
 
@@ -87,13 +86,17 @@ def wire(request, report):
 
 class RestrictedReportTests(unittest.TestCase):
     def test_known_registry_and_separate_restricted_fixture_preserve_old_bytes(self):
-        self.assertEqual(
-            IMPLEMENTATION_HASHES,
-            {
-                hashlib.sha256((CONFIG / f"toy_{variant}.py.txt").read_bytes()).hexdigest()
-                for variant in ("reference", "bug")
-            },
-        )
+        entries = {entry.implementation_sha256: entry for entry in load_registry()}
+        for variant, identity in {
+            "reference": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
+            "bug": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
+        }.items():
+            with self.subTest(variant=variant):
+                self.assertEqual(
+                    hashlib.sha256((CONFIG / f"toy_{variant}.py.txt").read_bytes()).hexdigest(), identity
+                )
+                self.assertIn(identity, entries)
+                self.assertEqual(entries[identity].public_functions, PUBLIC_FUNCTIONS)
         self.assertEqual(
             hashlib.sha256((CONFIG / "toy_suite.py.txt").read_bytes()).hexdigest(),
             "2ec7759b34680dfd1fc07a46c4a2c2cf31e7553060075588bd42f545f2a14f96",
