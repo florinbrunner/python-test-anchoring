@@ -12749,6 +12749,60 @@
         "op": "6e5da817-0883-43cc-95b4-5c166a2a00cd",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794026349,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 6,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "c6c65d8c596bc1287f889a5f05affda02794d74612e51a36774323dfaf1db5fc",
+              "id": "issue:6",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/6"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/6",
+          "version": "cfe50c12beb6da2b35d7e1ac3e1724436281dd1ba66c294f9e61875c66ad2114"
+        },
+        "issue": 6,
+        "note": "Reconciled lead-authored managed Issue view after PR 64 at a75d641 and authoritative catalog sync: only implementation-registry.json added to T006 paths. No new human comment or approval. Christopher/T006 owns later reviewed pilot registry entries and existing human/preflight/run gates remain required; Florin/T002 completes the executor first.",
+        "op": "45b25e2c-368e-49c9-86c0-703258db4aa5",
+        "session": "90a13e6a-0c57-4024-b378-7eebd12fe433",
+        "task": "_intake",
+        "version": "cfe50c12beb6da2b35d7e1ac3e1724436281dd1ba66c294f9e61875c66ad2114"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794026349,
+            "disposition": "handled",
+            "issue": 6,
+            "note": "Reconciled lead-authored managed Issue view after PR 64 at a75d641 and authoritative catalog sync: only implementation-registry.json added to T006 paths. No new human comment or approval. Christopher/T006 owns later reviewed pilot registry entries and existing human/preflight/run gates remain required; Florin/T002 completes the executor first.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "c6c65d8c596bc1287f889a5f05affda02794d74612e51a36774323dfaf1db5fc",
+                "id": "issue:6",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/6"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/6",
+            "version": "cfe50c12beb6da2b35d7e1ac3e1724436281dd1ba66c294f9e61875c66ad2114"
+          }
+        },
+        "op": "45b25e2c-368e-49c9-86c0-703258db4aa5",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -13501,28 +13555,23 @@
     },
     "6": {
       "epoch": 1,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794027222,
-        "session": "90a13e6a-0c57-4024-b378-7eebd12fe433",
-        "version": "cfe50c12beb6da2b35d7e1ac3e1724436281dd1ba66c294f9e61875c66ad2114"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794003869,
-        "disposition": "baseline",
+        "at": 1794026349,
+        "disposition": "handled",
         "issue": 6,
-        "note": "Existing setup issue; future comments remain pending",
+        "note": "Reconciled lead-authored managed Issue view after PR 64 at a75d641 and authoritative catalog sync: only implementation-registry.json added to T006 paths. No new human comment or approval. Christopher/T006 owns later reviewed pilot registry entries and existing human/preflight/run gates remain required; Florin/T002 completes the executor first.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "ef8119a0dfd7417e87575cf1bcefceae5c71b3232c7f05ef5481d2075e28fe11",
+            "hash": "c6c65d8c596bc1287f889a5f05affda02794d74612e51a36774323dfaf1db5fc",
             "id": "issue:6",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/6"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/6",
-        "version": "6b61d91fdfccd28c4bdea8dbd848fd913ce3b32c039598cd8b250e4e3437aa90"
+        "version": "cfe50c12beb6da2b35d7e1ac3e1724436281dd1ba66c294f9e61875c66ad2114"
       }
     },
     "7": {
@@ -14849,6 +14898,35 @@
           }
         },
         "op": "4403e817-2737-4f21-8f00-1bae791d8ed4",
+        "task": "_intake"
+      }
+    },
+    "45b25e2c-368e-49c9-86c0-703258db4aa5": {
+      "fingerprint": "e13066e00413ef2b0f31abfba225290f22bc9026887407a1236b39f06109ed1a",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794026349,
+            "disposition": "handled",
+            "issue": 6,
+            "note": "Reconciled lead-authored managed Issue view after PR 64 at a75d641 and authoritative catalog sync: only implementation-registry.json added to T006 paths. No new human comment or approval. Christopher/T006 owns later reviewed pilot registry entries and existing human/preflight/run gates remain required; Florin/T002 completes the executor first.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "c6c65d8c596bc1287f889a5f05affda02794d74612e51a36774323dfaf1db5fc",
+                "id": "issue:6",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/6"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/6",
+            "version": "cfe50c12beb6da2b35d7e1ac3e1724436281dd1ba66c294f9e61875c66ad2114"
+          }
+        },
+        "op": "45b25e2c-368e-49c9-86c0-703258db4aa5",
         "task": "_intake"
       }
     },
