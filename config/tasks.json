@@ -895,5 +895,42 @@
     "gate": null,
     "milestone": "M1",
     "issue": 93
+  },
+  {
+    "id": "T032",
+    "title": "Validate four development references in verified isolation",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T002",
+      "T025",
+      "T031"
+    ],
+    "allowed_paths": [
+      "scripts/curation/**",
+      "tests/curation/**",
+      "config/sandbox/implementation-registry.json",
+      "config/sandbox/reusable-image.json",
+      "config/sandbox/curation-development-*.py.txt",
+      "records/curation/development-reference-validation/**",
+      "docs/operations/curation-validation.md",
+      "scripts/quality.py",
+      "tests/test_repository_policy.py"
+    ],
+    "resources": [
+      "curation-validation"
+    ],
+    "acceptance": [
+      "Pin the four inactive reference-stage packets and unchanged upstream records for Mbpp/555, Mbpp/77, Mbpp/100 and Mbpp/567 at PR98 commit da6188a610b828f838720f867c83dc12f20ad540; retain every one of the 438 original cases in source order, including duplicates, and report 434 proposed-domain versus four upstream-only Boolean cases separately",
+      "Prepare independently reviewed fixed oracles, strict return-type and non-mutation checks; bind finite original-input work bounds and separate added boundary/large-digit controls from the original denominator; no designated defects, candidate replacement or model-outcome selection",
+      "Reuse the verified restricted curation runner, profile, isolation probe, reports and cleanup; register only the four exact reference sources, review exact build/image/command/schedule before execution, and use serial isolated requests of at most 10 cases with no host fallback or automatic retry",
+      "Retain immutable raw and partial evidence, exact source/plan/image/command identities, all outcomes and cleanup in records/curation/development-reference-validation; record a precise blocker if admission cannot be satisfied, never report unexecuted checks as passed",
+      "Do not edit T011 candidate packets, order, exposure decisions or human approvals; Aarnav retains data/domain work and two distinct human specification/reference reviews before defect preparation; evidence is curation engineering, not human approval, a model pilot, held-out result or research/run freeze",
+      "Run meaningful inert regressions, make check and make audit; any source-digest scanner support must recompute exact reviewed public/source identities with adversarial checks, never blanket-exempt findings or weaken secret scanning; no GPU/model downloads, shared infrastructure changes, coursework submission or new scientific authority"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 99
   }
 ]
