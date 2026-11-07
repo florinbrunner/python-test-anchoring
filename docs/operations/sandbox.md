@@ -1,11 +1,12 @@
 # Execution boundary and current no-go
 
-T002 is **incomplete**. The reusable source now supports exact-byte requests
+T002 acceptance is recorded by exact-head lead review and merge. The reusable
+source supports exact-byte requests
 through a finite implementation registry and fixed reviewed activation records.
 `execute()` delegates to that gated backend; absent or invalid activation returns
 `infrastructure_error` with reason `execution_not_authorized_or_verified`.
-No current pilot/evaluation activation or compatible registry-bound rebuilt image
-exists. The earlier isolated fixed probes and engineering corpus below remain
+Pilot/evaluation activation remains absent. A compatible registry-bound image
+and the bounded two-request engineering API proof are recorded below. The earlier isolated fixed probes and engineering corpus below remain
 valid evidence for their recorded inputs, not research results. No model-generated
 suite has run on this Mac or in CI. Neither caller booleans nor environment flags
 bypass activation, and collection has no host fallback.
@@ -882,11 +883,11 @@ this adapter does not claim or consume queue requests. Repeated identical byte p
 return all matching authorized request IDs so the coordinator can bind its own
 scheduled attempt without relabeling a generation.
 
-No activation files were created and no image was rebuilt or launched for this
-source change. Missing, changed or unknown records and source/registry mismatches
+At the source-only checkpoint `e5ed881714f3f319ae4fc8db52706a0d80f6c830`,
+no activation files were created and no image was rebuilt or launched. Missing, changed or unknown records and source/registry mismatches
 fail before Docker; actual image identity is then checked against the pinned local
-image before container creation. The modified image inputs require a new reviewed
-build and bounded isolated API proof. Historical manifests/receipts retain their
+image before container creation. The registry-bound build and isolated API proof below subsequently verified
+those modified image inputs with fixed engineering requests. Historical manifests/receipts retain their
 original executable forms at named accepted Git revisions; archived input-digest
 notation preserves their values and every raw output/canonical outcome.
 
@@ -901,9 +902,9 @@ are unchanged.
 
 The minimal `python3 -m src.test_anchoring.execution.request_backend --engineering-proof`
 driver accepts no input/image/path arguments. After a separately reviewed image
-build, it will read only `config/sandbox/reusable-image.json`, exclusively create
-an absent engineering directory, retain every exact gate JSON byte sequence and
-hash in its result, then write authorization last. It calls `run_request` once for
+build, it reads only `config/sandbox/reusable-image.json`, exclusively creates
+an absent engineering directory, retains every exact gate JSON byte sequence and
+hash in its result, then writes authorization last. It calls `run_request` once for
 the known reference and once for the known defect, requiring respectively 3/3/0
 and 3/2/1 collected/passed/failed counts, boundary/cleanup evidence and four distinct
 probe/request container IDs. It stops at the first unexpected outcome. Cleanup
@@ -913,9 +914,43 @@ preserved and prevent proof success. Raw records and partial run receipts remain
 in the returned evidence even on failure. This is an authored engineering proof,
 not fabricated pilot approval or model generation.
 
-No engineering directory, authorization, image build or live API proof was created
-for this source-only checkpoint. The exact build and fixed command still require
-source/command review and explicit lead authorization before use.
+Fresh reviewer `3c115f45-e4a8-4e66-848f-b5ab3efc1218` accepted the exact source
+and build/proof command before the separately authorized run. The source checkpoint
+is `7f5fc507c78b0692f0abc3685daa6e40074af102`. A first
+[pre-build metadata attempt](../../config/sandbox/reusable-build-01.json) stopped
+before invoking any build: full inspection of eight containers exceeded the unchanged
+64 KiB observation cap. The reviewed correction requested only name, ID, image,
+running/start time, mounts, ports and restart policy, yielding 3,379 bytes. No
+credentials or environment content was retained, and the observer cap was preserved.
+
+The [corrected build receipt](../../config/sandbox/reusable-build-02.json) records
+the first actual image build in this continuation. The exact approved base resolved;
+requirements, hash-locked pip installation and probe layers were cached. No package
+download appears in its raw output. Build-stage networking used the previously
+approved default mode; every runtime container still used no network. The minimal
+13-source image contains only the registry, runtime transitive sources, probe and
+dependencies. Image
+`sha256:a8dfbaadaba05a61604ff065cacff21516e65faf32078529c2c9eebb2577ae49`
+is arm64 and 165,666,289 bytes. The [current executable manifest](../../config/sandbox/reusable-image.json)
+pins its source, host, profile and registry-bearing source identities.
+
+The single [reusable API proof](../../config/sandbox/reusable-api-attempt-01.json)
+exited 0: the reference collected 3 cases and passed all 3; the defect collected 3,
+passed 2 and failed the zero case. Both calls retain full authorization, actual
+input receipt, raw pytest report, exact ordered case/phase accounting and trusted
+outer completion. Four distinct probe/request container IDs were confirmed removed,
+and a subsequent course-label inventory was empty. All temporary engineering gate
+records, including authorization, were removed. Their exact raw JSON remains in
+the proof receipt, along with its hashes and the original CLI digest. Explicitly documented
+reversible metadata notation qualifies archival digests and appends external
+observation facts; raw gate/output strings and canonical outcomes remain unchanged. All eight T+ID container
+identities, start times and selected configurations matched before and after the
+build and proof. No shared settings or services changed.
+
+This establishes the fixed engineering integration through real `run_request`
+and the same record gate. The lazy `execute` extraction is separately host-tested.
+It does not supply research approval, extend the finite implementation registry or
+activate pilot/evaluation records. No research-generated source was executed.
 
 The earlier OOM is a supported unresolved-infrastructure disposition. Its receipt
 precedes trusted AST admission and pytest setup; daemon OOM proves resource
@@ -942,18 +977,15 @@ environment for the reference and each defect/mutant. Bound outer log capture an
 disable persistent daemon log growth. Kill and verify removal of every descendant
 before marking cleanup complete; startup/daemon failures stay infrastructure errors.
 
-The next step is independent source review, a rebuilt registry-pinned image and
-a bounded isolated proof of the reusable request path. The source capability above
-has no current activation records or compatible rebuilt image; it is not yet a
-completed T002 engineering integration. A finite reviewed implementation-SHA/public-
-interface registry must be pinned into both host and image verification; unknown
-entries fail closed. Actual dataset registration and activation remain gated by
-the existing approvals. The current registry is only for reviewed engineering fixtures; dataset
-implementation eligibility and two-human scientific validation remain separate. The recorded malformed, skipped/forgery and over-limit corpus inputs now have
-actual whole-suite rejection evidence; this does not imply every adversarial form
-has been exhaustively exercised. The transport components alone do not establish container receipt or source
-execution safety. No host fallback is permitted, including collection. T002 acceptance
-and T006 remain blocked.
+The registry-pinned image and fixed reusable API proof above close that bounded
+engineering integration gap. The lead records full T002 acceptance through
+exact-head review, CI and merge; the remote task ledger records completion. Actual dataset registration,
+implementation eligibility, required two-human validation, protocol/prompt freezes
+and fixed pilot/evaluation authorization remain separate research gates. Unknown
+implementations and missing/mismatched run records continue to fail closed.
+The recorded malformed, skipped/forgery and over-limit corpus inputs have actual
+whole-suite rejection evidence; this does not imply every adversarial form was
+exhaustively exercised. No host fallback is permitted, including collection.
 
 ## Evidence and attribution
 

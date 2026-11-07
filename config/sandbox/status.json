@@ -1,9 +1,9 @@
 {
   "version": 1,
   "execution_enabled": false,
-  "verified_backend": null,
+  "verified_backend": "Registry-gated Docker with fixed engineering API proof; exact-head acceptance is recorded in the task ledger",
   "observed_on": "2026-11-06",
-  "evidence_type": "Fixed trusted probes, toy pytest/scorer replay and reviewed fixed adversarial containment fixtures; arbitrary suite execution remains disabled",
+  "evidence_type": "Fixed isolated boundary/corpus fixtures and registry-gated reusable API engineering proof; no model-generated source or pilot/evaluation activation",
   "observations": {
     "docker_context": "desktop-linux",
     "docker_server": "29.9.2",
@@ -19,8 +19,7 @@
     "kernel": "7.0.14-linuxkit"
   },
   "blockers": [
-    "No independently accepted arbitrary-suite execution boundary",
-    "Approved permitted-suite grammar and eligible-implementation report integrity are not implemented or validated",
+    "Research implementation eligibility, two-human validation and fixed run authorization remain separate",
     "T009/T013 prompt and protocol freezes must incorporate the approved restriction before affected runs"
   ],
   "maintenance": {
@@ -58,5 +57,7 @@
     "config/sandbox/boundary-attempt-01.json"
   ],
   "fixed_adversarial_image": "config/sandbox/boundary-image.json",
-  "permitted_suite_decision": "config/sandbox/permitted-suite-decision.json"
+  "permitted_suite_decision": "config/sandbox/permitted-suite-decision.json",
+  "reusable_engineering_image": "config/sandbox/reusable-image.json",
+  "reusable_engineering_receipt": "config/sandbox/reusable-api-attempt-01.json"
 }

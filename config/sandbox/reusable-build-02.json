@@ -1,0 +1,494 @@
+{
+  "evidence_type": "fixed engineering reusable-image build; no research activation",
+  "started_at": "2026-11-07T05:10:55.774214+00:00",
+  "reviewer_session": "3c115f45-e4a8-4e66-848f-b5ab3efc1218",
+  "source_commit": "git:7f5fc507c78b0692f0abc3685daa6e40074af102",
+  "complete": true,
+  "base_image": "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+  "prior_attempt": "config/sandbox/reusable-build-01.json",
+  "correction": "Only selected noncredential preservation fields replace the oversized full metadata query; same observer cap and image recipe",
+  "build_network": "default only for the unchanged approved hash-locked dependencies; runtime network remains none",
+  "tid_before": [
+    {
+      "name": "/tid-test-pg",
+      "id": "docker-container:670dd8677ea571151cdb7383d7cf1e3a89356814b3b1ff09e9e95f329644f681",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.212736083Z",
+      "mounts": [
+        {
+          "Destination": "/var/lib/postgresql/data",
+          "Driver": "local",
+          "Mode": "",
+          "Name": "docker-volume:645f942ae00fb40e0307026913d20031413a8253f022945c7bec9a81534ad2c2",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/645f942ae00fb40e0307026913d20031413a8253f022945c7bec9a81534ad2c2/_data",
+          "Type": "volume"
+        }
+      ],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55432"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55433",
+      "id": "docker-container:2955f3b09257e9f9e11fa8087cdc06c378bd80c7351fe4463646aa5889cec925",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.215550958Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55433"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55434",
+      "id": "docker-container:4b39504fca9b95ead6e521b807a8952dff55858297141bfc55c2653df37924f6",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.211713333Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55434"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55435",
+      "id": "docker-container:bae89428ba41d81a88b9e5808f7ca9bb87fc43904978aa61cf510b8a4a562031",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.209333792Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55435"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55436",
+      "id": "docker-container:4be4f8fcae33c07f6c12a779abacbd9f6f0008e24cb63177eb9cee80bea8a368",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.210994708Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55436"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55437",
+      "id": "docker-container:6c474596d94a52480d975dceced27579764166fbc71242e528fae91369318a3a",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T03:36:55.501968925Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55437"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55438",
+      "id": "docker-container:c86b94869910a988ac4fbaed2b5e66537b2df7ad26223ef3c04ecbcd959bad4a",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.205089625Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55438"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55439",
+      "id": "docker-container:65dbe44de448d283b3c8653432258499a2e02529ffa9f67002eac672f0a20845",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.204731Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55439"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    }
+  ],
+  "capacity": {
+    "daemon": {
+      "memory_bytes": 12525776896,
+      "cpus": 14
+    },
+    "running_stats": [
+      {
+        "BlockIO": "5.2MB / 8.19kB",
+        "CPUPerc": "0.01%",
+        "Container": "docker-container:65dbe44de448d283b3c8653432258499a2e02529ffa9f67002eac672f0a20845",
+        "ID": "docker-container-prefix:65dbe44de448",
+        "MemPerc": "0.63%",
+        "MemUsage": "75.21MiB / 11.67GiB",
+        "Name": "tid-test-pg-55439",
+        "NetIO": "312kB / 356kB",
+        "PIDs": "6"
+      },
+      {
+        "BlockIO": "20.4MB / 8.19kB",
+        "CPUPerc": "0.00%",
+        "Container": "docker-container:c86b94869910a988ac4fbaed2b5e66537b2df7ad26223ef3c04ecbcd959bad4a",
+        "ID": "docker-container-prefix:c86b94869910",
+        "MemPerc": "0.74%",
+        "MemUsage": "88.9MiB / 11.67GiB",
+        "Name": "tid-test-pg-55438",
+        "NetIO": "307kB / 353kB",
+        "PIDs": "6"
+      },
+      {
+        "BlockIO": "0B / 8.19kB",
+        "CPUPerc": "0.00%",
+        "Container": "docker-container:6c474596d94a52480d975dceced27579764166fbc71242e528fae91369318a3a",
+        "ID": "docker-container-prefix:6c474596d94a",
+        "MemPerc": "4.92%",
+        "MemUsage": "588MiB / 11.67GiB",
+        "Name": "tid-test-pg-55437",
+        "NetIO": "354MB / 5.76GB",
+        "PIDs": "6"
+      },
+      {
+        "BlockIO": "18.7MB / 8.19kB",
+        "CPUPerc": "0.00%",
+        "Container": "docker-container:4be4f8fcae33c07f6c12a779abacbd9f6f0008e24cb63177eb9cee80bea8a368",
+        "ID": "docker-container-prefix:4be4f8fcae33",
+        "MemPerc": "5.68%",
+        "MemUsage": "678.3MiB / 11.67GiB",
+        "Name": "tid-test-pg-55436",
+        "NetIO": "606MB / 8.86GB",
+        "PIDs": "6"
+      },
+      {
+        "BlockIO": "6.43MB / 8.19kB",
+        "CPUPerc": "0.00%",
+        "Container": "docker-container:bae89428ba41d81a88b9e5808f7ca9bb87fc43904978aa61cf510b8a4a562031",
+        "ID": "docker-container-prefix:bae89428ba41",
+        "MemPerc": "3.42%",
+        "MemUsage": "408.9MiB / 11.67GiB",
+        "Name": "tid-test-pg-55435",
+        "NetIO": "546MB / 8.96GB",
+        "PIDs": "6"
+      },
+      {
+        "BlockIO": "7.17MB / 8.19kB",
+        "CPUPerc": "0.00%",
+        "Container": "docker-container:4b39504fca9b95ead6e521b807a8952dff55858297141bfc55c2653df37924f6",
+        "ID": "docker-container-prefix:4b39504fca9b",
+        "MemPerc": "2.71%",
+        "MemUsage": "324.2MiB / 11.67GiB",
+        "Name": "tid-test-pg-55434",
+        "NetIO": "144MB / 3.48GB",
+        "PIDs": "6"
+      },
+      {
+        "BlockIO": "2.61MB / 8.19kB",
+        "CPUPerc": "0.00%",
+        "Container": "docker-container:2955f3b09257e9f9e11fa8087cdc06c378bd80c7351fe4463646aa5889cec925",
+        "ID": "docker-container-prefix:2955f3b09257",
+        "MemPerc": "3.51%",
+        "MemUsage": "419.7MiB / 11.67GiB",
+        "Name": "tid-test-pg-55433",
+        "NetIO": "189MB / 2.29GB",
+        "PIDs": "6"
+      },
+      {
+        "BlockIO": "287MB / 2.26GB",
+        "CPUPerc": "0.01%",
+        "Container": "docker-container:670dd8677ea571151cdb7383d7cf1e3a89356814b3b1ff09e9e95f329644f681",
+        "ID": "docker-container-prefix:670dd8677ea5",
+        "MemPerc": "2.75%",
+        "MemUsage": "328.7MiB / 11.67GiB",
+        "Name": "tid-test-pg",
+        "NetIO": "71MB / 46.8MB",
+        "PIDs": "6"
+      }
+    ]
+  },
+  "capacity_note": "Eight running T+ID containers use approximately 2.85 GiB of 11.67 GiB daemon memory with low CPU; 14 daemon CPUs and 20 GiB free host disk. One minimal cached build and serial 256 MiB runs fit this observed capacity.",
+  "build_command": [
+    "/usr/local/bin/docker",
+    "--config",
+    "$TEMP_BUILD_DIR/client",
+    "--host",
+    "unix:///Users/florinbrunner/.docker/run/docker.sock",
+    "buildx",
+    "build",
+    "--builder",
+    "default",
+    "--load",
+    "--pull=false",
+    "--network=default",
+    "--progress=plain",
+    "--iidfile",
+    "$TEMP_BUILD_DIR/image-id",
+    "$TEMP_BUILD_DIR/context"
+  ],
+  "argv_normalization": "Only the owned ephemeral directory path is replaced by $TEMP_BUILD_DIR in archival argv; flags and raw build output are unchanged.",
+  "capture": {
+    "returncode": 0,
+    "timed_out": false,
+    "overflow": false,
+    "input_requested": 0,
+    "input_written": 0,
+    "input_complete": true,
+    "input_error": null,
+    "client_reaped": true
+  },
+  "raw_build_output": "#0 building with \"default\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 592B done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd\n#2 DONE 0.6s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 2B done\n#3 DONE 0.0s\n\n#4 [1/7] FROM docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd\n#4 DONE 0.0s\n\n#5 [internal] load build context\n#5 transferring context: 59.78kB done\n#5 DONE 0.0s\n\n#6 [3/7] RUN python -m pip install --require-hashes --no-cache-dir --only-binary=:all: -r /opt/team18/requirements.txt\n#6 CACHED\n\n#7 [2/7] COPY requirements.txt /opt/team18/requirements.txt\n#7 CACHED\n\n#8 [4/7] COPY probe.py restricted_entry.py /opt/team18/\n#8 CACHED\n\n#9 [5/7] COPY src /opt/team18/src\n#9 DONE 0.0s\n\n#10 [6/7] COPY config /opt/team18/config\n#10 DONE 0.0s\n\n#11 [7/7] WORKDIR /tmp\n#11 DONE 0.0s\n\n#12 exporting to image\n#12 exporting layers 0.0s done\n#12 writing image sha256:a8dfbaadaba05a61604ff065cacff21516e65faf32078529c2c9eebb2577ae49 done\n#12 DONE 0.0s\n\n \u001b[33m1 warning found (use docker --debug to expand):\n\u001b[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV \"GPG_KEY\") (line 8)\n",
+  "output_digest": "sha256:8fcd28072841cb012ba1a48d8b3f280775ea2d077742bbe559f054e7b10342bd",
+  "tid_after": [
+    {
+      "name": "/tid-test-pg",
+      "id": "docker-container:670dd8677ea571151cdb7383d7cf1e3a89356814b3b1ff09e9e95f329644f681",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.212736083Z",
+      "mounts": [
+        {
+          "Destination": "/var/lib/postgresql/data",
+          "Driver": "local",
+          "Mode": "",
+          "Name": "docker-volume:645f942ae00fb40e0307026913d20031413a8253f022945c7bec9a81534ad2c2",
+          "Propagation": "",
+          "RW": true,
+          "Source": "/var/lib/docker/volumes/645f942ae00fb40e0307026913d20031413a8253f022945c7bec9a81534ad2c2/_data",
+          "Type": "volume"
+        }
+      ],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55432"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55433",
+      "id": "docker-container:2955f3b09257e9f9e11fa8087cdc06c378bd80c7351fe4463646aa5889cec925",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.215550958Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55433"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55434",
+      "id": "docker-container:4b39504fca9b95ead6e521b807a8952dff55858297141bfc55c2653df37924f6",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.211713333Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55434"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55435",
+      "id": "docker-container:bae89428ba41d81a88b9e5808f7ca9bb87fc43904978aa61cf510b8a4a562031",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.209333792Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55435"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55436",
+      "id": "docker-container:4be4f8fcae33c07f6c12a779abacbd9f6f0008e24cb63177eb9cee80bea8a368",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.210994708Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55436"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55437",
+      "id": "docker-container:6c474596d94a52480d975dceced27579764166fbc71242e528fae91369318a3a",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T03:36:55.501968925Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55437"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55438",
+      "id": "docker-container:c86b94869910a988ac4fbaed2b5e66537b2df7ad26223ef3c04ecbcd959bad4a",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.205089625Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55438"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    },
+    {
+      "name": "/tid-test-pg-55439",
+      "id": "docker-container:65dbe44de448d283b3c8653432258499a2e02529ffa9f67002eac672f0a20845",
+      "image": "sha256:ed134ce8cc303c24d12c4bc6f5a2a43dc7ee7bbde8f67d9f60be5cc03206eab0",
+      "running": true,
+      "started_at": "2026-11-07T00:22:06.204731Z",
+      "mounts": [],
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55439"
+          }
+        ]
+      },
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "unless-stopped"
+      }
+    }
+  ],
+  "tid_unchanged": true,
+  "remaining_course_containers": [],
+  "image_id": "sha256:a8dfbaadaba05a61604ff065cacff21516e65faf32078529c2c9eebb2577ae49",
+  "image_size_bytes": 165666289,
+  "finished_at": "2026-11-07T05:10:59.335384+00:00",
+  "archival_identifiers": {
+    "original_metadata_digest": "sha256:6e39ec1628295dc9b5e71212ed553b3bb7fb5619a95e9baa501e97e9f37afadd",
+    "normalization": "Only source_commit gained git:; tid_before/tid_after id gained docker-container: and 64-hex mounts.Name gained docker-volume:; capacity.running_stats Container/ID gained docker-container:/docker-container-prefix:. Remove this field and those prefixes, then indent=2 plus final newline recovers original metadata. No raw build output changed."
+  }
+}

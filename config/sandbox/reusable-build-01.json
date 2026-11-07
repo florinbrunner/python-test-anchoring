@@ -1,0 +1,35 @@
+{
+  "evidence_type": "fixed engineering pre-build metadata attempt; no build command was reached",
+  "started_at": "2026-11-07T05:08:44.531884+00:00",
+  "reviewer_session": "3c115f45-e4a8-4e66-848f-b5ab3efc1218",
+  "source_commit": "git:7f5fc507c78b0692f0abc3685daa6e40074af102",
+  "complete": false,
+  "base_image": "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+  "build_network": "default only for the unchanged approved hash-locked dependencies; runtime network remains none",
+  "reason": "ValueError: bounded metadata observation failed",
+  "finished_at": "2026-11-07T05:08:44.586060+00:00",
+  "failure_diagnosis": {
+    "observed_with": "read-only repeat of exact full eight-container metadata request",
+    "full_inspect_capture": {
+      "returncode": 0,
+      "timed_out": false,
+      "overflow": true,
+      "client_reaped": true,
+      "captured_bytes": 65536
+    },
+    "selected_field_capture": {
+      "returncode": 0,
+      "timed_out": false,
+      "overflow": false,
+      "client_reaped": true,
+      "captured_bytes": 3379,
+      "records": 8
+    },
+    "content_policy": "Full inspect content was not retained; selected noncredential preservation fields suffice",
+    "effects": "No image build, manifest, activation or new container; owned temporary context/client configuration removed"
+  },
+  "archival_identifiers": {
+    "original_metadata_digest": "sha256:76a77cea021c062f7f305731ce75cbf52c492726e06e897e5efccc43d67e8dee",
+    "normalization": "Only source_commit gained git:; tid_before/tid_after id gained docker-container: and 64-hex mounts.Name gained docker-volume:; capacity.running_stats Container/ID gained docker-container:/docker-container-prefix:. Remove this field and those prefixes, then indent=2 plus final newline recovers original metadata. No raw build output changed."
+  }
+}
