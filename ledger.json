@@ -13414,6 +13414,83 @@
         },
         "task": "T001"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794027843,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 28,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "c21f059f9937f529686bb4efc7cad05cfa68d615e2beb22ce26b885c6f107175",
+              "id": "issue:28",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ff840fbe2441ba78c07b2c5fa7ff592db0f2a695078dd72fb2b443bd5f059c92",
+              "id": 6697071380,
+              "updated_at": "2026-11-06T22:08:04Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380"
+            },
+            {
+              "author": "AarnavSawant",
+              "hash": "5f10629f2c4de9b34edb45ce5d2db3e985cc9cfce6d56ce1f7a15753d476e775",
+              "id": 6702563771,
+              "updated_at": "2026-11-07T05:01:34Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6702563771"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28",
+          "version": "7ef2798536c66efd752e881be7928cd9a62ec53f807f8f741ed92a78a855c346"
+        },
+        "issue": 28,
+        "op": "327388f6-5746-4412-96d8-d11087ea5644",
+        "session": "961acd46-24f5-409e-be97-a9372ef03bb6",
+        "task": "_intake",
+        "version": "7ef2798536c66efd752e881be7928cd9a62ec53f807f8f741ed92a78a855c346"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794028743,
+            "session": "961acd46-24f5-409e-be97-a9372ef03bb6",
+            "version": "7ef2798536c66efd752e881be7928cd9a62ec53f807f8f741ed92a78a855c346"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794004336,
+            "disposition": "waiting",
+            "issue": 28,
+            "note": "PR39 records provisional agent review and video after other deliverables. Actual two-human scientific checkpoints remain before affected runs and rechecked before submission. Source: https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "c21f059f9937f529686bb4efc7cad05cfa68d615e2beb22ce26b885c6f107175",
+                "id": "issue:28",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ff840fbe2441ba78c07b2c5fa7ff592db0f2a695078dd72fb2b443bd5f059c92",
+                "id": 6697071380,
+                "updated_at": "2026-11-06T22:08:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28",
+            "version": "a4530845e7abb7050c217343daf993db1cd749d2f3c3f0e6a8fc57d70a34ece9"
+          }
+        },
+        "op": "327388f6-5746-4412-96d8-d11087ea5644",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -13908,8 +13985,13 @@
       }
     },
     "28": {
-      "epoch": 2,
-      "lease": null,
+      "epoch": 3,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794028743,
+        "session": "961acd46-24f5-409e-be97-a9372ef03bb6",
+        "version": "7ef2798536c66efd752e881be7928cd9a62ec53f807f8f741ed92a78a855c346"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794004336,
@@ -15204,6 +15286,47 @@
           }
         },
         "op": "32078802-5121-44ed-9f9f-757118f501a0",
+        "task": "_intake"
+      }
+    },
+    "327388f6-5746-4412-96d8-d11087ea5644": {
+      "fingerprint": "eb1de6f2769249c1a4731fab387bd8edc0f83cadc599600e0c8453e6d740596e",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794028743,
+            "session": "961acd46-24f5-409e-be97-a9372ef03bb6",
+            "version": "7ef2798536c66efd752e881be7928cd9a62ec53f807f8f741ed92a78a855c346"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794004336,
+            "disposition": "waiting",
+            "issue": 28,
+            "note": "PR39 records provisional agent review and video after other deliverables. Actual two-human scientific checkpoints remain before affected runs and rechecked before submission. Source: https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "c21f059f9937f529686bb4efc7cad05cfa68d615e2beb22ce26b885c6f107175",
+                "id": "issue:28",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ff840fbe2441ba78c07b2c5fa7ff592db0f2a695078dd72fb2b443bd5f059c92",
+                "id": 6697071380,
+                "updated_at": "2026-11-06T22:08:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28",
+            "version": "a4530845e7abb7050c217343daf993db1cd749d2f3c3f0e6a8fc57d70a34ece9"
+          }
+        },
+        "op": "327388f6-5746-4412-96d8-d11087ea5644",
         "task": "_intake"
       }
     },
