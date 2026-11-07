@@ -20157,6 +20157,111 @@
         "submission": null,
         "task": "T009"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794037901,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 28,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "c21f059f9937f529686bb4efc7cad05cfa68d615e2beb22ce26b885c6f107175",
+              "id": "issue:28",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ff840fbe2441ba78c07b2c5fa7ff592db0f2a695078dd72fb2b443bd5f059c92",
+              "id": 6697071380,
+              "updated_at": "2026-11-06T22:08:04Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380"
+            },
+            {
+              "author": "AarnavSawant",
+              "hash": "5f10629f2c4de9b34edb45ce5d2db3e985cc9cfce6d56ce1f7a15753d476e775",
+              "id": 6702563771,
+              "updated_at": "2026-11-07T05:01:34Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6702563771"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "cc1efc550314bcf1b81f58015d367baeda39ecf226634afb6de99c05575c9dc6",
+              "id": 6703385310,
+              "updated_at": "2026-11-07T06:29:55Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6703385310"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "888832488e521b77e756c1a225ca5ed0c46c9299001e2b00a1253dd3e0f5c3bc",
+              "id": 6704069063,
+              "updated_at": "2026-11-07T07:44:52Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6704069063"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28",
+          "version": "41fcc4a12a212dcf19577de41dbeea56c376ce9c7e3a90d1da6dc3951d291d01"
+        },
+        "issue": 28,
+        "op": "eacacdd0-65aa-41be-acba-7e82f42cc12c",
+        "session": "154ce720-fefd-4a33-bb4f-e72e3f4b18d9",
+        "task": "_intake",
+        "version": "41fcc4a12a212dcf19577de41dbeea56c376ce9c7e3a90d1da6dc3951d291d01"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 5,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794038801,
+            "session": "154ce720-fefd-4a33-bb4f-e72e3f4b18d9",
+            "version": "41fcc4a12a212dcf19577de41dbeea56c376ce9c7e3a90d1da6dc3951d291d01"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794033262,
+            "disposition": "waiting",
+            "issue": 28,
+            "note": "PR65 correction #6703385310 is agent engineering evidence, not human approval. Corrected packet is 96a93ee, digest d17673f905dc3befce4ccf1db39023270bffa866a3992ab922cc9a6892d2e782. Lead registered Issue71 to resolve pre-approval curation validation; Aarnav owns exact-head resubmission. Two actual humans remain responsible for candidate approval before research runs.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "c21f059f9937f529686bb4efc7cad05cfa68d615e2beb22ce26b885c6f107175",
+                "id": "issue:28",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ff840fbe2441ba78c07b2c5fa7ff592db0f2a695078dd72fb2b443bd5f059c92",
+                "id": 6697071380,
+                "updated_at": "2026-11-06T22:08:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "5f10629f2c4de9b34edb45ce5d2db3e985cc9cfce6d56ce1f7a15753d476e775",
+                "id": 6702563771,
+                "updated_at": "2026-11-07T05:01:34Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6702563771"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "cc1efc550314bcf1b81f58015d367baeda39ecf226634afb6de99c05575c9dc6",
+                "id": 6703385310,
+                "updated_at": "2026-11-07T06:29:55Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6703385310"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28",
+            "version": "3274f671b610bf704022a169ee340f551c7ed53f65f782404c9b995190c20cbf"
+          }
+        },
+        "op": "eacacdd0-65aa-41be-acba-7e82f42cc12c",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -20665,8 +20770,13 @@
       }
     },
     "28": {
-      "epoch": 4,
-      "lease": null,
+      "epoch": 5,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794038801,
+        "session": "154ce720-fefd-4a33-bb4f-e72e3f4b18d9",
+        "version": "41fcc4a12a212dcf19577de41dbeea56c376ce9c7e3a90d1da6dc3951d291d01"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794033262,
@@ -27488,6 +27598,61 @@
         "state": "leased",
         "submission": null,
         "task": "T007"
+      }
+    },
+    "eacacdd0-65aa-41be-acba-7e82f42cc12c": {
+      "fingerprint": "9498eb256624854ba91e9f6071ebe48d45eb7333382c38a08975974747b59feb",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 5,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794038801,
+            "session": "154ce720-fefd-4a33-bb4f-e72e3f4b18d9",
+            "version": "41fcc4a12a212dcf19577de41dbeea56c376ce9c7e3a90d1da6dc3951d291d01"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794033262,
+            "disposition": "waiting",
+            "issue": 28,
+            "note": "PR65 correction #6703385310 is agent engineering evidence, not human approval. Corrected packet is 96a93ee, digest d17673f905dc3befce4ccf1db39023270bffa866a3992ab922cc9a6892d2e782. Lead registered Issue71 to resolve pre-approval curation validation; Aarnav owns exact-head resubmission. Two actual humans remain responsible for candidate approval before research runs.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "c21f059f9937f529686bb4efc7cad05cfa68d615e2beb22ce26b885c6f107175",
+                "id": "issue:28",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ff840fbe2441ba78c07b2c5fa7ff592db0f2a695078dd72fb2b443bd5f059c92",
+                "id": 6697071380,
+                "updated_at": "2026-11-06T22:08:04Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "5f10629f2c4de9b34edb45ce5d2db3e985cc9cfce6d56ce1f7a15753d476e775",
+                "id": 6702563771,
+                "updated_at": "2026-11-07T05:01:34Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6702563771"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "cc1efc550314bcf1b81f58015d367baeda39ecf226634afb6de99c05575c9dc6",
+                "id": 6703385310,
+                "updated_at": "2026-11-07T06:29:55Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6703385310"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/28",
+            "version": "3274f671b610bf704022a169ee340f551c7ed53f65f782404c9b995190c20cbf"
+          }
+        },
+        "op": "eacacdd0-65aa-41be-acba-7e82f42cc12c",
+        "task": "_intake"
       }
     },
     "eb08400b-c791-4739-8370-8253658dea28": {
