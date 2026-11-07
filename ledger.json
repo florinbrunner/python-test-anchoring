@@ -30346,6 +30346,31 @@
         "op": "56ac0531-5b3f-4590-82af-412a7d72453c",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "AarnavSawant",
+      "at": 1794090029,
+      "command": {
+        "action": "claim",
+        "op": "98496136-b4c3-4404-8f45-5dc014f89d07",
+        "session": "ac5611f4-c3b2-4c20-98b7-2a2335e88356",
+        "task": "T011"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794093629,
+          "progress": "claimed",
+          "session": "ac5611f4-c3b2-4c20-98b7-2a2335e88356",
+          "started_at": 1794090029
+        },
+        "op": "98496136-b4c3-4404-8f45-5dc014f89d07",
+        "state": "leased",
+        "submission": null,
+        "task": "T011"
+      }
     }
   ],
   "intake": {
@@ -37855,6 +37880,24 @@
         "task": "_intake"
       }
     },
+    "98496136-b4c3-4404-8f45-5dc014f89d07": {
+      "fingerprint": "ab45ff5f7a4f3ccfa91c92cea621a03c4c716f186ba211e20eb643221a8d6531",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794093629,
+          "progress": "claimed",
+          "session": "ac5611f4-c3b2-4c20-98b7-2a2335e88356",
+          "started_at": 1794090029
+        },
+        "op": "98496136-b4c3-4404-8f45-5dc014f89d07",
+        "state": "leased",
+        "submission": null,
+        "task": "T011"
+      }
+    },
     "9894f534-7327-4aab-bcad-1c1e4c776d2a": {
       "fingerprint": "3e2d85ef21dabc37d0ae873992e98082c6f67297dc73e1465c740636f16dc9e4",
       "result": {
@@ -43088,19 +43131,25 @@
       "depends_on": [
         "T001"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T011",
       "issue": 11,
       "lane": "data",
-      "lease": null,
+      "lease": {
+        "actor": "AarnavSawant",
+        "expires_at": 1794093629,
+        "progress": "claimed",
+        "session": "ac5611f4-c3b2-4c20-98b7-2a2335e88356",
+        "started_at": 1794090029
+      },
       "milestone": "M2",
       "priority": "P1",
       "resources": [
         "data-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Curate and approve 20 development tasks"
     },
