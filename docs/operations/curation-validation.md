@@ -1,14 +1,42 @@
 # First-candidate curation validation
 
-T025 prepares one validation of the development candidate from [PR #65](https://github.com/florinbrunner/python-test-anchoring/pull/65),
+T025 records one validation of the development candidate from [PR #65](https://github.com/florinbrunner/python-test-anchoring/pull/65),
 under [Issue #71](https://github.com/florinbrunner/python-test-anchoring/issues/71).
 The [fixed plan](../../records/curation/validation-mbpp4/plan.json) pins the candidate
 commit, its material digest excluding reviews, the complete upstream JSON digest,
 MBPP+ release identity, source indices, literal assertions and implementation bytes.
 It also pins the driver, image inputs, host runtime inputs, profile and commands.
 The [current image manifest](../../records/curation/validation-mbpp4/current-image.json)
-has a null image ID because this preparatory change has not built an image or
-executed the candidate. It deliberately fails verification before Docker access.
+pins the observed arm64 image from the reviewed rebuild on November 7, 2026.
+
+## Observed result
+
+The [retained attempt](../../records/curation/validation-mbpp4/attempt-01/summary.json)
+completed the isolation probe and all 13 planned requests. The reference passed
+all 109 retained input cases and the separate witness. The bug failed the witness
+at `assert actual == [5, 5]`; its preceding non-mutation and new-object assertions
+passed. The raw report does not display the returned value, so `[5, 1]` remains
+source-derived rather than an observed value. No cases were dropped or regenerated.
+All 14 distinct containers were removed. The eight T+ID service records were
+unchanged before and after both the build and execution.
+
+The [successful build receipt](../../records/curation/validation-mbpp4/build-03.json)
+retains the exact operator, commands and raw outputs. Two earlier preflights are
+also retained: the first encountered an absent optional Docker health field; the
+second incorrectly looked for a separately tagged base image instead of BuildKit's
+cache. Neither launched a build. After read-only diagnosis and independent review,
+the single actual build completed in 1.014 seconds using cached dependency and
+runtime layers. Each failed preflight's temporary context was removed. This
+evidence supplies the technical reference/witness checks for T001; its two human
+reviews remain pending and research eligibility is unchanged.
+
+The archived request receipts qualify the outer output digest with `sha256:`.
+Build receipts 2 and 3 store their exact Docker inspection output in adjacent
+JSONL files, avoiding ambiguous nested escaping of public volume identifiers.
+Each archival record includes its original metadata digest and exact reconstruction
+instructions. All original outer receipts were reconstructed byte for byte before
+disposing of redundant local copies; raw outputs, failures and output hashes remain
+unchanged. No secret-scanner exception was added.
 
 ## What the fixed run establishes
 
@@ -68,10 +96,15 @@ the two existing toy entries remain. The registry is baked into the image, so th
 old reusable image cannot validate the changed registry. Do not modify historical
 image or execution receipts to make them match.
 
-The proposed rebuild uses the unchanged pinned `restricted.Dockerfile`, Python
+The reviewed rebuild uses the unchanged pinned `restricted.Dockerfile`, Python
 3.12.16 arm64 base digest and hash-locked sandbox dependencies. Create one owned
 temporary directory beneath this worktree's `.agent-state/` with empty `client`
-and `context` directories. Set the task-specific shell variable `BUILD` to that
+and `context` directories. The task-owned client configuration contains only
+`cliPluginsExtraDirs` pointing to the existing Docker Desktop plugin directory;
+it contains no credentials, helper or shared configuration. Verify the existing
+plugin and the exact pinned base's immutable BuildKit cache records. A cached base
+need not have a separately tagged entry in Docker's image store. Set the
+task-specific shell variable `BUILD` to that
 directory. Run `restricted_image.prepare_context` on the empty context and compare
 its returned hashes with `plan.json`. Its fixed source map excludes candidate code,
 credentials, unrelated repository files and host mounts. The exact normalized
@@ -99,7 +132,7 @@ the observed image ID, architecture, size and receipt path in `current-image.jso
 Keep every input/profile hash equal to the reviewed plan. The lead may then pin the
 same reviewed image in `config/sandbox/reusable-image.json`; this is the only
 permitted change to that existing manifest. The old image cannot be relabeled as a
-new build. The null ID in this PR is a pending fact, not a substitute for evidence.
+new build. An absent image ID must fail verification before Docker access.
 
 ## Execute once and retain the evidence
 
