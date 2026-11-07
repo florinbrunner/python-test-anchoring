@@ -7,6 +7,18 @@ from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 
+from src.test_anchoring.execution.permitted import (
+    APPROVED_EXCEPTIONS,
+    GRAMMAR_VERSION,
+    MAX_AST_DEPTH,
+    MAX_AST_NODES,
+    PRIMITIVE_TYPES,
+    PURE_BUILTINS,
+    PYTEST_MODULE_NAMES,
+    SuiteRejected,
+    admit_suite,
+)
+from src.test_anchoring.execution.preparation import MAX_INPUT_BYTES
 from src.test_anchoring.inference.manifest import SEEDS, SETTINGS, canonical, digest, make_manifest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,8 +35,12 @@ prepare_task = SECONDARY.prepare_task
 require_exact_reuse = SECONDARY.require_exact_reuse
 
 
-class CharacterTokenizer:
-    """Inert engineering fixture, never evidence about a model tokenizer."""
+class ChunkTokenizer:
+    """Synthetic four-byte tokens, never evidence about a model tokenizer.
+
+    This bounded fixture accommodates the full grammar appendix. Budget-boundary
+    tests still force exactly 4096/4097 tokens independently of text length.
+    """
 
     def __init__(self):
         self.calls = 0
@@ -35,7 +51,8 @@ class CharacterTokenizer:
 
     def encode(self, value):
         self.calls += 1
-        return [ord(char) for char in value]
+        raw = value.encode()
+        return [int.from_bytes(raw[i : i + 4], "big") for i in range(0, len(raw), 4)]
 
 
 def fixture():
@@ -62,7 +79,7 @@ def fixture():
         "category_index": 0,
         "category_rank": 0,
         "seed": 11,
-        "tokenizer": CharacterTokenizer(),
+        "tokenizer": ChunkTokenizer(),
     }
 
 
@@ -77,6 +94,48 @@ def model():
 
 
 class PreparationTests(unittest.TestCase):
+    def test_shared_grammar_appendix_is_bound_to_admission_contract(self):
+        base = instructions()["base"]
+        config = json.loads((ROOT / "config/secondary.json").read_text())["suite_grammar"]
+        decision = json.loads((ROOT / config["decision"]).read_text())
+        self.assertEqual(config["source"], decision["implementation_status"]["component"])
+        self.assertEqual(config["version"], GRAMMAR_VERSION)
+        self.assertIn(f"Permitted format: {GRAMMAR_VERSION}.", base)
+        self.assertIn(f"Pure builtins: {', '.join(sorted(PURE_BUILTINS))}.", base)
+        self.assertIn(f"Approved exceptions: {', '.join(sorted(APPROVED_EXCEPTIONS))}.", base)
+        self.assertIn(f"collection/hook names: {', '.join(sorted(PYTEST_MODULE_NAMES))}.", base)
+        primitives = ["None" if kind is type(None) else kind.__name__ for kind in PRIMITIVE_TYPES]
+        self.assertIn(f"primitive scalar values are {', '.join(primitives[:-1])} and {primitives[-1]}", base)
+        self.assertIn(
+            f"{MAX_INPUT_BYTES:,} bytes, {MAX_AST_NODES:,} AST nodes and AST depth {MAX_AST_DEPTH}", base
+        )
+
+    def test_new_grammar_guidance_matches_trusted_parse_only_examples(self):
+        # These authored strings are parsed by the existing admission component.
+        # They are never imported, collected, evaluated or executed on the host.
+        prefix = "from implementation import identity\nimport pytest\n"
+        accepted = (
+            prefix + "@pytest.mark.parametrize(['value'], [(1,), (2,)])\n"
+            "def test_values(value):\n"
+            "    actual = identity(value)\n"
+            "    assert actual == pytest.approx(1.0)\n"
+            "    with pytest.raises(ValueError):\n"
+            "        identity(-1)\n"
+        )
+        self.assertEqual(admit_suite(accepted.encode(), ("identity",)).predicted_cases, 2)
+        rejected = [
+            "def test_value() -> None:\n    assert identity(1) == 1\n",
+            "def test_value():\n    assert isinstance(identity(1), int)\n",
+            "def test_value():\n    assert identity('a').upper() == 'A'\n",
+            "def test_value():\n    with pytest.raises(RuntimeError):\n        identity(-1)\n",
+            "def test_value():\n    assert identity(1) == pytest.approx(1, rel=0.1)\n",
+            "@pytest.mark.parametrize(['value'], [1])\ndef test_value(value):\n    assert value\n",
+            "def test_value():\n    request = identity(1)\n    assert request\n",
+        ]
+        for source in rejected:
+            with self.subTest(source=source), self.assertRaises(SuiteRejected):
+                admit_suite((prefix + source).encode(), ("identity",))
+
     def test_complete_panel_order_balance_and_counts(self):
         orders: Counter[tuple[int, int]] = Counter()
         cells = []
@@ -139,7 +198,7 @@ class PreparationTests(unittest.TestCase):
             self.assertEqual(args["tokenizer"].calls, 0)
 
     def test_isolated_equality_does_not_replace_rendered_matching(self):
-        class BoundaryTokenizer(CharacterTokenizer):
+        class BoundaryTokenizer(ChunkTokenizer):
             def encode(self, value):
                 tokens = super().encode(value)
                 return tokens + ([1] if value.startswith("[") and "uuuu" in value else [])
@@ -150,7 +209,7 @@ class PreparationTests(unittest.TestCase):
             prepare_task(**args)
 
     def test_equal_full_counts_do_not_hide_unbalanced_slots(self):
-        class FixedChatTokenizer(CharacterTokenizer):
+        class FixedChatTokenizer(ChunkTokenizer):
             def encode(self, value):
                 return [1] * 100 if value.startswith("[") else super().encode(value)
 
@@ -161,7 +220,7 @@ class PreparationTests(unittest.TestCase):
             prepare_task(**args)
 
     def test_exact_context_budget_and_invalid_token_ids(self):
-        class BudgetTokenizer(CharacterTokenizer):
+        class BudgetTokenizer(ChunkTokenizer):
             size = 4096
 
             def encode(self, value):
@@ -175,7 +234,7 @@ class PreparationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "never truncate"):
             prepare_task(**args)
 
-        class BadTokenizer(CharacterTokenizer):
+        class BadTokenizer(ChunkTokenizer):
             def __init__(self, result):
                 super().__init__()
                 self.result = result

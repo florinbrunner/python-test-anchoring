@@ -22,6 +22,16 @@ both T014 primary generation and the secondary panel: inject it into primary
 critical instruction. This records a pre-output wording amendment, not permission
 to reuse pilot or other outputs made under different wording. No T014 output
 exists at this amendment; the old engineering prompt is not the evaluation freeze.
+Before any affected output, the same November 7 amendment also adds the full
+restricted-pytest grammar appendix to these shared instruction bytes. It follows
+the [approved permitted-suite decision](../../config/sandbox/permitted-suite-decision.json),
+the [static admission contract](../operations/sandbox.md#candidate-static-admission-contract)
+and its [current source](../../src/test_anchoring/execution/permitted.py), version
+`restricted-pytest-v1-candidate`. The initial T009 head had a shorter format summary;
+no output under that head is reusable under this expanded record. This correction
+used only source inspection and authored parse-only fixtures; no research output
+or held-out task content was exposed. Changing a synthetic test tokenizer to
+accommodate the longer appendix supplies no evidence of actual model feasibility.
 
 T012 must supply the actual panel, independent two-human B1/B2 validation, complete
 donor texts and assignments, and the exclusion/replacement log. T027 must connect
@@ -173,7 +183,25 @@ The restricted pytest contract stays identical across conditions: at most ten
 collected cases, ordinary test functions/assertions and optional literal
 parameterization, the canonical import, no fixtures/helpers/loops/reflection,
 arbitrary imports or module-level execution. The authoritative permitted grammar
-and sandbox remain unchanged. No examples, references or execution feedback enter
+and sandbox remain unchanged. The common instruction appendix gives the complete
+primitive scalar/container definition, fixed builtin and exception lists, exact
+identifier/reserved-name rules, expression/statement subset, annotation/signature
+restrictions, literal row arities and the narrow raises/approx forms, including
+their prohibited keywords. T013 must bind this instruction record to the exact
+grammar source, decision and evaluator image bytes in the final freeze. A changed
+grammar requires a new reviewed pre-output amendment, not a silent wider subset.
+
+Implementation eligibility remains separate from syntax admission. T012's existing
+two-human task/defect review must establish manifest-pinned, deterministic curated
+implementations whose inputs and outputs stay within the documented primitive
+types and containers. Review excludes framework access, input-induced eval/exec,
+imports, callbacks/reflection and capability-bearing non-primitive outputs. The
+public interface must pass the source's `validate_public_functions` name rules,
+including exclusions for test names, pytest hooks, collection/xunit controls and
+reserved builtins/exceptions. A prompt, parser result or source hash cannot supply
+these human eligibility checks. T013 retains the decision's exposure history and
+records any later affected request IDs; prior fixed engineering fixtures are not
+research generations. No examples, references or execution feedback enter
 generation. Retain raw outputs and all planned denominators, including empty,
 malformed or reference-failing suites. Preparation never repairs a generated suite,
 resamples a weak output or runs stored Python on the host.
