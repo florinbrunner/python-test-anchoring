@@ -1,12 +1,14 @@
 # Execution boundary and current no-go
 
-T002 is **incomplete**. The implementation prepares exact input bytes, validates
-execution records and supports fixed trusted Docker probes and an image-baked toy
-pytest demonstration, plus reviewed fixed adversarial boundary fixtures and the restricted engineering
-path below. It does not accept arbitrary suites. `execute()` always returns `infrastructure_error` with reason
-`unverified_boundary`; no configuration or environment flag enables execution.
-No generated suite has run on this Mac or in CI. The fixed adversarial programs
-described below ran only inside the pinned Docker boundary.
+T002 is **incomplete**. The reusable source now supports exact-byte requests
+through a finite implementation registry and fixed reviewed activation records.
+`execute()` delegates to that gated backend; absent or invalid activation returns
+`infrastructure_error` with reason `execution_not_authorized_or_verified`.
+No current pilot/evaluation activation or compatible registry-bound rebuilt image
+exists. The earlier isolated fixed probes and engineering corpus below remain
+valid evidence for their recorded inputs, not research results. No model-generated
+suite has run on this Mac or in CI. Neither caller booleans nor environment flags
+bypass activation, and collection has no host fallback.
 
 ## Initial runtime observation on November 6, 2026
 
@@ -79,9 +81,10 @@ The installer was detached and temporary installer/inventory files were disposed
 after this durable receipt and restoration verification; no vague backup was created.
 
 The original runtime-version blocker is resolved. The current metadata preflight
-still refuses execution because no independently verified backend exists. A patched
-runtime and successful database restoration are not sandbox acceptance or research
-evidence. Per-container isolation, explicit resource controls and live boundary
+still refuses standalone execution because metadata alone cannot verify a live
+boundary or authorize a request. The gated backend separately checks runtime
+metadata, activation and each actual boundary probe. A patched runtime and
+successful database restoration are not sandbox acceptance or research evidence. Per-container isolation, explicit resource controls and live boundary
 verification below remain required before any generated source executes.
 
 ## Implemented contract
@@ -320,26 +323,26 @@ for input-induced dynamic execution or framework access. Whole-suite rejection
 retains denominators and condition-specific invalidity, with identical restrictions
 in A–D and applicable secondary instructions.
 
-This is an approved scientific scope direction, pending implementation and
-exact-head validation, not a security guarantee. No research generations or affected
+This approved scientific scope direction is implemented in the candidate below;
+research freezes and final T002 integration remain pending. It is not a security guarantee. No research generations or affected
 request IDs precede the decision. T009/T013 must incorporate the exact grammar,
 implementation eligibility, prompts and exposure history in their freezes before
 affected runs. The Docker boundary remains responsible for runtime containment.
-Public `execute()` remains disabled.
+Research execution remains inactive pending the gates described below.
 
 ## Candidate static admission contract
 
 [The admission component](../../src/test_anchoring/execution/permitted.py) implements
-`restricted-pytest-v1-candidate`. It is not wired into `execute()` and does not admit
-implementations or authenticate reports. Its only host calls are
+`restricted-pytest-v1-candidate`. The image-side runtime uses it before collection;
+the admission component alone does not admit implementations or authenticate reports. Its only host calls are
 [fixed trusted source tests](../../tests/execution/test_permitted.py), which parse
 without importing, collecting or executing their strings. Actual model output must
 be parsed inside the verified sandbox, within its existing resource limits.
 
 `admit_suite(raw, public_functions)` accepts immutable bytes plus the separately
 trusted tuple of public function names. It returns the exact SHA256 and ordered
-`(test_name, predicted_cases)` pairs, or rejects the entire unchanged suite. A future
-runner must compare actual per-test collection and total counts with this prediction;
+`(test_name, predicted_cases)` pairs, or rejects the entire unchanged suite. The restricted
+runner compares actual per-test collection and total counts with this prediction;
 a matching aggregate alone is insufficient. No source is repaired or normalized.
 
 The candidate details for T009/T013 to freeze are:
@@ -438,7 +441,8 @@ incoming Python and are not live Docker or scientific evidence.
 The [image-only runtime source](../../src/test_anchoring/execution/restricted_runtime.py)
 now connects framed bytes, the existing static admission and real pinned pytest.
 Its first built image and fixed isolated invocation are recorded below.
-Public `execute()` and all prior fixed modes and receipts remain unchanged.
+At that historical source checkpoint, public `execute()` was still a refusal stub.
+The later reusable gated source is described below; all prior receipts are preserved.
 Host tests use inert JSON reports and parse fixed trusted strings only.
 
 The source requires its installed path beneath `/opt/team18`, `/tmp` as its working
@@ -659,7 +663,7 @@ were 0.150–0.244 seconds. No case was retried, repaired or regenerated.
 This is one fixed launch demonstration, not replay validation, the complete T002
 adversarial corpus, a development model pilot or a research result. The later corpus below records separate replay, rejection and transcript-bound
 observations. The continuations below separately record the final-report bound and active-at-
-stop timeout, with their unsuccessful engineering expectations retained. T002 remains incomplete, and public `execute()` stays disabled.
+stop timeout, with their unsuccessful engineering expectations retained. T002 remains incomplete; research activation remains absent.
 
 ## Restricted corpus continuation
 
@@ -843,7 +847,7 @@ reports now bind `registry_sha256` as well as source/interface identity. Registr
 eligibility does not authorize a run, prove two-human scientific validation or
 permit a caller-selected image/path.
 
-Both explicit purposes use the same strict record contract:
+The two research purposes use the same strict record contract:
 
 | Record | Pilot location | Evaluation location |
 | --- | --- | --- |
@@ -885,6 +889,33 @@ image before container creation. The modified image inputs require a new reviewe
 build and bounded isolated API proof. Historical manifests/receipts retain their
 original executable forms at named accepted Git revisions; archived input-digest
 notation preserves their values and every raw output/canonical outcome.
+
+A separate fixed `engineering` purpose selects only
+`config/sandbox/engineering-proof/`, using the same record validation and verified
+runtime. Before reading any registry or records it independently requires one of
+the two literal, previously reviewed suite/implementation hash pairs. Changes to
+fixture files, registry contents or caller-created records cannot widen those
+engineering inputs. Its evidence must explicitly identify fixed engineering
+authority and `research_approval: false`; pilot/evaluation evidence paths and gates
+are unchanged.
+
+The minimal `python3 -m src.test_anchoring.execution.request_backend --engineering-proof`
+driver accepts no input/image/path arguments. After a separately reviewed image
+build, it will read only `config/sandbox/reusable-image.json`, exclusively create
+an absent engineering directory, retain every exact gate JSON byte sequence and
+hash in its result, then write authorization last. It calls `run_request` once for
+the known reference and once for the known defect, requiring respectively 3/3/0
+and 3/2/1 collected/passed/failed counts, boundary/cleanup evidence and four distinct
+probe/request container IDs. It stops at the first unexpected outcome. Cleanup
+removes authorization first and only deletes unchanged files whose device/inode
+identities match this invocation. Existing or externally changed records are
+preserved and prevent proof success. Raw records and partial run receipts remain
+in the returned evidence even on failure. This is an authored engineering proof,
+not fabricated pilot approval or model generation.
+
+No engineering directory, authorization, image build or live API proof was created
+for this source-only checkpoint. The exact build and fixed command still require
+source/command review and explicit lead authorization before use.
 
 The earlier OOM is a supported unresolved-infrastructure disposition. Its receipt
 precedes trusted AST admission and pytest setup; daemon OOM proves resource

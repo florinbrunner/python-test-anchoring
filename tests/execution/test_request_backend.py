@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from contextlib import contextmanager
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 
 from src.test_anchoring.execution.implementation_registry import (
@@ -15,7 +16,7 @@ from src.test_anchoring.execution.implementation_registry import (
     parse_registry,
 )
 from src.test_anchoring.execution.preparation import ExecutionRequest, execute, prepare
-from src.test_anchoring.execution.request_backend import authorize, run_request
+from src.test_anchoring.execution.request_backend import GATES, authorize, engineering_proof, run_request
 from src.test_anchoring.execution.restricted_launcher import fixed_request
 from src.test_anchoring.execution.restricted_report import report_evidence
 from tests.execution.test_restricted_report import fixture, wire
@@ -33,11 +34,18 @@ def gate(root, purpose="pilot"):
     request = fixed_request("reference")
     prepared = prepare(request)
     entry = implementation_entry(prepared.implementation_sha256)
-    base, outputs = (
-        ("records/pilot", "records/pilot") if purpose == "pilot" else ("config/freeze", "records/runs")
-    )
+    base, outputs = GATES[purpose]
     evidence = f"{outputs}/human-run-evidence.json"
-    evidence_hash = write_record(root, evidence, {"evidence_type": "synthetic reviewed-record fixture"})
+    evidence_hash = write_record(
+        root,
+        evidence,
+        {
+            "evidence_type": "fixed_engineering_authorization"
+            if purpose == "engineering"
+            else "synthetic reviewed-record fixture",
+            "research_approval": False,
+        },
+    )
     image_hash = write_record(root, f"{base}/sandbox-image.json", {"image_id": "synthetic"})
     schedule_hash = write_record(
         root,
@@ -85,6 +93,127 @@ def gate(root, purpose="pilot"):
 
 
 class RequestBackendTests(unittest.TestCase):
+    def test_engineering_pair_guard_is_independent_of_registry_and_records(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            request, approval, _ = gate(root, "engineering")
+            with (
+                patch("src.test_anchoring.execution.request_backend.ROOT", root),
+                patch("src.test_anchoring.execution.request_backend.verify_inputs"),
+            ):
+                self.assertEqual(authorize(request, "engineering")[1]["purpose"], "engineering")
+                for changed in (
+                    ExecutionRequest(request.suite + b"\n", request.implementation),
+                    ExecutionRequest(request.suite, request.implementation + b"\n"),
+                ):
+                    with patch(
+                        "src.test_anchoring.execution.request_backend.implementation_entry"
+                    ) as registry:
+                        with self.assertRaisesRegex(ValueError, "independently pinned"):
+                            authorize(changed, "engineering")
+                        registry.assert_not_called()
+                approval["evidence"][0] = {
+                    "path": "records/pilot/claim.json",
+                    "sha256": write_record(root, "records/pilot/claim.json", {"research_approval": True}),
+                }
+                write_record(root, f"{GATES['engineering'][0]}/execution-authorization.json", approval)
+                with self.assertRaisesRegex(ValueError, "outside record scopes"):
+                    authorize(request, "engineering")
+
+    def test_engineering_driver_retains_gates_and_cleans_after_success_or_failed_run(self):
+        for mode in ("success", "observer_error", "invalid_outcome", "changed_authorization"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                write_record(root, "config/sandbox/reusable-image.json", {"image_id": "synthetic"})
+                write_record(root, "config/research.json", {"evaluation_enabled": False})
+                active = root / GATES["engineering"][0]
+                counter = 0
+
+                @contextmanager
+                def boundary(_manifest):
+                    yield object(), "image", {}, Path("profile"), {"image_id": "image"}
+
+                def run_case(*_args, selected_mode=mode, active_directory=active, **kwargs):
+                    nonlocal counter
+                    counter += 1
+                    if selected_mode == "observer_error":
+                        raise OSError("fixed observer failure")
+                    result: dict[str, Any] = {
+                        "container_id": f"fixed-{counter}",
+                        "boundary_verified": True,
+                        "cleanup_confirmed": True,
+                    }
+                    if "request" in kwargs:
+                        bug = kwargs["request"].implementation == fixed_request("bug").implementation
+                        result["outcome"] = {
+                            "status": "failed" if bug else "passed",
+                            "collected": 3,
+                            "passed": 2 if bug else 3,
+                            "failed": 1 if bug else 0,
+                        }
+                        if selected_mode == "invalid_outcome":
+                            result["outcome"]["status"] = "invalid"
+                        if selected_mode == "changed_authorization":
+                            (active_directory / "execution-authorization.json").write_bytes(
+                                b"externally changed"
+                            )
+                    return result
+
+                with (
+                    patch("src.test_anchoring.execution.request_backend.ROOT", root),
+                    patch("src.test_anchoring.execution.request_backend.verify_inputs"),
+                    patch("src.test_anchoring.execution.request_backend.verified_runtime", boundary),
+                    patch("src.test_anchoring.execution.request_backend._run_one", side_effect=run_case),
+                ):
+                    result = engineering_proof()
+                self.assertEqual(result["complete"], mode == "success")
+                self.assertEqual(len(result["gate_records"]), 6)
+                self.assertEqual(
+                    result["gate_records"][-1]["path"],
+                    f"{GATES['engineering'][0]}/execution-authorization.json",
+                )
+                for record in result["gate_records"]:
+                    self.assertEqual(
+                        record["digest"],
+                        "sha256:" + hashlib.sha256(record["raw_json_utf8"].encode()).hexdigest(),
+                    )
+                if mode == "changed_authorization":
+                    self.assertFalse(result["activation_removed"])
+                    self.assertFalse(result["owned_files_removed"])
+                    self.assertEqual(
+                        (active / "execution-authorization.json").read_bytes(), b"externally changed"
+                    )
+                else:
+                    self.assertTrue(result["activation_removed"])
+                    self.assertTrue(result["owned_files_removed"])
+                    self.assertFalse(active.exists())
+                self.assertFalse((root / "records/pilot").exists())
+                self.assertFalse((root / "config/freeze").exists())
+
+    def test_engineering_driver_preserves_preexisting_directory_and_refuses_changed_fixture(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            write_record(root, "config/sandbox/reusable-image.json", {"image_id": "synthetic"})
+            active = root / GATES["engineering"][0]
+            active.mkdir()
+            sentinel = active / "execution-authorization.json"
+            sentinel.write_bytes(b"prior owner")
+            with (
+                patch("src.test_anchoring.execution.request_backend.ROOT", root),
+                patch("src.test_anchoring.execution.request_backend.verify_inputs"),
+                patch("src.test_anchoring.execution.request_backend.run_request") as runner,
+            ):
+                self.assertFalse(engineering_proof()["complete"])
+                self.assertEqual(sentinel.read_bytes(), b"prior owner")
+                with patch(
+                    "src.test_anchoring.execution.request_backend.fixed_request",
+                    return_value=ExecutionRequest(b"changed", b"changed"),
+                ):
+                    result = engineering_proof()
+                    self.assertFalse(result["complete"])
+                    self.assertEqual(result["gate_records"], [])
+                runner.assert_not_called()
+
     def test_registry_is_finite_strict_and_has_no_import_side_effect_authority(self):
         entries = load_registry()
         self.assertEqual(len(entries), 2)
