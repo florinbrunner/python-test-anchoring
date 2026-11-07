@@ -23992,6 +23992,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794044626,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "f42c41b3-3e57-4ce6-a933-d3afb75681ac",
+          "base": "main",
+          "epoch": 1,
+          "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
+          "merge_commit": "018200b62b1630a4013ab11465ec8b7f086e00fb",
+          "merged": false,
+          "pr": 88,
+          "same_repository": true,
+          "state": "open",
+          "task": "T029"
+        },
+        "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
+        "note": "Fresh independent full review accepted the exact preparation head after consolidated corrections: cancellation of the recorded owned job survives revoked generation permission; runtime expiry bounds the alarm and each new request; Slurm NIL and explicit paths avoid importing the login environment; writable caches remain within the course namespace. Independently passed 23 focused tests and shell syntax validation. Root inspected adapter integration, runtime/retention plans and target audit plumbing. All 262 tests, quality/contracts and three local audits pass; Linux Python 3.11 target dependency CI also passed. Preparation preserves the no-go state, two-human data validation, existing manifest checks and inclusive one-GPU-hour cap. No live runtime, provisioning or launch proof is claimed.",
+        "op": "f7ff683f-d273-4f00-aa45-40153451cb0d",
+        "pr": 88,
+        "session": "95a95154-651f-464f-975d-8b0b0cde1b3c",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "f7ff683f-d273-4f00-aa45-40153451cb0d",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794044626,
+          "fix_rounds": 0,
+          "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
+          "note": "Fresh independent full review accepted the exact preparation head after consolidated corrections: cancellation of the recorded owned job survives revoked generation permission; runtime expiry bounds the alarm and each new request; Slurm NIL and explicit paths avoid importing the login environment; writable caches remain within the course namespace. Independently passed 23 focused tests and shell syntax validation. Root inspected adapter integration, runtime/retention plans and target audit plumbing. All 262 tests, quality/contracts and three local audits pass; Linux Python 3.11 target dependency CI also passed. Preparation preserves the no-go state, two-human data validation, existing manifest checks and inclusive one-GPU-hour cap. No live runtime, provisioning or launch proof is claimed.",
+          "pr": 88,
+          "recoveries": 0,
+          "session": "95a95154-651f-464f-975d-8b0b0cde1b3c",
+          "task": "T029",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -33034,6 +33078,26 @@
         "task": "_intake"
       }
     },
+    "f7ff683f-d273-4f00-aa45-40153451cb0d": {
+      "fingerprint": "bde52f1a95699f521748203c3d33068db07b98fa110518b076e419bccca8e449",
+      "result": {
+        "action": "review",
+        "op": "f7ff683f-d273-4f00-aa45-40153451cb0d",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794044626,
+          "fix_rounds": 0,
+          "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
+          "note": "Fresh independent full review accepted the exact preparation head after consolidated corrections: cancellation of the recorded owned job survives revoked generation permission; runtime expiry bounds the alarm and each new request; Slurm NIL and explicit paths avoid importing the login environment; writable caches remain within the course namespace. Independently passed 23 focused tests and shell syntax validation. Root inspected adapter integration, runtime/retention plans and target audit plumbing. All 262 tests, quality/contracts and three local audits pass; Linux Python 3.11 target dependency CI also passed. Preparation preserves the no-go state, two-human data validation, existing manifest checks and inclusive one-GPU-hour cap. No live runtime, provisioning or launch proof is claimed.",
+          "pr": 88,
+          "recoveries": 0,
+          "session": "95a95154-651f-464f-975d-8b0b0cde1b3c",
+          "task": "T029",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "f991af74-d9ad-429c-a1cc-52c4d138e41d": {
       "fingerprint": "1f1e7d1a5cf730595a15c0bf4ee55fa96c064608a90030edec9c6b77d97795ed",
       "result": {
@@ -33699,10 +33763,10 @@
     },
     "88": {
       "actor": "florinbrunner",
-      "at": 1794044509,
+      "at": 1794044626,
       "fix_rounds": 0,
       "head": "f01c6290cd07f03147e6d35a9a92f181b5159bbf",
-      "note": "Fresh independent full review accepted exact preparation head after consolidated correction: revoked/expired authority cannot block exact-owned cancellation; runtime expiry bounds alarm and every new request; Slurm NIL/explicit paths avoid login environment; writable CUDA/Torch/Triton/vLLM/HF paths remain course-owned. Independent 23 focused tests and shell syntax pass. Root inspected adapter integration, runtime/retention plan and target audit plumbing. Full262tests, quality/contracts and all3local audits pass; required Linux3.11 target audit CI still must pass before merge. Primary-only preparation preserves no-go, human data validation, existing manifest checks and inclusive1GPUh cap; no actual runtime or launch proof.",
+      "note": "Fresh independent full review accepted the exact preparation head after consolidated corrections: cancellation of the recorded owned job survives revoked generation permission; runtime expiry bounds the alarm and each new request; Slurm NIL and explicit paths avoid importing the login environment; writable caches remain within the course namespace. Independently passed 23 focused tests and shell syntax validation. Root inspected adapter integration, runtime/retention plans and target audit plumbing. All 262 tests, quality/contracts and three local audits pass; Linux Python 3.11 target dependency CI also passed. Preparation preserves the no-go state, two-human data validation, existing manifest checks and inclusive one-GPU-hour cap. No live runtime, provisioning or launch proof is claimed.",
       "pr": 88,
       "recoveries": 0,
       "session": "95a95154-651f-464f-975d-8b0b0cde1b3c",
