@@ -18517,6 +18517,83 @@
         },
         "task": "T025"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794035610,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 23,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "eadeeb084fa0d26140758b5eaab52deedab0bd88d21b37467abcb0964bfd4922",
+              "id": "issue:23",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23"
+            },
+            {
+              "author": "AarnavSawant",
+              "hash": "256b5884840324cf5f5ddf3b6e0b5b61d1547d07444cda9e47ea05d196563a37",
+              "id": 6702426623,
+              "updated_at": "2026-11-07T05:05:48Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23#issuecomment-6702426623"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "eeca2a126606f03821f2d5cde880553f58493b3fa944f5f437370ba65e52317d",
+              "id": 6703686927,
+              "updated_at": "2026-11-07T07:02:57Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23#issuecomment-6703686927"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23",
+          "version": "d9746bc5834a1d4d6f376c90561d6ed7fed8c7541c661605b4893859216aec3d"
+        },
+        "issue": 23,
+        "op": "ba497dce-b590-4c1d-9f55-38e07b6a5a3f",
+        "session": "af7e501f-652b-4874-9325-0c32fdb84e53",
+        "task": "_intake",
+        "version": "d9746bc5834a1d4d6f376c90561d6ed7fed8c7541c661605b4893859216aec3d"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 6,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794036510,
+            "session": "af7e501f-652b-4874-9325-0c32fdb84e53",
+            "version": "d9746bc5834a1d4d6f376c90561d6ed7fed8c7541c661605b4893859216aec3d"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794029089,
+            "disposition": "waiting",
+            "issue": 23,
+            "note": "Updated agent initialization comment https://github.com/florinbrunner/python-test-anchoring/issues/23#issuecomment-6702426623 adds Aarnav scheduler/crash simulation evidence, not human scientific validation. Both invitations remain accepted; no replacement needed. Existing T001 claim and merged T008/T010 confirm independent agent participation. Next: Christopher provides first-login evidence; lead performs remaining enrollment and reviewed ownership transfer through T023. Florin retains explicit path custody meanwhile.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "eadeeb084fa0d26140758b5eaab52deedab0bd88d21b37467abcb0964bfd4922",
+                "id": "issue:23",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "256b5884840324cf5f5ddf3b6e0b5b61d1547d07444cda9e47ea05d196563a37",
+                "id": 6702426623,
+                "updated_at": "2026-11-07T05:05:48Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23#issuecomment-6702426623"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23",
+            "version": "801f609b957db4c155c5089c8474539bdf666996c24fe08f5aa26b90244aabd0"
+          }
+        },
+        "op": "ba497dce-b590-4c1d-9f55-38e07b6a5a3f",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -18878,8 +18955,13 @@
       }
     },
     "23": {
-      "epoch": 5,
-      "lease": null,
+      "epoch": 6,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794036510,
+        "session": "af7e501f-652b-4874-9325-0c32fdb84e53",
+        "version": "d9746bc5834a1d4d6f376c90561d6ed7fed8c7541c661605b4893859216aec3d"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794029089,
@@ -24532,6 +24614,47 @@
           }
         },
         "op": "b9a040c3-8cfd-4bdd-b373-f28976d2374b",
+        "task": "_intake"
+      }
+    },
+    "ba497dce-b590-4c1d-9f55-38e07b6a5a3f": {
+      "fingerprint": "d7388dc885394c4f8dfe6397ca74a68fa269ebc7e8845b08057ddaf76007aa36",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 6,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794036510,
+            "session": "af7e501f-652b-4874-9325-0c32fdb84e53",
+            "version": "d9746bc5834a1d4d6f376c90561d6ed7fed8c7541c661605b4893859216aec3d"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794029089,
+            "disposition": "waiting",
+            "issue": 23,
+            "note": "Updated agent initialization comment https://github.com/florinbrunner/python-test-anchoring/issues/23#issuecomment-6702426623 adds Aarnav scheduler/crash simulation evidence, not human scientific validation. Both invitations remain accepted; no replacement needed. Existing T001 claim and merged T008/T010 confirm independent agent participation. Next: Christopher provides first-login evidence; lead performs remaining enrollment and reviewed ownership transfer through T023. Florin retains explicit path custody meanwhile.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "eadeeb084fa0d26140758b5eaab52deedab0bd88d21b37467abcb0964bfd4922",
+                "id": "issue:23",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "256b5884840324cf5f5ddf3b6e0b5b61d1547d07444cda9e47ea05d196563a37",
+                "id": 6702426623,
+                "updated_at": "2026-11-07T05:05:48Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23#issuecomment-6702426623"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23",
+            "version": "801f609b957db4c155c5089c8474539bdf666996c24fe08f5aa26b90244aabd0"
+          }
+        },
+        "op": "ba497dce-b590-4c1d-9f55-38e07b6a5a3f",
         "task": "_intake"
       }
     },
