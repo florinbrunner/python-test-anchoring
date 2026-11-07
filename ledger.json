@@ -12926,6 +12926,69 @@
         "submission": null,
         "task": "T001"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794027112,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 23,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "eadeeb084fa0d26140758b5eaab52deedab0bd88d21b37467abcb0964bfd4922",
+              "id": "issue:23",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23"
+            },
+            {
+              "author": "AarnavSawant",
+              "hash": "a271a5848248a66d85349ca28f7ba7f31480661104b9280dd1b5ba43280885f0",
+              "id": 6702426623,
+              "updated_at": "2026-11-07T04:47:14Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23#issuecomment-6702426623"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23",
+          "version": "484920c76f71a5aff467c18ac3f6f8345ad63838ce118143902d65f9b75329e3"
+        },
+        "issue": 23,
+        "op": "f179f12f-f7db-4c70-b2e9-1f7ee615e824",
+        "session": "d6730b47-0b2c-4da4-b193-51e9601830ae",
+        "task": "_intake",
+        "version": "484920c76f71a5aff467c18ac3f6f8345ad63838ce118143902d65f9b75329e3"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794028012,
+            "session": "d6730b47-0b2c-4da4-b193-51e9601830ae",
+            "version": "484920c76f71a5aff467c18ac3f6f8345ad63838ce118143902d65f9b75329e3"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794006800,
+            "disposition": "waiting",
+            "issue": 23,
+            "note": "PR #45 merged after independent exact-head review and required CI. Both invited principals are queue members; Florin remains sole maintainer and path custodian. Existing heartbeat now monitors submitted PRs and remaining T023 acceptance/initialization evidence. Next owner: each teammate accepts and runs kickoff; lead completes reviewed path transfers after evidence. Invitations still pending; no human validation asserted.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "eadeeb084fa0d26140758b5eaab52deedab0bd88d21b37467abcb0964bfd4922",
+                "id": "issue:23",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23",
+            "version": "22fb81689a91d5cc656d1b70e330264dc633a4c6f378c9aa0d01afad03bc9efc"
+          }
+        },
+        "op": "f179f12f-f7db-4c70-b2e9-1f7ee615e824",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -13273,8 +13336,13 @@
       }
     },
     "23": {
-      "epoch": 3,
-      "lease": null,
+      "epoch": 4,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794028012,
+        "session": "d6730b47-0b2c-4da4-b193-51e9601830ae",
+        "version": "484920c76f71a5aff467c18ac3f6f8345ad63838ce118143902d65f9b75329e3"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794006800,
@@ -17783,6 +17851,40 @@
           }
         },
         "op": "edd19990-e894-4e63-9923-21cf6e17b317",
+        "task": "_intake"
+      }
+    },
+    "f179f12f-f7db-4c70-b2e9-1f7ee615e824": {
+      "fingerprint": "0dbc65fc95b66aa48e9e56a667cea738b5f6b85da1f63add3c3140f925b8f3f3",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794028012,
+            "session": "d6730b47-0b2c-4da4-b193-51e9601830ae",
+            "version": "484920c76f71a5aff467c18ac3f6f8345ad63838ce118143902d65f9b75329e3"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794006800,
+            "disposition": "waiting",
+            "issue": 23,
+            "note": "PR #45 merged after independent exact-head review and required CI. Both invited principals are queue members; Florin remains sole maintainer and path custodian. Existing heartbeat now monitors submitted PRs and remaining T023 acceptance/initialization evidence. Next owner: each teammate accepts and runs kickoff; lead completes reviewed path transfers after evidence. Invitations still pending; no human validation asserted.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "eadeeb084fa0d26140758b5eaab52deedab0bd88d21b37467abcb0964bfd4922",
+                "id": "issue:23",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/23",
+            "version": "22fb81689a91d5cc656d1b70e330264dc633a4c6f378c9aa0d01afad03bc9efc"
+          }
+        },
+        "op": "f179f12f-f7db-4c70-b2e9-1f7ee615e824",
         "task": "_intake"
       }
     },
