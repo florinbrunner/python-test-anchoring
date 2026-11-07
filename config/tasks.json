@@ -777,5 +777,44 @@
     "gate": null,
     "milestone": "M1",
     "issue": 83
+  },
+  {
+    "id": "T029",
+    "title": "Prepare the course inference environment and bounded pilot driver",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P0",
+    "depends_on": [
+      "T003",
+      "T028"
+    ],
+    "allowed_paths": [
+      "requirements/inference.in",
+      "requirements/inference.txt",
+      "config/dependencies.json",
+      ".github/workflows/ci.yml",
+      "scripts/quality.py",
+      "scripts/slurm/**",
+      "tests/inference/test_pilot_driver.py",
+      "tests/test_repository_policy.py",
+      "docs/operations/compute-preflight.md",
+      "docs/operations/inference.md",
+      "records/compute/**"
+    ],
+    "resources": [
+      "inference-runtime",
+      "compute-preflight"
+    ],
+    "acceptance": [
+      "Prepare a separately owned Linux/Python inference environment with exact direct and transitive dependency versions and hashes, registered audit coverage including Linux-only dependencies, and primary authoritative compatibility sources; no GPU packages or models installed on this Mac and no audit bypass or broad suppression",
+      "Prepare the course namespace, bounded user-quota allowance and retention plan, explicit suitable GPU type with at least 40 GB verified specification and Slurm account/QoS/CPU/RAM/time request; distinguish documented hardware capability from actual allocation or runtime proof",
+      "Provide a bounded pilot driver using the existing primary generation adapter and reviewed manifest/authorization boundary; verify admission and owned run plan before heavyweight imports or model construction, frozen offline local checkpoint/tokenizer/environment identity, read-only cache targets and content provenance, bfloat16 and unchanged sampling/context settings",
+      "Enforce one GPU and the already approved inclusive one-GPU-hour cap, including startup and failed attempts; bind any intended Slurm job to an owned recorded run, bound wall time, preserve partial receipts, prohibit automatic retries and restrict any cancellation to the recorded course job; do not claim a runtime forecast without measurement",
+      "Use meaningful inert regression tests for refusal, authorization order, path/content mismatches, budget/ownership and failure retention; make check and make audit pass and obtain exact-head independent review",
+      "Preparation only: no remote provisioning or commands, actual model load/download, new license acceptance, GPU reservation/launch, paid API, shared cache/environment/host/VPN/runner change or generated Python execution; preserve T004/T028 historical no-go records, T006/data gates, two-human validation and all research configuration; lead reviews the concrete plan before later effects"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 86
   }
 ]
