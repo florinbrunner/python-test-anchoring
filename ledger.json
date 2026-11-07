@@ -12803,6 +12803,60 @@
         "op": "45b25e2c-368e-49c9-86c0-703258db4aa5",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794026356,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 13,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "9b33b3db81c44ce642d8a6a041ac70f44718d62b1047cd083eafe963827938b5",
+              "id": "issue:13",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+          "version": "def3136c2301b42f43c8c039692ead5612740ca459dfbde93f640dfa356eefb7"
+        },
+        "issue": 13,
+        "note": "Reconciled lead-authored managed Issue view after PR 64 at a75d641 and authoritative catalog sync: only implementation-registry.json added to T013 paths. No new human comment or approval. Florin/T013 later registers reviewed evaluation implementations within the existing protocol freeze and human-data gates; execution remains disabled pending approved activation evidence.",
+        "op": "b02d1b4c-b7ac-454e-bb6e-c7cf2dd2b878",
+        "session": "07770ad0-aafb-4288-afcc-9c5f9ef54485",
+        "task": "_intake",
+        "version": "def3136c2301b42f43c8c039692ead5612740ca459dfbde93f640dfa356eefb7"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794026356,
+            "disposition": "handled",
+            "issue": 13,
+            "note": "Reconciled lead-authored managed Issue view after PR 64 at a75d641 and authoritative catalog sync: only implementation-registry.json added to T013 paths. No new human comment or approval. Florin/T013 later registers reviewed evaluation implementations within the existing protocol freeze and human-data gates; execution remains disabled pending approved activation evidence.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "9b33b3db81c44ce642d8a6a041ac70f44718d62b1047cd083eafe963827938b5",
+                "id": "issue:13",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+            "version": "def3136c2301b42f43c8c039692ead5612740ca459dfbde93f640dfa356eefb7"
+          }
+        },
+        "op": "b02d1b4c-b7ac-454e-bb6e-c7cf2dd2b878",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -12892,28 +12946,23 @@
     },
     "13": {
       "epoch": 1,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794027229,
-        "session": "07770ad0-aafb-4288-afcc-9c5f9ef54485",
-        "version": "def3136c2301b42f43c8c039692ead5612740ca459dfbde93f640dfa356eefb7"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794003869,
-        "disposition": "baseline",
+        "at": 1794026356,
+        "disposition": "handled",
         "issue": 13,
-        "note": "Existing setup issue; future comments remain pending",
+        "note": "Reconciled lead-authored managed Issue view after PR 64 at a75d641 and authoritative catalog sync: only implementation-registry.json added to T013 paths. No new human comment or approval. Florin/T013 later registers reviewed evaluation implementations within the existing protocol freeze and human-data gates; execution remains disabled pending approved activation evidence.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "8607e797da42d48167fff85025a1ad1ac830a84f020f4cf0498d6c25c4ca62fa",
+            "hash": "9b33b3db81c44ce642d8a6a041ac70f44718d62b1047cd083eafe963827938b5",
             "id": "issue:13",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
-        "version": "3894bd26393a3a577cd9f2aad8d38484d5ea053da18dc83c3b43e7009fdf7c83"
+        "version": "def3136c2301b42f43c8c039692ead5612740ca459dfbde93f640dfa356eefb7"
       }
     },
     "14": {
@@ -16741,6 +16790,35 @@
           }
         },
         "op": "af7d435f-d435-4fa1-9460-8840985ec6cb",
+        "task": "_intake"
+      }
+    },
+    "b02d1b4c-b7ac-454e-bb6e-c7cf2dd2b878": {
+      "fingerprint": "289ab6fcb164cb7a8530ead9050dbe9181161b9362588170302e75bb3c504433",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794026356,
+            "disposition": "handled",
+            "issue": 13,
+            "note": "Reconciled lead-authored managed Issue view after PR 64 at a75d641 and authoritative catalog sync: only implementation-registry.json added to T013 paths. No new human comment or approval. Florin/T013 later registers reviewed evaluation implementations within the existing protocol freeze and human-data gates; execution remains disabled pending approved activation evidence.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "9b33b3db81c44ce642d8a6a041ac70f44718d62b1047cd083eafe963827938b5",
+                "id": "issue:13",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+            "version": "def3136c2301b42f43c8c039692ead5612740ca459dfbde93f640dfa356eefb7"
+          }
+        },
+        "op": "b02d1b4c-b7ac-454e-bb6e-c7cf2dd2b878",
         "task": "_intake"
       }
     },
