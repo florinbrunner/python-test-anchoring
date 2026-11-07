@@ -14190,6 +14190,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794028455,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "ace354b6-eeae-4ec1-8230-e0fd0ffeac33",
+          "base": "main",
+          "epoch": 1,
+          "head": "bcaddc56a2187b95950a080522a9435e36c41591",
+          "merge_commit": "a3dcc907e61ef183659c35aef0873444d0014d92",
+          "merged": false,
+          "pr": 66,
+          "same_repository": true,
+          "state": "open",
+          "task": "T010"
+        },
+        "head": "bcaddc56a2187b95950a080522a9435e36c41591",
+        "note": "Revalidated after normal base merge: both complete T010 files are byte-identical to accepted cbc2f40; the only incoming delta is independently accepted and merged ADMIN #67. Prior full procedure review and fresh independent calibration-patch review remain applicable. Exact current head accepted; routine pre-output freeze takes effect at merge.",
+        "op": "8070ca86-eb9a-4a22-8d5c-2b8207d447fc",
+        "pr": 66,
+        "session": "4e70a668-d3fc-4148-b9ee-875c72722c71",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "8070ca86-eb9a-4a22-8d5c-2b8207d447fc",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794028455,
+          "fix_rounds": 0,
+          "head": "bcaddc56a2187b95950a080522a9435e36c41591",
+          "note": "Revalidated after normal base merge: both complete T010 files are byte-identical to accepted cbc2f40; the only incoming delta is independently accepted and merged ADMIN #67. Prior full procedure review and fresh independent calibration-patch review remain applicable. Exact current head accepted; routine pre-output freeze takes effect at merge.",
+          "pr": 66,
+          "recoveries": 0,
+          "session": "4e70a668-d3fc-4148-b9ee-875c72722c71",
+          "task": "T010",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -17774,6 +17818,26 @@
         "task": "_intake"
       }
     },
+    "8070ca86-eb9a-4a22-8d5c-2b8207d447fc": {
+      "fingerprint": "ba54eb2c08d91d0eff13c718564deb8bc6ffa8c66dfe71616b6e82bf296077ea",
+      "result": {
+        "action": "review",
+        "op": "8070ca86-eb9a-4a22-8d5c-2b8207d447fc",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794028455,
+          "fix_rounds": 0,
+          "head": "bcaddc56a2187b95950a080522a9435e36c41591",
+          "note": "Revalidated after normal base merge: both complete T010 files are byte-identical to accepted cbc2f40; the only incoming delta is independently accepted and merged ADMIN #67. Prior full procedure review and fresh independent calibration-patch review remain applicable. Exact current head accepted; routine pre-output freeze takes effect at merge.",
+          "pr": 66,
+          "recoveries": 0,
+          "session": "4e70a668-d3fc-4148-b9ee-875c72722c71",
+          "task": "T010",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "8241797a-3641-4c9b-997a-12545233fae1": {
       "fingerprint": "876cac929db2edf6bcefc3e3305e55ec0396949b5c512a93627b106bd771cb19",
       "result": {
@@ -20332,10 +20396,10 @@
     },
     "66": {
       "actor": "florinbrunner",
-      "at": 1794028177,
+      "at": 1794028455,
       "fix_rounds": 0,
-      "head": "cbc2f40f1c90aa70fffad04294e35d15e33945ba",
-      "note": "Lead reviewed both complete files against T010 and existing metrics: all five explicit predicates, genuinely independent human annotations, phased blinding, ambiguity, invalid/missing suites, immutable scoring and separate random/targeted denominators are preserved. Minor calibration/status patch independently accepted by fresh session 29dc50f4-605f-4fca-a7f3-99ca92b79862 at this exact head. Existing checks and audits pass; no actual human annotation or research result asserted. This exact-head acceptance and merge freeze the routine procedure before affected runs.",
+      "head": "bcaddc56a2187b95950a080522a9435e36c41591",
+      "note": "Revalidated after normal base merge: both complete T010 files are byte-identical to accepted cbc2f40; the only incoming delta is independently accepted and merged ADMIN #67. Prior full procedure review and fresh independent calibration-patch review remain applicable. Exact current head accepted; routine pre-output freeze takes effect at merge.",
       "pr": 66,
       "recoveries": 0,
       "session": "4e70a668-d3fc-4148-b9ee-875c72722c71",
@@ -20724,7 +20788,7 @@
       ],
       "state": "review",
       "submission": {
-        "head": "cbc2f40f1c90aa70fffad04294e35d15e33945ba",
+        "head": "bcaddc56a2187b95950a080522a9435e36c41591",
         "pr": 66,
         "submitted_at": 1794027480
       },
