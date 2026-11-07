@@ -18,6 +18,10 @@ on their own checkout. Do not copy an environment into every worktree.
 - `make audit`: audit every registered dependency lock against current advisories.
 - `make housekeeping`: inventory branches, worktrees, unknown files and disk use.
 
+Local lint, formatting and secret scans include non-ignored new files before staging,
+as well as existing tracked files. Deleted files are omitted; symlinks are refused
+instead of reading or formatting their targets. Ignored caches stay outside the scan.
+
 Production functions require type annotations. Tests have their bodies type-checked
 without requiring annotations on every fixture. Dynamic GitHub JSON boundaries use
 explicit `Any` plus runtime transition checks; this is not full schema typing.
