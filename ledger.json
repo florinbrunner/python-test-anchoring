@@ -41371,6 +41371,50 @@
         },
         "task": "T036"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794131729,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "d4349591-c930-4bab-851b-6e0909157ea8",
+          "base": "main",
+          "epoch": 1,
+          "head": "a9520992180fbe7cf30457c68c0c550934df695b",
+          "merge_commit": "3a48524435cd3ec44aab4a246395d3b8e1db1064",
+          "merged": false,
+          "pr": 116,
+          "same_repository": true,
+          "state": "open",
+          "task": "T036"
+        },
+        "op": "30a73e01-20f4-43e2-9987-51dfd2084a66",
+        "pr": 116,
+        "session": "d4349591-c930-4bab-851b-6e0909157ea8",
+        "task": "T036"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794132869,
+          "progress": "claimed",
+          "session": "d4349591-c930-4bab-851b-6e0909157ea8",
+          "started_at": 1794129269
+        },
+        "op": "30a73e01-20f4-43e2-9987-51dfd2084a66",
+        "state": "review",
+        "submission": {
+          "head": "a9520992180fbe7cf30457c68c0c550934df695b",
+          "pr": 116,
+          "submitted_at": 1794131729
+        },
+        "task": "T036"
+      }
     }
   ],
   "intake": {
@@ -45528,6 +45572,28 @@
         },
         "op": "30678e66-8d55-4124-bd4a-c208ea42d02a",
         "task": "_intake"
+      }
+    },
+    "30a73e01-20f4-43e2-9987-51dfd2084a66": {
+      "fingerprint": "0f32bc2b2a39f80c0d647e94f95fff6c7d89c57250149795aa99588360a0e386",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794132869,
+          "progress": "claimed",
+          "session": "d4349591-c930-4bab-851b-6e0909157ea8",
+          "started_at": 1794129269
+        },
+        "op": "30a73e01-20f4-43e2-9987-51dfd2084a66",
+        "state": "review",
+        "submission": {
+          "head": "a9520992180fbe7cf30457c68c0c550934df695b",
+          "pr": 116,
+          "submitted_at": 1794131729
+        },
+        "task": "T036"
       }
     },
     "30e386e3-fe3b-4ef5-a8d9-b900da0bbe40": {
@@ -58589,9 +58655,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "3dc7d98d5270a02bc83024434b318c929d08a227",
+        "head": "a9520992180fbe7cf30457c68c0c550934df695b",
         "pr": 116,
-        "submitted_at": 1794130851
+        "submitted_at": 1794131729
       },
       "title": "Validate three prepared development references in isolation"
     }
