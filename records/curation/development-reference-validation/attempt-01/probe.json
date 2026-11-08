@@ -1,0 +1,40 @@
+{
+  "case": "probe",
+  "execution_enabled": false,
+  "boundary_verified": true,
+  "cleanup_confirmed": true,
+  "image_id": "sha256:82728f51231a8635a7be5b3bfdcbe88c33e96a419a770fd6d87856cb1e373373",
+  "container_name": "course-t002-e6113cbc4c184a82bd22b46ba49ee5cf",
+  "run_id": "e6113cbc4c184a82bd22b46ba49ee5cf",
+  "container_id": "1d0a8764f5ee7cd27794cd3aed57036c3cfafe8930ea0badc6e03921cd363116",
+  "configuration_verified": true,
+  "elapsed_seconds": 0.111,
+  "outer_state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-11-08T00:27:31.892370422Z",
+    "FinishedAt": "2026-11-08T00:27:31.952953714Z"
+  },
+  "capture": {
+    "returncode": 0,
+    "timed_out": false,
+    "overflow": false,
+    "input_requested": 0,
+    "input_written": 0,
+    "input_complete": true,
+    "input_error": null,
+    "client_reaped": true
+  },
+  "raw_output": "{\"active_nonloopback_interfaces\": [], \"cap_effective\": \"0000000000000000\", \"dev_writable\": false, \"environment\": {\"LANG\": \"C.UTF-8\", \"PATH\": \"/usr/local/bin:/usr/bin:/bin\", \"PYTEST_DISABLE_PLUGIN_AUTOLOAD\": \"1\", \"PYTHONDONTWRITEBYTECODE\": \"1\"}, \"fresh_tmp\": true, \"gid\": 65532, \"host_paths_absent\": true, \"interfaces\": [\"bonding_masters\", \"erspan0\", \"gre0\", \"gretap0\", \"ip6_vti0\", \"ip6gre0\", \"ip6tnl0\", \"ip_vti0\", \"lo\", \"sit0\", \"tunl0\"], \"ipv4_routes\": [], \"kind\": \"trusted_boundary_probe_v1\", \"limits\": {\"cpu.max\": \"100000 100000\", \"memory.max\": \"268435456\", \"memory.swap.max\": \"0\", \"pids.max\": \"32\"}, \"mounts\": {\"/\": {\"filesystem\": \"overlay\", \"options\": \"ro,relatime\"}, \"/dev\": {\"filesystem\": \"tmpfs\", \"options\": \"rw,nosuid\"}, \"/sys/fs/cgroup\": {\"filesystem\": \"cgroup2\", \"options\": \"ro,nosuid,nodev,noexec,relatime\"}, \"/tmp\": {\"filesystem\": \"tmpfs\", \"options\": \"rw,nosuid,nodev,noexec,relatime\"}}, \"no_new_privileges\": \"1\", \"python\": \"3.12.16\", \"root_write_denied\": true, \"seccomp\": \"2\", \"socket_denied\": true, \"tmp_bytes\": 16777216, \"tmp_roundtrip\": true, \"uid\": 65532}\n",
+  "raw_output_encoding": "latin-1",
+  "output_sha256": "ede537fabdd8d7049c7a5f8db09e571be507ccd992a1cb64a02ec2d7d0af9768",
+  "active_at_stop": false,
+  "removal_response_uncertain": false
+}

@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/77",
+  "stage": "specification/reference review pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "conditional",
+  "source_record": "mbpp-77-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Return True exactly when integer n is divisible by 11, meaning n = 11*k for some integer k. Return False otherwise. Zero and negative integers are included.",
+    "entry_point": "is_Diff",
+    "signature": "is_Diff(n: int) -> bool",
+    "imports": [
+      "from implementation import is_Diff"
+    ],
+    "domain": "One exact Python integer n; bool is excluded."
+  },
+  "reference_reasoning": "For any integer n, remainder n % 11 is zero exactly when n is an integer multiple of 11, including n=0 and negative multiples. The original reference directly tests this predicate. This is source-based reasoning, not execution.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        0
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        11
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        -22
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        12
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        -12
+      ],
+      "expected": false
+    }
+  ],
+  "upstream_inputs": {
+    "base_count": 3,
+    "plus_count": 116,
+    "total": 119,
+    "curated_in_domain": 117,
+    "outside_curated_domain": [
+      {
+        "position": 22,
+        "args": [
+          true
+        ],
+        "reason": "Boolean is accepted by upstream isinstance(int) but excluded from curated exact integers."
+      },
+      {
+        "position": 31,
+        "args": [
+          false
+        ],
+        "reason": "Boolean is accepted by upstream isinstance(int) but excluded from curated exact integers."
+      }
+    ],
+    "positions": "Zero-based combined base then plus; all original cases retained unchanged."
+  },
+  "validation_plan": "After reviewed source/plan registration, use verified isolation for all original reference inputs and separately report exact-integer versus upstream-only Boolean cases. Independently review a quotient/multiple-based oracle and fixed zero/negative controls; retain raw/partial receipts and boundary proof. No host execution or automatic retry.",
+  "defect_plan": "After two humans approve the specification/reference evidence, introduce a non-boundary conditional predicate/branch defect and independent valid witness. No faulty source or defect witness introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "November 7, 2026: second frozen-order candidate Mbpp/77 body inspected by Aarnav Codex author; permanently excluded from evaluation.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve underlying CC-BY-4.0 attribution and release Apache-2.0 notice. Proposed wording and plan prepared with Codex."
+}

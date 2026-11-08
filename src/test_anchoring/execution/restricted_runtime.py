@@ -17,9 +17,15 @@ from pathlib import Path
 from typing import Any
 
 from .curation_diagnostics import WitnessObserver, diagnostic_request
+from .curation_types import (
+    CURATION_GRAMMAR_VERSION,
+    CURATION_TYPE_REPORT_KIND,
+    admit_request_suite,
+    request_grammar,
+)
 from .framing import read_frame
 from .implementation_registry import implementation_entry
-from .permitted import GRAMMAR_VERSION, SuiteRejected, admit_suite
+from .permitted import SuiteRejected
 from .preparation import prepare
 from .restricted_report import (
     CURATION_REPORT_KIND,
@@ -149,9 +155,11 @@ def main() -> int:
     receipt = json.dumps(input_receipt(request), sort_keys=True).encode("utf-8") + b"\n"
     sys.stdout.buffer.write(receipt)
     sys.stdout.buffer.flush()
+    grammar_version = request_grammar(request)
+    kind = CURATION_TYPE_REPORT_KIND if grammar_version == CURATION_GRAMMAR_VERSION else REPORT_KIND
     report: dict[str, Any] = {
-        "kind": CURATION_REPORT_KIND if observer is not None else REPORT_KIND,
-        "grammar_version": GRAMMAR_VERSION,
+        "kind": CURATION_REPORT_KIND if observer is not None else kind,
+        "grammar_version": grammar_version,
         "registry_sha256": entry.registry_sha256,
         "suite_sha256": prepared.suite_sha256,
         "implementation_sha256": prepared.implementation_sha256,
@@ -173,7 +181,7 @@ def main() -> int:
     if observer is not None:
         report["curation_diagnostic"] = None
     try:
-        admission = admit_suite(request.suite, entry.public_functions)
+        admission = admit_request_suite(request, entry.public_functions)
     except SuiteRejected:
         pass
     else:

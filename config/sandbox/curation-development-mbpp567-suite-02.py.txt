@@ -1,0 +1,160 @@
+from implementation import issort_list
+
+def test_plus_017():
+    value = [2, 2, 10, 3, 4, 1, 1, 3, 3, 4]
+    original = value[:]
+    actual = issort_list(value)
+    assert actual is False
+    assert len(value) == len(original)
+    assert value == original
+    assert value[0] is original[0]
+    assert value[1] is original[1]
+    assert value[2] is original[2]
+    assert value[3] is original[3]
+    assert value[4] is original[4]
+    assert value[5] is original[5]
+    assert value[6] is original[6]
+    assert value[7] is original[7]
+    assert value[8] is original[8]
+    assert value[9] is original[9]
+
+def test_plus_018():
+    value = [2, 2, 10, 4, 1, 1, 3, 4]
+    original = value[:]
+    actual = issort_list(value)
+    assert actual is False
+    assert len(value) == len(original)
+    assert value == original
+    assert value[0] is original[0]
+    assert value[1] is original[1]
+    assert value[2] is original[2]
+    assert value[3] is original[3]
+    assert value[4] is original[4]
+    assert value[5] is original[5]
+    assert value[6] is original[6]
+    assert value[7] is original[7]
+
+def test_plus_019():
+    value = [1, 2, 4, 4, 6, 8, 10, 10, 12, 12, 6, 6, 12]
+    original = value[:]
+    actual = issort_list(value)
+    assert actual is False
+    assert len(value) == len(original)
+    assert value == original
+    assert value[0] is original[0]
+    assert value[1] is original[1]
+    assert value[2] is original[2]
+    assert value[3] is original[3]
+    assert value[4] is original[4]
+    assert value[5] is original[5]
+    assert value[6] is original[6]
+    assert value[7] is original[7]
+    assert value[8] is original[8]
+    assert value[9] is original[9]
+    assert value[10] is original[10]
+    assert value[11] is original[11]
+    assert value[12] is original[12]
+
+def test_plus_020():
+    value = [2, 2, 10, 3, 5, 1, 1, 3, 4]
+    original = value[:]
+    actual = issort_list(value)
+    assert actual is False
+    assert len(value) == len(original)
+    assert value == original
+    assert value[0] is original[0]
+    assert value[1] is original[1]
+    assert value[2] is original[2]
+    assert value[3] is original[3]
+    assert value[4] is original[4]
+    assert value[5] is original[5]
+    assert value[6] is original[6]
+    assert value[7] is original[7]
+    assert value[8] is original[8]
+
+def test_plus_021():
+    value = ['AwjEwVgE', 'AwjEwVgE', 'iiGTVHG', 'iTVHG']
+    original = value[:]
+    actual = issort_list(value)
+    assert actual is False
+    assert len(value) == len(original)
+    assert value == original
+    assert value[0] is original[0]
+    assert value[1] is original[1]
+    assert value[2] is original[2]
+    assert value[3] is original[3]
+
+def test_plus_022():
+    value = [2, 2, 10, 3, 4, 1, 3, 3, 4]
+    original = value[:]
+    actual = issort_list(value)
+    assert actual is False
+    assert len(value) == len(original)
+    assert value == original
+    assert value[0] is original[0]
+    assert value[1] is original[1]
+    assert value[2] is original[2]
+    assert value[3] is original[3]
+    assert value[4] is original[4]
+    assert value[5] is original[5]
+    assert value[6] is original[6]
+    assert value[7] is original[7]
+    assert value[8] is original[8]
+
+def test_plus_023():
+    value = ['AwjEwVgE', 'iTVHG', 'USyZK', 'EPA', 'USyZK']
+    original = value[:]
+    actual = issort_list(value)
+    assert actual is False
+    assert len(value) == len(original)
+    assert value == original
+    assert value[0] is original[0]
+    assert value[1] is original[1]
+    assert value[2] is original[2]
+    assert value[3] is original[3]
+    assert value[4] is original[4]
+
+def test_plus_024():
+    value = [2, 2, 10, 3, 5, 1, 1, 3, 4, 2]
+    original = value[:]
+    actual = issort_list(value)
+    assert actual is False
+    assert len(value) == len(original)
+    assert value == original
+    assert value[0] is original[0]
+    assert value[1] is original[1]
+    assert value[2] is original[2]
+    assert value[3] is original[3]
+    assert value[4] is original[4]
+    assert value[5] is original[5]
+    assert value[6] is original[6]
+    assert value[7] is original[7]
+    assert value[8] is original[8]
+    assert value[9] is original[9]
+
+def test_plus_025():
+    value = ['AwjEwVgE', '', 'iTVHG', 'EPA', 'EPA', 'EPA', '']
+    original = value[:]
+    actual = issort_list(value)
+    assert actual is False
+    assert len(value) == len(original)
+    assert value == original
+    assert value[0] is original[0]
+    assert value[1] is original[1]
+    assert value[2] is original[2]
+    assert value[3] is original[3]
+    assert value[4] is original[4]
+    assert value[5] is original[5]
+    assert value[6] is original[6]
+
+def test_plus_026():
+    value = ['AwjEwVgE', 'iiGTVHG', 'AwjEwVgE', 'iTVHG']
+    original = value[:]
+    actual = issort_list(value)
+    assert actual is False
+    assert len(value) == len(original)
+    assert value == original
+    assert value[0] is original[0]
+    assert value[1] is original[1]
+    assert value[2] is original[2]
+    assert value[3] is original[3]

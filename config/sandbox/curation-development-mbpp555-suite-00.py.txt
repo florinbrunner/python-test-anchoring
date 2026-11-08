@@ -1,0 +1,61 @@
+from implementation import difference
+
+def test_base_000():
+    value = 3
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 30
+
+def test_base_001():
+    value = 5
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 210
+
+def test_base_002():
+    value = 2
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 6
+
+def test_plus_000():
+    value = 0
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 0
+
+def test_plus_001():
+    value = 10
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 2970
+
+def test_plus_002():
+    value = 100
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 25497450
+
+def test_plus_003():
+    value = 101
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 26527650
+
+def test_plus_004():
+    value = 99
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 24497550
+
+def test_plus_005():
+    value = 1
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 0
+
+def test_plus_006():
+    value = 102
+    actual = difference(value)
+    assert type(actual) is int
+    assert actual == 27588756

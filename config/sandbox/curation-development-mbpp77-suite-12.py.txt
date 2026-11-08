@@ -1,0 +1,26 @@
+from implementation import is_Diff
+
+def test_control_000():
+    value = 0
+    actual = is_Diff(value)
+    assert actual is True
+
+def test_control_001():
+    value = -22
+    actual = is_Diff(value)
+    assert actual is True
+
+def test_control_002():
+    value = -12
+    actual = is_Diff(value)
+    assert actual is False
+
+def test_control_003():
+    value = 11000000000000000000000000000000
+    actual = is_Diff(value)
+    assert actual is True
+
+def test_control_004():
+    value = 11000000000000000000000000000001
+    actual = is_Diff(value)
+    assert actual is False

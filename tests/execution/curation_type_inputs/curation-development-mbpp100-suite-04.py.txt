@@ -1,0 +1,61 @@
+from implementation import next_smallest_palindrome
+
+def test_plus_037():
+    value = 45685
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 45754
+
+def test_plus_038():
+    value = 54
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 55
+
+def test_plus_039():
+    value = 35
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 44
+
+def test_plus_040():
+    value = 10
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 11
+
+def test_plus_041():
+    value = 45670
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 45754
+
+def test_plus_042():
+    value = 96
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 99
+
+def test_plus_043():
+    value = 45669
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 45754
+
+def test_plus_044():
+    value = 28
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 33
+
+def test_plus_045():
+    value = 11
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 22
+
+def test_plus_046():
+    value = 97
+    actual = next_smallest_palindrome(value)
+    assert type(actual) is int
+    assert actual == 99
