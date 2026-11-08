@@ -154,6 +154,10 @@ PROJECTIONS = {name: "complete-stdout" for name in COMMANDS}
 PROJECTIONS.update(config="allowlisted-exact-lines", partition="allowlisted-exact-tokens")
 
 
+class ObservationDeadline(Exception):
+    """Abort the whole payload instead of becoming an ordinary observation error."""
+
+
 def timestamp() -> str:
     return datetime.datetime.now(datetime.timezone.utc).isoformat()  # noqa: UP017 - Python 3.7+ payload
 
@@ -593,7 +597,7 @@ def collect() -> dict[str, Any]:
 
 def main() -> None:
     def expired(signum: int, frame: Any) -> None:
-        raise TimeoutError("Admission observation deadline")
+        raise ObservationDeadline("Admission observation deadline")
 
     signal.signal(signal.SIGALRM, expired)
     signal.alarm(HARD_SECONDS)
@@ -602,7 +606,7 @@ def main() -> None:
         encoded = json.dumps(result)
         if len(encoded.encode()) > REPORT_LIMIT:
             raise ValueError("Admission report exceeds bound")
-    except (OSError, ValueError, TimeoutError):
+    except (OSError, ValueError, ObservationDeadline):
         raise SystemExit("Read-only admission observation incomplete") from None
     finally:
         signal.alarm(0)

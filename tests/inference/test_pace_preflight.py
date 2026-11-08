@@ -9,6 +9,7 @@ import io
 import json
 import os
 import shutil
+import signal
 import stat
 import struct
 import subprocess
@@ -285,6 +286,40 @@ class PacePreflightTests(unittest.TestCase):
 
 
 class PaceAdmissionTests(unittest.TestCase):
+    @unittest.skipUnless(hasattr(signal, "SIGALRM"), "POSIX payload alarm required")
+    def test_hard_alarm_aborts_slow_path_observation_without_later_work_or_frame(self):
+        previous_handler = signal.getsignal(signal.SIGALRM)
+        output = io.StringIO()
+        events = []
+
+        def slow_stat(_path):
+            events.append("path-read-started")
+            time.sleep(10)
+            self.fail("Payload deadline did not interrupt the path read")
+
+        started = time.monotonic()
+        try:
+            with (
+                patch.object(admission_remote, "HARD_SECONDS", 1),
+                patch.object(Path, "lstat", slow_stat),
+                patch.object(admission_remote, "filesystem_metadata") as filesystem,
+                patch.object(admission_remote, "run_command") as command,
+                patch.object(admission_remote, "cgroup_metadata") as cgroup,
+                redirect_stdout(output),
+                self.assertRaisesRegex(SystemExit, "Read-only admission observation incomplete"),
+            ):
+                admission_remote.main()
+            filesystem.assert_not_called()
+            command.assert_not_called()
+            cgroup.assert_not_called()
+            self.assertEqual(events, ["path-read-started"])
+            self.assertEqual(output.getvalue(), "")
+            self.assertLess(time.monotonic() - started, 5)
+            self.assertEqual(signal.alarm(0), 0)
+        finally:
+            signal.alarm(0)
+            signal.signal(signal.SIGALRM, previous_handler)
+
     def test_v2_capture_preserves_v1_and_discards_authentication_bytes(self):
         data = self.admission_validation_sample()
         content = (
