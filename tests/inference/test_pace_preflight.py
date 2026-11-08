@@ -3183,7 +3183,11 @@ class TargetedFollowupTests(unittest.TestCase):
                 }
                 calls[stage].side_effect = followup.DeadlineExpired()
                 captured = io.StringIO()
-                with redirect_stdout(captured), self.assertRaises(SystemExit):
+                with (
+                    redirect_stdout(captured),
+                    patch.object(followup.os, "_exit", side_effect=SystemExit(70)),
+                    self.assertRaises(SystemExit),
+                ):
                     followup.main()
                 self.assertNotIn(followup.END, captured.getvalue())
                 if stage == "quota":
@@ -3200,7 +3204,11 @@ class TargetedFollowupTests(unittest.TestCase):
                 self.assertEqual(alarm.call_args.args, (followup.HARD_SECONDS,))
                 raise followup.DeadlineExpired()
 
-            with patch("builtins.print", side_effect=blocked_print), self.assertRaises(SystemExit):
+            with (
+                patch("builtins.print", side_effect=blocked_print),
+                patch.object(followup.os, "_exit", side_effect=SystemExit(70)),
+                self.assertRaises(SystemExit),
+            ):
                 followup.main()
             self.assertEqual(alarm.call_args.args, (0,))
 
@@ -3242,13 +3250,52 @@ class TargetedFollowupTests(unittest.TestCase):
                 redirect_stdout(captured),
             ):
                 started = time.monotonic()
-                with self.assertRaises(SystemExit):
+                with (
+                    patch.object(followup.os, "_exit", side_effect=SystemExit(70)),
+                    self.assertRaises(SystemExit),
+                ):
                     followup.main()
                 self.assertLess(time.monotonic() - started, 3)
                 later.assert_not_called()
                 self.assertNotIn(followup.END, captured.getvalue())
         finally:
             signal.signal(signal.SIGALRM, previous)
+
+    def test_actual_saturated_stdout_exits_without_shutdown_flush(self):
+        read_fd, write_fd = os.pipe()
+        process = None
+        try:
+            os.set_blocking(write_fd, False)
+            while True:
+                try:
+                    os.write(write_fd, b"x" * 4096)
+                except BlockingIOError:
+                    break
+            os.set_blocking(write_fd, True)
+            for collector, expected in (("lambda:{}", 70), ("lambda:int('invalid')", 71)):
+                source = (
+                    "import runpy; m=runpy.run_path(" + repr(str(Path(followup.__file__).resolve())) + "); "
+                    "g=m['main'].__globals__; g['HARD_SECONDS']=1; g['collect']="
+                    + collector
+                    + "; m['main']()"
+                )
+                started = time.monotonic()
+                process = subprocess.Popen(
+                    [sys.executable, "-I", "-S", "-B", "-c", source],
+                    stdin=subprocess.DEVNULL,
+                    stdout=write_fd,
+                    stderr=write_fd,
+                )
+                self.assertEqual(process.wait(timeout=3), expected)
+                self.assertLess(time.monotonic() - started, 3)
+            os.set_blocking(read_fd, False)
+            self.assertNotIn(followup.END.encode(), os.read(read_fd, 1048576))
+        finally:
+            if process is not None and process.poll() is None:
+                process.kill()
+                process.wait(timeout=2)
+            os.close(read_fd)
+            os.close(write_fd)
 
     def test_mount_stream_count_line_byte_bounds_and_invalid_identity(self):
         with tempfile.TemporaryDirectory() as temporary:

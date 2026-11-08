@@ -508,8 +508,14 @@ def main() -> None:
         print("\n" + BEGIN, flush=True)
         print(encoded, flush=True)
         print(END, flush=True)
-    except (DeadlineExpired, OSError, ValueError, TimeoutError, subprocess.TimeoutExpired):
-        raise SystemExit("Read-only follow-up incomplete") from None
+    except DeadlineExpired:
+        # Observation finally blocks already ran. SystemExit would flush a
+        # blocked stdout again during interpreter shutdown, past this alarm.
+        os._exit(70)
+    except (OSError, ValueError, TimeoutError, subprocess.TimeoutExpired):
+        # Even a fixed stderr diagnostic could block during shutdown. The local
+        # transport reports a nonzero SSH exit without saving an incomplete frame.
+        os._exit(71)
     finally:
         signal.alarm(0)
 
