@@ -13,7 +13,7 @@ from typing import Any
 
 from .contract import ExecutionEvidence, Observation, classify
 from .curation_diagnostics import diagnostic_request, validate_diagnostic
-from .curation_types import CURATION_GRAMMAR_VERSION, CURATION_TYPE_REPORT_KIND, request_grammar
+from .curation_types import curation_report_kind, request_grammar
 from .implementation_registry import implementation_entry
 from .preparation import ExecutionRequest, prepare
 
@@ -114,7 +114,7 @@ def _details(raw: bytes, request: ExecutionRequest) -> tuple[str, int, int, int]
         )
     entry = implementation_entry(prepared.implementation_sha256)
     grammar_version = request_grammar(request)
-    kind = CURATION_TYPE_REPORT_KIND if grammar_version == CURATION_GRAMMAR_VERSION else REPORT_KIND
+    kind = curation_report_kind(grammar_version, REPORT_KIND)
     for key, expected in (
         ("kind", CURATION_REPORT_KIND if diagnostic else kind),
         ("grammar_version", grammar_version),

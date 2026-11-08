@@ -1,0 +1,211 @@
+from implementation import find_Max_Num
+
+def test_plus_047():
+    argument_0 = [9, 8, 7, 6, 5, 4, 3, 2, 1]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 987654321
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+    digit_3 = argument_0[3]
+    assert type(digit_3) is int
+    digit_4 = argument_0[4]
+    assert type(digit_4) is int
+    digit_5 = argument_0[5]
+    assert type(digit_5) is int
+    digit_6 = argument_0[6]
+    assert type(digit_6) is int
+    digit_7 = argument_0[7]
+    assert type(digit_7) is int
+    digit_8 = argument_0[8]
+    assert type(digit_8) is int
+
+def test_plus_048():
+    argument_0 = [9, 9, 9, 3, 2, 2, 2, 2]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 99932222
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+    digit_3 = argument_0[3]
+    assert type(digit_3) is int
+    digit_4 = argument_0[4]
+    assert type(digit_4) is int
+    digit_5 = argument_0[5]
+    assert type(digit_5) is int
+    digit_6 = argument_0[6]
+    assert type(digit_6) is int
+    digit_7 = argument_0[7]
+    assert type(digit_7) is int
+
+def test_plus_049():
+    argument_0 = [9, 9, 3, 3, 2]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 99332
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+    digit_3 = argument_0[3]
+    assert type(digit_3) is int
+    digit_4 = argument_0[4]
+    assert type(digit_4) is int
+
+def test_plus_050():
+    argument_0 = [9, 5, 3, 2, 2, 1]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 953221
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+    digit_3 = argument_0[3]
+    assert type(digit_3) is int
+    digit_4 = argument_0[4]
+    assert type(digit_4) is int
+    digit_5 = argument_0[5]
+    assert type(digit_5) is int
+
+def test_plus_051():
+    argument_0 = [9, 9, 5, 2, 1]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 99521
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+    digit_3 = argument_0[3]
+    assert type(digit_3) is int
+    digit_4 = argument_0[4]
+    assert type(digit_4) is int
+
+def test_plus_052():
+    argument_0 = [9, 9, 3, 3, 2, 1]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 993321
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+    digit_3 = argument_0[3]
+    assert type(digit_3) is int
+    digit_4 = argument_0[4]
+    assert type(digit_4) is int
+    digit_5 = argument_0[5]
+    assert type(digit_5) is int
+
+def test_plus_053():
+    argument_0 = [9, 5, 2, 2]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 9522
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+    digit_3 = argument_0[3]
+    assert type(digit_3) is int
+
+def test_plus_054():
+    argument_0 = [9, 9, 4, 4, 2, 2, 1]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 9944221
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+    digit_3 = argument_0[3]
+    assert type(digit_3) is int
+    digit_4 = argument_0[4]
+    assert type(digit_4) is int
+    digit_5 = argument_0[5]
+    assert type(digit_5) is int
+    digit_6 = argument_0[6]
+    assert type(digit_6) is int
+
+def test_plus_055():
+    argument_0 = [9, 9, 1]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 991
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+
+def test_plus_056():
+    argument_0 = [9, 3, 3, 2, 2, 2, 1]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 9332221
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+    digit_3 = argument_0[3]
+    assert type(digit_3) is int
+    digit_4 = argument_0[4]
+    assert type(digit_4) is int
+    digit_5 = argument_0[5]
+    assert type(digit_5) is int
+    digit_6 = argument_0[6]
+    assert type(digit_6) is int
