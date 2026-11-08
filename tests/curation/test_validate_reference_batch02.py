@@ -14,6 +14,61 @@ from scripts.curation import validate_reference_batch02 as driver
 
 
 class Batch02ExecutionTests(unittest.TestCase):
+    def test_retained_attempt_and_promoted_image_preserve_executed_intent(self):
+        records = driver.ROOT / driver.RECORDS
+        result = json.loads((records / "result.json").read_bytes())
+        reviewed = (records / "execution-plan.json").read_bytes()
+        executed = (records / "attempt-01/plan.json").read_bytes()
+        self.assertEqual(driver.common.digest(reviewed), result["reviewed_plan_sha256"])
+        self.assertEqual(driver.common.digest(executed), result["executed_plan_sha256"])
+        self.assertNotEqual(reviewed, executed)
+        self.assertEqual(json.loads(reviewed), json.loads(executed))
+        self.assertEqual(
+            (records / "executed-driver.py.txt").read_bytes(), (driver.ROOT / driver.DRIVER).read_bytes()
+        )
+        self.assertEqual(
+            driver.common.digest((records / "executed-driver.py.txt").read_bytes()),
+            result["executed_driver_sha256"],
+        )
+        image = json.loads((records / "image.json").read_bytes())
+        runtime = json.loads((records / "attempt-01/runtime.json").read_bytes())
+        promoted = json.loads((driver.ROOT / "config/sandbox/reusable-image.json").read_bytes())
+        for key in (*driver.IMAGE_KEYS, "image_id"):
+            self.assertEqual(promoted[key], image[key])
+            if key != "base_image":
+                self.assertEqual(runtime[key], image[key])
+        ids: set[str] = set()
+        passed = 0
+        plan = json.loads(executed)
+        for index in [None, *range(13, 49)]:
+            stem = "probe" if index is None else f"request-{index:02}"
+            receipt = json.loads((records / f"attempt-01/{stem}.json").read_bytes())
+            self.assertTrue(receipt["boundary_verified"])
+            self.assertTrue(receipt["cleanup_confirmed"])
+            self.assertNotIn(receipt["container_id"], ids)
+            ids.add(receipt["container_id"])
+            self.assertEqual(
+                hashlib.sha256(receipt["raw_output"].encode("latin-1")).hexdigest(), receipt["output_sha256"]
+            )
+            if index is not None:
+                row = plan["schedule"][index - 13]
+                outcome = receipt["outcome"]
+                self.assertEqual(outcome["status"], "passed")
+                self.assertEqual(
+                    (outcome["collected"], outcome["passed"], outcome["failed"]),
+                    (row["case_count"], row["case_count"], 0),
+                )
+                for key in ("suite_sha256", "implementation_sha256"):
+                    self.assertEqual("sha256:" + outcome[key], row[key])
+                passed += outcome["passed"]
+        self.assertEqual((len(ids), passed), (37, 339))
+        self.assertEqual(result["passed_cases"], passed)
+        self.assertFalse(result["master_complete"])
+        self.assertEqual(
+            (records / "attempt-01/services-before.jsonl").read_bytes(),
+            (records / "attempt-01/services-after.jsonl").read_bytes(),
+        )
+
     def test_immutable_master_subset_and_registry_are_bound(self):
         master, _ = driver.baseline.verified_master()
         with patch(

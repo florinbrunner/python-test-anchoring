@@ -409,7 +409,7 @@ CC-BY-4.0 terms and retained release Apache-2.0 notice. Codex prepared these ora
 proposals, assertions, parser changes, tests and operational prose. Humans must
 verify the contributions and substantially revise coursework prose before submission.
 
-## Three-reference subset: preparation for isolated validation (T036)
+## Three-reference subset: isolated validation (T036)
 
 On November 8, 2026, [Issue #114](https://github.com/florinbrunner/python-test-anchoring/issues/114)
 registered an execution subset before observing outcomes. It includes only Mbpp/57,
@@ -424,10 +424,12 @@ The [operator plan](../../records/curation/development-reference-batch-02-valida
 binds every original global index and suite/reference hash, current source and host
 inputs, concrete build command and the fixed serial execution command. Three exact
 reference entries are enrolled in the active registry; membership is eligibility
-only. One reviewed image build completed. This revision enables the single execution
-phase, pending lead review of its exact head and current technical CI. The reusable
-image is unchanged and cannot verify the new registry. No isolation probe or
-reference has been executed for this subset.
+only. One reviewed image build and one isolated validation attempt completed. The
+[result record](../../records/curation/development-reference-batch-02-validation/result.json)
+reports 339 passed cases/tests: 316 originals and 23 controls. These are case counts,
+not assertion counts; a case can contain several assertions. The reusable-image
+manifest now names the exact built image whose runtime, isolation and cleanup were
+verified by this attempt.
 
 The unchanged T035 generator assumes its historical active registry and therefore
 refuses the evolved registry. The new baseline verifier instead checks the exact
@@ -455,12 +457,40 @@ The receipt confirms unchanged shared services, zero remaining course containers
 and removal of the owned build context. It does not establish runtime isolation.
 
 The retained image, sampled capacity and preservation evidence received independent
-review. Next, the lead reviews this exact execution activation and current technical
-CI before approving the sole fresh-probe-plus-36-request command. No probe or
-reference execution has occurred yet. The operator reserves one exclusive attempt, probes isolation first and
-runs at most ten cases per fresh serial container. It keeps global request indices,
-raw receipts, partial outcomes, unstarted/unretained counts and cleanup evidence; it
-never automatically retries. An unsuccessful or interrupted attempt remains evidence.
+review. After exact-head execution review and technical CI, the lead
+[approved one attempt](https://github.com/florinbrunner/python-test-anchoring/pull/116#issuecomment-6719958389).
+The [fresh probe](../../records/curation/development-reference-batch-02-validation/attempt-01/probe.json)
+verified isolation before all 36 serial requests completed in distinct containers,
+with at most ten cases per request. All 37 containers, including the probe, have
+confirmed cleanup. There were no unstarted or unretained requests, no retries and
+no changes to prepared bytes or the eight shared-service snapshots.
+The [summary](../../records/curation/development-reference-batch-02-validation/attempt-01/summary.json)
+and raw request receipts retain the original global indices and denominators.
+
+| Reference | Passed original cases | Passed separate controls |
+| --- | ---: | ---: |
+| Mbpp/57 | 105 | 6 |
+| Mbpp/226 | 107 | 7 |
+| Mbpp/308 | 104 | 10 |
+| Total | 316 | 23 |
+
+The exact [executed driver](../../records/curation/development-reference-batch-02-validation/executed-driver.py.txt)
+and both plan versions remain unchanged. The reviewed plan has SHA-256
+`e23de1ec3226a0cc6c48f1a1252156f46555fb4edb16df58041b97e0124107a0`;
+the [executed intent](../../records/curation/development-reference-batch-02-validation/attempt-01/plan.json)
+has SHA-256 `2b784733f5485f3d7ac43857cad8a736325b6b09cb81ee98fc11c78877c688cb`.
+Their parsed key/value pairs and all ordered lists are identical. Only ordering of
+the 19 host-input hash object keys differs: the driver reconstructs that mapping
+from a set before serializing the executed intent. Neither byte version was
+normalized afterward. Their activation flags and next-action text are historical
+intent; the exclusive attempt directory prevents reuse. No further execution is
+authorized by this result.
+
+The scanner permits output checksum fields only for the finite probe/request paths
+and recomputes them from retained raw bytes. The two input hashes in each request
+outcome must match that request's immutable master entry and independently hashed
+suite/reference bytes at their exact structured fields. Other paths, altered
+material, misplaced fields and unrelated entropy still fail.
 
 These are engineering checks of references. Mbpp/57 and Mbpp/308 domain approval
 remains pending, and all candidates retain the separate two-human specification and
