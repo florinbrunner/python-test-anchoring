@@ -43101,6 +43101,62 @@
         },
         "task": "T037"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794141111,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 117,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "68e01ee5abacf0af9113ce4c08f35e7fdc58fa754d6ff1b63d1761881eef0c93",
+              "id": "issue:117",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117",
+          "version": "8003d71ea7a6ff423da4bc30d1e4dc911d1af81caabf4d2d3ad2ff123e7a1489"
+        },
+        "issue": 117,
+        "op": "1e6ac6ae-48ce-4443-b841-5ce7021ebedd",
+        "session": "384bda3c-b968-44b8-ae90-5934e52dded7",
+        "task": "_intake",
+        "version": "8003d71ea7a6ff423da4bc30d1e4dc911d1af81caabf4d2d3ad2ff123e7a1489"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794142011,
+            "session": "384bda3c-b968-44b8-ae90-5934e52dded7",
+            "version": "8003d71ea7a6ff423da4bc30d1e4dc911d1af81caabf4d2d3ad2ff123e7a1489"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794139873,
+            "disposition": "handled",
+            "issue": 117,
+            "note": "Agent-authored scope proposal reconciled to independently accepted registration PR118 at 68e856ffa541518cfce97df9978b85aa53fd0328; 339 tests and three audits passed, required CI pending. Next owner Florin lead merges on required CI, syncs catalog and claims T037 for inert preparation only; no human approval or execution authority inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "124f715e6abc1d09da7ebcdcadac2eaa516392e176a758722b713bba173df307",
+                "id": "issue:117",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117",
+            "version": "08dc38bcdc6f1f791d080412bbc4ad63fd17093bd32defd058324c35441df43a"
+          }
+        },
+        "op": "1e6ac6ae-48ce-4443-b841-5ce7021ebedd",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -43308,8 +43364,13 @@
       }
     },
     "117": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794142011,
+        "session": "384bda3c-b968-44b8-ae90-5934e52dded7",
+        "version": "8003d71ea7a6ff423da4bc30d1e4dc911d1af81caabf4d2d3ad2ff123e7a1489"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794139873,
@@ -46080,6 +46141,40 @@
           }
         },
         "op": "1dee1f15-1810-4356-907b-c59b0bebf95d",
+        "task": "_intake"
+      }
+    },
+    "1e6ac6ae-48ce-4443-b841-5ce7021ebedd": {
+      "fingerprint": "ec377c1f19dccc9732c1d6a06e0792cf25994f1e962e8feee27067909398fb71",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794142011,
+            "session": "384bda3c-b968-44b8-ae90-5934e52dded7",
+            "version": "8003d71ea7a6ff423da4bc30d1e4dc911d1af81caabf4d2d3ad2ff123e7a1489"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794139873,
+            "disposition": "handled",
+            "issue": 117,
+            "note": "Agent-authored scope proposal reconciled to independently accepted registration PR118 at 68e856ffa541518cfce97df9978b85aa53fd0328; 339 tests and three audits passed, required CI pending. Next owner Florin lead merges on required CI, syncs catalog and claims T037 for inert preparation only; no human approval or execution authority inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "124f715e6abc1d09da7ebcdcadac2eaa516392e176a758722b713bba173df307",
+                "id": "issue:117",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117",
+            "version": "08dc38bcdc6f1f791d080412bbc4ad63fd17093bd32defd058324c35441df43a"
+          }
+        },
+        "op": "1e6ac6ae-48ce-4443-b841-5ce7021ebedd",
         "task": "_intake"
       }
     },
