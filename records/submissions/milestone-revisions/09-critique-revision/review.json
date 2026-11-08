@@ -1,0 +1,94 @@
+{
+  "version": "09-critique-revision",
+  "task": "T007",
+  "date": "2026-11-08",
+  "timezone": "America/New_York",
+  "purpose": "User-requested one-page revision based on critique; clarify experiment and recovery plan while preserving evidence limits.",
+  "author_session": "d8661c7a-cafc-452f-b73d-ca869b596d49",
+  "epoch": 1,
+  "pr": 52,
+  "coordination": "Integration lead confirmed exclusive worktree handoff to revision chat; lead retains integration. Same review reservation, no duplicate claim or lease renewal.",
+  "source": {
+    "path": "docs/deliverables/milestone/milestone.md",
+    "sha256": "sha256:2f3e65272f6f3092cd7c05938304703cff829ca29f744b7af6726952406bb7cf"
+  },
+  "pdf": {
+    "path": "docs/deliverables/milestone/milestone.pdf",
+    "sha256": "sha256:670d5795f47d46d32874b72ffce09a14e16aef7b115cdf9d572bfbae63d38253"
+  },
+  "extraction": {
+    "path": "records/submissions/milestone-revisions/09-critique-revision/extracted.txt",
+    "sha256": "sha256:319b1e3819ee2b2a2bd44b31e16acfffabe41cdfd3f210c2873a2b63eff5a70e"
+  },
+  "layout": {
+    "pages": 1,
+    "paper": "Letter",
+    "body_font_pt": 10.5,
+    "words_including_headings_footer": 555,
+    "source_pdf_words_match": true
+  },
+  "changes": [
+    "Define paired A-minus-B detection rates, 100 held-out MBPP+ tasks, three seeds, 20 disjoint development tasks and existing support rule.",
+    "State no model pilot or empirical estimate; retain 109 reference inputs, direct duplicate witness, guided human-review limits and 465-case breakdown.",
+    "Link exact committed authored executor receipt; keep scorer fixtures distinct from executor path.",
+    "Add proposed November 8-10 recovery checkpoints and missed-checkpoint action; retain established experiment/analysis windows and November 19/26/December 3 targets."
+  ],
+  "planning_limits": "New November 8-10 checkpoints are proposed targets, not confirmed teammate commitments, new run approval or an extension-clock reset. Research-scope changes require a dated amendment.",
+  "evidence_limits": [
+    "Authored curation and engineering evidence, not model-generated or held-out results; finite tests do not prove universal correctness.",
+    "Aarnav guided review with prior defect exposure; neither attestation proves independent replay of 109 cases.",
+    "Four additional references inactive pending two human reviews before defects; complete development roster unfinished.",
+    "No installed/runtime-verified inference environment or model pilot; unresolved infrastructure remains separate."
+  ],
+  "evidence_sources": [
+    "docs/research/protocol.md",
+    "docs/operations/implementation-plan.md",
+    "config/sandbox/reusable-api-attempt-01.json",
+    "records/submissions/milestone-refresh.json",
+    "https://github.com/florinbrunner/python-test-anchoring/pull/110"
+  ],
+  "historical_preservation": {
+    "unchanged_file_count": 65,
+    "scope": "Every pre-existing milestone-revisions file and final scheduled milestone-refresh.json verified byte-identical; original scientific evidence untouched.",
+    "base_commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/8c41d98585a68577c2b4197fc47b4c6bff6e77cf"
+  },
+  "detector": {
+    "status": "not_run_for_this_revision",
+    "reason": "No current user request for a detector audit. Earlier exact-byte scans remain historical only.",
+    "prior_scan_record": "records/submissions/milestone-revisions/08-refresh-2000/scan.json",
+    "detector_informed_rewrite_budget_restarted": false
+  },
+  "validation": {
+    "make_check": "passed: 246 tests plus static, repository and protocol checks",
+    "make_audit": "passed: both dependency locks; no known vulnerabilities found",
+    "visual_review": "Root inspected one-page render: no clipping, overlap or broken glyphs; original body size retained.",
+    "diff_check": "passed: no whitespace errors"
+  },
+  "scoped_artifact_review": {
+    "reviewer_session": "045b945d-7fc7-43b6-98c2-eac9d24bea70",
+    "verdict": "accept",
+    "human_approval": false,
+    "full_task_complete": false,
+    "scope": "Independent exact-source/PDF review verified facts, one-page visual layout, text identity, protocol match, all 49 additional-reference receipts, original witness limits, executor hyperlink and proposed recovery dates; no blocking findings.",
+    "source_sha256": "sha256:2f3e65272f6f3092cd7c05938304703cff829ca29f744b7af6726952406bb7cf",
+    "pdf_sha256": "sha256:670d5795f47d46d32874b72ffce09a14e16aef7b115cdf9d572bfbae63d38253",
+    "operational_delta": "Accepted: 65 historical files byte-identical; extraction identity verified; no new detector score, human approval, submission or schedule reset claimed."
+  },
+  "human_review": {
+    "status": "pending",
+    "scope": "Humans must understand/verify contributions and substantially revise AI-assisted prose; this agent edit is not that attestation."
+  },
+  "submission": {
+    "uploader": null,
+    "receipt": null,
+    "submitted_at": null
+  },
+  "retention": {
+    "owner": "Florin / T007",
+    "review_by": "2027-01-31",
+    "purpose": "Exact revised-artifact review and preservation evidence; Git retains the source/PDF bytes."
+  },
+  "created_at": "2026-11-08T05:49:59.129936+00:00",
+  "base_commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/8c41d98585a68577c2b4197fc47b4c6bff6e77cf",
+  "completed_at": "2026-11-08T05:52:04.956788+00:00"
+}

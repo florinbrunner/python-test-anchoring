@@ -1,7 +1,7 @@
 # Milestone preparation and submission status
 
-Updated November 7, 2026 for the final 20:00 ET factual refresh. T007 remains in
-review under session `d8661c7a-cafc-452f-b73d-ca869b596d49`, epoch 1, in
+Updated November 8, 2026 for Florin's requested critique-based revision. T007 remains
+in review under session `d8661c7a-cafc-452f-b73d-ca869b596d49`, epoch 1, in
 [PR 52](https://github.com/florinbrunner/python-test-anchoring/pull/52).
 
 The [source](../../docs/deliverables/milestone/milestone.md) and
@@ -10,6 +10,22 @@ presentation. That presentation does not record human authorship review or cours
 submission. Humans must understand and verify the contributions and substantially
 revise AI-assisted prose. An uploader still needs to be designated; no upload receipt
 is recorded. The data reviews below are separate from document authorship review.
+
+## Current artifact
+
+The [revision record](milestone-revisions/09-critique-revision/review.json) binds the
+revised source and one-page PDF. It defines the MBPP+ primary outcome and decision
+rule, foregrounds the absent model pilot, links the working authored executor
+example, and adds proposed November 8-10 checkpoints with a missed-checkpoint action.
+These proposed dates are planning targets, not newly obtained team commitments or
+run authorization. Existing November 19/26 targets and the original extension clock
+are unchanged. The artifact retains all current curation counts and review limits.
+
+The lead explicitly handed this existing T007 worktree to the revision chat, retaining
+session/epoch and PR 52; no new claim, branch, coordinator or scheduled refresh was
+created. This is an editorial revision using the write-like-florin and PDF skills,
+not a detector-informed rewrite. No detector result exists for these revised bytes.
+The prior scheduled refresh and its exact scanned artifacts remain unchanged.
 
 ## Current evidence
 
@@ -51,23 +67,28 @@ validation, model performance or held-out results. Generic actual-return diagnos
 are absent. [Exact-head review](https://github.com/florinbrunner/python-test-anchoring/pull/103#issuecomment-6715214988)
 retains the evidence limitations.
 
-The archived 08:52 UTC PACE inventory established access, allocation metadata and
-readable checkpoint entries. Recovered owner compatibility output at 18:58 UTC
-adds Linux x86_64, glibc 2.34, Python 3.11.9 and Slurm 26.05.4. This is not an
-original collector-success receipt or compute-node runtime proof. PR 91 contains
-tested provisioning components. T030 [PR 96](https://github.com/florinbrunner/python-test-anchoring/pull/96)
-at `42080506a5fe3a8ecf5e00900e5cb517f307b22d` adds reviewed held-job binding;
-transport, CPU launcher, allocation bounds, membership and supervision, actual
-installation/package/ABI checks and checkpoint/tokenizer verification remain pending.
-Current node/storage admission and a frozen run manifest are also still required.
-The approved pilot ceiling remains one GPU-hour on one GPU, and the original
-hour-26 cutoff for new runs remains in force. Document refreshes grant no research
-execution authority. November 19 readiness and November 26 recovery remain the targets.
+The archived PACE inventory and recovered compatibility output established access,
+allocation metadata, readable checkpoint entries and login-platform compatibility.
+The integration lead's November 8 handoff additionally confirms the actual read-only
+admission report at 05:36:17 UTC: CPU partition/account/QoS metadata returned and the
+course root remains absent; quota timed out, mount information exceeded the read
+bound and the cgroup-configuration read failed. [PR 110](https://github.com/florinbrunner/python-test-anchoring/pull/110)
+retains the current T030 work; older PR 91/96 work is not completed provisioning.
+Admission, installation/package/ABI checks, checkpoint/tokenizer verification and
+the frozen run manifest remain incomplete. No CPU/GPU allocation, installation,
+model pilot or held-out results followed from the read-only observation. The pilot
+ceiling remains one GPU-hour on one GPU. This revision grants no research execution
+authority and does not reset the original hour-26 milestone cutoff.
 
-## Artifact and detector evidence
+## Current review and historical detector evidence
+
+The current revision's independent artifact review, source/PDF identity and checks
+are recorded separately in the [revision record](milestone-revisions/09-critique-revision/review.json).
+The following detector observations apply only to the unchanged historical
+November 7 20:00 artifact. They do not describe the revised November 8 document.
 
 The [20:00 scan record](milestone-revisions/08-refresh-2000/scan.json) binds the exact
-source, PDF, extraction, submitted text, observed UI and screenshot. The final Letter
+source, PDF, extraction, submitted text, observed UI and screenshot. That historical Letter
 PDF has one page, 10.5-point body text and 575 words. Its independent scoped facts
 and layout verdict is retained in that record. The lead also inspected the exact page.
 
@@ -87,16 +108,15 @@ wording to retain one-page legibility; it does not chase a detector score.
 
 Codex used the write-like-florin and PDF skills. The submission retains explicit
 implementation and writing-assistance attribution. No human document approval,
-full T007 acceptance or coursework upload is recorded. Required checks and actual
-completion time are retained in the [refresh record](milestone-refresh.json).
+full T007 acceptance or coursework upload is recorded. The [refresh record](milestone-refresh.json)
+is the preserved final scheduled-refresh snapshot; its hashes and scan status apply
+to the November 7 artifact, not the current revision.
 
 ## Schedule and retention
 
-This is the final scheduled refresh. No further milestone refresh slots remain;
-ordinary intake, integration and implementation monitoring continues. The same lead
-heartbeat owns removal of only the temporary refresh assignment after this artifact
-is committed and resubmitted. The automation update result belongs in the operational
-completion handoff, separate from the submission document. No duplicate monitor exists.
+The six-slot scheduled refresh assignment completed on November 7 and the lead
+removed its temporary assignment. This user-requested revision does not restart it.
+Ordinary intake, integration and implementation monitoring continues.
 
 The [baseline](milestone-revisions/00-baseline/scan.json),
 [three](milestone-revisions/01-rewrite/scan.json)
