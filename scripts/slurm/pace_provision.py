@@ -30,6 +30,7 @@ from scripts.slurm import pace_layout as layout
 from scripts.slurm import pace_metadata as metadata
 from scripts.slurm import pace_runtime as runtime
 from scripts.slurm import pace_wheels as wheels
+from scripts.slurm.pace_trampoline import MAX_LOG_BYTES
 
 COURSE = metadata.COURSE
 CHECKOUT = COURSE / "checkouts/pilot"
@@ -39,7 +40,6 @@ QUOTA = Path("/opt/pace-common/bin/pace-quota")
 CEILING = 20_000_000_000
 RESERVE = 2_000_000_000
 MAX_RECEIPT = 10_000_000
-MAX_LAUNCH_LOG_BYTES = 1_000_000
 FILES = frozenset(
     {
         "scripts/slurm/__init__.py",
@@ -360,7 +360,7 @@ def _verify_inputs(
                 or log.st_uid != os.getuid()
                 or log.st_nlink != 1
                 or log.st_mode & 0o022
-                or log.st_size > MAX_LAUNCH_LOG_BYTES
+                or log.st_size > MAX_LOG_BYTES
             ):
                 raise ValueError("Launch log is unsafe or exceeds its bound")
 

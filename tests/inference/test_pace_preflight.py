@@ -1354,6 +1354,7 @@ class CPULaunchTests(unittest.TestCase):
         self.intent = launch.make_intent(
             self.bundle.bundle,
             manifest_sha256=self.bundle.manifest_sha256,
+            authority_actor="clinder2",
             session="23fad868-9971-4741-bb1c-68301ddf876d",
             epoch=4,
             attempt_id="12345678-1234-4234-8234-123456789abc",
@@ -1405,6 +1406,7 @@ class CPULaunchTests(unittest.TestCase):
         intent = launch.make_intent(
             self.bundle.bundle,
             manifest_sha256=self.bundle.manifest_sha256,
+            authority_actor="clinder2",
             session="23fad868-9971-4741-bb1c-68301ddf876d",
             epoch=4,
             attempt_id="12345678-1234-4234-8234-123456789abc",
@@ -1415,8 +1417,8 @@ class CPULaunchTests(unittest.TestCase):
         admission["parent_uid"] = os.getuid()
         return intent, admission
 
-    def trampoline_fixture(self):
-        course = self.root / "trampoline-course"
+    def trampoline_fixture(self, name="trampoline-course"):
+        course = self.root / name
         checkout = course / "checkouts/pilot"
         (checkout / "scripts/slurm").mkdir(parents=True, mode=0o700)
         (course / "logs").mkdir(mode=0o700)
@@ -1424,6 +1426,7 @@ class CPULaunchTests(unittest.TestCase):
             intent = launch.make_intent(
                 self.bundle.bundle,
                 manifest_sha256=self.bundle.manifest_sha256,
+                authority_actor="clinder2",
                 session="23fad868-9971-4741-bb1c-68301ddf876d",
                 epoch=4,
                 attempt_id="12345678-1234-4234-8234-123456789abc",
@@ -1474,10 +1477,77 @@ class CPULaunchTests(unittest.TestCase):
         self.assertNotIn(b"fixture-secret-not-retained", (course / "logs/cpu-123.log").read_bytes())
         self.assertEqual(stat.S_IMODE((course / "logs/cpu-123.log").stat().st_mode), 0o600)
 
+    def run_exported_trampoline(self, *, child_source=None, missing_runtime=False, name="exported"):
+        course, checkout, intent, payload, environment, path = self.trampoline_fixture(name)
+        shutil.copytree(self.bundle.bundle / "course/checkouts/pilot", checkout, dirs_exist_ok=True)
+        if child_source is not None:
+            child = checkout / "scripts/slurm/pace_launch.py"
+            child.chmod(0o600)
+            child.write_text(child_source)
+            child.chmod(0o444)
+        if missing_runtime:
+            (checkout / "scripts/slurm/pace_runtime.py").unlink()
+        with (
+            patch.object(provision, "COURSE", course),
+            patch.object(provision.metadata, "KNOWN_PYTHON", Path(sys.executable)),
+        ):
+            script = launch.render_cpu_batch(intent, course_root=course)
+        result = subprocess.run(
+            ["/bin/bash", "-c", script],
+            env=environment | {"PATH": os.defpath, "PYTHONPATH": str(self.source)},
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            timeout=15,
+            check=False,
+        )
+        self.assertEqual(result.stdout, b"")
+        self.assertEqual(result.stderr, b"")
+        log = course / "logs/cpu-123.log"
+        self.assertLessEqual(log.stat().st_size, trampoline.MAX_LOG_BYTES)
+        self.assertFalse((course / "venvs").exists())
+        return course, result, self.log_frames(log)
+
+    def test_exported_isolated_script_records_missing_runtime_without_install(self):
+        course, result, rows = self.run_exported_trampoline(missing_runtime=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(rows[-1][0]["event"], "failed_before_completion")
+        self.assertEqual(rows[-1][0]["error_type"], "ModuleNotFoundError")
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "PACE/Linux waitid(WNOWAIT) required")
+    def test_exported_isolated_script_child_writes_and_hashes_3mib_file(self):
+        source = (
+            "def run_job(payload):\n"
+            "    import hashlib\n"
+            "    from pathlib import Path\n"
+            "    target = Path(__file__).resolve().parents[4] / 'ordinary-3MiB.bin'\n"
+            "    target.write_bytes(b'x' * (3 * 1024 * 1024))\n"
+            "    print(hashlib.sha256(target.read_bytes()).hexdigest())\n"
+        )
+        course, result, rows = self.run_exported_trampoline(child_source=source)
+        self.assertEqual(result.returncode, 0)
+        ordinary = course / "ordinary-3MiB.bin"
+        self.assertEqual(ordinary.stat().st_size, 3 * 1024 * 1024)
+        self.assertEqual(rows[-1][0]["status"], "ok")
+        self.assertTrue(rows[-1][0]["direct_child_reaped"])
+        self.assertTrue(rows[-1][0]["group_cleanup_signalled"])
+        self.assertEqual(rows[-1][1].strip(), hashlib.sha256(ordinary.read_bytes()).hexdigest().encode())
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "PACE/Linux waitid(WNOWAIT) required")
+    def test_exported_isolated_script_bounds_real_stdout_and_stderr(self):
+        for fd in (1, 2):
+            with self.subTest(fd=fd):
+                source = (
+                    "def run_job(payload):\n"
+                    "    import os\n"
+                    "    while True:\n"
+                    f"        os.write({fd}, b'x' * 65536)\n"
+                )
+                course, result, rows = self.run_exported_trampoline(child_source=source, name=f"noisy-{fd}")
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(rows[-1][0]["status"], "output_limit")
+
     def test_trampoline_supervises_child_and_bounds_metadata_inclusive_log(self):
         course, checkout, intent, payload, environment, path = self.trampoline_fixture()
-        ordinary = course / "ordinary-3MiB.bin"
-        ordinary.write_bytes(b"x" * (3 * 1024 * 1024))
         observations = []
 
         class FakeRuntime:
@@ -1501,7 +1571,6 @@ class CPULaunchTests(unittest.TestCase):
         self.assertEqual(rows[-1][0]["status"], "ok")
         self.assertEqual(rows[-1][1], b"child-output")
         self.assertLessEqual((course / "logs/cpu-123.log").stat().st_size, trampoline.MAX_LOG_BYTES)
-        self.assertEqual(ordinary.stat().st_size, 3 * 1024 * 1024)
 
     def test_trampoline_rejects_excessive_child_output_within_metadata_inclusive_cap(self):
         course = self.root / "output-limit-course"
@@ -1512,6 +1581,7 @@ class CPULaunchTests(unittest.TestCase):
             intent = launch.make_intent(
                 self.bundle.bundle,
                 manifest_sha256=self.bundle.manifest_sha256,
+                authority_actor="clinder2",
                 session="23fad868-9971-4741-bb1c-68301ddf876d",
                 epoch=4,
                 attempt_id="87654321-4321-4321-8321-cba987654321",
@@ -1696,6 +1766,7 @@ class CPULaunchTests(unittest.TestCase):
             launch.make_intent(
                 malformed.bundle,
                 manifest_sha256=malformed.manifest_sha256,
+                authority_actor="clinder2",
                 session="23fad868-9971-4741-bb1c-68301ddf876d",
                 epoch=4,
                 attempt_id="12345678-1234-4234-8234-123456789abc",
@@ -1778,6 +1849,61 @@ class CPULaunchTests(unittest.TestCase):
             self.assertFalse((attempt / "submission-started.json").exists())
             self.assertFalse((attempt / "pre-submit-admission.json").exists())
 
+    def test_expired_historical_admission_allows_lookup_but_no_new_submission(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        admission = self.fresh_admission()
+        with self.assertRaisesRegex(ValueError, "unresolved"):
+            launch.submit_once(
+                state, self.intent, fresh_admission=admission, submit=lambda _: "123", lookup=lambda *_: []
+            )
+        future = datetime.now(UTC) + timedelta(hours=2)
+
+        class Later(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return future
+
+        with patch.object(launch, "datetime", Later):
+            recovered = launch.submit_once(
+                state,
+                self.intent,
+                fresh_admission=None,
+                submit=lambda _: self.fail("historical attempt must never resubmit"),
+                lookup=lambda *_: [self.candidate(self.intent)],
+            )
+            self.assertEqual(recovered["id"], "123")
+            with self.assertRaises(ValueError):
+                launch.validate_fresh_admission(self.intent, admission)
+
+    def test_authority_binds_actor_and_observed_time_and_limits_legacy_to_recovery(self):
+        current = self.intent | {
+            "authority_actor": "florinbrunner",
+            "session": "62078662-bb97-46a3-b741-de7d9ae5ee1c",
+            "epoch": 6,
+        }
+        admission = self.fresh_admission(current) | {"authority_actor": "florinbrunner"}
+        launch.validate_intent(current)
+        launch.validate_fresh_admission(current, admission)
+        for actor in (None, "other", ["florinbrunner"]):
+            with self.subTest(actor=actor), self.assertRaises(ValueError):
+                launch.validate_intent(current | {"authority_actor": actor})
+        with self.assertRaisesRegex(ValueError, "authority"):
+            launch.validate_fresh_admission(current, admission | {"authority_actor": "clinder2"})
+        unbound = {key: value for key, value in current.items() if key != "authority_actor"}
+        with self.assertRaisesRegex(ValueError, "Unbound"):
+            launch.validate_intent(unbound)
+        legacy = {key: value for key, value in self.intent.items() if key != "authority_actor"}
+        launch.validate_intent(legacy)
+        launch.validate_fresh_admission(legacy, self.fresh_admission(), require_fresh=False)
+        with self.assertRaisesRegex(ValueError, "authority"):
+            launch.validate_fresh_admission(legacy, self.fresh_admission())
+        historical = self.fresh_admission()
+        historical["observed_at"] = (datetime.now(UTC) - timedelta(hours=3)).isoformat()
+        historical["authority_expires_at"] = int(datetime.now(UTC).timestamp()) - 4 * 3600
+        with self.assertRaisesRegex(ValueError, "authority"):
+            launch.validate_fresh_admission(self.intent, historical, require_fresh=False)
+
     def test_attempt_parent_is_synced_after_creation_before_submit_callback(self):
         state = self.root / "state"
         state.mkdir(mode=0o700)
@@ -1807,6 +1933,50 @@ class CPULaunchTests(unittest.TestCase):
             patch.object(launch.os, "mkdir", side_effect=mkdir),
             patch.object(launch.os, "fsync", side_effect=fsync),
         ):
+            launch.submit_once(
+                state,
+                self.intent,
+                fresh_admission=self.fresh_admission(),
+                submit=submit,
+                lookup=lambda *_: [self.candidate(self.intent)],
+            )
+
+    def test_interrupted_mkdir_retry_syncs_existing_intent_and_namespace_before_submit(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        attempt = state / f"launch-{self.intent['attempt_id']}"
+        state_info = state.stat()
+        original_fsync = os.fsync
+
+        def fail_parent_sync(fd):
+            info = os.fstat(fd)
+            if attempt.exists() and (info.st_dev, info.st_ino) == (state_info.st_dev, state_info.st_ino):
+                raise OSError("simulated interrupted parent sync")
+            return original_fsync(fd)
+
+        for _ in range(2):
+            with patch.object(launch.os, "fsync", side_effect=fail_parent_sync), self.assertRaises(OSError):
+                launch.submit_once(
+                    state,
+                    self.intent,
+                    fresh_admission=self.fresh_admission(),
+                    submit=lambda _: self.fail("sync failure must prevent submission"),
+                    lookup=lambda *_: self.fail("no external effect before durable intent"),
+                )
+        intent_path = state / f"launch-intent-{self.intent['attempt_id']}.json"
+        expected = {path: (path.stat().st_dev, path.stat().st_ino) for path in (state, attempt, intent_path)}
+        synced: set[Path] = set()
+
+        def observe_sync(fd):
+            info = os.fstat(fd)
+            synced.update(path for path, inode in expected.items() if inode == (info.st_dev, info.st_ino))
+            return original_fsync(fd)
+
+        def submit(script):
+            self.assertEqual(synced, set(expected))
+            return "123"
+
+        with patch.object(launch.os, "fsync", side_effect=observe_sync):
             launch.submit_once(
                 state,
                 self.intent,

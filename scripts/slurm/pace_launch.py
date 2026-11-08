@@ -37,7 +37,7 @@ TRANSPORT_MAGIC = b"TEAM18CPU-EXPORT-v1\n"
 CPU_JOB_SECONDS = 1800
 CPU_CLUSTER: str = "ice-slurm"
 CPU_PRINCIPAL: str = "fbrunner3"
-T030_ACTOR: str = "clinder2"
+LEGACY_AUTHORITY = ("clinder2", "23fad868-9971-4741-bb1c-68301ddf876d", 4)
 JOB_PROFILE = {
     "cluster": CPU_CLUSTER,
     "principal": CPU_PRINCIPAL,
@@ -103,7 +103,6 @@ def _write_once(path: Path, value: dict[str, Any]) -> None:
             os.fsync(stream.fileno())
             os.fchmod(stream.fileno(), 0o444)
         os.fsync(parent)
-        os.fsync(parent)
     finally:
         os.close(parent)
 
@@ -128,8 +127,16 @@ def validate_intent(intent: dict[str, Any]) -> None:
         "job",
         "job_name",
     }
-    if type(intent) is not dict or set(intent) != required:
+    if type(intent) is not dict or set(intent) not in (required, required | {"authority_actor"}):
         raise ValueError("Invalid launch intent fields")
+    if "authority_actor" in intent:
+        if not isinstance(intent["authority_actor"], str) or intent["authority_actor"] not in {
+            "clinder2",
+            "florinbrunner",
+        }:
+            raise ValueError("Unsupported T030 authority actor")
+    elif ("clinder2", intent["session"], intent["epoch"]) != LEGACY_AUTHORITY:
+        raise ValueError("Unbound historical T030 authority")
     unit = intent["allocation_unit_upper_bound"]
     if type(unit) is not int or not 4096 <= unit <= 65536 or unit & (unit - 1):
         raise ValueError("Invalid launch allocation-unit bound")
@@ -216,19 +223,23 @@ def validate_fresh_admission(
     except (AttributeError, ValueError):
         raise ValueError("Fresh CPU admission time is invalid") from None
     current = now or datetime.now(UTC)
-    if observed.tzinfo is None or (
-        require_fresh
-        and ((current - observed).total_seconds() > 900 or (observed - current).total_seconds() > 60)
+    if (
+        observed.tzinfo is None
+        or (observed - current).total_seconds() > 60
+        or (require_fresh and (current - observed).total_seconds() > 900)
     ):
         raise ValueError("CPU admission evidence is stale or future-dated")
     authority_expires = admission["authority_expires_at"]
     if (
         admission["authority_task"] != "T030"
-        or admission["authority_actor"] != T030_ACTOR
+        or admission["authority_actor"] != intent.get("authority_actor", LEGACY_AUTHORITY[0])
+        or (require_fresh and "authority_actor" not in intent)
         or admission["authority_session"] != intent["session"]
+        or type(admission["authority_epoch"]) is not int
         or admission["authority_epoch"] != intent["epoch"]
         or type(authority_expires) is not int
-        or current.timestamp() >= authority_expires
+        or observed.timestamp() >= authority_expires
+        or (require_fresh and current.timestamp() >= authority_expires)
     ):
         raise ValueError("T030 authority is stale or differs from launch intent")
     for name in (
@@ -243,12 +254,6 @@ def validate_fresh_admission(
         or admission["version"] != 1
         or admission["course_root"] != intent["course_root"]
         or admission["course_root_absent"] is not True
-        or admission["authority_task"] != "T030"
-        or admission["authority_actor"] != "clinder2"
-        or admission["authority_session"] != intent["session"]
-        or admission["authority_epoch"] != intent["epoch"]
-        or type(admission["authority_expires_at"]) is not int
-        or current.timestamp() >= admission["authority_expires_at"]
         or type(admission["parent_uid"]) is not int
         or admission["parent_uid"] != provision.UID
         or not isinstance(admission["filesystem"], str)
@@ -566,6 +571,7 @@ def make_intent(
     bundle: Path,
     *,
     manifest_sha256: str,
+    authority_actor: str,
     session: str,
     epoch: int,
     attempt_id: str,
@@ -595,7 +601,8 @@ def make_intent(
     if observed.tzinfo is None:
         raise ValueError("Allocation basis observation must include a timezone")
     if (
-        not re.fullmatch(r"[A-Za-z0-9-]{16,80}", session)
+        authority_actor not in {"clinder2", "florinbrunner"}
+        or not re.fullmatch(r"[A-Za-z0-9-]{16,80}", session)
         or type(epoch) is not int
         or epoch < 1
         or str(uuid.UUID(attempt_id)) != attempt_id
@@ -609,6 +616,7 @@ def make_intent(
     return {
         "version": 1,
         "task": "T030",
+        "authority_actor": authority_actor,
         "session": session,
         "epoch": epoch,
         "attempt_id": attempt_id,
@@ -638,6 +646,16 @@ def write_intent(state: Path, intent: dict[str, Any]) -> Path:
     except FileExistsError:
         if _read_record(path) != intent:
             raise ValueError("Existing launch intent requires reconciliation") from None
+        parent = wheels._directory(state, private=True)
+        try:
+            fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=parent)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
+            os.fsync(parent)
+        finally:
+            os.close(parent)
     return path
 
 
@@ -681,15 +699,22 @@ def submit_once(
     script = render_cpu_batch(intent)
     script_sha = hashlib.sha256(script.encode()).hexdigest()
     attempt = state / f"launch-{intent['attempt_id']}"
-    if not attempt.exists():
-        state_fd = wheels._directory(state, private=True)
+    state_fd = wheels._directory(state, private=True)
+    try:
         try:
             os.mkdir(attempt.name, 0o700, dir_fd=state_fd)
+        except FileExistsError:
+            pass
+        attempt_fd = wheels._directory(attempt, private=True)
+        try:
+            # Retry may see mkdir from an interrupted invocation. Re-establish
+            # durability of both the existing namespace and its parent entry.
+            os.fsync(attempt_fd)
             os.fsync(state_fd)
         finally:
-            os.close(state_fd)
-    if attempt.is_symlink() or not attempt.is_dir():
-        raise ValueError("Unsafe launch attempt directory")
+            os.close(attempt_fd)
+    finally:
+        os.close(state_fd)
     lock_fd = os.open(attempt / "launcher.lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
     try:
         fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)

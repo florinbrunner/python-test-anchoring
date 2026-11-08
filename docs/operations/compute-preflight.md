@@ -334,7 +334,7 @@ and requests no GPU. Releasing is gated on a durable job receipt and exact pendi
 user-held job fields. The batch invokes a stdlib-first trampoline, which creates
 one exclusive `logs/cpu-<job-id>.log` before importing launcher code. It records
 validated Slurm identity and the supervised child's bounded output/status; total
-log bytes, including metadata, cannot exceed 1 MiB. The installer admits only
+log bytes, including metadata, cannot exceed 1 MB (1,000,000 bytes). The installer admits only
 that current job's private log within the same course-tree allocation snapshot.
 No global shell file-size limit is applied to unrelated files. The job-side entry checks current Slurm resource fields,
 `scontrol pidinfo` for its own PID, the unified cgroup path, fresh quota output,
@@ -342,7 +342,8 @@ and a bounded course-tree snapshot before calling `run_prepared`.
 
 This is an offline protocol with injected callbacks and fixtures, not a PACE SSH
 transport client or a live launcher. The trampoline starts from stdlib only,
-retains an early importer failure, then uses the existing runtime supervisor for
+adds only its independently bound checkout to the isolated import path, retains
+an early importer failure, then uses the existing runtime supervisor for
 the `pace_launch.run_job` child. `scontrol pidinfo` is confirmed in the
 version-matched Slurm source; actual site output and cgroup membership still need
 read-only observation. The supervisor confirms child-group signaling and direct
@@ -377,9 +378,16 @@ failed or ambiguous lookup leaves the attempt reserved and refuses a second
 submission. These functions do not execute SSH, `sbatch`, `scontrol release` or
 installation in this session.
 
-Christopher's existing T030 epoch 4 / PR #96 continues this offline preparation.
-The next step is independent review of the exact transport and launch plan; only
-after that review may the owner-controlled confined route gather fresh
-quota/allocation evidence or perform course-only CPU provisioning. Owner-
+PR #96 closed unmerged after its bounded recovery. Florin's replacement T030
+epoch 6 preserves that work; Christopher remains the accountable human. New
+intents bind the reviewed task actor alongside session and epoch. Historical
+lookup checks the recorded authority at observation time; new effects require
+current, unexpired authority. Retry synchronizes the existing intent and attempt
+namespace before submission.
+
+The next step is independent review of the replacement and a concrete read-only
+admission collector plan. Fresh quota/path/account/QoS observations, an independently
+supported filesystem allocation bound, and available site containment configuration
+remain missing. Login configuration cannot prove whole-job termination. Owner-
 controlled PACE access, the 20 GB course storage ceiling, and all scientific and
 GPU/model gates remain unchanged.

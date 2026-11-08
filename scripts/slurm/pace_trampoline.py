@@ -70,7 +70,7 @@ def _open_log(course: Path, job_id: str) -> int:
 def _append(fd: int, metadata: dict[str, Any], output: bytes = b"") -> None:
     frame = _frame(metadata, output)
     if os.fstat(fd).st_size + len(frame) > MAX_LOG_BYTES:
-        raise ValueError("Metadata-inclusive launch log exceeds 1 MiB")
+        raise ValueError("Metadata-inclusive launch log exceeds 1 MB")
     _write_all(fd, frame)
     os.fsync(fd)
 
@@ -132,6 +132,10 @@ def run_trampoline(
             },
         )
         try:
+            # -I -S excludes the script directory and checkout. Only admit the
+            # checkout independently bound by _identity, never cwd/PYTHONPATH.
+            if runtime_loader is None:
+                sys.path.insert(0, str(checkout))
             runtime = (runtime_loader or importlib.import_module)("scripts.slurm.pace_runtime")
             command = (
                 "import sys; sys.path.insert(0,sys.argv[1]); "
