@@ -44768,6 +44768,31 @@
         "op": "80d2f18c-f69e-443b-b8f2-3bba0300ddd4",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794167836,
+      "command": {
+        "action": "claim",
+        "op": "5c8de95d-bd6c-4a91-95a5-9ef7dd565ef3",
+        "session": "970bc9b5-aa79-4bba-995f-8b8f7bb5b75b",
+        "task": "T038"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794171436,
+          "progress": "claimed",
+          "session": "970bc9b5-aa79-4bba-995f-8b8f7bb5b75b",
+          "started_at": 1794167836
+        },
+        "op": "5c8de95d-bd6c-4a91-95a5-9ef7dd565ef3",
+        "state": "leased",
+        "submission": null,
+        "task": "T038"
+      }
     }
   ],
   "intake": {
@@ -51626,6 +51651,24 @@
         },
         "op": "5b768337-5752-4143-bc4c-6e7cccc85e17",
         "task": "_intake"
+      }
+    },
+    "5c8de95d-bd6c-4a91-95a5-9ef7dd565ef3": {
+      "fingerprint": "6053b94eaaac048258704ad8b5af7719789058e5817ff2f03090bde5a0fd0fba",
+      "result": {
+        "action": "claim",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794171436,
+          "progress": "claimed",
+          "session": "970bc9b5-aa79-4bba-995f-8b8f7bb5b75b",
+          "started_at": 1794167836
+        },
+        "op": "5c8de95d-bd6c-4a91-95a5-9ef7dd565ef3",
+        "state": "leased",
+        "submission": null,
+        "task": "T038"
       }
     },
     "5ca30616-d4e6-47ac-8bdb-dc164cbb5c34": {
@@ -62768,7 +62811,7 @@
       "depends_on": [
         "T037"
       ],
-      "epoch": 1,
+      "epoch": 2,
       "gate": null,
       "human_owner": "Florin",
       "id": "T038",
@@ -62776,10 +62819,10 @@
       "lane": "evaluation",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794145569,
+        "expires_at": 1794171436,
         "progress": "claimed",
-        "session": "87d9c272-2066-4ef4-9ca1-c36115c99ffe",
-        "started_at": 1794141969
+        "session": "970bc9b5-aa79-4bba-995f-8b8f7bb5b75b",
+        "started_at": 1794167836
       },
       "milestone": "M2",
       "priority": "P0",
