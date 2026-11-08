@@ -1,4 +1,4 @@
-"""Test-only fixed T032/T035 inputs; no production identity checks are patched."""
+"""Test-only fixed T032/T035/T036 inputs; production identity checks stay strict."""
 
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ from scripts.curation import validate_development_references as execution
 from src.test_anchoring.execution.restricted_image import source_snapshot
 
 ARCHIVE = "records/curation/development-reference-batch-02-validation"
+BATCH03_HISTORY = "records/curation/development-reference-batch-03/historical-sources.json"
+BATCH03_HISTORY_SHA256 = "sha256:c13415be708efe8409ea368a4510c45458e27df5854f9d99783f223018a1513b"
 
 
 def baseline_inputs() -> dict[str, bytes]:
@@ -33,8 +35,29 @@ def baseline_inputs() -> dict[str, bytes]:
     }
 
 
-def batch02_snapshot() -> dict[str, bytes]:
+def batch03_snapshot() -> dict[str, bytes]:
+    """Reconstruct the T036 image's exact source inputs without changing its manifest."""
     values = source_snapshot()
+    raw = baseline.read(BATCH03_HISTORY)
+    if later.common.digest(raw) != BATCH03_HISTORY_SHA256:
+        raise ValueError("historical batch03 archive differs")
+    archive = later.common.json_value(raw)
+    if (
+        archive["version"] != 1
+        or archive["task"] != "T037"
+        or archive["source_commit"] != "git:e8e03c0cd2d302fec435392b0d83517e938e8174"
+        or set(archive["sources"]) != {"src/test_anchoring/execution/curation_types.py"}
+    ):
+        raise ValueError("historical batch03 archive metadata differs")
+    values.update({name: source.encode() for name, source in archive["sources"].items()})
+    image = later.common.json_value(baseline.read(f"{ARCHIVE}/image.json"))
+    if {name: hashlib.sha256(raw).hexdigest() for name, raw in values.items()} != image["inputs_sha256"]:
+        raise ValueError("historical batch03 source snapshot differs")
+    return values
+
+
+def batch02_snapshot() -> dict[str, bytes]:
+    values = batch03_snapshot()
     values["config/sandbox/implementation-registry.json"] = baseline_inputs()[
         "config/sandbox/implementation-registry.json"
     ]

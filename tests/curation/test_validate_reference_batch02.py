@@ -11,9 +11,39 @@ from typing import Any
 from unittest.mock import patch
 
 from scripts.curation import validate_reference_batch02 as driver
+from src.test_anchoring.execution.restricted_image import source_snapshot, verify_inputs
+from tests.curation.historical_inputs import BATCH03_HISTORY, batch03_snapshot
 
 
 class Batch02ExecutionTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch.object(driver, "source_snapshot", side_effect=batch03_snapshot))
+
+    def test_historical_source_overlay_preserves_strict_current_refusal(self):
+        manifest = json.loads((driver.ROOT / "config/sandbox/reusable-image.json").read_bytes())
+        snapshot = batch03_snapshot()
+        self.assertEqual(
+            {name: hashlib.sha256(raw).hexdigest() for name, raw in snapshot.items()},
+            manifest["inputs_sha256"],
+        )
+        with self.assertRaisesRegex(ValueError, "image/source identity mismatch"):
+            verify_inputs(manifest)
+        with (
+            patch.object(driver, "source_snapshot", side_effect=source_snapshot),
+            self.assertRaisesRegex(ValueError, "execution plan differs"),
+        ):
+            driver.verified_plan()
+        read = driver.baseline.read
+        with (
+            patch.object(
+                driver.baseline,
+                "read",
+                side_effect=lambda name: read(name) + b" " if name == BATCH03_HISTORY else read(name),
+            ),
+            self.assertRaisesRegex(ValueError, "historical batch03 archive differs"),
+        ):
+            batch03_snapshot()
+
     def test_retained_attempt_and_promoted_image_preserve_executed_intent(self):
         records = driver.ROOT / driver.RECORDS
         result = json.loads((records / "result.json").read_bytes())

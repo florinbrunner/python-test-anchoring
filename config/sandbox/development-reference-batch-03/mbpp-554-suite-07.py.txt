@@ -1,0 +1,295 @@
+from implementation import Split
+
+def test_plus_067():
+    argument_0 = [12, 43, -56, 400, 90, -34, 64, 0, 23, -12, -1, 90]
+    original_0 = argument_0[:]
+    actual = Split(argument_0)
+    assert type(actual) is list
+    assert actual == [43, 23, -1]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    assert len(argument_0) == len(original_0)
+    assert actual is not argument_0
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert argument_0[10] is original_0[10]
+    assert argument_0[11] is original_0[11]
+
+def test_plus_068():
+    argument_0 = [43, -56, 78, 90, 77, -34, -12, 0, -12, -1, 65, 78]
+    original_0 = argument_0[:]
+    actual = Split(argument_0)
+    assert type(actual) is list
+    assert actual == [43, 77, -1, 65]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    assert len(argument_0) == len(original_0)
+    assert actual is not argument_0
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert argument_0[10] is original_0[10]
+    assert argument_0[11] is original_0[11]
+
+def test_plus_069():
+    argument_0 = [0, 5, 10]
+    original_0 = argument_0[:]
+    actual = Split(argument_0)
+    assert type(actual) is list
+    assert actual == [5]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    assert len(argument_0) == len(original_0)
+    assert actual is not argument_0
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+
+def test_plus_070():
+    argument_0 = [-3, 0, -9, 10, -13, 1, -13]
+    original_0 = argument_0[:]
+    actual = Split(argument_0)
+    assert type(actual) is list
+    assert actual == [-3, -9, -13, 1, -13]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    element_4 = actual[4]
+    assert type(element_4) is int
+    assert len(argument_0) == len(original_0)
+    assert actual is not argument_0
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+
+def test_plus_071():
+    argument_0 = [43, 5, 78, 90, -34, 65, 0, 0, 23, -12, 65, -12, -1]
+    original_0 = argument_0[:]
+    actual = Split(argument_0)
+    assert type(actual) is list
+    assert actual == [43, 5, 65, 23, 65, -1]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    element_4 = actual[4]
+    assert type(element_4) is int
+    element_5 = actual[5]
+    assert type(element_5) is int
+    assert len(argument_0) == len(original_0)
+    assert actual is not argument_0
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert argument_0[10] is original_0[10]
+    assert argument_0[11] is original_0[11]
+    assert argument_0[12] is original_0[12]
+
+def test_plus_072():
+    argument_0 = [-1000, 500, -100, 10, 100, -50, 0, 150, 200, -300, 350, 400, -450, 500, 600, -700, 800, 900, -1000, 10]
+    original_0 = argument_0[:]
+    actual = Split(argument_0)
+    assert type(actual) is list
+    assert actual == []
+    assert len(argument_0) == len(original_0)
+    assert actual is not argument_0
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert argument_0[10] is original_0[10]
+    assert argument_0[11] is original_0[11]
+    assert argument_0[12] is original_0[12]
+    assert argument_0[13] is original_0[13]
+    assert argument_0[14] is original_0[14]
+    assert argument_0[15] is original_0[15]
+    assert argument_0[16] is original_0[16]
+    assert argument_0[17] is original_0[17]
+    assert argument_0[18] is original_0[18]
+    assert argument_0[19] is original_0[19]
+
+def test_plus_073():
+    argument_0 = [-1000, 500, -100, 250, 100, -50, 0, 150, 200, -300, 350, 400, -450, 500, 1, -700, 800, 900, -1000]
+    original_0 = argument_0[:]
+    actual = Split(argument_0)
+    assert type(actual) is list
+    assert actual == [1]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    assert len(argument_0) == len(original_0)
+    assert actual is not argument_0
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert argument_0[10] is original_0[10]
+    assert argument_0[11] is original_0[11]
+    assert argument_0[12] is original_0[12]
+    assert argument_0[13] is original_0[13]
+    assert argument_0[14] is original_0[14]
+    assert argument_0[15] is original_0[15]
+    assert argument_0[16] is original_0[16]
+    assert argument_0[17] is original_0[17]
+    assert argument_0[18] is original_0[18]
+
+def test_plus_074():
+    argument_0 = [12, 43, -56, 78, -13, 90, -34, 64, 0, 23, -12, -1, 23, 0]
+    original_0 = argument_0[:]
+    actual = Split(argument_0)
+    assert type(actual) is list
+    assert actual == [43, -13, 23, -1, 23]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    element_4 = actual[4]
+    assert type(element_4) is int
+    assert len(argument_0) == len(original_0)
+    assert actual is not argument_0
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert argument_0[10] is original_0[10]
+    assert argument_0[11] is original_0[11]
+    assert argument_0[12] is original_0[12]
+    assert argument_0[13] is original_0[13]
+
+def test_plus_075():
+    argument_0 = [-1000, 599, 500, -100, 10, 100, -50, 0, 150, 200, -300, 350, 400, -450, 500, 600, -700, 800, 900, -1000]
+    original_0 = argument_0[:]
+    actual = Split(argument_0)
+    assert type(actual) is list
+    assert actual == [599]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    assert len(argument_0) == len(original_0)
+    assert actual is not argument_0
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert argument_0[10] is original_0[10]
+    assert argument_0[11] is original_0[11]
+    assert argument_0[12] is original_0[12]
+    assert argument_0[13] is original_0[13]
+    assert argument_0[14] is original_0[14]
+    assert argument_0[15] is original_0[15]
+    assert argument_0[16] is original_0[16]
+    assert argument_0[17] is original_0[17]
+    assert argument_0[18] is original_0[18]
+    assert argument_0[19] is original_0[19]
+
+def test_plus_076():
+    argument_0 = [12, 350, 43, -56, 78, 90, -34, 65, 0, 23, -12, 0, -9, 90]
+    original_0 = argument_0[:]
+    actual = Split(argument_0)
+    assert type(actual) is list
+    assert actual == [43, 65, 23, -9]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    assert len(argument_0) == len(original_0)
+    assert actual is not argument_0
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert argument_0[10] is original_0[10]
+    assert argument_0[11] is original_0[11]
+    assert argument_0[12] is original_0[12]
+    assert argument_0[13] is original_0[13]

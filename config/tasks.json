@@ -1105,5 +1105,42 @@
     "gate": null,
     "milestone": "M2",
     "issue": 117
+  },
+  {
+    "id": "T038",
+    "title": "Validate two prepared development references in isolation",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T037"
+    ],
+    "allowed_paths": [
+      "scripts/curation/**",
+      "tests/curation/**",
+      "tests/execution/**",
+      "config/sandbox/implementation-registry.json",
+      "config/sandbox/reusable-image.json",
+      "records/curation/development-reference-batch-03-validation/**",
+      "docs/operations/curation-validation.md",
+      "scripts/quality.py",
+      "tests/test_repository_policy.py"
+    ],
+    "resources": [
+      "curation-validation",
+      "execution-contract"
+    ],
+    "acceptance": [
+      "Pin T037 main 399658d340a0c4006fcf6a52621a6c9ef958ef4d, T011 source head 91c283be7ef6f1fadecd63954add78234d9d5182 and master plan SHA-256 baaa66863a256c70920a436d2e38a2c6c08a5b95955b62387beed188d00c514f; preserve all 24 request indices, 213 originals and eleven separate controls, original order, duplicates and exact types; retain 212 proposed-domain originals and the one upstream-only three-False case at Mbpp/554 combined index 32 / plus index 29",
+      "Execute only the unchanged prepared Mbpp/554 and Mbpp/11 reference requests; retain the empty-list case as a separately identified engineering control for an explicitly proposed domain extension, never domain adoption or human validation; independently review the low-bit positional filter and first/last matching-index omission oracles before use; do not defer or edit controls based on outcomes",
+      "Preserve all T037 preparation, source, suite and reference bytes and all historical evidence; enroll only the two exact prepared reference entries, add one fixed build target and a narrow execution driver/baseline verifier; preserve prior registry entries, admission grammars and report identities without AST or backend expansion; bind historical tests to historical bytes without weakening production identity checks",
+      "Before any build, obtain fresh independent exact-head review of source/oracles/plan, finite admission, registry delta, operator and concrete command; permit only one bounded build using existing approved local Docker inputs, current measured spare capacity and unchanged shared-service snapshots; separately review actual image identity, capacity, command and the complete schedule before activation",
+      "Run one exclusive attempt with a fresh verified isolation probe followed by 24 serial requests of at most ten cases; require 25 distinct cleaned containers, no network, credentials, host mounts or host fallback; retain every raw and partial outcome before interpretation, exact source/image/command identities and all planned denominators; stop on mismatch or uncertain cleanup without automatic retry",
+      "Keep execution-plan serialization deterministic including sorted host-input hash maps, preserve reviewed and executed bytes, and reconcile discrepancies honestly; pin the new reusable image only after actual build and verified isolation evidence; run meaningful inert/adversarial regressions, make check and all dependency audits, with finite recomputed scanner bindings and rejection of altered or misplaced material",
+      "Do not edit T011 packets, proposed domains, exposure/order or human-review arrays, use deferred Mbpp/429, inspect later candidate bodies or expand completed tasks; Aarnav retains candidate custody and two distinct human specification/reference reviews before defects; hand off exact evidence on PR98; no PACE/GPU/model operation, paid service, shared infrastructure mutation, model result or coursework submission; retain November 19 readiness and November 26 recovery targets"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 120
   }
 ]
