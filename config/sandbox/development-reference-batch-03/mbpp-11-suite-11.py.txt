@@ -1,0 +1,43 @@
+from implementation import remove_Occ
+
+def test_control_000():
+    argument_0 = 'hello'
+    argument_1 = 'l'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'heo'
+
+def test_control_001():
+    argument_0 = 'abaca'
+    argument_1 = 'a'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'bac'
+
+def test_control_002():
+    argument_0 = 'abc'
+    argument_1 = 'b'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'ac'
+
+def test_control_003():
+    argument_0 = 'abc'
+    argument_1 = 'x'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'abc'
+
+def test_control_004():
+    argument_0 = 'a'
+    argument_1 = 'a'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == ''
+
+def test_control_005():
+    argument_0 = '🙂a🙂b🙂'
+    argument_1 = '🙂'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'a🙂b'

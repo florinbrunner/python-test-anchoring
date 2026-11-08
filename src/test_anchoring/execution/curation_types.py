@@ -139,6 +139,57 @@ BATCH02_AUTHORIZATIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
 )
 
 
+# T037 preparation only; enrollment, build, execution and human review remain pending.
+BATCH03_GRAMMAR_VERSION = "restricted-curation-types-batch03-v1"
+BATCH03_REPORT_KIND = "restricted_pytest_curation_types_batch03_v1"
+BATCH03_AUTHORIZATIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    (
+        "694501b134f23c6d7ed8fae21a1805529a3d20cb45438ce5f7f7baed96efcfda",
+        "Split",
+        (
+            "5893ce314984e0dfa78294cca0ab05076a098e561e64dea3a02c271becadb606",
+            "a24275fd3af0942dae7038e7e4da54bcf67897ffb3b12cfb3e563bebfcc80819",
+            "047cdf9e0cf12514a626d01b5b05f658ebd95dd92bfa08bb8dcd242d6d8ac90c",
+            "9969bf7d8afe0d0cde222f610919fc960589645a6b08b384a5c964e297f4a634",
+            "a36d7ea34f4f3aed98bf8e7668fdc4b582fbf45fc07a55df7a5314d9dee834e1",
+            "a955e854e76fc3e60fa1188e6dc33268e0b0014271929d8090ed3803e77ead0c",
+            "0e73427f323ddb61f8c70ad26fd9573e84d7be6460995d1164523c4d9aa91b4f",
+            "3d510bd24a466e227212927e5aae50b29a6c47fa1c7d9933e9ad045dac9b40b3",
+            "8cd5c1676c6320cd5d0ea53b92f6ec3babcc410ed8ff7a8bf8ac859078069037",
+            "2e54b5dad6db163e1a1912a7f0962688a11d9954651a1b7d7ef6b7835bb36164",
+            "d4c09196592be3db0e03603b0528ec16089037993502405aadc231957e8d38ea",
+            "da088a2b07fbfa247eea88ebb40345669659da71f03186e69d9011a81a0229f2",
+        ),
+    ),
+    (
+        "abc34b6c4975d4c5bd2350cd2c269dd5766f895885475e6e37a3821564157f19",
+        "remove_Occ",
+        (
+            "1b596723c61eb93d7d53cc6d7267c40e369059867980acd0622623f6f4b39abe",
+            "92a1da327c896608220e3a9391defaf05b6773da21c0c6e786c49bc6d9f28a2c",
+            "8d66ce892d7bca36e051b7e89d978183677bd12492726e240fcab84f646d7a61",
+            "445e9cec3ae0fd871bc1ad54f9b8395233012f0f27d19eee86c8ac9024dfca25",
+            "77743c510f91d4947004170755fb970ac5f17eb61d0ad2a62feed9ddccafd431",
+            "62526f651676b0344baf96635b5cf440c7246ed94804c79c09aee4268fbd895a",
+            "7b39b664bdd4aa441f54cf25f1ffba3d5047d7694b65c359a33cfa91618854bc",
+            "d708dfe12cdde416634ea860d24f825df44ac0eb42428a32611d5b8ae34de9e9",
+            "7df5dbc03ea71c30a7621b4782caafbcd1e23bcbbd54d7f8eb9eee3169c73b7f",
+            "dff4c4ff76710a8ba13652bd5db7e181f43c2476bb2f815ae836027fa7356343",
+            "b46a5e04797fb34ae459dc821401c45feb363b427dd71e06e98915b726bb54be",
+            "d142b64193127d48e5523e616a7b7bcbdd304d511341580e156f7757e872af0d",
+        ),
+    ),
+)
+
+
+def batch03_public(suite_sha256: str, implementation_sha256: str) -> tuple[str, ...] | None:
+    """Exact inert batch03 pairs, using only the existing fixed assertion syntax."""
+    for implementation, function, suites in BATCH03_AUTHORIZATIONS:
+        if implementation_sha256 == implementation and suite_sha256 in suites:
+            return (function,)
+    return None
+
+
 def batch02_public(suite_sha256: str, implementation_sha256: str) -> tuple[str, ...] | None:
     """Finite exact pairs only; neither discovery nor a caller-selected mode."""
     for implementation, function, suites in BATCH02_AUTHORIZATIONS:
@@ -161,15 +212,19 @@ def request_grammar(request: ExecutionRequest) -> str:
         return CURATION_GRAMMAR_VERSION
     if batch02_public(prepared.suite_sha256, prepared.implementation_sha256) is not None:
         return BATCH02_GRAMMAR_VERSION
+    if batch03_public(prepared.suite_sha256, prepared.implementation_sha256) is not None:
+        return BATCH03_GRAMMAR_VERSION
     return GRAMMAR_VERSION
 
 
 def curation_report_kind(grammar_version: str, ordinary: str) -> str:
-    """Keep both finite curation routes distinct from each other and ordinary reports."""
+    """Keep finite curation routes distinct from each other and ordinary reports."""
     if grammar_version == CURATION_GRAMMAR_VERSION:
         return CURATION_TYPE_REPORT_KIND
     if grammar_version == BATCH02_GRAMMAR_VERSION:
         return BATCH02_REPORT_KIND
+    if grammar_version == BATCH03_GRAMMAR_VERSION:
+        return BATCH03_REPORT_KIND
     _require(grammar_version == GRAMMAR_VERSION, "unknown report grammar")
     return ordinary
 
@@ -250,4 +305,8 @@ def admit_request_suite(request: ExecutionRequest, public_functions: tuple[str, 
     if public is not None:
         _require(public_functions == public, "curation public interface mismatch")
         return _admit_suite(request.suite, public_functions, _Batch02Grammar, BATCH02_GRAMMAR_VERSION)
+    public = batch03_public(prepared.suite_sha256, prepared.implementation_sha256)
+    if public is not None:
+        _require(public_functions == public, "curation public interface mismatch")
+        return _admit_suite(request.suite, public_functions, _Batch02Grammar, BATCH03_GRAMMAR_VERSION)
     return admit_suite(request.suite, public_functions)
