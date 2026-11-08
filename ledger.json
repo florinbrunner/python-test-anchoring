@@ -41415,6 +41415,50 @@
         },
         "task": "T036"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794131902,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "d4349591-c930-4bab-851b-6e0909157ea8",
+          "base": "main",
+          "epoch": 1,
+          "head": "a9520992180fbe7cf30457c68c0c550934df695b",
+          "merge_commit": "3a48524435cd3ec44aab4a246395d3b8e1db1064",
+          "merged": false,
+          "pr": 116,
+          "same_repository": true,
+          "state": "open",
+          "task": "T036"
+        },
+        "head": "a9520992180fbe7cf30457c68c0c550934df695b",
+        "note": "Fresh final review: 36 strict reports, 37 raw hashes and unique containers, actual isolation/cleanup, all 339 cases, unchanged services and frozen preparation verified; both plan byte versions differ only in dictionary order with all typed values/lists identical. Exact image promotion and finite scanner guards reviewed; 13 affected inert tests passed, full 339-test check and all three audits passed. All 429 requests and human scientific gates remain pending.",
+        "op": "4badbb19-1b81-4acc-bcd8-77147fcbdfad",
+        "pr": 116,
+        "session": "6b0cf215-7102-45d1-b137-b5f5b71ea8d3",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "4badbb19-1b81-4acc-bcd8-77147fcbdfad",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794131902,
+          "fix_rounds": 0,
+          "head": "a9520992180fbe7cf30457c68c0c550934df695b",
+          "note": "Fresh final review: 36 strict reports, 37 raw hashes and unique containers, actual isolation/cleanup, all 339 cases, unchanged services and frozen preparation verified; both plan byte versions differ only in dictionary order with all typed values/lists identical. Exact image promotion and finite scanner guards reviewed; 13 affected inert tests passed, full 339-test check and all three audits passed. All 429 requests and human scientific gates remain pending.",
+          "pr": 116,
+          "recoveries": 0,
+          "session": "6b0cf215-7102-45d1-b137-b5f5b71ea8d3",
+          "task": "T036",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -47157,6 +47201,26 @@
         },
         "op": "4b479419-2b5d-4203-bbac-0ebb138172ae",
         "task": "_intake"
+      }
+    },
+    "4badbb19-1b81-4acc-bcd8-77147fcbdfad": {
+      "fingerprint": "94d140ea872379fbfdcd878d1eae1bc9b78fe76ee64e578d037c28346994cb83",
+      "result": {
+        "action": "review",
+        "op": "4badbb19-1b81-4acc-bcd8-77147fcbdfad",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794131902,
+          "fix_rounds": 0,
+          "head": "a9520992180fbe7cf30457c68c0c550934df695b",
+          "note": "Fresh final review: 36 strict reports, 37 raw hashes and unique containers, actual isolation/cleanup, all 339 cases, unchanged services and frozen preparation verified; both plan byte versions differ only in dictionary order with all typed values/lists identical. Exact image promotion and finite scanner guards reviewed; 13 affected inert tests passed, full 339-test check and all three audits passed. All 429 requests and human scientific gates remain pending.",
+          "pr": 116,
+          "recoveries": 0,
+          "session": "6b0cf215-7102-45d1-b137-b5f5b71ea8d3",
+          "task": "T036",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "4c0aa483-c5b1-4385-ada8-550319710305": {
@@ -56573,6 +56637,18 @@
       "recoveries": 0,
       "session": "8d4e73f4-bc33-4f02-9b6f-23081a0d7d89",
       "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "116": {
+      "actor": "florinbrunner",
+      "at": 1794131902,
+      "fix_rounds": 0,
+      "head": "a9520992180fbe7cf30457c68c0c550934df695b",
+      "note": "Fresh final review: 36 strict reports, 37 raw hashes and unique containers, actual isolation/cleanup, all 339 cases, unchanged services and frozen preparation verified; both plan byte versions differ only in dictionary order with all typed values/lists identical. Exact image promotion and finite scanner guards reviewed; 13 affected inert tests passed, full 339-test check and all three audits passed. All 429 requests and human scientific gates remain pending.",
+      "pr": 116,
+      "recoveries": 0,
+      "session": "6b0cf215-7102-45d1-b137-b5f5b71ea8d3",
+      "task": "T036",
       "verdict": "accept"
     },
     "32": {
