@@ -30,7 +30,7 @@ BUILDER = "scripts/curation/build_supplement.py"
 PYTHON = "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python"
 IMAGE_KEYS = ("base_image", "inputs_sha256", "host_inputs_sha256", "profile_sha256")
 # Separate lead-reviewed activation revisions are required before each phase.
-BUILD_AUTHORIZED = False
+BUILD_AUTHORIZED = True
 EXECUTION_AUTHORIZED = False
 
 
@@ -149,7 +149,7 @@ def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         "schedule": schedule,
         "retention": "One exclusive attempt; persist raw receipts before interpretation. Stop on mismatch or uncertain boundary/cleanup; retain global request indices, all planned denominators, unstarted/unretained counts, and all 13 deferred master requests. No automatic retry.",
         "diagnostic_limit": "Assertion outcomes only; no generic same-call actual-value diagnostics.",
-        "next_action": "Review exact source/plan/operator, authorize build separately, inspect resulting image and capacity, then separately review/authorize execution with fresh isolation. No current build or execution authorization.",
+        "next_action": "Lead reviews this exact build activation revision and current technical CI before invoking its single bound build command. Inspect the resulting image and capacity, then separately review and authorize execution with fresh isolation. Execution remains disabled.",
     }
     return plan, requests
 

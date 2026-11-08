@@ -65,19 +65,33 @@ class Batch02ExecutionTests(unittest.TestCase):
                     driver.inputs()
 
     def test_disabled_phases_stop_before_process_image_or_attempt(self):
-        plan, _ = driver.verified_plan()
-        self.assertFalse(plan["build_authorized"])
-        self.assertFalse(plan["execution_authorized"])
-        with patch.object(driver, "verified_runtime") as runtime, patch.object(Path, "mkdir") as mkdir:
+        plan, selected = driver.verified_plan()
+        disabled = copy.deepcopy(plan)
+        disabled["build_authorized"] = False
+        disabled["execution_authorized"] = False
+        with (
+            patch.object(driver, "verified_plan", return_value=(disabled, selected)),
+            patch.object(driver, "verified_runtime") as runtime,
+            patch.object(Path, "mkdir") as mkdir,
+        ):
             with self.assertRaisesRegex(ValueError, "execution is not authorized"):
                 driver.execute()
             runtime.assert_not_called()
             mkdir.assert_not_called()
-        with patch.object(driver.builder, "capture") as process:
+        raw = driver.common.encoded(disabled)
+        read = driver.builder.ordinary_bytes
+        with (
+            patch.object(
+                driver.builder,
+                "ordinary_bytes",
+                side_effect=lambda path: raw if path.name == "execution-plan.json" else read(path),
+            ),
+            patch.object(driver.builder, "capture") as process,
+        ):
             with self.assertRaisesRegex(ValueError, "build is not authorized"):
                 driver.builder.build(
-                    plan["build_operator_sha256"],
-                    driver.common.digest(driver.baseline.read(f"{driver.RECORDS}/execution-plan.json")),
+                    disabled["build_operator_sha256"],
+                    driver.common.digest(raw),
                     target="reference-batch02-subset",
                 )
             process.assert_not_called()

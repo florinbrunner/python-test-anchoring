@@ -422,9 +422,10 @@ and 27 controls, and remains incomplete.
 
 The [operator plan](../../records/curation/development-reference-batch-02-validation/execution-plan.json)
 binds every original global index and suite/reference hash, current source and host
-inputs, concrete build command and the fixed serial execution command. Both build
-and execution are disabled. Three exact reference entries are enrolled in the active
-registry; registry membership is eligibility only. The reusable image is unchanged
+inputs, concrete build command and the fixed serial execution command. This revision
+enables only the build phase; execution remains disabled. Lead review of this exact activation revision
+and current technical CI are still required before invoking the single bound build.
+Three exact reference entries are enrolled in the active registry; registry membership is eligibility only. The reusable image is unchanged
 and cannot verify the new registry. No image has been built or reference executed
 for this subset.
 
@@ -441,8 +442,9 @@ not self-declared or arbitrary registry values.
 python3 -m scripts.curation.validate_reference_batch02 --plan
 ```
 
-Next, independently review the exact source/oracles/plan, finite admission pairs,
-operator and build command before a separate build activation. Review the resulting
+The [initial source/oracle/operator review](https://github.com/florinbrunner/python-test-anchoring/pull/116#issuecomment-6719813803)
+found no substantive blocker. Next, review the exact build activation revision and
+current technical CI before invoking its bound command. Review the resulting
 image, measured capacity, exact command and full schedule before a separate execution
 activation. The operator reserves one exclusive attempt, probes isolation first and
 runs at most ten cases per fresh serial container. It keeps global request indices,
