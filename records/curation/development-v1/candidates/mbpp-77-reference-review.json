@@ -1,7 +1,7 @@
 {
   "version": 1,
   "task_id": "Mbpp/77",
-  "stage": "specification/reference review pending; no designated defect introduced",
+  "stage": "isolated reference evidence linked; two human specification/reference verdicts pending; no designated defect introduced",
   "split": "development",
   "category_plan": "conditional",
   "source_record": "mbpp-77-upstream.json",
@@ -74,7 +74,51 @@
   "validation_plan": "After reviewed source/plan registration, use verified isolation for all original reference inputs and separately report exact-integer versus upstream-only Boolean cases. Independently review a quotient/multiple-based oracle and fixed zero/negative controls; retain raw/partial receipts and boundary proof. No host execution or automatic retry.",
   "defect_plan": "After two humans approve the specification/reference evidence, introduce a non-boundary conditional predicate/branch defect and independent valid witness. No faulty source or defect witness introduced here.",
   "human_reference_reviews": [],
-  "execution_evidence": [],
+  "execution_evidence": [
+    {
+      "task": "T032",
+      "pr_url": "https://github.com/florinbrunner/python-test-anchoring/pull/103",
+      "validation_account_url": "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/docs/operations/curation-validation.md",
+      "summary_url": "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/summary.json",
+      "retained_plan_url": "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/plan.json",
+      "request_indices": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "receipt_urls": [
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-12.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-13.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-14.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-15.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-16.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-17.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-18.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-19.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-20.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-21.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-22.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-23.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-24.json"
+      ],
+      "proposed_domain_original_cases": 117,
+      "upstream_only_original_cases": 2,
+      "separate_controls": 5,
+      "passed_authored_test_cases": 124,
+      "status": "All fixed authored cases passed in retained verified isolation; evidence produced by the lead, not rerun by this author.",
+      "limitations": "No generic same-call actual-return diagnostics; passing authored checks do not establish correctness on every possible domain input. No human approval, model result, held-out evidence or run authorization."
+    }
+  ],
   "approval": false,
   "exposure": "November 7, 2026: second frozen-order candidate Mbpp/77 body inspected by Aarnav Codex author; permanently excluded from evaluation.",
   "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve underlying CC-BY-4.0 attribution and release Apache-2.0 notice. Proposed wording and plan prepared with Codex."

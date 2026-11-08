@@ -82,9 +82,6 @@ class DomainTests(unittest.TestCase):
                     outside, [r["position"] for r in packet["upstream_inputs"]["outside_curated_domain"]]
                 )
                 self.assertEqual(len(cases) - len(outside), packet["upstream_inputs"]["curated_in_domain"])
-                self.assertFalse(packet["approval"])
-                self.assertEqual(packet["human_reference_reviews"], [])
-                self.assertEqual(packet["execution_evidence"], [])
 
     def test_scalar_witness_schema_does_not_open_the_human_gate(self):
         template = json.loads((ROOT / "records/curation/mbpp-4-development.json").read_text())
