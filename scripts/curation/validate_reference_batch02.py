@@ -31,7 +31,7 @@ PYTHON = "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/pytho
 IMAGE_KEYS = ("base_image", "inputs_sha256", "host_inputs_sha256", "profile_sha256")
 # Separate lead-reviewed activation revisions are required before each phase.
 BUILD_AUTHORIZED = True
-EXECUTION_AUTHORIZED = False
+EXECUTION_AUTHORIZED = True
 
 
 def split_decision() -> dict[str, Any]:
@@ -149,7 +149,7 @@ def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         "schedule": schedule,
         "retention": "One exclusive attempt; persist raw receipts before interpretation. Stop on mismatch or uncertain boundary/cleanup; retain global request indices, all planned denominators, unstarted/unretained counts, and all 13 deferred master requests. No automatic retry.",
         "diagnostic_limit": "Assertion outcomes only; no generic same-call actual-value diagnostics.",
-        "next_action": "One reviewed build completed; do not rebuild. Lead reviews the retained image, build/capacity/preservation evidence, exact source/plan/command and schedule before a separately reviewed execution activation. Execution remains disabled; no probe or reference run has occurred.",
+        "next_action": "One reviewed build completed; do not rebuild. Lead reviews this exact execution activation and current technical CI before invoking the sole fresh-isolation-probe plus 36-request command. No probe or reference run has occurred yet; any failure is retained without automatic retry.",
     }
     return plan, requests
 

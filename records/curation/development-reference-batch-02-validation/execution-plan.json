@@ -4,12 +4,12 @@
   "evidence_type": "fixed isolated reference subset plan; no execution evidence",
   "research_approval": false,
   "build_authorized": true,
-  "execution_authorized": false,
+  "execution_authorized": true,
   "build_target": "reference-batch02-subset",
   "preparation_plan_sha256": "sha256:3cf876e34760255b1ae8589db9bd4684ec9dc92e932479c62d7b0988e2249e0b",
   "split_sha256": "sha256:4dd0469b60e6e00d6e266ab8c3ee8c2c700757866bf9974d1873ee786f4b72dd",
   "baseline_verifier_sha256": "sha256:5e4cd19bc68012294c0547784ac76fa51cb999a3da58f7a32ec2588f85e4dc5c",
-  "driver_sha256": "sha256:485950fd845e276c19b0162181fc4714ca5d179b10d21e48d4fcd7ffcf5e8e37",
+  "driver_sha256": "sha256:c06373d3f3bba70207ac6a97b11c10c18bac68b2fef3a586432a1166935396e5",
   "build_operator_sha256": "sha256:67c3e8cd299311c4c79cede334ae82f9e78bae22e4b2ecf5c19065682da8d64a",
   "build_operator_command": [
     "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python",
@@ -796,5 +796,5 @@
   ],
   "retention": "One exclusive attempt; persist raw receipts before interpretation. Stop on mismatch or uncertain boundary/cleanup; retain global request indices, all planned denominators, unstarted/unretained counts, and all 13 deferred master requests. No automatic retry.",
   "diagnostic_limit": "Assertion outcomes only; no generic same-call actual-value diagnostics.",
-  "next_action": "One reviewed build completed; do not rebuild. Lead reviews the retained image, build/capacity/preservation evidence, exact source/plan/command and schedule before a separately reviewed execution activation. Execution remains disabled; no probe or reference run has occurred."
+  "next_action": "One reviewed build completed; do not rebuild. Lead reviews this exact execution activation and current technical CI before invoking the sole fresh-isolation-probe plus 36-request command. No probe or reference run has occurred yet; any failure is retained without automatic retry."
 }

@@ -424,7 +424,8 @@ The [operator plan](../../records/curation/development-reference-batch-02-valida
 binds every original global index and suite/reference hash, current source and host
 inputs, concrete build command and the fixed serial execution command. Three exact
 reference entries are enrolled in the active registry; membership is eligibility
-only. One reviewed image build completed; execution remains disabled. The reusable
+only. One reviewed image build completed. This revision enables the single execution
+phase, pending lead review of its exact head and current technical CI. The reusable
 image is unchanged and cannot verify the new registry. No isolation probe or
 reference has been executed for this subset.
 
@@ -453,8 +454,10 @@ are not a capacity reservation or a measure of Docker disk-image free space.
 The receipt confirms unchanged shared services, zero remaining course containers
 and removal of the owned build context. It does not establish runtime isolation.
 
-Next, independently review the retained image, capacity and preservation evidence,
-exact source/command and full schedule before a separate execution activation. The operator reserves one exclusive attempt, probes isolation first and
+The retained image, sampled capacity and preservation evidence received independent
+review. Next, the lead reviews this exact execution activation and current technical
+CI before approving the sole fresh-probe-plus-36-request command. No probe or
+reference execution has occurred yet. The operator reserves one exclusive attempt, probes isolation first and
 runs at most ten cases per fresh serial container. It keeps global request indices,
 raw receipts, partial outcomes, unstarted/unretained counts and cleanup evidence; it
 never automatically retries. An unsuccessful or interrupted attempt remains evidence.
