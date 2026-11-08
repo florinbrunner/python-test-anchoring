@@ -1,0 +1,46 @@
+from implementation import is_Diff
+
+def test_plus_107():
+    value = -12347
+    actual = is_Diff(value)
+    assert actual is False
+
+def test_plus_108():
+    value = -1211
+    actual = is_Diff(value)
+    assert actual is False
+
+def test_plus_109():
+    value = -88
+    actual = is_Diff(value)
+    assert actual is True
+
+def test_plus_110():
+    value = 1004
+    actual = is_Diff(value)
+    assert actual is False
+
+def test_plus_111():
+    value = 98765432109876543214
+    actual = is_Diff(value)
+    assert actual is False
+
+def test_plus_112():
+    value = -51
+    actual = is_Diff(value)
+    assert actual is False
+
+def test_plus_113():
+    value = -998
+    actual = is_Diff(value)
+    assert actual is False
+
+def test_plus_114():
+    value = -50
+    actual = is_Diff(value)
+    assert actual is False
+
+def test_plus_115():
+    value = -9876543210987654321098765432109
+    actual = is_Diff(value)
+    assert actual is False

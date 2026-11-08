@@ -166,6 +166,50 @@ def verified_review_finding(name: str, entry: dict[str, Any], root: Path = ROOT)
     )
 
 
+CURATION_OUTPUT_RECEIPTS = frozenset(
+    f"records/curation/development-reference-validation/attempt-01/{stem}.json"
+    for stem in ("probe", *(f"request-{index:02}" for index in range(49)))
+)
+
+
+def verified_curation_output_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Recompute the retained output checksum at its exact field, without trusting it."""
+    if name not in CURATION_OUTPUT_RECEIPTS or entry.get("type") != "Hex High Entropy String":
+        return False
+    path = root / name
+    if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+        return False
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(1_000_001)
+        if len(raw) > 1_000_000:
+            return False
+        text = raw.decode("utf-8")
+        record = json.loads(text, object_pairs_hook=unique_json_object)
+        if (
+            type(record) is not dict
+            or type(record.get("raw_output")) is not str
+            or record.get("raw_output_encoding") != "latin-1"
+        ):
+            return False
+        digest = hashlib.sha256(record["raw_output"].encode("latin-1")).hexdigest()
+        if record.get("output_sha256") != digest:
+            return False
+        canonical = json.dumps(record, indent=2, allow_nan=False)
+        if text not in {canonical, canonical + "\n"} or text.count(digest) != 1:
+            return False
+    except (OSError, UnicodeError, ValueError, TypeError, RecursionError):
+        return False
+    lines = canonical.splitlines()
+    line_number = entry.get("line_number")
+    return (
+        entry.get("hashed_secret") == hashlib.sha1(digest.encode()).hexdigest()
+        and type(line_number) is int
+        and 1 <= line_number <= len(lines)
+        and re.fullmatch(rf'  "output_sha256": "{digest}",?', lines[line_number - 1]) is not None
+    )
+
+
 def quality_paths(root: Path = ROOT) -> list[str]:
     """Include unstaged additions without scanning ignored caches or outside links."""
     root = root.resolve()
@@ -334,6 +378,20 @@ def main() -> None:
         "src/test_anchoring/execution/restricted_launcher.py",
         "src/test_anchoring/execution/restricted_report.py",
         "src/test_anchoring/execution/restricted_runtime.py",
+        "scripts/curation/prepare_development_references.py",
+        "scripts/curation/validate_development_references.py",
+        "scripts/curation/build_supplement.py",
+        "records/curation/development-reference-validation/registry-before.json",
+        "records/curation/development-reference-validation/build-supplement-before.py.txt",
+        "records/curation/development-reference-validation/proposed-registry.json",
+        "records/curation/development-reference-validation/sources/mbpp-555-reference-review.json",
+        "records/curation/development-reference-validation/sources/mbpp-555-upstream.json",
+        "records/curation/development-reference-validation/sources/mbpp-77-reference-review.json",
+        "records/curation/development-reference-validation/sources/mbpp-77-upstream.json",
+        "records/curation/development-reference-validation/sources/mbpp-100-reference-review.json",
+        "records/curation/development-reference-validation/sources/mbpp-100-upstream.json",
+        "records/curation/development-reference-validation/sources/mbpp-567-reference-review.json",
+        "records/curation/development-reference-validation/sources/mbpp-567-upstream.json",
     ):
         if name in paths:
             public.add(hashlib.sha256((ROOT / name).read_bytes()).hexdigest())
@@ -348,6 +406,7 @@ def main() -> None:
             )
             and not verified_dataset_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)
+            and not verified_curation_output_finding(name, entry, ROOT)
         ]
         for name, entries in findings.items()
     }

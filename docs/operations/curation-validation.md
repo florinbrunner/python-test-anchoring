@@ -240,3 +240,98 @@ secret scanning or trusting arbitrary manifest values.
 
 Codex authored this reporting amendment and its code. The supplemental evidence is
 curation validation, not a model result, held-out finding, or additional human review.
+
+## Four development reference packets
+
+T032 validated the four inactive reference-stage packets for Mbpp/555, Mbpp/77,
+Mbpp/100 and Mbpp/567 from PR #98 commit
+`da6188a610b828f838720f867c83dc12f20ad540`. The unchanged packet and upstream bytes
+remain under [source evidence](../../records/curation/development-reference-validation/sources).
+Aarnav retains T011 and its original candidate, exposure and approval records.
+
+The [completed attempt](../../records/curation/development-reference-validation/attempt-01/summary.json)
+retains all 438 original cases in base/plus order, including duplicates, and 27
+separate controls. All 465 collected test cases passed their authored assertions;
+this count is not a count of individual assertions. The original denominator
+contains 434 proposed-domain cases and four upstream-only Boolean cases, reported
+separately below.
+
+| Reference | Proposed-domain originals | Upstream-only Booleans | Separate controls | Passed test cases |
+| --- | ---: | ---: | ---: | ---: |
+| Mbpp/555 | 104 | 2 | 5 | 111 |
+| Mbpp/77 | 117 | 2 | 5 | 124 |
+| Mbpp/100 | 105 | 0 | 10 | 115 |
+| Mbpp/567 | 108 | 0 | 7 | 115 |
+| Total | 434 | 4 | 27 | 465 |
+
+The authored oracle sums individual cubes minus integers for Mbpp/555, with
+original input at most 108. Divisibility uses a quotient/multiple calculation
+without a search. Original palindrome cases use ascending search with a fixed
+ceiling of 99,999, above the largest original input of 45,689. Separate literal
+controls cover large digit counts and carry boundaries. The collection oracle
+uses sorted-copy equality; its suite checks length, equality and each original
+element's identity after a single call. Boolean results use identity assertions.
+
+Integer suites preserve `assert type(actual) is int`. T033 admits only their
+24 exact suite/reference pairs through `restricted-curation-int-v1`; the other
+25 requests retain the ordinary grammar. All 49 suite/reference pairs remain
+byte-identical to preparation commit `ae125f442c780bf46dbb0e5f789cab655dfdbfa5`.
+No wrapper, source repair, suite repair or extra invocation was used. The active
+registry adds exactly four pinned references to the retained
+[prior registry](../../records/curation/development-reference-validation/registry-before.json).
+
+The single authorized build completed on November 8, 2026 UTC. Its
+[raw receipt](../../records/curation/development-reference-validation/build-01.json)
+and [immutable image manifest](../../records/curation/development-reference-validation/image.json)
+identify image `sha256:82728f51231a8635a7be5b3bfdcbe88c33e96a419a770fd6d87856cb1e373373`,
+arm64, 165,683,625 bytes. The build reused cached dependencies, preserved the eight
+shared services, left no course containers and removed its owned build context.
+The fixed build target remains `development-references`; the default Mbpp/4
+supplement target is unchanged. The prior operator remains available as
+[inert history](../../records/curation/development-reference-validation/build-supplement-before.py.txt).
+
+After separate image and execution-plan review, one invocation at commit
+`703f1fdbb887d8ee4ea79ee13c4021e3f235a7fd` ran the isolation probe before all
+collection and reference execution. The 49 requests ran serially with at most
+10 cases each. The probe and requests have 50 distinct container identities;
+every receipt confirms the verified boundary and cleanup. All 49 intents and
+49 raw request receipts are retained. No request is unstarted or unretained, and
+no automatic retry occurred. The eight shared services and preparation evidence
+remained unchanged. The [reusable image manifest](../../config/sandbox/reusable-image.json)
+now points to this exact image, source/profile mapping and retained runtime evidence;
+its promotion grants no research-run authority.
+
+The completed invocation was:
+
+```sh
+"/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python" \
+  -m scripts.curation.validate_development_references --execute
+```
+
+Do not rerun it. The existing `attempt-01` is exclusive and immutable evidence.
+The driver reserves each intent before calling the launcher and writes each raw
+receipt before interpreting it or beginning the next request. An intent without a
+receipt would leave execution and cleanup unresolved even if a hard interruption
+prevented the summary. An existing or partial attempt must not be overwritten.
+
+The [reviewed execution plan](../../records/curation/development-reference-validation/execution-plan.json)
+has SHA256 `546fd91a6d410ff0f8924f8d30de2027bdd8241ac3cab4371846068375f4ba69`.
+The [retained attempt plan](../../records/curation/development-reference-validation/attempt-01/plan.json)
+has SHA256 `e420edb245722f08195533893252f111db6098a8d0bfafd6b84131b37a59d0d7`.
+They parse to identical JSON values; only the order of keys in `host_inputs_sha256`
+differs. Their raw bytes and hashes are therefore distinct, and both are preserved.
+The attempt contains 107 files. Its summary SHA256 is
+`36719acfa52e182d0b4211d81b132ed150bdbd340dfd39a0c68f3197994b8a58`.
+
+The receipts establish these fixed reference/assertion outcomes under the retained
+runtime. They do not establish correctness over every input in the proposed domains.
+Generic same-call actual-value diagnostics are absent; the existing Mbpp/4 diagnostics
+and historical evidence are unchanged. Synthetic driver tests establish retention
+and refusal behavior only. No stored research Python ran on the host.
+
+This is curation engineering evidence, not human scientific validation, a model
+pilot, held-out evidence or a research freeze. The packets remain inactive. Two
+distinct humans must still review each specification/reference with the evidence
+before any defect preparation. Preserve Austin et al. MBPP and Liu et al. EvalPlus
+attribution, underlying CC-BY-4.0 terms and the retained release Apache-2.0 notice.
+Codex prepared the oracles, assertions, driver, tests and operational prose.
