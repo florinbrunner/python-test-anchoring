@@ -188,6 +188,7 @@ class ReferenceBatch03Tests(unittest.TestCase):
             node.target.id: ast.literal_eval(node.value)
             for node in tree.body
             if isinstance(node, ast.AnnAssign)
+            and node.value is not None
             and isinstance(node.target, ast.Name)
             and node.target.id in {"AUTHORIZATIONS", "BATCH02_AUTHORIZATIONS"}
         }
@@ -215,7 +216,9 @@ class ReferenceBatch03Tests(unittest.TestCase):
                 patch.object(
                     driver,
                     "read",
-                    side_effect=lambda name: original(name) + b" " if name == target else original(name),
+                    side_effect=lambda name, target=target: (
+                        original(name) + b" " if name == target else original(name)
+                    ),
                 ),
                 self.assertRaisesRegex(ValueError, "differs"),
             ):

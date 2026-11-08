@@ -552,6 +552,170 @@ def verified_batch02_history_finding(name: str, entry: dict[str, Any], root: Pat
     return False
 
 
+BATCH03_HISTORY = "records/curation/development-reference-batch-03/historical-sources.json"
+BATCH03_HISTORY_IDENTITY = "sha256:c13415be708efe8409ea368a4510c45458e27df5854f9d99783f223018a1513b"
+BATCH03_HISTORICAL_FILES = {
+    "config/sandbox/reusable-image.json": "sha256:204f74ad790e4c5a62b41f162aa3bc4fb2d1870aef0237a58b3487eb856fedf6",
+    "records/curation/development-reference-batch-02-validation/attempt-01/image.json": "sha256:7ea36c8ffd06de661b1d4e63d68a3476ab158b884220711665a8d9a35bc7cef1",
+    "records/curation/development-reference-batch-02-validation/attempt-01/plan.json": "sha256:2b784733f5485f3d7ac43857cad8a736325b6b09cb81ee98fc11c78877c688cb",
+    "records/curation/development-reference-batch-02-validation/attempt-01/runtime.json": "sha256:1e4bae966c5c85a4571826e7e51f8ac8ead44da38885a08302ff6166e21919bf",
+    "records/curation/development-reference-batch-02-validation/build-plan.json": "sha256:21fc76dd01eae970b816c9bf4b9ceb213bfb7c6d75acae9f009276d940320672",
+    "records/curation/development-reference-batch-02-validation/execution-plan.json": "sha256:e23de1ec3226a0cc6c48f1a1252156f46555fb4edb16df58041b97e0124107a0",
+    "records/curation/development-reference-batch-02-validation/image.json": "sha256:7ea36c8ffd06de661b1d4e63d68a3476ab158b884220711665a8d9a35bc7cef1",
+}
+
+
+def batch03_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
+    """Recompute finite batch03 suites and proposed registry from four pinned sources."""
+    from scripts.curation import prepare_reference_batch03 as preparation
+    from scripts.curation import reference_batch02_baseline as baseline
+
+    if not (root / preparation.RECORDS).exists():
+        return {}
+    expected: dict[str, bytes] = {}
+    for name, identity in preparation.SOURCE_DIGESTS.items():
+        path = f"{preparation.RECORDS}/sources/{name}"
+        raw = batch02_bytes(root, path)
+        if preparation.common.digest(raw) != identity:
+            raise ValueError("batch03 pinned source differs")
+        expected[path] = raw
+    # The completed T036 subset is independently anchored to its immutable T035
+    # master. Never accept new registry entries merely because a manifest lists them.
+    registry = preparation.common.json_value(baseline.subset_registry())
+    for task in preparation.TASKS:
+        source = preparation.common.json_value(
+            expected[f"{preparation.RECORDS}/sources/mbpp-{task}-upstream.json"]
+        )
+        packet = preparation.common.json_value(
+            expected[f"{preparation.RECORDS}/sources/mbpp-{task}-reference-review.json"]
+        )
+        reference = source["canonical_solution"].encode()
+        expected[f"{preparation.FIXTURES}/mbpp-{task}-reference.py.txt"] = reference
+        registry["entries"].append(
+            {
+                "implementation_sha256": hashlib.sha256(reference).hexdigest(),
+                "public_functions": [preparation.PUBLIC[task]],
+            }
+        )
+        originals: list[dict[str, Any]] = []
+        for origin in ("base", "plus"):
+            for index, args in enumerate(source[f"{origin}_input"]):
+                originals.append(preparation.case_record(task, args, origin, index, len(originals)))
+        controls = [
+            preparation.case_record(task, check["args"], "control", index, None)
+            for index, check in enumerate(packet["hand_derived_checks"])
+        ]
+        batches = [originals[start : start + 10] for start in range(0, len(originals), 10)]
+        batches.extend(controls[start : start + 10] for start in range(0, len(controls), 10))
+        for index, batch in enumerate(batches):
+            expected[f"{preparation.FIXTURES}/mbpp-{task}-suite-{index:02d}.py.txt"] = preparation.suite(
+                task, batch
+            )
+    expected[f"{preparation.RECORDS}/proposed-registry.json"] = preparation.common.encoded(registry)
+    return expected
+
+
+def verified_batch03_finding(
+    name: str, entry: dict[str, Any], root: Path = ROOT, expected: dict[str, bytes] | None = None
+) -> bool:
+    """Exempt only recomputed finite pair-table and proposed-registry hash fields."""
+    from scripts.curation import prepare_reference_batch03 as preparation
+
+    if entry.get("type") != "Hex High Entropy String" or name not in {
+        "src/test_anchoring/execution/curation_types.py",
+        f"{preparation.RECORDS}/proposed-registry.json",
+    }:
+        return False
+    try:
+        expected = batch03_expected_artifacts(root) if expected is None else expected
+        if not expected:
+            return False
+        raw = batch02_bytes(root, name)
+        lines = raw.decode().splitlines()
+        line = entry.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        if name.endswith("curation_types.py"):
+            assignments = [
+                node
+                for node in ast.parse(raw).body
+                if isinstance(node, ast.AnnAssign)
+                and isinstance(node.target, ast.Name)
+                and node.target.id == "BATCH03_AUTHORIZATIONS"
+            ]
+            if len(assignments) != 1 or assignments[0].value is None:
+                return False
+            table = assignments[0].value
+            pairs = tuple(
+                (
+                    hashlib.sha256(
+                        expected[f"{preparation.FIXTURES}/mbpp-{task}-reference.py.txt"]
+                    ).hexdigest(),
+                    preparation.PUBLIC[task],
+                    tuple(
+                        hashlib.sha256(content).hexdigest()
+                        for path, content in sorted(expected.items())
+                        if path.startswith(f"{preparation.FIXTURES}/mbpp-{task}-suite-")
+                    ),
+                )
+                for task in preparation.TASKS
+            )
+            if ast.literal_eval(table) != pairs:
+                return False
+            values = [
+                node.value
+                for node in ast.walk(table)
+                if isinstance(node, ast.Constant)
+                and type(node.value) is str
+                and node.lineno == line
+                and re.fullmatch(r"[0-9a-f]{64}", node.value)
+            ]
+            if len(values) != 1:
+                return False
+            value = values[0]
+        else:
+            if raw != expected[name]:
+                return False
+            match = re.fullmatch(r'      "implementation_sha256": "([0-9a-f]{64})",?', lines[line - 1])
+            if match is None:
+                return False
+            value = match[1]
+        return entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, SyntaxError, RecursionError):
+        return False
+
+
+def verified_batch03_history_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Bind the old admission-source hash to seven exact historical input fields."""
+    if name not in BATCH03_HISTORICAL_FILES or entry.get("type") != "Hex High Entropy String":
+        return False
+    try:
+        archive = batch02_bytes(root, BATCH03_HISTORY)
+        raw = batch02_bytes(root, name)
+        if (
+            "sha256:" + hashlib.sha256(archive).hexdigest() != BATCH03_HISTORY_IDENTITY
+            or "sha256:" + hashlib.sha256(raw).hexdigest() != BATCH03_HISTORICAL_FILES[name]
+        ):
+            return False
+        module = "src/test_anchoring/execution/curation_types.py"
+        sources = json.loads(archive, object_pairs_hook=unique_json_object)["sources"]
+        if set(sources) != {module}:
+            return False
+        digest = hashlib.sha256(sources[module].encode()).hexdigest()
+        record = json.loads(raw, object_pairs_hook=unique_json_object)
+        lines = raw.decode().splitlines()
+        line = entry.get("line_number")
+        return (
+            record["inputs_sha256"][module] == digest
+            and type(line) is int
+            and 1 <= line <= len(lines)
+            and re.fullmatch(rf'    "{re.escape(module)}": "{digest}",?', lines[line - 1]) is not None
+            and entry.get("hashed_secret") == hashlib.sha1(digest.encode()).hexdigest()
+        )
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, RecursionError):
+        return False
+
+
 def quality_paths(root: Path = ROOT) -> list[str]:
     """Include unstaged additions without scanning ignored caches or outside links."""
     root = root.resolve()
@@ -740,6 +904,7 @@ def main() -> None:
     public.update(json.loads((ROOT / "config/models.json").read_text())["approved_models"].values())
     public_fingerprints = {hashlib.sha1(value.encode()).hexdigest() for value in public}
     batch02_expected = batch02_expected_artifacts(ROOT)
+    batch03_expected = batch03_expected_artifacts(ROOT)
     findings = {
         name: [
             entry
@@ -753,6 +918,8 @@ def main() -> None:
             and not verified_curation_output_finding(name, entry, ROOT)
             and not verified_batch02_finding(name, entry, ROOT, batch02_expected)
             and not verified_batch02_history_finding(name, entry, ROOT)
+            and not verified_batch03_finding(name, entry, ROOT, batch03_expected)
+            and not verified_batch03_history_finding(name, entry, ROOT)
         ]
         for name, entries in findings.items()
     }
