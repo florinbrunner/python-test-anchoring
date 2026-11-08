@@ -31,6 +31,8 @@ from src.test_anchoring.execution.restricted_launcher import DockerControl
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = "records/curation/validation-mbpp4/supplement-01"
 DEVELOPMENT_RECORDS = "records/curation/development-reference-validation"
+BATCH02_RECORDS = "records/curation/development-reference-batch-02-validation"
+TARGETS = ("mbpp4-supplement", "development-references", "reference-batch02-subset")
 DOCKER = "/usr/local/bin/docker"
 ENDPOINT = "unix:///Users/florinbrunner/.docker/run/docker.sock"
 PLUGIN_DIRECTORY = Path("/Applications/Docker.app/Contents/Resources/cli-plugins")
@@ -205,8 +207,12 @@ def build(
     reviewed_operator_sha256: str, reviewed_plan_sha256: str, *, target: str = "mbpp4-supplement"
 ) -> dict[str, Any]:
     """Build once from exact reviewed bytes; never update an image manifest or run Python in it."""
-    require(target in ("mbpp4-supplement", "development-references"), "unknown fixed build target")
-    records_name = RECORDS if target == "mbpp4-supplement" else DEVELOPMENT_RECORDS
+    require(target in TARGETS, "unknown fixed build target")
+    records_name = {
+        "mbpp4-supplement": RECORDS,
+        "development-references": DEVELOPMENT_RECORDS,
+        "reference-batch02-subset": BATCH02_RECORDS,
+    }[target]
     plan_name = "plan.json" if target == "mbpp4-supplement" else "execution-plan.json"
     operator = ordinary_bytes(Path(__file__))
     require(digest(operator) == reviewed_operator_sha256, "operator differs from reviewed bytes")
@@ -218,7 +224,7 @@ def build(
     plan_raw = ordinary_bytes(records / plan_name)
     require(digest(plan_raw) == reviewed_plan_sha256, "plan differs from reviewed bytes")
     plan = json.loads(plan_raw, object_pairs_hook=unique_object)
-    if target == "development-references":
+    if target != "mbpp4-supplement":
         require(plan["build_target"] == target, "reviewed build target differs")
         require(plan["build_authorized"] is True, "development reference build is not authorized")
     require(plan["build_operator_sha256"] == digest(operator), "plan pins a different operator")
@@ -448,9 +454,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reviewed-operator-sha256", required=True)
     parser.add_argument("--reviewed-plan-sha256", required=True)
-    parser.add_argument(
-        "--target", choices=("mbpp4-supplement", "development-references"), default="mbpp4-supplement"
-    )
+    parser.add_argument("--target", choices=TARGETS, default="mbpp4-supplement")
     args = parser.parse_args()
     result = build(args.reviewed_operator_sha256, args.reviewed_plan_sha256, target=args.target)
     print(json.dumps(result, sort_keys=True))

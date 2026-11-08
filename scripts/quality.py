@@ -253,9 +253,17 @@ def verified_review_finding(name: str, entry: dict[str, Any], root: Path = ROOT)
     )
 
 
-CURATION_OUTPUT_RECEIPTS = frozenset(
-    f"records/curation/development-reference-validation/attempt-01/{stem}.json"
-    for stem in ("probe", *(f"request-{index:02}" for index in range(49)))
+BATCH02_REQUEST_RECEIPTS = {
+    f"records/curation/development-reference-batch-02-validation/attempt-01/request-{index}.json": index
+    for index in range(13, 49)
+}
+CURATION_OUTPUT_RECEIPTS = (
+    frozenset(
+        f"records/curation/development-reference-validation/attempt-01/{stem}.json"
+        for stem in ("probe", *(f"request-{index:02}" for index in range(49)))
+    )
+    | frozenset(BATCH02_REQUEST_RECEIPTS)
+    | {"records/curation/development-reference-batch-02-validation/attempt-01/probe.json"}
 )
 
 
@@ -300,7 +308,7 @@ def verified_curation_output_finding(name: str, entry: dict[str, Any], root: Pat
 BATCH02_HISTORY = "records/curation/development-reference-batch-02/historical-sources.json"
 BATCH02_HISTORY_IDENTITY = "sha256:499bdf5b445788893a47a1f55d48fc403632f1c90cc7848743e213ec64bf4040"
 BATCH02_HISTORICAL_FILES = {
-    "config/sandbox/reusable-image.json": "sha256:962198899827007d8788e9064b986c5dc59ebe442f31c5a2c17e09840571a07d",
+    "records/curation/development-reference-batch-02-validation/reusable-image-before.json": "sha256:962198899827007d8788e9064b986c5dc59ebe442f31c5a2c17e09840571a07d",
     "records/curation/development-reference-validation/build-01.json": "sha256:8179f233dfc50da98a37bd0396b01bc0bb52e957c2152f9d7220be45f9e21058",
     "records/curation/development-reference-validation/execution-plan.json": "sha256:546fd91a6d410ff0f8924f8d30de2027bdd8241ac3cab4371846068375f4ba69",
     "records/curation/development-reference-validation/image.json": "sha256:e2abc0b0de4aea3cc15b0a18989aa7c901f179ccbe394c2a3763d08f8cc3c7fc",
@@ -322,7 +330,7 @@ def batch02_bytes(root: Path, name: str) -> bytes:
 
 
 def batch02_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
-    """Recompute finite derived artifacts only from the eight pinned source records."""
+    """Verify finite artifacts against the independently reviewed immutable master."""
     from scripts.curation import prepare_reference_batch02 as preparation
 
     expected: dict[str, bytes] = {}
@@ -335,11 +343,13 @@ def batch02_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
         if preparation.common.digest(raw) != identity:
             raise ValueError("batch02 pinned source differs")
         expected[relative] = raw
-    # The trusted preparer uses this checkout's fixed sources/code, never evaluates
-    # stored Python and never trusts the submitted plan's declared digest fields.
-    plan, artifacts, _ = preparation.prepared()
+    # The fixed master digest anchors the retained artifact digests independently
+    # of registry evolution; altered masters and source/suite bytes fail closed.
+    from scripts.curation import reference_batch02_baseline as baseline
+
+    _, artifacts = baseline.verified_master()
     expected.update(artifacts)
-    expected[f"{preparation.RECORDS}/plan.json"] = preparation.common.encoded(plan)
+    expected["config/sandbox/implementation-registry.json"] = baseline.subset_registry()
     return expected
 
 
@@ -407,11 +417,47 @@ def verified_batch02_finding(
             if len(values) != 1:
                 return False
             value = values[0]
+        elif name in BATCH02_REQUEST_RECEIPTS:
+            if entry["type"] != "Hex High Entropy String":
+                return False
+            record = json.loads(text, object_pairs_hook=unique_json_object)
+            canonical = json.dumps(record, indent=2, allow_nan=False)
+            if (
+                text not in {canonical, canonical + "\n"}
+                or type(record) is not dict
+                or type(record.get("outcome")) is not dict
+            ):
+                return False
+            outcome = record["outcome"]
+            fragment = '  "outcome": ' + json.dumps(outcome, indent=2).replace("\n", "\n  ")
+            start = canonical.find(fragment)
+            if start < 0:
+                return False
+            first_line = canonical[:start].count("\n") + 1
+            if not first_line < line < first_line + len(fragment.splitlines()) - 1:
+                return False
+            master = json.loads(expected[f"{preparation.RECORDS}/plan.json"])
+            row = master["schedule"][BATCH02_REQUEST_RECEIPTS[name]]
+            for field, path_key in (
+                ("suite_sha256", "suite_path"),
+                ("implementation_sha256", "reference_path"),
+            ):
+                material = batch02_bytes(root, row[path_key])
+                digest = hashlib.sha256(material).hexdigest()
+                if material != expected[row[path_key]] or row[field] != "sha256:" + digest:
+                    return False
+                if outcome.get(field) != digest:
+                    return False
+                if re.fullmatch(rf'    "{field}": "{digest}",?', lines[line - 1]):
+                    value = digest
         elif name in expected:
             if raw != expected[name]:
                 return False
             if entry["type"] == "Hex High Entropy String":
-                if name != f"{preparation.RECORDS}/proposed-registry.json":
+                if name not in {
+                    f"{preparation.RECORDS}/proposed-registry.json",
+                    "config/sandbox/implementation-registry.json",
+                }:
                     return False
                 match = re.fullmatch(r'\s*"implementation_sha256": "([0-9a-f]{64})",?', lines[line - 1])
                 value = match[1] if match else None
