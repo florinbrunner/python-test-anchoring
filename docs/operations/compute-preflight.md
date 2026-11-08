@@ -331,14 +331,19 @@ injected submission callback, and reconciles ambiguous responses by unique job
 name and principal without resubmitting. Its rendered Slurm script is held,
 requests 2 CPUs and 8 GiB for 30 minutes, uses `--no-requeue` and `--export=NIL`,
 and requests no GPU. Releasing is gated on a durable job receipt and exact pending
-user-held job fields. The job-side entry checks current Slurm resource fields,
+user-held job fields. Job stdout/stderr are retained at `logs/cpu-%j.log`; the
+batch shell sets a 1 MiB file-size limit, and the installer admits only the
+current job's single private log within the same course-tree allocation snapshot.
+The job-side entry checks current Slurm resource fields,
 `scontrol pidinfo` for its own PID, the unified cgroup path, fresh quota output,
 and a bounded course-tree snapshot before calling `run_prepared`.
 
 This is an offline protocol with injected callbacks and fixtures, not a PACE SSH
 transport client or a live launcher. `scontrol pidinfo` is confirmed in the
 version-matched Slurm source; actual site output and cgroup membership still need
-read-only observation. The intent's allocation basis and pre-submit admission
+read-only observation. The launcher retains early failure output but does not
+prove whole-job cgroup enforcement or termination behavior. The intent's
+allocation basis and pre-submit admission
 hashes do not prove their own truth or authorize submission. A lead-reviewed
 concrete plan, current quota, independently justified filesystem allocation
 bound, exact route/transfer method, live task authority, process containment, and

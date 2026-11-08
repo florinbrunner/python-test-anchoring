@@ -1038,6 +1038,9 @@ class InstallerControllerTests(unittest.TestCase):
     def prepared(self, root):
         source = Path(__file__).resolve().parents[2]
         checkout = root / "checkouts/pilot"
+        log_directory = root / "logs"
+        log_directory.mkdir(mode=0o700)
+        (log_directory / "cpu-123.log").write_bytes(b"")
         files = {}
         for name in provision.FILES:
             target = checkout / name
@@ -1057,15 +1060,31 @@ class InstallerControllerTests(unittest.TestCase):
             root = Path(temporary).resolve()
             checkout, inputs = self.prepared(root)
             with patch.object(provision, "COURSE", root), patch.object(provision, "CHECKOUT", checkout):
-                provision._verify_inputs(inputs, inputs.digest(), prepared_only=True)
+                provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id="123")
                 (checkout / "extra.py").write_text("inert")
                 with self.assertRaisesRegex(ValueError, "Unexplained"):
-                    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True)
+                    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id="123")
                 (checkout / "extra.py").unlink()
                 (checkout / "requirements/inference.txt").write_text("changed")
                 with self.assertRaisesRegex(ValueError, "changed"):
-                    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True)
+                    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id="123")
             self.assertFalse(list(root.glob("attempt-*")))
+
+    def test_prepared_root_retains_only_bounded_owned_job_log(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            checkout, inputs = self.prepared(root)
+            with patch.object(provision, "COURSE", root), patch.object(provision, "CHECKOUT", checkout):
+                provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id="123")
+                extra = root / "logs/other.log"
+                extra.write_bytes(b"inert")
+                with self.assertRaisesRegex(ValueError, "unexpected entries"):
+                    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id="123")
+                extra.unlink()
+                log = root / "logs/cpu-123.log"
+                log.chmod(0o666)
+                with self.assertRaisesRegex(ValueError, "Unsafe course|Launch log"):
+                    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id="123")
 
     def test_controller_runs_pip_once_and_never_starts_target_after_install(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -1349,20 +1368,21 @@ class CPULaunchTests(unittest.TestCase):
             "cluster": "ice-slurm",
         }
 
-    def fresh_admission(self):
+    def fresh_admission(self, intent=None):
+        bound = intent or self.intent
         return {
             "version": 1,
             "observed_at": datetime.now(UTC).isoformat(),
-            "course_root": str(provision.COURSE),
+            "course_root": bound["course_root"],
             "course_root_absent": True,
             "parent_uid": provision.UID,
             "quota_free_bytes": provision.CEILING,
             "quota_free_entries": 200_000,
             "quota_evidence_sha256": "b" * 64,
             "filesystem": "/fixture/scratch",
-            "allocation_unit_upper_bound": self.intent["allocation_unit_upper_bound"],
-            "allocation_evidence_sha256": self.intent["allocation_evidence_sha256"],
-            "reviewed_plan_sha256": self.intent["reviewed_plan_sha256"],
+            "allocation_unit_upper_bound": bound["allocation_unit_upper_bound"],
+            "allocation_evidence_sha256": bound["allocation_evidence_sha256"],
+            "reviewed_plan_sha256": bound["reviewed_plan_sha256"],
             "partition": launch.JOB_PROFILE["partition"],
             "account": launch.JOB_PROFILE["account"],
             "qos": launch.JOB_PROFILE["qos"],
@@ -1371,26 +1391,90 @@ class CPULaunchTests(unittest.TestCase):
             "seconds": launch.JOB_PROFILE["seconds"],
             "gpu_count": 0,
             "requeue": False,
+            "authority_task": "T030",
+            "authority_actor": "clinder2",
+            "authority_session": bound["session"],
+            "authority_epoch": bound["epoch"],
+            "authority_expires_at": int(datetime.now(UTC).timestamp()) + 3600,
+            "authority_ledger_sha256": "c" * 64,
         }
 
+    def transfer(self, parent):
+        destination = parent / "python-test-anchoring"
+        intent = launch.make_intent(
+            self.bundle.bundle,
+            manifest_sha256=self.bundle.manifest_sha256,
+            session="23fad868-9971-4741-bb1c-68301ddf876d",
+            epoch=4,
+            attempt_id="12345678-1234-4234-8234-123456789abc",
+            reviewed_plan_sha256="a" * 64,
+            course_root=destination,
+        )
+        admission = self.fresh_admission(intent)
+        admission["parent_uid"] = os.getuid()
+        return intent, admission
+
     def test_exact_export_transport_round_trip_creates_only_exclusive_course_tree(self):
-        payload = launch.pack_transport(self.bundle.bundle, manifest_sha256=self.bundle.manifest_sha256)
         parent = self.root / "remote-parent"
         parent.mkdir(mode=0o700)
-        destination, header = launch.receive_transport(payload, parent)
+        intent, admission = self.transfer(parent)
+        with (
+            patch.object(provision, "COURSE", Path(intent["course_root"])),
+            patch.object(provision, "UID", os.getuid()),
+        ):
+            payload = launch.pack_transport(
+                self.bundle.bundle, manifest_sha256=self.bundle.manifest_sha256, intent=intent
+            )
+            destination, header = launch.receive_transport(
+                payload,
+                parent,
+                intent=intent,
+                expected_manifest_sha256=self.bundle.manifest_sha256,
+                expected_plan_sha256="a" * 64,
+                fresh_admission=admission,
+            )
         self.assertEqual(header["inputs_sha256"], self.bundle.inputs.digest())
-        self.assertEqual(set(p.name for p in destination.iterdir()), {"checkouts"})
+        self.assertEqual(set(p.name for p in destination.iterdir()), {"checkouts", "logs"})
         checkout = destination / "checkouts/pilot"
         self.assertEqual(
             {path.name for path in checkout.rglob("*") if path.is_file()},
             {Path(name).name for name in provision.FILES},
         )
         with patch.object(provision, "COURSE", destination), patch.object(provision, "CHECKOUT", checkout):
-            provision._verify_inputs(self.bundle.inputs, self.bundle.inputs.digest(), prepared_only=True)
+            (destination / "logs/cpu-123.log").write_bytes(b"")
+            provision._verify_inputs(
+                self.bundle.inputs, self.bundle.inputs.digest(), prepared_only=True, job_id="123"
+            )
+        imported = subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                "-S",
+                "-B",
+                "-c",
+                "import sys; sys.path.insert(0, sys.argv[1]); from scripts.slurm.pace_launch import run_job",
+                str(checkout),
+            ],
+            env={"PATH": os.defpath, "HOME": "/nonexistent"},
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            timeout=10,
+            check=False,
+        )
+        self.assertEqual(imported.returncode, 0, imported.stderr.decode("utf-8", errors="replace"))
         self.assertEqual(stat.S_IMODE(destination.stat().st_mode), 0o700)
 
     def test_transport_refuses_changed_truncated_extra_and_existing_roots(self):
-        payload = launch.pack_transport(self.bundle.bundle, manifest_sha256=self.bundle.manifest_sha256)
+        parent = self.root / "transport-parent"
+        parent.mkdir(mode=0o700)
+        intent, admission = self.transfer(parent)
+        with (
+            patch.object(provision, "COURSE", Path(intent["course_root"])),
+            patch.object(provision, "UID", os.getuid()),
+        ):
+            payload = launch.pack_transport(
+                self.bundle.bundle, manifest_sha256=self.bundle.manifest_sha256, intent=intent
+            )
         changed = bytearray(payload)
         changed[-1] ^= 1
         for bad in (
@@ -1399,19 +1483,54 @@ class CPULaunchTests(unittest.TestCase):
             bytes(changed),
             payload[: len(launch.TRANSPORT_MAGIC)] + b"\x00\x00\x00\x01{}",
         ):
-            parent = self.root / f"parent-{len(list(self.root.iterdir()))}"
-            parent.mkdir(mode=0o700)
             with self.subTest(length=len(bad)), self.assertRaises(ValueError):
-                launch.receive_transport(bad, parent)
+                with (
+                    patch.object(provision, "COURSE", Path(intent["course_root"])),
+                    patch.object(provision, "UID", os.getuid()),
+                ):
+                    launch.receive_transport(
+                        bad,
+                        parent,
+                        intent=intent,
+                        expected_manifest_sha256=self.bundle.manifest_sha256,
+                        expected_plan_sha256="a" * 64,
+                        fresh_admission=admission,
+                    )
             self.assertFalse((parent / "python-test-anchoring").exists())
+        with (
+            patch.object(provision, "COURSE", Path(intent["course_root"])),
+            patch.object(provision, "UID", os.getuid()),
+            self.assertRaisesRegex(ValueError, "reviewed digest"),
+        ):
+            launch.receive_transport(
+                payload,
+                parent,
+                intent=intent,
+                expected_manifest_sha256="0" * 64,
+                expected_plan_sha256="a" * 64,
+                fresh_admission=admission,
+            )
+        self.assertFalse((parent / "python-test-anchoring").exists())
         existing_parent = self.root / "existing-parent"
         existing_parent.mkdir(mode=0o700)
+        intent, admission = self.transfer(existing_parent)
         existing = existing_parent / "python-test-anchoring"
         existing.mkdir(mode=0o700)
         marker = existing / "keep"
         marker.write_text("owned")
-        with self.assertRaises(FileExistsError):
-            launch.receive_transport(payload, existing_parent)
+        with (
+            patch.object(provision, "COURSE", Path(intent["course_root"])),
+            patch.object(provision, "UID", os.getuid()),
+            self.assertRaisesRegex(ValueError, "already exists"),
+        ):
+            launch.receive_transport(
+                payload,
+                existing_parent,
+                intent=intent,
+                expected_manifest_sha256=self.bundle.manifest_sha256,
+                expected_plan_sha256="a" * 64,
+                fresh_admission=admission,
+            )
         self.assertEqual(marker.read_text(), "owned")
 
     def test_missing_or_changed_allocation_basis_refuses_intent(self):
@@ -1445,7 +1564,9 @@ class CPULaunchTests(unittest.TestCase):
             "#SBATCH --no-requeue",
             "#SBATCH --hold",
             "#SBATCH --export=NIL",
-            "#SBATCH --output=/dev/null",
+            "#SBATCH --output=" + str(Path(self.intent["course_root"]) / "logs/cpu-%j.log"),
+            "#SBATCH --error=" + str(Path(self.intent["course_root"]) / "logs/cpu-%j.log"),
+            "ulimit -f 2048",
         ):
             self.assertIn(line, script)
         self.assertNotIn("--gres", script)
@@ -1504,6 +1625,75 @@ class CPULaunchTests(unittest.TestCase):
             attempt = state / f"launch-{self.intent['attempt_id']}"
             self.assertFalse((attempt / "submission-started.json").exists())
             self.assertFalse((attempt / "pre-submit-admission.json").exists())
+
+    def test_attempt_parent_is_synced_after_creation_before_submit_callback(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        state_info = state.stat()
+        attempt = state / f"launch-{self.intent['attempt_id']}"
+        events: list[str] = []
+        original_mkdir = os.mkdir
+        original_fsync = os.fsync
+
+        def mkdir(path, *args, **kwargs):
+            result = original_mkdir(path, *args, **kwargs)
+            if path == attempt.name:
+                events.append("attempt-created")
+            return result
+
+        def fsync(fd):
+            info = os.fstat(fd)
+            if (info.st_dev, info.st_ino) == (state_info.st_dev, state_info.st_ino) and attempt.exists():
+                events.append("state-synced-after-attempt")
+            return original_fsync(fd)
+
+        def submit(script):
+            self.assertLess(events.index("attempt-created"), events.index("state-synced-after-attempt"))
+            return "123"
+
+        with (
+            patch.object(launch.os, "mkdir", side_effect=mkdir),
+            patch.object(launch.os, "fsync", side_effect=fsync),
+        ):
+            launch.submit_once(
+                state,
+                self.intent,
+                fresh_admission=self.fresh_admission(),
+                submit=submit,
+                lookup=lambda *_: [self.candidate(self.intent)],
+            )
+
+    def test_definitive_sbatch_id_mismatch_remains_rejected_after_restart(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        calls: list[str] = []
+
+        def submit(script):
+            calls.append("submit")
+            return "123"
+
+        def lookup(job_name: str, principal: str, cluster: str) -> list[dict[str, str]]:
+            return [self.candidate(self.intent, "124")]
+
+        with self.assertRaisesRegex(ValueError, "differs from unique job lookup"):
+            launch.submit_once(
+                state,
+                self.intent,
+                fresh_admission=self.fresh_admission(),
+                submit=submit,
+                lookup=lookup,
+            )
+        response_path = state / f"launch-{self.intent['attempt_id']}" / "sbatch-response.json"
+        self.assertEqual(json.loads(response_path.read_text())["id"], "123")
+        with self.assertRaisesRegex(ValueError, "differs from unique job lookup"):
+            launch.submit_once(
+                state,
+                self.intent,
+                fresh_admission=None,
+                submit=lambda script: self.fail("restart must not resubmit"),
+                lookup=lookup,
+            )
+        self.assertEqual(calls, ["submit"])
 
     def test_unresolved_or_multiple_submit_matches_never_resubmit(self):
         state = self.root / "state"

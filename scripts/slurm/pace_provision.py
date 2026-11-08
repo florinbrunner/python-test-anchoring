@@ -14,6 +14,7 @@ import os
 import platform
 import re
 import socket
+import stat
 import sys
 import sysconfig
 import time
@@ -38,9 +39,11 @@ QUOTA = Path("/opt/pace-common/bin/pace-quota")
 CEILING = 20_000_000_000
 RESERVE = 2_000_000_000
 MAX_RECEIPT = 10_000_000
+MAX_LAUNCH_LOG_BYTES = 1_000_000
 FILES = frozenset(
     {
         "scripts/slurm/__init__.py",
+        "scripts/slurm/pace_export.py",
         "scripts/slurm/pace_launch.py",
         *{
             f"scripts/slurm/pace_{name}.py"
@@ -298,7 +301,13 @@ def _bootstrap_reservation(path: Path, bootstrap: wheels.Wheel, unit: int, deadl
         os.close(parent)
 
 
-def _verify_inputs(inputs: ReviewedInputs, expected_sha256: str, *, prepared_only: bool = False) -> None:
+def _verify_inputs(
+    inputs: ReviewedInputs,
+    expected_sha256: str,
+    *,
+    prepared_only: bool = False,
+    job_id: str | None = None,
+) -> None:
     unit = inputs.allocation_unit_upper_bound
     if type(unit) is not int or not 4096 <= unit <= 65536 or unit & (unit - 1):
         raise ValueError("Unsupported reviewed allocation unit")
@@ -332,10 +341,27 @@ def _verify_inputs(inputs: ReviewedInputs, expected_sha256: str, *, prepared_onl
     if _charged(snapshot, inputs.allocation_unit_upper_bound) > (RESERVE if prepared_only else CEILING):
         raise ValueError("Course allocation exceeds reviewed phase bound")
     if prepared_only:
-        if {p.name for p in COURSE.iterdir()} != {"checkouts"} or {
+        expected_root = {"checkouts"} if job_id is None else {"checkouts", "logs"}
+        if {p.name for p in COURSE.iterdir()} != expected_root or {
             p.name for p in (COURSE / "checkouts").iterdir()
         } != {"pilot"}:
             raise ValueError("Course root is not the exact reviewed preparation")
+        if job_id is not None:
+            if not re.fullmatch(r"[1-9][0-9]*", job_id):
+                raise ValueError("Invalid launch log job ID")
+            log_dir = COURSE / "logs"
+            entries = list(log_dir.iterdir())
+            if len(entries) != 1 or entries[0].name != f"cpu-{job_id}.log":
+                raise ValueError("Course log directory contains unexpected entries")
+            log = entries[0].lstat()
+            if (
+                not stat.S_ISREG(log.st_mode)
+                or log.st_uid != os.getuid()
+                or log.st_nlink != 1
+                or log.st_mode & 0o022
+                or log.st_size > MAX_LAUNCH_LOG_BYTES
+            ):
+                raise ValueError("Launch log is unsafe or exceeds its bound")
 
 
 def _write(path: Path, value: Any, *, limit: int = MAX_RECEIPT) -> None:
@@ -498,7 +524,7 @@ def _run_prepared(inputs: ReviewedInputs, *, reviewed_sha256: str, job_id: str) 
     if not re.fullmatch(r"[1-9][0-9]*", job_id):
         raise ValueError("Invalid job ID")
     deadline = time.monotonic() + 1770
-    _verify_inputs(inputs, reviewed_sha256, prepared_only=True)
+    _verify_inputs(inputs, reviewed_sha256, prepared_only=True, job_id=job_id)
     admission = fresh_admission(job_id, deadline)
     if admission.allocation_unit > inputs.allocation_unit_upper_bound:
         raise ValueError("Observed allocation unit exceeds reviewed bound")

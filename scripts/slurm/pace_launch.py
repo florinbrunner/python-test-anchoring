@@ -121,6 +121,7 @@ def validate_intent(intent: dict[str, Any]) -> None:
         "allocation_evidence_sha256",
         "allocation_unit_upper_bound",
         "filesystem",
+        "course_root",
         "input_files",
         "transport_files",
         "job",
@@ -163,6 +164,7 @@ def validate_intent(intent: dict[str, Any]) -> None:
         or not re.fullmatch(r"[0-9a-f]{40}", intent["source_commit"])
         or not isinstance(intent["filesystem"], str)
         or not Path(intent["filesystem"]).is_absolute()
+        or intent["course_root"] != str(provision.COURSE)
         or intent["job"] != JOB_PROFILE
         or JOB_NAME.fullmatch(intent["job_name"]) is None
         or intent["job_name"] != f"team18-cpu-{intent['attempt_id'].replace('-', '')[:12]}"
@@ -199,6 +201,12 @@ def validate_fresh_admission(
         "seconds",
         "gpu_count",
         "requeue",
+        "authority_task",
+        "authority_actor",
+        "authority_session",
+        "authority_epoch",
+        "authority_expires_at",
+        "authority_ledger_sha256",
     }
     if type(admission) is not dict or set(admission) != keys:
         raise ValueError("Fresh CPU admission fields are incomplete")
@@ -212,13 +220,24 @@ def validate_fresh_admission(
         and ((current - observed).total_seconds() > 900 or (observed - current).total_seconds() > 60)
     ):
         raise ValueError("CPU admission evidence is stale or future-dated")
-    for name in ("quota_evidence_sha256", "allocation_evidence_sha256", "reviewed_plan_sha256"):
+    for name in (
+        "quota_evidence_sha256",
+        "allocation_evidence_sha256",
+        "reviewed_plan_sha256",
+        "authority_ledger_sha256",
+    ):
         sha(admission[name])
     if (
         type(admission["version"]) is not int
         or admission["version"] != 1
-        or admission["course_root"] != str(provision.COURSE)
+        or admission["course_root"] != intent["course_root"]
         or admission["course_root_absent"] is not True
+        or admission["authority_task"] != "T030"
+        or admission["authority_actor"] != "clinder2"
+        or admission["authority_session"] != intent["session"]
+        or admission["authority_epoch"] != intent["epoch"]
+        or type(admission["authority_expires_at"]) is not int
+        or current.timestamp() >= admission["authority_expires_at"]
         or type(admission["parent_uid"]) is not int
         or admission["parent_uid"] != provision.UID
         or not isinstance(admission["filesystem"], str)
@@ -253,6 +272,7 @@ def create_course_root(parent: Path) -> Path:
             info = os.fstat(root_fd)
             if info.st_uid != os.getuid() or info.st_mode & 0o077 or os.listdir(root_fd):
                 raise ValueError("New course root is not private and empty")
+            os.mkdir("logs", 0o700, dir_fd=root_fd)
             os.fsync(root_fd)
         finally:
             os.close(root_fd)
@@ -262,9 +282,15 @@ def create_course_root(parent: Path) -> Path:
     return parent / "python-test-anchoring"
 
 
-def pack_transport(bundle: Path, *, manifest_sha256: str) -> bytes:
+def pack_transport(bundle: Path, *, manifest_sha256: str, intent: dict[str, Any]) -> bytes:
     """Frame only the exporter's exact fixed controller files for transport."""
+    validate_intent(intent)
     inputs = export.load_binding(bundle, manifest_sha256=manifest_sha256)
+    if intent["bundle_manifest_sha256"] != manifest_sha256 or intent["inputs_sha256"] != inputs.digest():
+        raise ValueError("Transport intent differs from the reviewed export")
+    evidence = wheels._read(bundle / "allocation-evidence", export.MAX_EVIDENCE_BYTES)
+    if hashlib.sha256(evidence).hexdigest() != intent["allocation_evidence_sha256"]:
+        raise ValueError("Transport allocation evidence differs from intent")
     files = {
         f"checkouts/pilot/{name}": wheels._read(bundle / "course/checkouts/pilot" / name)
         for name in sorted(inputs.files)
@@ -274,6 +300,11 @@ def pack_transport(bundle: Path, *, manifest_sha256: str) -> bytes:
             "version": 1,
             "bundle_manifest_sha256": manifest_sha256,
             "inputs_sha256": inputs.digest(),
+            "reviewed_plan_sha256": intent["reviewed_plan_sha256"],
+            "source_commit": intent["source_commit"],
+            "course_root": intent["course_root"],
+            "allocation_evidence_sha256": intent["allocation_evidence_sha256"],
+            "allocation_evidence_bytes": len(evidence),
             "allocation_unit_upper_bound": inputs.allocation_unit_upper_bound,
             "files": {
                 name: {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
@@ -281,7 +312,14 @@ def pack_transport(bundle: Path, *, manifest_sha256: str) -> bytes:
             },
         }
     )
-    payload_size = len(TRANSPORT_MAGIC) + 4 + len(header) + sum(8 + len(raw) for raw in files.values())
+    payload_size = (
+        len(TRANSPORT_MAGIC)
+        + 4
+        + len(header)
+        + sum(8 + len(raw) for raw in files.values())
+        + 8
+        + len(evidence)
+    )
     if payload_size > MAX_TRANSPORT_BYTES:
         raise ValueError("Transport bundle exceeds byte limit")
     payload = bytearray(TRANSPORT_MAGIC)
@@ -290,6 +328,8 @@ def pack_transport(bundle: Path, *, manifest_sha256: str) -> bytes:
     for raw in files.values():
         payload.extend(struct.pack(">Q", len(raw)))
         payload.extend(raw)
+    payload.extend(struct.pack(">Q", len(evidence)))
+    payload.extend(evidence)
     return bytes(payload)
 
 
@@ -311,8 +351,40 @@ def _write_relative(root: int, name: str, raw: bytes) -> None:
         os.close(parent)
 
 
-def receive_transport(payload: bytes, parent: Path) -> tuple[Path, dict[str, Any]]:
-    """Validate the complete frame before exclusive course-root creation."""
+def receive_transport(
+    payload: bytes,
+    parent: Path,
+    *,
+    intent: dict[str, Any],
+    expected_manifest_sha256: str,
+    expected_plan_sha256: str,
+    fresh_admission: dict[str, Any],
+) -> tuple[Path, dict[str, Any]]:
+    """Check independent export/plan, authority, destination and quota before root creation."""
+    validate_intent(intent)
+    validate_fresh_admission(intent, fresh_admission)
+    expected_root = Path(intent["course_root"])
+    if (
+        expected_manifest_sha256 != intent["bundle_manifest_sha256"]
+        or expected_plan_sha256 != intent["reviewed_plan_sha256"]
+        or not parent.is_absolute()
+        or parent.resolve() != parent
+        or parent != expected_root.parent
+    ):
+        raise ValueError("Transport destination or reviewed digest differs from launch intent")
+    parent_fd = wheels._directory(parent, private=True)
+    try:
+        parent_info = os.fstat(parent_fd)
+        if parent_info.st_uid != fresh_admission["parent_uid"] or parent_info.st_mode & 0o022:
+            raise ValueError("Course parent ownership differs from fresh admission")
+        try:
+            os.stat(expected_root.name, dir_fd=parent_fd, follow_symlinks=False)
+        except FileNotFoundError:
+            pass
+        else:
+            raise ValueError("Course destination already exists; reconcile before transfer")
+    finally:
+        os.close(parent_fd)
     if len(payload) > MAX_TRANSPORT_BYTES or not payload.startswith(TRANSPORT_MAGIC):
         raise ValueError("Invalid transport frame")
     offset = len(TRANSPORT_MAGIC)
@@ -329,7 +401,12 @@ def receive_transport(payload: bytes, parent: Path) -> tuple[Path, dict[str, Any
         "version",
         "bundle_manifest_sha256",
         "inputs_sha256",
+        "reviewed_plan_sha256",
+        "source_commit",
+        "course_root",
         "allocation_unit_upper_bound",
+        "allocation_evidence_sha256",
+        "allocation_evidence_bytes",
         "files",
     }:
         raise ValueError("Noncanonical or unsupported transport header")
@@ -342,6 +419,15 @@ def receive_transport(payload: bytes, parent: Path) -> tuple[Path, dict[str, Any
         or type(unit) is not int
         or not 4096 <= unit <= 65536
         or unit & (unit - 1)
+        or type(header["allocation_evidence_bytes"]) is not int
+        or not 1 <= header["allocation_evidence_bytes"] <= export.MAX_EVIDENCE_BYTES
+        or header["bundle_manifest_sha256"] != expected_manifest_sha256
+        or header["reviewed_plan_sha256"] != expected_plan_sha256
+        or header["source_commit"] != intent["source_commit"]
+        or header["inputs_sha256"] != intent["inputs_sha256"]
+        or header["course_root"] != intent["course_root"]
+        or header["allocation_unit_upper_bound"] != intent["allocation_unit_upper_bound"]
+        or header["allocation_evidence_sha256"] != intent["allocation_evidence_sha256"]
     ):
         raise ValueError("Invalid transport binding")
     expected_names = {f"checkouts/pilot/{name}" for name in provision.FILES}
@@ -355,6 +441,8 @@ def receive_transport(payload: bytes, parent: Path) -> tuple[Path, dict[str, Any
         if type(row) is not dict or set(row) != {"sha256", "bytes"}:
             raise ValueError("Invalid transport file row")
         sha(row["sha256"])
+        if intent["transport_files"].get(name) != row["sha256"]:
+            raise ValueError("Transport file differs from independent intent binding")
         size = row["bytes"]
         if type(size) is not int or size < 0 or len(payload) < offset + 8:
             raise ValueError("Invalid transport file size")
@@ -373,6 +461,28 @@ def receive_transport(payload: bytes, parent: Path) -> tuple[Path, dict[str, Any
     input_files = {name.removeprefix("checkouts/pilot/"): row["sha256"] for name, row in rows.items()}
     if provision.ReviewedInputs(input_files, unit).digest() != header["inputs_sha256"]:
         raise ValueError("Transport input digest mismatch")
+    if len(payload) < offset + 8:
+        raise ValueError("Truncated allocation evidence")
+    evidence_size = struct.unpack_from(">Q", payload, offset)[0]
+    offset += 8
+    if evidence_size != header["allocation_evidence_bytes"] or len(payload) < offset + evidence_size:
+        raise ValueError("Invalid allocation evidence frame")
+    evidence_bytes = payload[offset : offset + evidence_size]
+    offset += evidence_size
+    if hashlib.sha256(evidence_bytes).hexdigest() != intent["allocation_evidence_sha256"]:
+        raise ValueError("Allocation evidence hash differs from independent intent")
+    evidence = json.loads(evidence_bytes)
+    if (
+        type(evidence) is not dict
+        or set(evidence) != {"version", "filesystem", "observed_at", "allocation_unit_upper_bound", "source"}
+        or type(evidence["version"]) is not int
+        or evidence["version"] != 1
+        or evidence["filesystem"] != intent["filesystem"]
+        or evidence["allocation_unit_upper_bound"] != intent["allocation_unit_upper_bound"]
+        or not isinstance(evidence["source"], str)
+        or not evidence["source"].strip()
+    ):
+        raise ValueError("Allocation evidence does not match launch intent")
     if offset != len(payload):
         raise ValueError("Trailing transport bytes")
     root = create_course_root(parent)
@@ -431,10 +541,11 @@ def render_cpu_batch(intent: dict[str, Any], *, course_root: Path = provision.CO
             "#SBATCH --no-requeue",
             "#SBATCH --hold",
             "#SBATCH --export=NIL",
-            "#SBATCH --output=/dev/null",
-            "#SBATCH --error=/dev/null",
+            f"#SBATCH --output={shlex.quote(str(course_root / 'logs/cpu-%j.log'))}",
+            f"#SBATCH --error={shlex.quote(str(course_root / 'logs/cpu-%j.log'))}",
             "set -euo pipefail",
             "umask 077",
+            "ulimit -f 2048",
             "unset PYTHONPATH PYTHONHOME LD_PRELOAD",
             "export PATH=/usr/bin:/bin",
             f"cd {shlex.quote(str(checkout))}",
@@ -452,6 +563,7 @@ def make_intent(
     epoch: int,
     attempt_id: str,
     reviewed_plan_sha256: str,
+    course_root: Path | None = None,
 ) -> dict[str, Any]:
     inputs = export.load_binding(bundle, manifest_sha256=manifest_sha256)
     manifest = json.loads(wheels._read(bundle / "manifest.json", export.MAX_MANIFEST_BYTES))
@@ -499,6 +611,7 @@ def make_intent(
         "inputs_sha256": inputs.digest(),
         "allocation_evidence_sha256": evidence_sha,
         "allocation_unit_upper_bound": inputs.allocation_unit_upper_bound,
+        "course_root": str(course_root or provision.COURSE),
         "filesystem": evidence["filesystem"],
         "input_files": inputs.files,
         "transport_files": files,
@@ -562,7 +675,12 @@ def submit_once(
     script_sha = hashlib.sha256(script.encode()).hexdigest()
     attempt = state / f"launch-{intent['attempt_id']}"
     if not attempt.exists():
-        os.mkdir(attempt, 0o700)
+        state_fd = wheels._directory(state, private=True)
+        try:
+            os.mkdir(attempt.name, 0o700, dir_fd=state_fd)
+            os.fsync(state_fd)
+        finally:
+            os.close(state_fd)
     if attempt.is_symlink() or not attempt.is_dir():
         raise ValueError("Unsafe launch attempt directory")
     lock_fd = os.open(attempt / "launcher.lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
@@ -578,6 +696,7 @@ def submit_once(
                 for key in ("id", "name", "principal", "cluster", "intent_sha256", "script_sha256")
             }
         started = attempt / "submission-started.json"
+        response_path = attempt / "sbatch-response.json"
         submitted_id: str | None = None
         admission_path = attempt / "pre-submit-admission.json"
         if started.exists():
@@ -600,6 +719,16 @@ def submit_once(
             ):
                 raise ValueError("Pre-submit admission record requires reconciliation")
             validate_fresh_admission(intent, admission, require_fresh=False)
+            if response_path.exists():
+                response = _read_record(response_path)
+                if (
+                    response.get("version") != 1
+                    or response.get("intent_sha256") != intent_sha
+                    or response.get("script_sha256") != script_sha
+                    or not re.fullmatch(r"[1-9][0-9]*", response.get("id", ""))
+                ):
+                    raise ValueError("Stored sbatch response requires reconciliation")
+                submitted_id = response["id"]
         else:
             if admission_path.exists() or fresh_admission is None:
                 raise ValueError("Pre-submit admission is incomplete; reconcile without submitting")
@@ -620,6 +749,16 @@ def submit_once(
                 submitted_id = _job_id(submit(script))
             except Exception:
                 submitted_id = None
+            else:
+                _write_once(
+                    response_path,
+                    {
+                        "version": 1,
+                        "intent_sha256": intent_sha,
+                        "script_sha256": script_sha,
+                        "id": submitted_id,
+                    },
+                )
         job_name = intent.get("job_name")
         if not isinstance(job_name, str):
             raise ValueError("Launch job name is invalid")
