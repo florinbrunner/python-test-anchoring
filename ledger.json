@@ -43157,6 +43157,60 @@
         "op": "1e6ac6ae-48ce-4443-b841-5ce7021ebedd",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794141182,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 117,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "68e01ee5abacf0af9113ce4c08f35e7fdc58fa754d6ff1b63d1761881eef0c93",
+              "id": "issue:117",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117",
+          "version": "8003d71ea7a6ff423da4bc30d1e4dc911d1af81caabf4d2d3ad2ff123e7a1489"
+        },
+        "issue": 117,
+        "note": "Agent-authored scope closure reconciled to PR119 merge 399658d340a0c4006fcf6a52621a6c9ef958ef4d and completed T037; 350 tests, three audits, independent review and main CI passed. Preparation-only handoff: PR98 comment6721531786. Next owner Florin lead scopes separately reviewed execution; Aarnav retains T011 and real human review gates. No execution or human approval inferred.",
+        "op": "187bdcf6-d70c-413c-984d-88c7e99ac3d9",
+        "session": "384bda3c-b968-44b8-ae90-5934e52dded7",
+        "task": "_intake",
+        "version": "8003d71ea7a6ff423da4bc30d1e4dc911d1af81caabf4d2d3ad2ff123e7a1489"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794141182,
+            "disposition": "handled",
+            "issue": 117,
+            "note": "Agent-authored scope closure reconciled to PR119 merge 399658d340a0c4006fcf6a52621a6c9ef958ef4d and completed T037; 350 tests, three audits, independent review and main CI passed. Preparation-only handoff: PR98 comment6721531786. Next owner Florin lead scopes separately reviewed execution; Aarnav retains T011 and real human review gates. No execution or human approval inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "68e01ee5abacf0af9113ce4c08f35e7fdc58fa754d6ff1b63d1761881eef0c93",
+                "id": "issue:117",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117",
+            "version": "8003d71ea7a6ff423da4bc30d1e4dc911d1af81caabf4d2d3ad2ff123e7a1489"
+          }
+        },
+        "op": "187bdcf6-d70c-413c-984d-88c7e99ac3d9",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -43365,28 +43419,23 @@
     },
     "117": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794142011,
-        "session": "384bda3c-b968-44b8-ae90-5934e52dded7",
-        "version": "8003d71ea7a6ff423da4bc30d1e4dc911d1af81caabf4d2d3ad2ff123e7a1489"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794139873,
+        "at": 1794141182,
         "disposition": "handled",
         "issue": 117,
-        "note": "Agent-authored scope proposal reconciled to independently accepted registration PR118 at 68e856ffa541518cfce97df9978b85aa53fd0328; 339 tests and three audits passed, required CI pending. Next owner Florin lead merges on required CI, syncs catalog and claims T037 for inert preparation only; no human approval or execution authority inferred.",
+        "note": "Agent-authored scope closure reconciled to PR119 merge 399658d340a0c4006fcf6a52621a6c9ef958ef4d and completed T037; 350 tests, three audits, independent review and main CI passed. Preparation-only handoff: PR98 comment6721531786. Next owner Florin lead scopes separately reviewed execution; Aarnav retains T011 and real human review gates. No execution or human approval inferred.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "124f715e6abc1d09da7ebcdcadac2eaa516392e176a758722b713bba173df307",
+            "hash": "68e01ee5abacf0af9113ce4c08f35e7fdc58fa754d6ff1b63d1761881eef0c93",
             "id": "issue:117",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117",
-        "version": "08dc38bcdc6f1f791d080412bbc4ad63fd17093bd32defd058324c35441df43a"
+        "version": "8003d71ea7a6ff423da4bc30d1e4dc911d1af81caabf4d2d3ad2ff123e7a1489"
       }
     },
     "12": {
@@ -45880,6 +45929,35 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "187bdcf6-d70c-413c-984d-88c7e99ac3d9": {
+      "fingerprint": "52ec4d078fa54e8e195b63378ce186024ff28cb50380f54b6266013d0772cd75",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794141182,
+            "disposition": "handled",
+            "issue": 117,
+            "note": "Agent-authored scope closure reconciled to PR119 merge 399658d340a0c4006fcf6a52621a6c9ef958ef4d and completed T037; 350 tests, three audits, independent review and main CI passed. Preparation-only handoff: PR98 comment6721531786. Next owner Florin lead scopes separately reviewed execution; Aarnav retains T011 and real human review gates. No execution or human approval inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "68e01ee5abacf0af9113ce4c08f35e7fdc58fa754d6ff1b63d1761881eef0c93",
+                "id": "issue:117",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/117",
+            "version": "8003d71ea7a6ff423da4bc30d1e4dc911d1af81caabf4d2d3ad2ff123e7a1489"
+          }
+        },
+        "op": "187bdcf6-d70c-413c-984d-88c7e99ac3d9",
+        "task": "_intake"
       }
     },
     "19c326ec-683a-4a9f-a8e4-7c647ac34c7d": {
