@@ -34713,6 +34713,50 @@
         "submission": null,
         "task": "T034"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794096092,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "0d078c5b-7ad4-4196-b3a4-3b2ccee93701",
+          "base": "main",
+          "epoch": 1,
+          "head": "232ff8d7df11722b1c23d696252ecbc07af56217",
+          "merge_commit": "c50289eff54f2d2d0a7179c5b3b62ea13c607ba0",
+          "merged": false,
+          "pr": 108,
+          "same_repository": true,
+          "state": "open",
+          "task": "T034"
+        },
+        "op": "e81d6817-47b1-47bd-a39f-0163a674d5e0",
+        "pr": 108,
+        "session": "0d078c5b-7ad4-4196-b3a4-3b2ccee93701",
+        "task": "T034"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794099525,
+          "progress": "claimed",
+          "session": "0d078c5b-7ad4-4196-b3a4-3b2ccee93701",
+          "started_at": 1794095925
+        },
+        "op": "e81d6817-47b1-47bd-a39f-0163a674d5e0",
+        "state": "review",
+        "submission": {
+          "head": "232ff8d7df11722b1c23d696252ecbc07af56217",
+          "pr": 108,
+          "submitted_at": 1794096092
+        },
+        "task": "T034"
+      }
     }
   ],
   "intake": {
@@ -46211,6 +46255,28 @@
         "task": "_review"
       }
     },
+    "e81d6817-47b1-47bd-a39f-0163a674d5e0": {
+      "fingerprint": "b2c562a7bc42a5667fe74bda52a6390e7533d049f6be25330ac01759bcde757e",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794099525,
+          "progress": "claimed",
+          "session": "0d078c5b-7ad4-4196-b3a4-3b2ccee93701",
+          "started_at": 1794095925
+        },
+        "op": "e81d6817-47b1-47bd-a39f-0163a674d5e0",
+        "state": "review",
+        "submission": {
+          "head": "232ff8d7df11722b1c23d696252ecbc07af56217",
+          "pr": 108,
+          "submitted_at": 1794096092
+        },
+        "task": "T034"
+      }
+    },
     "e8c87db2-73f9-4ea8-acc1-a59719d0b084": {
       "fingerprint": "43b2334dd3b563b7b7672a2aa78c82db04f96d9aa587fa4855b12364ab2e399c",
       "result": {
@@ -49306,8 +49372,12 @@
       "resources": [
         "execution-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "232ff8d7df11722b1c23d696252ecbc07af56217",
+        "pr": 108,
+        "submitted_at": 1794096092
+      },
       "title": "Bind historical diagnostic tests to their original registry"
     }
   }
