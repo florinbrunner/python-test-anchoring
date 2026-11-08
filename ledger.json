@@ -36059,6 +36059,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794106483,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "clinder2",
+          "author_session": "23fad868-9971-4741-bb1c-68301ddf876d",
+          "base": "main",
+          "epoch": 4,
+          "head": "d29534cf701cc9250210f70fcb44771213295e53",
+          "merge_commit": "b28ebed82a19a981137d7403beaeec23a32a75c7",
+          "merged": false,
+          "pr": 96,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "head": "d29534cf701cc9250210f70fcb44771213295e53",
+        "note": "Fresh-context recovery diagnosis completed at exact d29534cf701cc9250210f70fcb44771213295e53 by independent recover_t030_protocol, which reproduced all three failures in a disposable archive and cleaned it. Chosen approach: retain Christopher's PR96/session/epoch and existing installer. Replace global file-size limit with a minimal stdlib-first exclusive bounded-log trampoline using existing pace_runtime output supervision for the import/run_job child; retain early import failure, bounded metadata-inclusive bytes and only validated required Slurm identity fields, without claiming whole-job cleanup. Validate and durably sync existing intent/attempt namespace before any first submit, including interrupted mkdir recovery; fail before submit on sync error. Separate historical immutable admission validation for lookup-only recovery from fresh current authority for new effects; never fabricate future lease expiry for review ownership. Required regressions: ordinary 3 MiB file succeeds while excessive output fails bounded, import failure retained without install, interrupted mkdir/retry sync ordering plus sync error, expired historical admission still performs lookup with no resubmit while expired new admission refuses, retained ID mismatch/ambiguity tests. Then make check/audit and exact-head submission. Next actual setup prerequisite is a concrete extension of the existing bounded collector/validator for missing filesystem policy, fresh quota/path, account/QoS and accessible containment observations through the existing confined route; review before owner execution, separate evidence-only CPU probe only if needed. Recovery implementation is Christopher's next action; one recovery is now consumed. Further substantive stall requires explicit split/rethink/replace disposition, not another ordinary loop. Full T030 and live effects remain unaccepted; 20 GB and existing compute/scientific gates remain.",
+        "op": "a6e045eb-9928-4429-822e-f7e77ad9c3d7",
+        "pr": 96,
+        "session": "8a7b8e4c-8853-4eca-803d-b9da70e2b62f",
+        "task": "_review",
+        "verdict": "resume"
+      },
+      "result": {
+        "action": "review",
+        "op": "a6e045eb-9928-4429-822e-f7e77ad9c3d7",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794106483,
+          "fix_rounds": 2,
+          "head": "d29534cf701cc9250210f70fcb44771213295e53",
+          "note": "Fresh-context recovery diagnosis completed at exact d29534cf701cc9250210f70fcb44771213295e53 by independent recover_t030_protocol, which reproduced all three failures in a disposable archive and cleaned it. Chosen approach: retain Christopher's PR96/session/epoch and existing installer. Replace global file-size limit with a minimal stdlib-first exclusive bounded-log trampoline using existing pace_runtime output supervision for the import/run_job child; retain early import failure, bounded metadata-inclusive bytes and only validated required Slurm identity fields, without claiming whole-job cleanup. Validate and durably sync existing intent/attempt namespace before any first submit, including interrupted mkdir recovery; fail before submit on sync error. Separate historical immutable admission validation for lookup-only recovery from fresh current authority for new effects; never fabricate future lease expiry for review ownership. Required regressions: ordinary 3 MiB file succeeds while excessive output fails bounded, import failure retained without install, interrupted mkdir/retry sync ordering plus sync error, expired historical admission still performs lookup with no resubmit while expired new admission refuses, retained ID mismatch/ambiguity tests. Then make check/audit and exact-head submission. Next actual setup prerequisite is a concrete extension of the existing bounded collector/validator for missing filesystem policy, fresh quota/path, account/QoS and accessible containment observations through the existing confined route; review before owner execution, separate evidence-only CPU probe only if needed. Recovery implementation is Christopher's next action; one recovery is now consumed. Further substantive stall requires explicit split/rethink/replace disposition, not another ordinary loop. Full T030 and live effects remain unaccepted; 20 GB and existing compute/scientific gates remain.",
+          "pr": 96,
+          "recoveries": 1,
+          "session": "8a7b8e4c-8853-4eca-803d-b9da70e2b62f",
+          "task": "T030",
+          "verdict": "resume"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -45314,6 +45358,26 @@
         "task": "T030"
       }
     },
+    "a6e045eb-9928-4429-822e-f7e77ad9c3d7": {
+      "fingerprint": "e57f4acf6958728f758a54bb4f63d13602c47484dc9e01b2e08700c2e10e5197",
+      "result": {
+        "action": "review",
+        "op": "a6e045eb-9928-4429-822e-f7e77ad9c3d7",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794106483,
+          "fix_rounds": 2,
+          "head": "d29534cf701cc9250210f70fcb44771213295e53",
+          "note": "Fresh-context recovery diagnosis completed at exact d29534cf701cc9250210f70fcb44771213295e53 by independent recover_t030_protocol, which reproduced all three failures in a disposable archive and cleaned it. Chosen approach: retain Christopher's PR96/session/epoch and existing installer. Replace global file-size limit with a minimal stdlib-first exclusive bounded-log trampoline using existing pace_runtime output supervision for the import/run_job child; retain early import failure, bounded metadata-inclusive bytes and only validated required Slurm identity fields, without claiming whole-job cleanup. Validate and durably sync existing intent/attempt namespace before any first submit, including interrupted mkdir recovery; fail before submit on sync error. Separate historical immutable admission validation for lookup-only recovery from fresh current authority for new effects; never fabricate future lease expiry for review ownership. Required regressions: ordinary 3 MiB file succeeds while excessive output fails bounded, import failure retained without install, interrupted mkdir/retry sync ordering plus sync error, expired historical admission still performs lookup with no resubmit while expired new admission refuses, retained ID mismatch/ambiguity tests. Then make check/audit and exact-head submission. Next actual setup prerequisite is a concrete extension of the existing bounded collector/validator for missing filesystem policy, fresh quota/path, account/QoS and accessible containment observations through the existing confined route; review before owner execution, separate evidence-only CPU probe only if needed. Recovery implementation is Christopher's next action; one recovery is now consumed. Further substantive stall requires explicit split/rethink/replace disposition, not another ordinary loop. Full T030 and live effects remain unaccepted; 20 GB and existing compute/scientific gates remain.",
+          "pr": 96,
+          "recoveries": 1,
+          "session": "8a7b8e4c-8853-4eca-803d-b9da70e2b62f",
+          "task": "T030",
+          "verdict": "resume"
+        },
+        "task": "_review"
+      }
+    },
     "a6fd036a-4d64-4427-ac60-0ec056371761": {
       "fingerprint": "3b991c505bcee7bfd7359b6ff59a600e2e53b91a70d913f940a3097d5e5dc053",
       "result": {
@@ -49989,15 +50053,15 @@
     },
     "96": {
       "actor": "florinbrunner",
-      "at": 1794106131,
+      "at": 1794106483,
       "fix_rounds": 2,
       "head": "d29534cf701cc9250210f70fcb44771213295e53",
-      "note": "Second-response exact-head review at d29534cf701cc9250210f70fcb44771213295e53 requires the single fresh-context recovery. Exported import and retained scheduler-ID mismatch regressions are fixed, and newly created attempts sync the parent. Three remaining reproduced boundaries: global ulimit -f 2048 is inherited by installer/download children and refuses a 3 MiB inert file at 2,097,152 bytes; read-only lookup recovery after admission expiry fails before lookup despite require_fresh=False; pre-existing unstarted attempt directory is not parent-synced before submission on restart. All 28 focused inert launch/export/controller tests pass and current technical CI passes, so focused regression coverage must change. Root now owns bounded read-only recovery diagnosis and will choose a smaller repair and exact next read-only admission step, retaining Christopher's branch ownership and all useful code. Full T030 remains incomplete; no third ordinary changes round, no live effects or added authority.",
+      "note": "Fresh-context recovery diagnosis completed at exact d29534cf701cc9250210f70fcb44771213295e53 by independent recover_t030_protocol, which reproduced all three failures in a disposable archive and cleaned it. Chosen approach: retain Christopher's PR96/session/epoch and existing installer. Replace global file-size limit with a minimal stdlib-first exclusive bounded-log trampoline using existing pace_runtime output supervision for the import/run_job child; retain early import failure, bounded metadata-inclusive bytes and only validated required Slurm identity fields, without claiming whole-job cleanup. Validate and durably sync existing intent/attempt namespace before any first submit, including interrupted mkdir recovery; fail before submit on sync error. Separate historical immutable admission validation for lookup-only recovery from fresh current authority for new effects; never fabricate future lease expiry for review ownership. Required regressions: ordinary 3 MiB file succeeds while excessive output fails bounded, import failure retained without install, interrupted mkdir/retry sync ordering plus sync error, expired historical admission still performs lookup with no resubmit while expired new admission refuses, retained ID mismatch/ambiguity tests. Then make check/audit and exact-head submission. Next actual setup prerequisite is a concrete extension of the existing bounded collector/validator for missing filesystem policy, fresh quota/path, account/QoS and accessible containment observations through the existing confined route; review before owner execution, separate evidence-only CPU probe only if needed. Recovery implementation is Christopher's next action; one recovery is now consumed. Further substantive stall requires explicit split/rethink/replace disposition, not another ordinary loop. Full T030 and live effects remain unaccepted; 20 GB and existing compute/scientific gates remain.",
       "pr": 96,
-      "recoveries": 0,
+      "recoveries": 1,
       "session": "8a7b8e4c-8853-4eca-803d-b9da70e2b62f",
       "task": "T030",
-      "verdict": "recovery"
+      "verdict": "resume"
     },
     "97": {
       "actor": "florinbrunner",
