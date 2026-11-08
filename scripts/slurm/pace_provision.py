@@ -45,6 +45,7 @@ FILES = frozenset(
         "scripts/slurm/__init__.py",
         "scripts/slurm/pace_export.py",
         "scripts/slurm/pace_launch.py",
+        "scripts/slurm/pace_trampoline.py",
         *{
             f"scripts/slurm/pace_{name}.py"
             for name in ("wheels", "install", "layout", "metadata", "runtime", "provision")

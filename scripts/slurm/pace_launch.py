@@ -37,6 +37,7 @@ TRANSPORT_MAGIC = b"TEAM18CPU-EXPORT-v1\n"
 CPU_JOB_SECONDS = 1800
 CPU_CLUSTER: str = "ice-slurm"
 CPU_PRINCIPAL: str = "fbrunner3"
+T030_ACTOR: str = "clinder2"
 JOB_PROFILE = {
     "cluster": CPU_CLUSTER,
     "principal": CPU_PRINCIPAL,
@@ -220,6 +221,16 @@ def validate_fresh_admission(
         and ((current - observed).total_seconds() > 900 or (observed - current).total_seconds() > 60)
     ):
         raise ValueError("CPU admission evidence is stale or future-dated")
+    authority_expires = admission["authority_expires_at"]
+    if (
+        admission["authority_task"] != "T030"
+        or admission["authority_actor"] != T030_ACTOR
+        or admission["authority_session"] != intent["session"]
+        or admission["authority_epoch"] != intent["epoch"]
+        or type(authority_expires) is not int
+        or current.timestamp() >= authority_expires
+    ):
+        raise ValueError("T030 authority is stale or differs from launch intent")
     for name in (
         "quota_evidence_sha256",
         "allocation_evidence_sha256",
@@ -521,11 +532,8 @@ def render_cpu_batch(intent: dict[str, Any], *, course_root: Path = provision.CO
     checkout = course_root / "checkouts/pilot"
     python = provision.metadata.KNOWN_PYTHON
     payload = base64.urlsafe_b64encode(canonical(intent)).decode("ascii")
-    code = (
-        "import sys; sys.path.insert(0,sys.argv[1]); "
-        "from scripts.slurm.pace_launch import run_job; run_job(sys.argv[2])"
-    )
-    command = shlex.join([str(python), "-I", "-S", "-B", "-c", code, str(checkout), payload])
+    trampoline = checkout / "scripts/slurm/pace_trampoline.py"
+    command = shlex.join([str(python), "-I", "-S", "-B", str(trampoline), payload])
     return "\n".join(
         [
             "#!/bin/bash",
@@ -541,11 +549,10 @@ def render_cpu_batch(intent: dict[str, Any], *, course_root: Path = provision.CO
             "#SBATCH --no-requeue",
             "#SBATCH --hold",
             "#SBATCH --export=NIL",
-            f"#SBATCH --output={shlex.quote(str(course_root / 'logs/cpu-%j.log'))}",
-            f"#SBATCH --error={shlex.quote(str(course_root / 'logs/cpu-%j.log'))}",
+            "#SBATCH --output=/dev/null",
+            "#SBATCH --error=/dev/null",
             "set -euo pipefail",
             "umask 077",
-            "ulimit -f 2048",
             "unset PYTHONPATH PYTHONHOME LD_PRELOAD",
             "export PATH=/usr/bin:/bin",
             f"cd {shlex.quote(str(checkout))}",

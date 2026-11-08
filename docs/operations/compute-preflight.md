@@ -331,17 +331,23 @@ injected submission callback, and reconciles ambiguous responses by unique job
 name and principal without resubmitting. Its rendered Slurm script is held,
 requests 2 CPUs and 8 GiB for 30 minutes, uses `--no-requeue` and `--export=NIL`,
 and requests no GPU. Releasing is gated on a durable job receipt and exact pending
-user-held job fields. Job stdout/stderr are retained at `logs/cpu-%j.log`; the
-batch shell sets a 1 MiB file-size limit, and the installer admits only the
-current job's single private log within the same course-tree allocation snapshot.
-The job-side entry checks current Slurm resource fields,
+user-held job fields. The batch invokes a stdlib-first trampoline, which creates
+one exclusive `logs/cpu-<job-id>.log` before importing launcher code. It records
+validated Slurm identity and the supervised child's bounded output/status; total
+log bytes, including metadata, cannot exceed 1 MiB. The installer admits only
+that current job's private log within the same course-tree allocation snapshot.
+No global shell file-size limit is applied to unrelated files. The job-side entry checks current Slurm resource fields,
 `scontrol pidinfo` for its own PID, the unified cgroup path, fresh quota output,
 and a bounded course-tree snapshot before calling `run_prepared`.
 
 This is an offline protocol with injected callbacks and fixtures, not a PACE SSH
-transport client or a live launcher. `scontrol pidinfo` is confirmed in the
+transport client or a live launcher. The trampoline starts from stdlib only,
+retains an early importer failure, then uses the existing runtime supervisor for
+the `pace_launch.run_job` child. `scontrol pidinfo` is confirmed in the
 version-matched Slurm source; actual site output and cgroup membership still need
-read-only observation. The launcher retains early failure output but does not
+read-only observation. The supervisor confirms child-group signaling and direct
+child reaping only; it does not prove whole-job termination. The launcher retains
+early failure output but does not
 prove whole-job cgroup enforcement or termination behavior. The intent's
 allocation basis and pre-submit admission
 hashes do not prove their own truth or authorize submission. A lead-reviewed

@@ -33,6 +33,7 @@ from scripts.slurm import pace_metadata as remote
 from scripts.slurm import pace_preflight as local
 from scripts.slurm import pace_provision as provision
 from scripts.slurm import pace_runtime as runtime
+from scripts.slurm import pace_trampoline as trampoline
 from scripts.slurm import pace_wheels as wheels
 
 
@@ -1414,6 +1415,133 @@ class CPULaunchTests(unittest.TestCase):
         admission["parent_uid"] = os.getuid()
         return intent, admission
 
+    def trampoline_fixture(self):
+        course = self.root / "trampoline-course"
+        checkout = course / "checkouts/pilot"
+        (checkout / "scripts/slurm").mkdir(parents=True, mode=0o700)
+        (course / "logs").mkdir(mode=0o700)
+        with patch.object(provision, "COURSE", course):
+            intent = launch.make_intent(
+                self.bundle.bundle,
+                manifest_sha256=self.bundle.manifest_sha256,
+                session="23fad868-9971-4741-bb1c-68301ddf876d",
+                epoch=4,
+                attempt_id="12345678-1234-4234-8234-123456789abc",
+                reviewed_plan_sha256="a" * 64,
+                course_root=course,
+            )
+        payload = base64.urlsafe_b64encode(launch.canonical(intent)).decode("ascii")
+        environment = {
+            "SLURM_JOB_ID": "123",
+            "SLURM_JOB_NAME": intent["job_name"],
+            "SLURM_CLUSTER_NAME": "ice-slurm",
+        }
+        path = checkout / "scripts/slurm/pace_trampoline.py"
+        return course, checkout, intent, payload, environment, path
+
+    @staticmethod
+    def log_frames(path):
+        raw = path.read_bytes()
+        if not raw.startswith(trampoline.LOG_MAGIC):
+            raise AssertionError("missing log magic")
+        offset = len(trampoline.LOG_MAGIC)
+        rows = []
+        while offset < len(raw):
+            header_size = struct.unpack_from(">I", raw, offset)[0]
+            offset += 4
+            header = json.loads(raw[offset : offset + header_size])
+            offset += header_size
+            output_size = struct.unpack_from(">Q", raw, offset)[0]
+            offset += 8
+            output = raw[offset : offset + output_size]
+            offset += output_size
+            rows.append((header, output))
+        return rows
+
+    def test_trampoline_retains_early_import_failure_without_echoing_exception(self):
+        course, checkout, intent, payload, environment, path = self.trampoline_fixture()
+
+        def fail_import(module_name):
+            self.assertEqual(module_name, "scripts.slurm.pace_runtime")
+            raise ImportError("fixture-secret-not-retained")
+
+        with patch.object(trampoline, "__file__", str(path)):
+            code = trampoline.run_trampoline(payload, environment=environment, runtime_loader=fail_import)
+        self.assertEqual(code, 1)
+        rows = self.log_frames(course / "logs/cpu-123.log")
+        self.assertEqual([row[0]["event"] for row in rows], ["started", "failed_before_completion"])
+        self.assertEqual(rows[-1][0]["error_type"], "ImportError")
+        self.assertNotIn(b"fixture-secret-not-retained", (course / "logs/cpu-123.log").read_bytes())
+        self.assertEqual(stat.S_IMODE((course / "logs/cpu-123.log").stat().st_mode), 0o600)
+
+    def test_trampoline_supervises_child_and_bounds_metadata_inclusive_log(self):
+        course, checkout, intent, payload, environment, path = self.trampoline_fixture()
+        ordinary = course / "ordinary-3MiB.bin"
+        ordinary.write_bytes(b"x" * (3 * 1024 * 1024))
+        observations = []
+
+        class FakeRuntime:
+            def run_command(self, argv, **kwargs):
+                observations.append((argv, kwargs))
+                return runtime.CommandResult("ok", 0, b"child-output", True, True, 456)
+
+        with patch.object(trampoline, "__file__", str(path)):
+            code = trampoline.run_trampoline(
+                payload, environment=environment, runtime_loader=lambda _: FakeRuntime()
+            )
+        self.assertEqual(code, 0)
+        argv, kwargs = observations[0]
+        self.assertIn("scripts.slurm.pace_launch import run_job", argv[5])
+        self.assertLess(kwargs["max_output_bytes"], trampoline.MAX_LOG_BYTES)
+        self.assertEqual(
+            {key: kwargs["env"][key] for key in environment},
+            environment,
+        )
+        rows = self.log_frames(course / "logs/cpu-123.log")
+        self.assertEqual(rows[-1][0]["status"], "ok")
+        self.assertEqual(rows[-1][1], b"child-output")
+        self.assertLessEqual((course / "logs/cpu-123.log").stat().st_size, trampoline.MAX_LOG_BYTES)
+        self.assertEqual(ordinary.stat().st_size, 3 * 1024 * 1024)
+
+    def test_trampoline_rejects_excessive_child_output_within_metadata_inclusive_cap(self):
+        course = self.root / "output-limit-course"
+        checkout = course / "checkouts/pilot"
+        (checkout / "scripts/slurm").mkdir(parents=True, mode=0o700)
+        (course / "logs").mkdir(mode=0o700)
+        with patch.object(provision, "COURSE", course):
+            intent = launch.make_intent(
+                self.bundle.bundle,
+                manifest_sha256=self.bundle.manifest_sha256,
+                session="23fad868-9971-4741-bb1c-68301ddf876d",
+                epoch=4,
+                attempt_id="87654321-4321-4321-8321-cba987654321",
+                reviewed_plan_sha256="a" * 64,
+                course_root=course,
+            )
+        payload = base64.urlsafe_b64encode(launch.canonical(intent)).decode("ascii")
+        environment = {
+            "SLURM_JOB_ID": "124",
+            "SLURM_JOB_NAME": intent["job_name"],
+            "SLURM_CLUSTER_NAME": "ice-slurm",
+        }
+
+        class NoisyRuntime:
+            def run_command(self, argv, **kwargs):
+                return runtime.CommandResult(
+                    "output_limit", None, b"x" * kwargs["max_output_bytes"], True, True, 456
+                )
+
+        path = checkout / "scripts/slurm/pace_trampoline.py"
+        with patch.object(trampoline, "__file__", str(path)):
+            result = trampoline.run_trampoline(
+                payload, environment=environment, runtime_loader=lambda _: NoisyRuntime()
+            )
+        log = course / "logs/cpu-124.log"
+        self.assertEqual(result, 1)
+        self.assertLessEqual(log.stat().st_size, trampoline.MAX_LOG_BYTES)
+        rows = self.log_frames(log)
+        self.assertEqual(rows[-1][0]["status"], "output_limit")
+
     def test_exact_export_transport_round_trip_creates_only_exclusive_course_tree(self):
         parent = self.root / "remote-parent"
         parent.mkdir(mode=0o700)
@@ -1452,7 +1580,7 @@ class CPULaunchTests(unittest.TestCase):
                 "-S",
                 "-B",
                 "-c",
-                "import sys; sys.path.insert(0, sys.argv[1]); from scripts.slurm.pace_launch import run_job",
+                "import sys; sys.path.insert(0, sys.argv[1]); from scripts.slurm.pace_launch import run_job; from scripts.slurm.pace_trampoline import run_trampoline",
                 str(checkout),
             ],
             env={"PATH": os.defpath, "HOME": "/nonexistent"},
@@ -1533,6 +1661,29 @@ class CPULaunchTests(unittest.TestCase):
             )
         self.assertEqual(marker.read_text(), "owned")
 
+    def test_receiver_refuses_expired_authority_before_creating_root(self):
+        parent = self.root / "expired-parent"
+        parent.mkdir(mode=0o700)
+        intent, admission = self.transfer(parent)
+        admission["authority_expires_at"] = int(datetime.now(UTC).timestamp()) - 1
+        with (
+            patch.object(provision, "COURSE", Path(intent["course_root"])),
+            patch.object(provision, "UID", os.getuid()),
+        ):
+            payload = launch.pack_transport(
+                self.bundle.bundle, manifest_sha256=self.bundle.manifest_sha256, intent=intent
+            )
+            with self.assertRaisesRegex(ValueError, "authority"):
+                launch.receive_transport(
+                    payload,
+                    parent,
+                    intent=intent,
+                    expected_manifest_sha256=self.bundle.manifest_sha256,
+                    expected_plan_sha256="a" * 64,
+                    fresh_admission=admission,
+                )
+        self.assertFalse((parent / "python-test-anchoring").exists())
+
     def test_missing_or_changed_allocation_basis_refuses_intent(self):
         evidence = self.root / "missing-basis.json"
         evidence.write_bytes(b'{"fixture":"missing required filesystem basis"}\n')
@@ -1564,12 +1715,13 @@ class CPULaunchTests(unittest.TestCase):
             "#SBATCH --no-requeue",
             "#SBATCH --hold",
             "#SBATCH --export=NIL",
-            "#SBATCH --output=" + str(Path(self.intent["course_root"]) / "logs/cpu-%j.log"),
-            "#SBATCH --error=" + str(Path(self.intent["course_root"]) / "logs/cpu-%j.log"),
-            "ulimit -f 2048",
+            "#SBATCH --output=/dev/null",
+            "#SBATCH --error=/dev/null",
         ):
             self.assertIn(line, script)
         self.assertNotIn("--gres", script)
+        self.assertIn("pace_trampoline.py", script)
+        self.assertNotIn("ulimit -f", script)
         with self.assertRaises(ValueError):
             launch.render_cpu_batch(self.intent | {"job": {**launch.JOB_PROFILE, "gpu_count": 1}})
 

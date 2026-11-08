@@ -37,6 +37,9 @@ ENVIRONMENT_KEYS = frozenset(
         "PYTHONDONTWRITEBYTECODE",
         "PYTHONNOUSERSITE",
         "PIP_CONFIG_FILE",
+        "SLURM_JOB_ID",
+        "SLURM_JOB_NAME",
+        "SLURM_CLUSTER_NAME",
     }
 )
 EXPECTED_LINK = ("venvs", "inference", "lib64")
