@@ -10,6 +10,7 @@ from types import FrameType, SimpleNamespace
 from typing import cast
 from unittest.mock import patch
 
+from src.test_anchoring.execution import implementation_registry
 from src.test_anchoring.execution.curation_diagnostics import (
     CHECK_LINES,
     DIAGNOSTIC_KIND,
@@ -29,6 +30,7 @@ from src.test_anchoring.execution.restricted_report import (
 from tests.execution.test_restricted_report import fixture, wire
 
 ROOT = Path(__file__).resolve().parents[2]
+HISTORICAL_REGISTRY = ROOT / "tests/execution/curation_diagnostic_inputs/registry-before-development.json"
 
 
 def frame(filename, name, *, parent=None, values=None):
@@ -187,24 +189,69 @@ class CurationDiagnosticTests(unittest.TestCase):
         for bug in (False, True):
             request, outer, report = report_fixture(bug=bug)
             expected = "failed" if bug else "passed"
-            self.assertEqual(
-                report_evidence(wire(request, report), request, outer, transport_complete=True).status,
-                expected,
-            )
-            with self.assertRaisesRegex(ValueError, "diagnostic report required"):
-                read_curation_diagnostic(wire(request, report), request)
+            with patch.object(implementation_registry, "REGISTRY_PATH", HISTORICAL_REGISTRY):
+                self.assertEqual(
+                    report["registry_sha256"], hashlib.sha256(HISTORICAL_REGISTRY.read_bytes()).hexdigest()
+                )
+                self.assertEqual(
+                    report_evidence(wire(request, report), request, outer, transport_complete=True).status,
+                    expected,
+                )
+                with self.assertRaisesRegex(ValueError, "diagnostic report required"):
+                    read_curation_diagnostic(wire(request, report), request)
             observer, _, _ = observed([5, 1] if bug else [5, 5], failure=9 if bug else None)
-            report.update(kind=CURATION_REPORT_KIND, curation_diagnostic=observer.result())
+            # Only this in-memory synthetic diagnostic report adopts the live identity.
+            report.update(
+                registry_sha256=implementation_registry.load_registry()[0].registry_sha256,
+                kind=CURATION_REPORT_KIND,
+                curation_diagnostic=observer.result(),
+            )
             self.assertEqual(
                 report_evidence(wire(request, report), request, outer, transport_complete=True).status,
                 expected,
             )
             self.assertEqual(read_curation_diagnostic(wire(request, report), request), observer.result())
 
+    def test_registry_extension_does_not_mask_diagnostic_validation(self):
+        archived = json.loads(HISTORICAL_REGISTRY.read_bytes())
+        archived["entries"].append(
+            {
+                "implementation_sha256": hashlib.sha256(b"synthetic additional registry entry").hexdigest(),
+                "public_functions": ["additional_function"],
+            }
+        )
+        extended = implementation_registry.parse_registry(json.dumps(archived).encode())
+        original_loader = implementation_registry.load_registry
+
+        def selected_registry():
+            if implementation_registry.REGISTRY_PATH == HISTORICAL_REGISTRY:
+                return original_loader()
+            return extended
+
+        with patch.object(implementation_registry, "load_registry", side_effect=selected_registry):
+            # Exercise both existing test paths against a genuine new registry digest.
+            self.test_legacy_receipts_and_new_strict_diagnostics_are_both_readable()
+            self.test_diagnostics_corruption_remains_infrastructure_failure()
+            request, outer, historical = report_fixture()
+            self.assertNotEqual(historical["registry_sha256"], extended[0].registry_sha256)
+            self.assertEqual(
+                report_evidence(wire(request, historical), request, outer, transport_complete=True).status,
+                "infrastructure_error",
+            )
+
     def test_diagnostics_corruption_remains_infrastructure_failure(self):
         request, outer, original = report_fixture(bug=True)
         observer, _, _ = observed([5, 1], failure=9)
-        original.update(kind=CURATION_REPORT_KIND, curation_diagnostic=observer.result())
+        original.update(
+            registry_sha256=implementation_registry.load_registry()[0].registry_sha256,
+            kind=CURATION_REPORT_KIND,
+            curation_diagnostic=observer.result(),
+        )
+        self.assertEqual(
+            report_evidence(wire(request, original), request, outer, transport_complete=True).status,
+            "failed",
+        )
+        self.assertEqual(read_curation_diagnostic(wire(request, original), request), observer.result())
         mutations = [
             lambda d: d.update(extra=True),
             lambda d: d.update(expected=[5, 1]),
