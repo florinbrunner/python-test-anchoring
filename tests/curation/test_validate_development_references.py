@@ -14,10 +14,10 @@ from scripts.curation import validate_development_references as driver
 
 
 class DevelopmentExecutionTests(unittest.TestCase):
-    def test_concrete_plan_refuses_activation_before_runtime(self):
+    def test_build_only_plan_keeps_execution_disabled(self):
         plan, selected = driver.verified_plan()
         self.assertEqual(len(selected), 49)
-        self.assertFalse(plan["build_authorized"])
+        self.assertTrue(plan["build_authorized"])
         self.assertFalse(plan["execution_authorized"])
         self.assertEqual(plan["build_target"], "development-references")
         self.assertEqual(
@@ -29,11 +29,22 @@ class DevelopmentExecutionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "execution is not authorized"):
                 driver.execute()
             runtime.assert_not_called()
-        with patch.object(driver.builder, "capture") as process:
+        disabled = copy.deepcopy(plan)
+        disabled["build_authorized"] = False
+        disabled_raw = driver.common.encoded(disabled)
+        read = driver.builder.ordinary_bytes
+        with (
+            patch.object(
+                driver.builder,
+                "ordinary_bytes",
+                side_effect=lambda path: disabled_raw if path.name == "execution-plan.json" else read(path),
+            ),
+            patch.object(driver.builder, "capture") as process,
+        ):
             with self.assertRaisesRegex(ValueError, "build is not authorized"):
                 driver.builder.build(
                     plan["build_operator_sha256"],
-                    driver.common.digest(driver.preparation.read(f"{driver.RECORDS}/execution-plan.json")),
+                    driver.common.digest(disabled_raw),
                     target="development-references",
                 )
             process.assert_not_called()

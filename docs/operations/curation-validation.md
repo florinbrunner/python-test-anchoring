@@ -275,8 +275,10 @@ retains its exact earlier bytes. No source wrapper or modified reference is subs
 
 The [execution plan](../../records/curation/development-reference-validation/execution-plan.json)
 pins the driver and build operator, transitive image inputs, host controls, profile,
-base image, commands and 49-request schedule. Both build and execution permissions
-remain false. Their gates reject before Docker or runtime access. The existing
+base image, commands and 49-request schedule. Build activation is now prepared for
+independent exact-head review; no build has run. Execution permission remains false
+and its gate rejects before runtime access. The earlier preparation plan retains
+its non-executable preparation status. The existing
 reusable image has not been advanced; a new image identity must come from an actual
 reviewed build, never a relabeling of the old image.
 

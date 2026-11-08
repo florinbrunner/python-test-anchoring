@@ -28,7 +28,7 @@ BUILDER = "scripts/curation/build_supplement.py"
 PYTHON = "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python"
 IMAGE_KEYS = ("base_image", "inputs_sha256", "host_inputs_sha256", "profile_sha256")
 # Separate lead-reviewed activation revisions are required before each phase.
-BUILD_AUTHORIZED = False
+BUILD_AUTHORIZED = True
 EXECUTION_AUTHORIZED = False
 
 
