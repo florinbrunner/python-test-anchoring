@@ -1,8 +1,8 @@
+import ast
 import hashlib
 import io
 import json
 import subprocess
-import sys
 import tempfile
 import unittest
 from copy import deepcopy
@@ -766,43 +766,45 @@ class TargetLockAuditTests(unittest.TestCase):
 class Batch02ScannerTests(unittest.TestCase):
     """Verified public values remain bound to exact artifacts and structured fields."""
 
-    def test_actual_batch_findings_and_adversarial_placement(self):
+    def test_retained_batch_findings_and_adversarial_placement(self):
         from scripts.curation import prepare_reference_batch02 as preparation
         from scripts.quality import ROOT, batch02_expected_artifacts, verified_batch02_finding
 
         expected = batch02_expected_artifacts(ROOT)
         admission_path = "src/test_anchoring/execution/curation_types.py"
-        names = [
-            name
-            for name in expected
-            if name.endswith(".py.txt")
-            or name.endswith("plan.json")
-            or name.endswith("mbpp-226-upstream.json")
-            or name.endswith("proposed-registry.json")
-        ]
-        names.append(admission_path)
-        result = subprocess.check_output(
-            [
-                str(Path(sys.executable).parent / "detect-secrets"),
-                "scan",
-                "--no-verify",
-                *names,
-            ],
-            cwd=ROOT,
-        )
-        findings = json.loads(result)["results"]
+        # The unit-test job has only the standard library. Retain actual detector
+        # locations and derive their values from current artifact bytes; the
+        # quality job still runs the real detector on every repository artifact.
+        locations = json.loads((ROOT / "tests/curation/batch02-scanner-locations.json").read_text())
+        self.assertEqual(locations["version"], 1)
+        findings: dict[str, list[dict[str, Any]]] = {}
+        for location in locations["findings"]:
+            name, line = location["path"], location["line_number"]
+            fragment = (ROOT / name).read_text().splitlines()[line - 1].strip().removesuffix(",")
+            if name.endswith(".py.txt"):
+                node = ast.parse(fragment).body[0]
+                value = ast.literal_eval(
+                    node.value if isinstance(node, ast.Assign) else node.test.comparators[0]
+                )
+            else:
+                try:
+                    value = json.loads(fragment)
+                except json.JSONDecodeError:
+                    fields = json.loads("{" + fragment + "}")
+                    self.assertEqual(len(fields), 1)
+                    value = next(iter(fields.values()))
+            self.assertIs(type(value), str)
+            findings.setdefault(name, []).append(
+                {
+                    "type": location["type"],
+                    "line_number": line,
+                    "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+                }
+            )
         total = 0
         examples = []
         for name, entries in findings.items():
             for entry in entries:
-                if name == admission_path:
-                    # The historical 24 pairs are handled by the existing fixed archive.
-                    lines = (ROOT / name).read_text().splitlines()
-                    start = next(
-                        i for i, line in enumerate(lines, 1) if line.startswith("BATCH02_AUTHORIZATIONS:")
-                    )
-                    if entry["line_number"] < start:
-                        continue
                 self.assertTrue(
                     verified_batch02_finding(name, entry, ROOT, expected), (name, entry["line_number"])
                 )
