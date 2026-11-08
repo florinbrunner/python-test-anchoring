@@ -41501,6 +41501,62 @@
         },
         "task": "T036"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794132181,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 114,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "b2f9c46ea4d03dba8e2cab1ea481bcb704094606e08cd92a5ba736cc0d7f5cab",
+              "id": "issue:114",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114",
+          "version": "42f6022578448be90c99ae150e28c4370b1e990192acde96effb2e233d4d9971"
+        },
+        "issue": 114,
+        "op": "a6064b25-7fdd-451e-8fba-a1295964c70b",
+        "session": "6b403a97-ad13-4fbe-819d-16625a471e08",
+        "task": "_intake",
+        "version": "42f6022578448be90c99ae150e28c4370b1e990192acde96effb2e233d4d9971"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794133081,
+            "session": "6b403a97-ad13-4fbe-819d-16625a471e08",
+            "version": "42f6022578448be90c99ae150e28c4370b1e990192acde96effb2e233d4d9971"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794129276,
+            "disposition": "handled",
+            "issue": 114,
+            "note": "Agent-authored bounded T036 scope registered by independently reviewed PR115, merged main57662b0 and synced to ledger. Lead dispatches fresh claimed implementation for the three-reference subset; all429 requests and human scientific gates remain pending, with build/run reviews still required.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "1d60cee33334acaf86cd0832410d74b40ae616ed39bbf96707ec4bb032d4dbf7",
+                "id": "issue:114",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114",
+            "version": "d6e1e564956689aceca92fb0e9e0914346665a66ffb8f27dee6345f9de7ee04c"
+          }
+        },
+        "op": "a6064b25-7fdd-451e-8fba-a1295964c70b",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -41687,8 +41743,13 @@
       }
     },
     "114": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794133081,
+        "session": "6b403a97-ad13-4fbe-819d-16625a471e08",
+        "version": "42f6022578448be90c99ae150e28c4370b1e990192acde96effb2e233d4d9971"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794129276,
@@ -51874,6 +51935,40 @@
           }
         },
         "op": "a5769d55-fdb2-45ee-a372-699a6073e931",
+        "task": "_intake"
+      }
+    },
+    "a6064b25-7fdd-451e-8fba-a1295964c70b": {
+      "fingerprint": "62a0d6a9ee36a3c317e876ad1d6515e52b8153c754deb9643e107d01ca5437e7",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794133081,
+            "session": "6b403a97-ad13-4fbe-819d-16625a471e08",
+            "version": "42f6022578448be90c99ae150e28c4370b1e990192acde96effb2e233d4d9971"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794129276,
+            "disposition": "handled",
+            "issue": 114,
+            "note": "Agent-authored bounded T036 scope registered by independently reviewed PR115, merged main57662b0 and synced to ledger. Lead dispatches fresh claimed implementation for the three-reference subset; all429 requests and human scientific gates remain pending, with build/run reviews still required.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "1d60cee33334acaf86cd0832410d74b40ae616ed39bbf96707ec4bb032d4dbf7",
+                "id": "issue:114",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114",
+            "version": "d6e1e564956689aceca92fb0e9e0914346665a66ffb8f27dee6345f9de7ee04c"
+          }
+        },
+        "op": "a6064b25-7fdd-451e-8fba-a1295964c70b",
         "task": "_intake"
       }
     },
