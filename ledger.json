@@ -39404,6 +39404,31 @@
         "task": "_catalog",
         "task_count": 35
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794122664,
+      "command": {
+        "action": "claim",
+        "op": "a2db55d9-c59d-403a-961a-0d094f9022bb",
+        "session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+        "task": "T035"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794126264,
+          "progress": "claimed",
+          "session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+          "started_at": 1794122664
+        },
+        "op": "a2db55d9-c59d-403a-961a-0d094f9022bb",
+        "state": "leased",
+        "submission": null,
+        "task": "T035"
+      }
     }
   ],
   "intake": {
@@ -49107,6 +49132,24 @@
         "task": "_intake"
       }
     },
+    "a2db55d9-c59d-403a-961a-0d094f9022bb": {
+      "fingerprint": "a96f06b056ac886428f94a9628ed1c95a1dbf9ede1b624446c1babac6ed82683",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794126264,
+          "progress": "claimed",
+          "session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+          "started_at": 1794122664
+        },
+        "op": "a2db55d9-c59d-403a-961a-0d094f9022bb",
+        "state": "leased",
+        "submission": null,
+        "task": "T035"
+      }
+    },
     "a33536fe-eb0a-40c7-bcf6-815de12191ec": {
       "fingerprint": "bd2cc3f1f7e6aba673cd83de5fddd7c7a0ebff2ec5a8fc4eac948b1a230a02d2",
       "result": {
@@ -56026,20 +56069,26 @@
         "T033",
         "T034"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T035",
       "issue": 111,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794126264,
+        "progress": "claimed",
+        "session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+        "started_at": 1794122664
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare the later development reference batch without execution"
     }
