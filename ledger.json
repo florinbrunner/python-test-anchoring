@@ -44512,6 +44512,31 @@
         "task": "_catalog",
         "task_count": 38
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794141969,
+      "command": {
+        "action": "claim",
+        "op": "57fc4a20-8e41-4907-afac-bfc216514f2a",
+        "session": "87d9c272-2066-4ef4-9ca1-c36115c99ffe",
+        "task": "T038"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794145569,
+          "progress": "claimed",
+          "session": "87d9c272-2066-4ef4-9ca1-c36115c99ffe",
+          "started_at": 1794141969
+        },
+        "op": "57fc4a20-8e41-4907-afac-bfc216514f2a",
+        "state": "leased",
+        "submission": null,
+        "task": "T038"
+      }
     }
   ],
   "intake": {
@@ -51067,6 +51092,24 @@
         "op": "577e2c40-6e95-46fc-9218-5a45667d2675",
         "task": "_catalog",
         "task_count": 24
+      }
+    },
+    "57fc4a20-8e41-4907-afac-bfc216514f2a": {
+      "fingerprint": "32b18f9d0c28ba25da1e1e1f2a7b6743825be12db6709beab73ae1c1d17e7646",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794145569,
+          "progress": "claimed",
+          "session": "87d9c272-2066-4ef4-9ca1-c36115c99ffe",
+          "started_at": 1794141969
+        },
+        "op": "57fc4a20-8e41-4907-afac-bfc216514f2a",
+        "state": "leased",
+        "submission": null,
+        "task": "T038"
       }
     },
     "58316335-ad49-4c81-914e-505001c10640": {
@@ -62367,20 +62410,26 @@
       "depends_on": [
         "T037"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T038",
       "issue": 120,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794145569,
+        "progress": "claimed",
+        "session": "87d9c272-2066-4ef4-9ca1-c36115c99ffe",
+        "started_at": 1794141969
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Validate two prepared development references in isolation"
     }
