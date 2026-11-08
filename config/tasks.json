@@ -992,5 +992,44 @@
     "gate": null,
     "milestone": "M2",
     "issue": 106
+  },
+  {
+    "id": "T035",
+    "title": "Prepare the later development reference batch without execution",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T032",
+      "T033",
+      "T034"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/execution/**",
+      "tests/execution/**",
+      "scripts/curation/**",
+      "tests/curation/**",
+      "config/sandbox/development-reference-batch-02/**",
+      "records/curation/development-reference-batch-02/**",
+      "docs/operations/curation-validation.md",
+      "scripts/quality.py",
+      "tests/test_repository_policy.py"
+    ],
+    "resources": [
+      "curation-validation",
+      "execution-contract"
+    ],
+    "acceptance": [
+      "Pin the eight inactive reference proposal/upstream files for Mbpp/429, Mbpp/57, Mbpp/226 and Mbpp/308 at PR98 commit 16ba03a9a6b671cea72044cad8cb073b5606b8b2; preserve exact source bytes and all 432 originals in base/plus order with duplicates, separating 430 proposed-domain cases from the two upstream-only Boolean cases at Mbpp/429 positions 58 and 90; inspect no later candidate body",
+      "Prepare fixed bounded oracle proposals, explicit per-case original-to-runtime mappings, exact return/element types and mutation expectations; reconstruct only the two top-level Mbpp/429 arrays as tuple literals, preserve Boolean outputs for its two excluded cases, allow the proposed Mbpp/57 in-place sorting, and preserve Mbpp/308 Boolean numeric/count behavior; keep added controls outside original denominators",
+      "Prepare an immutable request schedule of at most ten cases per request, exact suite/reference hashes and pending source/build inputs for the existing restricted runner; do not build an image, execute these candidate sources or batch suites, or describe a prepared image/plan as runtime verification",
+      "Add only necessary separately versioned finite source/suite-pair admission for fixed bound-local exact-type assertions; preserve default grammar, the historical 24 integer pairs, active implementation registry, current reusable-image manifest and all prior receipts byte-for-byte; refuse unknown or altered pairs/types without broader reflection, arbitrary calls or a new execution backend",
+      "Retain Mbpp/429 arithmetic-oracle human review as explicitly pending, not supplied by agent analysis; later execution needs a separately registered task, explicit reconciliation of that clause, fresh exact source/plan/build/image/schedule review and verified isolation; no human scientific verdict, domain adoption, designated defect, model result or freeze is granted here",
+      "Keep T011 proposals, exposure/order, human-review arrays and candidate custody untouched; Aarnav retains the data lane and real two-human specification/reference review before defect preparation; place only inert preparation artifacts in the new lead-owned subtree and hand off their exact identities on the existing PR",
+      "Run meaningful inert schema/AST/math and adversarial admission regressions, make check and make audit; any public-source scanner support must verify exact source/derived fields and reject modified or misplaced artifacts, without broad exemptions; no PACE action, GPU/model operation, paid service, shared infrastructure change or coursework submission; retain November 19 readiness and November 26 recovery targets"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 111
   }
 ]
