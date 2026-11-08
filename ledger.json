@@ -36756,6 +36756,38 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794108245,
+      "command": {
+        "action": "reopen",
+        "evidence": {
+          "author": "clinder2",
+          "author_session": "23fad868-9971-4741-bb1c-68301ddf876d",
+          "base": "main",
+          "epoch": 4,
+          "head": "6c582ca2aeb33b323e3ee7d323316bd72a4a8cbb",
+          "merge_commit": "5c8c41b186a94f123a2b9c21af843a5fc5b1138d",
+          "merged": false,
+          "pr": 96,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T030"
+        },
+        "note": "PR96 closed unmerged after two fix rounds and one failed recovery at6c582ca. Replace worker context under existing temporary Florin-agent compute coverage; Christopher remains accountable. Preserve branch/head, fresh epoch/session/worktree; next bounded repair is isolated launcher import, restart durability, historical lookup followed by reviewed missing admission collector. No task completion or live PACE authority. See PR96 comment6716672972.",
+        "op": "8bc013e5-ce03-459a-a233-12557ccc7873",
+        "task": "T030"
+      },
+      "result": {
+        "action": "reopen",
+        "epoch": 5,
+        "lease": null,
+        "op": "8bc013e5-ce03-459a-a233-12557ccc7873",
+        "state": "ready",
+        "submission": null,
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -44982,6 +45014,18 @@
         "task": "_intake"
       }
     },
+    "8bc013e5-ce03-459a-a233-12557ccc7873": {
+      "fingerprint": "542d5786f9e43ab9a90c6ea454f5d98115ab935bd2c2e116f7972a8be0e82ed4",
+      "result": {
+        "action": "reopen",
+        "epoch": 5,
+        "lease": null,
+        "op": "8bc013e5-ce03-459a-a233-12557ccc7873",
+        "state": "ready",
+        "submission": null,
+        "task": "T030"
+      }
+    },
     "8c9483d2-1b69-419f-88c8-fcce92b6d945": {
       "fingerprint": "f70dc63d06e7cfb2b9b50041d1c98a0d795b6f19455d1fea03a8bfb5bd61525e",
       "result": {
@@ -52240,31 +52284,21 @@
       "depends_on": [
         "T029"
       ],
-      "epoch": 4,
+      "epoch": 5,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T030",
       "issue": 89,
       "lane": "inference",
-      "lease": {
-        "actor": "clinder2",
-        "expires_at": 1794091630,
-        "progress": "Added inert held-job bind action: persist exact runtime/job/budget before PENDING/JobHeldUser validation; failed pre-release verification retains cancellation receipt. Added idempotency, cancellation and held-state mismatch fixtures; 16 pilot-driver tests and full 345-test check plus three audits passed. No remote/PACE operations.",
-        "session": "23fad868-9971-4741-bb1c-68301ddf876d",
-        "started_at": 1794086573
-      },
+      "lease": null,
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "review",
-      "submission": {
-        "head": "6c582ca2aeb33b323e3ee7d323316bd72a4a8cbb",
-        "pr": 96,
-        "submitted_at": 1794107401
-      },
+      "state": "ready",
+      "submission": null,
       "title": "Verify PACE compatibility and prepare the course-owned environment"
     },
     "T031": {
