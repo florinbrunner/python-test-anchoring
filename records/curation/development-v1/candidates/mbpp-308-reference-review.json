@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/308",
+  "stage": "specification/reference review pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "arithmetic",
+  "source_record": "mbpp-308-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Form one product for every pair of positions, one from each input list. Return the N largest products in descending order, retaining repeated products from distinct pairs. N=0 returns an empty list. Use Python numeric multiplication and ordering, including Boolean numeric values 0 and 1. Do not mutate either input list.",
+    "entry_point": "large_product",
+    "signature": "large_product(nums1: list, nums2: list, N: int) -> list",
+    "imports": [
+      "from implementation import large_product"
+    ],
+    "domain": "Two exact lists of at most 100 elements each; elements have exact type bool, int or float and absolute value at most 1000000, with floats finite. N has exact type int or bool and 0 <= N <= len(nums1)*len(nums2). Boolean elements and Boolean N intentionally retain upstream numeric semantics. These curated size/magnitude bounds and Boolean interpretation are proposals requiring human review."
+  },
+  "reference_reasoning": "The comprehension enumerates every positional pair once; descending sort and the first N entries implement the proposed product multiset order, including ties. The comprehension and sorted copy do not mutate inputs. This is source reasoning only, not execution or proof of all floating-point behavior.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        3
+      ],
+      "expected": [
+        15,
+        12,
+        10
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ],
+        [
+          3
+        ],
+        2
+      ],
+      "expected": [
+        6,
+        6
+      ]
+    },
+    {
+      "args": [
+        [
+          -2,
+          1
+        ],
+        [
+          -3,
+          4
+        ],
+        3
+      ],
+      "expected": [
+        6,
+        4,
+        -3
+      ]
+    },
+    {
+      "args": [
+        [],
+        [
+          1
+        ],
+        0
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        [
+          true,
+          false
+        ],
+        [
+          2
+        ],
+        true
+      ],
+      "expected": [
+        2
+      ]
+    }
+  ],
+  "upstream_inputs": {
+    "base_count": 3,
+    "plus_count": 101,
+    "total": 104,
+    "curated_in_domain": 104,
+    "outside_curated_domain": [],
+    "positions": "Original base then plus order unchanged; Boolean values and N are retained without coercion or filtering."
+  },
+  "validation_plan": "After separate reviewed source/plan registration, run all 104 original inputs in verified isolation. Use an independently reviewed incremental top-N heap oracle over positional pair products, exact numeric/list type checks, and non-mutation checks. Include separate ties, negatives, zero count, empty list, Boolean and finite floating-point controls. Both approaches share primitive multiplication, so this oracle does not independently validate Python multiplication itself. Retain every input, failure and raw receipt; no host execution or automatic retry.",
+  "defect_plan": "Only after two real humans approve the specification/reference stage, prepare one arithmetic operation or operand defect and a separately derived valid witness. Ordering or multiplicity faults will not be relabeled as arithmetic to fill a quota. No faulty source or witness is introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "November 8, 2026 UTC: ninth frozen-order candidate body inspected during the interrupted author pass beginning 03:13 UTC; source retained then, disposition completed on recovery. Permanently excluded from evaluation. No later candidate body inspected.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Proposed contract, bounded domain and reference review plan prepared with Codex."
+}
