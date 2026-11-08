@@ -14,10 +14,14 @@ from unittest.mock import patch
 
 from scripts.curation import prepare_reference_batch02 as driver
 from src.test_anchoring.execution.implementation_registry import parse_registry
-from src.test_anchoring.execution.restricted_image import source_snapshot, verify_inputs
+from src.test_anchoring.execution.restricted_image import verify_inputs
+from tests.curation.historical_inputs import batch02_snapshot, retained_inputs
 
 
 class ReferenceBatch02Tests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(retained_inputs())
+
     def test_exact_original_order_mapping_and_separate_denominators(self):
         plan, artifacts, requests = driver.prepared()
         self.assertEqual(
@@ -180,7 +184,7 @@ class ReferenceBatch02Tests(unittest.TestCase):
         self.assertFalse(plan["research_approval"])
         self.assertEqual(
             pending["current_source_inputs_sha256"],
-            {name: driver.common.digest(raw) for name, raw in source_snapshot().items()},
+            {name: driver.common.digest(raw) for name, raw in batch02_snapshot().items()},
         )
         differences = [
             name
@@ -199,11 +203,11 @@ class ReferenceBatch02Tests(unittest.TestCase):
         historical = json.loads(driver.read("config/sandbox/reusable-image.json"))["inputs_sha256"]
         for name, source in archive["sources"].items():
             self.assertEqual(hashlib.sha256(source.encode()).hexdigest(), historical[name])
-            self.assertNotEqual(source.encode(), source_snapshot()[name])
+            self.assertNotEqual(source.encode(), batch02_snapshot()[name])
 
     def test_retained_identity_is_deterministic_and_tampering_refused(self):
         self.assertEqual(driver.verified_plan()["request_count"], 49)
-        code = "from scripts.curation.prepare_reference_batch02 import verified_plan,common; print(common.digest(common.encoded(verified_plan())))"
+        code = "from scripts.curation.reference_batch02_baseline import verified_master,common; print(common.digest(common.encoded(verified_master()[0])))"
         identities = [
             subprocess.check_output(
                 [sys.executable, "-c", code], cwd=driver.ROOT, env=dict(os.environ, PYTHONHASHSEED=seed)

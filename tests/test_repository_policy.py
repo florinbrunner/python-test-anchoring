@@ -1,6 +1,7 @@
 import ast
 import hashlib
 import io
+import itertools
 import json
 import subprocess
 import tempfile
@@ -41,6 +42,7 @@ class QualityInventoryTests(unittest.TestCase):
             "last-request",
             "probe",
             "unlisted-request",
+            "negative-request",
             "other-attempt",
             "wrong-detector",
             "wrong-fingerprint",
@@ -66,13 +68,21 @@ class QualityInventoryTests(unittest.TestCase):
             (root / "config").mkdir()
             (root / "records/source-hashes.json").write_text("{}")
             (root / "config/models.json").write_text('{"approved_models": {}}')
-            for case in cases:
+            for subset, case in itertools.product((False, True), cases):
                 data: dict[str, Any] = dict(record)
-                stem = {"last-request": "request-48", "probe": "probe", "unlisted-request": "request-49"}.get(
-                    case, "request-00"
-                )
+                stem = {
+                    "last-request": "request-48",
+                    "probe": "probe",
+                    "unlisted-request": "request-49",
+                    "negative-request": "request-12" if subset else "request--1",
+                }.get(case, "request-13" if subset else "request-00")
                 attempt = "attempt-02" if case == "other-attempt" else "attempt-01"
-                name = f"records/curation/development-reference-validation/{attempt}/{stem}.json"
+                directory_name = (
+                    "development-reference-batch-02-validation"
+                    if subset
+                    else "development-reference-validation"
+                )
+                name = f"records/curation/{directory_name}/{attempt}/{stem}.json"
                 finding_digest = digest
                 if case == "changed-output":
                     data["raw_output"] += "changed"
@@ -120,7 +130,7 @@ class QualityInventoryTests(unittest.TestCase):
                 }
                 result = json.dumps({"results": {name: [finding]}}).encode()
                 with (
-                    self.subTest(case=case),
+                    self.subTest(subset=subset, case=case),
                     patch("scripts.quality.ROOT", root),
                     patch("scripts.quality.quality_paths", return_value=[name]),
                     patch("scripts.quality.run"),
@@ -765,6 +775,140 @@ class TargetLockAuditTests(unittest.TestCase):
 
 class Batch02ScannerTests(unittest.TestCase):
     """Verified public values remain bound to exact artifacts and structured fields."""
+
+    def test_subset_receipt_input_hashes_require_exact_master_material_and_outcome_fields(self):
+        from scripts.curation import prepare_reference_batch02 as preparation
+        from scripts.quality import (
+            BATCH02_REQUEST_RECEIPTS,
+            ROOT,
+            batch02_expected_artifacts,
+            verified_batch02_finding,
+        )
+
+        expected = batch02_expected_artifacts(ROOT)
+        master = json.loads(expected[f"{preparation.RECORDS}/plan.json"])
+        for name in BATCH02_REQUEST_RECEIPTS:
+            record = json.loads((ROOT / name).read_bytes())
+            for field in ("suite_sha256", "implementation_sha256"):
+                value = record["outcome"][field]
+                line = next(
+                    i
+                    for i, text in enumerate((ROOT / name).read_text().splitlines(), 1)
+                    if text.startswith(f'    "{field}":')
+                )
+                finding = {
+                    "type": "Hex High Entropy String",
+                    "line_number": line,
+                    "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+                }
+                self.assertTrue(verified_batch02_finding(name, finding, ROOT, expected))
+        name = next(iter(BATCH02_REQUEST_RECEIPTS))
+        original = json.loads((ROOT / name).read_bytes())
+        row = master["schedule"][13]
+        cases = (
+            "valid",
+            "changed-suite",
+            "changed-reference",
+            "changed-hash",
+            "wrong-line",
+            "wrong-fingerprint",
+            "wrong-detector",
+            "misplaced-field",
+            "duplicate-key",
+            "compact-json",
+            "outside-path",
+            "deferred-request",
+            "later-request",
+            "other-attempt",
+            "probe",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for field in ("suite_sha256", "implementation_sha256"):
+                for case in cases:
+                    record = deepcopy(original)
+                    value = record["outcome"][field]
+                    target = name
+                    for path_key in ("suite_path", "reference_path"):
+                        path = root / row[path_key]
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                        path.write_bytes(expected[row[path_key]])
+                    if case in {"changed-suite", "changed-reference"}:
+                        path_key = "suite_path" if case == "changed-suite" else "reference_path"
+                        (root / row[path_key]).write_bytes(expected[row[path_key]] + b" ")
+                    elif case == "changed-hash":
+                        record["outcome"][field] = hashlib.sha256(b"unverified secret").hexdigest()
+                        value = record["outcome"][field]
+                    elif case == "misplaced-field":
+                        record["other"] = {field: value}
+                    elif case == "outside-path":
+                        target = "unapproved.json"
+                    elif case in {"deferred-request", "later-request", "probe"}:
+                        target = name.replace(
+                            "request-13",
+                            {
+                                "deferred-request": "request-12",
+                                "later-request": "request-49",
+                                "probe": "probe",
+                            }[case],
+                        )
+                    elif case == "other-attempt":
+                        target = name.replace("attempt-01", "attempt-02")
+                    text = json.dumps(record, indent=None if case == "compact-json" else 2) + "\n"
+                    if case == "duplicate-key":
+                        text = text.replace('  "outcome": {', '  "outcome": {},\n  "outcome": {')
+                    path = root / target
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(text)
+                    lines = [
+                        i for i, line in enumerate(text.splitlines(), 1) if line.startswith(f'    "{field}":')
+                    ]
+                    line = lines[-1] if case == "misplaced-field" else lines[0] if lines else 1
+                    finding = {
+                        "type": "Other" if case == "wrong-detector" else "Hex High Entropy String",
+                        "line_number": line + (case == "wrong-line"),
+                        "hashed_secret": hashlib.sha1(
+                            (value + ("extra" if case == "wrong-fingerprint" else "")).encode()
+                        ).hexdigest(),
+                    }
+                    with self.subTest(field=field, case=case):
+                        self.assertEqual(
+                            verified_batch02_finding(target, finding, root, expected), case == "valid"
+                        )
+            invalid_records: list[Any] = [[], None, 3, "unrelated"]
+            for invalid_record in invalid_records:
+                (root / name).write_text(json.dumps(invalid_record, indent=2) + "\n")
+                with self.subTest(invalid_record=invalid_record):
+                    self.assertFalse(verified_batch02_finding(name, finding, root, expected))
+
+    def test_active_subset_registry_exempts_only_exact_verified_fields(self):
+        from scripts.quality import ROOT, batch02_expected_artifacts, verified_batch02_finding
+
+        name = "config/sandbox/implementation-registry.json"
+        expected = batch02_expected_artifacts(ROOT)
+        raw = expected[name]
+        rows = raw.decode().splitlines()
+        identity = json.loads(raw)["entries"][-3]["implementation_sha256"]
+        line = next(index for index, value in enumerate(rows, 1) if identity in value)
+        finding = {
+            "type": "Hex High Entropy String",
+            "line_number": line,
+            "hashed_secret": hashlib.sha1(identity.encode()).hexdigest(),
+        }
+        self.assertTrue(verified_batch02_finding(name, finding, ROOT, expected))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / name
+            path.parent.mkdir(parents=True)
+            path.write_bytes(raw)
+            self.assertTrue(verified_batch02_finding(name, finding, root, expected))
+            path.write_bytes(raw.replace(b"find_Max_Num", b"unreviewed_interface"))
+            self.assertFalse(verified_batch02_finding(name, finding, root, expected))
+            path.write_bytes(raw + b" ")
+            self.assertFalse(verified_batch02_finding(name, finding, root, expected))
+            moved = root / "unapproved.json"
+            moved.write_bytes(raw)
+            self.assertFalse(verified_batch02_finding("unapproved.json", finding, root, expected))
 
     def test_retained_batch_findings_and_adversarial_placement(self):
         from scripts.curation import prepare_reference_batch02 as preparation
