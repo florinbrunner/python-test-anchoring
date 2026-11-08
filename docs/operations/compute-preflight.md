@@ -61,7 +61,9 @@ modification, download or new license acceptance occurred in this follow-up.
 secondary preparation path. [T025](curation-validation.md) completed all 109
 reference cases and the designated-defect witness in verified isolation. Those
 engineering prerequisites are complete; **the two actual human data reviews are
-still pending**. Neither agent review nor this inventory supplies them.
+not yet both complete**. Florin's [recorded human review](https://github.com/florinbrunner/python-test-anchoring/issues/1#issuecomment-6711550421)
+supplies the first review; Aarnav has the second review action. Neither agent
+review nor this inventory supplies that remaining human judgment.
 
 The proposed root remains
 `/storage/ice1/6/2/fbrunner3/python-test-anchoring`, with course-owned environment,
@@ -164,3 +166,220 @@ Native Mistral weights/tokenizer require matching loader settings; do not assume
 HF tokenizer.json path. Hash files and lock the actual environment before evaluation.
 Cache presence and prior serving evidence do not prove present runtime feasibility.
 A documented no-go is an acceptable preflight result and does not authorize a job.
+
+## T030 compatibility collection and provisioning boundary
+
+The [partial provisioning plan](../../records/compute/pace-provisioning-plan.json)
+keeps actual installed sizes and runtime compatibility unresolved. Historical
+T+ID observations already identify the likely system Python and platform; they do
+not establish the current course environment. A new fixed
+[metadata payload](../../scripts/slurm/pace_metadata.py) collects only the missing
+platform, interpreter, scheduler, quota and course-path evidence. It neither loads
+models nor submits jobs. Existing or dangling-symlink course roots are refused.
+
+Florin ran the reviewed helper and supplied complete terminal output with an
+observation time of **18:58:53 UTC**. Local validation rejected ordinary quota
+color codes, so it saved no successful report. The lead recovered the exact framed
+[metadata](../../records/compute/2026-11-07-compatibility-transcript/metadata.json)
+locally. Its [provenance and limitations](../../records/compute/2026-11-07-compatibility-transcript/observation.json)
+distinguish owner-transcript evidence from an original collector-success receipt.
+Authentication/banner lines are excluded; original JSON escapes and statuses are
+preserved. All seven metadata command records report exit 0 and status `ok`.
+
+| Recovered observation | Remaining limit |
+| --- | --- |
+| Linux x86_64, glibc 2.34; Python 3.11.9 and `cpython-311-x86_64-linux-gnu` | Login compatibility, not an installed course environment or compute-node proof |
+| Slurm 26.05.4, account `coc`, QoS `coc-ice` | Both inspected man pages are missing; NIL support remains unverified |
+| Course root absent; parent UID 3030262, mode 0700, nonsymlink | No write test, creation or provisioning |
+| Scratch quota 232.0/300.0 GB and 126,083/1,000,000 files | Rounded user-wide usage, not reserved capacity or measured installation peak |
+
+No repeat authentication is needed for these observations. Lead review now owns the
+recovered evidence, corrected helper and remaining CPU-only provisioning plan.
+The corrected validator permits only quota SGR color escapes in a temporary view,
+preserves the original evidence, and still rejects other terminal controls. A
+producer newline and fixed local diagnostics address a separately reproduced
+prompt-framing defect and make future failures diagnosable.
+
+The existing manual [transport](../../scripts/slurm/pace_preflight.py) command is
+retained for a future evidence-driven refresh after review of its exact bytes:
+
+```sh
+python3 -m scripts.slurm.pace_preflight collect --report '/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-compatibility-T030-e1.json'
+```
+
+Enter credentials only in the local terminal. No Terminal or composer automation
+is involved. The helper retains the existing gateway policy/PID/endpoint checks,
+strict host keys and separate SSH control sessions. It never changes routes, VPN
+services or shared environments. Per-command output/time, total stream bytes and
+whole-session time are bounded; only validated metadata between fixed markers is
+saved, with helper hashes and a 0600 exclusive report. Existing files or symlinked
+output paths are refused. Authentication text is displayed only, never saved.
+On failure, stop and give the lead only the final `Collection incomplete` line;
+it includes a fixed local reason when available and never copies captured output.
+Do not replay blindly or send authentication transcripts or passwords. Issue #29 remains the single owner action for authentication.
+
+The lead reviews the exact report and command statuses before interpreting it.
+Missing, truncated or failed observations remain unresolved. Login metadata and
+installed Slurm documentation do not establish compute-node CUDA compatibility.
+The helper preserves historical evidence and does not activate generation.
+
+Installation must happen inside a separately reviewed, bounded **CPU-only Slurm
+allocation**, following the existing T+ID installation policy. Recovered metadata
+supports `coc-cpu` / `coc` / `coc-ice` as a candidate for 2 CPUs, 8 GiB and 30 minutes,
+with no GPU GRES. Current account/QoS ceilings and scheduler admission still need
+checking. No allocation has been submitted.
+
+The lead accepts the [version-matched upstream Slurm manual](https://raw.githubusercontent.com/SchedMD/slurm/slurm-26-05-4-1/doc/man/man1/sbatch.1)
+and [implementation](https://raw.githubusercontent.com/SchedMD/slurm/slurm-26-05-4-1/src/sbatch/sbatch.c)
+for preparing NIL behavior: retain Slurm/SPANK variables, avoid implicit login
+environment retrieval, use absolute paths and construct a minimal installer
+environment explicitly. This does not change the missing-manpage observation or
+prove site behavior. A site requeue override can defeat `--no-requeue`; the exact
+installer must refuse restart counts and existing installation state before writes.
+
+The [wheel admission record](../../records/compute/2026-11-07-wheel-admission/observation.json)
+retains 198 compatible wheels, each with a hash from the existing lock, and the
+bounded ZIP index probe used to calculate declared expansion sizes. The probe
+fetched only footer/index metadata; it did not fetch complete wheels, extract
+members, install packages or verify whole-wheel hashes.
+
+| Storage component or phase | Bytes | Evidence or constraint |
+| --- | ---: | --- |
+| Compressed wheel inventory | 4,264,939,436 | Official release metadata |
+| Declared uncompressed members | 9,272,255,489 | ZIP central directories; not allocated disk usage |
+| Largest expanded wheel temporary allowance | 1,144,089,514 | Torch declared member total |
+| Installation phase budget | 17,937,284,439 | Includes the above, 256 MB installer/venv allowance, 1 GB filesystem slack and 2 GB checkout/log/results; runtime caches stay empty |
+| Runtime phase budget | 18,528,255,489 | Includes 6 GB runtime caches after exact owned wheelhouse/staging disposal |
+
+Both provisional phase budgets fit the unchanged 20 GB ceiling. Keeping the full
+wheelhouse alongside the full runtime cache would exceed it even before overhead.
+The exact installer must enforce phase separation, whole-wheel hashes, allocated
+block accounting and fresh quota checks. Actual installed peak remains unknown;
+unexpected sizes or files stop provisioning. The next lead action is implementation
+and independent review of that bounded installer, including its bootstrap. No
+repeat authentication is needed while this local work proceeds.
+
+The [staging component](../../scripts/slurm/pace_wheels.py) binds the retained
+inventory to a separately reviewed manifest digest, downloads only exact wheel
+URLs into exclusive private files, checks full hashes and admitted ZIP metadata,
+and retains partial failures. Its fixture tests use inert bytes; no real wheel
+has been downloaded with it. This component has no remote CLI and requires the
+caller to establish authority, CPU admission, quota and process supervision.
+
+The [bootstrap observation](../../records/compute/2026-11-07-installer-bootstrap/observation.json)
+binds the already pinned pip 26.3 wheel: 1,950,951 compressed bytes and 6,187,545
+declared member bytes. The installer must invoke the fresh venv interpreter
+directly with isolated flags; pip's `--python` re-execution drops those interpreter
+flags. Later target-interpreter starts can execute installed `.pth` files, so
+metadata inventory uses the trusted base interpreter with site initialization
+disabled and an explicit target site-packages path. Remaining orchestration must
+also handle the expected venv `lib64` link, verify filesystem allocation units and
+fresh user quota, and bound installation writes. A polling monitor is not a hard
+aggregate filesystem quota.
+
+The [bootstrap and inventory component](../../scripts/slurm/pace_install.py)
+binds the pip evidence to a separately reviewed manifest and the existing audited
+lock. Extraction verifies the complete wheel through the same held descriptor,
+reserves rounded member and directory space, creates a new private destination,
+and retains partial failures. Inventory reads bounded `METADATA` files from an
+explicit site-packages directory and compares all 198 locked names and versions.
+It does not start the target interpreter or process `.pth` files. Metadata hashes
+and `Requires-Dist` fields are retained for later dependency review; a matching
+inventory is not dependency, ABI or model-runtime proof. These are callable
+components without a provisioning CLI, tested with inert synthetic files.
+
+The [runtime component](../../scripts/slurm/pace_runtime.py) supervises one reviewed
+installer command on Linux with an explicit environment, combined output limit,
+deadline and owned process-group cleanup. It waits for exit without reaping the
+direct child before signalling its group; an output stream closing early cannot
+cause a normal command to be killed as if it had finished. Platforms without this
+non-reaping wait operation are refused before spawning. The helper neither retries
+commands nor deletes their partial files. Its result distinguishes group signalling
+from direct-child reaping and does not prove that every descendant has exited;
+this is not isolation for hostile code. The caller must bind the reviewed command,
+course-owned paths and fresh admission before use.
+
+Its course-tree snapshot counts each entry's allocated blocks or rounded logical
+size, whichever is larger. It permits only `venvs/inference/lib64 -> lib`, charges
+the link itself without following it, and requires a real owned sibling directory.
+Other links, hardlinked files, mounts, unsafe permissions and special files are
+refused. A snapshot does not reserve user quota or establish the installation peak;
+blocking filesystem operations still need outer process supervision.
+
+Installation admission must use the fully verified staged wheels to account for
+each member, implicit directory and pip-generated metadata before starting pip.
+The retained 62,625-member total alone allows almost 256.512 MB of file rounding
+at 4 KiB, or 4.104192 GB at 64 KiB, before directory overhead. The latter exceeds
+the provisional 1 GB filesystem allowance. These upper bounds do not establish
+the actual peak or a platform no-go; they explain why the aggregate planning
+estimate cannot authorize installation. Fresh allocation-unit and quota evidence,
+the exact staged indices and a bound on generated files remain required.
+
+The installation-layout estimator now maps fully verified staged wheels into the
+fixed Python 3.11 venv scheme. It refuses protected-path and cross-wheel collisions,
+requires empty site-packages, and reserves rounded files, directories, entry-point
+wrappers, generated metadata and adjacent temporary files. Its additional estimate
+must be combined with existing course usage and reserved logs/results before pip.
+The filesystem allocation upper bound needs supporting evidence; a fragment size
+reported by `statvfs` alone does not establish that bound.
+
+The callable controller integrates these checks. The new
+[`pace_launch.py`](../../scripts/slurm/pace_launch.py) frames only the exporter's
+fixed input set, verifies each file hash at receipt, and exclusively creates the
+course root. It persists a session/epoch/plan/export-bound intent before the
+injected submission callback, and reconciles ambiguous responses by unique job
+name and principal without resubmitting. Its rendered Slurm script is held,
+requests 2 CPUs and 8 GiB for 30 minutes, uses `--no-requeue` and `--export=NIL`,
+and requests no GPU. Releasing is gated on a durable job receipt and exact pending
+user-held job fields. The batch invokes a stdlib-first trampoline, which creates
+one exclusive `logs/cpu-<job-id>.log` before importing launcher code. It records
+validated Slurm identity and the supervised child's bounded output/status; total
+log bytes, including metadata, cannot exceed 1 MiB. The installer admits only
+that current job's private log within the same course-tree allocation snapshot.
+No global shell file-size limit is applied to unrelated files. The job-side entry checks current Slurm resource fields,
+`scontrol pidinfo` for its own PID, the unified cgroup path, fresh quota output,
+and a bounded course-tree snapshot before calling `run_prepared`.
+
+This is an offline protocol with injected callbacks and fixtures, not a PACE SSH
+transport client or a live launcher. The trampoline starts from stdlib only,
+retains an early importer failure, then uses the existing runtime supervisor for
+the `pace_launch.run_job` child. `scontrol pidinfo` is confirmed in the
+version-matched Slurm source; actual site output and cgroup membership still need
+read-only observation. The supervisor confirms child-group signaling and direct
+child reaping only; it does not prove whole-job termination. The launcher retains
+early failure output but does not
+prove whole-job cgroup enforcement or termination behavior. The intent's
+allocation basis and pre-submit admission
+hashes do not prove their own truth or authorize submission. A lead-reviewed
+concrete plan, current quota, independently justified filesystem allocation
+bound, exact route/transfer method, live task authority, process containment, and
+current job admission remain prerequisites. The controller retains failed
+attempts and staging, refuses reuse, and does not start the target interpreter
+after installation. A successful inert inventory would still leave dependency,
+ABI, checkpoint and model-runtime verification outstanding. No actual course
+installation or CPU allocation has occurred.
+
+The [local exporter](../../scripts/slurm/pace_export.py) prepares only the fixed
+controller input set under `course/checkouts/pilot`, with its canonical manifest
+and allocation-evidence record beside the course tree. Every input must match the
+recorded Git commit and a per-file SHA256 digest. Local Git reads have all transports
+disabled, including implicit fetches in partial clones. The exporter refuses an
+existing destination, extra files, links and changed inputs; created files are
+read-only, and failed attempts remain available for reconciliation. Filesystem
+deadlines are cooperative, so stalled I/O still needs external supervision.
+
+An allocation-evidence hash and justification bind the supplied record without
+establishing its truth or applicability. `pace_launch.pack_transport` and
+`receive_transport` frame and verify the exact fixed inputs and an exclusive
+receiver tree; no SSH/SFTP client or live transport is implemented. The launch
+journal records the unique job name, script digest and reconciled Slurm ID. A
+failed or ambiguous lookup leaves the attempt reserved and refuses a second
+submission. These functions do not execute SSH, `sbatch`, `scontrol release` or
+installation in this session.
+
+Christopher's existing T030 epoch 4 / PR #96 continues this offline preparation.
+The next step is independent review of the exact transport and launch plan; only
+after that review may the owner-controlled confined route gather fresh
+quota/allocation evidence or perform course-only CPU provisioning. Owner-
+controlled PACE access, the 20 GB course storage ceiling, and all scientific and
+GPU/model gates remain unchanged.

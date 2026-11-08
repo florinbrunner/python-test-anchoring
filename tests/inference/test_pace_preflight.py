@@ -1,0 +1,2258 @@
+"""Inert local processes exercise bounds; no SSH, packages, models or jobs."""
+
+from __future__ import annotations
+
+import base64
+import csv
+import hashlib
+import io
+import json
+import os
+import shutil
+import stat
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+import zipfile
+from contextlib import redirect_stdout
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
+from unittest.mock import patch
+
+from scripts.slurm import pace_export as export
+from scripts.slurm import pace_install as install
+from scripts.slurm import pace_launch as launch
+from scripts.slurm import pace_layout as layout
+from scripts.slurm import pace_metadata as remote
+from scripts.slurm import pace_preflight as local
+from scripts.slurm import pace_provision as provision
+from scripts.slurm import pace_runtime as runtime
+from scripts.slurm import pace_trampoline as trampoline
+from scripts.slurm import pace_wheels as wheels
+
+
+def sample() -> dict:
+    return {
+        "schema_version": 1,
+        "observed_utc": "2026-11-07T10:00:00+00:00",
+        "identity": {"hostname": "login-fixture", "uid": 123, "principal": "fbrunner3"},
+        "platform": {"system": "Linux", "architecture": "x86_64", "libc": ["glibc", "2.34"]},
+        "known_python": {"path": str(remote.KNOWN_PYTHON), "exists": False},
+        "course_root": {
+            "components": [
+                {"path": str(p), "exists": False} for p in reversed((remote.COURSE, *remote.COURSE.parents))
+            ],
+            "fresh_root_candidate": False,
+            "existing_root_refused": False,
+        },
+        "tools": {tool: {"path": None, "exists": False} for tool in remote.TOOLS},
+        "commands": {
+            name: {"argv": [], "exit": None, "status": "unavailable", "stdout": ""}
+            for name in local.EXPECTED_COMMANDS
+        },
+        "nil_documentation": {"documents": [], "support_verified": False},
+        "launch_authorized": False,
+        "runtime_verified": False,
+    }
+
+
+def frame(data: dict) -> bytes:
+    return (remote.BEGIN + "\r\n" + json.dumps(data) + "\r\n" + remote.END + "\r\n").encode()
+
+
+class PacePreflightTests(unittest.TestCase):
+    def test_producer_separates_unterminated_authentication_prompt(self):
+        for prompt in ["Password: ", "Password: \r", "Password: \r\n"]:
+            with self.subTest(prompt=repr(prompt)):
+                output = io.StringIO()
+                output.write(prompt)
+                with (
+                    patch.object(remote, "collect", return_value=sample()),
+                    patch.object(remote.signal, "signal"),
+                    patch.object(remote.signal, "alarm"),
+                    redirect_stdout(output),
+                ):
+                    remote.main()
+                capture = local.MetadataCapture()
+                content = output.getvalue().encode()
+                for start in range(0, len(content), 7):
+                    capture.feed(content[start : start + 7])
+                self.assertEqual(capture.result(), sample())
+                self.assertNotIn(b"Password", capture.payload)
+
+    def test_fixed_diagnostics_do_not_echo_external_exception_text(self):
+        capture = local.MetadataCapture()
+        capture.feed((remote.BEGIN + '\n{"secret": invalid}\n' + remote.END + "\n").encode())
+        with self.assertRaises(local.CollectionError) as invalid_json:
+            capture.result()
+        for error, expected in [
+            (invalid_json.exception, "Invalid metadata JSON"),
+            (local.CollectionError("Invalid metadata end"), "Invalid metadata end"),
+            (ValueError("secret authentication text"), "ValueError"),
+            (OSError("secret authentication text"), "OSError"),
+            (json.JSONDecodeError("secret authentication text", "secret", 0), "JSONDecodeError"),
+        ]:
+            with (
+                self.subTest(error=type(error).__name__),
+                patch.object(sys, "argv", ["pace_preflight", "collect", "--report", "/unused.json"]),
+                patch.object(local, "collect_report", side_effect=error),
+                self.assertRaises(SystemExit) as raised,
+            ):
+                local.main()
+            self.assertEqual(
+                str(raised.exception),
+                "Collection incomplete: " + expected + ". No successful report; tell the lead.",
+            )
+
+    def test_split_markers_and_discard_authentication(self):
+        capture = local.MetadataCapture()
+        content = b"Password prompt and unrelated banner\r\n" + frame(sample()) + b"Session closed\n"
+        for start in range(0, len(content), 7):
+            capture.feed(content[start : start + 7])
+        self.assertEqual(capture.result(), sample())
+        self.assertNotIn(b"Password", capture.payload)
+
+    def test_incomplete_duplicate_unexpected_and_control_data_refused(self):
+        capture = local.MetadataCapture()
+        capture.feed((remote.BEGIN + "\n{}").encode())
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            capture.result()
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            capture.feed(("\n" + remote.BEGIN + "\n").encode())
+        for key, value in [("launch_authorized", True), ("credential_dump", "secret")]:
+            data = sample()
+            data[key] = value
+            with self.assertRaises(ValueError):
+                local.validate_metadata(data)
+        data = sample()
+        data["commands"]["quota"]["stdout"] = "\x1b[2J"
+        with self.assertRaises(ValueError):
+            local.validate_metadata(data)
+
+    def test_quota_sgr_preserved_in_frame_and_json_evidence(self):
+        data = sample()
+        data["commands"]["quota"]["stdout"] = "\x1b[91mICE Storage\x1b[m\n\x1b[94m232 / 300 GB\x1b[m\n"
+        capture = local.MetadataCapture()
+        capture.feed(b"Password prompt\r\n" + frame(data))
+        recovered = capture.result()
+        self.assertEqual(recovered, data)
+        serialized = json.dumps(recovered)
+        self.assertNotIn("\x1b", serialized)
+        self.assertEqual(json.loads(serialized), data)
+        self.assertNotIn(b"Password", capture.payload)
+
+    def test_quota_other_controls_and_sgr_in_other_fields_refused(self):
+        for control in ["\x1b[2J", "\x1b]0;title\x07", "\x1b[31m\x08", "\x1b[?25l", "\x00"]:
+            with self.subTest(control=repr(control)):
+                data = sample()
+                data["commands"]["quota"]["stdout"] = control
+                with self.assertRaises(ValueError):
+                    local.validate_metadata(data)
+        for location in ["identity", "path", "argv", "other_stdout"]:
+            with self.subTest(location=location):
+                data = sample()
+                if location == "identity":
+                    data["identity"]["hostname"] = "\x1b[31mhost"
+                elif location == "path":
+                    data["known_python"]["realpath"] = "\x1b[31m/path"
+                elif location == "argv":
+                    data["commands"]["quota"]["argv"] = ["\x1b[31mquota"]
+                else:
+                    data["commands"]["slurm_help"]["stdout"] = "\x1b[31mhelp"
+                with self.assertRaises(ValueError):
+                    local.validate_metadata(data)
+
+    def test_capture_memory_bound_before_and_inside_frame(self):
+        for prefix in [b"", (remote.BEGIN + "\n").encode()]:
+            capture = local.MetadataCapture()
+            with self.assertRaises(ValueError):
+                capture.feed(prefix + b"x" * (local.REPORT_LIMIT + 1))
+
+    def test_command_output_limit_and_timeout_reap_children(self):
+        row = remote.bounded_command(
+            [sys.executable, "-I", "-S", "-c", "import os; os.write(1,b'x'*1000000)"], time.monotonic() + 3
+        )
+        self.assertEqual(row["status"], "output_limit")
+        self.assertEqual(len(row["stdout"]), remote.OUTPUT_LIMIT)
+        start = time.monotonic()
+        row = remote.bounded_command(
+            [sys.executable, "-I", "-S", "-c", "import time; time.sleep(20)"], start + 0.15
+        )
+        self.assertEqual(row["status"], "timeout")
+        self.assertIsNotNone(row["exit"])
+        self.assertLess(time.monotonic() - start, 3)
+
+    def test_whole_session_deadline_and_nonzero_refused(self):
+        child = subprocess.Popen(
+            [sys.executable, "-I", "-S", "-c", "import time; time.sleep(20)"], stdout=subprocess.PIPE
+        )
+        with self.assertRaises(TimeoutError):
+            local.read_session(child, io.BytesIO(), seconds=0.15)
+        self.assertIsNotNone(child.poll())
+        child = subprocess.Popen(
+            [sys.executable, "-I", "-S", "-c", "raise SystemExit(3)"], stdout=subprocess.PIPE
+        )
+        with self.assertRaisesRegex(ValueError, "SSH session failed"):
+            local.read_session(child, io.BytesIO(), seconds=3)
+
+    def test_descendants_are_stopped_even_after_leader_exit(self):
+        process = unittest.mock.Mock()
+        process.pid = 912345
+        process.poll.return_value = 0
+        with patch.object(remote.os, "killpg") as kill:
+            remote.stop_child(process)
+        kill.assert_called_once_with(912345, remote.signal.SIGKILL)
+        process.wait.assert_called_once()
+
+    def test_total_stream_flood_is_bounded(self):
+        child = subprocess.Popen(
+            [sys.executable, "-I", "-S", "-c", "import os; os.write(1,b'banner\\n'*100000)"],
+            stdout=subprocess.PIPE,
+        )
+        display = io.BytesIO()
+        with self.assertRaisesRegex(ValueError, "Whole-session output limit"):
+            local.read_session(child, display, seconds=3)
+        self.assertLessEqual(len(display.getvalue()), local.STREAM_LIMIT)
+        self.assertIsNotNone(child.poll())
+
+    def test_user_owned_executable_is_not_invoked(self):
+        with tempfile.TemporaryDirectory() as directory:
+            executable = Path(directory) / "python"
+            executable.write_text("inert fixture")
+            executable.chmod(0o755)
+            self.assertFalse(remote.trusted_executable(executable))
+
+    def test_exclusive_destination_refuses_existing_dangling_and_parent_links(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            target = root / "result.json"
+            fd = local.report_directory(target)
+            os.close(fd)
+            target.write_text("owner evidence")
+            with self.assertRaises(FileExistsError):
+                local.report_directory(target)
+            self.assertEqual(target.read_text(), "owner evidence")
+            target.unlink()
+            target.symlink_to(root / "absent")
+            with self.assertRaises(FileExistsError):
+                local.report_directory(target)
+            (root / "link").symlink_to(root, target_is_directory=True)
+            with self.assertRaises(OSError):
+                local.report_directory(root / "link" / "fresh.json")
+
+    def test_course_root_lstat_refuses_dangling_or_existing_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve() / "course"
+            with patch.object(remote, "COURSE", root):
+                self.assertTrue(remote.course_metadata()["fresh_root_candidate"])
+                root.symlink_to(root.parent / "absent")
+                self.assertTrue(remote.course_metadata()["existing_root_refused"])
+                self.assertFalse(remote.course_metadata()["fresh_root_candidate"])
+                root.unlink()
+                root.mkdir()
+                self.assertTrue(remote.course_metadata()["existing_root_refused"])
+
+    def test_transport_preserves_confinement_and_isolated_startup(self):
+        joined = " ".join(local.command("print('fixture')"))
+        for token in [
+            "tid-pace-policy-check",
+            "/run/tid-pace-vpn.pid",
+            "128.61.254.151",
+            "128.61.254.154",
+            "dev tid-pace-tun",
+            "ControlMaster=no",
+            "ControlPath=none",
+            "ForwardAgent=no",
+            "StrictHostKeyChecking=yes",
+            "/usr/bin/python3 -I -S -B",
+            "/root/tid-pace/known-hosts",
+        ]:
+            self.assertIn(token, joined)
+        self.assertNotIn("sbatch", joined)
+
+    def test_noninteractive_collection_refused_before_process_creation(self):
+        with patch("sys.stdin.isatty", return_value=False), patch.object(local.subprocess, "Popen") as spawn:
+            with self.assertRaisesRegex(ValueError, "manually"):
+                local.collect_report(Path("/not-created.json"))
+            spawn.assert_not_called()
+
+
+class WheelStageTests(unittest.TestCase):
+    def fixture(self, names=("fixture/data.txt",), mode=None):
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for name in names:
+                info = zipfile.ZipInfo(name)
+                if mode is not None:
+                    info.create_system = 3
+                    info.external_attr = mode << 16
+                archive.writestr(info, b"inert content")
+        data = output.getvalue()
+        footer = data[-22:]
+        fields = struct.unpack("<4s4H2LH", footer)
+        central = data[fields[6] : fields[6] + fields[5]]
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            entries = archive.infolist()
+        filename = "fixture-1.0-py3-none-any.whl"
+        wheel = wheels.Wheel(
+            "fixture",
+            "1.0",
+            filename,
+            "https://files.pythonhosted.org/packages/aa/bb/" + "c" * 60 + "/" + filename,
+            hashlib.sha256(data).hexdigest(),
+            len(data),
+            len(entries),
+            sum(x.file_size for x in entries),
+            max(x.file_size for x in entries),
+            fields[6],
+            fields[5],
+            hashlib.sha256(central).hexdigest(),
+            hashlib.sha256(footer).hexdigest(),
+        )
+        return data, wheel
+
+    def response(self, data, wheel, **overrides):
+        class Response(io.BytesIO):
+            status = 200
+            headers = {"Content-Length": str(wheel.size)}
+
+            def geturl(self):
+                return wheel.url
+
+        response = Response(data)
+        for key, value in overrides.items():
+            setattr(response, key, value)
+        return response
+
+    def stage(self, data, wheel, directory, **kwargs):
+        with patch.object(
+            wheels.urllib.request.OpenerDirector, "open", return_value=self.response(data, wheel)
+        ):
+            return wheels.stage_wheel(
+                wheel,
+                directory,
+                deadline=time.monotonic() + 10,
+                max_allocated_bytes=kwargs.get("budget", 2_000_000),
+            )
+
+    def test_reviewed_inventory_is_complete_and_independently_bound(self):
+        root = Path(__file__).resolve().parents[2]
+        evidence = root / "records/compute/2026-11-07-wheel-admission"
+        digest = hashlib.sha256((evidence / "SHA256SUMS").read_bytes()).hexdigest()
+        inventory = wheels.load_inventory(
+            evidence, root / "requirements/inference.txt", manifest_sha256=digest
+        )
+        self.assertEqual(len(inventory), 198)
+        self.assertEqual(sum(w.size for w in inventory), 4_264_939_436)
+        self.assertEqual(sum(w.unpacked_bytes for w in inventory), 9_272_255_489)
+        with self.assertRaisesRegex(ValueError, "binding"):
+            wheels.load_inventory(evidence, root / "requirements/inference.txt", manifest_sha256="0" * 64)
+        with tempfile.TemporaryDirectory() as temp:
+            copy = Path(temp).resolve() / "evidence"
+            shutil.copytree(evidence, copy)
+            (copy / "selection.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                wheels.load_inventory(copy, root / "requirements/inference.txt", manifest_sha256=digest)
+
+    def test_good_wheel_is_verified_without_extracting_or_reusing(self):
+        data, wheel = self.fixture()
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp).resolve()
+            destination = self.stage(data, wheel, directory)
+            self.assertEqual(destination.read_bytes(), data)
+            self.assertEqual(list(directory.iterdir()), [destination])
+            self.assertEqual(stat.S_IMODE(destination.stat().st_mode), 0o600)
+            with patch.object(wheels.urllib.request.OpenerDirector, "open") as opener:
+                with self.assertRaises(FileExistsError):
+                    wheels.stage_wheel(
+                        wheel, directory, deadline=time.monotonic() + 10, max_allocated_bytes=2_000_000
+                    )
+                opener.assert_not_called()
+
+    def test_failed_download_is_retained_and_never_exceeds_declared_length(self):
+        data, wheel = self.fixture()
+        for payload, candidate, reason in [
+            (data[:-1], wheel, "size"),
+            (data + b"unexpected", wheel, "Oversized"),
+            (data[:-1] + b"x", wheel, "hash"),
+            (data, replace(wheel, sha256="0" * 64), "hash"),
+        ]:
+            with self.subTest(reason=reason), tempfile.TemporaryDirectory() as temp:
+                directory = Path(temp).resolve()
+                with self.assertRaisesRegex(ValueError, reason):
+                    self.stage(payload, candidate, directory)
+                self.assertLessEqual((directory / wheel.filename).stat().st_size, wheel.size)
+
+    def test_response_contract_refuses_redirect_range_and_encoding_before_body(self):
+        data, wheel = self.fixture()
+        cases: list[dict[str, Any]] = [
+            {"status": 206},
+            {"status": 302},
+            {"geturl": lambda: "https://example.com/"},
+            {"headers": {}},
+            {"headers": {"Content-Length": str(wheel.size), "Content-Encoding": "gzip"}},
+            {"headers": {"Content-Length": str(wheel.size), "Transfer-Encoding": "chunked"}},
+        ]
+        for changes in cases:
+            with self.subTest(changes=changes), tempfile.TemporaryDirectory() as temp:
+                response = self.response(data, wheel, **changes)
+                with patch.object(wheels.urllib.request.OpenerDirector, "open", return_value=response):
+                    with self.assertRaisesRegex(ValueError, "response"):
+                        wheels.stage_wheel(
+                            wheel,
+                            Path(temp).resolve(),
+                            deadline=time.monotonic() + 10,
+                            max_allocated_bytes=2_000_000,
+                        )
+                self.assertEqual((Path(temp) / wheel.filename).stat().st_size, 0)
+        with self.assertRaisesRegex(ValueError, "redirect"):
+            wheels._NoRedirect().redirect_request(None)
+
+    def test_deadline_rechecked_after_blocking_read_before_write(self):
+        data, wheel = self.fixture()
+        current = [10.0]
+        response = self.response(data, wheel)
+        original = response.read
+
+        def delayed_read(size):
+            current[0] = 21.0
+            return original(size)
+
+        response.read = delayed_read
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp).resolve()
+            with (
+                patch.object(wheels.time, "monotonic", side_effect=lambda: current[0]),
+                patch.object(wheels.urllib.request.OpenerDirector, "open", return_value=response),
+                self.assertRaisesRegex(ValueError, "deadline"),
+            ):
+                wheels.stage_wheel(wheel, directory, deadline=20.0, max_allocated_bytes=2_000_000)
+            self.assertEqual((directory / wheel.filename).stat().st_size, 0)
+
+    def test_dangerous_paths_special_entries_and_wrong_expansion_are_refused(self):
+        for names, mode in [
+            (("../escape",), None),
+            (("/escape",), None),
+            (("a//b",), None),
+            (("C:escape",), None),
+            (("a\\b",), None),
+            (("a", "a/b"), None),
+            (("link",), stat.S_IFLNK | 0o777),
+            (("fifo",), stat.S_IFIFO | 0o600),
+        ]:
+            with self.subTest(names=names, mode=mode), tempfile.TemporaryDirectory() as temp:
+                data, wheel = self.fixture(names, mode)
+                with self.assertRaises(ValueError):
+                    self.stage(data, wheel, Path(temp).resolve())
+        data, wheel = self.fixture()
+        for changed in [
+            replace(wheel, unpacked_bytes=wheel.unpacked_bytes + 1),
+            replace(wheel, central_sha256="0" * 64),
+        ]:
+            with tempfile.TemporaryDirectory() as temp, self.assertRaises(ValueError):
+                self.stage(data, changed, Path(temp).resolve())
+        with self.assertWarns(UserWarning):
+            data, wheel = self.fixture(("duplicate", "duplicate"))
+        with tempfile.TemporaryDirectory() as temp, self.assertRaisesRegex(ValueError, "duplicate"):
+            self.stage(data, wheel, Path(temp).resolve())
+
+    def test_deadline_budget_url_and_private_path_fail_before_network(self):
+        data, wheel = self.fixture()
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp).resolve()
+            with patch.object(wheels.urllib.request.OpenerDirector, "open") as opener:
+                for deadline, budget in [(time.monotonic() - 1, 2_000_000), (time.monotonic() + 10, 1)]:
+                    with self.assertRaises(ValueError):
+                        wheels.stage_wheel(wheel, directory, deadline=deadline, max_allocated_bytes=budget)
+                with self.assertRaisesRegex(ValueError, "URL"):
+                    wheels.stage_wheel(
+                        replace(wheel, url="https://example.com/a.whl"),
+                        directory,
+                        deadline=time.monotonic() + 10,
+                        max_allocated_bytes=2_000_000,
+                    )
+                directory.chmod(0o755)
+                with self.assertRaisesRegex(ValueError, "private"):
+                    self.stage(data, wheel, directory)
+                opener.assert_not_called()
+            self.assertEqual(list(directory.iterdir()), [])
+
+    def test_symlinks_hardlinks_and_sparse_logical_usage_are_refused_or_counted(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            stage = root / "stage"
+            stage.mkdir(mode=0o700)
+            target = root / "target"
+            target.write_bytes(b"keep")
+            link = stage / "link"
+            link.symlink_to(target)
+            with self.assertRaises(ValueError):
+                wheels.allocated_bytes(stage)
+            link.unlink()
+            os.link(target, link)
+            with self.assertRaises(ValueError):
+                wheels.allocated_bytes(stage)
+            link.unlink()
+            with (stage / "sparse").open("wb") as stream:
+                stream.truncate(1_000_000)
+            self.assertGreaterEqual(wheels.allocated_bytes(stage), 1_000_000)
+            alias = root / "alias"
+            alias.symlink_to(stage)
+            with self.assertRaises(OSError):
+                wheels.allocated_bytes(alias)
+            self.assertEqual(target.read_bytes(), b"keep")
+
+    def test_preallocation_cannot_hide_another_files_delayed_allocation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp).resolve()
+            delayed = directory / "delayed"
+            delayed.write_bytes(b"x" * 8192)
+            preallocated = directory / "preallocated"
+            preallocated.touch()
+            delayed_inode = delayed.stat().st_ino
+            preallocated_inode = preallocated.stat().st_ino
+            original = os.fstat
+
+            def mixed_views(fd):
+                info = original(fd)
+                if info.st_ino not in (delayed_inode, preallocated_inode):
+                    return info
+                fields = {
+                    key: getattr(info, key)
+                    for key in ("st_size", "st_mode", "st_uid", "st_dev", "st_ino", "st_nlink")
+                }
+                fields["st_blocks"] = 0 if info.st_ino == delayed_inode else 16
+                return SimpleNamespace(**fields)
+
+            with patch.object(wheels.os, "fstat", side_effect=mixed_views):
+                self.assertGreaterEqual(wheels.allocated_bytes(directory), 20_480)
+
+    def test_tree_scan_count_does_not_grow_with_download_chunks(self):
+        data, wheel = self.fixture()
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp).resolve()
+            (directory / "previous-wheel").write_bytes(b"retained")
+            with (
+                patch.object(wheels, "CHUNK", 32),
+                patch.object(wheels, "_usage", wraps=wheels._usage) as scans,
+            ):
+                result = self.stage(data, wheel, directory)
+            self.assertGreater(len(data), 3 * 32)
+            self.assertEqual(scans.call_count, 2)
+            self.assertEqual(result.read_bytes(), data)
+            self.assertEqual((directory / "previous-wheel").read_bytes(), b"retained")
+
+
+class InstallerPrimitiveTests(unittest.TestCase):
+    def bootstrap(self, root, names=("pip/__pip-runner__.py", "pip/_vendor/inert.txt"), mode=None):
+        data, generic = WheelStageTests().fixture(names, mode)
+        wheel = replace(generic, name="pip", version="26.3", filename=install.BOOTSTRAP_NAME)
+        wheel = replace(wheel, url=wheel.url.rsplit("/", 1)[0] + "/" + wheel.filename)
+        source = root / wheel.filename
+        source.write_bytes(data)
+        source.chmod(0o600)
+        return source, wheel
+
+    def extract(self, root, source, wheel, **kwargs):
+        return install.extract_bootstrap(
+            source,
+            wheel,
+            root / "bootstrap",
+            deadline=kwargs.get("deadline", time.monotonic() + 30),
+            max_allocated_bytes=kwargs.get("budget", 2_000_000),
+        )
+
+    def test_bootstrap_evidence_and_audited_lock_are_both_required(self):
+        root = Path(__file__).resolve().parents[2]
+        evidence = root / "records/compute/2026-11-07-installer-bootstrap"
+        digest = hashlib.sha256((evidence / "SHA256SUMS").read_bytes()).hexdigest()
+        wheel = install.load_bootstrap(evidence, root / "requirements/dev.txt", manifest_sha256=digest)
+        self.assertEqual((wheel.name, wheel.version, wheel.entries), ("pip", "26.3", 513))
+        with self.assertRaisesRegex(ValueError, "binding"):
+            install.load_bootstrap(evidence, root / "requirements/dev.txt", manifest_sha256="0" * 64)
+        with tempfile.TemporaryDirectory() as temporary:
+            copy = Path(temporary).resolve() / "evidence"
+            shutil.copytree(evidence, copy)
+            (copy / "observation.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                install.load_bootstrap(copy, root / "requirements/dev.txt", manifest_sha256=digest)
+            bad_lock = Path(temporary).resolve() / "bad.txt"
+            bad_lock.write_text("pip==26.2\n")
+            with self.assertRaisesRegex(ValueError, "lock"):
+                install.load_bootstrap(evidence, bad_lock, manifest_sha256=digest)
+
+    def test_extraction_is_exclusive_private_and_reads_the_verified_descriptor(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source, wheel = self.bootstrap(root)
+            real_verify = wheels._verify
+            held = []
+
+            def verify(stream, selected, deadline):
+                held.append(stream)
+                real_verify(stream, selected, deadline)
+
+            with (
+                patch.object(wheels, "_verify", side_effect=verify),
+                patch.object(install.zipfile, "ZipFile", wraps=zipfile.ZipFile) as opened,
+            ):
+                result = self.extract(root, source, wheel)
+            self.assertTrue(any(call.args[0] is held[0] for call in opened.call_args_list))
+            self.assertEqual((result / "pip/__pip-runner__.py").read_bytes(), b"inert content")
+            self.assertEqual(stat.S_IMODE((result / "pip").stat().st_mode), 0o700)
+            self.assertEqual(stat.S_IMODE((result / "pip/__pip-runner__.py").stat().st_mode), 0o600)
+            with self.assertRaises(FileExistsError):
+                self.extract(root, source, wheel)
+
+    def test_extraction_refuses_identity_paths_budget_and_expiry_before_destination(self):
+        for fault in ("hash", "path", "symlink", "budget", "expired"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                names = ("../escape",) if fault == "path" else ("pip/inert.txt",)
+                mode = stat.S_IFLNK | 0o777 if fault == "symlink" else None
+                source, wheel = self.bootstrap(root, names, mode)
+                if fault == "hash":
+                    wheel = replace(wheel, sha256="0" * 64)
+                options: dict[str, Any] = {"budget": 1} if fault == "budget" else {}
+                if fault == "expired":
+                    options["deadline"] = time.monotonic() - 1
+                with self.assertRaises(ValueError):
+                    self.extract(root, source, wheel, **options)
+                self.assertFalse((root / "bootstrap").exists())
+
+    def test_implicit_directories_and_member_rounding_are_reserved_before_writes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source, wheel = self.bootstrap(root, tuple(f"pip/subdir{i}/tiny" for i in range(20)))
+            budget = wheels.allocated_bytes(root) + wheel.unpacked_bytes + 8192
+            with self.assertRaisesRegex(ValueError, "allocation budget"):
+                self.extract(root, source, wheel, budget=budget)
+            self.assertFalse((root / "bootstrap").exists())
+
+    def test_partial_extraction_is_retained_and_source_replacement_is_detected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source, wheel = self.bootstrap(root)
+            real_open = zipfile.ZipFile.open
+            count = 0
+
+            def interrupt(archive, member, *args, **kwargs):
+                nonlocal count
+                count += 1
+                if count == 2:
+                    raise OSError("synthetic interruption")
+                return real_open(archive, member, *args, **kwargs)
+
+            with patch.object(zipfile.ZipFile, "open", side_effect=interrupt, autospec=True):
+                with self.assertRaisesRegex(OSError, "synthetic"):
+                    self.extract(root, source, wheel)
+            self.assertEqual((root / "bootstrap/pip/__pip-runner__.py").read_bytes(), b"inert content")
+            with self.assertRaises(FileExistsError):
+                self.extract(root, source, wheel)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source, wheel = self.bootstrap(root)
+            real_verify = wheels._verify
+
+            def replaced(stream, selected, deadline):
+                real_verify(stream, selected, deadline)
+                source.rename(root / "held-original.whl")
+                source.write_bytes(b"replacement must never be extracted")
+
+            with patch.object(wheels, "_verify", side_effect=replaced):
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    self.extract(root, source, wheel)
+            self.assertEqual((root / "bootstrap/pip/__pip-runner__.py").read_bytes(), b"inert content")
+
+    def installed(self, root):
+        lock = Path(__file__).resolve().parents[2] / "requirements/inference.txt"
+        raw = lock.read_bytes()
+        site = root / "site-packages"
+        site.mkdir(mode=0o700)
+        paths = []
+        for name, (version, _) in wheels._lock(raw).items():
+            directory = site / f"{name.replace('-', '_')}-{version}.dist-info"
+            directory.mkdir()
+            metadata = directory / "METADATA"
+            metadata.write_text(
+                f"Metadata-Version: 2.4\nName: {name}\nVersion: {version}\nRequires-Dist: fixture>=1\n\n"
+            )
+            paths.append(metadata)
+        return site, lock, hashlib.sha256(raw).hexdigest(), paths
+
+    def inventory(self, site, lock, digest):
+        return install.installed_inventory(site, lock, lock_sha256=digest, deadline=time.monotonic() + 30)
+
+    def test_inventory_is_exact_and_pth_is_never_processed(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            site, lock, digest, paths = self.installed(Path(temporary).resolve())
+            (site / "inert.pth").write_text("import this_must_never_be_imported\n")
+            before = list(sys.path)
+            with patch.object(subprocess, "Popen", side_effect=AssertionError("must not start Python")):
+                values = self.inventory(site, lock, digest)
+            self.assertEqual(sys.path, before)
+            self.assertEqual(len(values), 198)
+            self.assertTrue(all(value.requires_dist == ("fixture>=1",) for value in values))
+            hashes = {hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+            self.assertEqual({value.metadata_sha256 for value in values}, hashes)
+            with self.assertRaisesRegex(ValueError, "binding"):
+                self.inventory(site, lock, "0" * 64)
+
+    def test_inventory_refuses_missing_extra_duplicate_and_ambiguous_metadata(self):
+        for fault in ("missing", "extra", "duplicate", "version", "name", "legacy", "oversize", "suffix"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as temporary:
+                site, lock, digest, paths = self.installed(Path(temporary).resolve())
+                first = paths[0]
+                if fault == "missing":
+                    shutil.rmtree(first.parent)
+                elif fault == "extra":
+                    extra = site / "unexpected-1.dist-info"
+                    extra.mkdir()
+                    (extra / "METADATA").write_text("Name: unexpected\nVersion: 1\n")
+                elif fault == "duplicate":
+                    duplicate = site / first.parent.name.replace("_", ".")
+                    self.assertNotEqual(duplicate, first.parent)
+                    shutil.copytree(first.parent, duplicate)
+                elif fault == "legacy":
+                    (site / "extra.egg-info").write_text("inert metadata")
+                elif fault == "suffix":
+                    extra = site / "unexpected-1.DIST-INFO"
+                    extra.mkdir()
+                    (extra / "METADATA").write_text("Name: unexpected\nVersion: 1\n")
+                elif fault == "oversize":
+                    first.write_bytes(b"x" * (install.METADATA_LIMIT + 1))
+                elif fault == "name":
+                    first.write_text(first.read_text() + "Name: duplicate\n")
+                    # Duplicate identity belongs in headers, before the body separator.
+                    first.write_text(first.read_text().replace("\n\nName:", "\nName:"))
+                else:
+                    first.write_text(first.read_text().replace("Version: ", "Version: wrong-"))
+                with self.assertRaises(ValueError):
+                    self.inventory(site, lock, digest)
+
+    def test_inventory_refuses_linked_metadata_and_distribution_directories(self):
+        for fault in ("metadata_symlink", "metadata_hardlink", "directory_symlink"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                site, lock, digest, paths = self.installed(root)
+                first = paths[0]
+                outside = root / "outside"
+                if fault == "directory_symlink":
+                    first.parent.rename(outside)
+                    first.parent.symlink_to(outside)
+                else:
+                    outside.write_bytes(first.read_bytes())
+                    first.unlink()
+                    if fault == "metadata_symlink":
+                        first.symlink_to(outside)
+                    else:
+                        os.link(outside, first)
+                with self.assertRaises((OSError, ValueError)):
+                    self.inventory(site, lock, digest)
+
+
+class InstallerRuntimeTests(unittest.TestCase):
+    def command(self, root, source, **kwargs):
+        return runtime.run_command(
+            [sys.executable, "-I", "-S", "-B", "-c", source],
+            env=kwargs.get("env", {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}),
+            cwd=root,
+            deadline=time.monotonic() + kwargs.get("seconds", 3),
+            max_output_bytes=kwargs.get("limit", 4096),
+        )
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "PACE/Linux waitid(WNOWAIT) required")
+    def test_process_output_is_combined_and_environment_is_explicit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            with patch.dict(os.environ, {"TEAM18_INHERITED_MARKER": "must-not-leak"}):
+                result = self.command(
+                    root,
+                    "import os; os.write(1,b'out'); os.write(2,b'err'); assert 'TEAM18_INHERITED_MARKER' not in os.environ",
+                )
+            self.assertEqual(result.status, "ok")
+            self.assertEqual(result.output, b"outerr")
+            self.assertEqual(result.returncode, 0)
+            self.assertTrue(result.group_cleanup_signalled)
+            self.assertTrue(result.direct_child_reaped)
+            with self.assertRaises(ChildProcessError):
+                os.waitpid(result.pid, os.WNOHANG)
+            failed = self.command(root, "raise SystemExit(7)")
+            self.assertEqual((failed.status, failed.returncode), ("nonzero", 7))
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "PACE/Linux waitid(WNOWAIT) required")
+    def test_process_timeout_and_output_limit_keep_partial_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            result = self.command(
+                root,
+                "import os,time; open('partial','w').write('retained'); os.write(1,b'ready'); time.sleep(30)",
+                seconds=0.3,
+            )
+            self.assertEqual(result.status, "timeout")
+            self.assertEqual(result.output, b"ready")
+            self.assertTrue(result.group_cleanup_signalled)
+            self.assertTrue(result.direct_child_reaped)
+            self.assertEqual((root / "partial").read_text(), "retained")
+            overflow = self.command(root, "import os; os.write(2,b'x'*100000)", limit=17)
+            self.assertEqual(overflow.status, "output_limit")
+            self.assertEqual(overflow.output, b"x" * 17)
+            self.assertTrue(overflow.group_cleanup_signalled)
+            self.assertTrue(overflow.direct_child_reaped)
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "PACE/Linux waitid(WNOWAIT) required")
+    def test_exited_leader_and_term_ignoring_descendant_cannot_hold_pipe_forever(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = "import os,signal,time; child=os.fork(); os._exit(0) if child else None; signal.signal(signal.SIGTERM,signal.SIG_IGN); os.write(1,b'child'); time.sleep(30)"
+            start = time.monotonic()
+            result = self.command(root, source, seconds=0.3)
+            self.assertLess(time.monotonic() - start, 3)
+            self.assertEqual((result.status, result.returncode), ("timeout", 0))
+            self.assertEqual(result.output, b"child")
+            self.assertTrue(result.group_cleanup_signalled)
+            self.assertTrue(result.direct_child_reaped)
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "PACE/Linux waitid(WNOWAIT) required")
+    def test_supervisor_cleans_on_io_error_and_reports_incomplete_reap(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            real_read = os.read
+            reads = 0
+
+            def fail_stream(fd, count):
+                nonlocal reads
+                reads += 1
+                # Popen uses os.read for its internal exec-error pipe first.
+                if reads > 1:
+                    raise OSError("inert secret diagnostic must not be returned")
+                return real_read(fd, count)
+
+            with patch.object(runtime.os, "read", side_effect=fail_stream):
+                result = self.command(root, "import os,time; os.write(1,b'x'); time.sleep(30)")
+            self.assertEqual(result.status, "error")
+            self.assertEqual(result.output, b"")
+            self.assertTrue(result.group_cleanup_signalled)
+            self.assertTrue(result.direct_child_reaped)
+            real_stop = runtime._stop
+
+            def incomplete(process):
+                self.assertEqual(real_stop(process), (True, True))
+                return True, False
+
+            with patch.object(runtime, "_stop", side_effect=incomplete):
+                result = self.command(root, "pass")
+            self.assertEqual(result.status, "cleanup_incomplete")
+            self.assertFalse(result.direct_child_reaped)
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "PACE/Linux waitid(WNOWAIT) required")
+    def test_output_eof_waits_for_real_exit_without_reaping_early(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            result = self.command(
+                root, "import os,time; os.close(1); os.close(2); time.sleep(0.1); raise SystemExit(7)"
+            )
+            self.assertEqual((result.status, result.returncode), ("nonzero", 7))
+            result = self.command(
+                root, "import os,time; os.close(1); os.close(2); time.sleep(30)", seconds=0.1
+            )
+            self.assertEqual(result.status, "timeout")
+            for _ in range(8):
+                result = self.command(root, "pass")
+                self.assertEqual((result.status, result.returncode), ("ok", 0))
+
+    def test_cleanup_reaps_with_finite_grace_even_when_group_signal_fails(self):
+        process = unittest.mock.Mock()
+        process.pid = 123456
+        process.wait.side_effect = subprocess.TimeoutExpired("inert", 2)
+        with patch.object(runtime.os, "killpg", side_effect=PermissionError("inert")):
+            self.assertEqual(runtime._stop(process), (False, False))
+        process.wait.assert_called_once_with(timeout=runtime.KILL_GRACE_SECONDS)
+
+    def test_supervisor_rejects_unsafe_inputs_before_starting(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            with patch.object(runtime.subprocess, "Popen", side_effect=AssertionError("no start")):
+                for kwargs in (
+                    {"env": {"PYTHONPATH": str(root)}},
+                    {"env": {"UNAPPROVED_ENVIRONMENT_KEY": "inert"}},
+                    {"seconds": -1},
+                    {"seconds": float("nan")},
+                    {"limit": 0},
+                ):
+                    with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                        self.command(root, "pass", **kwargs)
+
+    def tree(self, root):
+        (root / "venvs/inference/lib").mkdir(parents=True)
+        (root / "venvs/inference/lib/data").write_bytes(b"a")
+        (root / "venvs/inference/lib64").symlink_to("lib")
+
+    def usage(self, root, **kwargs):
+        return runtime.course_allocation(
+            root,
+            deadline=kwargs.get("deadline", time.monotonic() + 5),
+            max_allocated_bytes=kwargs.get("budget", 20_000_000_000),
+            max_entries=kwargs.get("entries", 100),
+        )
+
+    def test_course_counts_expected_link_itself_and_never_follows_it(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            self.tree(root)
+            snapshot = self.usage(root)
+            self.assertEqual(snapshot.entries, 6)
+            self.assertTrue(snapshot.expected_venv_link)
+            block = snapshot.allocation_unit
+            expected = sum(
+                wheels._entry_bytes(p.lstat(), block)
+                for p in (
+                    root,
+                    root / "venvs",
+                    root / "venvs/inference",
+                    root / "venvs/inference/lib",
+                    root / "venvs/inference/lib/data",
+                    root / "venvs/inference/lib64",
+                )
+            )
+            self.assertEqual(snapshot.bytes, expected)
+            with self.assertRaisesRegex(ValueError, "limit"):
+                self.usage(root, budget=snapshot.bytes - 1)
+            with self.assertRaisesRegex(ValueError, "limit"):
+                self.usage(root, entries=5)
+            with self.assertRaisesRegex(ValueError, "expired"):
+                self.usage(root, deadline=time.monotonic() - 1)
+
+    def test_course_refuses_other_links_special_files_hardlinks_and_writable_content(self):
+        for fault in (
+            "extra_link",
+            "wrong_target",
+            "missing_lib",
+            "lib_is_link",
+            "hardlink",
+            "fifo",
+            "writable",
+            "unsafe_root",
+        ):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                self.tree(root)
+                if fault == "extra_link":
+                    (root / "other").symlink_to("venvs/inference/lib")
+                elif fault == "wrong_target":
+                    (root / "venvs/inference/lib64").unlink()
+                    (root / "venvs/inference/lib64").symlink_to("../inference/lib")
+                elif fault in ("missing_lib", "lib_is_link"):
+                    shutil.rmtree(root / "venvs/inference/lib")
+                    if fault == "lib_is_link":
+                        (root / "venvs/inference/lib").symlink_to("../../")
+                elif fault == "hardlink":
+                    os.link(root / "venvs/inference/lib/data", root / "copy")
+                elif fault == "fifo":
+                    os.mkfifo(root / "fifo")
+                elif fault == "writable":
+                    (root / "venvs/inference/lib/data").chmod(0o666)
+                else:
+                    root.chmod(0o777)
+                with self.assertRaises((ValueError, OSError)):
+                    self.usage(root)
+
+
+class InstallerControllerTests(unittest.TestCase):
+    def quota(self):
+        path = (
+            Path(__file__).resolve().parents[2]
+            / "records/compute/2026-11-07-compatibility-transcript/metadata.json"
+        )
+        return json.loads(path.read_text())["commands"]["quota"]["stdout"]
+
+    def job(self):
+        return "JobId=123 UserId=fbrunner3(3030262) JobState=RUNNING Partition=coc-cpu Account=coc QOS=coc-ice NumNodes=1 NumCPUs=2 Requeue=0 Restarts=0 NodeList=ice-node TimeLimit=00:30:00 RunTime=00:01:00 MinMemoryNode=8G AllocTRES=cpu=2,mem=8G,node=1,billing=2"
+
+    def test_reviewed_rounding_bound_charges_existing_entries_without_hiding_blocks(self):
+        snapshot = runtime.AllocationSnapshot(1_000_000, 10, 4096, False)
+        self.assertEqual(provision._charged(snapshot, 65536), 1_000_000 + 10 * (65536 - 4096))
+        self.assertEqual(provision._charged(snapshot, 4096), 1_000_000)
+        with self.assertRaises(ValueError):
+            provision._charged(snapshot, 2048)
+
+    def test_private_umask_is_inherited_and_restored_on_failure(self):
+        old = os.umask(0)
+        try:
+
+            def fail(*args, **kwargs):
+                observed = os.umask(0o077)
+                self.assertEqual(observed, 0o077)
+                raise ValueError("inert refusal")
+
+            with (
+                patch.object(provision, "_run_prepared", side_effect=fail),
+                self.assertRaisesRegex(ValueError, "inert"),
+            ):
+                provision.run_prepared(
+                    provision.ReviewedInputs({}, 4096), reviewed_sha256="0" * 64, job_id="123"
+                )
+            restored = os.umask(0o077)
+            self.assertEqual(restored, 0)
+        finally:
+            os.umask(old)
+
+    def test_quota_uses_conservative_units_and_refuses_changed_schema(self):
+        quota = self.quota()
+        free, entries = provision.quota_headroom(quota)
+        self.assertGreater(free, 20_000_000_000)
+        self.assertLess(free, 68_000_000_000)
+        self.assertEqual(entries, 873917)
+        for bad in (
+            quota.replace("(GB)", "(GiB)"),
+            quota.replace("3030262", "1"),
+            quota + "\nScratch:unexpected\n",
+            quota + "\x1b[2J",
+            quota.replace("232.0", "nan"),
+        ):
+            with self.subTest(bad=bad[-50:]), self.assertRaises(ValueError):
+                provision.quota_headroom(bad)
+
+    def test_actual_job_requires_cpu_identity_restart_and_resource_matches(self):
+        self.assertEqual(provision.job_admission(self.job(), "123", "ice-node.example"), 1740)
+        for old, new in [
+            ("RUNNING", "PENDING"),
+            ("Restarts=0", "Restarts=1"),
+            ("Requeue=0", "Requeue=1"),
+            ("NumCPUs=2", "NumCPUs=4"),
+            ("NodeList=ice-node", "NodeList=login-node"),
+            ("8G", "16G"),
+            ("coc-cpu", "coc-gpu"),
+            ("cpu=2,mem=8G,node=1,billing=2", "cpu=2,mem=8G,node=1,gres/gpu=1"),
+        ]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                provision.job_admission(self.job().replace(old, new), "123", "ice-node")
+        with self.assertRaises(ValueError):
+            provision.job_admission(self.job() + " JobId=123", "123", "ice-node")
+
+    def prepared(self, root):
+        source = Path(__file__).resolve().parents[2]
+        checkout = root / "checkouts/pilot"
+        log_directory = root / "logs"
+        log_directory.mkdir(mode=0o700)
+        (log_directory / "cpu-123.log").write_bytes(b"")
+        files = {}
+        for name in provision.FILES:
+            target = checkout / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            raw = (source / name).read_bytes()
+            target.write_bytes(raw)
+            files[name] = hashlib.sha256(raw).hexdigest()
+        return checkout, provision.ReviewedInputs(files, 4096)
+
+    def admission(self):
+        return provision.Admission(
+            "123", "ice-node", 1740, 50_000_000_000, 800_000, 4096, time.monotonic(), self.job(), self.quota()
+        )
+
+    def test_changed_export_and_extra_content_refused_before_attempt(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            checkout, inputs = self.prepared(root)
+            with patch.object(provision, "COURSE", root), patch.object(provision, "CHECKOUT", checkout):
+                provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id="123")
+                (checkout / "extra.py").write_text("inert")
+                with self.assertRaisesRegex(ValueError, "Unexplained"):
+                    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id="123")
+                (checkout / "extra.py").unlink()
+                (checkout / "requirements/inference.txt").write_text("changed")
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id="123")
+            self.assertFalse(list(root.glob("attempt-*")))
+
+    def test_prepared_root_retains_only_bounded_owned_job_log(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            checkout, inputs = self.prepared(root)
+            with patch.object(provision, "COURSE", root), patch.object(provision, "CHECKOUT", checkout):
+                provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id="123")
+                extra = root / "logs/other.log"
+                extra.write_bytes(b"inert")
+                with self.assertRaisesRegex(ValueError, "unexpected entries"):
+                    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id="123")
+                extra.unlink()
+                log = root / "logs/cpu-123.log"
+                log.chmod(0o666)
+                with self.assertRaisesRegex(ValueError, "Unsafe course|Launch log"):
+                    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id="123")
+
+    def test_controller_runs_pip_once_and_never_starts_target_after_install(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            checkout, inputs = self.prepared(root)
+            commands = []
+
+            def command(argv, deadline, **kwargs):
+                commands.append(argv)
+                if "venv" in argv:
+                    (root / "venvs/inference/lib/python3.11/site-packages").mkdir(parents=True)
+                return runtime.CommandResult("ok", 0, b"{}", True, True, None)
+
+            with (
+                patch.object(provision, "COURSE", root),
+                patch.object(provision, "CHECKOUT", checkout),
+                patch.object(provision, "_target"),
+                patch.object(provision, "fresh_admission", return_value=self.admission()),
+                patch.object(provision, "_command", side_effect=command),
+                patch.object(provision, "_venv_admission"),
+                patch.object(provision.metadata, "KNOWN_PYTHON", Path(sys.executable)),
+            ):
+                attempt = provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
+                with self.assertRaisesRegex(ValueError, "preparation"):
+                    provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
+            pip = [i for i, c in enumerate(commands) if "install" in c]
+            self.assertEqual(len(pip), 1)
+            self.assertIn("--require-hashes", commands[pip[0]])
+            self.assertIn("--no-deps", commands[pip[0]])
+            self.assertEqual(
+                [c[-2] for c in commands if "-c" in c], ["stage", "extract", "layout", "inventory"]
+            )
+            self.assertEqual(commands[-1][0], str(Path(sys.executable)))
+            self.assertNotIn(str(root / "venvs/inference/bin/python"), [c[0] for c in commands[pip[0] + 1 :]])
+            self.assertFalse(json.loads((attempt / "outcome.json").read_text())["runtime_verified"])
+
+    def test_failed_phase_preserves_attempt_and_prevents_pip_or_retry(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            checkout, inputs = self.prepared(root)
+
+            def fail(argv, deadline, **kwargs):
+                (root / "staging/wheels/partial").write_bytes(b"inert partial")
+                raise ValueError("inert stage failure")
+
+            with (
+                patch.object(provision, "COURSE", root),
+                patch.object(provision, "CHECKOUT", checkout),
+                patch.object(provision, "_target"),
+                patch.object(provision, "fresh_admission", return_value=self.admission()),
+                patch.object(provision, "_command", side_effect=fail) as command,
+            ):
+                with self.assertRaisesRegex(ValueError, "inert stage"):
+                    provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
+                self.assertEqual(command.call_count, 1)
+                with self.assertRaises(ValueError):
+                    provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
+            attempts = list(root.glob("attempt-*"))
+            self.assertEqual(len(attempts), 1)
+            self.assertTrue((attempts[0] / "failure.json").exists())
+            self.assertEqual((root / "staging/wheels/partial").read_bytes(), b"inert partial")
+
+    def test_failed_command_receipt_keeps_bounded_output_before_refusal(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            receipt = Path(temporary) / "command.json"
+            result = runtime.CommandResult("timeout", -9, b"partial", True, True, 123)
+            with (
+                patch.object(provision.runtime, "run_command", return_value=result),
+                self.assertRaisesRegex(ValueError, "cleanly"),
+            ):
+                provision._command(["/inert"], time.monotonic() + 1, receipt=receipt)
+            self.assertEqual(json.loads(receipt.read_text())["output"], "partial")
+            self.assertEqual(stat.S_IMODE(receipt.stat().st_mode), 0o444)
+
+
+class PreparedExportTests(unittest.TestCase):
+    def test_git_refuses_missing_objects_with_transports_blocked_and_no_inherited_policy(self):
+        calls = []
+
+        def unavailable(argv, **kwargs):
+            calls.append((argv, kwargs))
+            return subprocess.CompletedProcess(argv, 1, stdout=b"")
+
+        with (
+            patch.dict(os.environ, {"GIT_ALLOW_PROTOCOL": "https:file", "INERT_EXPORT_ENV": "inherited"}),
+            patch.object(export.subprocess, "run", side_effect=unavailable),
+            self.assertRaisesRegex(ValueError, "provenance unavailable"),
+        ):
+            export._git(Path("/inert"), ["ls-tree", "HEAD"], time.monotonic() + 5)
+        self.assertEqual(len(calls), 1)
+        environment = calls[0][1]["env"]
+        self.assertEqual(environment["GIT_ALLOW_PROTOCOL"], "")
+        self.assertNotIn("INERT_EXPORT_ENV", environment)
+        self.assertEqual(calls[0][1]["stdin"], subprocess.DEVNULL)
+        self.assertLessEqual(calls[0][1]["timeout"], 5)
+
+    def arguments(self, root):
+        evidence = root / "allocation-input.json"
+        evidence.write_bytes(b'{"fixture":"inert filesystem-policy evidence"}\n')
+        return {
+            "allocation_unit_upper_bound": 65536,
+            "allocation_evidence": evidence,
+            "allocation_evidence_sha256": hashlib.sha256(evidence.read_bytes()).hexdigest(),
+            "allocation_justification": "Inert test fixture; not an observed filesystem bound.",
+        }
+
+    def source(self, root):
+        source = root / "source"
+        original = Path(__file__).resolve().parents[2]
+        for name in provision.FILES:
+            target = source / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((original / name).read_bytes())
+        environment = {
+            "PATH": os.defpath,
+            "HOME": "/nonexistent",
+            "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_AUTHOR_NAME": "Inert Fixture",
+            "GIT_AUTHOR_EMAIL": "fixture@example.invalid",
+            "GIT_COMMITTER_NAME": "Inert Fixture",
+            "GIT_COMMITTER_EMAIL": "fixture@example.invalid",
+        }
+        for args in (["init", "--quiet"], ["add", "."], ["commit", "--quiet", "-m", "inert fixture"]):
+            subprocess.run(
+                ["/usr/bin/git", "-C", str(source), *args],
+                env=environment,
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=5,
+            )
+        return source
+
+    def test_exact_committed_export_has_deterministic_external_binding(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = self.source(root)
+            (source / "unrelated.env").write_text("INERT_ENV=excluded")
+            arguments = self.arguments(root)
+            old = os.umask(0)
+            try:
+                first = export.export_prepared(source, root / "first", **arguments)
+                second = export.export_prepared(source, root / "second", **arguments)
+            finally:
+                os.umask(old)
+            self.assertEqual(first.manifest_sha256, second.manifest_sha256)
+            self.assertEqual(
+                export.load_binding(first.bundle, manifest_sha256=first.manifest_sha256), first.inputs
+            )
+            course = first.bundle / "course"
+            checkout = course / "checkouts/pilot"
+            actual = {p.relative_to(checkout).as_posix() for p in checkout.rglob("*") if p.is_file()}
+            self.assertEqual(actual, provision.FILES)
+            with patch.object(provision, "COURSE", course), patch.object(provision, "CHECKOUT", checkout):
+                provision._verify_inputs(first.inputs, first.inputs.digest(), prepared_only=True)
+            for path in first.bundle.rglob("*"):
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o700 if path.is_dir() else 0o444)
+            manifest = json.loads((first.bundle / "manifest.json").read_bytes())
+            self.assertEqual(
+                manifest["total_input_bytes"], sum((source / name).stat().st_size for name in provision.FILES)
+            )
+            self.assertEqual(
+                manifest["allocation_basis"]["evidence_sha256"], arguments["allocation_evidence_sha256"]
+            )
+
+    def test_source_changes_and_links_are_refused_before_creation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = self.source(root)
+            arguments = self.arguments(root)
+            file = source / "requirements/dev.txt"
+            original = file.read_bytes()
+            for kind in ("changed", "symlink", "hardlink", "oversize"):
+                file.unlink()
+                if kind == "symlink":
+                    target = root / "linked"
+                    target.write_bytes(original)
+                    file.symlink_to(target)
+                elif kind == "hardlink":
+                    target = root / "hardlinked"
+                    target.write_bytes(original)
+                    os.link(target, file)
+                else:
+                    file.write_bytes(b"changed" if kind == "changed" else b"x" * (wheels.MAX_RECORD + 1))
+                destination = root / kind
+                with self.subTest(kind=kind), self.assertRaises((ValueError, OSError)):
+                    export.export_prepared(source, destination, **arguments)
+                self.assertFalse(destination.exists())
+
+    def test_invalid_evidence_budget_and_existing_destination_are_not_reused(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = self.source(root)
+            arguments = self.arguments(root)
+            for changes in (
+                {"allocation_evidence_sha256": "0" * 64},
+                {"allocation_unit_upper_bound": 12345},
+                {"allocation_justification": ""},
+            ):
+                with self.subTest(changes=changes), self.assertRaises(ValueError):
+                    export.export_prepared(source, root / "absent", **(arguments | changes))
+                self.assertFalse((root / "absent").exists())
+            with patch.object(export, "MAX_SOURCE_BYTES", 1), self.assertRaises(ValueError):
+                export.export_prepared(source, root / "absent", **arguments)
+            existing = root / "existing"
+            existing.mkdir()
+            (existing / "keep").write_text("owned content")
+            with self.assertRaises(FileExistsError):
+                export.export_prepared(source, existing, **arguments)
+            self.assertEqual([p.name for p in existing.iterdir()], ["keep"])
+            self.assertEqual((existing / "keep").read_text(), "owned content")
+
+    def test_partial_write_retains_failure_without_completion_or_retry(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = self.source(root)
+            arguments = self.arguments(root)
+            destination = root / "partial"
+            original_write = export._write
+            copied: list[str] = []
+
+            def fail(root_fd, name, raw):
+                if len(copied) == 2 and name != "failure.json":
+                    raise OSError("inert failure")
+                original_write(root_fd, name, raw)
+                copied.append(name)
+
+            with patch.object(export, "_write", side_effect=fail), self.assertRaises(OSError):
+                export.export_prepared(source, destination, **arguments)
+            self.assertEqual(sum(path.is_file() for path in (destination / "course").rglob("*")), 2)
+            self.assertTrue((destination / "failure.json").exists())
+            self.assertFalse((destination / "manifest.json").exists())
+            with self.assertRaises(FileExistsError):
+                export.export_prepared(source, destination, **arguments)
+            with self.assertRaises(ValueError):
+                export.load_binding(destination, manifest_sha256="0" * 64)
+
+
+class CPULaunchTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name).resolve()
+        fixture = PreparedExportTests()
+        self.source = fixture.source(self.root)
+        evidence = self.root / "allocation-basis.json"
+        evidence.write_bytes(
+            launch.canonical(
+                {
+                    "version": 1,
+                    "filesystem": "/fixture/scratch",
+                    "observed_at": "2026-11-07T10:00:00+00:00",
+                    "allocation_unit_upper_bound": 4096,
+                    "source": "inert fixture; not a real filesystem-policy observation",
+                }
+            )
+        )
+        self.export_arguments: dict[str, Any] = {
+            "allocation_unit_upper_bound": 4096,
+            "allocation_evidence": evidence,
+            "allocation_evidence_sha256": hashlib.sha256(evidence.read_bytes()).hexdigest(),
+            "allocation_justification": "Inert fixture only; not allocation-policy evidence.",
+        }
+        self.bundle = export.export_prepared(self.source, self.root / "bundle", **self.export_arguments)
+        self.intent = launch.make_intent(
+            self.bundle.bundle,
+            manifest_sha256=self.bundle.manifest_sha256,
+            session="23fad868-9971-4741-bb1c-68301ddf876d",
+            epoch=4,
+            attempt_id="12345678-1234-4234-8234-123456789abc",
+            reviewed_plan_sha256="a" * 64,
+        )
+
+    @staticmethod
+    def candidate(intent, job_id="123"):
+        return {
+            "id": job_id,
+            "name": intent["job_name"],
+            "principal": "fbrunner3",
+            "cluster": "ice-slurm",
+        }
+
+    def fresh_admission(self, intent=None):
+        bound = intent or self.intent
+        return {
+            "version": 1,
+            "observed_at": datetime.now(UTC).isoformat(),
+            "course_root": bound["course_root"],
+            "course_root_absent": True,
+            "parent_uid": provision.UID,
+            "quota_free_bytes": provision.CEILING,
+            "quota_free_entries": 200_000,
+            "quota_evidence_sha256": "b" * 64,
+            "filesystem": "/fixture/scratch",
+            "allocation_unit_upper_bound": bound["allocation_unit_upper_bound"],
+            "allocation_evidence_sha256": bound["allocation_evidence_sha256"],
+            "reviewed_plan_sha256": bound["reviewed_plan_sha256"],
+            "partition": launch.JOB_PROFILE["partition"],
+            "account": launch.JOB_PROFILE["account"],
+            "qos": launch.JOB_PROFILE["qos"],
+            "cpus": launch.JOB_PROFILE["cpus"],
+            "memory_mb": launch.JOB_PROFILE["memory_mb"],
+            "seconds": launch.JOB_PROFILE["seconds"],
+            "gpu_count": 0,
+            "requeue": False,
+            "authority_task": "T030",
+            "authority_actor": "clinder2",
+            "authority_session": bound["session"],
+            "authority_epoch": bound["epoch"],
+            "authority_expires_at": int(datetime.now(UTC).timestamp()) + 3600,
+            "authority_ledger_sha256": "c" * 64,
+        }
+
+    def transfer(self, parent):
+        destination = parent / "python-test-anchoring"
+        intent = launch.make_intent(
+            self.bundle.bundle,
+            manifest_sha256=self.bundle.manifest_sha256,
+            session="23fad868-9971-4741-bb1c-68301ddf876d",
+            epoch=4,
+            attempt_id="12345678-1234-4234-8234-123456789abc",
+            reviewed_plan_sha256="a" * 64,
+            course_root=destination,
+        )
+        admission = self.fresh_admission(intent)
+        admission["parent_uid"] = os.getuid()
+        return intent, admission
+
+    def trampoline_fixture(self):
+        course = self.root / "trampoline-course"
+        checkout = course / "checkouts/pilot"
+        (checkout / "scripts/slurm").mkdir(parents=True, mode=0o700)
+        (course / "logs").mkdir(mode=0o700)
+        with patch.object(provision, "COURSE", course):
+            intent = launch.make_intent(
+                self.bundle.bundle,
+                manifest_sha256=self.bundle.manifest_sha256,
+                session="23fad868-9971-4741-bb1c-68301ddf876d",
+                epoch=4,
+                attempt_id="12345678-1234-4234-8234-123456789abc",
+                reviewed_plan_sha256="a" * 64,
+                course_root=course,
+            )
+        payload = base64.urlsafe_b64encode(launch.canonical(intent)).decode("ascii")
+        environment = {
+            "SLURM_JOB_ID": "123",
+            "SLURM_JOB_NAME": intent["job_name"],
+            "SLURM_CLUSTER_NAME": "ice-slurm",
+        }
+        path = checkout / "scripts/slurm/pace_trampoline.py"
+        return course, checkout, intent, payload, environment, path
+
+    @staticmethod
+    def log_frames(path):
+        raw = path.read_bytes()
+        if not raw.startswith(trampoline.LOG_MAGIC):
+            raise AssertionError("missing log magic")
+        offset = len(trampoline.LOG_MAGIC)
+        rows = []
+        while offset < len(raw):
+            header_size = struct.unpack_from(">I", raw, offset)[0]
+            offset += 4
+            header = json.loads(raw[offset : offset + header_size])
+            offset += header_size
+            output_size = struct.unpack_from(">Q", raw, offset)[0]
+            offset += 8
+            output = raw[offset : offset + output_size]
+            offset += output_size
+            rows.append((header, output))
+        return rows
+
+    def test_trampoline_retains_early_import_failure_without_echoing_exception(self):
+        course, checkout, intent, payload, environment, path = self.trampoline_fixture()
+
+        def fail_import(module_name):
+            self.assertEqual(module_name, "scripts.slurm.pace_runtime")
+            raise ImportError("fixture-secret-not-retained")
+
+        with patch.object(trampoline, "__file__", str(path)):
+            code = trampoline.run_trampoline(payload, environment=environment, runtime_loader=fail_import)
+        self.assertEqual(code, 1)
+        rows = self.log_frames(course / "logs/cpu-123.log")
+        self.assertEqual([row[0]["event"] for row in rows], ["started", "failed_before_completion"])
+        self.assertEqual(rows[-1][0]["error_type"], "ImportError")
+        self.assertNotIn(b"fixture-secret-not-retained", (course / "logs/cpu-123.log").read_bytes())
+        self.assertEqual(stat.S_IMODE((course / "logs/cpu-123.log").stat().st_mode), 0o600)
+
+    def test_trampoline_supervises_child_and_bounds_metadata_inclusive_log(self):
+        course, checkout, intent, payload, environment, path = self.trampoline_fixture()
+        ordinary = course / "ordinary-3MiB.bin"
+        ordinary.write_bytes(b"x" * (3 * 1024 * 1024))
+        observations = []
+
+        class FakeRuntime:
+            def run_command(self, argv, **kwargs):
+                observations.append((argv, kwargs))
+                return runtime.CommandResult("ok", 0, b"child-output", True, True, 456)
+
+        with patch.object(trampoline, "__file__", str(path)):
+            code = trampoline.run_trampoline(
+                payload, environment=environment, runtime_loader=lambda _: FakeRuntime()
+            )
+        self.assertEqual(code, 0)
+        argv, kwargs = observations[0]
+        self.assertIn("scripts.slurm.pace_launch import run_job", argv[5])
+        self.assertLess(kwargs["max_output_bytes"], trampoline.MAX_LOG_BYTES)
+        self.assertEqual(
+            {key: kwargs["env"][key] for key in environment},
+            environment,
+        )
+        rows = self.log_frames(course / "logs/cpu-123.log")
+        self.assertEqual(rows[-1][0]["status"], "ok")
+        self.assertEqual(rows[-1][1], b"child-output")
+        self.assertLessEqual((course / "logs/cpu-123.log").stat().st_size, trampoline.MAX_LOG_BYTES)
+        self.assertEqual(ordinary.stat().st_size, 3 * 1024 * 1024)
+
+    def test_trampoline_rejects_excessive_child_output_within_metadata_inclusive_cap(self):
+        course = self.root / "output-limit-course"
+        checkout = course / "checkouts/pilot"
+        (checkout / "scripts/slurm").mkdir(parents=True, mode=0o700)
+        (course / "logs").mkdir(mode=0o700)
+        with patch.object(provision, "COURSE", course):
+            intent = launch.make_intent(
+                self.bundle.bundle,
+                manifest_sha256=self.bundle.manifest_sha256,
+                session="23fad868-9971-4741-bb1c-68301ddf876d",
+                epoch=4,
+                attempt_id="87654321-4321-4321-8321-cba987654321",
+                reviewed_plan_sha256="a" * 64,
+                course_root=course,
+            )
+        payload = base64.urlsafe_b64encode(launch.canonical(intent)).decode("ascii")
+        environment = {
+            "SLURM_JOB_ID": "124",
+            "SLURM_JOB_NAME": intent["job_name"],
+            "SLURM_CLUSTER_NAME": "ice-slurm",
+        }
+
+        class NoisyRuntime:
+            def run_command(self, argv, **kwargs):
+                return runtime.CommandResult(
+                    "output_limit", None, b"x" * kwargs["max_output_bytes"], True, True, 456
+                )
+
+        path = checkout / "scripts/slurm/pace_trampoline.py"
+        with patch.object(trampoline, "__file__", str(path)):
+            result = trampoline.run_trampoline(
+                payload, environment=environment, runtime_loader=lambda _: NoisyRuntime()
+            )
+        log = course / "logs/cpu-124.log"
+        self.assertEqual(result, 1)
+        self.assertLessEqual(log.stat().st_size, trampoline.MAX_LOG_BYTES)
+        rows = self.log_frames(log)
+        self.assertEqual(rows[-1][0]["status"], "output_limit")
+
+    def test_exact_export_transport_round_trip_creates_only_exclusive_course_tree(self):
+        parent = self.root / "remote-parent"
+        parent.mkdir(mode=0o700)
+        intent, admission = self.transfer(parent)
+        with (
+            patch.object(provision, "COURSE", Path(intent["course_root"])),
+            patch.object(provision, "UID", os.getuid()),
+        ):
+            payload = launch.pack_transport(
+                self.bundle.bundle, manifest_sha256=self.bundle.manifest_sha256, intent=intent
+            )
+            destination, header = launch.receive_transport(
+                payload,
+                parent,
+                intent=intent,
+                expected_manifest_sha256=self.bundle.manifest_sha256,
+                expected_plan_sha256="a" * 64,
+                fresh_admission=admission,
+            )
+        self.assertEqual(header["inputs_sha256"], self.bundle.inputs.digest())
+        self.assertEqual(set(p.name for p in destination.iterdir()), {"checkouts", "logs"})
+        checkout = destination / "checkouts/pilot"
+        self.assertEqual(
+            {path.name for path in checkout.rglob("*") if path.is_file()},
+            {Path(name).name for name in provision.FILES},
+        )
+        with patch.object(provision, "COURSE", destination), patch.object(provision, "CHECKOUT", checkout):
+            (destination / "logs/cpu-123.log").write_bytes(b"")
+            provision._verify_inputs(
+                self.bundle.inputs, self.bundle.inputs.digest(), prepared_only=True, job_id="123"
+            )
+        imported = subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                "-S",
+                "-B",
+                "-c",
+                "import sys; sys.path.insert(0, sys.argv[1]); from scripts.slurm.pace_launch import run_job; from scripts.slurm.pace_trampoline import run_trampoline",
+                str(checkout),
+            ],
+            env={"PATH": os.defpath, "HOME": "/nonexistent"},
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            timeout=10,
+            check=False,
+        )
+        self.assertEqual(imported.returncode, 0, imported.stderr.decode("utf-8", errors="replace"))
+        self.assertEqual(stat.S_IMODE(destination.stat().st_mode), 0o700)
+
+    def test_transport_refuses_changed_truncated_extra_and_existing_roots(self):
+        parent = self.root / "transport-parent"
+        parent.mkdir(mode=0o700)
+        intent, admission = self.transfer(parent)
+        with (
+            patch.object(provision, "COURSE", Path(intent["course_root"])),
+            patch.object(provision, "UID", os.getuid()),
+        ):
+            payload = launch.pack_transport(
+                self.bundle.bundle, manifest_sha256=self.bundle.manifest_sha256, intent=intent
+            )
+        changed = bytearray(payload)
+        changed[-1] ^= 1
+        for bad in (
+            payload[:-1],
+            payload + b"extra",
+            bytes(changed),
+            payload[: len(launch.TRANSPORT_MAGIC)] + b"\x00\x00\x00\x01{}",
+        ):
+            with self.subTest(length=len(bad)), self.assertRaises(ValueError):
+                with (
+                    patch.object(provision, "COURSE", Path(intent["course_root"])),
+                    patch.object(provision, "UID", os.getuid()),
+                ):
+                    launch.receive_transport(
+                        bad,
+                        parent,
+                        intent=intent,
+                        expected_manifest_sha256=self.bundle.manifest_sha256,
+                        expected_plan_sha256="a" * 64,
+                        fresh_admission=admission,
+                    )
+            self.assertFalse((parent / "python-test-anchoring").exists())
+        with (
+            patch.object(provision, "COURSE", Path(intent["course_root"])),
+            patch.object(provision, "UID", os.getuid()),
+            self.assertRaisesRegex(ValueError, "reviewed digest"),
+        ):
+            launch.receive_transport(
+                payload,
+                parent,
+                intent=intent,
+                expected_manifest_sha256="0" * 64,
+                expected_plan_sha256="a" * 64,
+                fresh_admission=admission,
+            )
+        self.assertFalse((parent / "python-test-anchoring").exists())
+        existing_parent = self.root / "existing-parent"
+        existing_parent.mkdir(mode=0o700)
+        intent, admission = self.transfer(existing_parent)
+        existing = existing_parent / "python-test-anchoring"
+        existing.mkdir(mode=0o700)
+        marker = existing / "keep"
+        marker.write_text("owned")
+        with (
+            patch.object(provision, "COURSE", Path(intent["course_root"])),
+            patch.object(provision, "UID", os.getuid()),
+            self.assertRaisesRegex(ValueError, "already exists"),
+        ):
+            launch.receive_transport(
+                payload,
+                existing_parent,
+                intent=intent,
+                expected_manifest_sha256=self.bundle.manifest_sha256,
+                expected_plan_sha256="a" * 64,
+                fresh_admission=admission,
+            )
+        self.assertEqual(marker.read_text(), "owned")
+
+    def test_receiver_refuses_expired_authority_before_creating_root(self):
+        parent = self.root / "expired-parent"
+        parent.mkdir(mode=0o700)
+        intent, admission = self.transfer(parent)
+        admission["authority_expires_at"] = int(datetime.now(UTC).timestamp()) - 1
+        with (
+            patch.object(provision, "COURSE", Path(intent["course_root"])),
+            patch.object(provision, "UID", os.getuid()),
+        ):
+            payload = launch.pack_transport(
+                self.bundle.bundle, manifest_sha256=self.bundle.manifest_sha256, intent=intent
+            )
+            with self.assertRaisesRegex(ValueError, "authority"):
+                launch.receive_transport(
+                    payload,
+                    parent,
+                    intent=intent,
+                    expected_manifest_sha256=self.bundle.manifest_sha256,
+                    expected_plan_sha256="a" * 64,
+                    fresh_admission=admission,
+                )
+        self.assertFalse((parent / "python-test-anchoring").exists())
+
+    def test_missing_or_changed_allocation_basis_refuses_intent(self):
+        evidence = self.root / "missing-basis.json"
+        evidence.write_bytes(b'{"fixture":"missing required filesystem basis"}\n')
+        arguments = self.export_arguments | {
+            "allocation_evidence": evidence,
+            "allocation_evidence_sha256": hashlib.sha256(evidence.read_bytes()).hexdigest(),
+        }
+        malformed = export.export_prepared(self.source, self.root / "missing-basis-bundle", **arguments)
+        with self.assertRaisesRegex(ValueError, "Allocation basis"):
+            launch.make_intent(
+                malformed.bundle,
+                manifest_sha256=malformed.manifest_sha256,
+                session="23fad868-9971-4741-bb1c-68301ddf876d",
+                epoch=4,
+                attempt_id="12345678-1234-4234-8234-123456789abc",
+                reviewed_plan_sha256="a" * 64,
+            )
+
+    def test_cpu_script_binds_fixed_held_profile_and_exact_intent(self):
+        launcher_source = (self.source / "scripts/slurm/pace_launch.py").read_text()
+        self.assertIn("scripts/slurm/pace_launch.py", self.bundle.inputs.files)
+        self.assertNotIn("from src.test_anchoring", launcher_source)
+        script = launch.render_cpu_batch(self.intent)
+        for line in (
+            "#SBATCH --partition=coc-cpu",
+            "#SBATCH --cpus-per-task=2",
+            "#SBATCH --mem=8192M",
+            "#SBATCH --time=00:30:00",
+            "#SBATCH --no-requeue",
+            "#SBATCH --hold",
+            "#SBATCH --export=NIL",
+            "#SBATCH --output=/dev/null",
+            "#SBATCH --error=/dev/null",
+        ):
+            self.assertIn(line, script)
+        self.assertNotIn("--gres", script)
+        self.assertIn("pace_trampoline.py", script)
+        self.assertNotIn("ulimit -f", script)
+        with self.assertRaises(ValueError):
+            launch.render_cpu_batch(self.intent | {"job": {**launch.JOB_PROFILE, "gpu_count": 1}})
+
+    def test_submit_intent_precedes_one_attempt_and_restart_is_lookup_only(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        scripts = []
+        calls = []
+
+        def lost(script):
+            scripts.append(script)
+            self.assertTrue((state / f"launch-intent-{self.intent['attempt_id']}.json").is_file())
+            admission_path = state / f"launch-{self.intent['attempt_id']}" / "pre-submit-admission.json"
+            self.assertTrue(admission_path.is_file())
+            marker_path = state / f"launch-{self.intent['attempt_id']}" / "submission-started.json"
+            self.assertTrue(marker_path.is_file())
+            self.assertTrue(json.loads(marker_path.read_text())["admission_sha256"])
+            calls.append("submit")
+            raise TimeoutError("simulated lost response")
+
+        with self.assertRaisesRegex(ValueError, "unresolved"):
+            launch.submit_once(
+                state, self.intent, fresh_admission=self.fresh_admission(), submit=lost, lookup=lambda *_: []
+            )
+        self.assertEqual(calls, ["submit"])
+        self.assertEqual(scripts, [launch.render_cpu_batch(self.intent)])
+        recovered = launch.submit_once(
+            state,
+            self.intent,
+            fresh_admission=None,
+            submit=lambda script: self.fail("restart must not resubmit"),
+            lookup=lambda name, principal, cluster: [self.candidate(self.intent)],
+        )
+        self.assertEqual(recovered["id"], "123")
+        self.assertEqual(calls, ["submit"])
+
+    def test_submit_refuses_stale_or_insufficient_fresh_admission_before_intent(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        stale = self.fresh_admission()
+        stale["observed_at"] = (datetime.now(UTC) - timedelta(minutes=16)).isoformat()
+        low_quota = self.fresh_admission() | {"quota_free_bytes": provision.CEILING - 1}
+        existing_root = self.fresh_admission() | {"course_root_absent": False}
+        for admission in (stale, low_quota, existing_root):
+            with self.subTest(admission=admission), self.assertRaises(ValueError):
+                launch.submit_once(
+                    state,
+                    self.intent,
+                    fresh_admission=admission,
+                    submit=lambda _: self.fail("invalid admission must not submit"),
+                    lookup=lambda *_: self.fail("invalid admission must not query or submit"),
+                )
+            attempt = state / f"launch-{self.intent['attempt_id']}"
+            self.assertFalse((attempt / "submission-started.json").exists())
+            self.assertFalse((attempt / "pre-submit-admission.json").exists())
+
+    def test_attempt_parent_is_synced_after_creation_before_submit_callback(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        state_info = state.stat()
+        attempt = state / f"launch-{self.intent['attempt_id']}"
+        events: list[str] = []
+        original_mkdir = os.mkdir
+        original_fsync = os.fsync
+
+        def mkdir(path, *args, **kwargs):
+            result = original_mkdir(path, *args, **kwargs)
+            if path == attempt.name:
+                events.append("attempt-created")
+            return result
+
+        def fsync(fd):
+            info = os.fstat(fd)
+            if (info.st_dev, info.st_ino) == (state_info.st_dev, state_info.st_ino) and attempt.exists():
+                events.append("state-synced-after-attempt")
+            return original_fsync(fd)
+
+        def submit(script):
+            self.assertLess(events.index("attempt-created"), events.index("state-synced-after-attempt"))
+            return "123"
+
+        with (
+            patch.object(launch.os, "mkdir", side_effect=mkdir),
+            patch.object(launch.os, "fsync", side_effect=fsync),
+        ):
+            launch.submit_once(
+                state,
+                self.intent,
+                fresh_admission=self.fresh_admission(),
+                submit=submit,
+                lookup=lambda *_: [self.candidate(self.intent)],
+            )
+
+    def test_definitive_sbatch_id_mismatch_remains_rejected_after_restart(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        calls: list[str] = []
+
+        def submit(script):
+            calls.append("submit")
+            return "123"
+
+        def lookup(job_name: str, principal: str, cluster: str) -> list[dict[str, str]]:
+            return [self.candidate(self.intent, "124")]
+
+        with self.assertRaisesRegex(ValueError, "differs from unique job lookup"):
+            launch.submit_once(
+                state,
+                self.intent,
+                fresh_admission=self.fresh_admission(),
+                submit=submit,
+                lookup=lookup,
+            )
+        response_path = state / f"launch-{self.intent['attempt_id']}" / "sbatch-response.json"
+        self.assertEqual(json.loads(response_path.read_text())["id"], "123")
+        with self.assertRaisesRegex(ValueError, "differs from unique job lookup"):
+            launch.submit_once(
+                state,
+                self.intent,
+                fresh_admission=None,
+                submit=lambda script: self.fail("restart must not resubmit"),
+                lookup=lookup,
+            )
+        self.assertEqual(calls, ["submit"])
+
+    def test_unresolved_or_multiple_submit_matches_never_resubmit(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        submissions = []
+
+        def submit(script):
+            submissions.append(script)
+            return "123"
+
+        for candidates in ([], [self.candidate(self.intent), self.candidate(self.intent, "124")]):
+            with self.subTest(candidates=candidates), self.assertRaisesRegex(ValueError, "unresolved"):
+                launch.submit_once(
+                    state,
+                    self.intent,
+                    fresh_admission=self.fresh_admission(),
+                    submit=submit,
+                    lookup=lambda *args, matches=candidates: matches,
+                )
+        self.assertEqual(len(submissions), 1)
+        with self.assertRaisesRegex(ValueError, "unresolved"):
+            launch.submit_once(
+                state,
+                self.intent,
+                fresh_admission=self.fresh_admission(),
+                submit=lambda script: self.fail("ambiguous attempt must remain lookup-only"),
+                lookup=lambda *_: [],
+            )
+
+    def test_release_requires_exact_durable_held_job_and_never_repeats(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        receipt = launch.submit_once(
+            state,
+            self.intent,
+            fresh_admission=self.fresh_admission(),
+            submit=lambda script: "123",
+            lookup=lambda *_: [self.candidate(self.intent)],
+        )
+        job_text = (
+            f"JobId=123 JobName={self.intent['job_name']} UserId=fbrunner3(3030262) "
+            "JobState=PENDING Reason=JobHeldUser Partition=coc-cpu Account=coc QOS=coc-ice "
+            "NumNodes=1 NumCPUs=2 Requeue=0 Restarts=0 TimeLimit=00:30:00 MinMemoryNode=8G "
+            "ReqTRES=cpu=2,mem=8G,node=1,billing=2"
+        )
+        released: list[str] = []
+        launch.release_once(state, self.intent, receipt, job_text=job_text, release=released.append)
+        self.assertEqual(released, ["123"])
+        with self.assertRaisesRegex(ValueError, "reconciliation"):
+            launch.release_once(state, self.intent, receipt, job_text=job_text, release=released.append)
+        self.assertEqual(released, ["123"])
+
+        bad = job_text.replace("Reason=JobHeldUser", "Reason=Resources")
+        other_state = self.root / "other-state"
+        other_state.mkdir(mode=0o700)
+        other_receipt = launch.submit_once(
+            other_state,
+            self.intent
+            | {"attempt_id": "12345678-9abd-4234-8234-123456789abd", "job_name": "team18-cpu-123456789abd"},
+            fresh_admission=self.fresh_admission(),
+            submit=lambda script: "124",
+            lookup=lambda *_: [
+                {
+                    "id": "124",
+                    "name": "team18-cpu-123456789abd",
+                    "principal": "fbrunner3",
+                    "cluster": "ice-slurm",
+                }
+            ],
+        )
+        with self.assertRaisesRegex(ValueError, "Held CPU job"):
+            launch.release_once(
+                other_state,
+                self.intent
+                | {
+                    "attempt_id": "12345678-9abd-4234-8234-123456789abd",
+                    "job_name": "team18-cpu-123456789abd",
+                },
+                other_receipt,
+                job_text=bad,
+                release=lambda _: self.fail("invalid held job must not be released"),
+            )
+
+    def test_batch_entry_requires_job_pid_cgroup_quota_and_allocation_before_install(self):
+        job_text = (
+            f"JobId=123 JobName={self.intent['job_name']} UserId=fbrunner3(3030262) "
+            "JobState=RUNNING Partition=coc-cpu Account=coc QOS=coc-ice NumNodes=1 NumCPUs=2 "
+            "Requeue=0 Restarts=0 NodeList=ice-node TimeLimit=00:30:00 RunTime=00:01:00 "
+            "MinMemoryNode=8G AllocTRES=cpu=2,mem=8G,node=1,billing=2"
+        )
+        pidinfo = (
+            "Slurm JobId=123.batch ends at Sat Nov 7 22:00:00 2026\nJob remaining time is 1500 seconds\n"
+        )
+        quota = InstallerControllerTests().quota()
+        outputs = iter(
+            (
+                runtime.CommandResult("ok", 0, job_text.encode(), True, True, 10),
+                runtime.CommandResult("ok", 0, pidinfo.encode(), True, True, 11),
+                runtime.CommandResult("ok", 0, quota.encode(), True, True, 12),
+            )
+        )
+        environment = {
+            "SLURM_JOB_ID": "123",
+            "SLURM_JOB_NAME": self.intent["job_name"],
+            "SLURM_CLUSTER_NAME": "ice-slurm",
+        }
+        payload = base64.urlsafe_b64encode(launch.canonical(self.intent)).decode("ascii")
+        with (
+            patch.object(provision, "_target"),
+            patch.object(provision, "_command", side_effect=lambda *args, **kwargs: next(outputs)),
+            patch.object(
+                launch.Path,
+                "read_text",
+                return_value="0::/system.slice/slurmstepd.scope/job_123/step_batch\n",
+            ),
+            patch.object(launch.socket, "gethostname", return_value="ice-node.example"),
+            patch.object(
+                runtime, "course_allocation", return_value=runtime.AllocationSnapshot(100, 10, 4096, False)
+            ),
+            patch.object(provision, "run_prepared", return_value=Path("/inert/attempt")) as installer,
+            patch.dict(os.environ, environment, clear=True),
+        ):
+            result = launch.run_job(payload)
+        self.assertEqual(result, Path("/inert/attempt"))
+        installer.assert_called_once()
+
+        for field in ("pidinfo", "cgroup", "job", "quota"):
+            outputs = iter(
+                (
+                    runtime.CommandResult("ok", 0, job_text.encode(), True, True, 10),
+                    runtime.CommandResult(
+                        "ok",
+                        0,
+                        (
+                            pidinfo if field != "pidinfo" else pidinfo.replace("123.batch", "124.batch")
+                        ).encode(),
+                        True,
+                        True,
+                        11,
+                    ),
+                    runtime.CommandResult(
+                        "ok",
+                        0,
+                        (quota if field != "quota" else quota.replace("232.0", "300.0")).encode(),
+                        True,
+                        True,
+                        12,
+                    ),
+                )
+            )
+            cgroup = (
+                "0::/system.slice/slurmstepd.scope/job_124/step_batch\n"
+                if field == "cgroup"
+                else "0::/system.slice/slurmstepd.scope/job_123/step_batch\n"
+            )
+            if field == "job":
+                wrong = job_text.replace("Requeue=0", "Requeue=1")
+                outputs = iter(
+                    (
+                        runtime.CommandResult("ok", 0, wrong.encode(), True, True, 10),
+                        runtime.CommandResult("ok", 0, pidinfo.encode(), True, True, 11),
+                        runtime.CommandResult("ok", 0, quota.encode(), True, True, 12),
+                    )
+                )
+            with (
+                patch.object(provision, "_target"),
+                patch.object(
+                    provision, "_command", side_effect=lambda *args, results=outputs, **kwargs: next(results)
+                ),
+                patch.object(launch.Path, "read_text", return_value=cgroup),
+                patch.object(launch.socket, "gethostname", return_value="ice-node.example"),
+                patch.object(
+                    runtime,
+                    "course_allocation",
+                    return_value=runtime.AllocationSnapshot(100, 10, 4096, False),
+                ),
+                patch.object(provision, "run_prepared") as installer,
+                patch.dict(os.environ, environment, clear=True),
+                self.assertRaises(ValueError),
+            ):
+                launch.run_job(payload)
+            installer.assert_not_called()
+
+    def test_batch_entry_stops_on_supervision_failure_before_installer(self):
+        payload = base64.urlsafe_b64encode(launch.canonical(self.intent)).decode("ascii")
+        with (
+            patch.object(provision, "_target"),
+            patch.object(
+                provision, "_command", side_effect=ValueError("supervisor cleanup incomplete")
+            ) as command,
+            patch.object(provision, "run_prepared") as installer,
+            patch.dict(
+                os.environ,
+                {
+                    "SLURM_JOB_ID": "123",
+                    "SLURM_JOB_NAME": self.intent["job_name"],
+                    "SLURM_CLUSTER_NAME": "ice-slurm",
+                },
+                clear=True,
+            ),
+            self.assertRaisesRegex(ValueError, "supervisor cleanup incomplete"),
+        ):
+            launch.run_job(payload)
+        command.assert_called_once()
+        installer.assert_not_called()
+
+    def test_membership_job_restarts_quota_and_allocation_fail_closed_before_installer(self):
+        job_text = (
+            f"JobId=123 JobName={self.intent['job_name']} UserId=fbrunner3(3030262) "
+            "JobState=RUNNING Partition=coc-cpu Account=coc QOS=coc-ice NumNodes=1 NumCPUs=2 "
+            "Requeue=0 Restarts=0 NodeList=ice-node TimeLimit=00:30:00 RunTime=00:01:00 "
+            "MinMemoryNode=8G AllocTRES=cpu=2,mem=8G,node=1,billing=2"
+        )
+        pidinfo = (
+            "Slurm JobId=123.batch ends at Sat Nov 7 22:00:00 2026\nJob remaining time is 1500 seconds\n"
+        )
+        cgroup = "0::/system.slice/slurmstepd.scope/job_123/step_batch\n"
+        quota = InstallerControllerTests().quota()
+        allocation = runtime.AllocationSnapshot(100, 10, 4096, False)
+        receipt = self.candidate(self.intent)
+        environ = {
+            "SLURM_JOB_ID": "123",
+            "SLURM_JOB_NAME": self.intent["job_name"],
+            "SLURM_CLUSTER_NAME": "ice-slurm",
+        }
+        admission = launch.verify_cpu_job(
+            self.intent,
+            receipt,
+            job_text=job_text,
+            pidinfo_text=pidinfo,
+            cgroup_text=cgroup,
+            node="ice-node.example",
+            quota_text=quota,
+            allocation=allocation,
+            environ=environ,
+        )
+        self.assertEqual(admission.remaining_seconds, 1500)
+        for changes in (
+            {"pidinfo_text": pidinfo.replace("123.batch", "124.batch")},
+            {"cgroup_text": cgroup.replace("job_123", "job_124")},
+            {"job_text": job_text.replace("Restarts=0", "Restarts=1")},
+            {"allocation": runtime.AllocationSnapshot(100, 10, 65536, False)},
+            {"quota_text": quota.replace("232.0", "300.0")},
+        ):
+            args = {
+                "job_text": job_text,
+                "pidinfo_text": pidinfo,
+                "cgroup_text": cgroup,
+                "node": "ice-node.example",
+                "quota_text": quota,
+                "allocation": allocation,
+                "environ": environ,
+            } | changes
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                launch.verify_cpu_job(self.intent, receipt, **args)
+
+        with patch.object(launch.provision, "run_prepared") as install_call:
+            with self.assertRaises(ValueError):
+                launch.run_prepared(
+                    self.bundle.bundle,
+                    self.intent,
+                    receipt,
+                    manifest_sha256=self.bundle.manifest_sha256,
+                    job_text=job_text,
+                    pidinfo_text=pidinfo,
+                    cgroup_text=cgroup.replace("job_123", "job_124"),
+                    node="ice-node.example",
+                    quota_text=quota,
+                    allocation=allocation,
+                    environ=environ,
+                )
+            install_call.assert_not_called()
+
+    def test_binding_refuses_changed_evidence_extra_content_and_file_directory_swap(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            fixture = PreparedExportTests()
+            source = fixture.source(root)
+            arguments = fixture.arguments(root)
+            for change in ("evidence", "extra", "directory", "manifest", "file"):
+                result = export.export_prepared(source, root / change, **arguments)
+                checkout = result.bundle / "course/checkouts/pilot"
+                if change == "evidence":
+                    path = result.bundle / "allocation-evidence"
+                    path.chmod(0o600)
+                    path.write_text("changed")
+                elif change == "extra":
+                    (checkout / "unexplained").mkdir()
+                elif change == "directory":
+                    path = checkout / "requirements/dev.txt"
+                    path.unlink()
+                    path.mkdir(mode=0o700)
+                else:
+                    path = (
+                        result.bundle / "manifest.json"
+                        if change == "manifest"
+                        else checkout / "requirements/dev.txt"
+                    )
+                    path.chmod(0o600)
+                    path.write_text("changed")
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    export.load_binding(result.bundle, manifest_sha256=result.manifest_sha256)
+
+
+class InstallationLayoutTests(unittest.TestCase):
+    def fixture(self, extra=None, *, name="fixture", bad_record=False):
+        info = f"{name}-1.0.dist-info"
+        members = {
+            f"{name}/data.txt": b"inert",
+            f"{info}/WHEEL": b"Wheel-Version: 1.0\nRoot-Is-Purelib: true\n",
+            f"{info}/entry_points.txt": f"[console_scripts]\n{name}-tool = {name}.main:main\n".encode(),
+        }
+        members.update(extra or {})
+        record = io.StringIO()
+        writer = csv.writer(record)
+        for item in [*members, f"{info}/RECORD"]:
+            writer.writerow([item, "", ""])
+        if bad_record:
+            writer.writerow(["../../escape", "", ""])
+        members[f"{info}/RECORD"] = record.getvalue().encode()
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w") as archive:
+            for path, data in members.items():
+                archive.writestr(path, data)
+        raw = output.getvalue()
+        footer = raw[-22:]
+        fields = struct.unpack("<4s4H2LH", footer)
+        central = raw[fields[6] : fields[6] + fields[5]]
+        filename = f"{name}-1.0-py3-none-any.whl"
+        wheel = wheels.Wheel(
+            name,
+            "1.0",
+            filename,
+            "https://files.pythonhosted.org/packages/aa/bb/" + "c" * 60 + "/" + filename,
+            hashlib.sha256(raw).hexdigest(),
+            len(raw),
+            len(members),
+            sum(map(len, members.values())),
+            max(map(len, members.values())),
+            fields[6],
+            fields[5],
+            hashlib.sha256(central).hexdigest(),
+            hashlib.sha256(footer).hexdigest(),
+        )
+        return raw, wheel
+
+    def target(self, root):
+        target = root / "venv"
+        (target / "lib/python3.11/site-packages").mkdir(parents=True)
+        (target / "bin").mkdir()
+        (target / "bin/python3.11").write_bytes(b"inert interpreter")
+        return target
+
+    def estimate(self, root, target, fixtures, unit=4096):
+        staged = []
+        for raw, wheel in fixtures:
+            path = root / wheel.filename
+            path.write_bytes(raw)
+            staged.append((path, wheel))
+        return layout.estimate_installation(
+            staged, target, allocation_unit=unit, deadline=time.monotonic() + 5
+        )
+
+    def test_layout_admits_wheel_schemes_and_nested_metadata_with_conservative_rounding(self):
+        fixture = self.fixture(
+            {
+                "fixture-1.0.data/data/share/f.txt": b"inert",
+                "fixture-1.0.data/headers/header.h": b"inert",
+                "fixture-1.0.data/scripts/extra-tool": b"#!/usr/bin/python\n",
+                "fixture/_vendor/inner.dist-info/METADATA": b"Name: inner\n",
+            }
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            target = self.target(root)
+            small = self.estimate(root, target, [fixture])
+            large = self.estimate(root, target, [fixture], 65536)
+            self.assertGreater(large.additional_bytes, small.additional_bytes)
+            self.assertEqual(small.wheel_count, 1)
+            self.assertGreater(small.additional_entries, small.member_count)
+            self.assertFalse((target / "share").exists())
+
+    def test_layout_refuses_clobber_collisions_bad_record_and_nonempty_target(self):
+        cases = [
+            self.fixture({"fixture-1.0.data/data/bin/python3.11": b"bad"}),
+            self.fixture({"fixture-1.0.data/unknown/file": b"bad"}),
+            self.fixture(bad_record=True),
+        ]
+        for fixture in cases:
+            with tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                target = self.target(root)
+                with self.assertRaises(ValueError):
+                    self.estimate(root, target, [fixture])
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            target = self.target(root)
+            fixtures = [
+                self.fixture({"shared/data": b"a"}),
+                self.fixture({"shared/data": b"b"}, name="other"),
+            ]
+            with self.assertRaises(ValueError):
+                self.estimate(root, target, fixtures)
+            (target / "lib/python3.11/site-packages/extra").write_bytes(b"existing")
+            with self.assertRaises(ValueError):
+                self.estimate(root, target, [self.fixture()])
+
+
+if __name__ == "__main__":
+    unittest.main()

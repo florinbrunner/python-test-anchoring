@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "task": "T030",
+  "evidence_type": "owner-transcript metadata recovery",
+  "recorded_at": "2026-11-07T19:04:07.915941+00:00",
+  "observed_at": "2026-11-07T18:58:53.674112+00:00",
+  "owner": "Florin lead; Christopher accountable for compute",
+  "launch_authorized": false,
+  "provisioning_authorized": false,
+  "runtime_verified": false,
+  "provenance": {
+    "source": "Complete terminal output supplied by Florin in Summarize progress and schedule, 2026-11-07; earlier tail-only attachment was incomplete.",
+    "original_local_attachment": "/Users/florinbrunner/.codex/attachments/951dcf6c-c2d1-4c01-a479-6a18ed37936f/Pasted text.txt",
+    "source_checksum": "SOURCE_SHA256",
+    "archive_checksums": "SHA256SUMS",
+    "metadata_bytes": 29686,
+    "recovery": "Only bytes between exact BEGIN/END lines are retained using MetadataCapture. Line endings pass through existing capture normalization; JSON strings, command statuses, ANSI escapes and observations are unchanged. The complete source attachment remains outside Git, with authentication/banner lines excluded from this archive.",
+    "helper_version": "8730eee, exact full head retained in PR91 review comment 6705465250; original payload and transport are archived under inert .py.txt suffixes.",
+    "validation": "Original validator reproduces Invalid metadata string. Revised validator accepts only SGR color sequences in quota stdout through a temporary validation view; metadata bytes are preserved. All seven command records report status ok and exit 0.",
+    "transport_limit": "No successful local collector report was produced. This is owner-supplied transcript evidence, not an original success receipt; outer SSH exit and gateway-check outputs were not independently retained. Metadata command exit statuses do not establish outer transport success."
+  },
+  "observations": {
+    "login": {
+      "hostname": "login-ice-gnr-1.pace.gatech.edu",
+      "uid": 3030262,
+      "principal": "fbrunner3"
+    },
+    "platform": {
+      "system": "Linux",
+      "architecture": "x86_64",
+      "libc": [
+        "glibc",
+        "2.34"
+      ]
+    },
+    "python": {
+      "version": [
+        3,
+        11,
+        9
+      ],
+      "executable": "/storage/pace-apps/spack/packages/linux-rhel9-x86_64_v3/gcc-11.3.1/python-3.11.9-3hh2x6apwv7ofr5ymaux56q7df3a6e22/bin/python3.11",
+      "platform": "linux-x86_64",
+      "soabi": "cpython-311-x86_64-linux-gnu"
+    },
+    "slurm_version": "slurm 26.05.4",
+    "association": "ice-slurm|coc||coc-ice",
+    "course_root": "Absent; nonsymlink parent belongs to UID 3030262 with mode 0700. Fresh-root candidate is metadata, not creation or a write test.",
+    "quota": "Displayed scratch 232.0/300.0 GB, 126083/1000000 files; home 7.1/30.0 GB. Rounded user-wide values, not reserved project capacity; original formatting retained in metadata.json.",
+    "nil_documentation": "Both inspected sbatch man pages missing; support_verified remains false.",
+    "scheduler_limit": "Partition metadata is not an allocation, exact GPU VRAM, available capacity or compute-node/CUDA compatibility proof."
+  },
+  "remaining_actions": [
+    "Lead reviews recovered evidence and exact corrected helper; no repeat authentication is needed to obtain these same observations.",
+    "Bind authoritative Slurm NIL behavior, permitted CPU-only allocation, wheel sizes/peak storage and exact installation script before any course writes or provisioning.",
+    "Complete actual course environment and checkpoint provenance under the existing task; preserve human dataset, frozen manifest and inclusive one-GPU-hour launch gates."
+  ],
+  "retention": {
+    "owner": "Florin lead",
+    "consumer": "T030 reviewer and provisioning owner",
+    "review_by": "2026-11-08",
+    "durable": "Retain framed evidence and original helper bytes through grading; later observations supersede decisions without rewriting history. Original user attachment remains app-owned and is not deleted by this task."
+  },
+  "attribution": "Codex recovery, local inert checks and operational prose; no human scientific approval or model/held-out result."
+}

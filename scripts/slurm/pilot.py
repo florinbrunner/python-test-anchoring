@@ -149,7 +149,7 @@ def duration(value: str) -> int:
     return h * 3600 + m * 60 + s
 
 
-def check_job(job: dict[str, Any], output: str, *, running: bool = True) -> int:
+def check_job(job: dict[str, Any], output: str, *, running: bool = True, held: bool = False) -> int:
     rows = output.strip().splitlines()
     if len(rows) != 1:
         raise ValueError("ambiguous scheduler job result")
@@ -170,9 +170,11 @@ def check_job(job: dict[str, Any], output: str, *, running: bool = True) -> int:
         raise ValueError("scheduler job ownership/resources changed")
     if not re.fullmatch(re.escape(job["principal"]) + r"\([0-9]+\)", fields.get("UserId", "")):
         raise ValueError("scheduler job belongs to another principal")
+    if held and (fields.get("JobState") != "PENDING" or fields.get("Reason") != "JobHeldUser"):
+        raise ValueError("allocation is not pending under a user hold")
     if running and fields.get("JobState") != "RUNNING":
         raise ValueError("allocation is not running")
-    tres_key = "ReqTRES" if not running and fields.get("JobState") == "PENDING" else "AllocTRES"
+    tres_key = "ReqTRES" if held or (not running and fields.get("JobState") == "PENDING") else "AllocTRES"
     tres = dict(x.split("=", 1) for x in fields.get(tres_key, "").split(",") if "=" in x)
     if (
         tres.get("gres/gpu") != "1"
@@ -223,6 +225,14 @@ def reserve_allocation(runtime: dict[str, Any], runtime_sha: str) -> None:
                 raise ValueError("existing allocation requires reconciliation; never resubmit")
         else:
             write_once(path, canonical(value))
+
+
+def bind_recorded(root: Path) -> None:
+    """Persist the exact job/budget before checking it is safe to release."""
+    runtime, _, runtime_sha = admitted_runtime(root)
+    job = runtime["job"]
+    reserve_allocation(runtime, runtime_sha)
+    check_job(job, observe_job(job), running=False, held=True)
 
 
 def verify_checkpoint(checkpoint: dict[str, Any], model: dict[str, Any]) -> Path:
@@ -493,10 +503,12 @@ def execute(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["run", "cancel"])
+    parser.add_argument("action", choices=["bind", "run", "cancel"])
     parser.add_argument("--root", type=Path, required=True)
     args = parser.parse_args()
-    if args.action == "run":
+    if args.action == "bind":
+        bind_recorded(args.root.resolve())
+    elif args.action == "run":
         result = execute(args.root.resolve())
         print(json.dumps(result, indent=2))
         if any(receipt["status"] == "infrastructure_error" for receipt in result):

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "task": "T030",
+  "owner": "Florin lead; Christopher accountable for compute",
+  "observed_at": "2026-11-07T19:15:54.353911+00:00",
+  "status": "Metadata-based storage plan; executable installer and final admission still pending",
+  "provisioning_authorized": false,
+  "launch_authorized": false,
+  "runtime_verified": false,
+  "selection": {
+    "record": "selection.json",
+    "pins": 198,
+    "matched": 198,
+    "target": "Registered CPython 3.11 / manylinux 2.31; actual login glibc 2.34 is compatible with this baseline",
+    "proof": "Every selected file is a non-yanked wheel with a supported tag, matching locked project/version/hash and Requires-Python accepting 3.11.9. No dependency pins or target were changed.",
+    "limit": "Release JSON identifies expected file hashes; full wheel hashes have not been fetched or verified."
+  },
+  "measurement": {
+    "record": "index-sizes.json",
+    "method": "Bounded HTTPS Range requests read only each wheel footer and central directory. Python zipfile.infolist reads metadata without member extraction. All 198 ordinary ZIP layouts passed; no fallback to full downloads.",
+    "requested_bytes": 6610694,
+    "maximum_requested_bytes": 64000000,
+    "max_concurrency": 4,
+    "deadline_seconds": 120,
+    "compressed_wheel_bytes": 4264939436,
+    "uncompressed_member_bytes": 9272255489,
+    "largest_uncompressed_wheel_bytes": 1144089514,
+    "entries": 62625,
+    "limit": "Declared ZIP member lengths, not measured installation or allocated filesystem blocks. Directories, installer/venv files, metadata changes and allocation slack need separate allowances and enforced runtime accounting.",
+    "deadline_limit": "Cooperative 120-second target with a maximum 10-second socket timeout; this one-off probe is not a hard process wall-clock supervisor.",
+    "scope": "The byte count covers the retained 198-wheel sweep. A preceding Torch-only feasibility probe requested another 1,227,177 index bytes; neither probe retrieved member content."
+  },
+  "capacity": {
+    "ceiling_bytes": 20000000000,
+    "checkout_logs_results_allowance_bytes": 2000000000,
+    "installer_venv_staging_allowance_bytes": 256000000,
+    "filesystem_metadata_slack_allowance_bytes": 1000000000,
+    "runtime_cache_allowance_bytes": 6000000000,
+    "installation_phase": {
+      "formula": "compressed wheels + installed member bytes + one largest uncompressed wheel temporary allowance + installer/venv/staging allowance + filesystem slack + checkout/log/result allowance; runtime caches stay empty",
+      "budget_bytes": 17937284439,
+      "headroom_bytes": 2062715561
+    },
+    "runtime_phase": {
+      "formula": "installed member bytes + installer/venv allowance + filesystem slack + checkout/log/result allowance + runtime cache allowance, after exact owned wheelhouse and temporary extraction disposal",
+      "budget_bytes": 18528255489,
+      "headroom_bytes": 1471744511
+    },
+    "invalid_overlap": "Wheels plus installed members plus full 6 GB runtime cache and 2 GB checkout already total 21,537,194,925 bytes before overhead. Therefore cache population must wait for verified owned wheelhouse/staging disposal.",
+    "admission": "These are conservative planning allowances, not observed peaks. Exact installer must enforce phase separation, no bytecode compilation/source builds, whole-wheel hashes, clean target, allocated-block accounting and refusal on unexpected size/extra files. Any actual excess stops within 20 GB; no shared-cache spill or cleanup."
+  },
+  "slurm_documentation": {
+    "observed_version": "26.05.4",
+    "source_tag": "slurm-26-05-4-1",
+    "manual_url": "https://raw.githubusercontent.com/SchedMD/slurm/slurm-26-05-4-1/doc/man/man1/sbatch.1",
+    "implementation_url": "https://raw.githubusercontent.com/SchedMD/slurm/slurm-26-05-4-1/src/sbatch/sbatch.c",
+    "lead_interpretation": "Version-matched upstream source is sufficient to prepare NIL behavior; installed manpages remain missing and their original support_verified:false record is unchanged. NIL retains Slurm/SPANK variables and avoids implicit login-environment retrieval. Use absolute paths and construct the installer environment explicitly. Site modifications/plugins remain untested.",
+    "restart_limit": "A site ForceRequeueOnFail override can supersede no-requeue. Refuse nonzero restart count and existing installation state before writes.",
+    "candidate_flags": [
+      "--partition=coc-cpu",
+      "--account=coc",
+      "--qos=coc-ice",
+      "--nodes=1",
+      "--ntasks=1",
+      "--cpus-per-task=2",
+      "--mem=8G",
+      "--time=00:30:00",
+      "--no-requeue",
+      "--export=NIL"
+    ],
+    "candidate_basis": "Recovered association and live coc-cpu partition allow coc-ice, show UP and an 18-hour limit with no GPU GRES. Candidate is not submitted or evidence of admission.",
+    "remaining": "Account/QoS ceilings, current scheduler admission, compute-node interpreter, network access and fresh quota/root must be checked before effects. Official PACE web documentation returned 502; old indexed docs were not used as current policy."
+  },
+  "sources": [
+    "https://docs.pypi.org/api/json/",
+    "https://packaging.pypa.io/en/stable/tags/",
+    "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT"
+  ],
+  "next_action": "Lead implements and independently reviews exact course-only CPU installer with these phase budgets and restart/path/hash/environment guards. Fresh remote checks and manual authentication are required only when the concrete reviewed next action is ready; no repeat collection of existing observations.",
+  "retention": {
+    "owner": "Florin lead",
+    "consumer": "T030 installer/reviewer",
+    "review_by": "2026-11-08",
+    "disposition": "Retain reviewed inventories, range digests and reproducibility probe through grading. Remove two local advisory duplicates only after reviewed archival is verified."
+  },
+  "attribution": "Codex metadata selection, bounded ZIP index measurement and planning; no installed runtime, model output, human scientific validation or authorization expansion."
+}
