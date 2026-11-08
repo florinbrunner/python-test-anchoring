@@ -22,5 +22,29 @@
     "disposition": "retain",
     "category": "collection",
     "reason": "Provisional collection-ordering candidate with explicit ascending/equal/empty behavior and comparable-element domain covering all 108 original inputs. A collection-preprocessing defect is planned only after reference-stage approval; strict-boundary faults will not be relabeled. Independent sorted-copy oracle is feasible; isolated evidence and two humans remain pending."
+  },
+  {
+    "task_id": "Mbpp/429",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Provisional equal-length elementwise bitwise tuple candidate. Clear positional semantics and independent integer oracle are feasible, but JSON-to-tuple reconstruction must be separately reviewed and preserved; raw arrays are not tuple runtime proof. Two Boolean-containing cases are disclosed outside curated integer elements. Isolation, domain/witness transport and two-human reference stage remain pending; no defect introduced."
+  },
+  {
+    "task_id": "Mbpp/57",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Provisional digit-ordering/multiplicity candidate with independent frequency/place-value oracle. All 105 original cases remain in the proposed nonempty 100-digit-bounded domain. In-place input sorting is expressly allowed, not incorrectly labeled a reference failure. Domain clarification, isolated evidence and two-human reference stage remain pending; no defect introduced."
+  },
+  {
+    "task_id": "Mbpp/226",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Provisional even-index selection candidate with explicit zero-based Unicode code-point semantics and independent positional oracle. All 107 original inputs are retained and in the proposed string domain. Boundary defect preparation awaits isolated reference evidence and two human reference verdicts."
+  },
+  {
+    "task_id": "Mbpp/773",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved literal-substring versus regular-expression semantics: prompt says substring but source uses re.finditer(pattern,text), and original literal examples do not independently resolve metacharacter behavior. Reject before reference approval/defect preparation; preserve all 105 original cases and permanent development exposure."
   }
 ]

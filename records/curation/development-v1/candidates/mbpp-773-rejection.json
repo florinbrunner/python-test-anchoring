@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/773",
+  "stage": "rejected before reference approval or defect introduction",
+  "source_record": "mbpp-773-upstream.json",
+  "reason": "The written prompt asks for substring occurrence, but the reference passes pattern directly to re.finditer, giving regular-expression semantics. The supplied simple literal assertions do not resolve literal-substring versus regex-pattern behavior. No independent clarification has been reviewed; rewriting the specification from the reference alone would conceal that ambiguity. Reject under the frozen unresolved-ambiguity rule rather than introducing a defect against an uncertain contract.",
+  "source_reasoning_only": "For a text such as a.b and pattern ., literal search and regex search differ. This is a semantic illustration, not an observed execution or an introduced buggy variant.",
+  "original_input_count": 105,
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "November 7, 2026: eighth frozen-order candidate Mbpp/773 inspected and rejected. Permanent development exposure; cannot be restored to held-out eligibility. All original parsed inputs/source/assertions retained unchanged.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; retain underlying CC-BY-4.0 attribution and release Apache-2.0 notice. Ambiguity assessment prepared with Codex."
+}
