@@ -408,3 +408,55 @@ Preserve Austin et al. MBPP and Liu et al. EvalPlus attribution, the underlying
 CC-BY-4.0 terms and retained release Apache-2.0 notice. Codex prepared these oracle
 proposals, assertions, parser changes, tests and operational prose. Humans must
 verify the contributions and substantially revise coursework prose before submission.
+
+## Three-reference subset: preparation for isolated validation (T036)
+
+On November 8, 2026, [Issue #114](https://github.com/florinbrunner/python-test-anchoring/issues/114)
+registered an execution subset before observing outcomes. It includes only Mbpp/57,
+Mbpp/226 and Mbpp/308: master request indices 13–48, containing 316 originals and
+23 separate controls in 36 unchanged requests. The [split record](../../records/curation/development-reference-batch-02-validation/split.json)
+keeps all 13 Mbpp/429 requests deferred, including its 116 originals and four
+controls. Its arithmetic oracle still needs the specified human review. Even a later
+reply does not expand T036. The immutable master remains 49 requests, 432 originals
+and 27 controls, and remains incomplete.
+
+The [operator plan](../../records/curation/development-reference-batch-02-validation/execution-plan.json)
+binds every original global index and suite/reference hash, current source and host
+inputs, concrete build command and the fixed serial execution command. Both build
+and execution are disabled. Three exact reference entries are enrolled in the active
+registry; registry membership is eligibility only. The reusable image is unchanged
+and cannot verify the new registry. No image has been built or reference executed
+for this subset.
+
+The unchanged T035 generator assumes its historical active registry and therefore
+refuses the evolved registry. The new baseline verifier instead checks the exact
+reviewed master SHA-256 and all retained source, suite, reference, proposed-registry,
+pending-build and preparation-driver bytes. It neither regenerates the master nor
+runs an oracle. Historical regression tests bind original registry/image/operator
+inputs explicitly; production runtime identity checks remain strict. The secret
+scanner's finite artifact checks use the same immutable master and exact fields,
+not self-declared or arbitrary registry values.
+
+```sh
+python3 -m scripts.curation.validate_reference_batch02 --plan
+```
+
+Next, independently review the exact source/oracles/plan, finite admission pairs,
+operator and build command before a separate build activation. Review the resulting
+image, measured capacity, exact command and full schedule before a separate execution
+activation. The operator reserves one exclusive attempt, probes isolation first and
+runs at most ten cases per fresh serial container. It keeps global request indices,
+raw receipts, partial outcomes, unstarted/unretained counts and cleanup evidence; it
+never automatically retries. An unsuccessful or interrupted attempt remains evidence.
+
+These are engineering checks of references. Mbpp/57 and Mbpp/308 domain approval
+remains pending, and all candidates retain the separate two-human specification and
+reference review before defects. The Mbpp/308 oracle shares primitive multiplication;
+it checks stable tie element types but does not independently establish signed-zero
+identity. No domain adoption, model pilot, held-out result or research freeze is
+claimed. November 19 readiness and November 26 recovery remain the targets.
+
+Codex authored the subset operator, regression checks and operational prose. The
+original MBPP/EvalPlus attribution and source licenses remain unchanged. Humans must
+verify these contributions and substantially revise any coursework prose before
+submission.

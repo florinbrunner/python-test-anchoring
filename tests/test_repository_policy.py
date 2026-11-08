@@ -766,6 +766,35 @@ class TargetLockAuditTests(unittest.TestCase):
 class Batch02ScannerTests(unittest.TestCase):
     """Verified public values remain bound to exact artifacts and structured fields."""
 
+    def test_active_subset_registry_exempts_only_exact_verified_fields(self):
+        from scripts.quality import ROOT, batch02_expected_artifacts, verified_batch02_finding
+
+        name = "config/sandbox/implementation-registry.json"
+        expected = batch02_expected_artifacts(ROOT)
+        raw = expected[name]
+        rows = raw.decode().splitlines()
+        identity = json.loads(raw)["entries"][-3]["implementation_sha256"]
+        line = next(index for index, value in enumerate(rows, 1) if identity in value)
+        finding = {
+            "type": "Hex High Entropy String",
+            "line_number": line,
+            "hashed_secret": hashlib.sha1(identity.encode()).hexdigest(),
+        }
+        self.assertTrue(verified_batch02_finding(name, finding, ROOT, expected))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / name
+            path.parent.mkdir(parents=True)
+            path.write_bytes(raw)
+            self.assertTrue(verified_batch02_finding(name, finding, root, expected))
+            path.write_bytes(raw.replace(b"find_Max_Num", b"unreviewed_interface"))
+            self.assertFalse(verified_batch02_finding(name, finding, root, expected))
+            path.write_bytes(raw + b" ")
+            self.assertFalse(verified_batch02_finding(name, finding, root, expected))
+            moved = root / "unapproved.json"
+            moved.write_bytes(raw)
+            self.assertFalse(verified_batch02_finding("unapproved.json", finding, root, expected))
+
     def test_retained_batch_findings_and_adversarial_placement(self):
         from scripts.curation import prepare_reference_batch02 as preparation
         from scripts.quality import ROOT, batch02_expected_artifacts, verified_batch02_finding

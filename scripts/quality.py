@@ -300,6 +300,7 @@ def verified_curation_output_finding(name: str, entry: dict[str, Any], root: Pat
 BATCH02_HISTORY = "records/curation/development-reference-batch-02/historical-sources.json"
 BATCH02_HISTORY_IDENTITY = "sha256:499bdf5b445788893a47a1f55d48fc403632f1c90cc7848743e213ec64bf4040"
 BATCH02_HISTORICAL_FILES = {
+    "records/curation/development-reference-batch-02-validation/reusable-image-before.json": "sha256:962198899827007d8788e9064b986c5dc59ebe442f31c5a2c17e09840571a07d",
     "config/sandbox/reusable-image.json": "sha256:962198899827007d8788e9064b986c5dc59ebe442f31c5a2c17e09840571a07d",
     "records/curation/development-reference-validation/build-01.json": "sha256:8179f233dfc50da98a37bd0396b01bc0bb52e957c2152f9d7220be45f9e21058",
     "records/curation/development-reference-validation/execution-plan.json": "sha256:546fd91a6d410ff0f8924f8d30de2027bdd8241ac3cab4371846068375f4ba69",
@@ -322,7 +323,7 @@ def batch02_bytes(root: Path, name: str) -> bytes:
 
 
 def batch02_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
-    """Recompute finite derived artifacts only from the eight pinned source records."""
+    """Verify finite artifacts against the independently reviewed immutable master."""
     from scripts.curation import prepare_reference_batch02 as preparation
 
     expected: dict[str, bytes] = {}
@@ -335,11 +336,13 @@ def batch02_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
         if preparation.common.digest(raw) != identity:
             raise ValueError("batch02 pinned source differs")
         expected[relative] = raw
-    # The trusted preparer uses this checkout's fixed sources/code, never evaluates
-    # stored Python and never trusts the submitted plan's declared digest fields.
-    plan, artifacts, _ = preparation.prepared()
+    # The fixed master digest anchors the retained artifact digests independently
+    # of registry evolution; altered masters and source/suite bytes fail closed.
+    from scripts.curation import reference_batch02_baseline as baseline
+
+    _, artifacts = baseline.verified_master()
     expected.update(artifacts)
-    expected[f"{preparation.RECORDS}/plan.json"] = preparation.common.encoded(plan)
+    expected["config/sandbox/implementation-registry.json"] = baseline.subset_registry()
     return expected
 
 
@@ -411,7 +414,10 @@ def verified_batch02_finding(
             if raw != expected[name]:
                 return False
             if entry["type"] == "Hex High Entropy String":
-                if name != f"{preparation.RECORDS}/proposed-registry.json":
+                if name not in {
+                    f"{preparation.RECORDS}/proposed-registry.json",
+                    "config/sandbox/implementation-registry.json",
+                }:
                     return False
                 match = re.fullmatch(r'\s*"implementation_sha256": "([0-9a-f]{64})",?', lines[line - 1])
                 value = match[1] if match else None

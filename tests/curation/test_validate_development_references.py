@@ -12,9 +12,13 @@ from unittest.mock import patch
 
 from scripts.curation import validate_development_references as driver
 from src.test_anchoring.execution.restricted_image import verify_inputs
+from tests.curation.historical_inputs import retained_inputs
 
 
 class DevelopmentExecutionTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(retained_inputs())
+
     def test_activation_plan_and_explicitly_disabled_gates(self):
         # The old image/plan must reject today's changed source. Historical proof
         # is checked only under a pinned inert snapshot in this test.
@@ -53,6 +57,9 @@ class DevelopmentExecutionTests(unittest.TestCase):
             mkdir.assert_not_called()
         disabled = copy.deepcopy(plan)
         disabled["build_authorized"] = False
+        disabled["build_operator_sha256"] = driver.builder.digest(
+            driver.builder.ordinary_bytes(Path(driver.builder.__file__))
+        )
         disabled_raw = driver.common.encoded(disabled)
         read = driver.builder.ordinary_bytes
         with (
@@ -65,7 +72,7 @@ class DevelopmentExecutionTests(unittest.TestCase):
         ):
             with self.assertRaisesRegex(ValueError, "build is not authorized"):
                 driver.builder.build(
-                    plan["build_operator_sha256"],
+                    disabled["build_operator_sha256"],
                     driver.common.digest(disabled_raw),
                     target="development-references",
                 )

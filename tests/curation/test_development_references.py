@@ -9,9 +9,13 @@ from unittest.mock import patch
 from scripts.curation import prepare_development_references as driver
 from src.test_anchoring.execution.implementation_registry import parse_registry
 from src.test_anchoring.execution.permitted import SuiteRejected, admit_suite
+from tests.curation.historical_inputs import retained_inputs
 
 
 class DevelopmentReferenceTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(retained_inputs())
+
     def test_original_order_denominators_and_separate_controls(self):
         plan, artifacts, requests = driver.prepared()
         originals = [
