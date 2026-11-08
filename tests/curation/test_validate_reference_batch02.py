@@ -12,7 +12,12 @@ from unittest.mock import patch
 
 from scripts.curation import validate_reference_batch02 as driver
 from src.test_anchoring.execution.restricted_image import source_snapshot, verify_inputs
-from tests.curation.historical_inputs import BATCH03_HISTORY, batch03_snapshot, retained_batch03_inputs
+from tests.curation.historical_inputs import (
+    BATCH03_HISTORY,
+    batch03_prior_inputs,
+    batch03_snapshot,
+    retained_batch03_inputs,
+)
 
 
 class Batch02ExecutionTests(unittest.TestCase):
@@ -20,7 +25,7 @@ class Batch02ExecutionTests(unittest.TestCase):
         self.enterContext(retained_batch03_inputs())
 
     def test_historical_source_overlay_preserves_strict_current_refusal(self):
-        manifest = json.loads((driver.ROOT / "config/sandbox/reusable-image.json").read_bytes())
+        manifest = json.loads(batch03_prior_inputs()["config/sandbox/reusable-image.json"])
         snapshot = batch03_snapshot()
         self.assertEqual(
             {name: hashlib.sha256(raw).hexdigest() for name, raw in snapshot.items()},
@@ -62,7 +67,7 @@ class Batch02ExecutionTests(unittest.TestCase):
         )
         image = json.loads((records / "image.json").read_bytes())
         runtime = json.loads((records / "attempt-01/runtime.json").read_bytes())
-        promoted = json.loads((driver.ROOT / "config/sandbox/reusable-image.json").read_bytes())
+        promoted = json.loads(batch03_prior_inputs()["config/sandbox/reusable-image.json"])
         for key in (*driver.IMAGE_KEYS, "image_id"):
             self.assertEqual(promoted[key], image[key])
             if key != "base_image":

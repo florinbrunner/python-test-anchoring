@@ -103,9 +103,14 @@ def batch03_prior_inputs() -> dict[str, bytes]:
         raise ValueError("historical batch03 builder differs")
     if later.common.digest(registry) != plan["current_registry_sha256"]:
         raise ValueError("historical batch03 registry differs")
+    image = baseline.read(f"{archive}/reusable-image-before.json")
+    pending = later.common.json_value(artifacts[f"{batch03.RECORDS}/pending-build-inputs.json"])
+    if later.common.digest(image) != pending["current_reusable_image_manifest_sha256"]:
+        raise ValueError("historical batch03 image differs")
     return {
         "config/sandbox/implementation-registry.json": registry,
         "scripts/curation/build_supplement.py": builder,
+        "config/sandbox/reusable-image.json": image,
     }
 
 

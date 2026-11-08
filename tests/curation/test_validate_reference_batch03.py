@@ -9,11 +9,13 @@ import sys
 import tempfile
 import unittest
 from contextlib import contextmanager
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
 from scripts.curation import validate_reference_batch03 as driver
+from src.test_anchoring.execution.framing import frame_request
 from src.test_anchoring.execution.restricted_image import verify_inputs
 
 
@@ -331,7 +333,7 @@ class Batch03ExecutionTests(unittest.TestCase):
                     driver.verified_plan()
 
     def test_historical_image_and_changed_source_stay_strictly_rejected(self):
-        manifest = json.loads(driver.baseline.read("config/sandbox/reusable-image.json"))
+        manifest = json.loads(driver.baseline.read(f"{driver.RECORDS}/reusable-image-before.json"))
         with self.assertRaisesRegex(ValueError, "image/source identity mismatch"):
             verify_inputs(manifest)
         read = driver.baseline.read
@@ -425,3 +427,161 @@ class Batch03ExecutionTests(unittest.TestCase):
         self.assertEqual(len(preservation), 1)
         self.assertTrue(preservation[0]["tid_unchanged"])
         self.assertEqual(preservation[0]["remaining_course_containers"], [])
+
+    def test_actual_attempt_preserves_exact_plan_order_raw_reports_and_full_totals(self):
+        read = driver.baseline.read
+        records = driver.ROOT / driver.RECORDS
+        attempt = records / "attempt-01"
+        plan, requests = driver.verified_plan()
+        result = driver.common.json_value(read(f"{driver.RECORDS}/result.json"))
+        summary = driver.common.json_value(read(f"{driver.RECORDS}/attempt-01/summary.json"))
+        runtime = driver.common.json_value(read(f"{driver.RECORDS}/attempt-01/runtime.json"))
+        image_raw = read(f"{driver.RECORDS}/image.json")
+        image = driver.common.json_value(image_raw)
+        promoted = driver.common.json_value(read("config/sandbox/reusable-image.json"))
+        reviewed = read(f"{driver.RECORDS}/execution-plan.json")
+        executed = read(f"{driver.RECORDS}/attempt-01/plan.json")
+        self.assertEqual(reviewed, executed)
+        self.assertTrue(result["plans_byte_identical"])
+        self.assertEqual(result["reviewed_plan_sha256"], driver.common.digest(reviewed))
+        self.assertEqual(result["executed_plan_sha256"], driver.common.digest(executed))
+        self.assertEqual(result["executed_driver_sha256"], driver.common.digest(read(driver.DRIVER)))
+        self.assertEqual(read(f"{driver.RECORDS}/attempt-01/image.json"), image_raw)
+        self.assertEqual(result["image_manifest_sha256"], driver.common.digest(image_raw))
+        self.assertEqual(result["image_id"], image["image_id"])
+        self.assertEqual(verify_inputs(promoted), image["image_id"])
+        for key in (*driver.IMAGE_KEYS, "image_id"):
+            self.assertEqual(promoted[key], image[key])
+            if key != "base_image":
+                self.assertEqual(runtime[key], image[key])
+        self.assertEqual(
+            {path.name for path in attempt.iterdir()},
+            {"plan.json", "image.json", "runtime.json", "summary.json", "probe.json", "probe-intent.json"}
+            | {
+                f"services-{phase}{suffix}"
+                for phase in ("before", "after")
+                for suffix in ("-names.txt", ".jsonl")
+            }
+            | {f"request-{index:02d}{suffix}.json" for index in range(24) for suffix in ("", "-intent")},
+        )
+        for suffix in ("-names.txt", ".jsonl"):
+            self.assertEqual(
+                (attempt / f"services-before{suffix}").read_bytes(),
+                (attempt / f"services-after{suffix}").read_bytes(),
+            )
+        self.assertEqual(
+            (attempt / "services-before.jsonl").read_bytes(),
+            (records / "build-01-tid-after.jsonl").read_bytes(),
+        )
+        seen: set[str] = set()
+        previous_finish = None
+        totals: dict[str, dict[str, int]] = {}
+        reports = 0
+        for index in [None, *range(24)]:
+            stem = "probe" if index is None else f"request-{index:02d}"
+            receipt = driver.common.json_value((attempt / f"{stem}.json").read_bytes())
+            self.assertTrue(receipt["boundary_verified"])
+            self.assertTrue(receipt["configuration_verified"])
+            self.assertTrue(receipt["cleanup_confirmed"])
+            self.assertFalse(receipt["active_at_stop"])
+            self.assertFalse(receipt["removal_response_uncertain"])
+            self.assertNotIn(receipt["container_id"], seen)
+            seen.add(receipt["container_id"])
+            self.assertEqual(receipt["image_id"], image["image_id"])
+            raw = receipt["raw_output"].encode("latin-1")
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), receipt["output_sha256"])
+            self.assertEqual(receipt["capture"]["returncode"], 0)
+            self.assertTrue(receipt["capture"]["client_reaped"])
+            self.assertTrue(receipt["capture"]["input_complete"])
+            self.assertIsNone(receipt["capture"]["input_error"])
+            self.assertFalse(receipt["capture"]["timed_out"])
+            self.assertFalse(receipt["capture"]["overflow"])
+            outer = receipt["outer_state"]
+            self.assertEqual(outer["Status"], "exited")
+            self.assertEqual(outer["ExitCode"], 0)
+            self.assertFalse(outer["Running"])
+            self.assertFalse(outer["OOMKilled"])
+            started = datetime.fromisoformat(outer["StartedAt"].replace("Z", "+00:00"))
+            finished = datetime.fromisoformat(outer["FinishedAt"].replace("Z", "+00:00"))
+            self.assertLess(started, finished)
+            if previous_finish is not None:
+                self.assertLessEqual(previous_finish, started)
+            previous_finish = finished
+            if index is None:
+                self.assertFalse(receipt["execution_enabled"])
+                continue
+            row = plan["schedule"][index]
+            self.assertEqual(row["request_index"], index)
+            intent = driver.common.json_value((attempt / f"{stem}-intent.json").read_bytes())
+            self.assertEqual(intent["request_index"], index)
+            self.assertEqual(receipt["capture"]["input_requested"], len(frame_request(requests[index])))
+            self.assertEqual(receipt["capture"]["input_written"], receipt["capture"]["input_requested"])
+            input_record, report = [json.loads(line) for line in raw.splitlines()]
+            for key in ("suite_sha256", "implementation_sha256"):
+                self.assertEqual(intent[key], row[key])
+                for record in (input_record, report, receipt["outcome"]):
+                    self.assertEqual("sha256:" + record[key], row[key])
+            self.assertEqual(report["kind"], "restricted_pytest_curation_types_batch03_v1")
+            self.assertEqual(report["grammar_version"], row["admission"])
+            self.assertEqual(
+                report["registry_sha256"],
+                image["inputs_sha256"]["config/sandbox/implementation-registry.json"],
+            )
+            self.assertEqual(
+                hashlib.sha256(report["transcript"].encode()).hexdigest(), report["transcript_sha256"]
+            )
+            self.assertEqual(report["pytest_exit_code"], 0)
+            self.assertTrue(report["collection_completed"])
+            self.assertTrue(report["suite_completed"])
+            self.assertTrue(report["transcript_complete"])
+            self.assertEqual(report["collection_failures"], [])
+            self.assertEqual(len(report["collection"]), row["case_count"])
+            self.assertEqual(len(report["reports"]), 3 * row["case_count"])
+            for collection in report["collection"]:
+                phases = [event for event in report["reports"] if event["nodeid"] == collection["nodeid"]]
+                self.assertEqual([event["when"] for event in phases], ["setup", "call", "teardown"])
+                self.assertTrue(
+                    all(event["outcome"] == "passed" and event["wasxfail"] is False for event in phases)
+                )
+            reports += len(report["reports"])
+            outcome = receipt["outcome"]
+            self.assertEqual(
+                [outcome[key] for key in ("status", "collected", "passed", "failed")], row["expected_outcome"]
+            )
+            self.assertEqual(outcome["skipped"], 0)
+            count = totals.setdefault(row["task_id"], {"original_inputs": 0, "separate_controls": 0})
+            count[row["role"]] += outcome["passed"]
+        self.assertEqual((len(seen), reports), (25, 672))
+        self.assertEqual(
+            totals,
+            {
+                "Mbpp/554": {"original_inputs": 107, "separate_controls": 5},
+                "Mbpp/11": {"original_inputs": 106, "separate_controls": 6},
+            },
+        )
+        self.assertEqual(result["case_counts_by_candidate"], totals)
+        self.assertEqual(result["passed_cases"], 224)
+        self.assertEqual(
+            [
+                result[key]
+                for key in (
+                    "passed_original_cases",
+                    "passed_proposed_domain_original_cases",
+                    "passed_upstream_only_original_cases",
+                    "passed_separate_control_cases",
+                )
+            ],
+            [213, 212, 1, 11],
+        )
+        self.assertEqual(result["request_indices"], list(range(24)))
+        self.assertEqual(result["unique_container_count"], len(seen))
+        self.assertTrue(summary["complete"])
+        self.assertTrue(summary["shared_services_unchanged"])
+        self.assertTrue(summary["prepared_evidence_unchanged"])
+        self.assertEqual(
+            [summary[key] for key in ("planned_requests", "retained_requests", "started_requests")],
+            [24, 24, 24],
+        )
+        self.assertEqual([summary[key] for key in ("unstarted_requests", "unretained_requests")], [0, 0])
+        self.assertFalse(result["research_approval"])
+        self.assertFalse(result["automatic_retry"])

@@ -257,13 +257,21 @@ BATCH02_REQUEST_RECEIPTS = {
     f"records/curation/development-reference-batch-02-validation/attempt-01/request-{index}.json": index
     for index in range(13, 49)
 }
+BATCH03_REQUEST_RECEIPTS = {
+    f"records/curation/development-reference-batch-03-validation/attempt-01/request-{index:02}.json": index
+    for index in range(24)
+}
 CURATION_OUTPUT_RECEIPTS = (
     frozenset(
         f"records/curation/development-reference-validation/attempt-01/{stem}.json"
         for stem in ("probe", *(f"request-{index:02}" for index in range(49)))
     )
     | frozenset(BATCH02_REQUEST_RECEIPTS)
-    | {"records/curation/development-reference-batch-02-validation/attempt-01/probe.json"}
+    | frozenset(BATCH03_REQUEST_RECEIPTS)
+    | {
+        "records/curation/development-reference-batch-02-validation/attempt-01/probe.json",
+        "records/curation/development-reference-batch-03-validation/attempt-01/probe.json",
+    }
 )
 
 
@@ -553,10 +561,13 @@ def verified_batch02_history_finding(name: str, entry: dict[str, Any], root: Pat
 
 
 BATCH03_REGISTRY_BEFORE = "records/curation/development-reference-batch-03-validation/registry-before.json"
+BATCH03_REUSABLE_BEFORE = (
+    "records/curation/development-reference-batch-03-validation/reusable-image-before.json"
+)
 BATCH03_HISTORY = "records/curation/development-reference-batch-03/historical-sources.json"
 BATCH03_HISTORY_IDENTITY = "sha256:c13415be708efe8409ea368a4510c45458e27df5854f9d99783f223018a1513b"
 BATCH03_HISTORICAL_FILES = {
-    "config/sandbox/reusable-image.json": "sha256:204f74ad790e4c5a62b41f162aa3bc4fb2d1870aef0237a58b3487eb856fedf6",
+    BATCH03_REUSABLE_BEFORE: "sha256:204f74ad790e4c5a62b41f162aa3bc4fb2d1870aef0237a58b3487eb856fedf6",
     "records/curation/development-reference-batch-02-validation/attempt-01/image.json": "sha256:7ea36c8ffd06de661b1d4e63d68a3476ab158b884220711665a8d9a35bc7cef1",
     "records/curation/development-reference-batch-02-validation/attempt-01/plan.json": "sha256:2b784733f5485f3d7ac43857cad8a736325b6b09cb81ee98fc11c78877c688cb",
     "records/curation/development-reference-batch-02-validation/attempt-01/runtime.json": "sha256:1e4bae966c5c85a4571826e7e51f8ac8ead44da38885a08302ff6166e21919bf",
@@ -622,7 +633,7 @@ def batch03_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
 def verified_batch03_finding(
     name: str, entry: dict[str, Any], root: Path = ROOT, expected: dict[str, bytes] | None = None
 ) -> bool:
-    """Exempt only recomputed finite pair-table and exact registry hash fields."""
+    """Bind finite pair, registry and request-outcome hashes to verified source bytes."""
     from scripts.curation import prepare_reference_batch03 as preparation
 
     if entry.get("type") != "Hex High Entropy String" or name not in {
@@ -630,6 +641,7 @@ def verified_batch03_finding(
         "config/sandbox/implementation-registry.json",
         BATCH03_REGISTRY_BEFORE,
         f"{preparation.RECORDS}/proposed-registry.json",
+        *BATCH03_REQUEST_RECEIPTS,
     }:
         return False
     try:
@@ -637,10 +649,12 @@ def verified_batch03_finding(
         if not expected:
             return False
         raw = batch02_bytes(root, name)
-        lines = raw.decode().splitlines()
+        text = raw.decode()
+        lines = text.splitlines()
         line = entry.get("line_number")
         if type(line) is not int or not 1 <= line <= len(lines):
             return False
+        value: str | None = None
         if name.endswith("curation_types.py"):
             assignments = [
                 node
@@ -679,6 +693,40 @@ def verified_batch03_finding(
             if len(values) != 1:
                 return False
             value = values[0]
+        elif name in BATCH03_REQUEST_RECEIPTS:
+            from scripts.curation import reference_batch03_baseline as baseline
+
+            master_raw = batch02_bytes(root, f"{preparation.RECORDS}/plan.json")
+            if preparation.common.digest(master_raw) != baseline.MASTER:
+                return False
+            master = json.loads(master_raw, object_pairs_hook=unique_json_object)
+            row = master["schedule"][BATCH03_REQUEST_RECEIPTS[name]]
+            record = json.loads(text, object_pairs_hook=unique_json_object)
+            canonical = json.dumps(record, indent=2, allow_nan=False)
+            if (
+                text not in {canonical, canonical + "\n"}
+                or type(record) is not dict
+                or type(record.get("outcome")) is not dict
+            ):
+                return False
+            outcome = record["outcome"]
+            fragment = '  "outcome": ' + json.dumps(outcome, indent=2).replace("\n", "\n  ")
+            start = canonical.find(fragment)
+            first_line = canonical[:start].count("\n") + 1
+            if start < 0 or not first_line < line < first_line + len(fragment.splitlines()) - 1:
+                return False
+            for field, path_key in (
+                ("suite_sha256", "suite_path"),
+                ("implementation_sha256", "reference_path"),
+            ):
+                material = batch02_bytes(root, row[path_key])
+                digest = hashlib.sha256(material).hexdigest()
+                if material != expected[row[path_key]] or row[field] != "sha256:" + digest:
+                    return False
+                if outcome.get(field) != digest:
+                    return False
+                if re.fullmatch(rf'    "{field}": "{digest}",?', lines[line - 1]):
+                    value = digest
         else:
             if raw != expected[name]:
                 return False
@@ -686,7 +734,7 @@ def verified_batch03_finding(
             if match is None:
                 return False
             value = match[1]
-        return entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
+        return type(value) is str and entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
     except (OSError, UnicodeError, ValueError, TypeError, KeyError, SyntaxError, RecursionError):
         return False
 
