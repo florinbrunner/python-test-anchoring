@@ -1652,6 +1652,24 @@ class InstallerControllerTests(unittest.TestCase):
             with self.subTest(bad=bad[-50:]), self.assertRaises(ValueError):
                 provision.quota_headroom(bad)
 
+    def test_quota_accepts_only_the_retained_warning_suffix_without_relaxing_admission(self):
+        quota = self.quota()
+        row = next(line for line in quota.splitlines() if line.startswith("Scratch:"))
+        warned = quota.replace(row, row + "   WARNING")
+        self.assertEqual(provision.quota_headroom(warned), provision.quota_headroom(quota))
+        for suffix in ("WARN", "warning", "WARNING extra", "WARNING WARNING"):
+            with self.subTest(suffix=suffix), self.assertRaisesRegex(ValueError, "scratch quota row"):
+                provision.quota_headroom(quota.replace(row, row + " " + suffix))
+        archive = Path(__file__).resolve().parents[2] / "records/compute/2026-11-08-admission-followup"
+        report = json.loads((archive / "report.json").read_bytes())
+        retained = report["metadata"]["quota"]["stdout"]
+        # The actual row now parses, but its conservative mixed-unit bound is
+        # negative. This is a refusal, not evidence that actual quota is exceeded.
+        with self.assertRaisesRegex(ValueError, "Conservative quota headroom is negative"):
+            provision.quota_headroom(retained)
+        with self.assertRaisesRegex(ValueError, "Conservative quota headroom is negative"):
+            provision.quota_headroom(retained.replace("WARNING", ""))
+
     def test_actual_job_requires_cpu_identity_restart_and_resource_matches(self):
         self.assertEqual(provision.job_admission(self.job(), "123", "ice-node.example"), 1740)
         for old, new in [
@@ -3058,6 +3076,65 @@ class InstallationLayoutTests(unittest.TestCase):
 
 
 class TargetedFollowupTests(unittest.TestCase):
+    def test_retained_followup_preserves_original_bytes_sources_and_unknown_gates(self):
+        import scripts.slurm as package
+
+        archive = Path(__file__).resolve().parents[2] / "records/compute/2026-11-08-admission-followup"
+        report = json.loads((archive / "report.json").read_bytes())
+        observation = json.loads((archive / "observation.json").read_bytes())
+        provenance = observation["provenance"]
+        self.assertEqual(
+            hashlib.sha256((archive / "report.json").read_bytes()).hexdigest(), provenance["report_sha256"]
+        )
+        self.assertEqual(len((archive / "report.json").read_bytes()), provenance["report_bytes"])
+        checksums = {}
+        for line in (archive / "SHA256SUMS").read_text().splitlines():
+            digest, name = line.split("  ")
+            checksums[name] = digest
+            self.assertEqual(hashlib.sha256((archive / name).read_bytes()).hexdigest(), digest)
+        self.assertEqual(set(checksums), {p.name for p in archive.iterdir()} - {"SHA256SUMS"})
+        for name, digest in report["helper_sha256"].items():
+            snapshot = (archive / (name + ".txt")).read_bytes()
+            self.assertEqual(hashlib.sha256(snapshot).hexdigest(), digest)
+            self.assertEqual(provenance["helper_snapshots"][name]["sha256"], digest)
+            self.assertEqual(provenance["helper_snapshots"][name]["bytes"], len(snapshot))
+        for field, name in (
+            ("payload_sha256", "pace_followup.py"),
+            ("validator_sha256", "pace_followup_validation.py"),
+            ("transport_sha256", "pace_preflight.py"),
+        ):
+            self.assertEqual(report[field], report["helper_sha256"][name])
+        # Exact reviewed engineering helpers only. Their collection entry points
+        # are not invoked, and no generated research Python is imported.
+        producer = ModuleType("original_followup")
+        exec(
+            compile((archive / "pace_followup.py.txt").read_bytes(), "archived-followup", "exec"),
+            producer.__dict__,
+        )
+        validator = ModuleType("original_followup_validation")
+        with patch.object(package, "pace_followup", producer):
+            exec(
+                compile(
+                    (archive / "pace_followup_validation.py.txt").read_bytes(),
+                    "archived-followup-validation",
+                    "exec",
+                ),
+                validator.__dict__,
+            )
+        validator.validate_metadata(report["metadata"])
+        metadata = report["metadata"]
+        self.assertEqual(
+            {name: metadata[name]["status"] for name in ("quota", "parent_mount", "cgroup_config")},
+            observation["observations"]["statuses"],
+        )
+        self.assertEqual(metadata["parent_mount"]["mount"]["filesystem_type"], "lustre")
+        self.assertEqual(
+            metadata["cgroup_config"]["fields"], observation["observations"]["cgroup_config_fields"]
+        )
+        self.assertTrue(
+            all(metadata[key] is False and observation["gates"][key] is False for key in producer.FLAGS)
+        )
+
     def quota_row(self, content="", status="unavailable", code=None):
         return {
             "argv": followup.QUOTA,

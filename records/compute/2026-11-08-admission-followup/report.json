@@ -1,0 +1,306 @@
+{
+  "owner": "Florin lead / T030",
+  "purpose": "Read-only admission-followup-v3 evidence; no provisioning",
+  "review_by": "2026-11-08",
+  "retention": "Integrate validated metadata and hashes in T030; remove this local report after exact-byte archival is verified",
+  "payload_sha256": "e3a7bebbbfae5da7816ed3bb0a4b45445cf4b21edaf97a690adbb774b05de02e",
+  "transport_sha256": "e04b4460ff5cdb4cfbc89a8639682120bf118c0c7d5d10ad51a9b03e24209fcf",
+  "metadata": {
+    "schema_version": 3,
+    "mode": "admission-followup-v3",
+    "observed_utc": "2026-11-08T23:33:11.496476+00:00",
+    "identity": {
+      "hostname": "login-ice-gnr-1.pace.gatech.edu",
+      "uid": 3030262,
+      "principal": "fbrunner3"
+    },
+    "quota": {
+      "argv": [
+        "/opt/pace-common/bin/pace-quota"
+      ],
+      "timeout_seconds": 45,
+      "started_utc": "2026-11-08T23:33:11.496995+00:00",
+      "finished_utc": "2026-11-08T23:33:11.698553+00:00",
+      "status": "ok",
+      "exit": 0,
+      "stdout": "\nGathering storage and job accounting information for user: fbrunner3\n\n  ** Please note that the information and display format of this tool **\n  ** is subject to change and should *not* be used for scripting.    **\n\n\n\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\n                                          Welcome to the ICE Cluster!                                           \n================================================================================================================\u001b[m\n\u001b[94m * Your Name (as PACE knows it)          :   \u001b[mFlorin Dominik Brunner        \n\u001b[94m * UserID                                :   \u001b[m3030262                       \n\u001b[94m * Username                              :   \u001b[mfbrunner3                     \n\u001b[94m * Your Email (for PACE contact)         :   \u001b[m                              \n\n\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\u001b[91m=\n                                                  ICE Storage                                                   \n================================================================================================================\u001b[m\nFilesystem                                             Usage (GB)    Limit      %   File Count      Limit      %\nHome:/home/hice1/fbrunner3                                    7.1     30.0  23.8%   \nScratch:/storage/ice1/6/2/fbrunner3                         283.4    300.0  94.5%       128026    1000000  12.8%   WARNING\n",
+      "stdout_sha256": "2483523d064c1eca5819ae8104fbea8a70c9943e3f90c956b535ccdb1caec393",
+      "observed_bytes": 2680,
+      "observed_sha256": "2483523d064c1eca5819ae8104fbea8a70c9943e3f90c956b535ccdb1caec393"
+    },
+    "parent_mount": {
+      "path": "/storage/ice1/6/2/fbrunner3",
+      "observed_utc": "2026-11-08T23:33:11.698649+00:00",
+      "status": "ok",
+      "identity_before": {
+        "device": 286833644,
+        "inode": 198158443666765436,
+        "uid": 3030262,
+        "gid": 2626,
+        "mode": 16832,
+        "size": 4096,
+        "mtime_ns": 1791910471000000000,
+        "ctime_ns": 1791910471000000000
+      },
+      "identity_after": {
+        "device": 286833644,
+        "inode": 198158443666765436,
+        "uid": 3030262,
+        "gid": 2626,
+        "mode": 16832,
+        "size": 4096,
+        "mtime_ns": 1791910471000000000,
+        "ctime_ns": 1791910471000000000
+      },
+      "fdinfo": "pos:\t0\nflags:\t02700000\nmnt_id:\t452\nino:\t198158443666765436\n",
+      "mount_id": "452",
+      "observed_bytes": 123268,
+      "observed_lines": 528,
+      "observed_sha256": "d253c010f20e82d8607d65d0e3fb24bfdb5a411625644e5dcb0956a686aa659a",
+      "selected_line": "452 74 2235:70124 / /storage/ice1 rw shared:648 - lustre 172.27.64.26@o2ib,172.27.68.89@o2ib:172.27.64.27@o2ib,172.27.68.90@o2ib:/ice1 rw,seclabel,flock,lazystatfs,encrypt\n",
+      "mount": {
+        "mount_id": "452",
+        "parent_id": "74",
+        "major_minor": "2235:70124",
+        "root": "/",
+        "mountpoint": "/storage/ice1",
+        "filesystem_type": "lustre",
+        "source": "172.27.64.26@o2ib,172.27.68.89@o2ib:172.27.64.27@o2ib,172.27.68.90@o2ib:/ice1"
+      },
+      "failure": null
+    },
+    "cgroup_config": {
+      "path": "/etc/slurm/cgroup.conf",
+      "basis": "sha256:7d155785228a1846964a908939a7042f76d96e5241acedcaf96c6750892491e7",
+      "observed_utc": "2026-11-08T23:33:11.708276+00:00",
+      "status": "ok",
+      "components": [
+        {
+          "path": "/etc",
+          "before": {
+            "device": 64768,
+            "inode": 133,
+            "uid": 0,
+            "gid": 0,
+            "mode": 16877,
+            "size": 12288,
+            "mtime_ns": 1793800330072295312,
+            "ctime_ns": 1793800330072295312
+          },
+          "after": {
+            "device": 64768,
+            "inode": 133,
+            "uid": 0,
+            "gid": 0,
+            "mode": 16877,
+            "size": 12288,
+            "mtime_ns": 1793800330072295312,
+            "ctime_ns": 1793800330072295312
+          },
+          "link_target": null
+        },
+        {
+          "path": "/etc/slurm",
+          "before": {
+            "device": 64768,
+            "inode": 5419133,
+            "uid": 0,
+            "gid": 0,
+            "mode": 16877,
+            "size": 151,
+            "mtime_ns": 1793653861843136001,
+            "ctime_ns": 1793653861843136001
+          },
+          "after": {
+            "device": 64768,
+            "inode": 5419133,
+            "uid": 0,
+            "gid": 0,
+            "mode": 16877,
+            "size": 151,
+            "mtime_ns": 1793653861843136001,
+            "ctime_ns": 1793653861843136001
+          },
+          "link_target": null
+        },
+        {
+          "path": "/etc/slurm/cgroup.conf",
+          "before": {
+            "device": 64768,
+            "inode": 5419134,
+            "uid": 0,
+            "gid": 0,
+            "mode": 41471,
+            "size": 44,
+            "mtime_ns": 1793653861839136293,
+            "ctime_ns": 1793653861839136293
+          },
+          "after": {
+            "device": 64768,
+            "inode": 5419134,
+            "uid": 0,
+            "gid": 0,
+            "mode": 41471,
+            "size": 44,
+            "mtime_ns": 1793653861839136293,
+            "ctime_ns": 1793653861839136293
+          },
+          "link_target": "/storage/scheduler/slurm/configs/cgroup.conf"
+        },
+        {
+          "path": "/storage",
+          "before": {
+            "device": 64768,
+            "inode": 33743319,
+            "uid": 0,
+            "gid": 0,
+            "mode": 16877,
+            "size": 124,
+            "mtime_ns": 1793653552009226528,
+            "ctime_ns": 1793653552009226528
+          },
+          "after": {
+            "device": 64768,
+            "inode": 33743319,
+            "uid": 0,
+            "gid": 0,
+            "mode": 16877,
+            "size": 124,
+            "mtime_ns": 1793653552009226528,
+            "ctime_ns": 1793653552009226528
+          },
+          "link_target": null
+        },
+        {
+          "path": "/storage/scheduler",
+          "before": {
+            "device": 64768,
+            "inode": 101617912,
+            "uid": 0,
+            "gid": 0,
+            "mode": 16877,
+            "size": 19,
+            "mtime_ns": 1793649526288794991,
+            "ctime_ns": 1793649526288794991
+          },
+          "after": {
+            "device": 64768,
+            "inode": 101617912,
+            "uid": 0,
+            "gid": 0,
+            "mode": 16877,
+            "size": 19,
+            "mtime_ns": 1793649526288794991,
+            "ctime_ns": 1793649526288794991
+          },
+          "link_target": null
+        },
+        {
+          "path": "/storage/scheduler/slurm",
+          "before": {
+            "device": 49,
+            "inode": 2128412773,
+            "uid": 0,
+            "gid": 0,
+            "mode": 16877,
+            "size": 4096,
+            "mtime_ns": 1677877055411980000,
+            "ctime_ns": 1677877055411980000
+          },
+          "after": {
+            "device": 49,
+            "inode": 2128412773,
+            "uid": 0,
+            "gid": 0,
+            "mode": 16877,
+            "size": 4096,
+            "mtime_ns": 1677877055411980000,
+            "ctime_ns": 1677877055411980000
+          },
+          "link_target": null
+        },
+        {
+          "path": "/storage/scheduler/slurm/configs",
+          "before": {
+            "device": 49,
+            "inode": 2129370566,
+            "uid": 0,
+            "gid": 0,
+            "mode": 16877,
+            "size": 4096,
+            "mtime_ns": 1792502122050540274,
+            "ctime_ns": 1792502122050540274
+          },
+          "after": {
+            "device": 49,
+            "inode": 2129370566,
+            "uid": 0,
+            "gid": 0,
+            "mode": 16877,
+            "size": 4096,
+            "mtime_ns": 1792502122050540274,
+            "ctime_ns": 1792502122050540274
+          },
+          "link_target": null
+        },
+        {
+          "path": "/storage/scheduler/slurm/configs/cgroup.conf",
+          "before": {
+            "device": 49,
+            "inode": 1781476255,
+            "uid": 0,
+            "gid": 0,
+            "mode": 33188,
+            "size": 85,
+            "mtime_ns": 1743837498916776000,
+            "ctime_ns": 1743837498919811000
+          },
+          "after": {
+            "device": 49,
+            "inode": 1781476255,
+            "uid": 0,
+            "gid": 0,
+            "mode": 33188,
+            "size": 85,
+            "mtime_ns": 1743837498916776000,
+            "ctime_ns": 1743837498919811000
+          },
+          "link_target": null
+        }
+      ],
+      "resolved_path": "/storage/scheduler/slurm/configs/cgroup.conf",
+      "failure": null,
+      "stdout": "ConstrainCores=yes\nConstrainRAMSpace=yes\nConstrainSwapSpace=yes\n",
+      "stdout_sha256": "6b7111be006718f4ee800e67caedd47109c2b62615cf37cd940224f1b2b60c42",
+      "observed_bytes": 85,
+      "observed_sha256": "ad387dd817ab477357e88b3e09e1253c5dcf1aa99b6b0a7421a3edc3e01d384c",
+      "fields": {
+        "CgroupPlugin": null,
+        "CgroupMountpoint": null,
+        "CgroupJobIdPaths": null,
+        "ConstrainCores": "yes",
+        "ConstrainRAMSpace": "yes",
+        "ConstrainSwapSpace": "yes",
+        "AllowedRAMSpace": null,
+        "AllowedSwapSpace": null,
+        "SignalChildrenProcesses": null,
+        "EnableControllers": null
+      }
+    },
+    "launch_authorized": false,
+    "provisioning_authorized": false,
+    "runtime_verified": false,
+    "allocation_bound_verified": false,
+    "containment_verified": false
+  },
+  "validator_sha256": "2cdaa3ba85b680bbc2a4a101103eb4eeb3bf381d98690389bc88b6fa0dcd9891",
+  "helper_sha256": {
+    "pace_preflight.py": "e04b4460ff5cdb4cfbc89a8639682120bf118c0c7d5d10ad51a9b03e24209fcf",
+    "__init__.py": "6a7ca03136846c29b51dd1c7edb78a969ec787aba150725005b7b5b5135d007f",
+    "pace_metadata.py": "1bd86c2ada1d316fc48a30534c3c55bad5c3b6e71554ef03786cd1e51ab48f88",
+    "pace_admission.py": "49350dc64becb099c8ca61d96b1c302266961befcbf6c9910718b4bb305bdb17",
+    "pace_admission_validation.py": "b9687cc060600535e95c1a25bb9ea3d714432d9daa55bd9332aabf593320c408",
+    "pace_followup.py": "e3a7bebbbfae5da7816ed3bb0a4b45445cf4b21edaf97a690adbb774b05de02e",
+    "pace_followup_validation.py": "2cdaa3ba85b680bbc2a4a101103eb4eeb3bf381d98690389bc88b6fa0dcd9891"
+  }
+}

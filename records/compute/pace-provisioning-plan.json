@@ -2,7 +2,7 @@
   "version": 1,
   "task": "T030",
   "owner": "Florin lead; Christopher accountable for inference",
-  "status": "Partial preparation; owner-run v2 evidence archived and parsed offline; separate targeted follow-up prepared for quota, exact-parent mount and configured cgroup path, not run; provisioning pending",
+  "status": "Partial preparation; owner-run v2 and targeted v3 follow-up evidence archived; current storage admission fails and provisioning remains pending",
   "recorded_date": "2026-11-07",
   "launch_authorized": false,
   "provisioning_authorized": false,
@@ -20,7 +20,7 @@
       "metadata_bytes": 131072,
       "session_output_bytes": 262144
     },
-    "remaining_action": "Independently review the exact targeted follow-up payload, validator and unchanged transport route before any owner command. The existing association/QoS rows need no repeat login. Independent quantitative filesystem policy and all provisioning gates remain required.",
+    "remaining_action": "The owner completed the reviewed follow-up; no repeat authentication action is needed for those observations. Lead reconciles a concrete capacity and installation plan, independently supported filesystem allocation bounds and actual job containment before any provisioning.",
     "latest_attempt": {
       "reported_date": "2026-11-07",
       "observed_at": "2026-11-07T18:58:53.674112+00:00",
@@ -42,10 +42,10 @@
       "interpretation": "Unknown fields remain unknown. No filesystem allocation bound, scheduler admission, future job containment/termination, installation or authorization is inferred.",
       "evidence": "records/compute/2026-11-08-admission-report/observation.json",
       "derivation": "records/compute/2026-11-08-admission-report/derivation.json",
-      "remaining": "Fresh quota timed out, mountinfo exceeded its bound and cgroup configuration returned error with unknown cause. These historical failures remain unchanged; a separate v3 follow-up is prepared but has not run."
+      "remaining": "Historical quota timeout, mountinfo output limit and cgroup error remain unchanged in the exact v2 report. The separately retained v3 follow-up resolves these three observations at its own later timestamp; it does not refresh path, association or QoS observations."
     },
     "admission_followup_v3": {
-      "status": "Prepared locally; not executed on PACE; fresh exact-helper review required before owner action",
+      "status": "Owner completed the independently reviewed helper on November 8 at 23:33:11 UTC; quota, held-parent mount and cgroup configuration statuses are ok",
       "payload": "scripts/slurm/pace_followup.py",
       "validator": "scripts/slurm/pace_followup_validation.py",
       "mode": "admission-followup-v3",
@@ -53,10 +53,15 @@
       "observations": "Fixed quota once with 45-second timeout; exact held parent fdinfo mnt_id and matching bounded mountinfo record; exact /etc/slurm/cgroup.conf based on the archived v2 SLURM_CONF observation, with trusted observed symlink traversal or precise failure diagnostics",
       "bounds": "155-second hard payload deadline through emission; 240-second session; 131072-byte report; 262144-byte session stream; 16384-byte command/selected output; 1048576-byte, 8192-line, 16384-byte-per-line mount stream; 65536-byte cgroup file; at most 8 symlinks and 64 component observations",
       "report_path": ".agent-state/pace-admission-followup-T030-e6.json",
-      "interpretation": "All five authorization/verification flags false. Historical failures remain unknown until separately collected evidence is reviewed. Mount metadata cannot establish quantitative allocation charges, and configuration cannot establish future job limits or termination. No installation, launch, path search, repeat association/QoS inventory or current authentication request."
+      "interpretation": "All five authorization/verification flags remain false. Scratch displays 283.4/300.0 GB and WARNING, about 16.6 GB nominal headroom. Parent mount is Lustre; trusted traversal retained ConstrainCores, ConstrainRAMSpace and ConstrainSwapSpace as yes, with missing fields unknown. These resolve observation gaps, not quantitative allocation charges, current job containment, termination or provisioning authority. No repeated association/QoS inventory occurred.",
+      "evidence": "records/compute/2026-11-08-admission-followup/observation.json"
     }
   },
   "historical_evidence": [
+    {
+      "path": "records/compute/2026-11-08-admission-followup/observation.json",
+      "meaning": "Actual single owner-run follow-up at 23:33:11 UTC, with exact report and seven reviewed helper snapshots; two identical transcripts corroborate the same run. Quota, mount and cgroup observations succeeded. Displayed headroom is below provisional installation and runtime budgets; filesystem charging, effective job containment and provisioning remain unverified."
+    },
     {
       "path": "records/compute/2026-11-08-admission-report/observation.json",
       "meaning": "Actual owner-run login observations at 05:36 UTC, with exact original report and reviewed helper snapshots. Course root absent; selected Slurm policy and raw association/QoS output retained. Quota timeout, mount output_limit and cgroup error remain unknown. Separate offline derivation corrects empty final -P columns without changing the original report; no installation or runtime proof."
@@ -102,7 +107,19 @@
     "runtime_phase_budget_bytes": 18528255489,
     "admission": "Provisional metadata-based plan, not observed installed usage. The 198 selected wheels match existing locked hashes; ZIP footer/index metadata supplies declared expansion sizes. Install while runtime caches remain empty; only enable their 6 GB allowance after verified disposal of the exact owned wheelhouse/staging. Allocated blocks, inode use and fresh quota still require checks; no shared-cache spill or cleanup of other projects.",
     "monitoring": "The future reviewed installer must use an exclusively created course root, course TMPDIR, no pip cache or bytecode compilation, exact whole-wheel hashes, and bounded stages with allocated-block accounting. Enforce both phase budgets within 20 GB; stop on unexpected files or size. Retain partial course artifacts with owner/next action until reconciled; do not retry implicitly. Fresh filesystem allocation-unit evidence and conservative per-entry rounding/directory/metadata bounds are required; polling is not an aggregate disk quota.",
-    "installation_admission": "After whole-wheel verification, inspect all staged indices and destination mappings to bound each block-rounded file, implicit directory and pip-generated metadata before starting pip. The retained 62,625 member count permits almost 256,512,000 bytes of file-rounding overhead at 4 KiB or 4,104,192,000 bytes at 64 KiB, excluding directories; the latter exceeds the provisional 1 GB allowance. Recompute from fresh allocation-unit and quota evidence; do not treat the aggregate planning estimate or polling as an enforced peak."
+    "installation_admission": "After whole-wheel verification, inspect all staged indices and destination mappings to bound each block-rounded file, implicit directory and pip-generated metadata before starting pip. The retained 62,625 member count permits almost 256,512,000 bytes of file-rounding overhead at 4 KiB or 4,104,192,000 bytes at 64 KiB, excluding directories; the latter exceeds the provisional 1 GB allowance. Recompute from fresh allocation-unit and quota evidence; do not treat the aggregate planning estimate or polling as an enforced peak.",
+    "current_quota_evidence": "records/compute/2026-11-08-admission-followup/observation.json",
+    "current_storage_disposition": {
+      "observed_utc": "2026-11-08T23:33:11.496476+00:00",
+      "scratch_usage_display_gb": "283.4",
+      "scratch_limit_display_gb": "300.0",
+      "nominal_headroom_display_gb": "16.6",
+      "conservative_headroom_lower_bound_bytes": -4505807104,
+      "free_file_entries": 871974,
+      "interpretation": "Rounded GB display semantics remain unverified. The negative conservative decimal-limit/binary-usage bound means byte headroom cannot be established; it is not proof of actual quota exceedance. Nominal 16.6 GB, or about 17.82 decimal GB if interpreted as GiB, is below the provisional 17.937 GB installation budget. Neither phase is admitted.",
+      "admission": "The existing conservative 20 GB headroom requirement and 20 GB course ceiling remain unchanged. Exact WARNING suffix recognition corrects local parsing without changing capacity calculations. No installation, alternate course root or cleanup of other projects is authorized.",
+      "next_owner_action": "Lead reconciles a concrete storage and installation plan; any consequential storage choice requires the owner. No new owner collection is required for this local correction."
+    }
   },
   "installation_plan": {
     "inference_lock": "requirements/inference.txt",
@@ -128,12 +145,13 @@
     "prepared_input_boundary": "pace_launch binds the fixed local export and a reviewed plan hash, persists a unique T030 CPU submission intent and fresh quota/filesystem admission before any injected submit callback, and reconciles ambiguous responses by job name/principal without resubmitting. The held 2-CPU/8-GiB/30-minute script requests no GPU and no requeue. Its job entry checks scontrol resources, pidinfo self-membership, a unified job_<id> cgroup, quota and tree accounting before calling run_prepared. Fixture results are engineering evidence only; live route, current quota, independently justified filesystem bound, cgroup/job behavior and whole-job supervision remain unverified. No remote write or CPU submission until independent concrete-plan review.",
     "layout_admission": "scripts/slurm/pace_layout.py inspects fully verified staged wheels through held descriptors, maps the fixed Python 3.11 venv scheme, rejects protected-path/cross-wheel collisions and nonempty site-packages, and estimates rounded member files, directories, entry-point wrappers, generated metadata and adjacent temporary files. The controller must bind the actual empty-venv scheme, add existing course usage and reserved logs/results, and refuse an estimate beyond 20 GB. No estimate establishes a filesystem quota or installed runtime.",
     "local_export": "pace_export binds the fixed committed controller FILES and supplied allocation evidence into an exclusive local bundle. pace_launch adds a length/hash-checked frame and exclusive receiver, but has no SSH/SFTP client or live transport. Evidence hashes do not establish allocation-policy truth; filesystem deadlines remain cooperative.",
-    "cpu_launcher": "pace_launch renders the held CPU script and starts stdlib-first pace_trampoline. The trampoline creates an exclusive logs/cpu-<job-id>.log before importing launcher code, supervises the pace_launch.run_job child through pace_runtime, and caps combined metadata/output at 1 MB without a global file-size limit. It records only validated job identity and separate child-group-signal/direct-reap results; this is not whole-job termination proof. Existing submit intent, parent fsync, persisted sbatch ID, fresh admission, pidinfo/cgroup and receiver evidence checks are fixture-tested. The owner has completed read-only v2 metadata collection; no live CPU launch transport, allocation, site containment or install evidence is recorded."
+    "cpu_launcher": "pace_launch renders the held CPU script and starts stdlib-first pace_trampoline. The trampoline creates an exclusive logs/cpu-<job-id>.log before importing launcher code, supervises the pace_launch.run_job child through pace_runtime, and caps combined metadata/output at 1 MB without a global file-size limit. It records only validated job identity and separate child-group-signal/direct-reap results; this is not whole-job termination proof. Existing submit intent, parent fsync, persisted sbatch ID, fresh admission, pidinfo/cgroup and receiver evidence checks are fixture-tested. The owner has completed read-only v2 and targeted v3 metadata collection; no live CPU launch transport, allocation, site containment or install evidence is recorded."
   },
-  "next_action": "Fresh independent exact-head review of the separate targeted follow-up on PR #110; then the lead owns any owner collection request. The mode is prepared, not run. Original v2 quota timeout, mountinfo output limit and cgroup error remain unresolved. T030 epoch 6 remains in review with Christopher accountable. Independent filesystem allocation policy, concrete installation review, actual environment/package/ABI/checkpoint proof and all scientific/run gates remain required.",
+  "next_action": "Lead independently reviews this evidence and narrow parser correction on PR #110, then resolves the concrete capacity and installation plan. The completed follow-up needs no repeat owner collection. Current displayed quota headroom is below retained provisional budgets and the unchanged conservative admission threshold. T030 epoch 6 remains in review with Christopher accountable. Quantitative filesystem allocation policy, actual job containment, concrete installation review, environment/package/ABI/checkpoint proof and all scientific/run gates remain required. Preserve November 19 readiness and November 26 recovery.",
   "retention": {
     "review_by": "2026-11-08",
     "consumer": "T030 provisioning reviewer and T006 manifest owner",
     "retain": "Reviewed plan, actual observations and installed/checkpoint provenance through grading; supersede explicitly with evidence-linked updates. Delete local duplicate report only after exact-byte durable archival is verified."
-  }
+  },
+  "updated_date": "2026-11-08"
 }

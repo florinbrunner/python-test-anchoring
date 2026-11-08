@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "task": "T030",
+  "recorded_date": "2026-11-08",
+  "observed_utc": "2026-11-08T23:33:11.496476+00:00",
+  "observed_local": "2026-11-08T18:33:11.496476-05:00",
+  "owner": "Florin lead; Christopher accountable for inference",
+  "evidence_type": "Actual owner-run read-only login observations; exact report and reviewed helper snapshots",
+  "provenance": {
+    "owner_action": "Florin reported that the report saved successfully and supplied two identical terminal transcripts. Both transcripts corroborate one collection, not two runs.",
+    "owner_request": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6718285120",
+    "helper_review": "https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6718282397",
+    "source_report": ".agent-state/pace-admission-followup-T030-e6.json in the primary checkout",
+    "report_file": "report.json",
+    "report_bytes": 13825,
+    "report_sha256": "1d11f21137a86fb731a80bbcd963145918eafaa57723f780a26ef300817ded01",
+    "helper_commit": "58c92e28dfd437e8bc6fb34e6dca802fb472bccd",
+    "helper_snapshots": {
+      "pace_preflight.py": {
+        "git_path": "scripts/slurm/pace_preflight.py",
+        "snapshot": "pace_preflight.py.txt",
+        "bytes": 15947,
+        "sha256": "e04b4460ff5cdb4cfbc89a8639682120bf118c0c7d5d10ad51a9b03e24209fcf"
+      },
+      "__init__.py": {
+        "git_path": "scripts/slurm/__init__.py",
+        "snapshot": "__init__.py.txt",
+        "bytes": 74,
+        "sha256": "6a7ca03136846c29b51dd1c7edb78a969ec787aba150725005b7b5b5135d007f"
+      },
+      "pace_metadata.py": {
+        "git_path": "scripts/slurm/pace_metadata.py",
+        "snapshot": "pace_metadata.py.txt",
+        "bytes": 9675,
+        "sha256": "1bd86c2ada1d316fc48a30534c3c55bad5c3b6e71554ef03786cd1e51ab48f88"
+      },
+      "pace_admission.py": {
+        "git_path": "scripts/slurm/pace_admission.py",
+        "snapshot": "pace_admission.py.txt",
+        "bytes": 21359,
+        "sha256": "49350dc64becb099c8ca61d96b1c302266961befcbf6c9910718b4bb305bdb17"
+      },
+      "pace_admission_validation.py": {
+        "git_path": "scripts/slurm/pace_admission_validation.py",
+        "snapshot": "pace_admission_validation.py.txt",
+        "bytes": 14723,
+        "sha256": "b9687cc060600535e95c1a25bb9ea3d714432d9daa55bd9332aabf593320c408"
+      },
+      "pace_followup.py": {
+        "git_path": "scripts/slurm/pace_followup.py",
+        "snapshot": "pace_followup.py.txt",
+        "bytes": 19478,
+        "sha256": "e3a7bebbbfae5da7816ed3bb0a4b45445cf4b21edaf97a690adbb774b05de02e"
+      },
+      "pace_followup_validation.py": {
+        "git_path": "scripts/slurm/pace_followup_validation.py",
+        "snapshot": "pace_followup_validation.py.txt",
+        "bytes": 12740,
+        "sha256": "2cdaa3ba85b680bbc2a4a101103eb4eeb3bf381d98690389bc88b6fa0dcd9891"
+      }
+    },
+    "terminal_transcript_bytes": 10828,
+    "terminal_transcript_sha256": "3746b40af48c24437a17c9741d5548d36160d5f2c76b4bda1cba4e1be24df074",
+    "terminal_transcript_verification": "Each user attachment contains exactly one schema-3 admission-followup-v3 payload equal to the report metadata, the expected saved-report line and no collector-failure diagnostic. Complete attachments remain outside Git and unchanged.",
+    "archival_verification": "Report copied byte for byte without JSON reserialization. Seven helper snapshots came from local git show at the reviewed commit and match every helper_sha256 field and all three top-level source hashes. Strict reviewed validation passes; quota complete-output count and digest, and selected cgroup stdout digest recompute exactly.",
+    "stream_digest_limit": "The mount stream and full cgroup file were filtered by the reviewed collector. Their observed digests are preserved from the exact report; they cannot be independently recomputed from only the retained selected line/configuration fields.",
+    "excluded_material": "Transport authentication, gateway and login banner text and the complete terminal transcripts are excluded. The exact validated quota command output, including its own display banner, remains in the original report.",
+    "outer_transport": "Successful saving implies outer SSH exit 0 under the reviewed source control flow. The report has no separately serialized outer exit receipt.",
+    "time_basis": "Observation time comes from the original report. The later archival commit time is not a second observation."
+  },
+  "observations": {
+    "statuses": {
+      "quota": "ok",
+      "parent_mount": "ok",
+      "cgroup_config": "ok"
+    },
+    "quota_exit": 0,
+    "scratch_display": {
+      "usage_gb": "283.4",
+      "limit_gb": "300.0",
+      "percent": "94.5%",
+      "file_count": 128026,
+      "file_limit": 1000000,
+      "file_percent": "12.8%",
+      "suffix": "WARNING",
+      "nominal_remaining_gb": "16.6"
+    },
+    "home_display": {
+      "usage_gb": "7.1",
+      "limit_gb": "30.0"
+    },
+    "quota_interpretation": "Rounded user-wide values labelled GB. The nominal 16.6 GB difference is not reserved course capacity or a proven byte lower bound. The current conservative decimal-limit/binary-usage calculation is negative; this does not establish actual quota exceedance.",
+    "parent_mount": "Held course-parent descriptor identifies Lustre. This is filesystem identity, not a quantitative allocation charging bound.",
+    "cgroup_config_fields": {
+      "CgroupPlugin": null,
+      "CgroupMountpoint": null,
+      "CgroupJobIdPaths": null,
+      "ConstrainCores": "yes",
+      "ConstrainRAMSpace": "yes",
+      "ConstrainSwapSpace": "yes",
+      "AllowedRAMSpace": null,
+      "AllowedSwapSpace": null,
+      "SignalChildrenProcesses": null,
+      "EnableControllers": null
+    },
+    "cgroup_interpretation": "Trusted traversal of the observed scheduler symlink retained ConstrainCores=yes, ConstrainRAMSpace=yes and ConstrainSwapSpace=yes. Missing configuration values remain null. Login configuration is not actual job containment or whole-job termination proof.",
+    "scope_limit": "The follow-up did not repeat course-root, association or QoS observations; those earlier observations retain their original timestamps."
+  },
+  "storage_disposition": {
+    "course_ceiling_bytes": 20000000000,
+    "provisional_installation_bytes": 17937284439,
+    "provisional_runtime_bytes": 18528255489,
+    "decision": "No installation admission. Displayed headroom is below both retained provisional phase budgets, and actual allocated peak, display units and charging bounds remain unverified. The unchanged controller also requires a conservative 20 GB headroom bound.",
+    "next_owner_action": "Lead reconciles a concrete capacity and installation plan before requesting any consequential storage choice. Do not reduce the admission gate, reclaim other projects or repeat this completed observation to fix local parsing."
+  },
+  "gates": {
+    "launch_authorized": false,
+    "provisioning_authorized": false,
+    "runtime_verified": false,
+    "allocation_bound_verified": false,
+    "containment_verified": false
+  },
+  "unresolved": [
+    "A current affirmative capacity plan within the 20 GB course ceiling and shared user quota, plus independently supported filesystem allocation charging bounds.",
+    "Current job admission, effective containment and whole-job termination evidence.",
+    "Actual course environment provisioning, package/dependency/ABI/checkpoint/runtime verification and scientific/run approvals."
+  ],
+  "scope": "Local archival and offline parser correction only. No PACE connection, remote write, package installation, Slurm submission, model operation or scientific execution occurred during archival.",
+  "targets": "November 19 readiness; November 26 recovery. T030 remains incomplete."
+}

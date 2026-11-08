@@ -449,11 +449,15 @@ lookup checks the recorded authority at observation time; new effects require
 current, unexpired authority. Retry synchronizes the existing intent and attempt
 namespace before submission.
 
-The owner-report archive and offline parser correction have scoped independent
-acceptance at `1a49ee8`. A separate `admission-followup-v3` mode is now prepared
-for the three missing observations. It has not run on PACE and needs independent
-review of its exact helper bytes before any owner command. The v2 report, archived
-helpers and parser bindings remain unchanged.
+The owner-report archive and offline parser correction received scoped independent
+acceptance at `1a49ee8`. Florin then ran the separately reviewed
+`admission-followup-v3` helper at `58c92e28dfd437e8bc6fb34e6dca802fb472bccd`
+on November 8 at **23:33:11 UTC (18:33:11 America/New_York)**. The
+[exact report, provenance and seven helper snapshots](../../records/compute/2026-11-08-admission-followup/observation.json)
+preserve this single successful follow-up; two identical owner transcripts
+corroborate the same run. The v2 report, historical failure statuses, archived
+helpers and parser bindings remain unchanged. No repeat owner collection is needed
+for these observations.
 
 The [follow-up payload](../../scripts/slurm/pace_followup.py) invokes only the
 fixed quota executable, once, with a 45-second timeout. It holds the exact parent
@@ -476,20 +480,41 @@ missing, duplicate or failed fields remain unknown.
 The existing confined transport route and 240-second session limit are unchanged.
 The hard 155-second payload deadline includes frame emission. Reports bind all
 imported helper hashes, use a separate output path and refuse overwrite; no
-authentication or banner bytes are saved. The following command is prepared for
-the lead's later exact-head review, not a current authentication request:
+transport authentication or login banner bytes are saved. The validated quota
+command's own display output is retained exactly. The completed owner command is
+recorded in [Issue #29](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6718285120);
+it must not be rerun merely to correct local interpretation.
 
-```sh
-cd '/Users/florinbrunner/Documents/CSE 8803/course-project-T030-e6-62078662'
-../course-project/.venv/bin/python -m scripts.slurm.pace_preflight collect \
-  --mode admission-followup-v3 \
-  --report '/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-admission-followup-T030-e6.json'
-```
+All three follow-up observations returned `ok`:
 
-The original quota timeout, mount output limit and cgroup error remain unresolved.
-Path, association and QoS data from the completed collection are retained. An
-independently supported quantitative filesystem allocation bound and actual job
-containment remain separate requirements: mount metadata and login configuration
-cannot establish either. All five authorization/verification flags stay false.
-Owner-controlled PACE access, the 20 GB ceiling, scientific and GPU/model gates,
-and November 19 readiness / November 26 recovery targets remain unchanged.
+| Observation | Meaning and limit |
+| --- | --- |
+| Scratch 283.4/300.0 GB, 94.5%; 128,026/1,000,000 files | About 16.6 GB displayed headroom across the user's projects; not reserved capacity or an independently established byte lower bound |
+| Home 7.1/30.0 GB | User quota display only; no alternate course root is approved |
+| Held course-parent mount is Lustre | Resolves mount identity; does not establish allocation charging or an upper bound on installed footprint |
+| `ConstrainCores=yes`, `ConstrainRAMSpace=yes`, `ConstrainSwapSpace=yes` | Trusted traversal of the observed scheduler symlink succeeded; missing settings remain unknown, and login configuration is not effective job containment or whole-job termination proof |
+
+The saved quota row has one trailing `WARNING` token. The offline controller parser
+now recognizes exactly that optional suffix, while preserving the same conservative
+capacity calculation and rejecting other schema changes. On this report the
+conservative mixed-unit bound is negative, so admission still refuses. This means
+sufficient byte headroom cannot be established; it does **not** mean the actual
+quota was exceeded.
+
+Storage is a current provisioning blocker. The nominal 16.6 GB displayed difference
+is below the retained **17,937,284,439-byte installation** and
+**18,528,255,489-byte runtime** phase budgets. Even interpreting the displayed
+difference as GiB yields only about 17.82 decimal GB, below the provisional
+installation budget. Those budgets still omit a verified allocation charging
+bound and actual peak. The controller's unchanged conservative **20 GB** headroom
+requirement also fails; the course ceiling does not reserve space in shared user
+quota. The lead must reconcile a concrete capacity and installation plan before
+any consequential storage choice or installation. Do not reclaim other projects,
+change the course root or weaken the admission gate to fit the display.
+
+Earlier path, association and QoS observations retain their original timestamps;
+the follow-up did not refresh them. Quantitative filesystem allocation support,
+actual job admission/containment, provisioning and runtime verification remain
+pending. All five authorization/verification flags stay false. Owner-controlled
+PACE access, the 20 GB ceiling, scientific and GPU/model gates, and November 19
+readiness / November 26 recovery targets remain unchanged.

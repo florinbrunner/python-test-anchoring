@@ -113,9 +113,16 @@ def quota_headroom(text: str) -> tuple[int, int]:
     if headers != [["Filesystem", "Usage", "(GB)", "Limit", "%", "File", "Count", "Limit", "%"]]:
         raise ValueError("Unexpected quota columns")
     rows = [line.split() for line in plain.splitlines() if line.startswith("Scratch:")]
-    if len(rows) != 1 or len(rows[0]) != 7 or rows[0][0] != "Scratch:/storage/ice1/6/2/fbrunner3":
+    if len(rows) != 1:
         raise ValueError("Unexpected scratch quota row")
-    _, used, limit, percent, count, count_limit, count_percent = rows[0]
+    row = rows[0]
+    # Retained 2026-11-08 output adds exactly this advisory token. It never
+    # changes the capacity calculation or supplies admission authority.
+    if len(row) == 8 and row[-1] == "WARNING":
+        row = row[:-1]
+    if len(row) != 7 or row[0] != "Scratch:/storage/ice1/6/2/fbrunner3":
+        raise ValueError("Unexpected scratch quota row")
+    _, used, limit, percent, count, count_limit, count_percent = row
     if (
         not all(re.fullmatch(r"[0-9]+\.[0-9]", x) for x in (used, limit))
         or not all(re.fullmatch(r"[0-9]+\.[0-9]%", x) for x in (percent, count_percent))
@@ -124,8 +131,10 @@ def quota_headroom(text: str) -> tuple[int, int]:
         raise ValueError("Ambiguous quota values")
     free = int((Decimal(limit) - Decimal("0.1")) * 10**9 - (Decimal(used) + Decimal("0.1")) * 2**30)
     entries = int(count_limit) - int(count)
-    if free < 0 or entries < 0:
-        raise ValueError("Quota already exceeded")
+    if entries < 0:
+        raise ValueError("Quota file count exceeds limit")
+    if free < 0:
+        raise ValueError("Conservative quota headroom is negative; display units remain unverified")
     return free, entries
 
 
