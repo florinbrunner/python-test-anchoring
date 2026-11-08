@@ -76,14 +76,18 @@ class Batch03ExecutionTests(unittest.TestCase):
 
     def test_disabled_phases_stop_before_process_image_or_attempt(self):
         plan, selected = driver.verified_plan()
-        self.assertFalse(driver.BUILD_AUTHORIZED)
+        self.assertTrue(driver.BUILD_AUTHORIZED)
         self.assertFalse(driver.EXECUTION_AUTHORIZED)
-        self.assertFalse(plan["build_authorized"])
+        self.assertTrue(plan["build_authorized"])
         self.assertFalse(plan["execution_authorized"])
         self.assertIsNone(plan["image_manifest_sha256"])
-        disabled = copy.deepcopy(plan)
-        disabled["build_authorized"] = False
-        disabled["execution_authorized"] = False
+        with (
+            patch.object(driver, "BUILD_AUTHORIZED", False),
+            patch.object(driver, "EXECUTION_AUTHORIZED", False),
+        ):
+            disabled, selected = driver.inputs()
+        self.assertFalse(disabled["build_authorized"])
+        self.assertFalse(disabled["execution_authorized"])
         with (
             patch.object(driver, "verified_plan", return_value=(disabled, selected)),
             patch.object(driver, "verified_runtime") as runtime,

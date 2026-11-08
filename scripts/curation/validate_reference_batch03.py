@@ -30,7 +30,7 @@ BUILDER = "scripts/curation/build_supplement.py"
 PYTHON = "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python"
 IMAGE_KEYS = ("base_image", "inputs_sha256", "host_inputs_sha256", "profile_sha256")
 # Separate lead-reviewed activation revisions are required before each phase.
-BUILD_AUTHORIZED = False
+BUILD_AUTHORIZED = True
 EXECUTION_AUTHORIZED = False
 
 
@@ -124,7 +124,7 @@ def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         "schedule": schedule,
         "retention": "One exclusive attempt; persist raw receipts before interpretation. Stop on mismatch or uncertain boundary/cleanup; retain global request indices, all planned denominators, unstarted/unretained counts, and every planned original and control. No automatic retry.",
         "diagnostic_limit": "Assertion outcomes only; no generic same-call actual-value diagnostics.",
-        "next_action": "Build and execution are disabled. Independent exact-head review of the source/oracles, plan, registry, finite admission, operator and concrete build command precedes any activation. A separate review of the actual image, measured capacity and full schedule precedes the sole fresh probe and 24 serial requests. No image or runtime claim exists.",
+        "next_action": "Build-only activation is prepared for independent exact-head review. Do not invoke the concrete build command until the lead approves that exact revision and plan. Execution remains disabled. A separate review of the actual image, measured capacity and full schedule precedes the sole fresh probe and 24 serial requests. No build, image or runtime claim exists.",
     }
     return plan, requests
 

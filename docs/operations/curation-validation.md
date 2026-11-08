@@ -577,7 +577,7 @@ terms and the retained release Apache-2.0 notice remain in the copied records.
 Humans must verify these contributions and substantially revise coursework prose
 before submission.
 
-## Third batch: disabled validation operator
+## Third batch: build-only activation prepared
 
 T038 enrolls exactly the two prepared references, `Split` and `remove_Occ`, by copying
 T037's complete registry proposal. Every earlier registry entry stays unchanged.
@@ -589,11 +589,13 @@ reads these files as bytes and data; it does not import or execute their Python.
 The [new execution plan](../../records/curation/development-reference-batch-03-validation/execution-plan.json)
 preserves all 24 request indices, including original order and duplicates.
 
-Both `BUILD_AUTHORIZED` and `EXECUTION_AUTHORIZED` are false. No build, Docker probe,
-collection or reference execution has occurred in T038, and no batch 03 image is
-claimed. The reusable-image manifest remains unchanged and historical; production
-verification still rejects it for the current sources. Tests reconstruct the exact
-older registry and build operator from the new
+The current revision sets `BUILD_AUTHORIZED=true` and keeps
+`EXECUTION_AUTHORIZED=false` for independent review of the build-only activation.
+The lead must approve this exact revision and command before it is invoked. No
+build, Docker probe, collection or reference execution has occurred in T038, and no
+batch 03 image is claimed. The reusable-image manifest remains unchanged and
+historical; production verification still rejects it for the current sources.
+Tests reconstruct the exact older registry and build operator from the new
 [registry archive](../../records/curation/development-reference-batch-03-validation/registry-before.json)
 and [operator archive](../../records/curation/development-reference-batch-03-validation/build-supplement-before.py.txt),
 so prior evidence and its original identity checks remain intact.
@@ -602,12 +604,28 @@ so prior evidence and its original identity checks remain intact.
 python3 -m scripts.curation.validate_reference_batch03 --plan
 ```
 
-This command only verifies and prints the disabled plan. It binds the complete
+This command only verifies and prints the current plan. It binds the complete
 schedule, source and host hashes, profile, baseline verifier, execution driver and
 fixed build operator. Source and host hash maps are sorted, and verification checks
-the exact serialized plan bytes. The prospective build command uses the fixed
-`reference-batch03` target; its authorization check stops before any process or
-Docker access while this phase remains disabled.
+the exact serialized plan bytes. The initial
+[disabled plan at `71aaddd`](https://github.com/florinbrunner/python-test-anchoring/blob/71aaddd397436ec6e5a9a6e9fbc0bf07615363d5/records/curation/development-reference-batch-03-validation/execution-plan.json)
+remains unchanged in Git, with SHA-256
+`0e41fd0933dd943eda5e2e859d88470a26bdd8233e663f15ed14849e5aa83d3a`.
+Disabled-phase tests still patch both flags to false and verify refusal before
+process, image or attempt access.
+
+The concrete build command below is prepared for exact-head approval; it has not
+been invoked. It uses the unchanged fixed build operator and current plan hash.
+Before the plan later changes for execution, retain the exact bytes supplied to
+the approved build as `build-plan.json`.
+
+```sh
+"/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python" \
+  -m scripts.curation.build_supplement \
+  --target reference-batch03 \
+  --reviewed-operator-sha256 sha256:7b0a8a4a123becc4cf409166858533a57ebc16e04c2c8e2612333e70c66ef480 \
+  --reviewed-plan-sha256 sha256:758ab0c39ef283c9c95f79fd0358b213f35a34b1a2d90972796a04159abeeb1f
+```
 
 After separate approval of each concrete phase, the operator permits one exclusive
 attempt: one fresh verified isolation probe followed by 24 serial requests. It
@@ -623,11 +641,12 @@ domain extension observed only as an engineering control. It supplies no human
 adoption or scientific verdict. T011 custody, its human-review arrays and the two
 human specification/reference reviews before defect preparation remain unchanged.
 
-The next step is independent exact-head review of the two source/oracle proposals,
-finite admission pairs, registry delta, operator, plan and concrete build command.
-Any later build must use the existing approved local inputs and measured spare
-capacity while preserving shared services. A separate review of the actual image,
-capacity, isolation command and full schedule precedes execution activation. T038
+Independent review accepted the disabled operator and unchanged source/oracle
+proposals, finite admission pairs and registry delta. The next step is review of
+this build-only revision, exact plan and concrete command. Any later approved
+build must use the existing approved local inputs and measured spare capacity
+while preserving shared services. A separate review of the actual image, capacity,
+isolation command and full schedule precedes execution activation. T038
 remains incomplete at this phase. November 19 readiness and November 26 recovery
 remain the targets.
 
