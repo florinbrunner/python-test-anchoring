@@ -36712,6 +36712,50 @@
         "op": "36be673c-a47a-4307-8236-236f93e9f4f1",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794108222,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "clinder2",
+          "author_session": "23fad868-9971-4741-bb1c-68301ddf876d",
+          "base": "main",
+          "epoch": 4,
+          "head": "6c582ca2aeb33b323e3ee7d323316bd72a4a8cbb",
+          "merge_commit": "5c8c41b186a94f123a2b9c21af843a5fc5b1138d",
+          "merged": false,
+          "pr": 96,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "head": "6c582ca2aeb33b323e3ee7d323316bd72a4a8cbb",
+        "note": "Terminal recovery disposition: independent exact6c582ca exported trampoline fails ModuleNotFoundError; interrupted mkdir retry still submits without parent fsync; expired historical admission prevents lookup. 18 launcher fixtures and technical CI pass but miss these paths. Two rounds plus one recovery exhausted. Close PR96 unmerged, retain6c582ca and replace worker context under existing Florin-agent coverage; reopen T030 and fresh claim/worktree. No second recovery or full-task acceptance. See consolidated PR96 review and five-line handoff.",
+        "op": "f07a1ec7-7d9b-47a0-95b3-8d630b62dc1b",
+        "pr": 96,
+        "session": "da45fadf-6f70-4aba-aa67-b7e5c0775b16",
+        "task": "_review",
+        "verdict": "changes"
+      },
+      "result": {
+        "action": "review",
+        "op": "f07a1ec7-7d9b-47a0-95b3-8d630b62dc1b",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794108222,
+          "fix_rounds": 2,
+          "head": "6c582ca2aeb33b323e3ee7d323316bd72a4a8cbb",
+          "note": "Terminal recovery disposition: independent exact6c582ca exported trampoline fails ModuleNotFoundError; interrupted mkdir retry still submits without parent fsync; expired historical admission prevents lookup. 18 launcher fixtures and technical CI pass but miss these paths. Two rounds plus one recovery exhausted. Close PR96 unmerged, retain6c582ca and replace worker context under existing Florin-agent coverage; reopen T030 and fresh claim/worktree. No second recovery or full-task acceptance. See consolidated PR96 review and five-line handoff.",
+          "pr": 96,
+          "recoveries": 1,
+          "session": "da45fadf-6f70-4aba-aa67-b7e5c0775b16",
+          "task": "T030",
+          "verdict": "recovery"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -49591,6 +49635,26 @@
         "task": "T007"
       }
     },
+    "f07a1ec7-7d9b-47a0-95b3-8d630b62dc1b": {
+      "fingerprint": "2153a92f6a332fd519b7163ede044f4902b547cfd6880a901789e8403eaffdc5",
+      "result": {
+        "action": "review",
+        "op": "f07a1ec7-7d9b-47a0-95b3-8d630b62dc1b",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794108222,
+          "fix_rounds": 2,
+          "head": "6c582ca2aeb33b323e3ee7d323316bd72a4a8cbb",
+          "note": "Terminal recovery disposition: independent exact6c582ca exported trampoline fails ModuleNotFoundError; interrupted mkdir retry still submits without parent fsync; expired historical admission prevents lookup. 18 launcher fixtures and technical CI pass but miss these paths. Two rounds plus one recovery exhausted. Close PR96 unmerged, retain6c582ca and replace worker context under existing Florin-agent coverage; reopen T030 and fresh claim/worktree. No second recovery or full-task acceptance. See consolidated PR96 review and five-line handoff.",
+          "pr": 96,
+          "recoveries": 1,
+          "session": "da45fadf-6f70-4aba-aa67-b7e5c0775b16",
+          "task": "T030",
+          "verdict": "recovery"
+        },
+        "task": "_review"
+      }
+    },
     "f0f32289-7ec3-41a9-b75b-d068dfdca644": {
       "fingerprint": "40890667ba099e1601bb696d74c3edbbe6b4263a6d5b61be669543fd2dd4a630",
       "result": {
@@ -50997,15 +51061,15 @@
     },
     "96": {
       "actor": "florinbrunner",
-      "at": 1794106483,
+      "at": 1794108222,
       "fix_rounds": 2,
-      "head": "d29534cf701cc9250210f70fcb44771213295e53",
-      "note": "Fresh-context recovery diagnosis completed at exact d29534cf701cc9250210f70fcb44771213295e53 by independent recover_t030_protocol, which reproduced all three failures in a disposable archive and cleaned it. Chosen approach: retain Christopher's PR96/session/epoch and existing installer. Replace global file-size limit with a minimal stdlib-first exclusive bounded-log trampoline using existing pace_runtime output supervision for the import/run_job child; retain early import failure, bounded metadata-inclusive bytes and only validated required Slurm identity fields, without claiming whole-job cleanup. Validate and durably sync existing intent/attempt namespace before any first submit, including interrupted mkdir recovery; fail before submit on sync error. Separate historical immutable admission validation for lookup-only recovery from fresh current authority for new effects; never fabricate future lease expiry for review ownership. Required regressions: ordinary 3 MiB file succeeds while excessive output fails bounded, import failure retained without install, interrupted mkdir/retry sync ordering plus sync error, expired historical admission still performs lookup with no resubmit while expired new admission refuses, retained ID mismatch/ambiguity tests. Then make check/audit and exact-head submission. Next actual setup prerequisite is a concrete extension of the existing bounded collector/validator for missing filesystem policy, fresh quota/path, account/QoS and accessible containment observations through the existing confined route; review before owner execution, separate evidence-only CPU probe only if needed. Recovery implementation is Christopher's next action; one recovery is now consumed. Further substantive stall requires explicit split/rethink/replace disposition, not another ordinary loop. Full T030 and live effects remain unaccepted; 20 GB and existing compute/scientific gates remain.",
+      "head": "6c582ca2aeb33b323e3ee7d323316bd72a4a8cbb",
+      "note": "Terminal recovery disposition: independent exact6c582ca exported trampoline fails ModuleNotFoundError; interrupted mkdir retry still submits without parent fsync; expired historical admission prevents lookup. 18 launcher fixtures and technical CI pass but miss these paths. Two rounds plus one recovery exhausted. Close PR96 unmerged, retain6c582ca and replace worker context under existing Florin-agent coverage; reopen T030 and fresh claim/worktree. No second recovery or full-task acceptance. See consolidated PR96 review and five-line handoff.",
       "pr": 96,
       "recoveries": 1,
-      "session": "8a7b8e4c-8853-4eca-803d-b9da70e2b62f",
+      "session": "da45fadf-6f70-4aba-aa67-b7e5c0775b16",
       "task": "T030",
-      "verdict": "resume"
+      "verdict": "recovery"
     },
     "97": {
       "actor": "florinbrunner",
