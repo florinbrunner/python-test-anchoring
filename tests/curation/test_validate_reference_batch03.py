@@ -77,10 +77,10 @@ class Batch03ExecutionTests(unittest.TestCase):
     def test_disabled_phases_stop_before_process_image_or_attempt(self):
         plan, selected = driver.verified_plan()
         self.assertTrue(driver.BUILD_AUTHORIZED)
-        self.assertFalse(driver.EXECUTION_AUTHORIZED)
+        self.assertTrue(driver.EXECUTION_AUTHORIZED)
         self.assertTrue(plan["build_authorized"])
-        self.assertFalse(plan["execution_authorized"])
-        self.assertIsNone(plan["image_manifest_sha256"])
+        self.assertTrue(plan["execution_authorized"])
+        self.assertIsNotNone(plan["image_manifest_sha256"])
         with (
             patch.object(driver, "BUILD_AUTHORIZED", False),
             patch.object(driver, "EXECUTION_AUTHORIZED", False),
@@ -369,3 +369,59 @@ class Batch03ExecutionTests(unittest.TestCase):
                 (root / "large").write_bytes(b"x" * (driver.common.LIMIT + 1))
                 with self.assertRaisesRegex(ValueError, "byte bound"):
                     driver.baseline.read("large")
+
+    def test_reviewed_build_receipt_binds_retained_plan_image_and_raw_outputs(self):
+        read = driver.baseline.read
+        build = driver.common.json_value(read(f"{driver.RECORDS}/build-01.json"))
+        built_plan_raw = read(f"{driver.RECORDS}/build-plan.json")
+        built_plan = driver.common.json_value(built_plan_raw)
+        plan, _ = driver.verified_plan()
+        image_raw = read(f"{driver.RECORDS}/image.json")
+        image = driver.common.json_value(image_raw)
+        self.assertTrue(build["complete"])
+        self.assertIsNone(build["failure"])
+        self.assertFalse(build["automatic_retry"])
+        self.assertFalse(build["manifest_advanced"])
+        events = build["events"]
+        reservation = events[0]
+        self.assertEqual(reservation["kind"], "reservation")
+        self.assertEqual(reservation["plan_sha256"], driver.common.digest(built_plan_raw))
+        self.assertEqual(reservation["operator_sha256"], plan["build_operator_sha256"])
+        self.assertEqual(reservation["build_target"], "reference-batch03")
+        self.assertTrue(built_plan["build_authorized"])
+        self.assertFalse(built_plan["execution_authorized"])
+        self.assertIsNone(built_plan["image_manifest_sha256"])
+        self.assertEqual(built_plan["schedule"], plan["schedule"])
+        self.assertEqual(image_raw, driver.common.encoded(image))
+        self.assertEqual(plan["image_manifest_sha256"], driver.common.digest(image_raw))
+        verified = [event for event in events if event["kind"] == "image_verified"]
+        self.assertEqual(len(verified), 1)
+        self.assertFalse(verified[0]["runtime_verified"])
+        self.assertEqual(verified[0]["candidate_manifest"], image)
+        self.assertEqual(verified[0]["observed"]["Id"], image["image_id"])
+        self.assertEqual(verify_inputs(image), image["image_id"])
+        for key in driver.IMAGE_KEYS:
+            self.assertEqual(image[key], plan[key])
+            self.assertEqual(image[key], built_plan[key])
+        commands = [event for event in events if event["kind"] == "command_finished"]
+        self.assertEqual(len(commands), 14)
+        for event in commands:
+            raw = (
+                read(event["raw_output_path"])
+                if "raw_output_path" in event
+                else event["raw_output_latin1"].encode("latin-1")
+            )
+            self.assertEqual(event["output_sha256"], driver.common.digest(raw))
+            self.assertEqual(event["capture"]["returncode"], 0)
+            self.assertTrue(event["capture"]["client_reaped"])
+            self.assertFalse(event["capture"]["timed_out"])
+            self.assertFalse(event["capture"]["overflow"])
+            self.assertIsNone(event["capture"]["input_error"])
+        self.assertEqual(
+            read(f"{driver.RECORDS}/build-01-tid-before.jsonl"),
+            read(f"{driver.RECORDS}/build-01-tid-after.jsonl"),
+        )
+        preservation = [event for event in events if event["kind"] == "preservation"]
+        self.assertEqual(len(preservation), 1)
+        self.assertTrue(preservation[0]["tid_unchanged"])
+        self.assertEqual(preservation[0]["remaining_course_containers"], [])

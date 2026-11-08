@@ -31,7 +31,7 @@ PYTHON = "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/pytho
 IMAGE_KEYS = ("base_image", "inputs_sha256", "host_inputs_sha256", "profile_sha256")
 # Separate lead-reviewed activation revisions are required before each phase.
 BUILD_AUTHORIZED = True
-EXECUTION_AUTHORIZED = False
+EXECUTION_AUTHORIZED = True
 
 
 def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
@@ -110,7 +110,7 @@ def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         "image_manifest_sha256": image_digest,
         "image_status": "Absent; no claimed image or runtime proof."
         if image_digest is None
-        else "Retained manifest; separate exact-image execution review required.",
+        else "Build-verified candidate manifest; fresh isolation proof remains pending.",
         "probe_count": 1,
         "request_count": 24,
         "original_input_count": 213,
@@ -124,7 +124,7 @@ def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         "schedule": schedule,
         "retention": "One exclusive attempt; persist raw receipts before interpretation. Stop on mismatch or uncertain boundary/cleanup; retain global request indices, all planned denominators, unstarted/unretained counts, and every planned original and control. No automatic retry.",
         "diagnostic_limit": "Assertion outcomes only; no generic same-call actual-value diagnostics.",
-        "next_action": "Build-only activation is prepared for independent exact-head review. Do not invoke the concrete build command until the lead approves that exact revision and plan. Execution remains disabled. A separate review of the actual image, measured capacity and full schedule precedes the sole fresh probe and 24 serial requests. No build, image or runtime claim exists.",
+        "next_action": "One reviewed build completed; do not rebuild. Execution activation is prepared for independent exact-head review of the image, capacity evidence, command and full unchanged schedule. The lead must approve the exact revision and plan before the sole fresh probe and 24 serial requests. No probe or reference run has occurred; any failure is retained without automatic retry.",
     }
     return plan, requests
 

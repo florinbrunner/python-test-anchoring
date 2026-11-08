@@ -577,7 +577,7 @@ terms and the retained release Apache-2.0 notice remain in the copied records.
 Humans must verify these contributions and substantially revise coursework prose
 before submission.
 
-## Third batch: build-only activation prepared
+## Third batch: built image and execution activation
 
 T038 enrolls exactly the two prepared references, `Split` and `remove_Occ`, by copying
 T037's complete registry proposal. Every earlier registry entry stays unchanged.
@@ -589,12 +589,28 @@ reads these files as bytes and data; it does not import or execute their Python.
 The [new execution plan](../../records/curation/development-reference-batch-03-validation/execution-plan.json)
 preserves all 24 request indices, including original order and duplicates.
 
-The current revision sets `BUILD_AUTHORIZED=true` and keeps
-`EXECUTION_AUTHORIZED=false` for independent review of the build-only activation.
-The lead must approve this exact revision and command before it is invoked. No
-build, Docker probe, collection or reference execution has occurred in T038, and no
-batch 03 image is claimed. The reusable-image manifest remains unchanged and
-historical; production verification still rejects it for the current sources.
+One approved build completed on November 8 at 20:18:03 UTC. The
+[build receipt](../../records/curation/development-reference-batch-03-validation/build-01.json)
+retains all 37 events and fourteen successful command captures. Its exact input
+[build plan](../../records/curation/development-reference-batch-03-validation/build-plan.json)
+has SHA-256 `758ab0c39ef283c9c95f79fd0358b213f35a34b1a2d90972796a04159abeeb1f`.
+The [candidate image manifest](../../records/curation/development-reference-batch-03-validation/image.json)
+is derived directly from the receipt's `image_verified` event. It identifies the
+built arm64 image
+`sha256:4a776e801952e692ac7091f1d2fdf734e8ee5f8d35423216d58356ea2b8f4cc2`;
+it does not establish isolation or reference behavior.
+
+The capacity sample recorded 11,840,941,424.64 spare memory bytes, 13.9921 spare
+CPUs and 26,842,730,496 host free disk bytes. These are observations, not resource
+reservations or a measurement of Docker disk-image free space. All eight shared
+service snapshots are byte-identical before and after the build. No course
+container remained, and the owned build context was removed. Do not rebuild.
+
+Both phase flags are now true in a reviewable execution activation revision. The
+lead must approve its exact head, image, plan and concrete command before any
+probe or reference execution. Neither has occurred yet. The reusable-image
+manifest remains unchanged and historical; production verification still rejects
+it for the current sources. It may advance only after actual runtime evidence.
 Tests reconstruct the exact older registry and build operator from the new
 [registry archive](../../records/curation/development-reference-batch-03-validation/registry-before.json)
 and [operator archive](../../records/curation/development-reference-batch-03-validation/build-supplement-before.py.txt),
@@ -614,17 +630,16 @@ remains unchanged in Git, with SHA-256
 Disabled-phase tests still patch both flags to false and verify refusal before
 process, image or attempt access.
 
-The concrete build command below is prepared for exact-head approval; it has not
-been invoked. It uses the unchanged fixed build operator and current plan hash.
-Before the plan later changes for execution, retain the exact bytes supplied to
-the approved build as `build-plan.json`.
+The concrete execution command below is prepared for exact-head approval; it has
+not been invoked. The current execution plan has SHA-256
+`0e22a5f3774f9e73024234df5e8618dd182f87036fb8f06e88084dc4efa241a3`
+and binds the candidate image manifest at SHA-256
+`7c46ed38a7bb96f922d2e856a68e3b9628b07d69952185c8b4e26487adceb156`.
+The retained build plan and all three raw build files remain byte-exact.
 
 ```sh
 "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python" \
-  -m scripts.curation.build_supplement \
-  --target reference-batch03 \
-  --reviewed-operator-sha256 sha256:7b0a8a4a123becc4cf409166858533a57ebc16e04c2c8e2612333e70c66ef480 \
-  --reviewed-plan-sha256 sha256:758ab0c39ef283c9c95f79fd0358b213f35a34b1a2d90972796a04159abeeb1f
+  -m scripts.curation.validate_reference_batch03 --execute
 ```
 
 After separate approval of each concrete phase, the operator permits one exclusive
@@ -641,13 +656,11 @@ domain extension observed only as an engineering control. It supplies no human
 adoption or scientific verdict. T011 custody, its human-review arrays and the two
 human specification/reference reviews before defect preparation remain unchanged.
 
-Independent review accepted the disabled operator and unchanged source/oracle
-proposals, finite admission pairs and registry delta. The next step is review of
-this build-only revision, exact plan and concrete command. Any later approved
-build must use the existing approved local inputs and measured spare capacity
-while preserving shared services. A separate review of the actual image, capacity,
-isolation command and full schedule precedes execution activation. T038
-remains incomplete at this phase. November 19 readiness and November 26 recovery
+Independent review accepted the disabled operator, unchanged source/oracle
+proposals, finite admission pairs, registry delta and actual build evidence. The
+next step is separate exact-head review of this execution activation, actual
+image, capacity evidence, isolation command and complete schedule. T038 remains
+incomplete at this phase. November 19 readiness and November 26 recovery
 remain the targets.
 
 Codex authored this operator, inert and synthetic tests, historical test overlays

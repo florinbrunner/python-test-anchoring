@@ -4,13 +4,13 @@
   "evidence_type": "fixed isolated reference batch plan; no execution evidence",
   "research_approval": false,
   "build_authorized": true,
-  "execution_authorized": false,
+  "execution_authorized": true,
   "build_target": "reference-batch03",
   "preparation_plan_sha256": "sha256:baaa66863a256c70920a436d2e38a2c6c08a5b95955b62387beed188d00c514f",
   "preparation_commit": "git:399658d340a0c4006fcf6a52621a6c9ef958ef4d",
   "candidate_commit": "git:91c283be7ef6f1fadecd63954add78234d9d5182",
   "baseline_verifier_sha256": "sha256:0a4a1911c6858424717236d70d32d767c8c69185694df2bfb8473af27bb4802b",
-  "driver_sha256": "sha256:41c26ea0ed23becf4dca64d906ccaafc0bcb605fec5ba853bcc09bc9c1dfec43",
+  "driver_sha256": "sha256:d59b3bea94839d6cf2f2ca43d5e58dc86f2cc793d322ac230f3dd108f6061c89",
   "build_operator_sha256": "sha256:7b0a8a4a123becc4cf409166858533a57ebc16e04c2c8e2612333e70c66ef480",
   "build_operator_command": [
     "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python",
@@ -88,8 +88,8 @@
   },
   "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
   "image_manifest_path": "records/curation/development-reference-batch-03-validation/image.json",
-  "image_manifest_sha256": null,
-  "image_status": "Absent; no claimed image or runtime proof.",
+  "image_manifest_sha256": "sha256:7c46ed38a7bb96f922d2e856a68e3b9628b07d69952185c8b4e26487adceb156",
+  "image_status": "Build-verified candidate manifest; fresh isolation proof remains pending.",
   "probe_count": 1,
   "request_count": 24,
   "original_input_count": 213,
@@ -515,5 +515,5 @@
   ],
   "retention": "One exclusive attempt; persist raw receipts before interpretation. Stop on mismatch or uncertain boundary/cleanup; retain global request indices, all planned denominators, unstarted/unretained counts, and every planned original and control. No automatic retry.",
   "diagnostic_limit": "Assertion outcomes only; no generic same-call actual-value diagnostics.",
-  "next_action": "Build-only activation is prepared for independent exact-head review. Do not invoke the concrete build command until the lead approves that exact revision and plan. Execution remains disabled. A separate review of the actual image, measured capacity and full schedule precedes the sole fresh probe and 24 serial requests. No build, image or runtime claim exists."
+  "next_action": "One reviewed build completed; do not rebuild. Execution activation is prepared for independent exact-head review of the image, capacity evidence, command and full unchanged schedule. The lead must approve the exact revision and plan before the sole fresh probe and 24 serial requests. No probe or reference run has occurred; any failure is retained without automatic retry."
 }
