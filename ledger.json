@@ -45256,6 +45256,74 @@
         "op": "74a768bb-7fa5-4581-8440-f99df6bba25e",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794170658,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 3,
+        "evidence": {
+          "issue": 120,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "3bd6a069f84bff4e1c885c1d222b4013d69ccdad6762f4306cb37d0bb0258975",
+              "id": "issue:120",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "677777283cffc090525b2b3ea2eb69cab17c226c7d22f70acddd83c320659f6a",
+              "id": 6726367363,
+              "updated_at": "2026-11-08T19:58:31Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120#issuecomment-6726367363"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120",
+          "version": "60bb798b8d50fb0a5f3630d20ac7860db516b1cf568bbc55ffc9b752e3260824"
+        },
+        "issue": 120,
+        "note": "Closure reconciled against merged PR122/e45c5fa89f9d487f448cfc6b407275ca6efd989e and done T038 epoch2. One build and one isolated24-request attempt retained224passing cases and25cleaned containers; independent exact-head acceptance and all required PR CI passed. Agent recovery comment6726367363 is superseded by completed evidence, not a human verdict. Next owner/action: Aarnav links immutable Mbpp/554 and Mbpp/11 evidence in existing T011 without changing human-review arrays; handoff PR98#issuecomment-6726866423. Lead monitors main CI and safe cleanup; human scientific reviews remain required.",
+        "op": "d5faff03-de50-4af3-87a0-a02695bab51a",
+        "session": "1791bc79-7b08-47a8-bdef-c890bd4d82ee",
+        "task": "_intake",
+        "version": "60bb798b8d50fb0a5f3630d20ac7860db516b1cf568bbc55ffc9b752e3260824"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794170658,
+            "disposition": "handled",
+            "issue": 120,
+            "note": "Closure reconciled against merged PR122/e45c5fa89f9d487f448cfc6b407275ca6efd989e and done T038 epoch2. One build and one isolated24-request attempt retained224passing cases and25cleaned containers; independent exact-head acceptance and all required PR CI passed. Agent recovery comment6726367363 is superseded by completed evidence, not a human verdict. Next owner/action: Aarnav links immutable Mbpp/554 and Mbpp/11 evidence in existing T011 without changing human-review arrays; handoff PR98#issuecomment-6726866423. Lead monitors main CI and safe cleanup; human scientific reviews remain required.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3bd6a069f84bff4e1c885c1d222b4013d69ccdad6762f4306cb37d0bb0258975",
+                "id": "issue:120",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "677777283cffc090525b2b3ea2eb69cab17c226c7d22f70acddd83c320659f6a",
+                "id": 6726367363,
+                "updated_at": "2026-11-08T19:58:31Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120#issuecomment-6726367363"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120",
+            "version": "60bb798b8d50fb0a5f3630d20ac7860db516b1cf568bbc55ffc9b752e3260824"
+          }
+        },
+        "op": "d5faff03-de50-4af3-87a0-a02695bab51a",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -45513,22 +45581,17 @@
     },
     "120": {
       "epoch": 3,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794171520,
-        "session": "1791bc79-7b08-47a8-bdef-c890bd4d82ee",
-        "version": "60bb798b8d50fb0a5f3630d20ac7860db516b1cf568bbc55ffc9b752e3260824"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794167992,
+        "at": 1794170658,
         "disposition": "handled",
         "issue": 120,
-        "note": "Agent recovery comment6726367363 reconciled: interrupted epoch1 had no implementation, unique files or processes and is stopped; its empty checkout was safely removed. Fresh verified epoch2/session970bc9b5-aa79-4bba-995f-8b8f7bb5b75b owns the isolated T038 worker. Next owner worker prepares disabled operator/checks/draft exact head; lead reviews separate build/execution phases. No run or human approval occurred.",
+        "note": "Closure reconciled against merged PR122/e45c5fa89f9d487f448cfc6b407275ca6efd989e and done T038 epoch2. One build and one isolated24-request attempt retained224passing cases and25cleaned containers; independent exact-head acceptance and all required PR CI passed. Agent recovery comment6726367363 is superseded by completed evidence, not a human verdict. Next owner/action: Aarnav links immutable Mbpp/554 and Mbpp/11 evidence in existing T011 without changing human-review arrays; handoff PR98#issuecomment-6726866423. Lead monitors main CI and safe cleanup; human scientific reviews remain required.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "3e55a0b68163b416a488b61bb22de287dc365ed45b9cfa108ac9c16fef30c977",
+            "hash": "3bd6a069f84bff4e1c885c1d222b4013d69ccdad6762f4306cb37d0bb0258975",
             "id": "issue:120",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120"
           },
@@ -45541,7 +45604,7 @@
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120",
-        "version": "9dd708dccb35e69dad08e2aa81352374575cdb3da6bb3037a012afca3122024f"
+        "version": "60bb798b8d50fb0a5f3630d20ac7860db516b1cf568bbc55ffc9b752e3260824"
       }
     },
     "13": {
@@ -58859,6 +58922,42 @@
           }
         },
         "op": "d5acdcae-91de-42e5-8148-04a5eb77a9f8",
+        "task": "_intake"
+      }
+    },
+    "d5faff03-de50-4af3-87a0-a02695bab51a": {
+      "fingerprint": "1805889110695efd3fda94ed1fac675477bdf4c36b4fc2ba8667c26d560fc846",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794170658,
+            "disposition": "handled",
+            "issue": 120,
+            "note": "Closure reconciled against merged PR122/e45c5fa89f9d487f448cfc6b407275ca6efd989e and done T038 epoch2. One build and one isolated24-request attempt retained224passing cases and25cleaned containers; independent exact-head acceptance and all required PR CI passed. Agent recovery comment6726367363 is superseded by completed evidence, not a human verdict. Next owner/action: Aarnav links immutable Mbpp/554 and Mbpp/11 evidence in existing T011 without changing human-review arrays; handoff PR98#issuecomment-6726866423. Lead monitors main CI and safe cleanup; human scientific reviews remain required.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3bd6a069f84bff4e1c885c1d222b4013d69ccdad6762f4306cb37d0bb0258975",
+                "id": "issue:120",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "677777283cffc090525b2b3ea2eb69cab17c226c7d22f70acddd83c320659f6a",
+                "id": 6726367363,
+                "updated_at": "2026-11-08T19:58:31Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120#issuecomment-6726367363"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120",
+            "version": "60bb798b8d50fb0a5f3630d20ac7860db516b1cf568bbc55ffc9b752e3260824"
+          }
+        },
+        "op": "d5faff03-de50-4af3-87a0-a02695bab51a",
         "task": "_intake"
       }
     },
