@@ -43295,6 +43295,60 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794141820,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 120,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "3e55a0b68163b416a488b61bb22de287dc365ed45b9cfa108ac9c16fef30c977",
+              "id": "issue:120",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120",
+          "version": "d1152317002864e6475cfff6f24b9ce8a63a994cc80eaeb61ffd86d4340ae9ba"
+        },
+        "issue": 120,
+        "note": "Agent-authored execution scope reconciled to independently accepted registration PR121 at 3002a16072c72a047bed7e92f46d46ce4cd62d49; all 350 tests and three audits pass. Next owner Florin lead merges on required CI, syncs catalog, then claims a supervised T038 worker. Separate exact build and execution reviews remain mandatory; no human approval or activation inferred.",
+        "op": "ef71188c-be01-4872-8c67-4a54c307ca10",
+        "session": "b4a1b941-6161-4876-abdc-967af5411ebc",
+        "task": "_intake",
+        "version": "d1152317002864e6475cfff6f24b9ce8a63a994cc80eaeb61ffd86d4340ae9ba"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794141820,
+            "disposition": "handled",
+            "issue": 120,
+            "note": "Agent-authored execution scope reconciled to independently accepted registration PR121 at 3002a16072c72a047bed7e92f46d46ce4cd62d49; all 350 tests and three audits pass. Next owner Florin lead merges on required CI, syncs catalog, then claims a supervised T038 worker. Separate exact build and execution reviews remain mandatory; no human approval or activation inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3e55a0b68163b416a488b61bb22de287dc365ed45b9cfa108ac9c16fef30c977",
+                "id": "issue:120",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120",
+            "version": "d1152317002864e6475cfff6f24b9ce8a63a994cc80eaeb61ffd86d4340ae9ba"
+          }
+        },
+        "op": "ef71188c-be01-4872-8c67-4a54c307ca10",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -43545,13 +43599,24 @@
     },
     "120": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794142600,
-        "session": "b4a1b941-6161-4876-abdc-967af5411ebc",
+        "at": 1794141820,
+        "disposition": "handled",
+        "issue": 120,
+        "note": "Agent-authored execution scope reconciled to independently accepted registration PR121 at 3002a16072c72a047bed7e92f46d46ce4cd62d49; all 350 tests and three audits pass. Next owner Florin lead merges on required CI, syncs catalog, then claims a supervised T038 worker. Separate exact build and execution reviews remain mandatory; no human approval or activation inferred.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "3e55a0b68163b416a488b61bb22de287dc365ed45b9cfa108ac9c16fef30c977",
+            "id": "issue:120",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120",
         "version": "d1152317002864e6475cfff6f24b9ce8a63a994cc80eaeb61ffd86d4340ae9ba"
-      },
-      "receipt": null
+      }
     },
     "13": {
       "epoch": 1,
@@ -57783,6 +57848,35 @@
           "submitted_at": 1794088935
         },
         "task": "T001"
+      }
+    },
+    "ef71188c-be01-4872-8c67-4a54c307ca10": {
+      "fingerprint": "97685516411ea35adcec464070162fabaabe00d45581485f12e20e16f2c71136",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794141820,
+            "disposition": "handled",
+            "issue": 120,
+            "note": "Agent-authored execution scope reconciled to independently accepted registration PR121 at 3002a16072c72a047bed7e92f46d46ce4cd62d49; all 350 tests and three audits pass. Next owner Florin lead merges on required CI, syncs catalog, then claims a supervised T038 worker. Separate exact build and execution reviews remain mandatory; no human approval or activation inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3e55a0b68163b416a488b61bb22de287dc365ed45b9cfa108ac9c16fef30c977",
+                "id": "issue:120",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120",
+            "version": "d1152317002864e6475cfff6f24b9ce8a63a994cc80eaeb61ffd86d4340ae9ba"
+          }
+        },
+        "op": "ef71188c-be01-4872-8c67-4a54c307ca10",
+        "task": "_intake"
       }
     },
     "efd52bb0-97f8-4841-b21a-0dfb48a6873c": {
