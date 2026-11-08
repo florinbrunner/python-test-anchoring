@@ -40982,6 +40982,60 @@
         "submission": null,
         "task": "T036"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794129276,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 114,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "1d60cee33334acaf86cd0832410d74b40ae616ed39bbf96707ec4bb032d4dbf7",
+              "id": "issue:114",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114",
+          "version": "d6e1e564956689aceca92fb0e9e0914346665a66ffb8f27dee6345f9de7ee04c"
+        },
+        "issue": 114,
+        "note": "Agent-authored bounded T036 scope registered by independently reviewed PR115, merged main57662b0 and synced to ledger. Lead dispatches fresh claimed implementation for the three-reference subset; all429 requests and human scientific gates remain pending, with build/run reviews still required.",
+        "op": "b21433c8-48e0-484c-bc71-cdcd0a7c812d",
+        "session": "40e8db63-b4e4-4ae1-ad7e-a9e861b7a5ed",
+        "task": "_intake",
+        "version": "d6e1e564956689aceca92fb0e9e0914346665a66ffb8f27dee6345f9de7ee04c"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794129276,
+            "disposition": "handled",
+            "issue": 114,
+            "note": "Agent-authored bounded T036 scope registered by independently reviewed PR115, merged main57662b0 and synced to ledger. Lead dispatches fresh claimed implementation for the three-reference subset; all429 requests and human scientific gates remain pending, with build/run reviews still required.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "1d60cee33334acaf86cd0832410d74b40ae616ed39bbf96707ec4bb032d4dbf7",
+                "id": "issue:114",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114",
+            "version": "d6e1e564956689aceca92fb0e9e0914346665a66ffb8f27dee6345f9de7ee04c"
+          }
+        },
+        "op": "b21433c8-48e0-484c-bc71-cdcd0a7c812d",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -41162,13 +41216,24 @@
     },
     "114": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794130026,
-        "session": "40e8db63-b4e4-4ae1-ad7e-a9e861b7a5ed",
+        "at": 1794129276,
+        "disposition": "handled",
+        "issue": 114,
+        "note": "Agent-authored bounded T036 scope registered by independently reviewed PR115, merged main57662b0 and synced to ledger. Lead dispatches fresh claimed implementation for the three-reference subset; all429 requests and human scientific gates remain pending, with build/run reviews still required.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "1d60cee33334acaf86cd0832410d74b40ae616ed39bbf96707ec4bb032d4dbf7",
+            "id": "issue:114",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114",
         "version": "d6e1e564956689aceca92fb0e9e0914346665a66ffb8f27dee6345f9de7ee04c"
-      },
-      "receipt": null
+      }
     },
     "12": {
       "epoch": 1,
@@ -51954,6 +52019,35 @@
           "receipt": null
         },
         "op": "b195dae7-e159-4748-9189-0e057bc3d329",
+        "task": "_intake"
+      }
+    },
+    "b21433c8-48e0-484c-bc71-cdcd0a7c812d": {
+      "fingerprint": "867736da6ac568031537417a7360c1add55ff3ef5b44b2c4c2098563e1b85885",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794129276,
+            "disposition": "handled",
+            "issue": 114,
+            "note": "Agent-authored bounded T036 scope registered by independently reviewed PR115, merged main57662b0 and synced to ledger. Lead dispatches fresh claimed implementation for the three-reference subset; all429 requests and human scientific gates remain pending, with build/run reviews still required.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "1d60cee33334acaf86cd0832410d74b40ae616ed39bbf96707ec4bb032d4dbf7",
+                "id": "issue:114",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/114",
+            "version": "d6e1e564956689aceca92fb0e9e0914346665a66ffb8f27dee6345f9de7ee04c"
+          }
+        },
+        "op": "b21433c8-48e0-484c-bc71-cdcd0a7c812d",
         "task": "_intake"
       }
     },
