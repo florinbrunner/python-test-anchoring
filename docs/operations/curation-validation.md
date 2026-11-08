@@ -422,12 +422,11 @@ and 27 controls, and remains incomplete.
 
 The [operator plan](../../records/curation/development-reference-batch-02-validation/execution-plan.json)
 binds every original global index and suite/reference hash, current source and host
-inputs, concrete build command and the fixed serial execution command. This revision
-enables only the build phase; execution remains disabled. Lead review of this exact activation revision
-and current technical CI are still required before invoking the single bound build.
-Three exact reference entries are enrolled in the active registry; registry membership is eligibility only. The reusable image is unchanged
-and cannot verify the new registry. No image has been built or reference executed
-for this subset.
+inputs, concrete build command and the fixed serial execution command. Three exact
+reference entries are enrolled in the active registry; membership is eligibility
+only. One reviewed image build completed; execution remains disabled. The reusable
+image is unchanged and cannot verify the new registry. No isolation probe or
+reference has been executed for this subset.
 
 The unchanged T035 generator assumes its historical active registry and therefore
 refuses the evolved registry. The new baseline verifier instead checks the exact
@@ -443,10 +442,19 @@ python3 -m scripts.curation.validate_reference_batch02 --plan
 ```
 
 The [initial source/oracle/operator review](https://github.com/florinbrunner/python-test-anchoring/pull/116#issuecomment-6719813803)
-found no substantive blocker. Next, review the exact build activation revision and
-current technical CI before invoking its bound command. Review the resulting
-image, measured capacity, exact command and full schedule before a separate execution
-activation. The operator reserves one exclusive attempt, probes isolation first and
+found no substantive blocker. The [build approval](https://github.com/florinbrunner/python-test-anchoring/pull/116#issuecomment-6719872480)
+bound the exact operator and [build plan](../../records/curation/development-reference-batch-02-validation/build-plan.json).
+The single [build receipt](../../records/curation/development-reference-batch-02-validation/build-01.json)
+completed at 09:35:28 UTC on November 8. It retained the exact
+[image manifest](../../records/curation/development-reference-batch-02-validation/image.json):
+arm64, 165,691,430 bytes, non-root user 65532:65532. Sampled spare capacity was
+8.67 GB RAM and 13.9925 CPUs, with 18.17 GB free host disk. These observations
+are not a capacity reservation or a measure of Docker disk-image free space.
+The receipt confirms unchanged shared services, zero remaining course containers
+and removal of the owned build context. It does not establish runtime isolation.
+
+Next, independently review the retained image, capacity and preservation evidence,
+exact source/command and full schedule before a separate execution activation. The operator reserves one exclusive attempt, probes isolation first and
 runs at most ten cases per fresh serial container. It keeps global request indices,
 raw receipts, partial outcomes, unstarted/unretained counts and cleanup evidence; it
 never automatically retries. An unsuccessful or interrupted attempt remains evidence.

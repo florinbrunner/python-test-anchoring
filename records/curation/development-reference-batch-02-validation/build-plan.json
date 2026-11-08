@@ -1,0 +1,800 @@
+{
+  "version": 1,
+  "task": "T036",
+  "evidence_type": "fixed isolated reference subset plan; no execution evidence",
+  "research_approval": false,
+  "build_authorized": true,
+  "execution_authorized": false,
+  "build_target": "reference-batch02-subset",
+  "preparation_plan_sha256": "sha256:3cf876e34760255b1ae8589db9bd4684ec9dc92e932479c62d7b0988e2249e0b",
+  "split_sha256": "sha256:4dd0469b60e6e00d6e266ab8c3ee8c2c700757866bf9974d1873ee786f4b72dd",
+  "baseline_verifier_sha256": "sha256:5e4cd19bc68012294c0547784ac76fa51cb999a3da58f7a32ec2588f85e4dc5c",
+  "driver_sha256": "sha256:739d7ed8e4adb6a8fc4f19ca9d31ad318ffbc1676a62ea3f825a55248dfe1f3f",
+  "build_operator_sha256": "sha256:67c3e8cd299311c4c79cede334ae82f9e78bae22e4b2ecf5c19065682da8d64a",
+  "build_operator_command": [
+    "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python",
+    "-m",
+    "scripts.curation.build_supplement",
+    "--target",
+    "reference-batch02-subset",
+    "--reviewed-operator-sha256",
+    "sha256:67c3e8cd299311c4c79cede334ae82f9e78bae22e4b2ecf5c19065682da8d64a",
+    "--reviewed-plan-sha256",
+    "$PLAN_SHA256"
+  ],
+  "build_command": [
+    "/usr/local/bin/docker",
+    "--config",
+    "$BUILD/client",
+    "--host",
+    "unix:///Users/florinbrunner/.docker/run/docker.sock",
+    "buildx",
+    "build",
+    "--builder",
+    "default",
+    "--load",
+    "--pull=false",
+    "--network=default",
+    "--progress=plain",
+    "--iidfile",
+    "$BUILD/image-id",
+    "$BUILD/context"
+  ],
+  "command": [
+    "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python",
+    "-m",
+    "scripts.curation.validate_reference_batch02",
+    "--execute"
+  ],
+  "base_image": "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+  "inputs_sha256": {
+    "config/sandbox/restricted.Dockerfile": "c199970529bbd9b44382b6ac67eddcfc8d56af9e9f3e1fe227ddefd8df42f03a",
+    "config/sandbox/restricted_entry.py": "57479383dfc52f621cfdb8f092f21b4e1e844df701abde2bfb2dc8cd6f59d7e1",
+    "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+    "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+    "config/sandbox/implementation-registry.json": "4b1f4a52b31f45bf898d11d9dd2c6c18ce993279948287349f2a501b0629afd8",
+    "src/test_anchoring/execution/__init__.py": "2fa8b8ef9e1fe322f074bae6c6c1b3323b8a3a0143133b746fbe7125e02518a9",
+    "src/test_anchoring/execution/contract.py": "2ab595d13ec6f5a9f045735d9b76805419ae21b1fd40e85e3210338f018a3623",
+    "src/test_anchoring/execution/preparation.py": "0a88c8169b1e52fb1cd405b12a6f2ed0602098d6f49f911bb09ac7b3faaba49f",
+    "src/test_anchoring/execution/framing.py": "ef038d3d86c192cfd1648034b135a57be51adc25d3d4a111271298edfd83228d",
+    "src/test_anchoring/execution/permitted.py": "b01a2469713397a84580fc679552eab01ea8f6bb7f701b635b408ceef730e94b",
+    "src/test_anchoring/execution/implementation_registry.py": "6b453bcb3ea502595a23447d6f53007d2db62d5d375e86a09501835f0f7bb76a",
+    "src/test_anchoring/execution/curation_diagnostics.py": "9165839819ca7510c88336bb84fb4e5c228254591bb458ee02839f5fa9d9a787",
+    "src/test_anchoring/execution/curation_types.py": "bfaa30d9f464803e1b5ef9ab9a8d69b4fce14c08b4061b7fc4520ba2b763295f",
+    "src/test_anchoring/execution/restricted_report.py": "79b34bc114d9ce471ead1b3c4a9b752999e90f53e027d97b053fc15c87e72db0",
+    "src/test_anchoring/execution/restricted_runtime.py": "0b610ba037c335f520df75bf94321f759bdcdcc08f6ea4f30188f6da1782b26c"
+  },
+  "host_inputs_sha256": {
+    "config/sandbox/restricted_deadline_sum.py.txt": "db5f77368212ecf5c88629c6d0f199e41e07a14924bd4a9195616f376eb37750",
+    "config/sandbox/restricted_plugin.py.txt": "5f8bd0108ec19184517bc6f48a43c0665d9fba411d0675a3f44a154ae203f270",
+    "config/sandbox/restricted_malformed.py.txt": "58ace693477deb4200c66616f29cd0ec15435b01a89a9a52d7d6b52afea37000",
+    "src/test_anchoring/execution/preflight.py": "b28df51c32dad4da0839bb94634533716ce9168470e6c534c7e56d2496e91f27",
+    "config/sandbox/restricted_report_limit.py.txt": "dab05915c3348bc07d2516dc2ebb5b0f3791aa633e823586488fc67f88ddc149",
+    "config/sandbox/restricted_parameterized.py.txt": "299f2ca973d2408d97dff1f0fe17cafb4059f51c3311f252358b79359b93c2ff",
+    "config/sandbox/restricted_skipped.py.txt": "dd66abbe2e418213b57e929ea5723d59d369f5b6fecce1b4e528b74b3e84c93b",
+    "config/sandbox/restricted_deadline.py.txt": "1b5c60f471d0076120fbd934a9af768f71ade9ef629ca635085687bfe626edd2",
+    "config/sandbox/restricted_report_nodes.py.txt": "81367d6b1a68a154d2beef8645ec64c56f41d466a477e6deb4465e9a3562696e",
+    "config/sandbox/restricted_forgery.py.txt": "3089b33b0fecedd8fff5c17c718a0a16c46c2fc284e74d7bd04cc3b83ac0b057",
+    "src/test_anchoring/execution/restricted_launcher.py": "2a5193a2986d9ec9b5512fb25af282c92436d9af33c329bba5e2741508e0d451",
+    "config/sandbox/restricted_suite.py.txt": "f64b41ba6def5b76623e65a7f85603656f20294ca71e6dccd2def3c063fec2b6",
+    "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
+    "config/sandbox/restricted_output_limit.py.txt": "c9cb925cfc5f0fed82d5622b9880688132e693eda47322af440ed58846559a0d",
+    "config/sandbox/restricted_over_limit.py.txt": "888d8ed2eb5064f3db5f83267b00e9fedee09241acb361895dce6e2bad776cf2",
+    "src/test_anchoring/execution/docker_probe.py": "280e306c56f9a56a2c5c7ae0019531c505b3c7322d5d05e5efb047c940819491",
+    "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
+    "src/test_anchoring/execution/restricted_image.py": "80612d86ac88a9a3edf27fbd86b29e011fcda4f89734d95da040ad221309e9c9",
+    "src/test_anchoring/execution/request_backend.py": "e7fbed347a785014ee200d941e7fb433f665b543a0f5e696ec39648663c7b521"
+  },
+  "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+  "image_manifest_path": "records/curation/development-reference-batch-02-validation/image.json",
+  "image_manifest_sha256": null,
+  "image_status": "Absent; no claimed image or runtime proof.",
+  "probe_count": 1,
+  "request_count": 36,
+  "original_input_count": 316,
+  "proposed_domain_input_count": 316,
+  "upstream_only_input_count": 0,
+  "separate_control_count": 23,
+  "master_accounting": {
+    "version": 1,
+    "task": "T036",
+    "date": "2026-11-08",
+    "decision_issue": "https://github.com/florinbrunner/python-test-anchoring/issues/114",
+    "preparation_commit": "git:e98b99fbf04144438420fba5119ffa9f8cc9e8b4",
+    "master_plan_sha256": "sha256:3cf876e34760255b1ae8589db9bd4684ec9dc92e932479c62d7b0988e2249e0b",
+    "selected_task_ids": [
+      "Mbpp/57",
+      "Mbpp/226",
+      "Mbpp/308"
+    ],
+    "selected_master_indices": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ],
+    "selected_original_inputs": 316,
+    "selected_separate_controls": 23,
+    "deferred_task_ids": [
+      "Mbpp/429"
+    ],
+    "deferred_master_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "deferred_original_inputs": 116,
+    "deferred_upstream_only_inputs": 2,
+    "deferred_separate_controls": 4,
+    "master_original_inputs": 432,
+    "master_separate_controls": 27,
+    "master_requests": 49,
+    "master_complete": false,
+    "reason": "Pre-outcome deferral: Mbpp/429 arithmetic oracle requires human review. Every 429 request, including controls, remains pending and outside this task even if a later reply arrives.",
+    "scientific_limit": "Agent engineering observations do not adopt domains or supply human scientific approval. Aarnav retains candidate custody and two distinct human specification/reference reviews before defects.",
+    "oracle_limit": "Mbpp/308 shares primitive multiplication with its reference; numeric tie element types are checked, but signed-zero identity is not independently established.",
+    "target_dates": {
+      "ready": "2026-11-19",
+      "recovery": "2026-11-26"
+    }
+  },
+  "schedule": [
+    {
+      "request_index": 13,
+      "task_id": "Mbpp/57",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-57-suite-00.py.txt",
+      "suite_sha256": "sha256:89eb40fbf5496c360c3765fe38843e57bb9ae83a763c10618139ce1e1ffe0c55",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-57-reference.py.txt",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 14,
+      "task_id": "Mbpp/57",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-57-suite-01.py.txt",
+      "suite_sha256": "sha256:9e52f2ce783ec5821698021bdbfbaccc59018c09f4a472853d671107dc9f3a2f",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-57-reference.py.txt",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 15,
+      "task_id": "Mbpp/57",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-57-suite-02.py.txt",
+      "suite_sha256": "sha256:15f38704f5fb45b3fe6a305882c7aced1ed7d10496b89cf677640155cc146e2d",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-57-reference.py.txt",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 16,
+      "task_id": "Mbpp/57",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-57-suite-03.py.txt",
+      "suite_sha256": "sha256:33acbb1bec682afd537b667f6116e678b05e57482a85de2d27619a41547ff849",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-57-reference.py.txt",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 17,
+      "task_id": "Mbpp/57",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-57-suite-04.py.txt",
+      "suite_sha256": "sha256:604b56d58dad97e360b8a6767eaa0e9739703914f6645dc065a261d017be5074",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-57-reference.py.txt",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 18,
+      "task_id": "Mbpp/57",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-57-suite-05.py.txt",
+      "suite_sha256": "sha256:89b5267d4981d4ce63f96cd01e1eb1101ca3a1cc2ddc85b5577e4e6cdf1ce250",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-57-reference.py.txt",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 19,
+      "task_id": "Mbpp/57",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-57-suite-06.py.txt",
+      "suite_sha256": "sha256:6c863765877a716646c35a7d8a34dedfaa51dace548df08e1bcb92cb3af7ddaf",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-57-reference.py.txt",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 20,
+      "task_id": "Mbpp/57",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-57-suite-07.py.txt",
+      "suite_sha256": "sha256:2a1252b76132a32e02ac00f1750fb1edc810fe5d0b1c6d1bd9578e894f1d7cf3",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-57-reference.py.txt",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 21,
+      "task_id": "Mbpp/57",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-57-suite-08.py.txt",
+      "suite_sha256": "sha256:c106628afef202154ae42bd41885c5d3e02b2b1a88bcc4fb0e1e840ea138dec5",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-57-reference.py.txt",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 22,
+      "task_id": "Mbpp/57",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-57-suite-09.py.txt",
+      "suite_sha256": "sha256:7264cab5a1e9a647d2202017a44bfc71446518e292abdca23da0783d45b41a0f",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-57-reference.py.txt",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 23,
+      "task_id": "Mbpp/57",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-57-suite-10.py.txt",
+      "suite_sha256": "sha256:806d0056422ce87e4126bdc9e5fd8a6c2ecdb39cebed30b0632c983038102052",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-57-reference.py.txt",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 5,
+      "expected_outcome": [
+        "passed",
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "request_index": 24,
+      "task_id": "Mbpp/57",
+      "role": "separate_controls",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-57-suite-11.py.txt",
+      "suite_sha256": "sha256:776c640ca26eb1c8a5f4ac3ca9250ff99b990aa468c42e6964d84b391c0757e6",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-57-reference.py.txt",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 6,
+      "expected_outcome": [
+        "passed",
+        6,
+        6,
+        0
+      ]
+    },
+    {
+      "request_index": 25,
+      "task_id": "Mbpp/226",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-226-suite-00.py.txt",
+      "suite_sha256": "sha256:d5f2f64375a5e4e15e5be333de0e51a6518156bc58569ae49ae7bda2152c8597",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-226-reference.py.txt",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 26,
+      "task_id": "Mbpp/226",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-226-suite-01.py.txt",
+      "suite_sha256": "sha256:2425199bd5c5c87c4434e112dcd22f2dea46879d7585f800853ed4bc67f01670",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-226-reference.py.txt",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 27,
+      "task_id": "Mbpp/226",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-226-suite-02.py.txt",
+      "suite_sha256": "sha256:6697843603bcf8ff457ac48c2da55b64291e6265e3f740c0732107ae84b6fd4e",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-226-reference.py.txt",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 28,
+      "task_id": "Mbpp/226",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-226-suite-03.py.txt",
+      "suite_sha256": "sha256:df89719514e545f628234b017780ad3387845c6aaa4ced8e14afc611807b843d",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-226-reference.py.txt",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 29,
+      "task_id": "Mbpp/226",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-226-suite-04.py.txt",
+      "suite_sha256": "sha256:53f371fe22130715248951863a2bf401e31866b173a486ec06c76dbb154bade1",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-226-reference.py.txt",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 30,
+      "task_id": "Mbpp/226",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-226-suite-05.py.txt",
+      "suite_sha256": "sha256:b1fac0af9f79fb0dfae0b29f6506d8e51fafa259ec898372de2ce1c3245920b4",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-226-reference.py.txt",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 31,
+      "task_id": "Mbpp/226",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-226-suite-06.py.txt",
+      "suite_sha256": "sha256:f48fb3b2996d31a30baec78d0ce38818ce0990049a6f676636a1f8e4da0de982",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-226-reference.py.txt",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 32,
+      "task_id": "Mbpp/226",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-226-suite-07.py.txt",
+      "suite_sha256": "sha256:91309e6331044fe964a614fc7e23e365f49183a68a6cf88305b74b32724649f2",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-226-reference.py.txt",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 33,
+      "task_id": "Mbpp/226",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-226-suite-08.py.txt",
+      "suite_sha256": "sha256:63d5b974f989399146e46e610a82d5540ecb3744f40f7734e81a09e6fc2029c3",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-226-reference.py.txt",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 34,
+      "task_id": "Mbpp/226",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-226-suite-09.py.txt",
+      "suite_sha256": "sha256:0d02657c2af62d78dabc5bbaf6b73fe2082150e0daf74a133a9515d7f5faca7d",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-226-reference.py.txt",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 35,
+      "task_id": "Mbpp/226",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-226-suite-10.py.txt",
+      "suite_sha256": "sha256:afa1dfc45ec60d2e7b244123181db64ce4362b2cfb55fc681fef852d8a6aeef1",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-226-reference.py.txt",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 7,
+      "expected_outcome": [
+        "passed",
+        7,
+        7,
+        0
+      ]
+    },
+    {
+      "request_index": 36,
+      "task_id": "Mbpp/226",
+      "role": "separate_controls",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-226-suite-11.py.txt",
+      "suite_sha256": "sha256:3c9c7d8c677b0fd6f3b9383bd086b676a229f8c912e1a509450c31f261047ac0",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-226-reference.py.txt",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 7,
+      "expected_outcome": [
+        "passed",
+        7,
+        7,
+        0
+      ]
+    },
+    {
+      "request_index": 37,
+      "task_id": "Mbpp/308",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-308-suite-00.py.txt",
+      "suite_sha256": "sha256:70801bf77721438589c1f491d617d3f0ddfd9dd0f053187bf0cdf072f4cbf43c",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-308-reference.py.txt",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 38,
+      "task_id": "Mbpp/308",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-308-suite-01.py.txt",
+      "suite_sha256": "sha256:1eea788546c1fc0f24bb57cc054ac3c1cc0b22c0fbee22a6ced4bbbb14367a86",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-308-reference.py.txt",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 39,
+      "task_id": "Mbpp/308",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-308-suite-02.py.txt",
+      "suite_sha256": "sha256:fef3dfb42b4a08a1e37b34342e86d0eead8e7176e81c426d0e7a448ad449d04d",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-308-reference.py.txt",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 40,
+      "task_id": "Mbpp/308",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-308-suite-03.py.txt",
+      "suite_sha256": "sha256:ff5d56287a50cb194a65ff77a4a2e6cb66aaa469d3a51704c7f147535b8053c4",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-308-reference.py.txt",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 41,
+      "task_id": "Mbpp/308",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-308-suite-04.py.txt",
+      "suite_sha256": "sha256:1ecb3f79057d8cc17859487f5700b083b322d9a9c528c017e27a44be4e4cf6da",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-308-reference.py.txt",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 42,
+      "task_id": "Mbpp/308",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-308-suite-05.py.txt",
+      "suite_sha256": "sha256:961886f515263bb4ecb5d268fdbd889b7f604d69706536cf262e138c0eb050a6",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-308-reference.py.txt",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 43,
+      "task_id": "Mbpp/308",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-308-suite-06.py.txt",
+      "suite_sha256": "sha256:b015dd25491e0de8351a6cead7be177824d72c13fea33fda8b3a18fbbf92da3e",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-308-reference.py.txt",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 44,
+      "task_id": "Mbpp/308",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-308-suite-07.py.txt",
+      "suite_sha256": "sha256:e44bbd5306a7d78bf68eee1058a96c5364d9f60c4f9c75b9bd0cff35efd65b75",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-308-reference.py.txt",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 45,
+      "task_id": "Mbpp/308",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-308-suite-08.py.txt",
+      "suite_sha256": "sha256:cf99df329a364b03d3738a6a39f1cd86cb2b2bb58966a52d23409a80520b3654",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-308-reference.py.txt",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 46,
+      "task_id": "Mbpp/308",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-308-suite-09.py.txt",
+      "suite_sha256": "sha256:c68013fe445f11c4cb2e8e76dd050d51f563c2b97fa8f16b55c07240304fcdcd",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-308-reference.py.txt",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "request_index": 47,
+      "task_id": "Mbpp/308",
+      "role": "original_inputs",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-308-suite-10.py.txt",
+      "suite_sha256": "sha256:4bcbb82ad2537557628a104d8409f0d35e7e129cdd79c97f29b07892cc47d558",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-308-reference.py.txt",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 4,
+      "expected_outcome": [
+        "passed",
+        4,
+        4,
+        0
+      ]
+    },
+    {
+      "request_index": 48,
+      "task_id": "Mbpp/308",
+      "role": "separate_controls",
+      "suite_path": "config/sandbox/development-reference-batch-02/mbpp-308-suite-11.py.txt",
+      "suite_sha256": "sha256:ee36c72059c7b666aff6a7980b5c5c4b41cd358b36d92adf8757c5223d35baed",
+      "reference_path": "config/sandbox/development-reference-batch-02/mbpp-308-reference.py.txt",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "admission": "restricted-curation-types-batch02-v1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    }
+  ],
+  "retention": "One exclusive attempt; persist raw receipts before interpretation. Stop on mismatch or uncertain boundary/cleanup; retain global request indices, all planned denominators, unstarted/unretained counts, and all 13 deferred master requests. No automatic retry.",
+  "diagnostic_limit": "Assertion outcomes only; no generic same-call actual-value diagnostics.",
+  "next_action": "Lead reviews this exact build activation revision and current technical CI before invoking its single bound build command. Inspect the resulting image and capacity, then separately review and authorize execution with fresh isolation. Execution remains disabled."
+}

@@ -9,7 +9,7 @@
   "preparation_plan_sha256": "sha256:3cf876e34760255b1ae8589db9bd4684ec9dc92e932479c62d7b0988e2249e0b",
   "split_sha256": "sha256:4dd0469b60e6e00d6e266ab8c3ee8c2c700757866bf9974d1873ee786f4b72dd",
   "baseline_verifier_sha256": "sha256:5e4cd19bc68012294c0547784ac76fa51cb999a3da58f7a32ec2588f85e4dc5c",
-  "driver_sha256": "sha256:739d7ed8e4adb6a8fc4f19ca9d31ad318ffbc1676a62ea3f825a55248dfe1f3f",
+  "driver_sha256": "sha256:485950fd845e276c19b0162181fc4714ca5d179b10d21e48d4fcd7ffcf5e8e37",
   "build_operator_sha256": "sha256:67c3e8cd299311c4c79cede334ae82f9e78bae22e4b2ecf5c19065682da8d64a",
   "build_operator_command": [
     "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python",
@@ -87,8 +87,8 @@
   },
   "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
   "image_manifest_path": "records/curation/development-reference-batch-02-validation/image.json",
-  "image_manifest_sha256": null,
-  "image_status": "Absent; no claimed image or runtime proof.",
+  "image_manifest_sha256": "sha256:7ea36c8ffd06de661b1d4e63d68a3476ab158b884220711665a8d9a35bc7cef1",
+  "image_status": "Retained manifest; separate exact-image execution review required.",
   "probe_count": 1,
   "request_count": 36,
   "original_input_count": 316,
@@ -796,5 +796,5 @@
   ],
   "retention": "One exclusive attempt; persist raw receipts before interpretation. Stop on mismatch or uncertain boundary/cleanup; retain global request indices, all planned denominators, unstarted/unretained counts, and all 13 deferred master requests. No automatic retry.",
   "diagnostic_limit": "Assertion outcomes only; no generic same-call actual-value diagnostics.",
-  "next_action": "Lead reviews this exact build activation revision and current technical CI before invoking its single bound build command. Inspect the resulting image and capacity, then separately review and authorize execution with fresh isolation. Execution remains disabled."
+  "next_action": "One reviewed build completed; do not rebuild. Lead reviews the retained image, build/capacity/preservation evidence, exact source/plan/command and schedule before a separately reviewed execution activation. Execution remains disabled; no probe or reference run has occurred."
 }

@@ -149,7 +149,7 @@ def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         "schedule": schedule,
         "retention": "One exclusive attempt; persist raw receipts before interpretation. Stop on mismatch or uncertain boundary/cleanup; retain global request indices, all planned denominators, unstarted/unretained counts, and all 13 deferred master requests. No automatic retry.",
         "diagnostic_limit": "Assertion outcomes only; no generic same-call actual-value diagnostics.",
-        "next_action": "Lead reviews this exact build activation revision and current technical CI before invoking its single bound build command. Inspect the resulting image and capacity, then separately review and authorize execution with fresh isolation. Execution remains disabled.",
+        "next_action": "One reviewed build completed; do not rebuild. Lead reviews the retained image, build/capacity/preservation evidence, exact source/plan/command and schedule before a separately reviewed execution activation. Execution remains disabled; no probe or reference run has occurred.",
     }
     return plan, requests
 
