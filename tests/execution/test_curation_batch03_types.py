@@ -13,10 +13,14 @@ from src.test_anchoring.execution.implementation_registry import RegisteredImple
 from src.test_anchoring.execution.permitted import GRAMMAR_VERSION, SuiteRejected, admit_suite
 from src.test_anchoring.execution.preparation import prepare
 from src.test_anchoring.execution.restricted_report import REPORT_KIND, input_receipt, report_evidence
+from tests.curation.historical_inputs import retained_batch03_inputs
 from tests.execution.test_restricted_report import fixture, wire
 
 
 class Batch03TypeTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(retained_batch03_inputs())
+
     def test_exact_finite_pairs_and_default_refusal(self):
         plan, _, requests = preparation.prepared()
         observed = set()

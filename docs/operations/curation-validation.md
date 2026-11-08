@@ -546,8 +546,9 @@ admission, which refuses the curation type assertions.
 The [pending build inputs](../../records/curation/development-reference-batch-03/pending-build-inputs.json)
 separate current source hashes from prospective inputs containing the two additions
 in the [inactive registry proposal](../../records/curation/development-reference-batch-03/proposed-registry.json).
-The active registry and reusable-image manifest remain byte-identical to T036.
-Because the admission source changed, that image now describes historical inputs;
+At the T037 preparation freeze, the active registry and reusable-image manifest
+remained byte-identical to T036. Because the admission source changed, that image
+describes historical inputs;
 it cannot verify this checkout. The exact prior admission source is retained in the
 [historical source archive](../../records/curation/development-reference-batch-03/historical-sources.json).
 Historical tests reconstruct the complete original source maps and retain strict
@@ -558,12 +559,11 @@ refuses the changed checkout; its completed receipts remain unchanged.
 python3 -m scripts.curation.prepare_reference_batch03 --plan
 ```
 
-This command verifies and prints inert preparation only. No build or execution
-command exists in the preparation driver. A later, separately registered execution
-task needs independent review of the exact sources, oracles, plan, build inputs,
-image and request schedule, followed by verified isolation before collection or
-execution. T037 grants no domain adoption, human scientific verdict, designated
-defect, model result or freeze. Deferred Mbpp/429 remains outside this work.
+This historical command verifies inert preparation against its original registry.
+After T038 enrollment it refuses the changed checkout, so use the current command
+below to verify the immutable T037 bytes and proposed execution schedule. T037
+grants no domain adoption, human scientific verdict, designated defect, model
+result or freeze. Deferred Mbpp/429 remains outside this work.
 
 Aarnav and T011 retain candidate custody, original ordering, exposure records and
 human-review arrays. Two distinct human specification/reference reviews still
@@ -576,3 +576,62 @@ prose. Austin et al. MBPP and Liu et al. EvalPlus attribution, underlying CC-BY-
 terms and the retained release Apache-2.0 notice remain in the copied records.
 Humans must verify these contributions and substantially revise coursework prose
 before submission.
+
+## Third batch: disabled validation operator
+
+T038 enrolls exactly the two prepared references, `Split` and `remove_Occ`, by copying
+T037's complete registry proposal. Every earlier registry entry stays unchanged.
+The [baseline verifier](../../scripts/curation/reference_batch03_baseline.py) anchors
+the preparation plan to SHA-256
+`baaa66863a256c70920a436d2e38a2c6c08a5b95955b62387beed188d00c514f` and checks every
+retained source, suite, reference and preparation artifact against that plan. It
+reads these files as bytes and data; it does not import or execute their Python.
+The [new execution plan](../../records/curation/development-reference-batch-03-validation/execution-plan.json)
+preserves all 24 request indices, including original order and duplicates.
+
+Both `BUILD_AUTHORIZED` and `EXECUTION_AUTHORIZED` are false. No build, Docker probe,
+collection or reference execution has occurred in T038, and no batch 03 image is
+claimed. The reusable-image manifest remains unchanged and historical; production
+verification still rejects it for the current sources. Tests reconstruct the exact
+older registry and build operator from the new
+[registry archive](../../records/curation/development-reference-batch-03-validation/registry-before.json)
+and [operator archive](../../records/curation/development-reference-batch-03-validation/build-supplement-before.py.txt),
+so prior evidence and its original identity checks remain intact.
+
+```sh
+python3 -m scripts.curation.validate_reference_batch03 --plan
+```
+
+This command only verifies and prints the disabled plan. It binds the complete
+schedule, source and host hashes, profile, baseline verifier, execution driver and
+fixed build operator. Source and host hash maps are sorted, and verification checks
+the exact serialized plan bytes. The prospective build command uses the fixed
+`reference-batch03` target; its authorization check stops before any process or
+Docker access while this phase remains disabled.
+
+After separate approval of each concrete phase, the operator permits one exclusive
+attempt: one fresh verified isolation probe followed by 24 serial requests. It
+requires 25 distinct containers with confirmed cleanup and writes launch intent
+and raw receipts before interpreting outcomes. A mismatch, interruption or uncertain
+cleanup stops the attempt without automatic retry. Every summary retains the full
+213-original and eleven-control denominators, along with started, retained and
+unstarted request counts. There is no host execution fallback.
+
+The 212 proposed-domain originals, one upstream-only three-False original and eleven
+separate controls stay distinct. The empty-list Mbpp/554 control remains a proposed
+domain extension observed only as an engineering control. It supplies no human
+adoption or scientific verdict. T011 custody, its human-review arrays and the two
+human specification/reference reviews before defect preparation remain unchanged.
+
+The next step is independent exact-head review of the two source/oracle proposals,
+finite admission pairs, registry delta, operator, plan and concrete build command.
+Any later build must use the existing approved local inputs and measured spare
+capacity while preserving shared services. A separate review of the actual image,
+capacity, isolation command and full schedule precedes execution activation. T038
+remains incomplete at this phase. November 19 readiness and November 26 recovery
+remain the targets.
+
+Codex authored this operator, inert and synthetic tests, historical test overlays
+and operational prose. These are engineering artifacts, not model or held-out
+results. The source attribution retained by T037 remains unchanged; humans must
+verify contributions and substantially revise coursework prose before submission.

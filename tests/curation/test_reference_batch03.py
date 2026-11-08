@@ -14,10 +14,14 @@ from unittest.mock import patch
 from scripts.curation import prepare_reference_batch03 as driver
 from src.test_anchoring.execution import curation_types
 from src.test_anchoring.execution.implementation_registry import parse_registry
-from src.test_anchoring.execution.restricted_image import source_snapshot, verify_inputs
+from src.test_anchoring.execution.restricted_image import verify_inputs
+from tests.curation.historical_inputs import preparation03_snapshot, retained_batch03_inputs
 
 
 class ReferenceBatch03Tests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(retained_batch03_inputs())
+
     def test_originals_and_existing_controls_preserve_exact_types_order_and_denominators(self):
         plan, artifacts, requests = driver.prepared()
         self.assertEqual(
@@ -165,7 +169,7 @@ class ReferenceBatch03Tests(unittest.TestCase):
         self.assertIn("PENDING", plan["human_domain_review"])
         self.assertEqual(
             pending["current_source_inputs_sha256"],
-            {name: driver.common.digest(raw) for name, raw in source_snapshot().items()},
+            {name: driver.common.digest(raw) for name, raw in preparation03_snapshot().items()},
         )
         self.assertEqual(
             [
@@ -202,7 +206,12 @@ class ReferenceBatch03Tests(unittest.TestCase):
 
     def test_retained_plan_determinism_and_modified_artifact_refusal(self):
         self.assertEqual(driver.verified_plan()["request_count"], 24)
-        code = "from scripts.curation.prepare_reference_batch03 import verified_plan,common; print(common.digest(common.encoded(verified_plan())))"
+        code = (
+            "from scripts.curation.prepare_reference_batch03 import verified_plan,common\n"
+            "from tests.curation.historical_inputs import retained_batch03_inputs\n"
+            "with retained_batch03_inputs():\n"
+            "    print(common.digest(common.encoded(verified_plan())))\n"
+        )
         observed = [
             subprocess.check_output(
                 [sys.executable, "-c", code], cwd=driver.ROOT, env=dict(os.environ, PYTHONHASHSEED=seed)

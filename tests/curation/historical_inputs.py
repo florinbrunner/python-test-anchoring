@@ -1,4 +1,4 @@
-"""Test-only fixed T032/T035/T036 inputs; production identity checks stay strict."""
+"""Test-only fixed T032/T035/T036/T037 inputs; production identity checks stay strict."""
 
 from __future__ import annotations
 
@@ -9,8 +9,11 @@ from unittest.mock import patch
 
 from scripts.curation import prepare_development_references as early
 from scripts.curation import prepare_reference_batch02 as later
+from scripts.curation import prepare_reference_batch03 as batch03
 from scripts.curation import reference_batch02_baseline as baseline
+from scripts.curation import reference_batch03_baseline as batch03_baseline
 from scripts.curation import validate_development_references as execution
+from scripts.curation import validate_reference_batch02 as batch02_execution
 from src.test_anchoring.execution.restricted_image import source_snapshot
 
 ARCHIVE = "records/curation/development-reference-batch-02-validation"
@@ -37,7 +40,7 @@ def baseline_inputs() -> dict[str, bytes]:
 
 def batch03_snapshot() -> dict[str, bytes]:
     """Reconstruct the T036 image's exact source inputs without changing its manifest."""
-    values = source_snapshot()
+    values = preparation03_snapshot()
     raw = baseline.read(BATCH03_HISTORY)
     if later.common.digest(raw) != BATCH03_HISTORY_SHA256:
         raise ValueError("historical batch03 archive differs")
@@ -86,4 +89,55 @@ def retained_inputs() -> Iterator[None]:
             )
         stack.enter_context(patch.object(later, "source_snapshot", side_effect=batch02_snapshot))
         stack.enter_context(patch.object(execution, "source_snapshot", side_effect=batch02_snapshot))
+        yield
+
+
+def batch03_prior_inputs() -> dict[str, bytes]:
+    """Exact pre-enrollment registry and operator from the retained T036/T037 plans."""
+    plan, artifacts = batch03_baseline.verified_master()
+    registry = artifacts[batch03_baseline.BASE_REGISTRY]
+    archive = "records/curation/development-reference-batch-03-validation"
+    builder = baseline.read(f"{archive}/build-supplement-before.py.txt")
+    executed = later.common.json_value(baseline.read(f"{ARCHIVE}/execution-plan.json"))
+    if later.common.digest(builder) != executed["build_operator_sha256"]:
+        raise ValueError("historical batch03 builder differs")
+    if later.common.digest(registry) != plan["current_registry_sha256"]:
+        raise ValueError("historical batch03 registry differs")
+    return {
+        "config/sandbox/implementation-registry.json": registry,
+        "scripts/curation/build_supplement.py": builder,
+    }
+
+
+def preparation03_snapshot() -> dict[str, bytes]:
+    """Reconstruct all T037 source inputs, checking every entry against its fixed manifest."""
+    values = source_snapshot()
+    values["config/sandbox/implementation-registry.json"] = batch03_prior_inputs()[
+        "config/sandbox/implementation-registry.json"
+    ]
+    pending = later.common.json_value(baseline.read(f"{batch03.RECORDS}/pending-build-inputs.json"))
+    if {name: later.common.digest(raw) for name, raw in values.items()} != pending[
+        "current_source_inputs_sha256"
+    ]:
+        raise ValueError("historical batch03 preparation source snapshot differs")
+    return values
+
+
+@contextmanager
+def retained_batch03_inputs() -> Iterator[None]:
+    fixed = batch03_prior_inputs()
+    with ExitStack() as stack:
+        for module in (batch03, baseline):
+            original = module.read
+            stack.enter_context(
+                patch.object(
+                    module,
+                    "read",
+                    side_effect=lambda name, original=original: (
+                        fixed.get(name) if name in fixed else original(name)
+                    ),
+                )
+            )
+        stack.enter_context(patch.object(batch03, "source_snapshot", side_effect=preparation03_snapshot))
+        stack.enter_context(patch.object(batch02_execution, "source_snapshot", side_effect=batch03_snapshot))
         yield

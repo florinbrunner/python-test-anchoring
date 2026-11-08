@@ -552,6 +552,7 @@ def verified_batch02_history_finding(name: str, entry: dict[str, Any], root: Pat
     return False
 
 
+BATCH03_REGISTRY_BEFORE = "records/curation/development-reference-batch-03-validation/registry-before.json"
 BATCH03_HISTORY = "records/curation/development-reference-batch-03/historical-sources.json"
 BATCH03_HISTORY_IDENTITY = "sha256:c13415be708efe8409ea368a4510c45458e27df5854f9d99783f223018a1513b"
 BATCH03_HISTORICAL_FILES = {
@@ -581,7 +582,8 @@ def batch03_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
         expected[path] = raw
     # The completed T036 subset is independently anchored to its immutable T035
     # master. Never accept new registry entries merely because a manifest lists them.
-    registry = preparation.common.json_value(baseline.subset_registry())
+    expected[BATCH03_REGISTRY_BEFORE] = baseline.subset_registry()
+    registry = preparation.common.json_value(expected[BATCH03_REGISTRY_BEFORE])
     for task in preparation.TASKS:
         source = preparation.common.json_value(
             expected[f"{preparation.RECORDS}/sources/mbpp-{task}-upstream.json"]
@@ -611,18 +613,22 @@ def batch03_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
             expected[f"{preparation.FIXTURES}/mbpp-{task}-suite-{index:02d}.py.txt"] = preparation.suite(
                 task, batch
             )
-    expected[f"{preparation.RECORDS}/proposed-registry.json"] = preparation.common.encoded(registry)
+    proposal = preparation.common.encoded(registry)
+    expected[f"{preparation.RECORDS}/proposed-registry.json"] = proposal
+    expected["config/sandbox/implementation-registry.json"] = proposal
     return expected
 
 
 def verified_batch03_finding(
     name: str, entry: dict[str, Any], root: Path = ROOT, expected: dict[str, bytes] | None = None
 ) -> bool:
-    """Exempt only recomputed finite pair-table and proposed-registry hash fields."""
+    """Exempt only recomputed finite pair-table and exact registry hash fields."""
     from scripts.curation import prepare_reference_batch03 as preparation
 
     if entry.get("type") != "Hex High Entropy String" or name not in {
         "src/test_anchoring/execution/curation_types.py",
+        "config/sandbox/implementation-registry.json",
+        BATCH03_REGISTRY_BEFORE,
         f"{preparation.RECORDS}/proposed-registry.json",
     }:
         return False
@@ -686,30 +692,41 @@ def verified_batch03_finding(
 
 
 def verified_batch03_history_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
-    """Bind the old admission-source hash to seven exact historical input fields."""
+    """Bind old admission and registry hashes to exact fields in pinned old records."""
     if name not in BATCH03_HISTORICAL_FILES or entry.get("type") != "Hex High Entropy String":
         return False
     try:
-        archive = batch02_bytes(root, BATCH03_HISTORY)
         raw = batch02_bytes(root, name)
-        if (
-            "sha256:" + hashlib.sha256(archive).hexdigest() != BATCH03_HISTORY_IDENTITY
-            or "sha256:" + hashlib.sha256(raw).hexdigest() != BATCH03_HISTORICAL_FILES[name]
-        ):
+        if "sha256:" + hashlib.sha256(raw).hexdigest() != BATCH03_HISTORICAL_FILES[name]:
             return False
-        module = "src/test_anchoring/execution/curation_types.py"
-        sources = json.loads(archive, object_pairs_hook=unique_json_object)["sources"]
-        if set(sources) != {module}:
-            return False
-        digest = hashlib.sha256(sources[module].encode()).hexdigest()
         record = json.loads(raw, object_pairs_hook=unique_json_object)
         lines = raw.decode().splitlines()
         line = entry.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        match = re.fullmatch(r'    "([^\"]+)": "([0-9a-f]{64})",?', lines[line - 1])
+        if match is None:
+            return False
+        module = match[1]
+        if module == "src/test_anchoring/execution/curation_types.py":
+            archive = batch02_bytes(root, BATCH03_HISTORY)
+            if "sha256:" + hashlib.sha256(archive).hexdigest() != BATCH03_HISTORY_IDENTITY:
+                return False
+            sources = json.loads(archive, object_pairs_hook=unique_json_object)["sources"]
+            if set(sources) != {module}:
+                return False
+            material = sources[module].encode()
+        elif module == "config/sandbox/implementation-registry.json":
+            from scripts.curation import reference_batch02_baseline as baseline
+
+            material = batch02_bytes(root, BATCH03_REGISTRY_BEFORE)
+            if material != baseline.subset_registry():
+                return False
+        else:
+            return False
+        digest = hashlib.sha256(material).hexdigest()
         return (
-            record["inputs_sha256"][module] == digest
-            and type(line) is int
-            and 1 <= line <= len(lines)
-            and re.fullmatch(rf'    "{re.escape(module)}": "{digest}",?', lines[line - 1]) is not None
+            record["inputs_sha256"][module] == digest == match[2]
             and entry.get("hashed_secret") == hashlib.sha1(digest.encode()).hexdigest()
         )
     except (OSError, UnicodeError, ValueError, TypeError, KeyError, RecursionError):

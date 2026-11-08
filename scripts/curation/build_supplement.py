@@ -32,7 +32,8 @@ ROOT = Path(__file__).resolve().parents[2]
 RECORDS = "records/curation/validation-mbpp4/supplement-01"
 DEVELOPMENT_RECORDS = "records/curation/development-reference-validation"
 BATCH02_RECORDS = "records/curation/development-reference-batch-02-validation"
-TARGETS = ("mbpp4-supplement", "development-references", "reference-batch02-subset")
+BATCH03_RECORDS = "records/curation/development-reference-batch-03-validation"
+TARGETS = ("mbpp4-supplement", "development-references", "reference-batch02-subset", "reference-batch03")
 DOCKER = "/usr/local/bin/docker"
 ENDPOINT = "unix:///Users/florinbrunner/.docker/run/docker.sock"
 PLUGIN_DIRECTORY = Path("/Applications/Docker.app/Contents/Resources/cli-plugins")
@@ -212,6 +213,7 @@ def build(
         "mbpp4-supplement": RECORDS,
         "development-references": DEVELOPMENT_RECORDS,
         "reference-batch02-subset": BATCH02_RECORDS,
+        "reference-batch03": BATCH03_RECORDS,
     }[target]
     plan_name = "plan.json" if target == "mbpp4-supplement" else "execution-plan.json"
     operator = ordinary_bytes(Path(__file__))
