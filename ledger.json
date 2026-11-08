@@ -42971,6 +42971,50 @@
         "submission": null,
         "task": "T037"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794140594,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "9949e2b6-64eb-44e6-8931-5458308b1602",
+          "base": "main",
+          "epoch": 1,
+          "head": "f7b8078a1b1ebf7c466ed09bf969cfffee6c8efb",
+          "merge_commit": "825d8f3b33abd20ac5c851bea6656b005080d553",
+          "merged": false,
+          "pr": 119,
+          "same_repository": true,
+          "state": "open",
+          "task": "T037"
+        },
+        "op": "9daa4f1f-8d62-4eb7-b99f-7e4f6b1e0e9e",
+        "pr": 119,
+        "session": "9949e2b6-64eb-44e6-8931-5458308b1602",
+        "task": "T037"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794143878,
+          "progress": "Prepared all 213 originals and 11 exact controls in 24 inert requests; finite batch03 admission and eight new inert regressions pass, historical source tests preserved, scanner checks in progress",
+          "session": "9949e2b6-64eb-44e6-8931-5458308b1602",
+          "started_at": 1794140028
+        },
+        "op": "9daa4f1f-8d62-4eb7-b99f-7e4f6b1e0e9e",
+        "state": "review",
+        "submission": {
+          "head": "f7b8078a1b1ebf7c466ed09bf969cfffee6c8efb",
+          "pr": 119,
+          "submitted_at": 1794140594
+        },
+        "task": "T037"
+      }
     }
   ],
   "intake": {
@@ -52918,6 +52962,28 @@
         "task": "T004"
       }
     },
+    "9daa4f1f-8d62-4eb7-b99f-7e4f6b1e0e9e": {
+      "fingerprint": "04af1be44391062b9cb4f9b243578ca19742bdb3de3d97e8a24ee6b597b774fd",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794143878,
+          "progress": "Prepared all 213 originals and 11 exact controls in 24 inert requests; finite batch03 admission and eight new inert regressions pass, historical source tests preserved, scanner checks in progress",
+          "session": "9949e2b6-64eb-44e6-8931-5458308b1602",
+          "started_at": 1794140028
+        },
+        "op": "9daa4f1f-8d62-4eb7-b99f-7e4f6b1e0e9e",
+        "state": "review",
+        "submission": {
+          "head": "f7b8078a1b1ebf7c466ed09bf969cfffee6c8efb",
+          "pr": 119,
+          "submitted_at": 1794140594
+        },
+        "task": "T037"
+      }
+    },
     "9f58aad5-6a20-4c92-95be-96d11c985513": {
       "fingerprint": "3aaa1ac9072301cecab4e342c1f860de5f7ea38a492d442139dcb2c0d7bf04b7",
       "result": {
@@ -60545,8 +60611,12 @@
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "f7b8078a1b1ebf7c466ed09bf969cfffee6c8efb",
+        "pr": 119,
+        "submitted_at": 1794140594
+      },
       "title": "Prepare two more development references without execution"
     }
   }
