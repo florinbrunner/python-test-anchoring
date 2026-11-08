@@ -1,0 +1,890 @@
+"""Offline CPU-launch bindings; no SSH client, job submission or automatic retry.
+
+The caller must provide a reviewed export/plan and an independently supported
+allocation-unit bound. Submission callbacks are injected for fixtures or a
+separately reviewed transport. An ambiguous submit is reconciled by unique name;
+it is never resubmitted. The CPU entry point validates live job and process
+membership before calling the existing installer controller.
+"""
+
+from __future__ import annotations
+
+import base64
+import fcntl
+import hashlib
+import json
+import os
+import re
+import shlex
+import socket
+import struct
+import time
+import uuid
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from scripts.slurm import pace_export as export
+from scripts.slurm import pace_provision as provision
+from scripts.slurm import pace_runtime as runtime
+from scripts.slurm import pace_wheels as wheels
+
+MAX_RECORD = 65_536
+MAX_TRANSPORT_BYTES = 16_200_000
+TRANSPORT_MAGIC = b"TEAM18CPU-EXPORT-v1\n"
+CPU_JOB_SECONDS = 1800
+CPU_CLUSTER: str = "ice-slurm"
+CPU_PRINCIPAL: str = "fbrunner3"
+JOB_PROFILE = {
+    "cluster": CPU_CLUSTER,
+    "principal": CPU_PRINCIPAL,
+    "partition": "coc-cpu",
+    "account": "coc",
+    "qos": "coc-ice",
+    "nodes": 1,
+    "tasks": 1,
+    "cpus": 2,
+    "memory_mb": 8192,
+    "seconds": CPU_JOB_SECONDS,
+    "gpu_count": 0,
+    "requeue": False,
+}
+JOB_NAME = re.compile(r"team18-cpu-[a-f0-9]{12}")
+PIDINFO = re.compile(
+    r"Slurm JobId=(?P<job>[1-9][0-9]*)(?:\.[A-Za-z0-9_-]+)? ends at [^\r\n]+\r?\n"
+    r"Job remaining time is (?P<seconds>[0-9]+) seconds\r?\n?"
+)
+
+
+def sha(value: Any) -> str:
+    if not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{64}", value) is None:
+        raise ValueError("Invalid SHA256 digest")
+    return value
+
+
+@dataclass(frozen=True)
+class CPUAdmission:
+    job_id: str
+    remaining_seconds: int
+    quota_free_bytes: int
+    quota_free_entries: int
+    allocation_bytes: int
+    allocation_entries: int
+    allocation_unit: int
+
+
+def canonical(value: Any) -> bytes:
+    return (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode()
+
+
+def _read_record(path: Path) -> dict[str, Any]:
+    raw = wheels._read(path, MAX_RECORD)
+    value = json.loads(raw)
+    if raw != canonical(value) or type(value) is not dict:
+        raise ValueError("Noncanonical launch record")
+    return value
+
+
+def _write_once(path: Path, value: dict[str, Any]) -> None:
+    parent = wheels._directory(path.parent, private=True)
+    try:
+        fd = os.open(
+            path.name,
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+            0o600,
+            dir_fd=parent,
+        )
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(canonical(value))
+            stream.flush()
+            os.fsync(stream.fileno())
+            os.fchmod(stream.fileno(), 0o444)
+        os.fsync(parent)
+        os.fsync(parent)
+    finally:
+        os.close(parent)
+
+
+def validate_intent(intent: dict[str, Any]) -> None:
+    required = {
+        "version",
+        "task",
+        "session",
+        "epoch",
+        "attempt_id",
+        "reviewed_plan_sha256",
+        "bundle_manifest_sha256",
+        "source_commit",
+        "inputs_sha256",
+        "allocation_evidence_sha256",
+        "allocation_unit_upper_bound",
+        "filesystem",
+        "input_files",
+        "transport_files",
+        "job",
+        "job_name",
+    }
+    if type(intent) is not dict or set(intent) != required:
+        raise ValueError("Invalid launch intent fields")
+    unit = intent["allocation_unit_upper_bound"]
+    if type(unit) is not int or not 4096 <= unit <= 65536 or unit & (unit - 1):
+        raise ValueError("Invalid launch allocation-unit bound")
+    files = intent["input_files"]
+    if type(files) is not dict or set(files) != provision.FILES:
+        raise ValueError("Launch intent input set differs from fixed controller files")
+    for digest in files.values():
+        sha(digest)
+    inputs = provision.ReviewedInputs(files, unit)
+    if inputs.digest() != intent["inputs_sha256"]:
+        raise ValueError("Launch intent input digest mismatch")
+    if intent["transport_files"] != {f"checkouts/pilot/{name}": digest for name, digest in files.items()}:
+        raise ValueError("Launch intent transport map mismatch")
+    for name in (
+        "reviewed_plan_sha256",
+        "bundle_manifest_sha256",
+        "inputs_sha256",
+        "allocation_evidence_sha256",
+    ):
+        sha(intent[name])
+    try:
+        valid_attempt = str(uuid.UUID(intent["attempt_id"])) == intent["attempt_id"]
+    except (ValueError, TypeError, AttributeError):
+        valid_attempt = False
+    if (
+        type(intent["version"]) is not int
+        or intent["version"] != 1
+        or intent["task"] != "T030"
+        or type(intent["epoch"]) is not int
+        or intent["epoch"] < 1
+        or not re.fullmatch(r"[A-Za-z0-9-]{16,80}", intent["session"])
+        or not valid_attempt
+        or not re.fullmatch(r"[0-9a-f]{40}", intent["source_commit"])
+        or not isinstance(intent["filesystem"], str)
+        or not Path(intent["filesystem"]).is_absolute()
+        or intent["job"] != JOB_PROFILE
+        or JOB_NAME.fullmatch(intent["job_name"]) is None
+        or intent["job_name"] != f"team18-cpu-{intent['attempt_id'].replace('-', '')[:12]}"
+    ):
+        raise ValueError("Launch intent identity or CPU profile is invalid")
+
+
+def validate_fresh_admission(
+    intent: dict[str, Any],
+    admission: dict[str, Any],
+    *,
+    now: datetime | None = None,
+    require_fresh: bool = True,
+) -> None:
+    """Require fresh, hash-bound quota/path/allocation evidence before submit."""
+    keys = {
+        "version",
+        "observed_at",
+        "course_root",
+        "course_root_absent",
+        "parent_uid",
+        "quota_free_bytes",
+        "quota_free_entries",
+        "quota_evidence_sha256",
+        "filesystem",
+        "allocation_unit_upper_bound",
+        "allocation_evidence_sha256",
+        "reviewed_plan_sha256",
+        "partition",
+        "account",
+        "qos",
+        "cpus",
+        "memory_mb",
+        "seconds",
+        "gpu_count",
+        "requeue",
+    }
+    if type(admission) is not dict or set(admission) != keys:
+        raise ValueError("Fresh CPU admission fields are incomplete")
+    try:
+        observed = datetime.fromisoformat(admission["observed_at"].replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        raise ValueError("Fresh CPU admission time is invalid") from None
+    current = now or datetime.now(UTC)
+    if observed.tzinfo is None or (
+        require_fresh
+        and ((current - observed).total_seconds() > 900 or (observed - current).total_seconds() > 60)
+    ):
+        raise ValueError("CPU admission evidence is stale or future-dated")
+    for name in ("quota_evidence_sha256", "allocation_evidence_sha256", "reviewed_plan_sha256"):
+        sha(admission[name])
+    if (
+        type(admission["version"]) is not int
+        or admission["version"] != 1
+        or admission["course_root"] != str(provision.COURSE)
+        or admission["course_root_absent"] is not True
+        or type(admission["parent_uid"]) is not int
+        or admission["parent_uid"] != provision.UID
+        or not isinstance(admission["filesystem"], str)
+        or not Path(admission["filesystem"]).is_absolute()
+        or admission["filesystem"] != intent["filesystem"]
+        or type(admission["quota_free_bytes"]) is not int
+        or admission["quota_free_bytes"] < provision.CEILING
+        or type(admission["quota_free_entries"]) is not int
+        or admission["quota_free_entries"] < 200_000
+        or admission["allocation_unit_upper_bound"] != intent["allocation_unit_upper_bound"]
+        or admission["allocation_evidence_sha256"] != intent["allocation_evidence_sha256"]
+        or admission["reviewed_plan_sha256"] != intent["reviewed_plan_sha256"]
+        or any(
+            admission[key] != JOB_PROFILE[key]
+            for key in ("partition", "account", "qos", "cpus", "memory_mb", "seconds", "gpu_count", "requeue")
+        )
+    ):
+        raise ValueError("Fresh CPU quota, path, allocation bound, or resource profile is not admitted")
+
+
+def create_course_root(parent: Path) -> Path:
+    """Exclusively create the fixed course root and empty checkout parents."""
+    if not parent.is_absolute() or parent.resolve() != parent:
+        raise ValueError("Course parent must be an absolute canonical path")
+    parent_fd = wheels._directory(parent, private=True)
+    try:
+        os.mkdir("python-test-anchoring", 0o700, dir_fd=parent_fd)
+        root_fd = os.open(
+            "python-test-anchoring", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent_fd
+        )
+        try:
+            info = os.fstat(root_fd)
+            if info.st_uid != os.getuid() or info.st_mode & 0o077 or os.listdir(root_fd):
+                raise ValueError("New course root is not private and empty")
+            os.fsync(root_fd)
+        finally:
+            os.close(root_fd)
+        os.fsync(parent_fd)
+    finally:
+        os.close(parent_fd)
+    return parent / "python-test-anchoring"
+
+
+def pack_transport(bundle: Path, *, manifest_sha256: str) -> bytes:
+    """Frame only the exporter's exact fixed controller files for transport."""
+    inputs = export.load_binding(bundle, manifest_sha256=manifest_sha256)
+    files = {
+        f"checkouts/pilot/{name}": wheels._read(bundle / "course/checkouts/pilot" / name)
+        for name in sorted(inputs.files)
+    }
+    header = canonical(
+        {
+            "version": 1,
+            "bundle_manifest_sha256": manifest_sha256,
+            "inputs_sha256": inputs.digest(),
+            "allocation_unit_upper_bound": inputs.allocation_unit_upper_bound,
+            "files": {
+                name: {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
+                for name, raw in files.items()
+            },
+        }
+    )
+    payload_size = len(TRANSPORT_MAGIC) + 4 + len(header) + sum(8 + len(raw) for raw in files.values())
+    if payload_size > MAX_TRANSPORT_BYTES:
+        raise ValueError("Transport bundle exceeds byte limit")
+    payload = bytearray(TRANSPORT_MAGIC)
+    payload.extend(struct.pack(">I", len(header)))
+    payload.extend(header)
+    for raw in files.values():
+        payload.extend(struct.pack(">Q", len(raw)))
+        payload.extend(raw)
+    return bytes(payload)
+
+
+def _write_relative(root: int, name: str, raw: bytes) -> None:
+    parts = Path(name).parts
+    parent = os.dup(root)
+    try:
+        for part in parts[:-1]:
+            child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+            os.close(parent)
+            parent = child
+        fd = os.open(parts[-1], os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=parent)
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+            os.fchmod(stream.fileno(), 0o444)
+    finally:
+        os.close(parent)
+
+
+def receive_transport(payload: bytes, parent: Path) -> tuple[Path, dict[str, Any]]:
+    """Validate the complete frame before exclusive course-root creation."""
+    if len(payload) > MAX_TRANSPORT_BYTES or not payload.startswith(TRANSPORT_MAGIC):
+        raise ValueError("Invalid transport frame")
+    offset = len(TRANSPORT_MAGIC)
+    if len(payload) < offset + 4:
+        raise ValueError("Truncated transport header")
+    header_size = struct.unpack_from(">I", payload, offset)[0]
+    offset += 4
+    if not 0 < header_size <= MAX_RECORD or len(payload) < offset + header_size:
+        raise ValueError("Invalid transport header size")
+    header_bytes = payload[offset : offset + header_size]
+    offset += header_size
+    header = json.loads(header_bytes)
+    if header_bytes != canonical(header) or set(header) != {
+        "version",
+        "bundle_manifest_sha256",
+        "inputs_sha256",
+        "allocation_unit_upper_bound",
+        "files",
+    }:
+        raise ValueError("Noncanonical or unsupported transport header")
+    sha(header["bundle_manifest_sha256"])
+    sha(header["inputs_sha256"])
+    unit = header["allocation_unit_upper_bound"]
+    if (
+        type(header["version"]) is not int
+        or header["version"] != 1
+        or type(unit) is not int
+        or not 4096 <= unit <= 65536
+        or unit & (unit - 1)
+    ):
+        raise ValueError("Invalid transport binding")
+    expected_names = {f"checkouts/pilot/{name}" for name in provision.FILES}
+    rows = header["files"]
+    if type(rows) is not dict or set(rows) != expected_names:
+        raise ValueError("Transport file set differs from fixed controller inputs")
+    content: dict[str, bytes] = {}
+    total = 0
+    for name in sorted(expected_names):
+        row = rows[name]
+        if type(row) is not dict or set(row) != {"sha256", "bytes"}:
+            raise ValueError("Invalid transport file row")
+        sha(row["sha256"])
+        size = row["bytes"]
+        if type(size) is not int or size < 0 or len(payload) < offset + 8:
+            raise ValueError("Invalid transport file size")
+        framed_size = struct.unpack_from(">Q", payload, offset)[0]
+        offset += 8
+        if framed_size != size or len(payload) < offset + size:
+            raise ValueError("Truncated transport file")
+        raw = payload[offset : offset + size]
+        offset += size
+        if hashlib.sha256(raw).hexdigest() != row["sha256"]:
+            raise ValueError("Transport file hash mismatch")
+        total += size
+        if total > MAX_TRANSPORT_BYTES:
+            raise ValueError("Transport content exceeds byte limit")
+        content[name] = raw
+    input_files = {name.removeprefix("checkouts/pilot/"): row["sha256"] for name, row in rows.items()}
+    if provision.ReviewedInputs(input_files, unit).digest() != header["inputs_sha256"]:
+        raise ValueError("Transport input digest mismatch")
+    if offset != len(payload):
+        raise ValueError("Trailing transport bytes")
+    root = create_course_root(parent)
+    root_fd = wheels._directory(root, private=True)
+    try:
+        directories = {parent for name in content for parent in Path(name).parents} - {Path(".")}
+        for directory in sorted(directories, key=lambda path: (len(path.parts), path.as_posix())):
+            parent_fd = os.dup(root_fd)
+            try:
+                for part in directory.parts[:-1]:
+                    child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent_fd)
+                    os.close(parent_fd)
+                    parent_fd = child
+                os.mkdir(directory.name, 0o700, dir_fd=parent_fd)
+            finally:
+                os.close(parent_fd)
+        for name, raw in content.items():
+            _write_relative(root_fd, name, raw)
+        os.fsync(root_fd)
+    finally:
+        os.close(root_fd)
+    return root, header
+
+
+def render_cpu_batch(intent: dict[str, Any], *, course_root: Path = provision.COURSE) -> str:
+    """Render a fixed held, non-GPU CPU job; return bytes for independent review."""
+    validate_intent(intent)
+    if (
+        not course_root.is_absolute()
+        or course_root.resolve() != course_root
+        or JOB_NAME.fullmatch(intent.get("job_name", "")) is None
+        or intent.get("job") != JOB_PROFILE
+        or intent.get("task") != "T030"
+    ):
+        raise ValueError("Intent does not match the fixed CPU job profile")
+    checkout = course_root / "checkouts/pilot"
+    python = provision.metadata.KNOWN_PYTHON
+    payload = base64.urlsafe_b64encode(canonical(intent)).decode("ascii")
+    code = (
+        "import sys; sys.path.insert(0,sys.argv[1]); "
+        "from scripts.slurm.pace_launch import run_job; run_job(sys.argv[2])"
+    )
+    command = shlex.join([str(python), "-I", "-S", "-B", "-c", code, str(checkout), payload])
+    return "\n".join(
+        [
+            "#!/bin/bash",
+            f"#SBATCH --job-name={intent['job_name']}",
+            "#SBATCH --account=coc",
+            "#SBATCH --qos=coc-ice",
+            "#SBATCH --partition=coc-cpu",
+            "#SBATCH --nodes=1",
+            "#SBATCH --ntasks=1",
+            "#SBATCH --cpus-per-task=2",
+            "#SBATCH --mem=8192M",
+            "#SBATCH --time=00:30:00",
+            "#SBATCH --no-requeue",
+            "#SBATCH --hold",
+            "#SBATCH --export=NIL",
+            "#SBATCH --output=/dev/null",
+            "#SBATCH --error=/dev/null",
+            "set -euo pipefail",
+            "umask 077",
+            "unset PYTHONPATH PYTHONHOME LD_PRELOAD",
+            "export PATH=/usr/bin:/bin",
+            f"cd {shlex.quote(str(checkout))}",
+            f"exec {command}",
+            "",
+        ]
+    )
+
+
+def make_intent(
+    bundle: Path,
+    *,
+    manifest_sha256: str,
+    session: str,
+    epoch: int,
+    attempt_id: str,
+    reviewed_plan_sha256: str,
+) -> dict[str, Any]:
+    inputs = export.load_binding(bundle, manifest_sha256=manifest_sha256)
+    manifest = json.loads(wheels._read(bundle / "manifest.json", export.MAX_MANIFEST_BYTES))
+    evidence = json.loads(wheels._read(bundle / "allocation-evidence", export.MAX_EVIDENCE_BYTES))
+    if (
+        type(evidence) is not dict
+        or set(evidence) != {"version", "filesystem", "observed_at", "allocation_unit_upper_bound", "source"}
+        or type(evidence["version"]) is not int
+        or evidence["version"] != 1
+        or not isinstance(evidence["filesystem"], str)
+        or not Path(evidence["filesystem"]).is_absolute()
+        or not isinstance(evidence["source"], str)
+        or not evidence["source"].strip()
+        or evidence["allocation_unit_upper_bound"] != inputs.allocation_unit_upper_bound
+        or type(evidence["allocation_unit_upper_bound"]) is not int
+    ):
+        raise ValueError("Allocation basis is absent or mismatched")
+    try:
+        observed = datetime.fromisoformat(evidence["observed_at"].replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        raise ValueError("Allocation basis observation time is invalid") from None
+    if observed.tzinfo is None:
+        raise ValueError("Allocation basis observation must include a timezone")
+    if (
+        not re.fullmatch(r"[A-Za-z0-9-]{16,80}", session)
+        or type(epoch) is not int
+        or epoch < 1
+        or str(uuid.UUID(attempt_id)) != attempt_id
+        or not re.fullmatch(r"[0-9a-f]{64}", reviewed_plan_sha256)
+    ):
+        raise ValueError("Invalid T030 launch identity or reviewed plan binding")
+    evidence_sha = hashlib.sha256((bundle / "allocation-evidence").read_bytes()).hexdigest()
+    if manifest["allocation_basis"]["evidence_sha256"] != evidence_sha:
+        raise ValueError("Allocation evidence no longer matches export manifest")
+    files = {f"checkouts/pilot/{name}": digest for name, digest in sorted(inputs.files.items())}
+    return {
+        "version": 1,
+        "task": "T030",
+        "session": session,
+        "epoch": epoch,
+        "attempt_id": attempt_id,
+        "reviewed_plan_sha256": reviewed_plan_sha256,
+        "bundle_manifest_sha256": manifest_sha256,
+        "source_commit": manifest["source_commit"],
+        "inputs_sha256": inputs.digest(),
+        "allocation_evidence_sha256": evidence_sha,
+        "allocation_unit_upper_bound": inputs.allocation_unit_upper_bound,
+        "filesystem": evidence["filesystem"],
+        "input_files": inputs.files,
+        "transport_files": files,
+        "job": JOB_PROFILE,
+        "job_name": f"team18-cpu-{attempt_id.replace('-', '')[:12]}",
+    }
+
+
+def write_intent(state: Path, intent: dict[str, Any]) -> Path:
+    """Durably bind intent before any submit callback can run."""
+    validate_intent(intent)
+    if not state.is_dir() or state.is_symlink():
+        raise ValueError("Course state directory is unavailable")
+    path = state / f"launch-intent-{intent['attempt_id']}.json"
+    try:
+        _write_once(path, intent)
+    except FileExistsError:
+        if _read_record(path) != intent:
+            raise ValueError("Existing launch intent requires reconciliation") from None
+    return path
+
+
+def _job_id(output: str) -> str:
+    rows = output.splitlines()
+    if len(rows) != 1:
+        raise ValueError("Ambiguous sbatch response; reconcile by unique job name")
+    match = re.fullmatch(r"([1-9][0-9]*)(?:;(ice-slurm))?\s*", rows[0])
+    if match is None or match[2] not in (None, JOB_PROFILE["cluster"]):
+        raise ValueError("Unrecognized sbatch response; reconcile by unique job name")
+    return match[1]
+
+
+def _candidate(candidates: list[dict[str, str]], intent: dict[str, Any], submitted_id: str | None) -> str:
+    matches = [
+        row
+        for row in candidates
+        if row.get("name") == intent["job_name"]
+        and row.get("principal") == JOB_PROFILE["principal"]
+        and row.get("cluster") == JOB_PROFILE["cluster"]
+    ]
+    if len(matches) != 1 or not re.fullmatch(r"[1-9][0-9]*", matches[0].get("id", "")):
+        raise ValueError("Submission identity unresolved; do not resubmit")
+    job_id = matches[0]["id"]
+    if submitted_id is not None and job_id != submitted_id:
+        raise ValueError("sbatch response differs from unique job lookup")
+    return job_id
+
+
+def submit_once(
+    state: Path,
+    intent: dict[str, Any],
+    *,
+    fresh_admission: dict[str, Any] | None,
+    submit: Callable[[str], str],
+    lookup: Callable[[str, str, str], list[dict[str, str]]],
+) -> dict[str, str]:
+    """Submit once after durable intent; a restart can only reconcile by identity."""
+    intent_path = write_intent(state, intent)
+    intent_sha = hashlib.sha256(wheels._read(intent_path, MAX_RECORD)).hexdigest()
+    script = render_cpu_batch(intent)
+    script_sha = hashlib.sha256(script.encode()).hexdigest()
+    attempt = state / f"launch-{intent['attempt_id']}"
+    if not attempt.exists():
+        os.mkdir(attempt, 0o700)
+    if attempt.is_symlink() or not attempt.is_dir():
+        raise ValueError("Unsafe launch attempt directory")
+    lock_fd = os.open(attempt / "launcher.lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        receipt_path = attempt / "job.json"
+        if receipt_path.exists():
+            receipt = _read_record(receipt_path)
+            if receipt.get("intent_sha256") != intent_sha or receipt.get("script_sha256") != script_sha:
+                raise ValueError("Existing job receipt belongs to another intent")
+            return {
+                key: receipt[key]
+                for key in ("id", "name", "principal", "cluster", "intent_sha256", "script_sha256")
+            }
+        started = attempt / "submission-started.json"
+        submitted_id: str | None = None
+        admission_path = attempt / "pre-submit-admission.json"
+        if started.exists():
+            marker = _read_record(started)
+            if (
+                marker.get("version") != 1
+                or marker.get("intent_sha256") != intent_sha
+                or marker.get("script_sha256") != script_sha
+            ):
+                raise ValueError("Submission marker belongs to another intent")
+            admission_record = _read_record(admission_path)
+            admission = admission_record.get("admission")
+            if type(admission) is not dict:
+                raise ValueError("Pre-submit admission record is malformed")
+            admission_sha = hashlib.sha256(wheels._read(admission_path, MAX_RECORD)).hexdigest()
+            if (
+                admission_record.get("version") != 1
+                or admission_record.get("intent_sha256") != intent_sha
+                or marker.get("admission_sha256") != admission_sha
+            ):
+                raise ValueError("Pre-submit admission record requires reconciliation")
+            validate_fresh_admission(intent, admission, require_fresh=False)
+        else:
+            if admission_path.exists() or fresh_admission is None:
+                raise ValueError("Pre-submit admission is incomplete; reconcile without submitting")
+            validate_fresh_admission(intent, fresh_admission)
+            admission_record = {"version": 1, "intent_sha256": intent_sha, "admission": fresh_admission}
+            _write_once(admission_path, admission_record)
+            admission_sha = hashlib.sha256(wheels._read(admission_path, MAX_RECORD)).hexdigest()
+            _write_once(
+                started,
+                {
+                    "version": 1,
+                    "intent_sha256": intent_sha,
+                    "script_sha256": script_sha,
+                    "admission_sha256": admission_sha,
+                },
+            )
+            try:
+                submitted_id = _job_id(submit(script))
+            except Exception:
+                submitted_id = None
+        job_name = intent.get("job_name")
+        if not isinstance(job_name, str):
+            raise ValueError("Launch job name is invalid")
+        job_id = _candidate(
+            lookup(job_name, CPU_PRINCIPAL, CPU_CLUSTER),
+            intent,
+            submitted_id,
+        )
+        receipt = {
+            "version": 1,
+            "intent_sha256": intent_sha,
+            "id": job_id,
+            "name": job_name,
+            "principal": JOB_PROFILE["principal"],
+            "cluster": JOB_PROFILE["cluster"],
+            "script_sha256": script_sha,
+        }
+        _write_once(receipt_path, receipt)
+        return {
+            key: receipt[key]
+            for key in ("id", "name", "principal", "cluster", "intent_sha256", "script_sha256")
+        }
+    finally:
+        os.close(lock_fd)
+
+
+def pidinfo_job(output: str, expected_job_id: str) -> int:
+    match = PIDINFO.fullmatch(output)
+    if match is None or match["job"] != expected_job_id:
+        raise ValueError("Current process is not a member of the recorded Slurm job")
+    remaining = int(match["seconds"])
+    if remaining <= 30 or remaining > CPU_JOB_SECONDS:
+        raise ValueError("Insufficient or impossible CPU job time remaining")
+    return remaining
+
+
+def cgroup_job(text: str, expected_job_id: str) -> None:
+    """Require this process's unified cgroup path to name the same Slurm job."""
+    if len(text.encode()) > 16_384:
+        raise ValueError("Cgroup membership output exceeds bound")
+    unified = [line.partition("::")[2] for line in text.splitlines() if line.startswith("0::")]
+    if len(unified) != 1:
+        raise ValueError("Unified Slurm cgroup membership is unavailable")
+    components = Path(unified[0]).parts
+    if f"job_{expected_job_id}" not in components:
+        raise ValueError("Current process cgroup differs from the recorded CPU job")
+
+
+def pending_cpu_job(text: str, job_id: str, intent: dict[str, Any]) -> None:
+    rows = text.splitlines()
+    if len(rows) != 1:
+        raise ValueError("Ambiguous pending CPU job observation")
+    fields = dict(part.split("=", 1) for part in shlex.split(rows[0]) if "=" in part)
+    expected = {
+        "JobId": job_id,
+        "JobName": intent["job_name"],
+        "UserId": f"{JOB_PROFILE['principal']}({provision.UID})",
+        "JobState": "PENDING",
+        "Reason": "JobHeldUser",
+        "Partition": JOB_PROFILE["partition"],
+        "Account": JOB_PROFILE["account"],
+        "QOS": JOB_PROFILE["qos"],
+        "NumNodes": "1",
+        "NumCPUs": "2",
+        "Requeue": "0",
+        "Restarts": "0",
+        "TimeLimit": "00:30:00",
+    }
+    if any(fields.get(key) != value for key, value in expected.items()):
+        raise ValueError("Held CPU job differs from bound intent")
+    if fields.get("MinMemoryNode") not in {"8G", "8192M"}:
+        raise ValueError("Held CPU job memory differs from the fixed profile")
+    tres: dict[str, str] = {}
+    for item in fields.get("ReqTRES", "").split(","):
+        key, separator, value = item.partition("=")
+        if not separator or key in tres or "gpu" in key.lower():
+            raise ValueError("Held CPU job has an unsupported resource request")
+        tres[key] = value
+    if tres.get("cpu") != "2" or tres.get("mem") not in {"8G", "8192M"} or tres.get("node") != "1":
+        raise ValueError("Held CPU job requested resources differ from the fixed profile")
+
+
+def release_once(
+    state: Path,
+    intent: dict[str, Any],
+    receipt: dict[str, str],
+    *,
+    job_text: str,
+    release: Callable[[str], None],
+) -> None:
+    """Release only the single bound user-held job; uncertain release requires reconciliation."""
+    attempt = state / f"launch-{intent['attempt_id']}"
+    stored = _read_record(attempt / "job.json")
+    marker = attempt / "submission-started.json"
+    started = _read_record(marker)
+    if (
+        stored.get("id") != receipt.get("id")
+        or stored.get("name") != intent.get("job_name")
+        or stored.get("principal") != JOB_PROFILE["principal"]
+        or stored.get("cluster") != JOB_PROFILE["cluster"]
+        or stored.get("intent_sha256")
+        != hashlib.sha256(
+            wheels._read(state / f"launch-intent-{intent['attempt_id']}.json", MAX_RECORD)
+        ).hexdigest()
+        or stored.get("script_sha256") != started.get("script_sha256")
+    ):
+        raise ValueError("Job receipt does not match the durable launch intent")
+    pending_cpu_job(job_text, receipt["id"], intent)
+    release_marker = attempt / "release-started.json"
+    if release_marker.exists():
+        raise ValueError("Release outcome requires scheduler reconciliation; do not repeat")
+    _write_once(release_marker, {"version": 1, "id": receipt["id"], "intent_sha256": stored["intent_sha256"]})
+    release(receipt["id"])
+
+
+def verify_cpu_job(
+    intent: dict[str, Any],
+    receipt: dict[str, str],
+    *,
+    job_text: str,
+    pidinfo_text: str,
+    cgroup_text: str,
+    node: str,
+    quota_text: str,
+    allocation: runtime.AllocationSnapshot,
+    environ: Mapping[str, str],
+) -> CPUAdmission:
+    """Require live CPU job, this process's pidinfo membership, fresh quota and bound tree."""
+    if (
+        intent.get("job") != JOB_PROFILE
+        or intent.get("task") != "T030"
+        or receipt
+        != {
+            "id": receipt.get("id"),
+            "name": intent["job_name"],
+            "principal": JOB_PROFILE["principal"],
+            "cluster": JOB_PROFILE["cluster"],
+        }
+        or not re.fullmatch(r"[1-9][0-9]*", receipt["id"])
+    ):
+        raise ValueError("CPU job receipt differs from reviewed intent")
+    if (
+        environ.get("SLURM_JOB_ID") != receipt["id"]
+        or environ.get("SLURM_JOB_NAME") != intent["job_name"]
+        or environ.get("SLURM_CLUSTER_NAME") != JOB_PROFILE["cluster"]
+    ):
+        raise ValueError("Launcher environment differs from the recorded CPU job")
+    rows = job_text.splitlines()
+    if len(rows) != 1:
+        raise ValueError("Ambiguous CPU job observation")
+    fields = dict(part.split("=", 1) for part in shlex.split(rows[0]) if "=" in part)
+    if fields.get("JobName") != intent["job_name"]:
+        raise ValueError("CPU job name differs from launch intent")
+    remaining = provision.job_admission(job_text, receipt["id"], node)
+    pid_remaining = pidinfo_job(pidinfo_text, receipt["id"])
+    cgroup_job(cgroup_text, receipt["id"])
+    free, entries = provision.quota_headroom(quota_text)
+    if free < provision.CEILING or entries < 200_000:
+        raise ValueError("Fresh user quota does not admit the reviewed course ceiling")
+    unit = intent["allocation_unit_upper_bound"]
+    if allocation.allocation_unit > unit or provision._charged(allocation, unit) > provision.RESERVE:
+        raise ValueError("Fresh course allocation exceeds reviewed preparation bound")
+    return CPUAdmission(
+        receipt["id"],
+        min(remaining, pid_remaining),
+        free,
+        entries,
+        allocation.bytes,
+        allocation.entries,
+        allocation.allocation_unit,
+    )
+
+
+def run_prepared(
+    bundle: Path,
+    intent: dict[str, Any],
+    receipt: dict[str, str],
+    *,
+    manifest_sha256: str,
+    job_text: str,
+    pidinfo_text: str,
+    cgroup_text: str,
+    node: str,
+    quota_text: str,
+    allocation: runtime.AllocationSnapshot,
+    environ: Mapping[str, str],
+) -> Path:
+    """Connect verified export and current CPU admission to the existing installer."""
+    inputs = export.load_binding(bundle, manifest_sha256=manifest_sha256)
+    if intent["bundle_manifest_sha256"] != manifest_sha256 or intent["inputs_sha256"] != inputs.digest():
+        raise ValueError("Launcher intent does not bind this export")
+    verify_cpu_job(
+        intent,
+        receipt,
+        job_text=job_text,
+        pidinfo_text=pidinfo_text,
+        cgroup_text=cgroup_text,
+        node=node,
+        quota_text=quota_text,
+        allocation=allocation,
+        environ=environ,
+    )
+    return provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id=receipt["id"])
+
+
+def run_job(payload: str) -> Path:
+    """Job-side entry: collect actual membership and admissions before installation."""
+    if len(payload) > MAX_RECORD * 2:
+        raise ValueError("Launch intent payload exceeds bound")
+    try:
+        raw = base64.urlsafe_b64decode(payload.encode("ascii"))
+        intent = json.loads(raw)
+    except (ValueError, UnicodeError, json.JSONDecodeError):
+        raise ValueError("Invalid embedded launch intent") from None
+    if raw != canonical(intent) or type(intent) is not dict:
+        raise ValueError("Job launch intent is noncanonical")
+    validate_intent(intent)
+    input_files = intent["input_files"]
+    allocation_unit = intent["allocation_unit_upper_bound"]
+    if not isinstance(input_files, dict) or type(allocation_unit) is not int:
+        raise ValueError("Job intent input binding is malformed")
+    inputs = provision.ReviewedInputs(input_files, allocation_unit)
+    expected_transport = {f"checkouts/pilot/{name}": digest for name, digest in inputs.files.items()}
+    if (
+        intent.get("task") != "T030"
+        or intent.get("job") != JOB_PROFILE
+        or JOB_NAME.fullmatch(intent.get("job_name", "")) is None
+        or set(inputs.files) != provision.FILES
+        or inputs.digest() != intent.get("inputs_sha256")
+        or intent.get("transport_files") != expected_transport
+        or intent.get("reviewed_plan_sha256") is None
+        or not re.fullmatch(r"[0-9a-f]{64}", intent["reviewed_plan_sha256"])
+    ):
+        raise ValueError("Job intent does not bind the reviewed CPU plan and inputs")
+    provision._target()
+    job_id = os.environ.get("SLURM_JOB_ID", "")
+    if not re.fullmatch(r"[1-9][0-9]*", job_id):
+        raise ValueError("Current Slurm job identity is unavailable")
+    if os.environ.get("SLURM_JOB_NAME") != intent["job_name"]:
+        raise ValueError("Current Slurm job name differs from launch intent")
+    deadline = time.monotonic() + 90
+    job_text = provision._command(
+        [str(provision.SCONTROL), "show", "job", "-o", job_id], deadline, limit=32_768
+    ).output.decode("utf-8")
+    pidinfo_text = provision._command(
+        [str(provision.SCONTROL), "pidinfo", str(os.getpid())], deadline, limit=4096
+    ).output.decode("utf-8")
+    quota_text = provision._command([str(provision.QUOTA)], deadline, limit=32_768).output.decode("utf-8")
+    cgroup_text = Path("/proc/self/cgroup").read_text(encoding="utf-8")
+    allocation = runtime.course_allocation(provision.COURSE, deadline=deadline)
+    receipt = {
+        "id": job_id,
+        "name": intent["job_name"],
+        "principal": JOB_PROFILE["principal"],
+        "cluster": JOB_PROFILE["cluster"],
+    }
+    verify_cpu_job(
+        intent,
+        receipt,
+        job_text=job_text,
+        pidinfo_text=pidinfo_text,
+        cgroup_text=cgroup_text,
+        node=socket.gethostname(),
+        quota_text=quota_text,
+        allocation=allocation,
+        environ=os.environ,
+    )
+    return provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id=job_id)

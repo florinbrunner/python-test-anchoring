@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import csv
 import hashlib
 import io
@@ -18,6 +19,7 @@ import unittest
 import zipfile
 from contextlib import redirect_stdout
 from dataclasses import replace
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -25,6 +27,7 @@ from unittest.mock import patch
 
 from scripts.slurm import pace_export as export
 from scripts.slurm import pace_install as install
+from scripts.slurm import pace_launch as launch
 from scripts.slurm import pace_layout as layout
 from scripts.slurm import pace_metadata as remote
 from scripts.slurm import pace_preflight as local
@@ -1301,11 +1304,485 @@ class PreparedExportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 export.load_binding(destination, manifest_sha256="0" * 64)
 
+
+class CPULaunchTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name).resolve()
+        fixture = PreparedExportTests()
+        self.source = fixture.source(self.root)
+        evidence = self.root / "allocation-basis.json"
+        evidence.write_bytes(
+            launch.canonical(
+                {
+                    "version": 1,
+                    "filesystem": "/fixture/scratch",
+                    "observed_at": "2026-11-07T10:00:00+00:00",
+                    "allocation_unit_upper_bound": 4096,
+                    "source": "inert fixture; not a real filesystem-policy observation",
+                }
+            )
+        )
+        self.export_arguments: dict[str, Any] = {
+            "allocation_unit_upper_bound": 4096,
+            "allocation_evidence": evidence,
+            "allocation_evidence_sha256": hashlib.sha256(evidence.read_bytes()).hexdigest(),
+            "allocation_justification": "Inert fixture only; not allocation-policy evidence.",
+        }
+        self.bundle = export.export_prepared(self.source, self.root / "bundle", **self.export_arguments)
+        self.intent = launch.make_intent(
+            self.bundle.bundle,
+            manifest_sha256=self.bundle.manifest_sha256,
+            session="23fad868-9971-4741-bb1c-68301ddf876d",
+            epoch=4,
+            attempt_id="12345678-1234-4234-8234-123456789abc",
+            reviewed_plan_sha256="a" * 64,
+        )
+
+    @staticmethod
+    def candidate(intent, job_id="123"):
+        return {
+            "id": job_id,
+            "name": intent["job_name"],
+            "principal": "fbrunner3",
+            "cluster": "ice-slurm",
+        }
+
+    def fresh_admission(self):
+        return {
+            "version": 1,
+            "observed_at": datetime.now(UTC).isoformat(),
+            "course_root": str(provision.COURSE),
+            "course_root_absent": True,
+            "parent_uid": provision.UID,
+            "quota_free_bytes": provision.CEILING,
+            "quota_free_entries": 200_000,
+            "quota_evidence_sha256": "b" * 64,
+            "filesystem": "/fixture/scratch",
+            "allocation_unit_upper_bound": self.intent["allocation_unit_upper_bound"],
+            "allocation_evidence_sha256": self.intent["allocation_evidence_sha256"],
+            "reviewed_plan_sha256": self.intent["reviewed_plan_sha256"],
+            "partition": launch.JOB_PROFILE["partition"],
+            "account": launch.JOB_PROFILE["account"],
+            "qos": launch.JOB_PROFILE["qos"],
+            "cpus": launch.JOB_PROFILE["cpus"],
+            "memory_mb": launch.JOB_PROFILE["memory_mb"],
+            "seconds": launch.JOB_PROFILE["seconds"],
+            "gpu_count": 0,
+            "requeue": False,
+        }
+
+    def test_exact_export_transport_round_trip_creates_only_exclusive_course_tree(self):
+        payload = launch.pack_transport(self.bundle.bundle, manifest_sha256=self.bundle.manifest_sha256)
+        parent = self.root / "remote-parent"
+        parent.mkdir(mode=0o700)
+        destination, header = launch.receive_transport(payload, parent)
+        self.assertEqual(header["inputs_sha256"], self.bundle.inputs.digest())
+        self.assertEqual(set(p.name for p in destination.iterdir()), {"checkouts"})
+        checkout = destination / "checkouts/pilot"
+        self.assertEqual(
+            {path.name for path in checkout.rglob("*") if path.is_file()},
+            {Path(name).name for name in provision.FILES},
+        )
+        with patch.object(provision, "COURSE", destination), patch.object(provision, "CHECKOUT", checkout):
+            provision._verify_inputs(self.bundle.inputs, self.bundle.inputs.digest(), prepared_only=True)
+        self.assertEqual(stat.S_IMODE(destination.stat().st_mode), 0o700)
+
+    def test_transport_refuses_changed_truncated_extra_and_existing_roots(self):
+        payload = launch.pack_transport(self.bundle.bundle, manifest_sha256=self.bundle.manifest_sha256)
+        changed = bytearray(payload)
+        changed[-1] ^= 1
+        for bad in (
+            payload[:-1],
+            payload + b"extra",
+            bytes(changed),
+            payload[: len(launch.TRANSPORT_MAGIC)] + b"\x00\x00\x00\x01{}",
+        ):
+            parent = self.root / f"parent-{len(list(self.root.iterdir()))}"
+            parent.mkdir(mode=0o700)
+            with self.subTest(length=len(bad)), self.assertRaises(ValueError):
+                launch.receive_transport(bad, parent)
+            self.assertFalse((parent / "python-test-anchoring").exists())
+        existing_parent = self.root / "existing-parent"
+        existing_parent.mkdir(mode=0o700)
+        existing = existing_parent / "python-test-anchoring"
+        existing.mkdir(mode=0o700)
+        marker = existing / "keep"
+        marker.write_text("owned")
+        with self.assertRaises(FileExistsError):
+            launch.receive_transport(payload, existing_parent)
+        self.assertEqual(marker.read_text(), "owned")
+
+    def test_missing_or_changed_allocation_basis_refuses_intent(self):
+        evidence = self.root / "missing-basis.json"
+        evidence.write_bytes(b'{"fixture":"missing required filesystem basis"}\n')
+        arguments = self.export_arguments | {
+            "allocation_evidence": evidence,
+            "allocation_evidence_sha256": hashlib.sha256(evidence.read_bytes()).hexdigest(),
+        }
+        malformed = export.export_prepared(self.source, self.root / "missing-basis-bundle", **arguments)
+        with self.assertRaisesRegex(ValueError, "Allocation basis"):
+            launch.make_intent(
+                malformed.bundle,
+                manifest_sha256=malformed.manifest_sha256,
+                session="23fad868-9971-4741-bb1c-68301ddf876d",
+                epoch=4,
+                attempt_id="12345678-1234-4234-8234-123456789abc",
+                reviewed_plan_sha256="a" * 64,
+            )
+
+    def test_cpu_script_binds_fixed_held_profile_and_exact_intent(self):
+        launcher_source = (self.source / "scripts/slurm/pace_launch.py").read_text()
+        self.assertIn("scripts/slurm/pace_launch.py", self.bundle.inputs.files)
+        self.assertNotIn("from src.test_anchoring", launcher_source)
+        script = launch.render_cpu_batch(self.intent)
+        for line in (
+            "#SBATCH --partition=coc-cpu",
+            "#SBATCH --cpus-per-task=2",
+            "#SBATCH --mem=8192M",
+            "#SBATCH --time=00:30:00",
+            "#SBATCH --no-requeue",
+            "#SBATCH --hold",
+            "#SBATCH --export=NIL",
+            "#SBATCH --output=/dev/null",
+        ):
+            self.assertIn(line, script)
+        self.assertNotIn("--gres", script)
+        with self.assertRaises(ValueError):
+            launch.render_cpu_batch(self.intent | {"job": {**launch.JOB_PROFILE, "gpu_count": 1}})
+
+    def test_submit_intent_precedes_one_attempt_and_restart_is_lookup_only(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        scripts = []
+        calls = []
+
+        def lost(script):
+            scripts.append(script)
+            self.assertTrue((state / f"launch-intent-{self.intent['attempt_id']}.json").is_file())
+            admission_path = state / f"launch-{self.intent['attempt_id']}" / "pre-submit-admission.json"
+            self.assertTrue(admission_path.is_file())
+            marker_path = state / f"launch-{self.intent['attempt_id']}" / "submission-started.json"
+            self.assertTrue(marker_path.is_file())
+            self.assertTrue(json.loads(marker_path.read_text())["admission_sha256"])
+            calls.append("submit")
+            raise TimeoutError("simulated lost response")
+
+        with self.assertRaisesRegex(ValueError, "unresolved"):
+            launch.submit_once(
+                state, self.intent, fresh_admission=self.fresh_admission(), submit=lost, lookup=lambda *_: []
+            )
+        self.assertEqual(calls, ["submit"])
+        self.assertEqual(scripts, [launch.render_cpu_batch(self.intent)])
+        recovered = launch.submit_once(
+            state,
+            self.intent,
+            fresh_admission=None,
+            submit=lambda script: self.fail("restart must not resubmit"),
+            lookup=lambda name, principal, cluster: [self.candidate(self.intent)],
+        )
+        self.assertEqual(recovered["id"], "123")
+        self.assertEqual(calls, ["submit"])
+
+    def test_submit_refuses_stale_or_insufficient_fresh_admission_before_intent(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        stale = self.fresh_admission()
+        stale["observed_at"] = (datetime.now(UTC) - timedelta(minutes=16)).isoformat()
+        low_quota = self.fresh_admission() | {"quota_free_bytes": provision.CEILING - 1}
+        existing_root = self.fresh_admission() | {"course_root_absent": False}
+        for admission in (stale, low_quota, existing_root):
+            with self.subTest(admission=admission), self.assertRaises(ValueError):
+                launch.submit_once(
+                    state,
+                    self.intent,
+                    fresh_admission=admission,
+                    submit=lambda _: self.fail("invalid admission must not submit"),
+                    lookup=lambda *_: self.fail("invalid admission must not query or submit"),
+                )
+            attempt = state / f"launch-{self.intent['attempt_id']}"
+            self.assertFalse((attempt / "submission-started.json").exists())
+            self.assertFalse((attempt / "pre-submit-admission.json").exists())
+
+    def test_unresolved_or_multiple_submit_matches_never_resubmit(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        submissions = []
+
+        def submit(script):
+            submissions.append(script)
+            return "123"
+
+        for candidates in ([], [self.candidate(self.intent), self.candidate(self.intent, "124")]):
+            with self.subTest(candidates=candidates), self.assertRaisesRegex(ValueError, "unresolved"):
+                launch.submit_once(
+                    state,
+                    self.intent,
+                    fresh_admission=self.fresh_admission(),
+                    submit=submit,
+                    lookup=lambda *args, matches=candidates: matches,
+                )
+        self.assertEqual(len(submissions), 1)
+        with self.assertRaisesRegex(ValueError, "unresolved"):
+            launch.submit_once(
+                state,
+                self.intent,
+                fresh_admission=self.fresh_admission(),
+                submit=lambda script: self.fail("ambiguous attempt must remain lookup-only"),
+                lookup=lambda *_: [],
+            )
+
+    def test_release_requires_exact_durable_held_job_and_never_repeats(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        receipt = launch.submit_once(
+            state,
+            self.intent,
+            fresh_admission=self.fresh_admission(),
+            submit=lambda script: "123",
+            lookup=lambda *_: [self.candidate(self.intent)],
+        )
+        job_text = (
+            f"JobId=123 JobName={self.intent['job_name']} UserId=fbrunner3(3030262) "
+            "JobState=PENDING Reason=JobHeldUser Partition=coc-cpu Account=coc QOS=coc-ice "
+            "NumNodes=1 NumCPUs=2 Requeue=0 Restarts=0 TimeLimit=00:30:00 MinMemoryNode=8G "
+            "ReqTRES=cpu=2,mem=8G,node=1,billing=2"
+        )
+        released: list[str] = []
+        launch.release_once(state, self.intent, receipt, job_text=job_text, release=released.append)
+        self.assertEqual(released, ["123"])
+        with self.assertRaisesRegex(ValueError, "reconciliation"):
+            launch.release_once(state, self.intent, receipt, job_text=job_text, release=released.append)
+        self.assertEqual(released, ["123"])
+
+        bad = job_text.replace("Reason=JobHeldUser", "Reason=Resources")
+        other_state = self.root / "other-state"
+        other_state.mkdir(mode=0o700)
+        other_receipt = launch.submit_once(
+            other_state,
+            self.intent
+            | {"attempt_id": "12345678-9abd-4234-8234-123456789abd", "job_name": "team18-cpu-123456789abd"},
+            fresh_admission=self.fresh_admission(),
+            submit=lambda script: "124",
+            lookup=lambda *_: [
+                {
+                    "id": "124",
+                    "name": "team18-cpu-123456789abd",
+                    "principal": "fbrunner3",
+                    "cluster": "ice-slurm",
+                }
+            ],
+        )
+        with self.assertRaisesRegex(ValueError, "Held CPU job"):
+            launch.release_once(
+                other_state,
+                self.intent
+                | {
+                    "attempt_id": "12345678-9abd-4234-8234-123456789abd",
+                    "job_name": "team18-cpu-123456789abd",
+                },
+                other_receipt,
+                job_text=bad,
+                release=lambda _: self.fail("invalid held job must not be released"),
+            )
+
+    def test_batch_entry_requires_job_pid_cgroup_quota_and_allocation_before_install(self):
+        job_text = (
+            f"JobId=123 JobName={self.intent['job_name']} UserId=fbrunner3(3030262) "
+            "JobState=RUNNING Partition=coc-cpu Account=coc QOS=coc-ice NumNodes=1 NumCPUs=2 "
+            "Requeue=0 Restarts=0 NodeList=ice-node TimeLimit=00:30:00 RunTime=00:01:00 "
+            "MinMemoryNode=8G AllocTRES=cpu=2,mem=8G,node=1,billing=2"
+        )
+        pidinfo = (
+            "Slurm JobId=123.batch ends at Sat Nov 7 22:00:00 2026\nJob remaining time is 1500 seconds\n"
+        )
+        quota = InstallerControllerTests().quota()
+        outputs = iter(
+            (
+                runtime.CommandResult("ok", 0, job_text.encode(), True, True, 10),
+                runtime.CommandResult("ok", 0, pidinfo.encode(), True, True, 11),
+                runtime.CommandResult("ok", 0, quota.encode(), True, True, 12),
+            )
+        )
+        environment = {
+            "SLURM_JOB_ID": "123",
+            "SLURM_JOB_NAME": self.intent["job_name"],
+            "SLURM_CLUSTER_NAME": "ice-slurm",
+        }
+        payload = base64.urlsafe_b64encode(launch.canonical(self.intent)).decode("ascii")
+        with (
+            patch.object(provision, "_target"),
+            patch.object(provision, "_command", side_effect=lambda *args, **kwargs: next(outputs)),
+            patch.object(
+                launch.Path,
+                "read_text",
+                return_value="0::/system.slice/slurmstepd.scope/job_123/step_batch\n",
+            ),
+            patch.object(launch.socket, "gethostname", return_value="ice-node.example"),
+            patch.object(
+                runtime, "course_allocation", return_value=runtime.AllocationSnapshot(100, 10, 4096, False)
+            ),
+            patch.object(provision, "run_prepared", return_value=Path("/inert/attempt")) as installer,
+            patch.dict(os.environ, environment, clear=True),
+        ):
+            result = launch.run_job(payload)
+        self.assertEqual(result, Path("/inert/attempt"))
+        installer.assert_called_once()
+
+        for field in ("pidinfo", "cgroup", "job", "quota"):
+            outputs = iter(
+                (
+                    runtime.CommandResult("ok", 0, job_text.encode(), True, True, 10),
+                    runtime.CommandResult(
+                        "ok",
+                        0,
+                        (
+                            pidinfo if field != "pidinfo" else pidinfo.replace("123.batch", "124.batch")
+                        ).encode(),
+                        True,
+                        True,
+                        11,
+                    ),
+                    runtime.CommandResult(
+                        "ok",
+                        0,
+                        (quota if field != "quota" else quota.replace("232.0", "300.0")).encode(),
+                        True,
+                        True,
+                        12,
+                    ),
+                )
+            )
+            cgroup = (
+                "0::/system.slice/slurmstepd.scope/job_124/step_batch\n"
+                if field == "cgroup"
+                else "0::/system.slice/slurmstepd.scope/job_123/step_batch\n"
+            )
+            if field == "job":
+                wrong = job_text.replace("Requeue=0", "Requeue=1")
+                outputs = iter(
+                    (
+                        runtime.CommandResult("ok", 0, wrong.encode(), True, True, 10),
+                        runtime.CommandResult("ok", 0, pidinfo.encode(), True, True, 11),
+                        runtime.CommandResult("ok", 0, quota.encode(), True, True, 12),
+                    )
+                )
+            with (
+                patch.object(provision, "_target"),
+                patch.object(
+                    provision, "_command", side_effect=lambda *args, results=outputs, **kwargs: next(results)
+                ),
+                patch.object(launch.Path, "read_text", return_value=cgroup),
+                patch.object(launch.socket, "gethostname", return_value="ice-node.example"),
+                patch.object(
+                    runtime,
+                    "course_allocation",
+                    return_value=runtime.AllocationSnapshot(100, 10, 4096, False),
+                ),
+                patch.object(provision, "run_prepared") as installer,
+                patch.dict(os.environ, environment, clear=True),
+                self.assertRaises(ValueError),
+            ):
+                launch.run_job(payload)
+            installer.assert_not_called()
+
+    def test_batch_entry_stops_on_supervision_failure_before_installer(self):
+        payload = base64.urlsafe_b64encode(launch.canonical(self.intent)).decode("ascii")
+        with (
+            patch.object(provision, "_target"),
+            patch.object(
+                provision, "_command", side_effect=ValueError("supervisor cleanup incomplete")
+            ) as command,
+            patch.object(provision, "run_prepared") as installer,
+            patch.dict(
+                os.environ,
+                {
+                    "SLURM_JOB_ID": "123",
+                    "SLURM_JOB_NAME": self.intent["job_name"],
+                    "SLURM_CLUSTER_NAME": "ice-slurm",
+                },
+                clear=True,
+            ),
+            self.assertRaisesRegex(ValueError, "supervisor cleanup incomplete"),
+        ):
+            launch.run_job(payload)
+        command.assert_called_once()
+        installer.assert_not_called()
+
+    def test_membership_job_restarts_quota_and_allocation_fail_closed_before_installer(self):
+        job_text = (
+            f"JobId=123 JobName={self.intent['job_name']} UserId=fbrunner3(3030262) "
+            "JobState=RUNNING Partition=coc-cpu Account=coc QOS=coc-ice NumNodes=1 NumCPUs=2 "
+            "Requeue=0 Restarts=0 NodeList=ice-node TimeLimit=00:30:00 RunTime=00:01:00 "
+            "MinMemoryNode=8G AllocTRES=cpu=2,mem=8G,node=1,billing=2"
+        )
+        pidinfo = (
+            "Slurm JobId=123.batch ends at Sat Nov 7 22:00:00 2026\nJob remaining time is 1500 seconds\n"
+        )
+        cgroup = "0::/system.slice/slurmstepd.scope/job_123/step_batch\n"
+        quota = InstallerControllerTests().quota()
+        allocation = runtime.AllocationSnapshot(100, 10, 4096, False)
+        receipt = self.candidate(self.intent)
+        environ = {
+            "SLURM_JOB_ID": "123",
+            "SLURM_JOB_NAME": self.intent["job_name"],
+            "SLURM_CLUSTER_NAME": "ice-slurm",
+        }
+        admission = launch.verify_cpu_job(
+            self.intent,
+            receipt,
+            job_text=job_text,
+            pidinfo_text=pidinfo,
+            cgroup_text=cgroup,
+            node="ice-node.example",
+            quota_text=quota,
+            allocation=allocation,
+            environ=environ,
+        )
+        self.assertEqual(admission.remaining_seconds, 1500)
+        for changes in (
+            {"pidinfo_text": pidinfo.replace("123.batch", "124.batch")},
+            {"cgroup_text": cgroup.replace("job_123", "job_124")},
+            {"job_text": job_text.replace("Restarts=0", "Restarts=1")},
+            {"allocation": runtime.AllocationSnapshot(100, 10, 65536, False)},
+            {"quota_text": quota.replace("232.0", "300.0")},
+        ):
+            args = {
+                "job_text": job_text,
+                "pidinfo_text": pidinfo,
+                "cgroup_text": cgroup,
+                "node": "ice-node.example",
+                "quota_text": quota,
+                "allocation": allocation,
+                "environ": environ,
+            } | changes
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                launch.verify_cpu_job(self.intent, receipt, **args)
+
+        with patch.object(launch.provision, "run_prepared") as install_call:
+            with self.assertRaises(ValueError):
+                launch.run_prepared(
+                    self.bundle.bundle,
+                    self.intent,
+                    receipt,
+                    manifest_sha256=self.bundle.manifest_sha256,
+                    job_text=job_text,
+                    pidinfo_text=pidinfo,
+                    cgroup_text=cgroup.replace("job_123", "job_124"),
+                    node="ice-node.example",
+                    quota_text=quota,
+                    allocation=allocation,
+                    environ=environ,
+                )
+            install_call.assert_not_called()
+
     def test_binding_refuses_changed_evidence_extra_content_and_file_directory_swap(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary).resolve()
-            source = self.source(root)
-            arguments = self.arguments(root)
+            fixture = PreparedExportTests()
+            source = fixture.source(root)
+            arguments = fixture.arguments(root)
             for change in ("evidence", "extra", "directory", "manifest", "file"):
                 result = export.export_prepared(source, root / change, **arguments)
                 checkout = result.bundle / "course/checkouts/pilot"

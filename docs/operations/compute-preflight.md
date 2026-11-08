@@ -323,17 +323,30 @@ must be combined with existing course usage and reserved logs/results before pip
 The filesystem allocation upper bound needs supporting evidence; a fragment size
 reported by `statvfs` alone does not establish that bound.
 
-The callable controller integrates these checks. It expects a separately reviewed
-preparation step to create only the exact minimal, hash-bound
-checkout under the new course root, and requires actual CPU job, quota, path and
-filesystem admission. It provides no SSH, export transport or submission launcher.
-Hashes identify reviewed inputs; they do not grant execution authority. The
-launcher must also establish actual process membership in the allocated job; a
-running job record on the same host does not prove that membership. The
-controller retains failed attempts and staging, refuses reuse, and does not start
-the target interpreter after installation. A successful inert inventory would
-still leave dependency, ABI, checkpoint and model-runtime verification outstanding.
-No actual course installation or CPU allocation has occurred in this local work.
+The callable controller integrates these checks. The new
+[`pace_launch.py`](../../scripts/slurm/pace_launch.py) frames only the exporter's
+fixed input set, verifies each file hash at receipt, and exclusively creates the
+course root. It persists a session/epoch/plan/export-bound intent before the
+injected submission callback, and reconciles ambiguous responses by unique job
+name and principal without resubmitting. Its rendered Slurm script is held,
+requests 2 CPUs and 8 GiB for 30 minutes, uses `--no-requeue` and `--export=NIL`,
+and requests no GPU. Releasing is gated on a durable job receipt and exact pending
+user-held job fields. The job-side entry checks current Slurm resource fields,
+`scontrol pidinfo` for its own PID, the unified cgroup path, fresh quota output,
+and a bounded course-tree snapshot before calling `run_prepared`.
+
+This is an offline protocol with injected callbacks and fixtures, not a PACE SSH
+transport client or a live launcher. `scontrol pidinfo` is confirmed in the
+version-matched Slurm source; actual site output and cgroup membership still need
+read-only observation. The intent's allocation basis and pre-submit admission
+hashes do not prove their own truth or authorize submission. A lead-reviewed
+concrete plan, current quota, independently justified filesystem allocation
+bound, exact route/transfer method, live task authority, process containment, and
+current job admission remain prerequisites. The controller retains failed
+attempts and staging, refuses reuse, and does not start the target interpreter
+after installation. A successful inert inventory would still leave dependency,
+ABI, checkpoint and model-runtime verification outstanding. No actual course
+installation or CPU allocation has occurred.
 
 The [local exporter](../../scripts/slurm/pace_export.py) prepares only the fixed
 controller input set under `course/checkouts/pilot`, with its canonical manifest
@@ -345,8 +358,17 @@ read-only, and failed attempts remain available for reconciliation. Filesystem
 deadlines are cooperative, so stalled I/O still needs external supervision.
 
 An allocation-evidence hash and justification bind the supplied record without
-establishing its truth or applicability. The bundle is for independent review;
-there is no transport or job launcher. Christopher's next claimed T030 attempt
-will take the remaining preparation and provisioning work after the lead closes
-and reopens the current attempt. Owner-controlled PACE access, the course storage
-ceiling and scientific gates remain unchanged.
+establishing its truth or applicability. `pace_launch.pack_transport` and
+`receive_transport` frame and verify the exact fixed inputs and an exclusive
+receiver tree; no SSH/SFTP client or live transport is implemented. The launch
+journal records the unique job name, script digest and reconciled Slurm ID. A
+failed or ambiguous lookup leaves the attempt reserved and refuses a second
+submission. These functions do not execute SSH, `sbatch`, `scontrol release` or
+installation in this session.
+
+Christopher's existing T030 epoch 4 / PR #96 continues this offline preparation.
+The next step is independent review of the exact transport and launch plan; only
+after that review may the owner-controlled confined route gather fresh
+quota/allocation evidence or perform course-only CPU provisioning. Owner-
+controlled PACE access, the 20 GB course storage ceiling, and all scientific and
+GPU/model gates remain unchanged.
