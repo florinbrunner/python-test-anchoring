@@ -43059,6 +43059,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794140867,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "9949e2b6-64eb-44e6-8931-5458308b1602",
+          "base": "main",
+          "epoch": 1,
+          "head": "f7b8078a1b1ebf7c466ed09bf969cfffee6c8efb",
+          "merge_commit": "399658d340a0c4006fcf6a52621a6c9ef958ef4d",
+          "merged": true,
+          "pr": 119,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T037"
+        },
+        "op": "23ab229c-e8be-4196-a624-6a1d83b7db76",
+        "pr": 119,
+        "task": "T037"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794143878,
+          "progress": "Prepared all 213 originals and 11 exact controls in 24 inert requests; finite batch03 admission and eight new inert regressions pass, historical source tests preserved, scanner checks in progress",
+          "session": "9949e2b6-64eb-44e6-8931-5458308b1602",
+          "started_at": 1794140028
+        },
+        "op": "23ab229c-e8be-4196-a624-6a1d83b7db76",
+        "state": "done",
+        "submission": {
+          "head": "f7b8078a1b1ebf7c466ed09bf969cfffee6c8efb",
+          "pr": 119,
+          "submitted_at": 1794140594
+        },
+        "task": "T037"
+      }
     }
   ],
   "intake": {
@@ -46276,6 +46318,28 @@
         },
         "op": "2388a9d6-4ec7-4eae-bec9-a975131566cc",
         "task": "_intake"
+      }
+    },
+    "23ab229c-e8be-4196-a624-6a1d83b7db76": {
+      "fingerprint": "6c796099b468880ee9ef6842d7e9a5e8bda1c2ddd795bcfea0858e6096b7cb42",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794143878,
+          "progress": "Prepared all 213 originals and 11 exact controls in 24 inert requests; finite batch03 admission and eight new inert regressions pass, historical source tests preserved, scanner checks in progress",
+          "session": "9949e2b6-64eb-44e6-8931-5458308b1602",
+          "started_at": 1794140028
+        },
+        "op": "23ab229c-e8be-4196-a624-6a1d83b7db76",
+        "state": "done",
+        "submission": {
+          "head": "f7b8078a1b1ebf7c466ed09bf969cfffee6c8efb",
+          "pr": 119,
+          "submitted_at": 1794140594
+        },
+        "task": "T037"
       }
     },
     "23ea475d-4182-4344-a380-2ba09bd2e31b": {
@@ -60681,13 +60745,14 @@
         "session": "9949e2b6-64eb-44e6-8931-5458308b1602",
         "started_at": 1794140028
       },
+      "merge_commit": "399658d340a0c4006fcf6a52621a6c9ef958ef4d",
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "f7b8078a1b1ebf7c466ed09bf969cfffee6c8efb",
         "pr": 119,
