@@ -2,6 +2,7 @@ import hashlib
 import io
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from copy import deepcopy
@@ -760,3 +761,155 @@ class TargetLockAuditTests(unittest.TestCase):
                         self.assertIn("--require-hashes", command)
                         self.assertIn("--strict", command)
                         self.assertEqual(command[-2:], ["-r", "target.txt"])
+
+
+class Batch02ScannerTests(unittest.TestCase):
+    """Verified public values remain bound to exact artifacts and structured fields."""
+
+    def test_actual_batch_findings_and_adversarial_placement(self):
+        from scripts.curation import prepare_reference_batch02 as preparation
+        from scripts.quality import ROOT, batch02_expected_artifacts, verified_batch02_finding
+
+        expected = batch02_expected_artifacts(ROOT)
+        admission_path = "src/test_anchoring/execution/curation_types.py"
+        names = [
+            name
+            for name in expected
+            if name.endswith(".py.txt")
+            or name.endswith("plan.json")
+            or name.endswith("mbpp-226-upstream.json")
+            or name.endswith("proposed-registry.json")
+        ]
+        names.append(admission_path)
+        result = subprocess.check_output(
+            [
+                str(Path(sys.executable).parent / "detect-secrets"),
+                "scan",
+                "--no-verify",
+                *names,
+            ],
+            cwd=ROOT,
+        )
+        findings = json.loads(result)["results"]
+        total = 0
+        examples = []
+        for name, entries in findings.items():
+            for entry in entries:
+                if name == admission_path:
+                    # The historical 24 pairs are handled by the existing fixed archive.
+                    lines = (ROOT / name).read_text().splitlines()
+                    start = next(
+                        i for i, line in enumerate(lines, 1) if line.startswith("BATCH02_AUTHORIZATIONS:")
+                    )
+                    if entry["line_number"] < start:
+                        continue
+                self.assertTrue(
+                    verified_batch02_finding(name, entry, ROOT, expected), (name, entry["line_number"])
+                )
+                self.assertFalse(
+                    verified_batch02_finding(name, dict(entry, line_number=True), ROOT, expected)
+                )
+                self.assertFalse(verified_batch02_finding(name, dict(entry, line_number=1), ROOT, expected))
+                self.assertFalse(
+                    verified_batch02_finding(
+                        name,
+                        dict(entry, hashed_secret=hashlib.sha1(b"unverified").hexdigest()),
+                        ROOT,
+                        expected,
+                    )
+                )
+                self.assertFalse(
+                    verified_batch02_finding(name, dict(entry, type="Secret Keyword"), ROOT, expected)
+                )
+                total += 1
+            if entries:
+                examples.append((name, entries[-1]))
+        self.assertGreater(total, 100)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for source in preparation.SOURCE_DIGESTS:
+                relative = f"{preparation.RECORDS}/sources/{source}"
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(expected[relative])
+            for name, entry in examples:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                original = (ROOT / name).read_bytes()
+                path.write_bytes(original)
+                self.assertTrue(verified_batch02_finding(name, entry, root))
+                shifted = "unapproved/" + name
+                moved = root / shifted
+                moved.parent.mkdir(parents=True, exist_ok=True)
+                moved.write_bytes(original)
+                self.assertFalse(verified_batch02_finding(shifted, entry, root))
+                # A same-value field moved to a different record or suite is not public provenance.
+                lines = original.decode().splitlines(keepends=True)
+                lines[entry["line_number"] - 1] = (
+                    lines[entry["line_number"] - 1]
+                    .replace("argument_0", "unapproved")
+                    .replace("implementation_sha256", "unapproved")
+                )
+                if name != admission_path:
+                    path.write_bytes(original + b" ")
+                    self.assertFalse(verified_batch02_finding(name, entry, root))
+                if b"".join(line.encode() for line in lines) != original:
+                    path.write_text("".join(lines))
+                    self.assertFalse(verified_batch02_finding(name, entry, root))
+                path.write_bytes(original)
+                target = root / "linked-value"
+                target.write_bytes(original)
+                path.unlink()
+                path.symlink_to(target)
+                self.assertFalse(verified_batch02_finding(name, entry, root))
+                path.unlink()
+                path.write_bytes(original)
+            name, entry = next((name, entry) for name, entry in examples if name.endswith("plan.json"))
+            changed_source = root / f"{preparation.RECORDS}/sources/mbpp-226-upstream.json"
+            changed_source.write_bytes(changed_source.read_bytes() + b" ")
+            self.assertFalse(verified_batch02_finding(name, entry, root))
+
+    def test_historical_source_fields_require_pinned_archive_record_and_location(self):
+        from scripts.quality import (
+            BATCH02_HISTORICAL_FILES,
+            BATCH02_HISTORY,
+            ROOT,
+            verified_batch02_history_finding,
+        )
+
+        archive = (ROOT / BATCH02_HISTORY).read_bytes()
+        sources = json.loads(archive)["sources"]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive_path = root / BATCH02_HISTORY
+            archive_path.parent.mkdir(parents=True, exist_ok=True)
+            archive_path.write_bytes(archive)
+            for name in BATCH02_HISTORICAL_FILES:
+                raw = (ROOT / name).read_bytes()
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+                for module, source in sources.items():
+                    digest = hashlib.sha256(source.encode()).hexdigest()
+                    line = next(
+                        i
+                        for i, text in enumerate(raw.decode().splitlines(), 1)
+                        if f'"{module}": "{digest}"' in text
+                    )
+                    entry = {
+                        "type": "Hex High Entropy String",
+                        "line_number": line,
+                        "hashed_secret": hashlib.sha1(digest.encode()).hexdigest(),
+                    }
+                    self.assertTrue(verified_batch02_history_finding(name, entry, root))
+                    self.assertFalse(verified_batch02_history_finding(name, dict(entry, line_number=1), root))
+                    self.assertFalse(
+                        verified_batch02_history_finding(name, dict(entry, line_number=True), root)
+                    )
+                    self.assertFalse(verified_batch02_history_finding("unlisted.json", entry, root))
+                    path.write_bytes(raw + b" ")
+                    self.assertFalse(verified_batch02_history_finding(name, entry, root))
+                    path.write_bytes(raw)
+                    archive_path.write_bytes(archive + b" ")
+                    self.assertFalse(verified_batch02_history_finding(name, entry, root))
+                    archive_path.write_bytes(archive)

@@ -58,6 +58,95 @@ AUTHORIZATIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
 )
 
 
+# T035 inert preparation pairs; scientific/build/execution approval remains pending.
+BATCH02_GRAMMAR_VERSION = "restricted-curation-types-batch02-v1"
+BATCH02_REPORT_KIND = "restricted_pytest_curation_types_batch02_v1"
+BATCH02_TYPES = frozenset({"int", "bool", "tuple", "str", "list", "float"})
+BATCH02_AUTHORIZATIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    (
+        "186c7488301550217261a31b57abc0691764660f6e691c9b595c541368fcce24",
+        "and_tuples",
+        (
+            "d0e37fe74a8af50439524fed9e2ada719539116f5ca3efbc29450ea6af384709",
+            "ea534fce05d2961715e7fd1aa60eaad8069ff9746eab2e831c8468d7acf12322",
+            "5aeb45e748a8b4401c0071ea8f208e92ddbc66444dcb2e5c605e04fd6e91bc52",
+            "71455181fb05491fcb3765a1aa281a00847ccfb29117770b669bb4cec8614e88",
+            "33cde9f410040ba48099798e85edd7d1740266753fa48a26fd84ef63e8e0c9f8",
+            "c3f6b0af33ae1cf64da42d5fdff9bef87336df5ce3baeb3c7c9ff23b76f7f022",
+            "be0cdfe75f3ca9b80f9d606c4ce547eb1dcad6ea6697d7450874d2b74dfc6786",
+            "d50e67968c046f0cbed66e426402a0aba30b817e3d3a54457e2a284e6b92e3a9",
+            "9699cb575581ff12491cf90f224a5267319652496d47e362d5f3ae9530977adb",
+            "b12003360d49690be6496285c878c6803d653019b123fb3df8a840e0249431da",
+            "130f9f6717134901b98c5ffd0cc1cb731d9f2dceef72116471471199921a55a6",
+            "50a0f258c6c2ce19091bb1dd70e60b7bedf3bf0350d4055e81448c7e115e2a3c",
+            "f695ce98315b661420fcdc02483e839db975e4d3eecaba4fb6aeab1a34a3fa5a",
+        ),
+    ),
+    (
+        "d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+        "find_Max_Num",
+        (
+            "89eb40fbf5496c360c3765fe38843e57bb9ae83a763c10618139ce1e1ffe0c55",
+            "9e52f2ce783ec5821698021bdbfbaccc59018c09f4a472853d671107dc9f3a2f",
+            "15f38704f5fb45b3fe6a305882c7aced1ed7d10496b89cf677640155cc146e2d",
+            "33acbb1bec682afd537b667f6116e678b05e57482a85de2d27619a41547ff849",
+            "604b56d58dad97e360b8a6767eaa0e9739703914f6645dc065a261d017be5074",
+            "89b5267d4981d4ce63f96cd01e1eb1101ca3a1cc2ddc85b5577e4e6cdf1ce250",
+            "6c863765877a716646c35a7d8a34dedfaa51dace548df08e1bcb92cb3af7ddaf",
+            "2a1252b76132a32e02ac00f1750fb1edc810fe5d0b1c6d1bd9578e894f1d7cf3",
+            "c106628afef202154ae42bd41885c5d3e02b2b1a88bcc4fb0e1e840ea138dec5",
+            "7264cab5a1e9a647d2202017a44bfc71446518e292abdca23da0783d45b41a0f",
+            "806d0056422ce87e4126bdc9e5fd8a6c2ecdb39cebed30b0632c983038102052",
+            "776c640ca26eb1c8a5f4ac3ca9250ff99b990aa468c42e6964d84b391c0757e6",
+        ),
+    ),
+    (
+        "94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+        "odd_values_string",
+        (
+            "d5f2f64375a5e4e15e5be333de0e51a6518156bc58569ae49ae7bda2152c8597",
+            "2425199bd5c5c87c4434e112dcd22f2dea46879d7585f800853ed4bc67f01670",
+            "6697843603bcf8ff457ac48c2da55b64291e6265e3f740c0732107ae84b6fd4e",
+            "df89719514e545f628234b017780ad3387845c6aaa4ced8e14afc611807b843d",
+            "53f371fe22130715248951863a2bf401e31866b173a486ec06c76dbb154bade1",
+            "b1fac0af9f79fb0dfae0b29f6506d8e51fafa259ec898372de2ce1c3245920b4",
+            "f48fb3b2996d31a30baec78d0ce38818ce0990049a6f676636a1f8e4da0de982",
+            "91309e6331044fe964a614fc7e23e365f49183a68a6cf88305b74b32724649f2",
+            "63d5b974f989399146e46e610a82d5540ecb3744f40f7734e81a09e6fc2029c3",
+            "0d02657c2af62d78dabc5bbaf6b73fe2082150e0daf74a133a9515d7f5faca7d",
+            "afa1dfc45ec60d2e7b244123181db64ce4362b2cfb55fc681fef852d8a6aeef1",
+            "3c9c7d8c677b0fd6f3b9383bd086b676a229f8c912e1a509450c31f261047ac0",
+        ),
+    ),
+    (
+        "71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+        "large_product",
+        (
+            "70801bf77721438589c1f491d617d3f0ddfd9dd0f053187bf0cdf072f4cbf43c",
+            "1eea788546c1fc0f24bb57cc054ac3c1cc0b22c0fbee22a6ced4bbbb14367a86",
+            "fef3dfb42b4a08a1e37b34342e86d0eead8e7176e81c426d0e7a448ad449d04d",
+            "ff5d56287a50cb194a65ff77a4a2e6cb66aaa469d3a51704c7f147535b8053c4",
+            "1ecb3f79057d8cc17859487f5700b083b322d9a9c528c017e27a44be4e4cf6da",
+            "961886f515263bb4ecb5d268fdbd889b7f604d69706536cf262e138c0eb050a6",
+            "b015dd25491e0de8351a6cead7be177824d72c13fea33fda8b3a18fbbf92da3e",
+            "e44bbd5306a7d78bf68eee1058a96c5364d9f60c4f9c75b9bd0cff35efd65b75",
+            "cf99df329a364b03d3738a6a39f1cd86cb2b2bb58966a52d23409a80520b3654",
+            "c68013fe445f11c4cb2e8e76dd050d51f563c2b97fa8f16b55c07240304fcdcd",
+            "4bcbb82ad2537557628a104d8409f0d35e7e129cdd79c97f29b07892cc47d558",
+            "ee36c72059c7b666aff6a7980b5c5c4b41cd358b36d92adf8757c5223d35baed",
+        ),
+    ),
+)
+
+
+def batch02_public(suite_sha256: str, implementation_sha256: str) -> tuple[str, ...] | None:
+    """Finite exact pairs only; neither discovery nor a caller-selected mode."""
+    for implementation, function, suites in BATCH02_AUTHORIZATIONS:
+        if implementation_sha256 == implementation and suite_sha256 in suites:
+            return (function,)
+    return None
+
+
 def curation_public(suite_sha256: str, implementation_sha256: str) -> tuple[str, ...] | None:
     """Select only an exact reviewed byte pair, never a label or caller flag."""
     for implementation, function, suites in AUTHORIZATIONS:
@@ -68,11 +157,21 @@ def curation_public(suite_sha256: str, implementation_sha256: str) -> tuple[str,
 
 def request_grammar(request: ExecutionRequest) -> str:
     prepared = prepare(request)
-    return (
-        CURATION_GRAMMAR_VERSION
-        if curation_public(prepared.suite_sha256, prepared.implementation_sha256) is not None
-        else GRAMMAR_VERSION
-    )
+    if curation_public(prepared.suite_sha256, prepared.implementation_sha256) is not None:
+        return CURATION_GRAMMAR_VERSION
+    if batch02_public(prepared.suite_sha256, prepared.implementation_sha256) is not None:
+        return BATCH02_GRAMMAR_VERSION
+    return GRAMMAR_VERSION
+
+
+def curation_report_kind(grammar_version: str, ordinary: str) -> str:
+    """Keep both finite curation routes distinct from each other and ordinary reports."""
+    if grammar_version == CURATION_GRAMMAR_VERSION:
+        return CURATION_TYPE_REPORT_KIND
+    if grammar_version == BATCH02_GRAMMAR_VERSION:
+        return BATCH02_REPORT_KIND
+    _require(grammar_version == GRAMMAR_VERSION, "unknown report grammar")
+    return ordinary
 
 
 class _CurationGrammar(_Grammar):
@@ -107,11 +206,48 @@ class _CurationGrammar(_Grammar):
         super().assert_statement(node, bound)
 
 
+class _Batch02Grammar(_Grammar):
+    def __init__(self, public: tuple[str, ...], tests: set[str], pytest_imported: bool) -> None:
+        super().__init__(public, tests, pytest_imported)
+        reserved = BATCH02_TYPES | {"type"}
+        _require(not set(public) & reserved, "reserved curation interface")
+        self.reserved |= reserved
+
+    def assert_statement(self, node: ast.Assert, bound: set[str]) -> None:
+        expression = node.test
+        if (
+            isinstance(expression, ast.Compare)
+            and len(expression.ops) == 1
+            and isinstance(expression.ops[0], ast.Is)
+            and len(expression.comparators) == 1
+            and isinstance(expression.comparators[0], ast.Name)
+            and expression.comparators[0].id in BATCH02_TYPES
+            and isinstance(expression.left, ast.Call)
+            and isinstance(expression.left.func, ast.Name)
+            and expression.left.func.id == "type"
+        ):
+            call = expression.left
+            _require(
+                node.msg is None
+                and len(call.args) == 1
+                and not call.keywords
+                and isinstance(call.args[0], ast.Name)
+                and call.args[0].id in bound,
+                "type assertion requires one bound local and no message",
+            )
+            return
+        super().assert_statement(node, bound)
+
+
 def admit_request_suite(request: ExecutionRequest, public_functions: tuple[str, ...]) -> SuiteAdmission:
     """Parse only; the registry, image and outer isolation remain separate requirements."""
     prepared = prepare(request)
     public = curation_public(prepared.suite_sha256, prepared.implementation_sha256)
-    if public is None:
-        return admit_suite(request.suite, public_functions)
-    _require(public_functions == public, "curation public interface mismatch")
-    return _admit_suite(request.suite, public_functions, _CurationGrammar, CURATION_GRAMMAR_VERSION)
+    if public is not None:
+        _require(public_functions == public, "curation public interface mismatch")
+        return _admit_suite(request.suite, public_functions, _CurationGrammar, CURATION_GRAMMAR_VERSION)
+    public = batch02_public(prepared.suite_sha256, prepared.implementation_sha256)
+    if public is not None:
+        _require(public_functions == public, "curation public interface mismatch")
+        return _admit_suite(request.suite, public_functions, _Batch02Grammar, BATCH02_GRAMMAR_VERSION)
+    return admit_suite(request.suite, public_functions)

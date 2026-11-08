@@ -335,3 +335,76 @@ distinct humans must still review each specification/reference with the evidence
 before any defect preparation. Preserve Austin et al. MBPP and Liu et al. EvalPlus
 attribution, underlying CC-BY-4.0 terms and the retained release Apache-2.0 notice.
 Codex prepared the oracles, assertions, driver, tests and operational prose.
+
+## Later development batch: preparation only
+
+[T035 / Issue #111](https://github.com/florinbrunner/python-test-anchoring/issues/111)
+prepares Mbpp/429, Mbpp/57, Mbpp/226 and Mbpp/308 from PR #98 commit
+`16ba03a9a6b671cea72044cad8cb073b5606b8b2`. The eight unchanged proposal/upstream
+files remain under [batch source evidence](../../records/curation/development-reference-batch-02/sources).
+Only these four already exposed development packets were read on November 8, 2026;
+Mbpp/554 and later candidate bodies were not inspected. Aarnav retains T011 and its
+candidate custody, ordering, exposure records and human-review arrays.
+
+The [inert plan](../../records/curation/development-reference-batch-02/plan.json)
+retains 432 originals in base/plus order, including duplicates: 116 for Mbpp/429,
+105 for Mbpp/57, 107 for Mbpp/226 and 104 for Mbpp/308. Of those, 430 are in the
+proposed domains. Mbpp/429 positions 58 and 90 remain separately classified as
+upstream-only Boolean cases, with Boolean result elements. The 27 added controls
+have their own denominator. These 459 prepared cases are split into 49 requests of
+at most 10 cases; none has been executed by T035.
+
+Each case records its raw arguments, argument index, literal runtime mapping,
+expected value and exact return/element types. Only the two top-level Mbpp/429
+arrays become tuples; scalar elements retain their types. Its arithmetic identity
+is an oracle proposal. The packet explicitly requires human review before that
+oracle is used, and the requirement remains **pending**. Agent calculations and
+AST admission do not supply that review. Empty tuple controls check type and value;
+they do not demand a distinct object from Python's shared empty tuple.
+
+Mbpp/57 uses digit counts and place values to calculate a literal expected integer
+from the original data. The suite permits in-place sorting while checking the
+length, digit multiset and exact integer element types. Mbpp/226 uses code-point
+positions and parity, including separate Unicode and combining-character controls.
+Mbpp/308 uses a bounded heap over positional products. Original pair order breaks
+numeric ties, so equal integer and float products retain the expected element
+types. Boolean factors and Boolean N remain unchanged. This oracle shares primitive
+multiplication with the reference and does not independently verify Python's
+multiplication or signed-zero identity. Input length, value and element-identity
+assertions check non-mutation after one implementation call.
+
+The existing default grammar and 24 historical integer pairs remain unchanged.
+`restricted-curation-types-batch02-v1` admits only the 49 exact later source/suite
+pairs and uses a distinct report identity. Its additional syntax is a standalone
+`assert type(bound_local) is TYPE`, with the fixed types int, bool, tuple, str, list
+and float. The suites bind result elements to locals before checking their types.
+Unknown or altered pairs, aliases, shadowing and broader reflection are refused.
+This static admission does not register the references or authorize execution.
+
+The [pending build inputs](../../records/curation/development-reference-batch-02/pending-build-inputs.json)
+record current source hashes separately from prospective inputs using the inactive
+[registry proposal](../../records/curation/development-reference-batch-02/proposed-registry.json).
+There is no image ID, build receipt or runtime verification. The active registry,
+reusable-image manifest and historical receipts remain byte-identical. Because the
+type and report modules are image inputs, that historical image now refuses
+verification against current sources. The three prior modules remain as
+[inert source history](../../records/curation/development-reference-batch-02/historical-sources.json);
+historical test checks use those pinned bytes without weakening production checks.
+
+The only preparation command verifies retained bytes and prints the plan:
+
+```sh
+python3 -m scripts.curation.prepare_reference_batch02 --plan
+```
+
+A separately registered future task must reconcile the Mbpp/429 oracle clause and
+obtain fresh exact source, plan, build, image and schedule review plus verified
+isolation before any collection or execution. Real two-human specification/reference
+review is still required before defect preparation. This preparation grants no
+scientific approval, domain adoption, model result or freeze. The readiness target
+remains November 19, with November 26 as the recovery target before December 3.
+
+Preserve Austin et al. MBPP and Liu et al. EvalPlus attribution, the underlying
+CC-BY-4.0 terms and retained release Apache-2.0 notice. Codex prepared these oracle
+proposals, assertions, parser changes, tests and operational prose. Humans must
+verify the contributions and substantially revise coursework prose before submission.
