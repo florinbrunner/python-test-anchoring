@@ -35656,6 +35656,50 @@
         "op": "b94edcb0-eb34-411d-9cba-7991c35b8e27",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794101733,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "clinder2",
+          "author_session": "23fad868-9971-4741-bb1c-68301ddf876d",
+          "base": "main",
+          "epoch": 4,
+          "head": "949a97e6c283701b37c0982047c1abb1e0c93629",
+          "merge_commit": "ec97370e0b52aeebd4ccaffcbdbbf55bb4bdba06",
+          "merged": false,
+          "pr": 96,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "head": "949a97e6c283701b37c0982047c1abb1e0c93629",
+        "note": "Independent exact-head engineering and concrete-plan review at 949a97e6c283701b37c0982047c1abb1e0c93629 found three reproduced blockers: (1) pace_launch imports pace_export, absent from the transported fixed FILES; isolated received-tree import fails. (2) submit_once creates its attempt directory without fsyncing the state parent before the submit callback, so crash recovery does not durably reserve the attempt namespace. (3) parsed sbatch ID is kept only in memory: ID 123 versus lookup 124 initially rejects, but restart accepts 124. Correct dependency closure, parent-directory durability and persisted scheduler-response identity; add focused regressions, run make check/audit and resubmit exact head. Twelve existing CPULaunchTests pass and current-head technical CI passes; neither establishes these boundaries. This is the second substantive fix round; a further stall after the next response gets one bounded fresh-context recovery, not another ordinary return. Christopher retains branch/session/epoch ownership. Separately finish the already-required concrete live plan: independently expected export/plan digest and fresh admission before receiver root creation; exact confined transport/bootstrap; actual Slurm whole-job enforcement/cleanup and retained early-failure evidence. Prepare the narrow read-only admission payload for review before live effects; do not repeat the unchanged seven-command collector. Keep flags false and existing resource/scientific/20 GB gates. Full T030 installation/inventory evidence is still incomplete.",
+        "op": "be66e330-4b24-44e1-b454-6473f32a5bb8",
+        "pr": 96,
+        "session": "033aabf4-edc0-48a0-add2-b07ba34f42ac",
+        "task": "_review",
+        "verdict": "changes"
+      },
+      "result": {
+        "action": "review",
+        "op": "be66e330-4b24-44e1-b454-6473f32a5bb8",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794101733,
+          "fix_rounds": 2,
+          "head": "949a97e6c283701b37c0982047c1abb1e0c93629",
+          "note": "Independent exact-head engineering and concrete-plan review at 949a97e6c283701b37c0982047c1abb1e0c93629 found three reproduced blockers: (1) pace_launch imports pace_export, absent from the transported fixed FILES; isolated received-tree import fails. (2) submit_once creates its attempt directory without fsyncing the state parent before the submit callback, so crash recovery does not durably reserve the attempt namespace. (3) parsed sbatch ID is kept only in memory: ID 123 versus lookup 124 initially rejects, but restart accepts 124. Correct dependency closure, parent-directory durability and persisted scheduler-response identity; add focused regressions, run make check/audit and resubmit exact head. Twelve existing CPULaunchTests pass and current-head technical CI passes; neither establishes these boundaries. This is the second substantive fix round; a further stall after the next response gets one bounded fresh-context recovery, not another ordinary return. Christopher retains branch/session/epoch ownership. Separately finish the already-required concrete live plan: independently expected export/plan digest and fresh admission before receiver root creation; exact confined transport/bootstrap; actual Slurm whole-job enforcement/cleanup and retained early-failure evidence. Prepare the narrow read-only admission payload for review before live effects; do not repeat the unchanged seven-command collector. Keep flags false and existing resource/scientific/20 GB gates. Full T030 installation/inventory evidence is still incomplete.",
+          "pr": 96,
+          "recoveries": 0,
+          "session": "033aabf4-edc0-48a0-add2-b07ba34f42ac",
+          "task": "T030",
+          "verdict": "changes"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -45874,6 +45918,26 @@
         "task": "_intake"
       }
     },
+    "be66e330-4b24-44e1-b454-6473f32a5bb8": {
+      "fingerprint": "b237a536e687d52ea56e58e85fc97372040413bc273f74c1dbd14b0cb93bd532",
+      "result": {
+        "action": "review",
+        "op": "be66e330-4b24-44e1-b454-6473f32a5bb8",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794101733,
+          "fix_rounds": 2,
+          "head": "949a97e6c283701b37c0982047c1abb1e0c93629",
+          "note": "Independent exact-head engineering and concrete-plan review at 949a97e6c283701b37c0982047c1abb1e0c93629 found three reproduced blockers: (1) pace_launch imports pace_export, absent from the transported fixed FILES; isolated received-tree import fails. (2) submit_once creates its attempt directory without fsyncing the state parent before the submit callback, so crash recovery does not durably reserve the attempt namespace. (3) parsed sbatch ID is kept only in memory: ID 123 versus lookup 124 initially rejects, but restart accepts 124. Correct dependency closure, parent-directory durability and persisted scheduler-response identity; add focused regressions, run make check/audit and resubmit exact head. Twelve existing CPULaunchTests pass and current-head technical CI passes; neither establishes these boundaries. This is the second substantive fix round; a further stall after the next response gets one bounded fresh-context recovery, not another ordinary return. Christopher retains branch/session/epoch ownership. Separately finish the already-required concrete live plan: independently expected export/plan digest and fresh admission before receiver root creation; exact confined transport/bootstrap; actual Slurm whole-job enforcement/cleanup and retained early-failure evidence. Prepare the narrow read-only admission payload for review before live effects; do not repeat the unchanged seven-command collector. Keep flags false and existing resource/scientific/20 GB gates. Full T030 installation/inventory evidence is still incomplete.",
+          "pr": 96,
+          "recoveries": 0,
+          "session": "033aabf4-edc0-48a0-add2-b07ba34f42ac",
+          "task": "T030",
+          "verdict": "changes"
+        },
+        "task": "_review"
+      }
+    },
     "bf11ea68-8a42-4fbc-800d-449df2605066": {
       "fingerprint": "b7b92bdc628f9af00979cf817387d6d15fde215450bc78bdc840e1ac7d9bb38e",
       "result": {
@@ -49377,13 +49441,13 @@
     },
     "96": {
       "actor": "florinbrunner",
-      "at": 1794091868,
-      "fix_rounds": 1,
-      "head": "42080506a5fe3a8ecf5e00900e5cb517f307b22d",
-      "note": "Fresh read-only reviewer 5c73fb74-147f-4f5a-8ec3-4eb64bf0b559 confirms exact 42080506a5fe3a8ecf5e00900e5cb517f307b22d: held-job binding slice has no remaining scoped blocker, but full T030 is incomplete. pace-provisioning-plan.json explicitly leaves provisioning/launch/runtime false; pace_export is local only and pace_provision.run_prepared requires a reviewed launcher proving actual CPU-job membership, whole-job enforcement and independently justified filesystem allocation bounds. Next: connect existing export/controller through one bounded CPU-only transport/launcher with inert refusal/recovery checks, make check/audit and exact-head independent plan review before live effects. Remaining acceptance: fresh CPU admission/quota/filesystem evidence, actual course-only install/package/dependency/ABI observations and read-only checkpoint/upstream verification. Recovered 18:58 compatibility metadata needs no repeat collection for offline work. Preserve 20 GB ceiling and all compute/scientific gates. First consolidated return of remaining scope; no new defect alleged in accepted binding slice.",
+      "at": 1794101733,
+      "fix_rounds": 2,
+      "head": "949a97e6c283701b37c0982047c1abb1e0c93629",
+      "note": "Independent exact-head engineering and concrete-plan review at 949a97e6c283701b37c0982047c1abb1e0c93629 found three reproduced blockers: (1) pace_launch imports pace_export, absent from the transported fixed FILES; isolated received-tree import fails. (2) submit_once creates its attempt directory without fsyncing the state parent before the submit callback, so crash recovery does not durably reserve the attempt namespace. (3) parsed sbatch ID is kept only in memory: ID 123 versus lookup 124 initially rejects, but restart accepts 124. Correct dependency closure, parent-directory durability and persisted scheduler-response identity; add focused regressions, run make check/audit and resubmit exact head. Twelve existing CPULaunchTests pass and current-head technical CI passes; neither establishes these boundaries. This is the second substantive fix round; a further stall after the next response gets one bounded fresh-context recovery, not another ordinary return. Christopher retains branch/session/epoch ownership. Separately finish the already-required concrete live plan: independently expected export/plan digest and fresh admission before receiver root creation; exact confined transport/bootstrap; actual Slurm whole-job enforcement/cleanup and retained early-failure evidence. Prepare the narrow read-only admission payload for review before live effects; do not repeat the unchanged seven-command collector. Keep flags false and existing resource/scientific/20 GB gates. Full T030 installation/inventory evidence is still incomplete.",
       "pr": 96,
       "recoveries": 0,
-      "session": "5c73fb74-147f-4f5a-8ec3-4eb64bf0b559",
+      "session": "033aabf4-edc0-48a0-add2-b07ba34f42ac",
       "task": "T030",
       "verdict": "changes"
     },
