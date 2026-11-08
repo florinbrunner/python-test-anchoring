@@ -29,7 +29,7 @@ PYTHON = "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/pytho
 IMAGE_KEYS = ("base_image", "inputs_sha256", "host_inputs_sha256", "profile_sha256")
 # Separate lead-reviewed activation revisions are required before each phase.
 BUILD_AUTHORIZED = True
-EXECUTION_AUTHORIZED = False
+EXECUTION_AUTHORIZED = True
 
 
 def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
@@ -94,7 +94,7 @@ def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         ],
         "retention": "One exclusive attempt; persist raw receipts before interpretation. Stop on any mismatch or uncertain boundary/cleanup; retain all planned denominators and distinguish unstarted from unretained requests. No automatic retry.",
         "diagnostic_limit": "Assertion outcomes only; no generic same-call actual-value diagnostics.",
-        "next_action": "Independent exact-plan/operator review, separate build authorization, actual image inspection and identity retention, then separate execution authorization.",
+        "next_action": "Independent exact-head execution review and explicit lead authorization of the single retained command; preserve raw/partial evidence with no automatic retry.",
     }
     if len(requests) != 49:
         raise ValueError("fixed request denominator differs")

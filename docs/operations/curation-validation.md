@@ -275,21 +275,27 @@ retains its exact earlier bytes. No source wrapper or modified reference is subs
 
 The [execution plan](../../records/curation/development-reference-validation/execution-plan.json)
 pins the driver and build operator, transitive image inputs, host controls, profile,
-base image, commands and 49-request schedule. Build activation is now prepared for
-independent exact-head review; no build has run. Execution permission remains false
-and its gate rejects before runtime access. The earlier preparation plan retains
-its non-executable preparation status. The existing
-reusable image has not been advanced; a new image identity must come from an actual
-reviewed build, never a relabeling of the old image.
+base image, commands and 49-request schedule. The single authorized build completed
+on November 8, 2026 UTC. Its [raw receipt](../../records/curation/development-reference-validation/build-01.json)
+and [image manifest](../../records/curation/development-reference-validation/image.json)
+record image `sha256:82728f51231a8635a7be5b3bfdcbe88c33e96a419a770fd6d87856cb1e373373`,
+arm64, 165,683,625 bytes. The eight shared services were unchanged, no course
+containers remained, and the owned build context was removed. This establishes the
+built image identity, not a verified runtime or a reference result. The global
+reusable image manifest has not been advanced.
+
+The execution activation flag is enabled in this candidate revision for independent
+review. The exact command still requires explicit lead authorization before the
+single attempt. No runtime probe, collection or reference execution has occurred.
+The earlier preparation plan retains its non-executable preparation status.
 
 ```sh
 python3 -m scripts.curation.prepare_development_references --plan
 python3 -m scripts.curation.validate_development_references --plan
 ```
 
-After independent exact-plan review and a separately committed build-authorization
-revision, use the plan's fixed operator command. Its `--target development-references`
-selects only this record directory. The default Mbpp/4 supplement target is unchanged.
+The completed build used the plan's fixed operator command and reviewed hashes.
+Its `--target development-references` selects only this record directory. The default Mbpp/4 supplement target is unchanged.
 `$PLAN_SHA256` denotes the SHA256 of the exact execution-plan bytes; the operator hash
 is literal in that command. Both must match before the existing operator acquires its
 shared sandbox lock or runs the reviewed Buildx command. It retains capacity checks,
@@ -297,9 +303,9 @@ private credential-free configuration, raw build output and service-preservation
 checks. The prior operator bytes are retained as [inert history](../../records/curation/development-reference-validation/build-supplement-before.py.txt).
 
 The build does not authorize execution or write an image manifest automatically.
-The lead must inspect the actual image and build receipt, retain `image.json` in the
-T032 record directory, and separately review and activate execution. The eventual
-fixed command is:
+The actual image and build evidence have been independently reviewed; `image.json`
+is now retained, with its exact byte hash bound into the execution plan. The next
+step is independent review and explicit lead authorization of this fixed command:
 
 ```sh
 "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python" \
@@ -318,9 +324,8 @@ interruption prevents the final summary. It does not prove the container started
 Before/after shared-service snapshots and preparation identity checks must agree.
 An existing or partial attempt is never overwritten or retried automatically.
 
-No source was imported, collected or executed for this preparation, and no new
-image was built. Synthetic driver tests establish retention and refusal behavior
-only. Future ordinary assertion reports will lack generic same-call actual-value
+No stored research source was imported, collected or executed during the build or
+preparation. Synthetic driver tests establish retention and refusal behavior only. Future ordinary assertion reports will lack generic same-call actual-value
 diagnostics; the Mbpp/4 diagnostic extension and historical evidence are unchanged.
 Two distinct humans must still review each specification/reference with actual
 evidence before any defect is introduced. This is engineering preparation, not

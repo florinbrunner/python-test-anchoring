@@ -14,21 +14,30 @@ from scripts.curation import validate_development_references as driver
 
 
 class DevelopmentExecutionTests(unittest.TestCase):
-    def test_build_only_plan_keeps_execution_disabled(self):
+    def test_activation_plan_and_explicitly_disabled_gates(self):
         plan, selected = driver.verified_plan()
         self.assertEqual(len(selected), 49)
         self.assertTrue(plan["build_authorized"])
-        self.assertFalse(plan["execution_authorized"])
+        self.assertTrue(plan["execution_authorized"])
         self.assertEqual(plan["build_target"], "development-references")
         self.assertEqual(
             plan["inputs_sha256"],
             {name: hashlib.sha256(raw).hexdigest() for name, raw in driver.source_snapshot().items()},
         )
         self.assertIn("src/test_anchoring/execution/curation_types.py", plan["inputs_sha256"])
-        with patch.object(driver, "verified_runtime") as runtime:
+        disabled_execution = copy.deepcopy(plan)
+        disabled_execution["execution_authorized"] = False
+        with (
+            patch.object(driver, "verified_plan", return_value=(disabled_execution, selected)),
+            patch.object(driver, "verified_runtime") as runtime,
+            patch.object(driver.preparation, "read") as read_image,
+            patch.object(Path, "mkdir") as mkdir,
+        ):
             with self.assertRaisesRegex(ValueError, "execution is not authorized"):
                 driver.execute()
             runtime.assert_not_called()
+            read_image.assert_not_called()
+            mkdir.assert_not_called()
         disabled = copy.deepcopy(plan)
         disabled["build_authorized"] = False
         disabled_raw = driver.common.encoded(disabled)

@@ -4,10 +4,10 @@
   "evidence_type": "fixed isolated reference validation plan; no execution evidence",
   "research_approval": false,
   "build_authorized": true,
-  "execution_authorized": false,
+  "execution_authorized": true,
   "build_target": "development-references",
   "preparation_plan_sha256": "sha256:aff542b28d0e12aa83a8546d7106cb79d7092c56a343475bc27e228a8d5e5400",
-  "driver_sha256": "sha256:1ad4b909c8282eb12ee1a919e3a49f3f439feb2321596d7148b998ddb727c66c",
+  "driver_sha256": "sha256:71f07c64788916c57688479e6eee2b61d7cae9b6e6c035362aec9dbd2905a366",
   "build_operator_sha256": "sha256:0f05f2b0cea6d729bfc047d070f8c202e748d4862d9b7145532c161a73a6843c",
   "build_operator_command": [
     "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python",
@@ -85,8 +85,8 @@
   },
   "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
   "image_manifest_path": "records/curation/development-reference-validation/image.json",
-  "image_manifest_sha256": null,
-  "image_status": "Absent; no claimed image or runtime proof.",
+  "image_manifest_sha256": "sha256:e2abc0b0de4aea3cc15b0a18989aa7c901f179ccbe394c2a3763d08f8cc3c7fc",
+  "image_status": "Exact retained manifest bytes; separate execution activation remains required.",
   "probe_count": 1,
   "request_count": 49,
   "original_input_count": 438,
@@ -832,5 +832,5 @@
   ],
   "retention": "One exclusive attempt; persist raw receipts before interpretation. Stop on any mismatch or uncertain boundary/cleanup; retain all planned denominators and distinguish unstarted from unretained requests. No automatic retry.",
   "diagnostic_limit": "Assertion outcomes only; no generic same-call actual-value diagnostics.",
-  "next_action": "Independent exact-plan/operator review, separate build authorization, actual image inspection and identity retention, then separate execution authorization."
+  "next_action": "Independent exact-head execution review and explicit lead authorization of the single retained command; preserve raw/partial evidence with no automatic retry."
 }
