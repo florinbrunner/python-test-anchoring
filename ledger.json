@@ -40957,6 +40957,31 @@
         "task": "_catalog",
         "task_count": 36
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794129269,
+      "command": {
+        "action": "claim",
+        "op": "bea2bee7-dd0e-4966-bd49-b4dc7cb47160",
+        "session": "d4349591-c930-4bab-851b-6e0909157ea8",
+        "task": "T036"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794132869,
+          "progress": "claimed",
+          "session": "d4349591-c930-4bab-851b-6e0909157ea8",
+          "started_at": 1794129269
+        },
+        "op": "bea2bee7-dd0e-4966-bd49-b4dc7cb47160",
+        "state": "leased",
+        "submission": null,
+        "task": "T036"
+      }
     }
   ],
   "intake": {
@@ -52654,6 +52679,24 @@
         "task": "_review"
       }
     },
+    "bea2bee7-dd0e-4966-bd49-b4dc7cb47160": {
+      "fingerprint": "7b2077684651fbc7f5c9c02a0edeb0ddffd5e04cb8bc290af180e1c0676befc5",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794132869,
+          "progress": "claimed",
+          "session": "d4349591-c930-4bab-851b-6e0909157ea8",
+          "started_at": 1794129269
+        },
+        "op": "bea2bee7-dd0e-4966-bd49-b4dc7cb47160",
+        "state": "leased",
+        "submission": null,
+        "task": "T036"
+      }
+    },
     "bf11ea68-8a42-4fbc-800d-449df2605066": {
       "fingerprint": "b7b92bdc628f9af00979cf817387d6d15fde215450bc78bdc840e1ac7d9bb38e",
       "result": {
@@ -57917,20 +57960,26 @@
       "depends_on": [
         "T035"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T036",
       "issue": 114,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794132869,
+        "progress": "claimed",
+        "session": "d4349591-c930-4bab-851b-6e0909157ea8",
+        "started_at": 1794129269
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Validate three prepared development references in isolation"
     }
