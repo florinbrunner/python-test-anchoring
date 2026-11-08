@@ -1,7 +1,7 @@
 {
   "version": 1,
   "task_id": "Mbpp/308",
-  "stage": "specification/reference review pending; no designated defect introduced",
+  "stage": "isolated reference evidence linked; two human specification/reference verdicts pending; no designated defect introduced",
   "split": "development",
   "category_plan": "arithmetic",
   "source_record": "mbpp-308-upstream.json",
@@ -106,7 +106,50 @@
   "validation_plan": "After separate reviewed source/plan registration, run all 104 original inputs in verified isolation. Use an independently reviewed incremental top-N heap oracle over positional pair products, exact numeric/list type checks, and non-mutation checks. Include separate ties, negatives, zero count, empty list, Boolean and finite floating-point controls. Both approaches share primitive multiplication, so this oracle does not independently validate Python multiplication itself. Retain every input, failure and raw receipt; no host execution or automatic retry.",
   "defect_plan": "Only after two real humans approve the specification/reference stage, prepare one arithmetic operation or operand defect and a separately derived valid witness. Ordering or multiplicity faults will not be relabeled as arithmetic to fill a quota. No faulty source or witness is introduced here.",
   "human_reference_reviews": [],
-  "execution_evidence": [],
+  "execution_evidence": [
+    {
+      "task": "T036",
+      "pr_url": "https://github.com/florinbrunner/python-test-anchoring/pull/116",
+      "result_url": "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/result.json",
+      "summary_url": "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/summary.json",
+      "retained_plan_url": "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/plan.json",
+      "reviewed_plan_url": "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/execution-plan.json",
+      "request_indices": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "receipt_urls": [
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-37.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-38.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-39.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-40.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-41.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-42.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-43.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-44.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-45.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-46.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-47.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-48.json"
+      ],
+      "proposed_domain_original_cases": 104,
+      "upstream_only_original_cases": 0,
+      "separate_controls": 10,
+      "passed_authored_test_cases": 114,
+      "status": "All fixed authored cases passed in retained verified isolation; evidence produced by the lead and not rerun by this author.",
+      "limitations": "Assertion outcomes only; no generic same-call actual-value diagnostics or all-domain proof. Mbpp/308 shares primitive multiplication with its oracle and signed-zero identity is not independently established. Reviewed and executed plan byte versions differ only in hash-map key ordering, with equal parsed values. Mbpp/429 remains deferred; master batch incomplete. No human approval, defect validation, model result or run authorization."
+    }
+  ],
   "approval": false,
   "exposure": "November 8, 2026 UTC: ninth frozen-order candidate body inspected during the interrupted author pass beginning 03:13 UTC; source retained then, disposition completed on recovery. Permanently excluded from evaluation. No later candidate body inspected.",
   "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Proposed contract, bounded domain and reference review plan prepared with Codex."
