@@ -39544,6 +39544,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794124087,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+          "base": "main",
+          "epoch": 1,
+          "head": "c8f23692d430b5ccaa91d8ceb4e9607d94bd2f14",
+          "merge_commit": "9465ed75726b2e8a8ee09a459b029b8c9645ecbc",
+          "merged": false,
+          "pr": 113,
+          "same_repository": true,
+          "state": "open",
+          "task": "T035"
+        },
+        "head": "c8f23692d430b5ccaa91d8ceb4e9607d94bd2f14",
+        "note": "Fresh independent exact-head acceptance of the two-file lead portability correction and unchanged prior admission/runtime/history work. All 152 retained detector locations and stdlib-derived hashes independently match actual detector output; both adversarial scanner tests pass with site packages disabled. No skips or production/workflow/dependency change. Prior oracle review covers 432 originals plus 27 controls, 49 inert requests and exact types/mappings. Full 329 tests/checks and all three audits pass. Historical bytes and refusal boundaries retained. Preparation only; no build/execution or human scientific approval; Mbpp/429 human oracle review and separate execution task remain pending.",
+        "op": "dce84caf-aaee-4c96-b235-c008dc8b7db8",
+        "pr": 113,
+        "session": "15099a9d-9a10-4f68-9611-30b67788c819",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "dce84caf-aaee-4c96-b235-c008dc8b7db8",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794124087,
+          "fix_rounds": 0,
+          "head": "c8f23692d430b5ccaa91d8ceb4e9607d94bd2f14",
+          "note": "Fresh independent exact-head acceptance of the two-file lead portability correction and unchanged prior admission/runtime/history work. All 152 retained detector locations and stdlib-derived hashes independently match actual detector output; both adversarial scanner tests pass with site packages disabled. No skips or production/workflow/dependency change. Prior oracle review covers 432 originals plus 27 controls, 49 inert requests and exact types/mappings. Full 329 tests/checks and all three audits pass. Historical bytes and refusal boundaries retained. Preparation only; no build/execution or human scientific approval; Mbpp/429 human oracle review and separate execution task remain pending.",
+          "pr": 113,
+          "recoveries": 0,
+          "session": "15099a9d-9a10-4f68-9611-30b67788c819",
+          "task": "T035",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -52242,6 +52286,26 @@
         "task": "_review"
       }
     },
+    "dce84caf-aaee-4c96-b235-c008dc8b7db8": {
+      "fingerprint": "0c7e17fc0841555425b4ab62c3d726a81e432f4ab78d4e984617a37960fa3313",
+      "result": {
+        "action": "review",
+        "op": "dce84caf-aaee-4c96-b235-c008dc8b7db8",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794124087,
+          "fix_rounds": 0,
+          "head": "c8f23692d430b5ccaa91d8ceb4e9607d94bd2f14",
+          "note": "Fresh independent exact-head acceptance of the two-file lead portability correction and unchanged prior admission/runtime/history work. All 152 retained detector locations and stdlib-derived hashes independently match actual detector output; both adversarial scanner tests pass with site packages disabled. No skips or production/workflow/dependency change. Prior oracle review covers 432 originals plus 27 controls, 49 inert requests and exact types/mappings. Full 329 tests/checks and all three audits pass. Historical bytes and refusal boundaries retained. Preparation only; no build/execution or human scientific approval; Mbpp/429 human oracle review and separate execution task remain pending.",
+          "pr": 113,
+          "recoveries": 0,
+          "session": "15099a9d-9a10-4f68-9611-30b67788c819",
+          "task": "T035",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "de28c9c0-985e-4613-b8ab-004aeef5a439": {
       "fingerprint": "4cb18d8d9ec9b90969fb69d1e1281c749f7ecdb2d9b4e36b8acc25e4626383c3",
       "result": {
@@ -54239,13 +54303,13 @@
     },
     "113": {
       "actor": "florinbrunner",
-      "at": 1794123710,
+      "at": 1794124087,
       "fix_rounds": 0,
-      "head": "44f39489bfb05160a444f669bb41972f278576f4",
-      "note": "Accepted exact head after independent oracle and admission reviews plus lead scanner/scope review. All 432 originals and 27 controls, 49 immutable requests, exact types/mappings and finite byte pairs checked inertly. Historical registry/image/receipts and 24 pairs unchanged; current images correctly refuse changed sources. Cross-process manifest determinism fixed and verified. Independent 31 targeted tests, 23 adversarial syntax cases, synthetic reports and two lead scanner tests passed; full 329 tests/checks and three audits passed. No source execution or build. Mbpp/429 human oracle review, two-human scientific validation and separately registered future execution remain pending.",
+      "head": "c8f23692d430b5ccaa91d8ceb4e9607d94bd2f14",
+      "note": "Fresh independent exact-head acceptance of the two-file lead portability correction and unchanged prior admission/runtime/history work. All 152 retained detector locations and stdlib-derived hashes independently match actual detector output; both adversarial scanner tests pass with site packages disabled. No skips or production/workflow/dependency change. Prior oracle review covers 432 originals plus 27 controls, 49 inert requests and exact types/mappings. Full 329 tests/checks and all three audits pass. Historical bytes and refusal boundaries retained. Preparation only; no build/execution or human scientific approval; Mbpp/429 human oracle review and separate execution task remain pending.",
       "pr": 113,
       "recoveries": 0,
-      "session": "ee0a4ad4-d201-42e5-ad12-eca3df5a2fce",
+      "session": "15099a9d-9a10-4f68-9611-30b67788c819",
       "task": "T035",
       "verdict": "accept"
     },
@@ -56277,7 +56341,7 @@
       ],
       "state": "review",
       "submission": {
-        "head": "44f39489bfb05160a444f669bb41972f278576f4",
+        "head": "c8f23692d430b5ccaa91d8ceb4e9607d94bd2f14",
         "pr": 113,
         "submitted_at": 1794123648
       },
