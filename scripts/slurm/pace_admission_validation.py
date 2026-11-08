@@ -158,6 +158,16 @@ def _commands(value: Any) -> dict[str, Any]:
             raise CollectionError("Unexpected admission command projection")
         _observed(row)
         output = _stdout(row, quota=name == "quota")
+        if row["projection"] == "complete-stdout":
+            size = len(output.encode("utf-8"))
+            if not size <= row["observed_bytes"] <= admission.OUTPUT_LIMIT:
+                raise CollectionError("Complete stdout byte count differs")
+            # Failed commands may retain only completed lines from a longer
+            # observed prefix. EOF-complete output must match that prefix fully.
+            if status in {"ok", "nonzero"} and row["observed_bytes"] != size:
+                raise CollectionError("Complete stdout byte count differs")
+            if row["observed_bytes"] == size and row["observed_sha256"] != row["stdout_sha256"]:
+                raise CollectionError("Complete stdout observation digest differs")
         if type(row["fields"]) is not dict:
             raise CollectionError("Invalid admission parsed fields")
         try:

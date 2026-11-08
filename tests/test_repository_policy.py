@@ -1,6 +1,7 @@
 import hashlib
 import io
 import json
+import re
 import subprocess
 import tempfile
 import unittest
@@ -10,6 +11,7 @@ from typing import Any
 from unittest.mock import patch
 
 from scripts.quality import (
+    ADMISSION_ARCHIVE,
     CURATION_TYPE_FIXTURES,
     HISTORICAL_SANDBOX_SOURCES,
     MBPP226_SOURCE,
@@ -20,6 +22,7 @@ from scripts.quality import (
     quality_paths,
     sandbox_fixture_digests,
     target_lock_pins,
+    verified_admission_archive_finding,
     verified_source_input_finding,
 )
 from scripts.quality import main as quality_main
@@ -27,6 +30,154 @@ from scripts.repository_policy import check_branch, owner_for
 
 
 class QualityInventoryTests(unittest.TestCase):
+    def test_admission_archive_checksums_bind_exact_artifacts_fields_and_lines(self):
+        repository = Path(__file__).resolve().parents[1]
+        files = [
+            f"{ADMISSION_ARCHIVE}/{leaf}"
+            for leaf in (
+                "report.json",
+                "observation.json",
+                "derivation.json",
+                "pace_admission.py.txt",
+                "pace_admission_validation.py.txt",
+                "pace_preflight.py.txt",
+            )
+        ] + ["scripts/slurm/pace_admission.py", "scripts/slurm/pace_admission_validation.py"]
+        original = {name: (repository / name).read_bytes() for name in files}
+
+        def finding(text: str, key: str) -> dict[str, Any]:
+            line, value = next(
+                (index, json.loads("{" + content.strip().rstrip(",") + "}")[key])
+                for index, content in enumerate(text.splitlines(), 1)
+                if re.fullmatch(rf'\s*"{key}": "[0-9a-f]+",?', content)
+            )
+            return {
+                "type": "Hex High Entropy String",
+                "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+                "line_number": line,
+            }
+
+        cases = (
+            "report",
+            "observation",
+            "derivation",
+            "wrong-path",
+            "wrong-detector",
+            "wrong-fingerprint",
+            "wrong-line",
+            "bool-line",
+            "tampered-report",
+            "tampered-snapshot",
+            "snapshot-symlink",
+            "tampered-parser",
+            "tampered-validator",
+            "arbitrary-parser-path",
+            "wrong-value",
+            "wrong-commit",
+            "misplaced-field",
+            "extra-occurrence",
+            "duplicate-key",
+            "compact-json",
+        )
+        for case in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                for relative, raw in original.items():
+                    path = root / relative
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(raw)
+                leaf = "report.json" if case == "report" else "observation.json"
+                if case in {"derivation", "tampered-parser", "tampered-validator", "arbitrary-parser-path"}:
+                    leaf = "derivation.json"
+                name = f"{ADMISSION_ARCHIVE}/{leaf}"
+                path = root / name
+                record = json.loads(path.read_bytes())
+                key = (
+                    "payload_sha256"
+                    if leaf == "report.json"
+                    else "sha256"
+                    if leaf == "derivation.json"
+                    else "report_sha256"
+                )
+                if case == "tampered-report":
+                    with (root / ADMISSION_ARCHIVE / "report.json").open("ab") as stream:
+                        stream.write(b" ")
+                elif case == "tampered-snapshot":
+                    with (root / ADMISSION_ARCHIVE / "pace_admission.py.txt").open("ab") as stream:
+                        stream.write(b"changed")
+                elif case == "snapshot-symlink":
+                    snapshot = root / ADMISSION_ARCHIVE / "pace_admission.py.txt"
+                    copy = root / "copy.txt"
+                    copy.write_bytes(snapshot.read_bytes())
+                    snapshot.unlink()
+                    snapshot.symlink_to(copy)
+                elif case in {"tampered-parser", "tampered-validator"}:
+                    source = (
+                        "pace_admission.py" if case == "tampered-parser" else "pace_admission_validation.py"
+                    )
+                    with (root / "scripts/slurm" / source).open("ab") as stream:
+                        stream.write(b"changed")
+                elif case == "arbitrary-parser-path":
+                    record["parser"]["path"] = "scripts/slurm/elsewhere.py"
+                elif case == "wrong-value":
+                    record["provenance"]["report_sha256"] = hashlib.sha256(b"unverified bytes").hexdigest()
+                elif case == "wrong-commit":
+                    key = "helper_commit"
+                    record["provenance"][key] = hashlib.sha1(b"unreviewed revision").hexdigest()
+                elif case == "misplaced-field":
+                    record["report_sha256"] = record["provenance"].pop("report_sha256")
+                elif case == "extra-occurrence":
+                    record["unrelated"] = record["provenance"]["report_sha256"]
+                text = json.dumps(record, indent=None if case == "compact-json" else 2) + "\n"
+                if case == "duplicate-key":
+                    text = text.replace('  "version": 1,', '  "version": 0,\n  "version": 1,', 1)
+                if case != "compact-json":
+                    entry = finding(text, key)
+                else:
+                    entry = finding(original[name].decode(), key)
+                path.write_text(text)
+                if case == "wrong-path":
+                    name = name.replace("2026-11-08-admission-report", "unreviewed-admission-report")
+                elif case == "wrong-detector":
+                    entry["type"] = "Other Secret Type"
+                elif case == "wrong-fingerprint":
+                    entry["hashed_secret"] = hashlib.sha1(b"unknown candidate").hexdigest()
+                elif case == "wrong-line":
+                    entry["line_number"] += 1
+                elif case == "bool-line":
+                    entry["line_number"] = True
+                accepted = case in {"report", "observation", "derivation"}
+                self.assertEqual(verified_admission_archive_finding(name, entry, root), accepted)
+                if accepted:
+                    for index, line in enumerate(text.splitlines(), 1):
+                        match = re.fullmatch(
+                            r'\s*"(?:[a-z_]*sha256|helper_commit)": "([0-9a-f]{40}|[0-9a-f]{64})",?', line
+                        )
+                        if match:
+                            candidate = {
+                                "type": "Hex High Entropy String",
+                                "hashed_secret": hashlib.sha1(match[1].encode()).hexdigest(),
+                                "line_number": index,
+                            }
+                            self.assertTrue(
+                                verified_admission_archive_finding(name, candidate, root), (case, index)
+                            )
+                if case == "observation":
+                    (root / "records/source-hashes.json").write_text("{}")
+                    (root / "config").mkdir()
+                    (root / "config/models.json").write_text('{"approved_models": {}}')
+                    with (
+                        patch("scripts.quality.ROOT", root),
+                        patch("scripts.quality.quality_paths", return_value=[name]),
+                        patch("scripts.quality.run"),
+                        patch(
+                            "scripts.quality.subprocess.check_output",
+                            return_value=json.dumps({"results": {name: [entry]}}).encode(),
+                        ),
+                        patch("sys.argv", ["quality.py", "check"]),
+                    ):
+                        quality_main()
+
     def test_curation_output_checksums_require_exact_receipt_field_and_recomputed_bytes(self):
         output = "inert output with Latin-1 bytes: \u00e9\u00ff\n"
         digest = hashlib.sha256(output.encode("latin-1")).hexdigest()

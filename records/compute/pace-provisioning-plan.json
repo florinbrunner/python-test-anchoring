@@ -2,7 +2,7 @@
   "version": 1,
   "task": "T030",
   "owner": "Florin lead; Christopher accountable for inference",
-  "status": "Partial preparation; compatibility metadata, installer, exporter, framed transport and inert CPU launcher tested; live transport and provisioning pending",
+  "status": "Partial preparation; owner-run v2 admission report archived and association/QoS parser corrected offline; quota, mount and cgroup observations remain unresolved; provisioning pending",
   "recorded_date": "2026-11-07",
   "launch_authorized": false,
   "provisioning_authorized": false,
@@ -20,7 +20,7 @@
       "metadata_bytes": 131072,
       "session_output_bytes": 262144
     },
-    "remaining_action": "Retain the reviewed historical login observations. Prepare and review a bounded read-only admission collector for fresh quota/path/account/QoS, independently supported filesystem allocation policy, and available site containment configuration before any new remote step.",
+    "remaining_action": "Review the exact owner report archive and separate corrected association/QoS derivation, then prepare a targeted read-only plan for missing quota, mount and cgroup observations. No repeat login is needed for the retained association/QoS rows. Independent filesystem allocation policy and all provisioning gates remain required.",
     "latest_attempt": {
       "reported_date": "2026-11-07",
       "observed_at": "2026-11-07T18:58:53.674112+00:00",
@@ -32,17 +32,24 @@
       "scope": "Local recovery and inert checks only; no lead SSH, installation, allocation, model access or remote writes."
     },
     "admission_v2": {
-      "status": "Prepared for exact-helper lead review; not executed",
+      "status": "Owner manually completed reviewed v2 collection at 9cfd760 on November 8, 05:36 UTC; report preserves partial failures",
       "payload": "scripts/slurm/pace_admission.py",
       "validator": "scripts/slurm/pace_admission_validation.py",
       "mode": "admission-v2",
       "transport": "Existing pace_preflight confined route and separate SSH sessions, unchanged",
       "observations": "Fixed quota/path, parent device/statvfs and longest matching mount; inherited association limits, both job and partition QoS, target partition; selected Slurm and observed-path cgroup configuration only",
       "limits": "12 seconds per command; 150-second cooperative payload deadline and 155-second hard alarm; existing 240-second session, 131072-byte report and 262144-byte stream limits",
-      "interpretation": "Unknown fields remain unknown. No filesystem allocation bound, scheduler admission, future job containment/termination, installation or authorization is inferred."
+      "interpretation": "Unknown fields remain unknown. No filesystem allocation bound, scheduler admission, future job containment/termination, installation or authorization is inferred.",
+      "evidence": "records/compute/2026-11-08-admission-report/observation.json",
+      "derivation": "records/compute/2026-11-08-admission-report/derivation.json",
+      "remaining": "Fresh quota timed out, mountinfo exceeded its bound and cgroup configuration read returned error. The lead owns a targeted follow-up plan; no new probe, global limit change or authentication request is part of this correction."
     }
   },
   "historical_evidence": [
+    {
+      "path": "records/compute/2026-11-08-admission-report/observation.json",
+      "meaning": "Actual owner-run login observations at 05:36 UTC, with exact original report and reviewed helper snapshots. Course root absent; selected Slurm policy and raw association/QoS output retained. Quota timeout, mount output_limit and cgroup error remain unknown. Separate offline derivation corrects empty final -P columns without changing the original report; no installation or runtime proof."
+    },
     {
       "path": "records/compute/2026-11-07-compatibility-transcript/observation.json",
       "meaning": "Owner-transcript login metadata at 18:58 UTC: glibc 2.34, Python 3.11.9, Slurm 26.05.4, current quota and absent course root. Not an original collector-success receipt, NIL proof, compute-node runtime or installed course environment."
@@ -110,9 +117,9 @@
     "prepared_input_boundary": "pace_launch binds the fixed local export and a reviewed plan hash, persists a unique T030 CPU submission intent and fresh quota/filesystem admission before any injected submit callback, and reconciles ambiguous responses by job name/principal without resubmitting. The held 2-CPU/8-GiB/30-minute script requests no GPU and no requeue. Its job entry checks scontrol resources, pidinfo self-membership, a unified job_<id> cgroup, quota and tree accounting before calling run_prepared. Fixture results are engineering evidence only; live route, current quota, independently justified filesystem bound, cgroup/job behavior and whole-job supervision remain unverified. No remote write or CPU submission until independent concrete-plan review.",
     "layout_admission": "scripts/slurm/pace_layout.py inspects fully verified staged wheels through held descriptors, maps the fixed Python 3.11 venv scheme, rejects protected-path/cross-wheel collisions and nonempty site-packages, and estimates rounded member files, directories, entry-point wrappers, generated metadata and adjacent temporary files. The controller must bind the actual empty-venv scheme, add existing course usage and reserved logs/results, and refuse an estimate beyond 20 GB. No estimate establishes a filesystem quota or installed runtime.",
     "local_export": "pace_export binds the fixed committed controller FILES and supplied allocation evidence into an exclusive local bundle. pace_launch adds a length/hash-checked frame and exclusive receiver, but has no SSH/SFTP client or live transport. Evidence hashes do not establish allocation-policy truth; filesystem deadlines remain cooperative.",
-    "cpu_launcher": "pace_launch renders the held CPU script and starts stdlib-first pace_trampoline. The trampoline creates an exclusive logs/cpu-<job-id>.log before importing launcher code, supervises the pace_launch.run_job child through pace_runtime, and caps combined metadata/output at 1 MB without a global file-size limit. It records only validated job identity and separate child-group-signal/direct-reap results; this is not whole-job termination proof. Existing submit intent, parent fsync, persisted sbatch ID, fresh admission, pidinfo/cgroup and receiver evidence checks are fixture-tested. No live PACE transport, allocation, site containment or install evidence is recorded."
+    "cpu_launcher": "pace_launch renders the held CPU script and starts stdlib-first pace_trampoline. The trampoline creates an exclusive logs/cpu-<job-id>.log before importing launcher code, supervises the pace_launch.run_job child through pace_runtime, and caps combined metadata/output at 1 MB without a global file-size limit. It records only validated job identity and separate child-group-signal/direct-reap results; this is not whole-job termination proof. Existing submit intent, parent fsync, persisted sbatch ID, fresh admission, pidinfo/cgroup and receiver evidence checks are fixture-tested. The owner has completed read-only v2 metadata collection; no live CPU launch transport, allocation, site containment or install evidence is recorded."
   },
-  "next_action": "Review the replacement PR #110 exact head, including the separate v2 read-only admission helper and validator, before giving the owner its fixed command. No v2 collection or remote action has occurred. T030 epoch 6, session 62078662-bb97-46a3-b741-de7d9ae5ee1c, retains the prior work; Christopher remains accountable. Current quota/filesystem/site-containment evidence and concrete-plan review remain required. Actual environment/package/ABI/checkpoint proof remains absent; all compute and scientific gates stay false.",
+  "next_action": "Review the exact archive, parser correction and separate offline derivation on PR #110. The owner has completed v2 collection; its quota timeout, mountinfo output limit and cgroup read error remain unresolved. The lead owns the next targeted read-only probe plan and any later owner action; no new authentication request or remote step is authorized by this record. T030 epoch 6 remains in review with Christopher accountable. Independent filesystem policy, concrete installation review, actual environment/package/ABI/checkpoint proof and all scientific/run gates remain required.",
   "retention": {
     "review_by": "2026-11-08",
     "consumer": "T030 provisioning reviewer and T006 manifest owner",

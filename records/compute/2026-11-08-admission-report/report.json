@@ -1,0 +1,281 @@
+{
+  "owner": "Florin lead / T030",
+  "purpose": "Read-only admission-v2 evidence; no provisioning",
+  "review_by": "2026-11-08",
+  "retention": "Integrate validated metadata and hashes in T030; remove this local report after exact-byte archival is verified",
+  "payload_sha256": "6262a6d00eae2b6bb29769e55cd4c7429f686bd4b95f5954b5a2f35a98315e40",
+  "transport_sha256": "ab2a5fd9b6b6f410dc533bfc571689e809b156696d3a7bbdbf746ac1996bd915",
+  "metadata": {
+    "schema_version": 2,
+    "mode": "read-only-admission",
+    "observed_utc": "2026-11-08T05:36:17.488444+00:00",
+    "identity": {
+      "hostname": "login-ice-gnr-1.pace.gatech.edu",
+      "uid": 3030262,
+      "principal": "fbrunner3"
+    },
+    "course_root": {
+      "components": [
+        {
+          "path": "/",
+          "exists": true,
+          "symlink": false,
+          "directory": true,
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o555",
+          "realpath": "/"
+        },
+        {
+          "path": "/storage",
+          "exists": true,
+          "symlink": false,
+          "directory": true,
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o755",
+          "realpath": "/storage"
+        },
+        {
+          "path": "/storage/ice1",
+          "exists": true,
+          "symlink": false,
+          "directory": true,
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o755",
+          "realpath": "/storage/ice1"
+        },
+        {
+          "path": "/storage/ice1/6",
+          "exists": true,
+          "symlink": false,
+          "directory": true,
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o755",
+          "realpath": "/storage/ice1/6"
+        },
+        {
+          "path": "/storage/ice1/6/2",
+          "exists": true,
+          "symlink": false,
+          "directory": true,
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o755",
+          "realpath": "/storage/ice1/6/2"
+        },
+        {
+          "path": "/storage/ice1/6/2/fbrunner3",
+          "exists": true,
+          "symlink": false,
+          "directory": true,
+          "uid": 3030262,
+          "gid": 2626,
+          "mode": "0o700",
+          "realpath": "/storage/ice1/6/2/fbrunner3"
+        },
+        {
+          "path": "/storage/ice1/6/2/fbrunner3/python-test-anchoring",
+          "exists": false
+        }
+      ],
+      "fresh_root_candidate": true,
+      "existing_root_refused": false
+    },
+    "filesystem": {
+      "path": "/storage/ice1/6/2/fbrunner3",
+      "status": "ok",
+      "observed_utc": "2026-11-08T05:36:17.491244+00:00",
+      "st_dev": 286833644,
+      "statvfs": {
+        "f_bsize": 4096,
+        "f_frsize": 4096,
+        "f_blocks": 1163228466600,
+        "f_bfree": 1099709418906,
+        "f_bavail": 1042274168220,
+        "f_files": 1546025408,
+        "f_ffree": 976107631,
+        "f_favail": 976107631,
+        "f_flag": 0,
+        "f_namemax": 255
+      },
+      "mountinfo": {
+        "status": "output_limit",
+        "observed_bytes": 65536,
+        "observed_sha256": "1885537aebce6a963dfbd1e85973c2144aaae6fae57d509600e854ca9e4fe239",
+        "selected_line": "",
+        "mount": null
+      }
+    },
+    "commands": {
+      "quota": {
+        "argv": [
+          "/opt/pace-common/bin/pace-quota"
+        ],
+        "started_utc": "2026-11-08T05:36:17.493413+00:00",
+        "finished_utc": "2026-11-08T05:36:29.494886+00:00",
+        "status": "timeout",
+        "exit": -9,
+        "stdout": "\nGathering storage and job accounting information for user: fbrunner3\n\n  ** Please note that the information and display format of this tool **\n  ** is subject to change and should *not* be used for scripting.    **\n\n",
+        "stdout_sha256": "e92a6154c24078cdb32893af5f1a3201cb2b2ba46c6bda8b49f5d0261d09571c",
+        "observed_bytes": 217,
+        "observed_sha256": "e92a6154c24078cdb32893af5f1a3201cb2b2ba46c6bda8b49f5d0261d09571c",
+        "projection": "complete-stdout",
+        "fields": {}
+      },
+      "association": {
+        "argv": [
+          "/opt/slurm/26.05.4/bin/sacctmgr",
+          "-r",
+          "-nP",
+          "show",
+          "assoc",
+          "where",
+          "cluster=ice-slurm",
+          "account=coc",
+          "user=fbrunner3",
+          "format=Cluster,Account,User,Partition,QOS,DefaultQOS,MaxTRES,MaxTRESPerNode,MaxWall,GrpTRES,GrpJobs,GrpSubmit"
+        ],
+        "started_utc": "2026-11-08T05:36:29.494936+00:00",
+        "finished_utc": "2026-11-08T05:36:29.519048+00:00",
+        "status": "ok",
+        "exit": 0,
+        "stdout": "ice-slurm|coc|fbrunner3||coc-ice|coc-ice||||||\n",
+        "stdout_sha256": "ba742bfec3b922dd74b56c5936119ea135a8b9f4954602c865c32acee6203b17",
+        "observed_bytes": 47,
+        "observed_sha256": "ba742bfec3b922dd74b56c5936119ea135a8b9f4954602c865c32acee6203b17",
+        "projection": "complete-stdout",
+        "fields": {
+          "rows": null
+        }
+      },
+      "qos": {
+        "argv": [
+          "/opt/slurm/26.05.4/bin/sacctmgr",
+          "-r",
+          "-nP",
+          "show",
+          "qos",
+          "where",
+          "name=coc-ice,coc-cpu",
+          "format=Name,Flags,MaxTRESPerJob,MaxTRESPerUser,MaxTRESPerAccount,MinTRESPerJob,MaxWall,GrpTRES,MaxJobsPerUser,MaxSubmitJobsPerUser"
+        ],
+        "started_utc": "2026-11-08T05:36:29.519133+00:00",
+        "finished_utc": "2026-11-08T05:36:29.541305+00:00",
+        "status": "ok",
+        "exit": 0,
+        "stdout": "coc-cpu|||||||cpu=2536||\ncoc-ice|||||||||50\n",
+        "stdout_sha256": "e36739b7e52e131e728c4f97b2fa883b074675157d9059e9f2bb3bf7911474ec",
+        "observed_bytes": 44,
+        "observed_sha256": "e36739b7e52e131e728c4f97b2fa883b074675157d9059e9f2bb3bf7911474ec",
+        "projection": "complete-stdout",
+        "fields": {
+          "rows": null
+        }
+      },
+      "partition": {
+        "argv": [
+          "/opt/slurm/26.05.4/bin/scontrol",
+          "-o",
+          "show",
+          "partition",
+          "coc-cpu"
+        ],
+        "started_utc": "2026-11-08T05:36:29.541377+00:00",
+        "finished_utc": "2026-11-08T05:36:29.566942+00:00",
+        "status": "ok",
+        "exit": 0,
+        "stdout": "PartitionName=coc-cpu AllowAccounts=ALL AllowQos=ice-pace-staff,coc-ice,coc-students,coc-grade QoS=coc-cpu DefaultTime=01:00:00 MaxNodes=UNLIMITED MaxTime=18:00:00 MinNodes=0 MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED OverSubscribe=NO OverTimeLimit=NONE PreemptMode=REQUEUE State=UP TotalCPUs=1384 TotalNodes=51 DefMemPerCPU=4096 MaxMemPerNode=UNLIMITED\n",
+        "stdout_sha256": "ebed145dcf9e71e950a65c1fdf3a1a2bc9c554abd94999d9f570c66179bfee84",
+        "observed_bytes": 1266,
+        "observed_sha256": "1d3f669b1b38ffed679e2380cf3911eafe595442c0fffc9fae014efc8cebcafb",
+        "projection": "allowlisted-exact-tokens",
+        "fields": {
+          "PartitionName": "coc-cpu",
+          "State": "UP",
+          "AllowAccounts": "ALL",
+          "DenyAccounts": null,
+          "AllowQos": "ice-pace-staff,coc-ice,coc-students,coc-grade",
+          "DenyQos": null,
+          "QoS": "coc-cpu",
+          "DefaultTime": "01:00:00",
+          "MaxTime": "18:00:00",
+          "MinNodes": "0",
+          "MaxNodes": "UNLIMITED",
+          "MaxCPUsPerNode": "UNLIMITED",
+          "MaxCPUsPerSocket": "UNLIMITED",
+          "DefMemPerCPU": "4096",
+          "DefMemPerNode": null,
+          "MaxMemPerCPU": null,
+          "MaxMemPerNode": "UNLIMITED",
+          "OverSubscribe": "NO",
+          "PreemptMode": "REQUEUE",
+          "OverTimeLimit": "NONE",
+          "TotalCPUs": "1384",
+          "TotalNodes": "51"
+        }
+      },
+      "config": {
+        "argv": [
+          "/opt/slurm/26.05.4/bin/scontrol",
+          "show",
+          "config"
+        ],
+        "started_utc": "2026-11-08T05:36:29.567060+00:00",
+        "finished_utc": "2026-11-08T05:36:29.589874+00:00",
+        "status": "ok",
+        "exit": 0,
+        "stdout": "ClusterName             = ice-slurm\nJobAcctGatherType       = jobacct_gather/cgroup\nJobAcctGatherParams     = (null)\nKillWait                = 30 sec\nOverTimeLimit           = 0 min\nProctrackType           = proctrack/cgroup\nSelectType              = select/cons_tres\nSelectTypeParameters    = CR_CORE_MEMORY\nSLURM_CONF              = /etc/slurm/slurm.conf\nSLURM_VERSION           = 26.05.4\nTaskPlugin              = task/cgroup,task/affinity\nTaskPluginParam         = (null type)\nUnkillableStepTimeout   = 600 sec\n",
+        "stdout_sha256": "0872379ec3560c163607cdd4eea606fd294de277f5142b8e9a598307cc620b8f",
+        "observed_bytes": 9454,
+        "observed_sha256": "a790a0eb7b2e1c53c68777684cb03c5355d2b6ad15dd3e977f259589faed1965",
+        "projection": "allowlisted-exact-lines",
+        "fields": {
+          "ClusterName": "ice-slurm",
+          "SLURM_VERSION": "26.05.4",
+          "ProctrackType": "proctrack/cgroup",
+          "TaskPlugin": "task/cgroup,task/affinity",
+          "TaskPluginParam": "(null type)",
+          "SelectType": "select/cons_tres",
+          "SelectTypeParameters": "CR_CORE_MEMORY",
+          "KillWait": "30 sec",
+          "OverTimeLimit": "0 min",
+          "UnkillableStepTimeout": "600 sec",
+          "JobAcctGatherType": "jobacct_gather/cgroup",
+          "JobAcctGatherParams": "(null)",
+          "SLURM_CONF": "/etc/slurm/slurm.conf"
+        }
+      }
+    },
+    "launch_authorized": false,
+    "provisioning_authorized": false,
+    "runtime_verified": false,
+    "allocation_bound_verified": false,
+    "containment_verified": false,
+    "cgroup_config": {
+      "path": "/etc/slurm/cgroup.conf",
+      "observed_utc": "2026-11-08T05:36:29.590074+00:00",
+      "status": "error",
+      "stdout": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_bytes": 0,
+      "observed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fields": {
+        "CgroupPlugin": null,
+        "CgroupMountpoint": null,
+        "CgroupJobIdPaths": null,
+        "ConstrainCores": null,
+        "ConstrainRAMSpace": null,
+        "ConstrainSwapSpace": null,
+        "AllowedRAMSpace": null,
+        "AllowedSwapSpace": null,
+        "SignalChildrenProcesses": null,
+        "EnableControllers": null
+      },
+      "identity": null
+    }
+  },
+  "validator_sha256": "763362f1023a8c0f0badb73cf79dc91110da161175ab53d055a27d235f0c2dd5"
+}

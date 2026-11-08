@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "task": "T030",
+  "recorded_date": "2026-11-08",
+  "observed_utc": "2026-11-08T05:36:17.488444+00:00",
+  "owner": "Florin lead; Christopher accountable for inference",
+  "evidence_type": "Actual owner-run read-only login observations; exact report and reviewed helper snapshots",
+  "provenance": {
+    "owner_action": "The owner manually ran the reviewed admission-v2 helper and supplied its local report. This archive does not assert success for observations that failed or were truncated.",
+    "source_report": ".agent-state/pace-admission-T030-e6.json in the primary checkout",
+    "report_file": "report.json",
+    "report_bytes": 10413,
+    "report_sha256": "7d155785228a1846964a908939a7042f76d96e5241acedcaf96c6750892491e7",
+    "helper_commit": "9cfd760670355db8d37bb7ebed934f023a8b1101",
+    "helper_snapshots": {
+      "payload_sha256": {
+        "git_path": "scripts/slurm/pace_admission.py",
+        "snapshot": "pace_admission.py.txt",
+        "bytes": 21234,
+        "sha256": "6262a6d00eae2b6bb29769e55cd4c7429f686bd4b95f5954b5a2f35a98315e40"
+      },
+      "validator_sha256": {
+        "git_path": "scripts/slurm/pace_admission_validation.py",
+        "snapshot": "pace_admission_validation.py.txt",
+        "bytes": 13981,
+        "sha256": "763362f1023a8c0f0badb73cf79dc91110da161175ab53d055a27d235f0c2dd5"
+      },
+      "transport_sha256": {
+        "git_path": "scripts/slurm/pace_preflight.py",
+        "snapshot": "pace_preflight.py.txt",
+        "bytes": 14725,
+        "sha256": "ab2a5fd9b6b6f410dc533bfc571689e809b156696d3a7bbdbf746ac1996bd915"
+      }
+    },
+    "archival_verification": "Report copied byte-for-byte without JSON reserialization. Helper snapshots extracted with local git show from the recorded commit and matched against the three hashes inside the report.",
+    "excluded_material": "Authentication/banner bytes and the full terminal transcript are excluded. This archive uses only the exact local report and reviewed helper snapshots.",
+    "validation": "Exact report validated with the original reviewed producer/validator at 9cfd760 before correction; an inert regression loads those exact archived helpers to preserve the original interpretation.",
+    "time_basis": "Observed UTC/local times come from the owner report, not the later Git commit that archives it. Commit time records archival work separately.",
+    "outer_transport": "The original success save implies that the reviewed read_session observed outer SSH exit 0 by its source control flow. The report contains no separately serialized outer exit receipt."
+  },
+  "observations": {
+    "identity": {
+      "hostname": "login-ice-gnr-1.pace.gatech.edu",
+      "uid": 3030262,
+      "principal": "fbrunner3"
+    },
+    "course_root": "Absent at observation; parent UID 3030262, mode 0700, and all observed ancestors were nonsymlink directories. This is path metadata, not creation or a write test.",
+    "command_statuses": {
+      "quota": {
+        "status": "timeout",
+        "exit": -9
+      },
+      "association": {
+        "status": "ok",
+        "exit": 0
+      },
+      "qos": {
+        "status": "ok",
+        "exit": 0
+      },
+      "partition": {
+        "status": "ok",
+        "exit": 0
+      },
+      "config": {
+        "status": "ok",
+        "exit": 0
+      }
+    },
+    "filesystem_status": "ok",
+    "mountinfo_status": "output_limit",
+    "cgroup_config_status": "error",
+    "association_qos_parser_limit": "Association and QoS commands each reported status ok and exit 0, but the original parser returned rows: null. Original bytes and snapshots preserve that interpretation; derivation.json separately records the corrected offline parser result.",
+    "login_policy": "Selected partition and Slurm configuration commands reported status ok and exit 0. These are login-side policy observations, not effective compute-job admission, containment or termination proof."
+  },
+  "unresolved": [
+    "Quota command timed out with exit -9; fresh user quota headroom remains unknown.",
+    "Mountinfo reached output_limit; mount identity and an independently supported filesystem allocation upper bound remain unknown. Successful statvfs observation does not establish that bound.",
+    "The cgroup configuration read reported error with no file identity or retained content; cgroup policy remains unknown.",
+    "The original association/QoS null fields remain unchanged. See derivation.json for the separately hash-bound correction; no repeat login is needed for these retained rows.",
+    "No course environment installation, compute-node runtime, whole-job termination, package/ABI, checkpoint or model proof is established by this report."
+  ],
+  "gates": {
+    "launch_authorized": false,
+    "provisioning_authorized": false,
+    "runtime_verified": false,
+    "allocation_bound_verified": false,
+    "containment_verified": false
+  },
+  "scope": "Local archival only. No remote commands, course writes, Slurm submission, installation or scientific execution occurred during archival.",
+  "observed_local": "2026-11-08T00:36:17.488444-05:00"
+}

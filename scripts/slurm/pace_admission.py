@@ -213,14 +213,14 @@ def parse_fields(name: str, text: str, status: str) -> dict[str, Any]:
             return dict.fromkeys(PARTITION_FIELDS)
         return result
     fields = ASSOCIATION_FIELDS if name == "association" else QOS_FIELDS
-    if status != "ok" or not clean_text(text):
+    if status != "ok" or not clean_text(text) or not text.endswith("\n"):
         return {"rows": None}
     rows: list[dict[str, str | None]] = []
     identities: set[tuple[str | None, ...]] = set()
     for line in text.splitlines():
         values = line.split("|")
-        if values[-1:] == [""]:
-            values.pop()
+        # sacctmgr -P has no extra trailing delimiter. A final empty value is
+        # the last requested column and must participate in the arity check.
         if len(values) != len(fields) or any(value != value.strip() for value in values):
             return {"rows": None}
         row = {key: values[index] or None for index, key in enumerate(fields)}

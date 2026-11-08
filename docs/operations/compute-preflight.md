@@ -223,24 +223,36 @@ Missing, truncated or failed observations remain unresolved. Login metadata and
 installed Slurm documentation do not establish compute-node CUDA compatibility.
 The helper preserves historical evidence and does not activate generation.
 
-### Prepared v2 admission observations
+### Owner-run v2 admission observations
 
 The separate [`pace_admission.py`](../../scripts/slurm/pace_admission.py) payload
-and [validator](../../scripts/slurm/pace_admission_validation.py) prepare the next
-read-only observation. Version 1 collection, framing and archived reports remain
+and [validator](../../scripts/slurm/pace_admission_validation.py) collected the
+owner-run login observations on November 8 at 05:36 UTC. Version 1 collection, framing and archived reports remain
 available. Version 2 has separate frame markers and requires `--mode admission-v2`;
 it does not silently change the old helper. The confined gateway and SSH command
-remain unchanged. From the exact reviewed checkout, the proposed owner command is:
+remain unchanged. The following command records the completed owner action at
+reviewed revision `9cfd760`; it is not a request to repeat authentication:
 
 ```sh
 '/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python' -m scripts.slurm.pace_preflight collect --mode admission-v2 --report '/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-admission-T030-e6.json'
 ```
 
-This command is prepared for exact-helper lead review; it has not been run. The
-payload repeats only the fixed course path metadata and trusted quota query. It
-records the fixed parent's device and raw `statvfs` values, with the unique longest
-matching bounded `/proc/self/mountinfo` line. These observations do not establish
-physical allocation rounding or a conservative installation charging bound.
+The [exact original report and helper snapshots](../../records/compute/2026-11-08-admission-report/observation.json)
+are retained with checksums. The report is 10,413 bytes and preserves its original
+statuses and null fields. The course root was absent; its parent was owned by UID
+3030262 with mode 0700. The quota command timed out, mountinfo exceeded its bound,
+and the cgroup configuration read returned an error. Fresh quota, selected mount
+identity and cgroup policy therefore remain unknown. Raw parent `statvfs` values
+were observed; they do not establish physical allocation rounding or a conservative
+installation charging bound.
+
+Association and both QoS queries returned complete output with status `ok`. The
+original parser discarded a valid empty final column, so its report contains
+`rows: null`. A [separate offline derivation](../../records/compute/2026-11-08-admission-report/derivation.json)
+uses exact `-P` column counts and preserves the original report byte-for-byte.
+It records association QoS/default QoS `coc-ice`, `coc-cpu` group TRES `cpu=2536`,
+and `coc-ice` maximum submitted jobs per user `50`. Empty cells remain unknown,
+not unlimited. No repeat login is needed to recover these retained rows.
 
 The five fixed command argument lists are in `pace_admission.COMMANDS`. Slurm
 queries use the verified `/opt/slurm/26.05.4/bin` executables, the `ice-slurm` /
@@ -264,10 +276,16 @@ remain. Missing, duplicate, malformed or truncated fields stay unknown. The
 validator rejects changed argv, hashes, unselected configuration and false claims
 of permission or verification. It retains no authentication/banner bytes.
 
+Selected partition and Slurm configuration were also retained, including
+`proctrack/cgroup`, `task/cgroup,task/affinity`, `KillWait = 30 sec` and
+`UnkillableStepTimeout = 600 sec`. The failed cgroup read does not establish a
+reason beyond its recorded `error` status or reveal `CgroupJobIdPaths`.
 All launch, provisioning, runtime, filesystem-bound and containment flags remain
 false. Login policy cannot prove future compute-job resource enforcement or
 termination, reserve storage or guarantee scheduler admission. Filesystem policy
 still needs independent support, and actual installation remains outstanding.
+The lead owns the next targeted read-only probe plan for the three missing
+observations. No new probe or broader time/output/path limit is introduced here.
 
 Installation must happen inside a separately reviewed, bounded **CPU-only Slurm
 allocation**, following the existing T+ID installation policy. Recovered metadata
@@ -431,9 +449,10 @@ lookup checks the recorded authority at observation time; new effects require
 current, unexpired authority. Retry synchronizes the existing intent and attempt
 namespace before submission.
 
-The next step is independent review of the replacement and a concrete read-only
-admission collector plan. Fresh quota/path/account/QoS observations, an independently
-supported filesystem allocation bound, and available site containment configuration
-remain missing. Login configuration cannot prove whole-job termination. Owner-
+The next step is independent review of the owner-report archive and offline
+parser correction, followed by a targeted plan for the missing quota, mount and
+cgroup observations. Path, association and QoS data from the completed collection
+are retained; an independently supported filesystem allocation bound and actual
+job containment remain unresolved. Login configuration cannot prove whole-job termination. Owner-
 controlled PACE access, the 20 GB course storage ceiling, and all scientific and
 GPU/model gates remain unchanged.

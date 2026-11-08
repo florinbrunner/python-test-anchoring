@@ -27,6 +27,10 @@ MBPP226_SOURCE = "records/curation/development-v1/candidates/mbpp-226-upstream.j
 MBPP226_IDENTITY = "sha256:ead61931e7e0cec18e52184277b794d6d2465cb3267ade4fa9c396d8ffb8eecd"
 HISTORICAL_SANDBOX_SOURCES = "records/curation/validation-mbpp4/supplement-01/historical-sources.json"
 HISTORICAL_SANDBOX_IDENTITY = "sha256:0f18e831e96c3d00dd31a028a2153beff1ba7b2a463185bca421804613695459"
+ADMISSION_ARCHIVE = "records/compute/2026-11-08-admission-report"
+# Exact owner report and reviewed source revision independently verified for T030.
+ADMISSION_REPORT_IDENTITY = "sha256:7d155785228a1846964a908939a7042f76d96e5241acedcaf96c6750892491e7"
+ADMISSION_HELPER_COMMIT = "9cfd760670355db8d37bb7ebed934f023a8b1101"  # pragma: allowlist secret
 
 
 def historical_sandbox_digests(root: Path = ROOT) -> set[str]:
@@ -98,6 +102,142 @@ def unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
             raise ValueError("Duplicate JSON key")
         result[key] = value
     return result
+
+
+def verified_admission_archive_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Recognize only bound checksum fields in the exact retained admission archive.
+
+    The raw report is independently pinned. Source snapshots and current derivation
+    inputs are read only as bytes; neither helper code nor reported commands run.
+    """
+    if (
+        name
+        not in {
+            f"{ADMISSION_ARCHIVE}/{leaf}" for leaf in ("report.json", "observation.json", "derivation.json")
+        }
+        or entry.get("type") != "Hex High Entropy String"
+    ):
+        return False
+
+    def read(relative: str) -> bytes:
+        path = root / relative
+        if (
+            any((root / part).is_symlink() for part in (Path(relative), *Path(relative).parents))
+            or not path.is_file()
+            or not path.resolve().is_relative_to(root.resolve())
+        ):
+            raise ValueError("Archive input is not an in-checkout regular file")
+        with path.open("rb") as source:
+            raw = source.read(1_000_001)
+        if len(raw) > 1_000_000:
+            raise ValueError("Archive input exceeds bound")
+        return raw
+
+    try:
+        raw_report = read(f"{ADMISSION_ARCHIVE}/report.json")
+        report_digest = hashlib.sha256(raw_report).hexdigest()
+        if "sha256:" + report_digest != ADMISSION_REPORT_IDENTITY:
+            return False
+        report = json.loads(raw_report, object_pairs_hook=unique_json_object)
+        snapshots = {
+            "payload_sha256": "pace_admission.py",
+            "validator_sha256": "pace_admission_validation.py",
+            "transport_sha256": "pace_preflight.py",
+        }
+        snapshot_bytes = {key: read(f"{ADMISSION_ARCHIVE}/{leaf}.txt") for key, leaf in snapshots.items()}
+        if any(hashlib.sha256(raw).hexdigest() != report[key] for key, raw in snapshot_bytes.items()):
+            return False
+        text = read(name).decode("utf-8")
+        record = json.loads(text, object_pairs_hook=unique_json_object)
+        canonical = json.dumps(record, indent=2, allow_nan=False)
+        if text != canonical + "\n":
+            return False
+        bindings: list[tuple[tuple[str, ...], str]] = []
+
+        def bind(path: tuple[str, ...], expected: str) -> None:
+            node = record
+            for part in path[:-1]:
+                node = node[part]
+            if (
+                type(expected) is not str
+                or re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", expected) is None
+                or node[path[-1]] != expected
+            ):
+                raise ValueError("Archive digest field differs from bound bytes")
+            bindings.append((path, expected))
+
+        if name.endswith("/report.json"):
+            for key in snapshots:
+                bind((key,), report[key])
+            for command in ("quota", "association", "qos", "partition", "config"):
+                row = report["metadata"]["commands"][command]
+                bind(
+                    ("metadata", "commands", command, "stdout_sha256"),
+                    hashlib.sha256(row["stdout"].encode()).hexdigest(),
+                )
+                bind(("metadata", "commands", command, "observed_sha256"), row["observed_sha256"])
+            mount = report["metadata"]["filesystem"]["mountinfo"]
+            bind(("metadata", "filesystem", "mountinfo", "observed_sha256"), mount["observed_sha256"])
+            cgroup = report["metadata"]["cgroup_config"]
+            bind(
+                ("metadata", "cgroup_config", "stdout_sha256"),
+                hashlib.sha256(cgroup["stdout"].encode()).hexdigest(),
+            )
+            bind(("metadata", "cgroup_config", "observed_sha256"), cgroup["observed_sha256"])
+        elif name.endswith("/observation.json"):
+            provenance = record["provenance"]
+            if (
+                provenance["report_file"] != "report.json"
+                or provenance["report_bytes"] != len(raw_report)
+                or set(provenance["helper_snapshots"]) != set(snapshots)
+            ):
+                return False
+            bind(("provenance", "report_sha256"), report_digest)
+            bind(("provenance", "helper_commit"), ADMISSION_HELPER_COMMIT)
+            for key, leaf in snapshots.items():
+                source = provenance["helper_snapshots"][key]
+                if (
+                    source["git_path"] != f"scripts/slurm/{leaf}"
+                    or source["snapshot"] != leaf + ".txt"
+                    or source["bytes"] != len(snapshot_bytes[key])
+                ):
+                    return False
+                bind(("provenance", "helper_snapshots", key, "sha256"), report[key])
+        else:
+            if record["source"]["file"] != "report.json" or record["source"]["bytes"] != len(raw_report):
+                return False
+            bind(("source", "sha256"), report_digest)
+            for key, source in (
+                ("parser", "scripts/slurm/pace_admission.py"),
+                ("validator", "scripts/slurm/pace_admission_validation.py"),
+            ):
+                if record[key]["path"] != source:
+                    return False
+                bind((key, "sha256"), hashlib.sha256(read(source)).hexdigest())
+            for command in ("association", "qos"):
+                output = report["metadata"]["commands"][command]["stdout"]
+                bind(("commands", command, "stdout_sha256"), hashlib.sha256(output.encode()).hexdigest())
+        values = [value for _, value in bindings]
+        if any(text.count(value) != values.count(value) for value in set(values)):
+            return False
+        for path, _ in bindings:
+            node = record
+            for part in path[:-1]:
+                node = node[part]
+            node[path[-1]] = None
+        marked = json.dumps(record, indent=2, allow_nan=False).splitlines()
+        lines = canonical.splitlines()
+        permitted = {
+            i for i, (before, after) in enumerate(zip(lines, marked, strict=True), 1) if before != after
+        }
+        line_number = entry.get("line_number")
+        if type(line_number) is not int or line_number not in permitted:
+            return False
+        field = json.loads("{" + lines[line_number - 1].strip().rstrip(",") + "}")
+        value = next(iter(field.values()))
+        return entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        return False
 
 
 def verified_source_input_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
@@ -491,6 +631,7 @@ def main() -> None:
             )
             and not verified_dataset_finding(name, entry, ROOT)
             and not verified_source_input_finding(name, entry, ROOT)
+            and not verified_admission_archive_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)
             and not verified_curation_output_finding(name, entry, ROOT)
         ]

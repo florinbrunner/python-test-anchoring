@@ -22,7 +22,7 @@ from contextlib import redirect_stdout
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 from typing import Any
 from unittest.mock import patch
 
@@ -392,7 +392,7 @@ class PaceAdmissionTests(unittest.TestCase):
         self.assertEqual(admission_remote.parse_fields("partition", output, "ok")["State"], "UP")
         self.assertIsNone(admission_remote.parse_fields("partition", output + output, "ok")["State"])
         values = ["ice-slurm", "coc", "fbrunner3", "", "coc-ice", "", "", "", "", "", "", ""]
-        row = "|".join(values) + "|\n"
+        row = "|".join(values) + "\n"
         parsed = admission_remote.parse_fields("association", row, "ok")["rows"]
         self.assertIsNone(parsed[0]["MaxTRES"])
         for broken in (row + row, row.replace("fbrunner3", "other"), "ice-slurm|coc|\n"):
@@ -601,6 +601,134 @@ class PaceAdmissionTests(unittest.TestCase):
                 modified[key] = True
                 with self.assertRaises(validation.CollectionError):
                     validation.validate_metadata(modified)
+
+    def retained_admission(self):
+        archive = Path(__file__).resolve().parents[2] / "records/compute/2026-11-08-admission-report"
+        return archive, json.loads((archive / "report.json").read_bytes())
+
+    def test_retained_report_validates_with_exact_original_helper_snapshots(self):
+        import scripts.slurm as package
+
+        archive, report = self.retained_admission()
+        snapshots = {}
+        for name, field in (
+            ("pace_admission", "payload_sha256"),
+            ("pace_admission_validation", "validator_sha256"),
+            ("pace_preflight", "transport_sha256"),
+        ):
+            raw = (archive / f"{name}.py.txt").read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), report[field])
+            snapshots[name] = raw
+        # These are the exact reviewed collector helpers, never research Python.
+        # Loading with another module name cannot invoke either collection main.
+        original_producer = ModuleType("original_admission")
+        exec(compile(snapshots["pace_admission"], "archived-producer", "exec"), original_producer.__dict__)
+        original_validator = ModuleType("original_admission_validation")
+        with patch.object(package, "pace_admission", original_producer):
+            exec(
+                compile(snapshots["pace_admission_validation"], "archived-validator", "exec"),
+                original_validator.__dict__,
+            )
+        original_validator.validate_metadata(report["metadata"])
+        for name in ("association", "qos"):
+            self.assertEqual(report["metadata"]["commands"][name]["fields"], {"rows": None})
+
+    def test_archival_checksums_and_separate_derivation_match_retained_evidence(self):
+        archive, report = self.retained_admission()
+        for line in (archive / "SHA256SUMS").read_text().splitlines():
+            digest, name = line.split("  ")
+            self.assertEqual(hashlib.sha256((archive / name).read_bytes()).hexdigest(), digest)
+        derivation = json.loads((archive / "derivation.json").read_text())
+        self.assertEqual(
+            hashlib.sha256((archive / "report.json").read_bytes()).hexdigest(), derivation["source"]["sha256"]
+        )
+        for name in ("association", "qos"):
+            raw = report["metadata"]["commands"][name]
+            self.assertEqual(derivation["commands"][name]["original_fields"], {"rows": None})
+            self.assertEqual(
+                derivation["commands"][name]["derived_fields"],
+                admission_remote.parse_fields(name, raw["stdout"], raw["status"]),
+            )
+        self.assertTrue(all(value is False for value in derivation["gates"].values()))
+
+    def test_actual_retained_parsable2_rows_preserve_empty_final_columns(self):
+        from scripts.slurm import pace_admission_validation as validation
+
+        archive, report = self.retained_admission()
+        before = (archive / "report.json").read_bytes()
+        derived = json.loads(json.dumps(report["metadata"]))
+        for name, fields in (
+            ("association", admission_remote.ASSOCIATION_FIELDS),
+            ("qos", admission_remote.QOS_FIELDS),
+        ):
+            row = derived["commands"][name]
+            self.assertTrue(all(len(line.split("|")) == len(fields) for line in row["stdout"].splitlines()))
+            row["fields"] = admission_remote.parse_fields(name, row["stdout"], row["status"])
+        association = derived["commands"]["association"]["fields"]["rows"]
+        self.assertEqual(len(association), 1)
+        self.assertEqual((association[0]["QOS"], association[0]["DefaultQOS"]), ("coc-ice", "coc-ice"))
+        self.assertIsNone(association[0]["GrpSubmit"])
+        qos = {row["Name"]: row for row in derived["commands"]["qos"]["fields"]["rows"]}
+        self.assertEqual(qos["coc-cpu"]["GrpTRES"], "cpu=2536")
+        self.assertIsNone(qos["coc-cpu"]["MaxSubmitJobsPerUser"])
+        self.assertEqual(qos["coc-ice"]["MaxSubmitJobsPerUser"], "50")
+        validation.validate_metadata(derived)
+        self.assertEqual(derived["commands"]["quota"]["status"], "timeout")
+        self.assertEqual(derived["filesystem"]["mountinfo"]["status"], "output_limit")
+        self.assertEqual(derived["cgroup_config"]["status"], "error")
+        self.assertEqual((archive / "report.json").read_bytes(), before)
+
+    def test_parsable2_rows_refuse_extra_missing_duplicate_and_failed_observations(self):
+        _, report = self.retained_admission()
+        for name in ("association", "qos"):
+            output = report["metadata"]["commands"][name]["stdout"]
+            self.assertIsNotNone(admission_remote.parse_fields(name, output, "ok")["rows"])
+            lines = output.splitlines()
+            bad_rows = (
+                output.replace("\n", "|\n"),
+                "\n".join(line.rsplit("|", 1)[0] for line in lines) + "\n",
+                output + lines[0] + "\n",
+                output.rstrip("\n"),
+            )
+            for invalid in bad_rows:
+                with self.subTest(name=name, invalid=invalid):
+                    self.assertIsNone(admission_remote.parse_fields(name, invalid, "ok")["rows"])
+            for status in ("timeout", "output_limit", "nonzero", "invalid", "unavailable"):
+                with self.subTest(name=name, status=status):
+                    self.assertIsNone(admission_remote.parse_fields(name, output, status)["rows"])
+
+    def test_complete_stdout_counts_and_hashes_bind_actual_retained_output(self):
+        from scripts.slurm import pace_admission_validation as validation
+
+        _, report = self.retained_admission()
+        baseline = json.loads(json.dumps(report["metadata"]))
+        for name in ("association", "qos"):
+            row = baseline["commands"][name]
+            row["fields"] = admission_remote.parse_fields(name, row["stdout"], row["status"])
+        validation.validate_metadata(baseline)
+        for name in ("quota", "association", "qos"):
+            for fault in ("short_count", "digest"):
+                with self.subTest(name=name, fault=fault):
+                    changed = json.loads(json.dumps(baseline))
+                    row = changed["commands"][name]
+                    if fault == "short_count":
+                        row["observed_bytes"] -= 1
+                    else:
+                        row["observed_sha256"] = "f" * 64
+                    with self.assertRaisesRegex(validation.CollectionError, "Complete stdout"):
+                        validation.validate_metadata(changed)
+        changed = json.loads(json.dumps(baseline))
+        changed["commands"]["association"]["observed_bytes"] += 1
+        with self.assertRaisesRegex(validation.CollectionError, "Complete stdout"):
+            validation.validate_metadata(changed)
+        # A timeout can preserve complete lines while its longer observed prefix
+        # contains an unterminated line. Do not invent equality or success.
+        failed = json.loads(json.dumps(baseline))
+        row = failed["commands"]["quota"]
+        prefix = row["stdout"].encode() + b"partial"
+        row.update(observed_bytes=len(prefix), observed_sha256=hashlib.sha256(prefix).hexdigest())
+        validation.validate_metadata(failed)
+        self.assertEqual(row["status"], "timeout")
 
     def test_admission_validator_rejects_unbound_commands_digests_and_field_claims(self):
         from scripts.slurm import pace_admission_validation as validation
