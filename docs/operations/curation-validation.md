@@ -546,8 +546,9 @@ admission, which refuses the curation type assertions.
 The [pending build inputs](../../records/curation/development-reference-batch-03/pending-build-inputs.json)
 separate current source hashes from prospective inputs containing the two additions
 in the [inactive registry proposal](../../records/curation/development-reference-batch-03/proposed-registry.json).
-The active registry and reusable-image manifest remain byte-identical to T036.
-Because the admission source changed, that image now describes historical inputs;
+At the T037 preparation freeze, the active registry and reusable-image manifest
+remained byte-identical to T036. Because the admission source changed, that image
+describes historical inputs;
 it cannot verify this checkout. The exact prior admission source is retained in the
 [historical source archive](../../records/curation/development-reference-batch-03/historical-sources.json).
 Historical tests reconstruct the complete original source maps and retain strict
@@ -558,12 +559,11 @@ refuses the changed checkout; its completed receipts remain unchanged.
 python3 -m scripts.curation.prepare_reference_batch03 --plan
 ```
 
-This command verifies and prints inert preparation only. No build or execution
-command exists in the preparation driver. A later, separately registered execution
-task needs independent review of the exact sources, oracles, plan, build inputs,
-image and request schedule, followed by verified isolation before collection or
-execution. T037 grants no domain adoption, human scientific verdict, designated
-defect, model result or freeze. Deferred Mbpp/429 remains outside this work.
+This historical command verifies inert preparation against its original registry.
+After T038 enrollment it refuses the changed checkout, so use the current command
+below to verify the immutable T037 bytes and proposed execution schedule. T037
+grants no domain adoption, human scientific verdict, designated defect, model
+result or freeze. Deferred Mbpp/429 remains outside this work.
 
 Aarnav and T011 retain candidate custody, original ordering, exposure records and
 human-review arrays. Two distinct human specification/reference reviews still
@@ -576,3 +576,116 @@ prose. Austin et al. MBPP and Liu et al. EvalPlus attribution, underlying CC-BY-
 terms and the retained release Apache-2.0 notice remain in the copied records.
 Humans must verify these contributions and substantially revise coursework prose
 before submission.
+
+## Third batch: completed isolated reference validation
+
+T038 enrolls exactly the two prepared references, `Split` and `remove_Occ`, by copying
+T037's complete registry proposal. Every earlier registry entry stays unchanged.
+The [baseline verifier](../../scripts/curation/reference_batch03_baseline.py) anchors
+the preparation plan to SHA-256
+`baaa66863a256c70920a436d2e38a2c6c08a5b95955b62387beed188d00c514f` and checks every
+retained source, suite, reference and preparation artifact against that plan. It
+reads these files as bytes and data; it does not import or execute their Python.
+The [new execution plan](../../records/curation/development-reference-batch-03-validation/execution-plan.json)
+preserves all 24 request indices, including original order and duplicates.
+
+One approved build completed on November 8 at 20:18:03 UTC. The
+[build receipt](../../records/curation/development-reference-batch-03-validation/build-01.json)
+retains all 37 events and fourteen successful command captures. Its exact input
+[build plan](../../records/curation/development-reference-batch-03-validation/build-plan.json)
+has SHA-256 `758ab0c39ef283c9c95f79fd0358b213f35a34b1a2d90972796a04159abeeb1f`.
+The [candidate image manifest](../../records/curation/development-reference-batch-03-validation/image.json)
+is derived directly from the receipt's `image_verified` event. It identifies the
+built arm64 image
+`sha256:4a776e801952e692ac7091f1d2fdf734e8ee5f8d35423216d58356ea2b8f4cc2`;
+it does not establish isolation or reference behavior.
+
+The capacity sample recorded 11,840,941,424.64 spare memory bytes, 13.9921 spare
+CPUs and 26,842,730,496 host free disk bytes. These are observations, not resource
+reservations or a measurement of Docker disk-image free space. All eight shared
+service snapshots are byte-identical before and after the build. No course
+container remained, and the owned build context was removed. Do not rebuild.
+
+After separate
+[execution approval](https://github.com/florinbrunner/python-test-anchoring/pull/122#issuecomment-6726683203),
+the sole attempt completed on November 8 from 20:26:53 to 20:27:01 UTC. The fresh
+isolation probe passed before 24 serial reference requests. All 25 distinct
+containers had verified configurations and boundaries and confirmed cleanup. No
+request was partial, unstarted or unretained; all eight shared services remained
+byte-identical through build and execution. The
+[run summary](../../records/curation/development-reference-batch-03-validation/attempt-01/summary.json)
+and [aggregate result](../../records/curation/development-reference-batch-03-validation/result.json)
+retain the full denominators.
+
+| Reference | Proposed-domain originals | Upstream-only originals | Separate controls | Requests | Passed cases |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mbpp/554 | 106 | 1 | 5 | 12 | 112 |
+| Mbpp/11 | 106 | 0 | 6 | 12 | 112 |
+| Total | 212 | 1 | 11 | 24 | 224 |
+
+All 672 setup/call/teardown reports passed. The exact prepared suites contain 2,447
+assertions. The reusable-image manifest now points to the actual image above,
+backed by the build, isolation and reference receipts. Its
+[previous manifest](../../records/curation/development-reference-batch-03-validation/reusable-image-before.json)
+is retained byte-for-byte for historical checks. No admission or runtime grammar
+changed, and production identity verification remains strict.
+Tests reconstruct the exact older registry and build operator from the new
+[registry archive](../../records/curation/development-reference-batch-03-validation/registry-before.json)
+and [operator archive](../../records/curation/development-reference-batch-03-validation/build-supplement-before.py.txt),
+so prior evidence and its original identity checks remain intact.
+
+```sh
+python3 -m scripts.curation.validate_reference_batch03 --plan
+```
+
+This command only verifies and prints the current plan. It binds the complete
+schedule, source and host hashes, profile, baseline verifier, execution driver and
+fixed build operator. Source and host hash maps are sorted, and verification checks
+the exact serialized plan bytes. The initial
+[disabled plan at `71aaddd`](https://github.com/florinbrunner/python-test-anchoring/blob/71aaddd397436ec6e5a9a6e9fbc0bf07615363d5/records/curation/development-reference-batch-03-validation/execution-plan.json)
+remains unchanged in Git, with SHA-256
+`0e41fd0933dd943eda5e2e859d88470a26bdd8233e663f15ed14849e5aa83d3a`.
+Disabled-phase tests still patch both flags to false and verify refusal before
+process, image or attempt access.
+
+The command below was executed once at commit
+`c64b66ffc46c6c3a27bbe98300d30d6b819f5422`; it is retained for provenance and must not
+be rerun. The reviewed and executed plans are byte-identical, with SHA-256
+`0e22a5f3774f9e73024234df5e8618dd182f87036fb8f06e88084dc4efa241a3`.
+The plan binds the candidate image manifest at SHA-256
+`7c46ed38a7bb96f922d2e856a68e3b9628b07d69952185c8b4e26487adceb156`.
+All 58 attempt files, the reviewed build plan, all three raw build files and the
+executed driver remain unchanged. The plan's pending-action prose is preserved as
+pre-execution intent; the receipts and results above record the completed outcome.
+
+```sh
+"/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python" \
+  -m scripts.curation.validate_reference_batch03 --execute
+```
+
+The operator reserved one exclusive attempt and retained launch intent and raw
+receipts before interpreting each outcome. Its existing reservation prevents an
+automatic repeat. Receipt regressions check exact plan order, input and output
+identities, raw report hashes, serial timestamps, all case totals and cleanup.
+There was no host execution fallback or retry. Finite scanner bindings recompute
+raw output hashes and bind outcome identities to the original prepared indices;
+altered or misplaced material remains rejected.
+
+The 212 proposed-domain originals, one upstream-only three-False original and eleven
+separate controls stay distinct. The empty-list Mbpp/554 control remains a proposed
+domain extension observed only as an engineering control. It supplies no human
+adoption or scientific verdict. T011 custody, its human-review arrays and the two
+human specification/reference reviews before defect preparation remain unchanged.
+
+Independent engineering review accepted the source/oracle proposals, finite
+admission pairs, registry delta, operator, exact build and execution activations,
+and [actual run evidence](https://github.com/florinbrunner/python-test-anchoring/pull/122#issuecomment-6726720264).
+Final integration still requires exact-head review and required CI. These results
+do not approve a domain, designate a defect, complete T011 or authorize model
+work. Deferred Mbpp/429 remains separate. November 19 readiness and November 26
+recovery remain the targets.
+
+Codex authored this operator, inert and synthetic tests, historical test overlays
+and operational prose. These are engineering artifacts, not model or held-out
+results. The source attribution retained by T037 remains unchanged; humans must
+verify contributions and substantially revise coursework prose before submission.

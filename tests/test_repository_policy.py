@@ -43,6 +43,7 @@ class QualityInventoryTests(unittest.TestCase):
             "probe",
             "unlisted-request",
             "negative-request",
+            "unpadded-request",
             "other-attempt",
             "wrong-detector",
             "wrong-fingerprint",
@@ -68,20 +69,21 @@ class QualityInventoryTests(unittest.TestCase):
             (root / "config").mkdir()
             (root / "records/source-hashes.json").write_text("{}")
             (root / "config/models.json").write_text('{"approved_models": {}}')
-            for subset, case in itertools.product((False, True), cases):
+            for batch, case in itertools.product(range(3), cases):
                 data: dict[str, Any] = dict(record)
                 stem = {
-                    "last-request": "request-48",
+                    "last-request": "request-23" if batch == 2 else "request-48",
                     "probe": "probe",
-                    "unlisted-request": "request-49",
-                    "negative-request": "request-12" if subset else "request--1",
-                }.get(case, "request-13" if subset else "request-00")
+                    "unlisted-request": "request-24" if batch == 2 else "request-49",
+                    "negative-request": "request-12" if batch == 1 else "request--1",
+                    "unpadded-request": "request-0",
+                }.get(case, "request-13" if batch == 1 else "request-00")
                 attempt = "attempt-02" if case == "other-attempt" else "attempt-01"
                 directory_name = (
-                    "development-reference-batch-02-validation"
-                    if subset
-                    else "development-reference-validation"
-                )
+                    "development-reference-validation",
+                    "development-reference-batch-02-validation",
+                    "development-reference-batch-03-validation",
+                )[batch]
                 name = f"records/curation/{directory_name}/{attempt}/{stem}.json"
                 finding_digest = digest
                 if case == "changed-output":
@@ -130,7 +132,7 @@ class QualityInventoryTests(unittest.TestCase):
                 }
                 result = json.dumps({"results": {name: [finding]}}).encode()
                 with (
-                    self.subTest(subset=subset, case=case),
+                    self.subTest(batch=batch, case=case),
                     patch("scripts.quality.ROOT", root),
                     patch("scripts.quality.quality_paths", return_value=[name]),
                     patch("scripts.quality.run"),
@@ -881,8 +883,13 @@ class Batch02ScannerTests(unittest.TestCase):
                 with self.subTest(invalid_record=invalid_record):
                     self.assertFalse(verified_batch02_finding(name, finding, root, expected))
 
-    def test_active_subset_registry_exempts_only_exact_verified_fields(self):
-        from scripts.quality import ROOT, batch02_expected_artifacts, verified_batch02_finding
+    def test_historical_subset_registry_exempts_only_exact_verified_fields(self):
+        from scripts.quality import (
+            BATCH03_REGISTRY_BEFORE,
+            ROOT,
+            batch02_expected_artifacts,
+            verified_batch02_finding,
+        )
 
         name = "config/sandbox/implementation-registry.json"
         expected = batch02_expected_artifacts(ROOT)
@@ -895,7 +902,8 @@ class Batch02ScannerTests(unittest.TestCase):
             "line_number": line,
             "hashed_secret": hashlib.sha1(identity.encode()).hexdigest(),
         }
-        self.assertTrue(verified_batch02_finding(name, finding, ROOT, expected))
+        self.assertEqual((ROOT / BATCH03_REGISTRY_BEFORE).read_bytes(), raw)
+        self.assertFalse(verified_batch02_finding(name, finding, ROOT, expected))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             path = root / name
@@ -1137,12 +1145,20 @@ class Batch03ScannerTests(unittest.TestCase):
         from scripts.quality import (
             BATCH03_HISTORICAL_FILES,
             BATCH03_HISTORY,
+            BATCH03_REUSABLE_BEFORE,
             ROOT,
             verified_batch03_history_finding,
         )
 
         locations = json.loads((ROOT / "tests/curation/batch03-scanner-locations.json").read_text())
-        history = [item for item in locations["findings"] if item["family"] == "history"]
+        # T038 preserves the old active-manifest bytes at an exact archive path.
+        history = [
+            dict(item, path=BATCH03_REUSABLE_BEFORE)
+            if item["path"] == "config/sandbox/reusable-image.json"
+            else item
+            for item in locations["findings"]
+            if item["family"] == "history"
+        ]
         self.assertEqual({item["path"] for item in history}, set(BATCH03_HISTORICAL_FILES))
         self.assertEqual(len(history), 7)
         archive = (ROOT / BATCH03_HISTORY).read_bytes()
@@ -1188,3 +1204,344 @@ class Batch03ScannerTests(unittest.TestCase):
                 self.assertFalse(verified_batch03_history_finding(name, entry, root))
                 path.unlink()
                 path.write_bytes(raw)
+
+    def test_batch03_enrolled_and_archived_registry_findings_bind_exact_preparation(self):
+        from scripts.curation import prepare_reference_batch03 as preparation
+        from scripts.quality import ROOT, batch03_expected_artifacts, verified_batch03_finding
+
+        expected = batch03_expected_artifacts(ROOT)
+        locations = json.loads(
+            (ROOT / "tests/curation/batch03-validation-scanner-locations.json").read_text()
+        )
+        registry_locations = [item for item in locations["findings"] if item["family"] == "registry"]
+        self.assertEqual(len(registry_locations), 8)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for source_name in preparation.SOURCE_DIGESTS:
+                name = f"{preparation.RECORDS}/sources/{source_name}"
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(expected[name])
+            findings = []
+            for location in registry_locations:
+                name = location["path"]
+                raw = expected[name]
+                line = location["line_number"]
+                value = json.loads("{" + raw.decode().splitlines()[line - 1].strip().rstrip(",") + "}")[
+                    "implementation_sha256"
+                ]
+                entry = {
+                    "type": location["type"],
+                    "line_number": line,
+                    "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+                }
+                self.assertTrue(verified_batch03_finding(name, entry, ROOT, expected), location)
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+                self.assertTrue(verified_batch03_finding(name, entry, root), location)
+                for change in (
+                    {"type": "Base64 High Entropy String"},
+                    {"line_number": line + 1},
+                    {"line_number": True},
+                    {"hashed_secret": hashlib.sha1(b"unverified").hexdigest()},
+                ):
+                    self.assertFalse(verified_batch03_finding(name, dict(entry, **change), root))
+                moved = "unapproved/" + name
+                moved_path = root / moved
+                moved_path.parent.mkdir(parents=True, exist_ok=True)
+                moved_path.write_bytes(raw)
+                self.assertFalse(verified_batch03_finding(moved, entry, root))
+                for altered in (
+                    raw + b" ",
+                    raw.replace(b"implementation_sha256", b"unapproved"),
+                    raw.replace(b"public_functions", b"unapproved"),
+                ):
+                    path.write_bytes(altered)
+                    self.assertFalse(verified_batch03_finding(name, entry, root))
+                linked = root / "linked-registry"
+                linked.write_bytes(raw)
+                path.unlink()
+                path.symlink_to(linked)
+                self.assertFalse(verified_batch03_finding(name, entry, root))
+                path.unlink()
+                path.write_bytes(raw)
+                findings.append((name, entry))
+            for source_name in preparation.SOURCE_DIGESTS:
+                source = root / f"{preparation.RECORDS}/sources/{source_name}"
+                original = source.read_bytes()
+                source.write_bytes(original + b" ")
+                for name, entry in findings:
+                    self.assertFalse(verified_batch03_finding(name, entry, root))
+                source.write_bytes(original)
+                linked = root / "linked-source"
+                linked.write_bytes(original)
+                source.unlink()
+                source.symlink_to(linked)
+                for name, entry in findings:
+                    self.assertFalse(verified_batch03_finding(name, entry, root))
+                source.unlink()
+                source.write_bytes(original)
+
+    def test_batch03_historical_registry_findings_bind_exact_archive_record_and_field(self):
+        from scripts.quality import (
+            BATCH03_HISTORICAL_FILES,
+            BATCH03_REGISTRY_BEFORE,
+            ROOT,
+            verified_batch03_history_finding,
+        )
+
+        locations = json.loads(
+            (ROOT / "tests/curation/batch03-validation-scanner-locations.json").read_text()
+        )
+        history = [item for item in locations["findings"] if item["family"] == "history"]
+        self.assertEqual(len(history), 7)
+        self.assertEqual({item["path"] for item in history}, set(BATCH03_HISTORICAL_FILES))
+        archive = (ROOT / BATCH03_REGISTRY_BEFORE).read_bytes()
+        module = "config/sandbox/implementation-registry.json"
+        digest = hashlib.sha256(archive).hexdigest()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive_path = root / BATCH03_REGISTRY_BEFORE
+            archive_path.parent.mkdir(parents=True, exist_ok=True)
+            archive_path.write_bytes(archive)
+            for location in history:
+                name = location["path"]
+                raw = (ROOT / name).read_bytes()
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+                entry = {
+                    "type": location["type"],
+                    "line_number": location["line_number"],
+                    "hashed_secret": hashlib.sha1(digest.encode()).hexdigest(),
+                }
+                self.assertTrue(verified_batch03_history_finding(name, entry, root), location)
+                for change in (
+                    {"type": "Base64 High Entropy String"},
+                    {"line_number": entry["line_number"] + 1},
+                    {"line_number": True},
+                    {"hashed_secret": hashlib.sha1(b"unverified").hexdigest()},
+                ):
+                    self.assertFalse(verified_batch03_history_finding(name, dict(entry, **change), root))
+                moved = "unapproved/" + name
+                moved_path = root / moved
+                moved_path.parent.mkdir(parents=True, exist_ok=True)
+                moved_path.write_bytes(raw)
+                self.assertFalse(verified_batch03_history_finding(moved, entry, root))
+                for altered in (
+                    raw + b" ",
+                    raw.replace(module.encode(), b"unapproved"),
+                    raw.replace(b"inputs_sha256", b"unapproved"),
+                ):
+                    path.write_bytes(altered)
+                    self.assertFalse(verified_batch03_history_finding(name, entry, root))
+                path.write_bytes(raw)
+                for altered in (archive + b" ", archive.replace(b"public_functions", b"unapproved")):
+                    archive_path.write_bytes(altered)
+                    self.assertFalse(verified_batch03_history_finding(name, entry, root))
+                archive_path.write_bytes(archive)
+                for target, original in ((path, raw), (archive_path, archive)):
+                    linked = root / "linked-history"
+                    linked.write_bytes(original)
+                    target.unlink()
+                    target.symlink_to(linked)
+                    self.assertFalse(verified_batch03_history_finding(name, entry, root))
+                    target.unlink()
+                    target.write_bytes(original)
+
+    def test_batch03_actual_runtime_findings_bind_raw_output_and_fixed_request_sources(self):
+        from scripts.curation import prepare_reference_batch03 as preparation
+        from scripts.quality import (
+            BATCH03_REQUEST_RECEIPTS,
+            ROOT,
+            batch03_expected_artifacts,
+            verified_batch03_finding,
+            verified_curation_output_finding,
+        )
+
+        expected = batch03_expected_artifacts(ROOT)
+        master = json.loads((ROOT / f"{preparation.RECORDS}/plan.json").read_bytes())
+        locations = json.loads(
+            (ROOT / "tests/curation/batch03-validation-scanner-locations.json").read_text()
+        )
+        runtime = [item for item in locations["findings"] if item["family"] in {"output", "outcome"}]
+        self.assertEqual(len(runtime), 73)
+        self.assertEqual(sum(item["family"] == "output" for item in runtime), 25)
+        self.assertEqual(
+            {item["path"] for item in runtime if item["family"] == "outcome"}, set(BATCH03_REQUEST_RECEIPTS)
+        )
+        for location in runtime:
+            name = location["path"]
+            raw = (ROOT / name).read_bytes()
+            record = json.loads(raw)
+            line = location["line_number"]
+            if location["family"] == "output":
+                check = verified_curation_output_finding
+                value = hashlib.sha256(record["raw_output"].encode("latin-1")).hexdigest()
+                self.assertEqual(record["output_sha256"], value)
+            else:
+                check = verified_batch03_finding
+                row = master["schedule"][BATCH03_REQUEST_RECEIPTS[name]]
+                field = next(
+                    iter(json.loads("{" + raw.decode().splitlines()[line - 1].strip().rstrip(",") + "}"))
+                )
+                path_key = {"suite_sha256": "suite_path", "implementation_sha256": "reference_path"}[field]
+                value = hashlib.sha256(expected[row[path_key]]).hexdigest()
+                self.assertEqual(record["outcome"][field], value)
+                self.assertEqual(row[field], "sha256:" + value)
+            entry = {
+                "type": location["type"],
+                "line_number": line,
+                "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+            }
+            self.assertTrue(check(name, entry, ROOT), location)
+            for change in (
+                {"type": "Base64 High Entropy String"},
+                {"line_number": True},
+                {"line_number": line + 1},
+                {"hashed_secret": hashlib.sha1(b"unverified").hexdigest()},
+            ):
+                self.assertFalse(check(name, dict(entry, **change), ROOT), location)
+            self.assertFalse(check("unapproved/" + name, entry, ROOT), location)
+
+    def test_batch03_request_outcome_findings_reject_changed_or_misplaced_evidence(self):
+        from scripts.curation import prepare_reference_batch03 as preparation
+        from scripts.quality import ROOT, batch03_expected_artifacts, verified_batch03_finding
+
+        expected = batch03_expected_artifacts(ROOT)
+        master_name = f"{preparation.RECORDS}/plan.json"
+        master_raw = (ROOT / master_name).read_bytes()
+        row = json.loads(master_raw)["schedule"][0]
+        name = "records/curation/development-reference-batch-03-validation/attempt-01/request-00.json"
+        original = json.loads((ROOT / name).read_bytes())
+        cases = (
+            "valid",
+            "changed-suite",
+            "changed-reference",
+            "changed-hash",
+            "wrong-line",
+            "bool-line",
+            "wrong-fingerprint",
+            "wrong-detector",
+            "misplaced-field",
+            "duplicate-outcome",
+            "duplicate-field",
+            "compact-json",
+            "unknown-path",
+            "later-request",
+            "negative-request",
+            "other-request",
+            "unpadded-request",
+            "other-attempt",
+            "probe",
+            "receipt-symlink",
+            "suite-symlink",
+            "reference-symlink",
+            "master-symlink",
+            "changed-master",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for artifact, raw in expected.items():
+                path = root / artifact
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            master_path = root / master_name
+            for field, case in itertools.product(("suite_sha256", "implementation_sha256"), cases):
+                record = deepcopy(original)
+                value = record["outcome"][field]
+                target = name
+                for artifact, raw in (
+                    (master_name, master_raw),
+                    (row["suite_path"], expected[row["suite_path"]]),
+                    (row["reference_path"], expected[row["reference_path"]]),
+                ):
+                    path = root / artifact
+                    if path.exists() or path.is_symlink():
+                        path.unlink()
+                    path.write_bytes(raw)
+                if case in {"changed-suite", "changed-reference"}:
+                    path_key = "suite_path" if case == "changed-suite" else "reference_path"
+                    (root / row[path_key]).write_bytes(expected[row[path_key]] + b" ")
+                elif case == "changed-hash":
+                    value = hashlib.sha256(b"unverified secret").hexdigest()
+                    record["outcome"][field] = value
+                elif case == "misplaced-field":
+                    record["other"] = {field: record["outcome"].pop(field)}
+                elif case == "unknown-path":
+                    target = "unapproved.json"
+                elif case in {
+                    "later-request",
+                    "negative-request",
+                    "other-request",
+                    "unpadded-request",
+                    "probe",
+                }:
+                    target = name.replace(
+                        "request-00",
+                        {
+                            "later-request": "request-24",
+                            "negative-request": "request--1",
+                            "other-request": "request-01",
+                            "unpadded-request": "request-0",
+                            "probe": "probe",
+                        }[case],
+                    )
+                elif case == "other-attempt":
+                    target = name.replace("attempt-01", "attempt-02")
+                elif case == "changed-master":
+                    master_path.write_bytes(master_raw + b" ")
+                elif case in {"suite-symlink", "reference-symlink", "master-symlink"}:
+                    path = (
+                        root
+                        / {
+                            "suite-symlink": row["suite_path"],
+                            "reference-symlink": row["reference_path"],
+                            "master-symlink": master_name,
+                        }[case]
+                    )
+                    linked = root / "linked-material"
+                    linked.write_bytes(path.read_bytes())
+                    path.unlink()
+                    path.symlink_to(linked)
+                text = json.dumps(record, indent=None if case == "compact-json" else 2) + "\n"
+                if case == "duplicate-outcome":
+                    text = text.replace('  "outcome": {', '  "outcome": {},\n  "outcome": {')
+                elif case == "duplicate-field":
+                    fragment = f'    "{field}": "{value}",'
+                    text = text.replace(fragment, fragment + "\n" + fragment)
+                path = root / target
+                path.parent.mkdir(parents=True, exist_ok=True)
+                if path.exists() or path.is_symlink():
+                    path.unlink()
+                if case == "receipt-symlink":
+                    linked = root / "linked-receipt"
+                    linked.write_text(text)
+                    path.symlink_to(linked)
+                else:
+                    path.write_text(text)
+                line = next(
+                    (
+                        index
+                        for index, item in enumerate(text.splitlines(), 1)
+                        if item.startswith(f'    "{field}":')
+                    ),
+                    1,
+                )
+                entry = {
+                    "type": "Other" if case == "wrong-detector" else "Hex High Entropy String",
+                    "line_number": True if case == "bool-line" else line + (case == "wrong-line"),
+                    "hashed_secret": hashlib.sha1(
+                        (value + ("extra" if case == "wrong-fingerprint" else "")).encode()
+                    ).hexdigest(),
+                }
+                with self.subTest(field=field, case=case):
+                    self.assertEqual(verified_batch03_finding(target, entry, root, expected), case == "valid")
+            master_path.write_bytes(master_raw)
+            (root / name).write_text(json.dumps(original, indent=2) + "\n")
+            self.assertTrue(verified_batch03_finding(name, entry, root, expected))
+            invalid_records: list[Any] = [[], None, 3, "unrelated"]
+            for invalid in invalid_records:
+                (root / name).write_text(json.dumps(invalid, indent=2) + "\n")
+                self.assertFalse(verified_batch03_finding(name, entry, root, expected))
