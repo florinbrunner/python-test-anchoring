@@ -166,6 +166,50 @@ def verified_review_finding(name: str, entry: dict[str, Any], root: Path = ROOT)
     )
 
 
+CURATION_OUTPUT_RECEIPTS = frozenset(
+    f"records/curation/development-reference-validation/attempt-01/{stem}.json"
+    for stem in ("probe", *(f"request-{index:02}" for index in range(49)))
+)
+
+
+def verified_curation_output_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Recompute the retained output checksum at its exact field, without trusting it."""
+    if name not in CURATION_OUTPUT_RECEIPTS or entry.get("type") != "Hex High Entropy String":
+        return False
+    path = root / name
+    if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+        return False
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(1_000_001)
+        if len(raw) > 1_000_000:
+            return False
+        text = raw.decode("utf-8")
+        record = json.loads(text, object_pairs_hook=unique_json_object)
+        if (
+            type(record) is not dict
+            or type(record.get("raw_output")) is not str
+            or record.get("raw_output_encoding") != "latin-1"
+        ):
+            return False
+        digest = hashlib.sha256(record["raw_output"].encode("latin-1")).hexdigest()
+        if record.get("output_sha256") != digest:
+            return False
+        canonical = json.dumps(record, indent=2, allow_nan=False)
+        if text not in {canonical, canonical + "\n"} or text.count(digest) != 1:
+            return False
+    except (OSError, UnicodeError, ValueError, TypeError, RecursionError):
+        return False
+    lines = canonical.splitlines()
+    line_number = entry.get("line_number")
+    return (
+        entry.get("hashed_secret") == hashlib.sha1(digest.encode()).hexdigest()
+        and type(line_number) is int
+        and 1 <= line_number <= len(lines)
+        and re.fullmatch(rf'  "output_sha256": "{digest}",?', lines[line_number - 1]) is not None
+    )
+
+
 def quality_paths(root: Path = ROOT) -> list[str]:
     """Include unstaged additions without scanning ignored caches or outside links."""
     root = root.resolve()
@@ -362,6 +406,7 @@ def main() -> None:
             )
             and not verified_dataset_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)
+            and not verified_curation_output_finding(name, entry, ROOT)
         ]
         for name, entries in findings.items()
     }

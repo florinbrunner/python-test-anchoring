@@ -243,93 +243,95 @@ curation validation, not a model result, held-out finding, or additional human r
 
 ## Four development reference packets
 
-T032 prepares Mbpp/555, Mbpp/77, Mbpp/100 and Mbpp/567 from the inactive
-reference-stage packets at PR #98 commit
-`da6188a610b828f838720f867c83dc12f20ad540`. The exact packet and upstream bytes
-are retained under [separate source evidence](../../records/curation/development-reference-validation/sources).
-Aarnav retains T011 and the original candidate, exposure and approval records.
+T032 validated the four inactive reference-stage packets for Mbpp/555, Mbpp/77,
+Mbpp/100 and Mbpp/567 from PR #98 commit
+`da6188a610b828f838720f867c83dc12f20ad540`. The unchanged packet and upstream bytes
+remain under [source evidence](../../records/curation/development-reference-validation/sources).
+Aarnav retains T011 and its original candidate, exposure and approval records.
 
-The [preparation plan](../../records/curation/development-reference-validation/plan.json)
-pins 49 serial requests: 45 requests retain all 438 original cases in original
-base/plus order, including duplicates; four requests contain 27 separate controls.
-Of the original cases, 434 satisfy the proposed curated domains and four are
-retained upstream-only Boolean inputs. These denominators remain distinct.
+The [completed attempt](../../records/curation/development-reference-validation/attempt-01/summary.json)
+retains all 438 original cases in base/plus order, including duplicates, and 27
+separate controls. All 465 collected test cases passed their authored assertions;
+this count is not a count of individual assertions. The original denominator
+contains 434 proposed-domain cases and four upstream-only Boolean cases, reported
+separately below.
+
+| Reference | Proposed-domain originals | Upstream-only Booleans | Separate controls | Passed test cases |
+| --- | ---: | ---: | ---: | ---: |
+| Mbpp/555 | 104 | 2 | 5 | 111 |
+| Mbpp/77 | 117 | 2 | 5 | 124 |
+| Mbpp/100 | 105 | 0 | 10 | 115 |
+| Mbpp/567 | 108 | 0 | 7 | 115 |
+| Total | 434 | 4 | 27 | 465 |
 
 The authored oracle sums individual cubes minus integers for Mbpp/555, with
 original input at most 108. Divisibility uses a quotient/multiple calculation
-without a search. The original palindrome cases use ascending search with a fixed
+without a search. Original palindrome cases use ascending search with a fixed
 ceiling of 99,999, above the largest original input of 45,689. Separate literal
 controls cover large digit counts and carry boundaries. The collection oracle
-uses sorted-copy equality, and its suite checks length, equality and each original
-element's identity after a single call. Boolean return checks use identity.
-All of these are prepared expectations, not observed reference results.
+uses sorted-copy equality; its suite checks length, equality and each original
+element's identity after a single call. Boolean results use identity assertions.
 
-The integer suites preserve `assert type(actual) is int`. T033 admits only their
-24 exact suite/reference pairs through `restricted-curation-int-v1`; the 25 Boolean
-requests keep the ordinary grammar. All 49 source/suite pairs are byte-identical
-to preparation commit `ae125f442c780bf46dbb0e5f789cab655dfdbfa5`. Static admission
-is not execution evidence. The active registry contains exactly the four additions
-from the [proposal](../../records/curation/development-reference-validation/proposed-registry.json);
-the [prior registry](../../records/curation/development-reference-validation/registry-before.json)
-retains its exact earlier bytes. No source wrapper or modified reference is substituted.
+Integer suites preserve `assert type(actual) is int`. T033 admits only their
+24 exact suite/reference pairs through `restricted-curation-int-v1`; the other
+25 requests retain the ordinary grammar. All 49 suite/reference pairs remain
+byte-identical to preparation commit `ae125f442c780bf46dbb0e5f789cab655dfdbfa5`.
+No wrapper, source repair, suite repair or extra invocation was used. The active
+registry adds exactly four pinned references to the retained
+[prior registry](../../records/curation/development-reference-validation/registry-before.json).
 
-The [execution plan](../../records/curation/development-reference-validation/execution-plan.json)
-pins the driver and build operator, transitive image inputs, host controls, profile,
-base image, commands and 49-request schedule. The single authorized build completed
-on November 8, 2026 UTC. Its [raw receipt](../../records/curation/development-reference-validation/build-01.json)
-and [image manifest](../../records/curation/development-reference-validation/image.json)
-record image `sha256:82728f51231a8635a7be5b3bfdcbe88c33e96a419a770fd6d87856cb1e373373`,
-arm64, 165,683,625 bytes. The eight shared services were unchanged, no course
-containers remained, and the owned build context was removed. This establishes the
-built image identity, not a verified runtime or a reference result. The global
-reusable image manifest has not been advanced.
+The single authorized build completed on November 8, 2026 UTC. Its
+[raw receipt](../../records/curation/development-reference-validation/build-01.json)
+and [immutable image manifest](../../records/curation/development-reference-validation/image.json)
+identify image `sha256:82728f51231a8635a7be5b3bfdcbe88c33e96a419a770fd6d87856cb1e373373`,
+arm64, 165,683,625 bytes. The build reused cached dependencies, preserved the eight
+shared services, left no course containers and removed its owned build context.
+The fixed build target remains `development-references`; the default Mbpp/4
+supplement target is unchanged. The prior operator remains available as
+[inert history](../../records/curation/development-reference-validation/build-supplement-before.py.txt).
 
-The execution activation flag is enabled in this candidate revision for independent
-review. The exact command still requires explicit lead authorization before the
-single attempt. No runtime probe, collection or reference execution has occurred.
-The earlier preparation plan retains its non-executable preparation status.
+After separate image and execution-plan review, one invocation at commit
+`703f1fdbb887d8ee4ea79ee13c4021e3f235a7fd` ran the isolation probe before all
+collection and reference execution. The 49 requests ran serially with at most
+10 cases each. The probe and requests have 50 distinct container identities;
+every receipt confirms the verified boundary and cleanup. All 49 intents and
+49 raw request receipts are retained. No request is unstarted or unretained, and
+no automatic retry occurred. The eight shared services and preparation evidence
+remained unchanged. The [reusable image manifest](../../config/sandbox/reusable-image.json)
+now points to this exact image, source/profile mapping and retained runtime evidence;
+its promotion grants no research-run authority.
 
-```sh
-python3 -m scripts.curation.prepare_development_references --plan
-python3 -m scripts.curation.validate_development_references --plan
-```
-
-The completed build used the plan's fixed operator command and reviewed hashes.
-Its `--target development-references` selects only this record directory. The default Mbpp/4 supplement target is unchanged.
-`$PLAN_SHA256` denotes the SHA256 of the exact execution-plan bytes; the operator hash
-is literal in that command. Both must match before the existing operator acquires its
-shared sandbox lock or runs the reviewed Buildx command. It retains capacity checks,
-private credential-free configuration, raw build output and service-preservation
-checks. The prior operator bytes are retained as [inert history](../../records/curation/development-reference-validation/build-supplement-before.py.txt).
-
-The build does not authorize execution or write an image manifest automatically.
-The actual image and build evidence have been independently reviewed; `image.json`
-is now retained, with its exact byte hash bound into the execution plan. The next
-step is independent review and explicit lead authorization of this fixed command:
+The completed invocation was:
 
 ```sh
 "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python" \
   -m scripts.curation.validate_development_references --execute
 ```
 
-That command uses the existing verified runtime, one isolation probe and 49 serial
-requests of at most 10 cases. It exclusively creates `attempt-01`, reserves each
-request in an exclusive intent file before calling the launcher, writes each raw
-receipt before interpreting it or starting the next request, and stops on any
-unexpected outcome, identity, boundary or cleanup evidence. The summary retains
-438 original inputs (434 proposed-domain and four upstream-only), 27 separate
-controls, and distinct started, retained, unstarted and unretained request counts.
-An intent without a receipt leaves execution and cleanup unresolved even if a hard
-interruption prevents the final summary. It does not prove the container started.
-Before/after shared-service snapshots and preparation identity checks must agree.
-An existing or partial attempt is never overwritten or retried automatically.
+Do not rerun it. The existing `attempt-01` is exclusive and immutable evidence.
+The driver reserves each intent before calling the launcher and writes each raw
+receipt before interpreting it or beginning the next request. An intent without a
+receipt would leave execution and cleanup unresolved even if a hard interruption
+prevented the summary. An existing or partial attempt must not be overwritten.
 
-No stored research source was imported, collected or executed during the build or
-preparation. Synthetic driver tests establish retention and refusal behavior only. Future ordinary assertion reports will lack generic same-call actual-value
-diagnostics; the Mbpp/4 diagnostic extension and historical evidence are unchanged.
-Two distinct humans must still review each specification/reference with actual
-evidence before any defect is introduced. This is engineering preparation, not
-human approval, model output, held-out evidence or authorization of a research run.
-Preserve Austin et al. MBPP and Liu et al. EvalPlus attribution, underlying CC-BY-4.0
-terms and the retained release Apache-2.0 notice. Codex prepared the new oracles,
-fixtures, driver and operational prose.
+The [reviewed execution plan](../../records/curation/development-reference-validation/execution-plan.json)
+has SHA256 `546fd91a6d410ff0f8924f8d30de2027bdd8241ac3cab4371846068375f4ba69`.
+The [retained attempt plan](../../records/curation/development-reference-validation/attempt-01/plan.json)
+has SHA256 `e420edb245722f08195533893252f111db6098a8d0bfafd6b84131b37a59d0d7`.
+They parse to identical JSON values; only the order of keys in `host_inputs_sha256`
+differs. Their raw bytes and hashes are therefore distinct, and both are preserved.
+The attempt contains 107 files. Its summary SHA256 is
+`36719acfa52e182d0b4211d81b132ed150bdbd340dfd39a0c68f3197994b8a58`.
+
+The receipts establish these fixed reference/assertion outcomes under the retained
+runtime. They do not establish correctness over every input in the proposed domains.
+Generic same-call actual-value diagnostics are absent; the existing Mbpp/4 diagnostics
+and historical evidence are unchanged. Synthetic driver tests establish retention
+and refusal behavior only. No stored research Python ran on the host.
+
+This is curation engineering evidence, not human scientific validation, a model
+pilot, held-out evidence or a research freeze. The packets remain inactive. Two
+distinct humans must still review each specification/reference with the evidence
+before any defect preparation. Preserve Austin et al. MBPP and Liu et al. EvalPlus
+attribution, underlying CC-BY-4.0 terms and the retained release Apache-2.0 notice.
+Codex prepared the oracles, assertions, driver, tests and operational prose.

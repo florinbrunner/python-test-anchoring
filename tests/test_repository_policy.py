@@ -25,6 +25,113 @@ from scripts.repository_policy import check_branch, owner_for
 
 
 class QualityInventoryTests(unittest.TestCase):
+    def test_curation_output_checksums_require_exact_receipt_field_and_recomputed_bytes(self):
+        output = "inert output with Latin-1 bytes: \u00e9\u00ff\n"
+        digest = hashlib.sha256(output.encode("latin-1")).hexdigest()
+        record = {
+            "raw_output": output,
+            "raw_output_encoding": "latin-1",
+            "output_sha256": digest,
+        }
+        cases = (
+            "first-request",
+            "last-request",
+            "probe",
+            "unlisted-request",
+            "other-attempt",
+            "wrong-detector",
+            "wrong-fingerprint",
+            "wrong-line",
+            "bool-line",
+            "changed-output",
+            "declared-hash",
+            "wrong-encoding",
+            "non-latin-output",
+            "non-string-output",
+            "extra-occurrence",
+            "misplaced-field",
+            "duplicate-output-key",
+            "duplicate-hash-key",
+            "duplicate-nested-key",
+            "compact-json",
+            "nonfinite-value",
+            "symlink",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "records").mkdir()
+            (root / "config").mkdir()
+            (root / "records/source-hashes.json").write_text("{}")
+            (root / "config/models.json").write_text('{"approved_models": {}}')
+            for case in cases:
+                data: dict[str, Any] = dict(record)
+                stem = {"last-request": "request-48", "probe": "probe", "unlisted-request": "request-49"}.get(
+                    case, "request-00"
+                )
+                attempt = "attempt-02" if case == "other-attempt" else "attempt-01"
+                name = f"records/curation/development-reference-validation/{attempt}/{stem}.json"
+                finding_digest = digest
+                if case == "changed-output":
+                    data["raw_output"] += "changed"
+                elif case == "declared-hash":
+                    finding_digest = hashlib.sha256(b"unverified declared hash").hexdigest()
+                    data["output_sha256"] = finding_digest
+                elif case == "wrong-encoding":
+                    data["raw_output_encoding"] = "utf-8"
+                elif case == "non-latin-output":
+                    data["raw_output"] += "\u20ac"
+                elif case == "non-string-output":
+                    data["raw_output"] = [output]
+                elif case == "extra-occurrence":
+                    data["other"] = digest
+                elif case == "misplaced-field":
+                    data["nested"] = {"output_sha256": data.pop("output_sha256")}
+                elif case == "duplicate-nested-key":
+                    data["nested"] = {"other": 1}
+                elif case == "nonfinite-value":
+                    data["other"] = float("nan")
+                text = json.dumps(data, indent=None if case == "compact-json" else 2) + "\n"
+                if case == "duplicate-output-key":
+                    text = text.replace("{\n", '{\n  "raw_output": "earlier hidden bytes",\n', 1)
+                elif case == "duplicate-hash-key":
+                    text = text.replace("{\n", '{\n  "output_sha256": "earlier hidden hash",\n', 1)
+                elif case == "duplicate-nested-key":
+                    text = text.replace('    "other": 1', '    "other": 0,\n    "other": 1')
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                if path.exists() or path.is_symlink():
+                    path.unlink()
+                if case == "symlink":
+                    target = root / "linked-receipt.json"
+                    target.write_text(text)
+                    path.symlink_to(target)
+                else:
+                    path.write_text(text)
+                line = next(i for i, value in enumerate(text.splitlines(), 1) if '"output_sha256"' in value)
+                if case == "wrong-fingerprint":
+                    finding_digest = hashlib.sha256(b"unrelated secret").hexdigest()
+                finding = {
+                    "type": "Other Secret Type" if case == "wrong-detector" else "Hex High Entropy String",
+                    "hashed_secret": hashlib.sha1(finding_digest.encode()).hexdigest(),
+                    "line_number": True if case == "bool-line" else line + (case == "wrong-line"),
+                }
+                result = json.dumps({"results": {name: [finding]}}).encode()
+                with (
+                    self.subTest(case=case),
+                    patch("scripts.quality.ROOT", root),
+                    patch("scripts.quality.quality_paths", return_value=[name]),
+                    patch("scripts.quality.run"),
+                    patch("scripts.quality.subprocess.check_output", return_value=result),
+                    patch("sys.argv", ["quality.py", "check"]),
+                    patch("sys.stderr", new_callable=io.StringIO),
+                ):
+                    if case in {"first-request", "last-request", "probe"}:
+                        quality_main()
+                    else:
+                        with self.assertRaises(SystemExit) as failure:
+                            quality_main()
+                        self.assertEqual(failure.exception.code, 1)
+
     def test_curation_archive_scanner_values_are_recomputed_from_finite_paths(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
