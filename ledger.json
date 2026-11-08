@@ -39500,6 +39500,50 @@
         },
         "task": "T035"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794123710,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+          "base": "main",
+          "epoch": 1,
+          "head": "44f39489bfb05160a444f669bb41972f278576f4",
+          "merge_commit": "edf8404ecac65449ccc60b26a8335fa57a79084b",
+          "merged": false,
+          "pr": 113,
+          "same_repository": true,
+          "state": "open",
+          "task": "T035"
+        },
+        "head": "44f39489bfb05160a444f669bb41972f278576f4",
+        "note": "Accepted exact head after independent oracle and admission reviews plus lead scanner/scope review. All 432 originals and 27 controls, 49 immutable requests, exact types/mappings and finite byte pairs checked inertly. Historical registry/image/receipts and 24 pairs unchanged; current images correctly refuse changed sources. Cross-process manifest determinism fixed and verified. Independent 31 targeted tests, 23 adversarial syntax cases, synthetic reports and two lead scanner tests passed; full 329 tests/checks and three audits passed. No source execution or build. Mbpp/429 human oracle review, two-human scientific validation and separately registered future execution remain pending.",
+        "op": "c1ee2bb3-6382-41eb-a945-30d9195aa9ca",
+        "pr": 113,
+        "session": "ee0a4ad4-d201-42e5-ad12-eca3df5a2fce",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "c1ee2bb3-6382-41eb-a945-30d9195aa9ca",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794123710,
+          "fix_rounds": 0,
+          "head": "44f39489bfb05160a444f669bb41972f278576f4",
+          "note": "Accepted exact head after independent oracle and admission reviews plus lead scanner/scope review. All 432 originals and 27 controls, 49 immutable requests, exact types/mappings and finite byte pairs checked inertly. Historical registry/image/receipts and 24 pairs unchanged; current images correctly refuse changed sources. Cross-process manifest determinism fixed and verified. Independent 31 targeted tests, 23 adversarial syntax cases, synthetic reports and two lead scanner tests passed; full 329 tests/checks and three audits passed. No source execution or build. Mbpp/429 human oracle review, two-human scientific validation and separately registered future execution remain pending.",
+          "pr": 113,
+          "recoveries": 0,
+          "session": "ee0a4ad4-d201-42e5-ad12-eca3df5a2fce",
+          "task": "T035",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -51151,6 +51195,26 @@
         "task": "_intake"
       }
     },
+    "c1ee2bb3-6382-41eb-a945-30d9195aa9ca": {
+      "fingerprint": "8feb59812d1dadb124e017a51e7a0b74ca009248b9404a7eb6bd7980380ecc86",
+      "result": {
+        "action": "review",
+        "op": "c1ee2bb3-6382-41eb-a945-30d9195aa9ca",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794123710,
+          "fix_rounds": 0,
+          "head": "44f39489bfb05160a444f669bb41972f278576f4",
+          "note": "Accepted exact head after independent oracle and admission reviews plus lead scanner/scope review. All 432 originals and 27 controls, 49 immutable requests, exact types/mappings and finite byte pairs checked inertly. Historical registry/image/receipts and 24 pairs unchanged; current images correctly refuse changed sources. Cross-process manifest determinism fixed and verified. Independent 31 targeted tests, 23 adversarial syntax cases, synthetic reports and two lead scanner tests passed; full 329 tests/checks and three audits passed. No source execution or build. Mbpp/429 human oracle review, two-human scientific validation and separately registered future execution remain pending.",
+          "pr": 113,
+          "recoveries": 0,
+          "session": "ee0a4ad4-d201-42e5-ad12-eca3df5a2fce",
+          "task": "T035",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "c20bcd97-177b-4c2e-91fa-adc21ac32368": {
       "fingerprint": "c156a49f8f39d7b88e409ae570730625177128379055c6169d24cb970799ba38",
       "result": {
@@ -54171,6 +54235,18 @@
       "recoveries": 0,
       "session": "78afc068-fcd3-4803-be19-fc5623d98249",
       "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "113": {
+      "actor": "florinbrunner",
+      "at": 1794123710,
+      "fix_rounds": 0,
+      "head": "44f39489bfb05160a444f669bb41972f278576f4",
+      "note": "Accepted exact head after independent oracle and admission reviews plus lead scanner/scope review. All 432 originals and 27 controls, 49 immutable requests, exact types/mappings and finite byte pairs checked inertly. Historical registry/image/receipts and 24 pairs unchanged; current images correctly refuse changed sources. Cross-process manifest determinism fixed and verified. Independent 31 targeted tests, 23 adversarial syntax cases, synthetic reports and two lead scanner tests passed; full 329 tests/checks and three audits passed. No source execution or build. Mbpp/429 human oracle review, two-human scientific validation and separately registered future execution remain pending.",
+      "pr": 113,
+      "recoveries": 0,
+      "session": "ee0a4ad4-d201-42e5-ad12-eca3df5a2fce",
+      "task": "T035",
       "verdict": "accept"
     },
     "32": {
