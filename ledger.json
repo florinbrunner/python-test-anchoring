@@ -41611,6 +41611,50 @@
         "op": "719af56b-0e82-4a2a-985b-856a55bb90e7",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "AarnavSawant",
+      "at": 1794137501,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "ac5611f4-c3b2-4c20-98b7-2a2335e88356",
+          "base": "main",
+          "epoch": 1,
+          "head": "91c283be7ef6f1fadecd63954add78234d9d5182",
+          "merge_commit": "aa702eaf18658550f53962b64b93972b78da2175",
+          "merged": false,
+          "pr": 98,
+          "same_repository": true,
+          "state": "open",
+          "task": "T011"
+        },
+        "op": "c2c4e376-28b6-4a78-b2db-6a9d4a3cf6a1",
+        "pr": 98,
+        "session": "ac5611f4-c3b2-4c20-98b7-2a2335e88356",
+        "task": "T011"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794093629,
+          "progress": "claimed",
+          "session": "ac5611f4-c3b2-4c20-98b7-2a2335e88356",
+          "started_at": 1794090029
+        },
+        "op": "c2c4e376-28b6-4a78-b2db-6a9d4a3cf6a1",
+        "state": "review",
+        "submission": {
+          "head": "91c283be7ef6f1fadecd63954add78234d9d5182",
+          "pr": 98,
+          "submitted_at": 1794137501
+        },
+        "task": "T011"
+      }
     }
   ],
   "intake": {
@@ -53781,6 +53825,28 @@
         "task": "T005"
       }
     },
+    "c2c4e376-28b6-4a78-b2db-6a9d4a3cf6a1": {
+      "fingerprint": "f45a7ce3e789a307fac16128241ffa7ecce82d5fc92dcc6fe89bd96ad6c9020d",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1794093629,
+          "progress": "claimed",
+          "session": "ac5611f4-c3b2-4c20-98b7-2a2335e88356",
+          "started_at": 1794090029
+        },
+        "op": "c2c4e376-28b6-4a78-b2db-6a9d4a3cf6a1",
+        "state": "review",
+        "submission": {
+          "head": "91c283be7ef6f1fadecd63954add78234d9d5182",
+          "pr": 98,
+          "submitted_at": 1794137501
+        },
+        "task": "T011"
+      }
+    },
     "c38a43b0-e3d2-47d1-b31f-3e11bd0eeed5": {
       "fingerprint": "4ad574c9098f8433630ef158daa409b44de423e73ba99386a26024f37327d2b2",
       "result": {
@@ -57925,9 +57991,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "e12cbe56f40485f58723c7a3b318e5971c4bba31",
+        "head": "91c283be7ef6f1fadecd63954add78234d9d5182",
         "pr": 98,
-        "submitted_at": 1794128123
+        "submitted_at": 1794137501
       },
       "title": "Curate and approve 20 development tasks"
     },
