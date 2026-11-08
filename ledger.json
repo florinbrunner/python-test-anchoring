@@ -39588,6 +39588,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794124502,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+          "base": "main",
+          "epoch": 1,
+          "head": "c8f23692d430b5ccaa91d8ceb4e9607d94bd2f14",
+          "merge_commit": "e98b99fbf04144438420fba5119ffa9f8cc9e8b4",
+          "merged": true,
+          "pr": 113,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T035"
+        },
+        "op": "b1479478-dac3-4e01-ba03-a8bf9aa56abd",
+        "pr": 113,
+        "task": "T035"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794127069,
+          "progress": "Prepared all 432 originals plus 27 separate controls in 49 inert requests; independent oracle/admission review passed, finite type route and scanner regressions implemented, audit passed, full checks running",
+          "session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+          "started_at": 1794122664
+        },
+        "op": "b1479478-dac3-4e01-ba03-a8bf9aa56abd",
+        "state": "done",
+        "submission": {
+          "head": "c8f23692d430b5ccaa91d8ceb4e9607d94bd2f14",
+          "pr": 113,
+          "submitted_at": 1794123648
+        },
+        "task": "T035"
+      }
     }
   ],
   "intake": {
@@ -50410,6 +50452,28 @@
         "task": "_review"
       }
     },
+    "b1479478-dac3-4e01-ba03-a8bf9aa56abd": {
+      "fingerprint": "e00b565f9f8129810ef65c955e23ba8b0fa95c51daf2107165463594ce66ed55",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794127069,
+          "progress": "Prepared all 432 originals plus 27 separate controls in 49 inert requests; independent oracle/admission review passed, finite type route and scanner regressions implemented, audit passed, full checks running",
+          "session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+          "started_at": 1794122664
+        },
+        "op": "b1479478-dac3-4e01-ba03-a8bf9aa56abd",
+        "state": "done",
+        "submission": {
+          "head": "c8f23692d430b5ccaa91d8ceb4e9607d94bd2f14",
+          "pr": 113,
+          "submitted_at": 1794123648
+        },
+        "task": "T035"
+      }
+    },
     "b195dae7-e159-4748-9189-0e057bc3d329": {
       "fingerprint": "826706b33bb5bacdb78a805703a930271da6b456b7f9ddf4bfedb6b8a7e40565",
       "result": {
@@ -56333,13 +56397,14 @@
         "session": "c61111aa-2285-413b-843a-1c5ba4513eec",
         "started_at": 1794122664
       },
+      "merge_commit": "e98b99fbf04144438420fba5119ffa9f8cc9e8b4",
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "c8f23692d430b5ccaa91d8ceb4e9607d94bd2f14",
         "pr": 113,
