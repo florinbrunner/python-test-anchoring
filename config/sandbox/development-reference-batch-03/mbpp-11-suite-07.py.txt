@@ -1,0 +1,71 @@
+from implementation import remove_Occ
+
+def test_plus_067():
+    argument_0 = 'waaaorlxxwaaaorlda'
+    argument_1 = 'a'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'waaorlxxwaaaorld'
+
+def test_plus_068():
+    argument_0 = 'aahwllao'
+    argument_1 = 'x'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'aahwllao'
+
+def test_plus_069():
+    argument_0 = 'hello worldx'
+    argument_1 = 'a'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'hello worldx'
+
+def test_plus_070():
+    argument_0 = 'lo'
+    argument_1 = 'a'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'lo'
+
+def test_plus_071():
+    argument_0 = 'hellloa'
+    argument_1 = 'x'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'hellloa'
+
+def test_plus_072():
+    argument_0 = 'helwdalloa'
+    argument_1 = 'x'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'helwdalloa'
+
+def test_plus_073():
+    argument_0 = 'worldxxhellox'
+    argument_1 = 'x'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'worldxhello'
+
+def test_plus_074():
+    argument_0 = 'hello'
+    argument_1 = 'x'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'hello'
+
+def test_plus_075():
+    argument_0 = 'l'
+    argument_1 = 'x'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'l'
+
+def test_plus_076():
+    argument_0 = 'waaaorlldalo'
+    argument_1 = 'x'
+    actual = remove_Occ(argument_0, argument_1)
+    assert type(actual) is str
+    assert actual == 'waaaorlldalo'

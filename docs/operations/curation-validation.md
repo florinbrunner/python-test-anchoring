@@ -503,3 +503,76 @@ Codex authored the subset operator, regression checks and operational prose. The
 original MBPP/EvalPlus attribution and source licenses remain unchanged. Humans must
 verify these contributions and substantially revise any coursework prose before
 submission.
+
+## Third batch: inert preparation for Mbpp/554 and Mbpp/11
+
+T037 retains the four exact proposal/upstream files from T011 PR #98 at
+`91c283be7ef6f1fadecd63954add78234d9d5182` in the
+[batch03 source archive](../../records/curation/development-reference-batch-03/sources).
+The [preparation plan](../../records/curation/development-reference-batch-03/plan.json)
+contains 213 originals in their existing base-then-plus order, including duplicates,
+and the eleven controls already present in those packets. Original and control
+batches stay separate, giving 24 fixed requests of at most ten cases each.
+
+| Reference | Proposed-domain originals | Upstream-only originals | Separate controls | Requests |
+| --- | ---: | ---: | ---: | ---: |
+| Mbpp/554 | 106 | 1 | 5 | 12 |
+| Mbpp/11 | 106 | 0 | 6 | 12 |
+| Total | 212 | 1 | 11 | 24 |
+
+The Mbpp/554 upstream-only case remains at combined index 32 / plus index 29 with
+three exact `False` values. Its proposed result is an empty list; it does not enter
+the exact-integer domain denominator. The low-bit oracle filters each position in
+order, retaining negative odd integers and duplicates. Each prepared test requires
+an exact list result and exact integer elements, a new output list, and preservation
+of the input's length, values and element identities. The existing empty-list control
+remains an explicitly proposed extension of the upstream nonempty contract. Human
+domain review is still pending.
+
+For Mbpp/11, the oracle enumerates matching Unicode code-point indices and omits the
+set containing the first and last matches. A single occurrence therefore disappears
+once. All other positions stay in order, and the result must have exact type `str`.
+The runtime argument records preserve exact list, integer, Boolean and string values
+without coercion. These calculations and literal assertions are proposals; no stored
+candidate or suite was imported, collected or executed.
+
+The finite `restricted-curation-types-batch03-v1` route uses the existing bound-local
+type assertion syntax for only the 24 exact source/suite pairs. Its report identity,
+`restricted_pytest_curation_types_batch03_v1`, is distinct from the default route and
+both historical curation routes. The original 24 and batch02's 49 admission pairs
+and identities are unchanged. Altering either source or suite returns to ordinary
+admission, which refuses the curation type assertions.
+
+The [pending build inputs](../../records/curation/development-reference-batch-03/pending-build-inputs.json)
+separate current source hashes from prospective inputs containing the two additions
+in the [inactive registry proposal](../../records/curation/development-reference-batch-03/proposed-registry.json).
+The active registry and reusable-image manifest remain byte-identical to T036.
+Because the admission source changed, that image now describes historical inputs;
+it cannot verify this checkout. The exact prior admission source is retained in the
+[historical source archive](../../records/curation/development-reference-batch-03/historical-sources.json).
+Historical tests reconstruct the complete original source maps and retain strict
+production rejection of changed inputs. The T036 plan command above likewise
+refuses the changed checkout; its completed receipts remain unchanged.
+
+```sh
+python3 -m scripts.curation.prepare_reference_batch03 --plan
+```
+
+This command verifies and prints inert preparation only. No build or execution
+command exists in the preparation driver. A later, separately registered execution
+task needs independent review of the exact sources, oracles, plan, build inputs,
+image and request schedule, followed by verified isolation before collection or
+execution. T037 grants no domain adoption, human scientific verdict, designated
+defect, model result or freeze. Deferred Mbpp/429 remains outside this work.
+
+Aarnav and T011 retain candidate custody, original ordering, exposure records and
+human-review arrays. Two distinct human specification/reference reviews still
+precede defect preparation. Only the pinned Mbpp/554 and Mbpp/11 bodies were read
+for this increment; no Mbpp/608 or later body was inspected. November 19 readiness
+and November 26 recovery remain the targets.
+
+Codex authored the preparation driver, finite admission table, tests and operational
+prose. Austin et al. MBPP and Liu et al. EvalPlus attribution, underlying CC-BY-4.0
+terms and the retained release Apache-2.0 notice remain in the copied records.
+Humans must verify these contributions and substantially revise coursework prose
+before submission.

@@ -1059,3 +1059,132 @@ class Batch02ScannerTests(unittest.TestCase):
                     archive_path.write_bytes(archive + b" ")
                     self.assertFalse(verified_batch02_history_finding(name, entry, root))
                     archive_path.write_bytes(archive)
+
+
+class Batch03ScannerTests(unittest.TestCase):
+    def test_batch03_actual_hash_findings_bind_exact_fields_and_sources(self):
+        from scripts.curation import prepare_reference_batch03 as preparation
+        from scripts.quality import ROOT, batch03_expected_artifacts, verified_batch03_finding
+
+        expected = batch03_expected_artifacts(ROOT)
+        locations = json.loads((ROOT / "tests/curation/batch03-scanner-locations.json").read_text())
+        self.assertEqual(locations["version"], 1)
+        findings = []
+        for location in locations["findings"]:
+            if location["family"] != "preparation":
+                continue
+            name, line = location["path"], location["line_number"]
+            fragment = (ROOT / name).read_text().splitlines()[line - 1].strip().removesuffix(",")
+            value = json.loads("{" + fragment + "}") if ": " in fragment else json.loads(fragment)
+            if type(value) is dict:
+                self.assertEqual(list(value), ["implementation_sha256"])
+                value = value["implementation_sha256"]
+            self.assertIs(type(value), str)
+            entry = {
+                "type": location["type"],
+                "line_number": line,
+                "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+            }
+            self.assertTrue(verified_batch03_finding(name, entry, ROOT, expected), location)
+            for change in (
+                {"type": "Base64 High Entropy String"},
+                {"hashed_secret": hashlib.sha1(b"unknown").hexdigest()},
+                {"line_number": 1},
+                {"line_number": True},
+            ):
+                self.assertFalse(verified_batch03_finding(name, dict(entry, **change), ROOT, expected))
+            self.assertFalse(verified_batch03_finding("unapproved/" + name, entry, ROOT, expected))
+            findings.append((name, entry))
+        self.assertEqual(len(findings), 39)
+        self.assertEqual(sum(name.endswith("curation_types.py") for name, _ in findings), 26)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in preparation.SOURCE_DIGESTS:
+                relative = f"{preparation.RECORDS}/sources/{name}"
+                path = root / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(expected[relative])
+            examples = {name: entry for name, entry in findings}
+            for name, entry in examples.items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                original = (ROOT / name).read_bytes()
+                path.write_bytes(original)
+                self.assertTrue(verified_batch03_finding(name, entry, root))
+                field = b"BATCH03_AUTHORIZATIONS" if name.endswith(".py") else b"implementation_sha256"
+                path.write_bytes(original.replace(field, b"unapproved"))
+                self.assertFalse(verified_batch03_finding(name, entry, root))
+                # Unknown material in a correctly named table/field also fails closed.
+                lines = original.decode().splitlines(keepends=True)
+                line = entry["line_number"]
+                lines[line - 1] = lines[line - 1].replace('"', '"0', 1)
+                path.write_text("".join(lines))
+                self.assertFalse(verified_batch03_finding(name, entry, root))
+                path.write_bytes(original)
+                linked = root / "linked-value"
+                linked.write_bytes(original)
+                path.unlink()
+                path.symlink_to(linked)
+                self.assertFalse(verified_batch03_finding(name, entry, root))
+                path.unlink()
+                path.write_bytes(original)
+            name, entry = findings[-1]
+            source = root / f"{preparation.RECORDS}/sources/mbpp-11-upstream.json"
+            source.write_bytes(source.read_bytes() + b" ")
+            self.assertFalse(verified_batch03_finding(name, entry, root))
+
+    def test_batch03_historical_hash_findings_bind_archive_record_and_field(self):
+        from scripts.quality import (
+            BATCH03_HISTORICAL_FILES,
+            BATCH03_HISTORY,
+            ROOT,
+            verified_batch03_history_finding,
+        )
+
+        locations = json.loads((ROOT / "tests/curation/batch03-scanner-locations.json").read_text())
+        history = [item for item in locations["findings"] if item["family"] == "history"]
+        self.assertEqual({item["path"] for item in history}, set(BATCH03_HISTORICAL_FILES))
+        self.assertEqual(len(history), 7)
+        archive = (ROOT / BATCH03_HISTORY).read_bytes()
+        module = "src/test_anchoring/execution/curation_types.py"
+        digest = hashlib.sha256(json.loads(archive)["sources"][module].encode()).hexdigest()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive_path = root / BATCH03_HISTORY
+            archive_path.parent.mkdir(parents=True, exist_ok=True)
+            archive_path.write_bytes(archive)
+            for location in history:
+                name = location["path"]
+                raw = (ROOT / name).read_bytes()
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+                entry = {
+                    "type": location["type"],
+                    "line_number": location["line_number"],
+                    "hashed_secret": hashlib.sha1(digest.encode()).hexdigest(),
+                }
+                self.assertTrue(verified_batch03_history_finding(name, entry, root))
+                for change in (
+                    {"type": "Base64 High Entropy String"},
+                    {"line_number": True},
+                    {"line_number": 1},
+                    {"hashed_secret": hashlib.sha1(b"unverified").hexdigest()},
+                ):
+                    self.assertFalse(verified_batch03_history_finding(name, dict(entry, **change), root))
+                self.assertFalse(verified_batch03_history_finding("unapproved/" + name, entry, root))
+                path.write_bytes(raw.replace(module.encode(), b"unapproved"))
+                self.assertFalse(verified_batch03_history_finding(name, entry, root))
+                path.write_bytes(raw + b" ")
+                self.assertFalse(verified_batch03_history_finding(name, entry, root))
+                path.write_bytes(raw)
+                archive_path.write_bytes(archive + b" ")
+                self.assertFalse(verified_batch03_history_finding(name, entry, root))
+                archive_path.write_bytes(archive)
+                linked = root / "linked-history"
+                linked.write_bytes(raw)
+                path.unlink()
+                path.symlink_to(linked)
+                self.assertFalse(verified_batch03_history_finding(name, entry, root))
+                path.unlink()
+                path.write_bytes(raw)
