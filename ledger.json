@@ -36103,6 +36103,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "clinder2",
+      "at": 1794107401,
+      "command": {
+        "action": "submit",
+        "epoch": 4,
+        "evidence": {
+          "author": "clinder2",
+          "author_session": "23fad868-9971-4741-bb1c-68301ddf876d",
+          "base": "main",
+          "epoch": 4,
+          "head": "6c582ca2aeb33b323e3ee7d323316bd72a4a8cbb",
+          "merge_commit": "5c8c41b186a94f123a2b9c21af843a5fc5b1138d",
+          "merged": false,
+          "pr": 96,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "op": "b8ff630d-bcda-4961-8d36-5e92e872314c",
+        "pr": 96,
+        "session": "23fad868-9971-4741-bb1c-68301ddf876d",
+        "task": "T030"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 4,
+        "lease": {
+          "actor": "clinder2",
+          "expires_at": 1794091630,
+          "progress": "Added inert held-job bind action: persist exact runtime/job/budget before PENDING/JobHeldUser validation; failed pre-release verification retains cancellation receipt. Added idempotency, cancellation and held-state mismatch fixtures; 16 pilot-driver tests and full 345-test check plus three audits passed. No remote/PACE operations.",
+          "session": "23fad868-9971-4741-bb1c-68301ddf876d",
+          "started_at": 1794086573
+        },
+        "op": "b8ff630d-bcda-4961-8d36-5e92e872314c",
+        "state": "review",
+        "submission": {
+          "head": "6c582ca2aeb33b323e3ee7d323316bd72a4a8cbb",
+          "pr": 96,
+          "submitted_at": 1794107401
+        },
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -46191,6 +46235,28 @@
         "task_count": 34
       }
     },
+    "b8ff630d-bcda-4961-8d36-5e92e872314c": {
+      "fingerprint": "89c95157856c3426bd516ffc4e977423daf2b07f546ac75dfbcc36fa491b6989",
+      "result": {
+        "action": "submit",
+        "epoch": 4,
+        "lease": {
+          "actor": "clinder2",
+          "expires_at": 1794091630,
+          "progress": "Added inert held-job bind action: persist exact runtime/job/budget before PENDING/JobHeldUser validation; failed pre-release verification retains cancellation receipt. Added idempotency, cancellation and held-state mismatch fixtures; 16 pilot-driver tests and full 345-test check plus three audits passed. No remote/PACE operations.",
+          "session": "23fad868-9971-4741-bb1c-68301ddf876d",
+          "started_at": 1794086573
+        },
+        "op": "b8ff630d-bcda-4961-8d36-5e92e872314c",
+        "state": "review",
+        "submission": {
+          "head": "6c582ca2aeb33b323e3ee7d323316bd72a4a8cbb",
+          "pr": 96,
+          "submitted_at": 1794107401
+        },
+        "task": "T030"
+      }
+    },
     "b91b1473-e173-433a-81a1-0fcfa77bda4d": {
       "fingerprint": "b596ad08f9d497d16ff494ec85c19157b9bb5a60c9ecf27b27d77a022993d95e",
       "result": {
@@ -51253,9 +51319,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "d29534cf701cc9250210f70fcb44771213295e53",
+        "head": "6c582ca2aeb33b323e3ee7d323316bd72a4a8cbb",
         "pr": 96,
-        "submitted_at": 1794105416
+        "submitted_at": 1794107401
       },
       "title": "Verify PACE compatibility and prepare the course-owned environment"
     },
