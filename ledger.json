@@ -39630,6 +39630,62 @@
         },
         "task": "T035"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794124607,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 111,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "9f009bac2f528c063c84bccd08e4f60e207a39e490ef2e176f5347792fee9aea",
+              "id": "issue:111",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/111"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/111",
+          "version": "e9af5c70eeb8fd23327ff11a2b430e23b79e99baa6b0ac17f54f9df654fbd7b9"
+        },
+        "issue": 111,
+        "op": "3a2b0917-3082-4da4-898e-7edb40b20764",
+        "session": "238d261d-060f-4bda-bfd8-e7d86a4bcd2c",
+        "task": "_intake",
+        "version": "e9af5c70eeb8fd23327ff11a2b430e23b79e99baa6b0ac17f54f9df654fbd7b9"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794125507,
+            "session": "238d261d-060f-4bda-bfd8-e7d86a4bcd2c",
+            "version": "e9af5c70eeb8fd23327ff11a2b430e23b79e99baa6b0ac17f54f9df654fbd7b9"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794122109,
+            "disposition": "handled",
+            "issue": 111,
+            "note": "Agent-authored engineering scope under Issue47, not human scientific approval. PR112 at e5a94eeafbd75cfa553f30392a6204b6ebf56a82 registers preparation-only T035, preserves all prior tasks and candidate custody, and retains the Mbpp/429 human oracle gate. Lead owns exact-head queue review, required CI and merge; only then atomically claim an eligible isolated worker. No new candidate execution, image build or PACE action.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "2e6359633fce2b7617f625260f569a9559fffb1dfcba7cb2a544d6a19343ff7b",
+                "id": "issue:111",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/111"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/111",
+            "version": "ef1b59e14255c2e985f97484d1d0bc2f83fb4d115757b28e860e5f260a7bd565"
+          }
+        },
+        "op": "3a2b0917-3082-4da4-898e-7edb40b20764",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -39788,8 +39844,13 @@
       }
     },
     "111": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794125507,
+        "session": "238d261d-060f-4bda-bfd8-e7d86a4bcd2c",
+        "version": "e9af5c70eeb8fd23327ff11a2b430e23b79e99baa6b0ac17f54f9df654fbd7b9"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794122109,
@@ -44297,6 +44358,40 @@
           "submitted_at": 1794116685
         },
         "task": "T011"
+      }
+    },
+    "3a2b0917-3082-4da4-898e-7edb40b20764": {
+      "fingerprint": "479c9b6338145d52fa7c9590d4fd3cb797948634119e8587e32f20ddb4b7cf91",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794125507,
+            "session": "238d261d-060f-4bda-bfd8-e7d86a4bcd2c",
+            "version": "e9af5c70eeb8fd23327ff11a2b430e23b79e99baa6b0ac17f54f9df654fbd7b9"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794122109,
+            "disposition": "handled",
+            "issue": 111,
+            "note": "Agent-authored engineering scope under Issue47, not human scientific approval. PR112 at e5a94eeafbd75cfa553f30392a6204b6ebf56a82 registers preparation-only T035, preserves all prior tasks and candidate custody, and retains the Mbpp/429 human oracle gate. Lead owns exact-head queue review, required CI and merge; only then atomically claim an eligible isolated worker. No new candidate execution, image build or PACE action.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "2e6359633fce2b7617f625260f569a9559fffb1dfcba7cb2a544d6a19343ff7b",
+                "id": "issue:111",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/111"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/111",
+            "version": "ef1b59e14255c2e985f97484d1d0bc2f83fb4d115757b28e860e5f260a7bd565"
+          }
+        },
+        "op": "3a2b0917-3082-4da4-898e-7edb40b20764",
+        "task": "_intake"
       }
     },
     "3b6b21ce-6db6-4322-8490-0efad7655b02": {
