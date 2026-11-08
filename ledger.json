@@ -39456,6 +39456,50 @@
         "submission": null,
         "task": "T035"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794123648,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+          "base": "main",
+          "epoch": 1,
+          "head": "44f39489bfb05160a444f669bb41972f278576f4",
+          "merge_commit": "edf8404ecac65449ccc60b26a8335fa57a79084b",
+          "merged": false,
+          "pr": 113,
+          "same_repository": true,
+          "state": "open",
+          "task": "T035"
+        },
+        "op": "5040ce15-9a31-4e20-9a3f-b1d4570638be",
+        "pr": 113,
+        "session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+        "task": "T035"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794127069,
+          "progress": "Prepared all 432 originals plus 27 separate controls in 49 inert requests; independent oracle/admission review passed, finite type route and scanner regressions implemented, audit passed, full checks running",
+          "session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+          "started_at": 1794122664
+        },
+        "op": "5040ce15-9a31-4e20-9a3f-b1d4570638be",
+        "state": "review",
+        "submission": {
+          "head": "44f39489bfb05160a444f669bb41972f278576f4",
+          "pr": 113,
+          "submitted_at": 1794123648
+        },
+        "task": "T035"
+      }
     }
   ],
   "intake": {
@@ -45091,6 +45135,28 @@
         "op": "50256aa8-c9ca-4c86-9854-0eaca153af7e",
         "task": "_catalog",
         "task_count": 23
+      }
+    },
+    "5040ce15-9a31-4e20-9a3f-b1d4570638be": {
+      "fingerprint": "6c37e61f039e3fb4a1b8f08c7fbad40250a5ded11a2acb56cc362f753387f7a1",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794127069,
+          "progress": "Prepared all 432 originals plus 27 separate controls in 49 inert requests; independent oracle/admission review passed, finite type route and scanner regressions implemented, audit passed, full checks running",
+          "session": "c61111aa-2285-413b-843a-1c5ba4513eec",
+          "started_at": 1794122664
+        },
+        "op": "5040ce15-9a31-4e20-9a3f-b1d4570638be",
+        "state": "review",
+        "submission": {
+          "head": "44f39489bfb05160a444f669bb41972f278576f4",
+          "pr": 113,
+          "submitted_at": 1794123648
+        },
+        "task": "T035"
       }
     },
     "507394e5-fbde-4731-b42e-c2005d1b3bcf": {
@@ -56133,8 +56199,12 @@
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "44f39489bfb05160a444f669bb41972f278576f4",
+        "pr": 113,
+        "submitted_at": 1794123648
+      },
       "title": "Prepare the later development reference batch without execution"
     }
   }
