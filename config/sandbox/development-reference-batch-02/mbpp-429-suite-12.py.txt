@@ -1,0 +1,81 @@
+from implementation import and_tuples
+
+def test_control_000():
+    argument_0 = ()
+    original_0 = argument_0[:]
+    argument_1 = ()
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == ()
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+
+def test_control_001():
+    argument_0 = (10, 7)
+    original_0 = argument_0[:]
+    argument_1 = (5, 3)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (0, 3)
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+
+def test_control_002():
+    argument_0 = (-1, -2, 0)
+    original_0 = argument_0[:]
+    argument_1 = (5, -3, -1)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (5, -4, 0)
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+
+def test_control_003():
+    argument_0 = (False, True)
+    original_0 = argument_0[:]
+    argument_1 = (True, True)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (False, True)
+    element_0 = actual[0]
+    assert type(element_0) is bool
+    element_1 = actual[1]
+    assert type(element_1) is bool
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]

@@ -1,0 +1,61 @@
+from implementation import odd_values_string
+
+def test_plus_016():
+    argument_0 = 'bbbbbbbbbbb'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'bbbbbb'
+
+def test_plus_017():
+    argument_0 = 'abcdefghbbbbbbbbbijklabcdmijklmnopqrstuvwxyzmnopqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegbbbbbjlbdikmoqsuwymoqsuwy'
+
+def test_plus_018():
+    argument_0 = 'abcdefghijkqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegikrtvxz'
+
+def test_plus_019():
+    argument_0 = 'abcdefghbbbbbbbbbijpklabcdijklmnopqrbabcdefghijklmnopqrstuvwxyzbbbbbbbstuvwxyzmnopqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegbbbbbjkacikmoqbbdfhjlnprtvxzbbbsuwymoqsuwy'
+
+def test_plus_020():
+    argument_0 = 'ZDZD'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'ZZ'
+
+def test_plus_021():
+    argument_0 = 'DAxuCd'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'DxC'
+
+def test_plus_022():
+    argument_0 = 'abicdijklmnopqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'aidjlnprtvxz'
+
+def test_plus_023():
+    argument_0 = 'ababcdefghiZDjklmnopqrstuvwxyzcdefghbbbbbbbbbijklabcdijklmnopqrstuvwxyzmnopqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'aacegiDkmoqsuwycegbbbbbjlbdjlnprtvxznprtvxz'
+
+def test_plus_024():
+    argument_0 = 'abcdefghiZDjkelmnopqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegiDklnprtvxz'
+
+def test_plus_025():
+    argument_0 = 'abcdefghbbbbbbbbbijpklabbcdijklmnopqrbabcdefghijklmnopqrstuvwxyzbbbbbbbstuvwxyzmnopqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegbbbbbjkabdjlnpracegikmoqsuwybbbbtvxznprtvxz'

@@ -1,0 +1,43 @@
+from implementation import odd_values_string
+
+def test_control_000():
+    argument_0 = ''
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == ''
+
+def test_control_001():
+    argument_0 = 'a'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'a'
+
+def test_control_002():
+    argument_0 = 'ab'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'a'
+
+def test_control_003():
+    argument_0 = 'abc'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'ac'
+
+def test_control_004():
+    argument_0 = 'abcd'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'ac'
+
+def test_control_005():
+    argument_0 = 'é🙂x'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'éx'
+
+def test_control_006():
+    argument_0 = 'áb'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'ab'

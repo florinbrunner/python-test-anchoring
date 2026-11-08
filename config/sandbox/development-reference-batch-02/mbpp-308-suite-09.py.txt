@@ -1,0 +1,345 @@
+from implementation import large_product
+
+def test_plus_087():
+    argument_0 = [95, -14, True, True, -93, -93, -100, -58, -93]
+    original_0 = argument_0[:]
+    argument_1 = [95, -14, True, True, -93, -93, -100, -58, -93]
+    original_1 = argument_1[:]
+    argument_2 = True
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [10000]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+    assert argument_1[4] is original_1[4]
+    assert argument_1[5] is original_1[5]
+    assert argument_1[6] is original_1[6]
+    assert argument_1[7] is original_1[7]
+    assert argument_1[8] is original_1[8]
+
+def test_plus_088():
+    argument_0 = [61.017129591114184, 19.303378474526568, 49.402419273875154, 49.402419273875154, -6.658136072450631, 55.36349167122134, 6.408487552626596, 90.10526865181693, -22.555835342170255, -61.03464372753109, 76.32506038662768, 61.017129591114184, 49.402419273875154]
+    original_0 = argument_0[:]
+    argument_1 = [61.017129591114184, 19.303378474526568, 49.402419273875154, 49.402419273875154, -6.658136072450631, 55.36349167122134, 6.408487552626596, 90.10526865181693, -22.555835342170255, -61.03464372753109, 76.32506038662768, 61.017129591114184, 49.402419273875154]
+    original_1 = argument_1[:]
+    argument_2 = True
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [8118.959438816102]
+    element_0 = actual[0]
+    assert type(element_0) is float
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert argument_0[10] is original_0[10]
+    assert argument_0[11] is original_0[11]
+    assert argument_0[12] is original_0[12]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+    assert argument_1[4] is original_1[4]
+    assert argument_1[5] is original_1[5]
+    assert argument_1[6] is original_1[6]
+    assert argument_1[7] is original_1[7]
+    assert argument_1[8] is original_1[8]
+    assert argument_1[9] is original_1[9]
+    assert argument_1[10] is original_1[10]
+    assert argument_1[11] is original_1[11]
+    assert argument_1[12] is original_1[12]
+
+def test_plus_089():
+    argument_0 = [19.303378474526568, 49.402419273875154, -6.658136072450631, 55.36349167122134, 6.408487552626596, -22.555835342170255, 76.32506038662768, 61.017129591114184, 76.32506038662768, -22.555835342170255]
+    original_0 = argument_0[:]
+    argument_1 = [19.303378474526568, 49.402419273875154, -6.658136072450631, 55.36349167122134, 6.408487552626596, -22.555835342170255, 76.32506038662768, 61.017129591114184, 76.32506038662768, -22.555835342170255]
+    original_1 = argument_1[:]
+    argument_2 = 0
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == []
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+    assert argument_1[4] is original_1[4]
+    assert argument_1[5] is original_1[5]
+    assert argument_1[6] is original_1[6]
+    assert argument_1[7] is original_1[7]
+    assert argument_1[8] is original_1[8]
+    assert argument_1[9] is original_1[9]
+
+def test_plus_090():
+    argument_0 = [-14, 95, True, True, 0, True, -93, 28, -100, -58, True]
+    original_0 = argument_0[:]
+    argument_1 = [90.10526865181693, -96.924424458794]
+    original_1 = argument_1[:]
+    argument_2 = 1
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [9692.4424458794]
+    element_0 = actual[0]
+    assert type(element_0) is float
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert argument_0[10] is original_0[10]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+
+def test_plus_091():
+    argument_0 = [95, -14, True, True, -93, -93, 28, -100, -58, -93]
+    original_0 = argument_0[:]
+    argument_1 = [95, -14, True, True, -93, -93, 28, -100, -58, -93]
+    original_1 = argument_1[:]
+    argument_2 = 1
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [10000]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+    assert argument_1[4] is original_1[4]
+    assert argument_1[5] is original_1[5]
+    assert argument_1[6] is original_1[6]
+    assert argument_1[7] is original_1[7]
+    assert argument_1[8] is original_1[8]
+    assert argument_1[9] is original_1[9]
+
+def test_plus_092():
+    argument_0 = [61.017129591114184, 19.303378474526568, 49.402419273875154, -6.658136072450631, 55.36349167122134, 6.408487552626596, 5.990816988397153, -22.555835342170255, -61.03464372753109, 76.32506038662768, 61.017129591114184]
+    original_0 = argument_0[:]
+    argument_1 = [61.017129591114184, 19.303378474526568, 49.402419273875154, -6.658136072450631, 55.36349167122134, 6.408487552626596, 5.990816988397153, -22.555835342170255, -61.03464372753109, 76.32506038662768, 61.017129591114184]
+    original_1 = argument_1[:]
+    argument_2 = True
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [5825.514843022363]
+    element_0 = actual[0]
+    assert type(element_0) is float
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert argument_0[10] is original_0[10]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+    assert argument_1[4] is original_1[4]
+    assert argument_1[5] is original_1[5]
+    assert argument_1[6] is original_1[6]
+    assert argument_1[7] is original_1[7]
+    assert argument_1[8] is original_1[8]
+    assert argument_1[9] is original_1[9]
+    assert argument_1[10] is original_1[10]
+
+def test_plus_093():
+    argument_0 = []
+    original_0 = argument_0[:]
+    argument_1 = [76.32506038662768, 90.10526865181693, -57.970016908086876, -42.35439740861899, 19.303378474526568, -94.00983646210564, -48.238387543008486, 12.442439811606093, -47.39685760879253, -1.0757677982592924, -47.39685760879253]
+    original_1 = argument_1[:]
+    argument_2 = 0
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == []
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+    assert argument_1[4] is original_1[4]
+    assert argument_1[5] is original_1[5]
+    assert argument_1[6] is original_1[6]
+    assert argument_1[7] is original_1[7]
+    assert argument_1[8] is original_1[8]
+    assert argument_1[9] is original_1[9]
+    assert argument_1[10] is original_1[10]
+
+def test_plus_094():
+    argument_0 = [19.303378474526568, 49.402419273875154, -6.658136072450631, 55.36349167122134, 6.408487552626596, 76.32506038662768, 61.017129591114184, 76.32506038662768, -22.555835342170255]
+    original_0 = argument_0[:]
+    argument_1 = [19.303378474526568, 49.402419273875154, -6.658136072450631, 55.36349167122134, 6.408487552626596, 76.32506038662768, 61.017129591114184, 76.32506038662768, -22.555835342170255]
+    original_1 = argument_1[:]
+    argument_2 = 0
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == []
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+    assert argument_1[4] is original_1[4]
+    assert argument_1[5] is original_1[5]
+    assert argument_1[6] is original_1[6]
+    assert argument_1[7] is original_1[7]
+    assert argument_1[8] is original_1[8]
+
+def test_plus_095():
+    argument_0 = [61.017129591114184, 19.303378474526568, 49.402419273875154, 49.402419273875154, -6.658136072450631, 55.36349167122134, 77.44468935934007, 6.408487552626596, 90.10526865181693, -22.555835342170255, -61.03464372753109, 76.32506038662768, 61.017129591114184, 49.402419273875154]
+    original_0 = argument_0[:]
+    argument_1 = [61.017129591114184, 19.303378474526568, 49.402419273875154, 49.402419273875154, -6.658136072450631, 55.36349167122134, 77.44468935934007, 6.408487552626596, 90.10526865181693, -22.555835342170255, -61.03464372753109, 76.32506038662768, 61.017129591114184, 49.402419273875154]
+    original_1 = argument_1[:]
+    argument_2 = True
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [8118.959438816102]
+    element_0 = actual[0]
+    assert type(element_0) is float
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert argument_0[7] is original_0[7]
+    assert argument_0[8] is original_0[8]
+    assert argument_0[9] is original_0[9]
+    assert argument_0[10] is original_0[10]
+    assert argument_0[11] is original_0[11]
+    assert argument_0[12] is original_0[12]
+    assert argument_0[13] is original_0[13]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+    assert argument_1[4] is original_1[4]
+    assert argument_1[5] is original_1[5]
+    assert argument_1[6] is original_1[6]
+    assert argument_1[7] is original_1[7]
+    assert argument_1[8] is original_1[8]
+    assert argument_1[9] is original_1[9]
+    assert argument_1[10] is original_1[10]
+    assert argument_1[11] is original_1[11]
+    assert argument_1[12] is original_1[12]
+    assert argument_1[13] is original_1[13]
+
+def test_plus_096():
+    argument_0 = [True, False, True, True, True, False, False]
+    original_0 = argument_0[:]
+    argument_1 = [True, False, True, True, True, False, False]
+    original_1 = argument_1[:]
+    argument_2 = True
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [1]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert argument_0[5] is original_0[5]
+    assert argument_0[6] is original_0[6]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+    assert argument_1[4] is original_1[4]
+    assert argument_1[5] is original_1[5]
+    assert argument_1[6] is original_1[6]

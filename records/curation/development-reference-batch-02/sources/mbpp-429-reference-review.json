@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/429",
+  "stage": "specification/reference review pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "collection",
+  "source_record": "mbpp-429-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Given two equal-length tuples of integers, return a new tuple containing their elementwise bitwise AND, preserving position and length. Empty tuples return an empty tuple.",
+    "entry_point": "and_tuples",
+    "signature": "and_tuples(test_tup1: tuple, test_tup2: tuple) -> tuple",
+    "imports": [
+      "from implementation import and_tuples"
+    ],
+    "domain": "Two exact Python tuples of equal finite length containing exact int elements; bool is excluded. Negative integers are permitted with Python integer bitwise semantics.",
+    "domain_clarification": "The upstream contract asserts tuple types and equal lengths but not element types; the proposed exact-integer restriction and Boolean exclusion require human review."
+  },
+  "argument_encoding": {
+    "upstream": "JSON arrays encode the original tuple arguments. The retained JSON itself does not prove runtime tuple type.",
+    "required_reconstruction": "Only inside a reviewed isolated plan, validate two equal-length JSON arrays, then reconstruct each top-level argument as a tuple. Do not silently execute the retained arrays as lists or recursively coerce arbitrary data. Preserve original bytes and record reconstruction identity.",
+    "generation": "Generated tests must pass actual tuple literals. A future witness/domain transport must preserve tuple/list distinctions before this can become a DataTask record. No such runtime transport is implemented or approved here."
+  },
+  "reference_reasoning": "zip pairs positions; x & y computes the integer bitwise conjunction for each pair, and tuple collects the results. Equal-length inputs avoid truncation. Immutable tuples of integers cannot be mutated by this source. This is source reasoning, not execution.",
+  "hand_derived_checks": [
+    {
+      "args_json": [
+        [
+          10,
+          7
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "argument_types": [
+        "tuple",
+        "tuple"
+      ],
+      "expected_json": [
+        0,
+        3
+      ],
+      "result_type": "tuple"
+    },
+    {
+      "args_json": [
+        [],
+        []
+      ],
+      "argument_types": [
+        "tuple",
+        "tuple"
+      ],
+      "expected_json": [],
+      "result_type": "tuple"
+    },
+    {
+      "args_json": [
+        [
+          -1
+        ],
+        [
+          5
+        ]
+      ],
+      "argument_types": [
+        "tuple",
+        "tuple"
+      ],
+      "expected_json": [
+        5
+      ],
+      "result_type": "tuple"
+    }
+  ],
+  "upstream_inputs": {
+    "base_count": 3,
+    "plus_count": 113,
+    "total": 116,
+    "curated_in_domain_after_typed_reconstruction": 114,
+    "outside_curated_domain": [
+      {
+        "position": 58,
+        "args_json": [
+          [
+            false
+          ],
+          [
+            false
+          ]
+        ],
+        "reason": "Contains Boolean tuple elements; excluded from proposed exact-integer element domain."
+      },
+      {
+        "position": 90,
+        "args_json": [
+          [
+            true
+          ],
+          [
+            false
+          ]
+        ],
+        "reason": "Contains Boolean tuple elements; excluded from proposed exact-integer element domain."
+      }
+    ],
+    "positions": "Zero-based combined base then plus order; all original arrays/values retained unchanged. This count presumes the explicitly reviewed tuple reconstruction, not raw list execution."
+  },
+  "validation_plan": "After separately reviewed typed reconstruction/source registration, use verified isolation for all 116 original inputs, retaining the two upstream-only Boolean-containing cases separately from 114 curated cases. An independent integer identity (x+y-(x XOR y))//2 can supply the per-position arithmetic oracle after human review, with exact tuple/output element type checks and empty/negative controls. No host execution or automatic retry.",
+  "defect_plan": "After two humans approve specification/reference evidence, introduce one collection pairing/position transformation defect and independent valid witness. No faulty source or defect witness introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "November 7, 2026: fifth frozen-order candidate Mbpp/429 body inspected by Aarnav Codex author; permanent development exposure.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; retain CC-BY-4.0 attribution and release Apache-2.0 notice. Proposed wording, typed-transport clarification and plan prepared with Codex."
+}

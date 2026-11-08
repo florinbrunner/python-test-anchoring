@@ -1,0 +1,277 @@
+from implementation import find_Max_Num
+
+def test_control_000():
+    argument_0 = [0]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 0
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+
+def test_control_001():
+    argument_0 = [0, 0]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 0
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+
+def test_control_002():
+    argument_0 = [0, 1, 1]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 110
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+
+def test_control_003():
+    argument_0 = [9]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 9
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+
+def test_control_004():
+    argument_0 = [2, 9, 2, 0]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 9220
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+    digit_3 = argument_0[3]
+    assert type(digit_3) is int
+
+def test_control_005():
+    argument_0 = [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]
+    original_0 = argument_0[:]
+    actual = find_Max_Num(argument_0)
+    assert type(actual) is int
+    assert actual == 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+    assert len(argument_0) == len(original_0)
+    assert sorted(argument_0) == sorted(original_0)
+    digit_0 = argument_0[0]
+    assert type(digit_0) is int
+    digit_1 = argument_0[1]
+    assert type(digit_1) is int
+    digit_2 = argument_0[2]
+    assert type(digit_2) is int
+    digit_3 = argument_0[3]
+    assert type(digit_3) is int
+    digit_4 = argument_0[4]
+    assert type(digit_4) is int
+    digit_5 = argument_0[5]
+    assert type(digit_5) is int
+    digit_6 = argument_0[6]
+    assert type(digit_6) is int
+    digit_7 = argument_0[7]
+    assert type(digit_7) is int
+    digit_8 = argument_0[8]
+    assert type(digit_8) is int
+    digit_9 = argument_0[9]
+    assert type(digit_9) is int
+    digit_10 = argument_0[10]
+    assert type(digit_10) is int
+    digit_11 = argument_0[11]
+    assert type(digit_11) is int
+    digit_12 = argument_0[12]
+    assert type(digit_12) is int
+    digit_13 = argument_0[13]
+    assert type(digit_13) is int
+    digit_14 = argument_0[14]
+    assert type(digit_14) is int
+    digit_15 = argument_0[15]
+    assert type(digit_15) is int
+    digit_16 = argument_0[16]
+    assert type(digit_16) is int
+    digit_17 = argument_0[17]
+    assert type(digit_17) is int
+    digit_18 = argument_0[18]
+    assert type(digit_18) is int
+    digit_19 = argument_0[19]
+    assert type(digit_19) is int
+    digit_20 = argument_0[20]
+    assert type(digit_20) is int
+    digit_21 = argument_0[21]
+    assert type(digit_21) is int
+    digit_22 = argument_0[22]
+    assert type(digit_22) is int
+    digit_23 = argument_0[23]
+    assert type(digit_23) is int
+    digit_24 = argument_0[24]
+    assert type(digit_24) is int
+    digit_25 = argument_0[25]
+    assert type(digit_25) is int
+    digit_26 = argument_0[26]
+    assert type(digit_26) is int
+    digit_27 = argument_0[27]
+    assert type(digit_27) is int
+    digit_28 = argument_0[28]
+    assert type(digit_28) is int
+    digit_29 = argument_0[29]
+    assert type(digit_29) is int
+    digit_30 = argument_0[30]
+    assert type(digit_30) is int
+    digit_31 = argument_0[31]
+    assert type(digit_31) is int
+    digit_32 = argument_0[32]
+    assert type(digit_32) is int
+    digit_33 = argument_0[33]
+    assert type(digit_33) is int
+    digit_34 = argument_0[34]
+    assert type(digit_34) is int
+    digit_35 = argument_0[35]
+    assert type(digit_35) is int
+    digit_36 = argument_0[36]
+    assert type(digit_36) is int
+    digit_37 = argument_0[37]
+    assert type(digit_37) is int
+    digit_38 = argument_0[38]
+    assert type(digit_38) is int
+    digit_39 = argument_0[39]
+    assert type(digit_39) is int
+    digit_40 = argument_0[40]
+    assert type(digit_40) is int
+    digit_41 = argument_0[41]
+    assert type(digit_41) is int
+    digit_42 = argument_0[42]
+    assert type(digit_42) is int
+    digit_43 = argument_0[43]
+    assert type(digit_43) is int
+    digit_44 = argument_0[44]
+    assert type(digit_44) is int
+    digit_45 = argument_0[45]
+    assert type(digit_45) is int
+    digit_46 = argument_0[46]
+    assert type(digit_46) is int
+    digit_47 = argument_0[47]
+    assert type(digit_47) is int
+    digit_48 = argument_0[48]
+    assert type(digit_48) is int
+    digit_49 = argument_0[49]
+    assert type(digit_49) is int
+    digit_50 = argument_0[50]
+    assert type(digit_50) is int
+    digit_51 = argument_0[51]
+    assert type(digit_51) is int
+    digit_52 = argument_0[52]
+    assert type(digit_52) is int
+    digit_53 = argument_0[53]
+    assert type(digit_53) is int
+    digit_54 = argument_0[54]
+    assert type(digit_54) is int
+    digit_55 = argument_0[55]
+    assert type(digit_55) is int
+    digit_56 = argument_0[56]
+    assert type(digit_56) is int
+    digit_57 = argument_0[57]
+    assert type(digit_57) is int
+    digit_58 = argument_0[58]
+    assert type(digit_58) is int
+    digit_59 = argument_0[59]
+    assert type(digit_59) is int
+    digit_60 = argument_0[60]
+    assert type(digit_60) is int
+    digit_61 = argument_0[61]
+    assert type(digit_61) is int
+    digit_62 = argument_0[62]
+    assert type(digit_62) is int
+    digit_63 = argument_0[63]
+    assert type(digit_63) is int
+    digit_64 = argument_0[64]
+    assert type(digit_64) is int
+    digit_65 = argument_0[65]
+    assert type(digit_65) is int
+    digit_66 = argument_0[66]
+    assert type(digit_66) is int
+    digit_67 = argument_0[67]
+    assert type(digit_67) is int
+    digit_68 = argument_0[68]
+    assert type(digit_68) is int
+    digit_69 = argument_0[69]
+    assert type(digit_69) is int
+    digit_70 = argument_0[70]
+    assert type(digit_70) is int
+    digit_71 = argument_0[71]
+    assert type(digit_71) is int
+    digit_72 = argument_0[72]
+    assert type(digit_72) is int
+    digit_73 = argument_0[73]
+    assert type(digit_73) is int
+    digit_74 = argument_0[74]
+    assert type(digit_74) is int
+    digit_75 = argument_0[75]
+    assert type(digit_75) is int
+    digit_76 = argument_0[76]
+    assert type(digit_76) is int
+    digit_77 = argument_0[77]
+    assert type(digit_77) is int
+    digit_78 = argument_0[78]
+    assert type(digit_78) is int
+    digit_79 = argument_0[79]
+    assert type(digit_79) is int
+    digit_80 = argument_0[80]
+    assert type(digit_80) is int
+    digit_81 = argument_0[81]
+    assert type(digit_81) is int
+    digit_82 = argument_0[82]
+    assert type(digit_82) is int
+    digit_83 = argument_0[83]
+    assert type(digit_83) is int
+    digit_84 = argument_0[84]
+    assert type(digit_84) is int
+    digit_85 = argument_0[85]
+    assert type(digit_85) is int
+    digit_86 = argument_0[86]
+    assert type(digit_86) is int
+    digit_87 = argument_0[87]
+    assert type(digit_87) is int
+    digit_88 = argument_0[88]
+    assert type(digit_88) is int
+    digit_89 = argument_0[89]
+    assert type(digit_89) is int
+    digit_90 = argument_0[90]
+    assert type(digit_90) is int
+    digit_91 = argument_0[91]
+    assert type(digit_91) is int
+    digit_92 = argument_0[92]
+    assert type(digit_92) is int
+    digit_93 = argument_0[93]
+    assert type(digit_93) is int
+    digit_94 = argument_0[94]
+    assert type(digit_94) is int
+    digit_95 = argument_0[95]
+    assert type(digit_95) is int
+    digit_96 = argument_0[96]
+    assert type(digit_96) is int
+    digit_97 = argument_0[97]
+    assert type(digit_97) is int
+    digit_98 = argument_0[98]
+    assert type(digit_98) is int
+    digit_99 = argument_0[99]
+    assert type(digit_99) is int

@@ -1,0 +1,211 @@
+from implementation import large_product
+
+def test_control_000():
+    argument_0 = [2, 3]
+    original_0 = argument_0[:]
+    argument_1 = [4, 5]
+    original_1 = argument_1[:]
+    argument_2 = 3
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [15, 12, 10]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+
+def test_control_001():
+    argument_0 = [2, 2]
+    original_0 = argument_0[:]
+    argument_1 = [3]
+    original_1 = argument_1[:]
+    argument_2 = 2
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [6, 6]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+
+def test_control_002():
+    argument_0 = [-2, 1]
+    original_0 = argument_0[:]
+    argument_1 = [-3, 4]
+    original_1 = argument_1[:]
+    argument_2 = 3
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [6, 4, -3]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+
+def test_control_003():
+    argument_0 = [1]
+    original_0 = argument_0[:]
+    argument_1 = [2]
+    original_1 = argument_1[:]
+    argument_2 = 0
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == []
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+
+def test_control_004():
+    argument_0 = []
+    original_0 = argument_0[:]
+    argument_1 = [1]
+    original_1 = argument_1[:]
+    argument_2 = 0
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == []
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+
+def test_control_005():
+    argument_0 = [True, False]
+    original_0 = argument_0[:]
+    argument_1 = [2]
+    original_1 = argument_1[:]
+    argument_2 = True
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [2]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+
+def test_control_006():
+    argument_0 = [True]
+    original_0 = argument_0[:]
+    argument_1 = [False]
+    original_1 = argument_1[:]
+    argument_2 = 1
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [0]
+    element_0 = actual[0]
+    assert type(element_0) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+
+def test_control_007():
+    argument_0 = [1.5, -2.0]
+    original_0 = argument_0[:]
+    argument_1 = [2, 0.5]
+    original_1 = argument_1[:]
+    argument_2 = 4
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [3.0, 0.75, -1.0, -4.0]
+    element_0 = actual[0]
+    assert type(element_0) is float
+    element_1 = actual[1]
+    assert type(element_1) is float
+    element_2 = actual[2]
+    assert type(element_2) is float
+    element_3 = actual[3]
+    assert type(element_3) is float
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+
+def test_control_008():
+    argument_0 = [1, 1.0]
+    original_0 = argument_0[:]
+    argument_1 = [1.0, 1]
+    original_1 = argument_1[:]
+    argument_2 = 4
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [1.0, 1, 1.0, 1.0]
+    element_0 = actual[0]
+    assert type(element_0) is float
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is float
+    element_3 = actual[3]
+    assert type(element_3) is float
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+
+def test_control_009():
+    argument_0 = [-0.0, 0]
+    original_0 = argument_0[:]
+    argument_1 = [True]
+    original_1 = argument_1[:]
+    argument_2 = 2
+    actual = large_product(argument_0, argument_1, argument_2)
+    assert type(actual) is list
+    assert actual == [-0.0, 0]
+    element_0 = actual[0]
+    assert type(element_0) is float
+    element_1 = actual[1]
+    assert type(element_1) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]

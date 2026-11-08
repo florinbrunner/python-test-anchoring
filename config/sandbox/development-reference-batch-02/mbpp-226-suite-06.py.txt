@@ -1,0 +1,61 @@
+from implementation import odd_values_string
+
+def test_plus_056():
+    argument_0 = 'babcdefghijklmnopqrstuvbbababcdefghiZDjklmnopqrstuvwxyzcdefghbbbbbbbbbijklabcdijklmnopqrstuvwxyzmnopqrstuvwxyzbbbbbbbbb'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'bbdfhjlnprtvbbbdfhZjlnprtvxzdfhbbbbikacikmoqsuwymoqsuwybbbbb'
+
+def test_plus_057():
+    argument_0 = 'abcdefghbbbbbbbbbijpklabbcdijklmnopqrbbabcdefghijklmnopqrstuvwxyzbbbbbbbstuvwxyzmnopqruvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegbbbbbjkabdjlnprbbdfhjlnprtvxzbbbsuwymoquwy'
+
+def test_plus_058():
+    argument_0 = 'abcdefghiZDjklmnopqrstuvabcdefghbbbbbbbbbijklabcdmijklmnopqrstuvwxyzmnopqrstuvwxyzwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegiDkmoqsuacegbbbbbjlbdikmoqsuwymoqsuwywy'
+
+def test_plus_059():
+    argument_0 = 'abcdefghbbbbbbbbbijpklabcdijklmnopqrstuvwxyzmnoZDpqrstuvwxy'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegbbbbbjkacikmoqsuwymoDqsuwy'
+
+def test_plus_060():
+    argument_0 = 'abcdefghbbbbbbbbbijpkuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegbbbbbjkvxz'
+
+def test_plus_061():
+    argument_0 = 'abcdefghiZDjklmnvopqrstuvabcdefghbbbbbbbbbijklabcdmijklmnopqrstuvwxyzmnopqrstuvwxyzwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegiDkmvprtvbdfhbbbbikacmjlnprtvxznprtvxzxz'
+
+def test_plus_062():
+    argument_0 = 'ZZZD'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'ZZ'
+
+def test_plus_063():
+    argument_0 = 'bbababcdefghiZDjklmnopqrstuvwxyzcdefghbbbbbbbbbijklabcdijklmnopqrstuvwxyzmnopqrstuvwxyzbbbbb'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'baacegiDkmoqsuwycegbbbbbjlbdjlnprtvxznprtvxzbb'
+
+def test_plus_064():
+    argument_0 = 'zabicdijklmnopqrjstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'zbcikmoqjtvxz'
+
+def test_plus_065():
+    argument_0 = 'abcdefghbbbbbbbbbijpklabcdijkzmnoZDpqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegbbbbbjkacikmoDqsuwy'
