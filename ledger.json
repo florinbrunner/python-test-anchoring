@@ -45186,6 +45186,76 @@
         },
         "task": "T038"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794170620,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 120,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "3bd6a069f84bff4e1c885c1d222b4013d69ccdad6762f4306cb37d0bb0258975",
+              "id": "issue:120",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "677777283cffc090525b2b3ea2eb69cab17c226c7d22f70acddd83c320659f6a",
+              "id": 6726367363,
+              "updated_at": "2026-11-08T19:58:31Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120#issuecomment-6726367363"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120",
+          "version": "60bb798b8d50fb0a5f3630d20ac7860db516b1cf568bbc55ffc9b752e3260824"
+        },
+        "issue": 120,
+        "op": "74a768bb-7fa5-4581-8440-f99df6bba25e",
+        "session": "1791bc79-7b08-47a8-bdef-c890bd4d82ee",
+        "task": "_intake",
+        "version": "60bb798b8d50fb0a5f3630d20ac7860db516b1cf568bbc55ffc9b752e3260824"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794171520,
+            "session": "1791bc79-7b08-47a8-bdef-c890bd4d82ee",
+            "version": "60bb798b8d50fb0a5f3630d20ac7860db516b1cf568bbc55ffc9b752e3260824"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794167992,
+            "disposition": "handled",
+            "issue": 120,
+            "note": "Agent recovery comment6726367363 reconciled: interrupted epoch1 had no implementation, unique files or processes and is stopped; its empty checkout was safely removed. Fresh verified epoch2/session970bc9b5-aa79-4bba-995f-8b8f7bb5b75b owns the isolated T038 worker. Next owner worker prepares disabled operator/checks/draft exact head; lead reviews separate build/execution phases. No run or human approval occurred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3e55a0b68163b416a488b61bb22de287dc365ed45b9cfa108ac9c16fef30c977",
+                "id": "issue:120",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "677777283cffc090525b2b3ea2eb69cab17c226c7d22f70acddd83c320659f6a",
+                "id": 6726367363,
+                "updated_at": "2026-11-08T19:58:31Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120#issuecomment-6726367363"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120",
+            "version": "9dd708dccb35e69dad08e2aa81352374575cdb3da6bb3037a012afca3122024f"
+          }
+        },
+        "op": "74a768bb-7fa5-4581-8440-f99df6bba25e",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -45442,8 +45512,13 @@
       }
     },
     "120": {
-      "epoch": 2,
-      "lease": null,
+      "epoch": 3,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794171520,
+        "session": "1791bc79-7b08-47a8-bdef-c890bd4d82ee",
+        "version": "60bb798b8d50fb0a5f3630d20ac7860db516b1cf568bbc55ffc9b752e3260824"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794167992,
@@ -53438,6 +53513,47 @@
           "submitted_at": 1794107457
         },
         "task": "T011"
+      }
+    },
+    "74a768bb-7fa5-4581-8440-f99df6bba25e": {
+      "fingerprint": "328f3a1eb07bc620ceed202629a63b098aadbfe87d7b5381d8d202261401d993",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794171520,
+            "session": "1791bc79-7b08-47a8-bdef-c890bd4d82ee",
+            "version": "60bb798b8d50fb0a5f3630d20ac7860db516b1cf568bbc55ffc9b752e3260824"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794167992,
+            "disposition": "handled",
+            "issue": 120,
+            "note": "Agent recovery comment6726367363 reconciled: interrupted epoch1 had no implementation, unique files or processes and is stopped; its empty checkout was safely removed. Fresh verified epoch2/session970bc9b5-aa79-4bba-995f-8b8f7bb5b75b owns the isolated T038 worker. Next owner worker prepares disabled operator/checks/draft exact head; lead reviews separate build/execution phases. No run or human approval occurred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "3e55a0b68163b416a488b61bb22de287dc365ed45b9cfa108ac9c16fef30c977",
+                "id": "issue:120",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "677777283cffc090525b2b3ea2eb69cab17c226c7d22f70acddd83c320659f6a",
+                "id": 6726367363,
+                "updated_at": "2026-11-08T19:58:31Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120#issuecomment-6726367363"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/120",
+            "version": "9dd708dccb35e69dad08e2aa81352374575cdb3da6bb3037a012afca3122024f"
+          }
+        },
+        "op": "74a768bb-7fa5-4581-8440-f99df6bba25e",
+        "task": "_intake"
       }
     },
     "74d62418-cc41-40d4-bbc4-c3241e1d64f9": {
