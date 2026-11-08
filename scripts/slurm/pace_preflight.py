@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 from typing import Any, BinaryIO
 
-from scripts.slurm import pace_metadata
+from scripts.slurm import pace_admission, pace_admission_validation, pace_metadata
 
 SESSION_SECONDS = 240
 REPORT_LIMIT = 131_072
@@ -40,10 +40,23 @@ class CollectionError(ValueError):
     """A fixed, local diagnostic; never construct from captured or external text."""
 
 
+def _unique_metadata(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise CollectionError("Duplicate admission metadata field")
+        result[key] = value
+    return result
+
+
 class MetadataCapture:
     """Bounded exact-line framing; discard all authentication/banner bytes."""
 
-    def __init__(self) -> None:
+    def __init__(self, mode: str = "compatibility") -> None:
+        if mode not in {"compatibility", "admission-v2"}:
+            raise CollectionError("Unexpected collection mode")
+        self.mode = mode
+        self.markers = pace_admission if mode == "admission-v2" else pace_metadata
         self.pending = bytearray()
         self.payload = bytearray()
         self.started = False
@@ -55,11 +68,11 @@ class MetadataCapture:
             line, _, remainder = self.pending.partition(b"\n")
             self.pending = bytearray(remainder)
             line = line.rstrip(b"\r")
-            if line == pace_metadata.BEGIN.encode():
+            if line == self.markers.BEGIN.encode():
                 if self.started:
                     raise CollectionError("Duplicate metadata frame")
                 self.started = True
-            elif line == pace_metadata.END.encode():
+            elif line == self.markers.END.encode():
                 if not self.started or self.finished:
                     raise CollectionError("Invalid metadata end")
                 self.finished = True
@@ -74,10 +87,20 @@ class MetadataCapture:
         if not self.finished:
             raise CollectionError("Incomplete metadata frame")
         try:
-            data = json.loads(self.payload)
+            data = (
+                json.loads(self.payload, object_pairs_hook=_unique_metadata)
+                if self.mode == "admission-v2"
+                else json.loads(self.payload)
+            )
         except (json.JSONDecodeError, UnicodeDecodeError):
             raise CollectionError("Invalid metadata JSON") from None
-        validate_metadata(data)
+        if self.mode == "admission-v2":
+            try:
+                pace_admission_validation.validate_metadata(data)
+            except pace_admission_validation.CollectionError as error:
+                raise CollectionError(str(error)) from None
+        else:
+            validate_metadata(data)
         return data
 
 
@@ -219,9 +242,13 @@ exec """ + shlex.join(inner)
 
 
 def read_session(
-    process: subprocess.Popen[bytes], display: BinaryIO, seconds: float = SESSION_SECONDS
+    process: subprocess.Popen[bytes],
+    display: BinaryIO,
+    seconds: float = SESSION_SECONDS,
+    *,
+    mode: str = "compatibility",
 ) -> dict[str, Any]:
-    capture = MetadataCapture()
+    capture = MetadataCapture(mode)
     stream_bytes = 0
     deadline = time.monotonic() + seconds
     assert process.stdout is not None
@@ -280,24 +307,34 @@ def report_directory(report: Path) -> int:
         raise
 
 
-def collect_report(report: Path) -> None:
+def collect_report(report: Path, *, mode: str = "compatibility") -> None:
+    if mode not in {"compatibility", "admission-v2"}:
+        raise CollectionError("Unexpected collection mode")
     if not sys.stdin.isatty():
         raise CollectionError("Run manually in a local terminal; authentication is never automated")
     directory = report_directory(report)
     try:
-        source = Path(pace_metadata.__file__).read_text()
+        payload = pace_admission if mode == "admission-v2" else pace_metadata
+        payload_path = payload.__file__
+        if not isinstance(payload_path, str):
+            raise CollectionError("Payload source is unavailable")
+        source = Path(payload_path).read_text()
         print("Read-only PACE metadata. Enter credentials only at the terminal prompts.", flush=True)
         process = subprocess.Popen(command(source), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        data = read_session(process, sys.stdout.buffer)
+        data = read_session(process, sys.stdout.buffer, mode=mode)
         document = {
             "owner": "Florin lead / T030",
-            "purpose": "Read-only compatibility evidence; no provisioning",
+            "purpose": f"Read-only {mode} evidence; no provisioning",
             "review_by": "2026-11-08",
             "retention": "Integrate validated metadata and hashes in T030; remove this local report after exact-byte archival is verified",
             "payload_sha256": hashlib.sha256(source.encode()).hexdigest(),
             "transport_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "metadata": data,
         }
+        if mode == "admission-v2":
+            document["validator_sha256"] = hashlib.sha256(
+                Path(pace_admission_validation.__file__).read_bytes()
+            ).hexdigest()
         fd = os.open(
             report.name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=directory
         )
@@ -315,9 +352,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["collect"])
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--mode", choices=["compatibility", "admission-v2"], default="compatibility")
     args = parser.parse_args()
     try:
-        collect_report(args.report)
+        collect_report(args.report, mode=args.mode)
     except (OSError, ValueError, TimeoutError, subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
         # Only our fixed local messages are safe. Generic exceptions may contain
         # captured JSON, authentication output, paths or other external text.

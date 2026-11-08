@@ -30,6 +30,16 @@
       "confirmed_rejection": "Original validator rejects ordinary SGR color escapes in quota stdout. Narrow validation now permits only quota SGR while retaining original JSON evidence and refusing other controls.",
       "additional_correction": "Producer newline prevents a separately reproduced unterminated-prompt framing bug; fixed local diagnostics expose rejection reasons without external exception text.",
       "scope": "Local recovery and inert checks only; no lead SSH, installation, allocation, model access or remote writes."
+    },
+    "admission_v2": {
+      "status": "Prepared for exact-helper lead review; not executed",
+      "payload": "scripts/slurm/pace_admission.py",
+      "validator": "scripts/slurm/pace_admission_validation.py",
+      "mode": "admission-v2",
+      "transport": "Existing pace_preflight confined route and separate SSH sessions, unchanged",
+      "observations": "Fixed quota/path, parent device/statvfs and longest matching mount; inherited association limits, both job and partition QoS, target partition; selected Slurm and observed-path cgroup configuration only",
+      "limits": "12 seconds per command; 150-second cooperative payload deadline and 155-second hard alarm; existing 240-second session, 131072-byte report and 262144-byte stream limits",
+      "interpretation": "Unknown fields remain unknown. No filesystem allocation bound, scheduler admission, future job containment/termination, installation or authorization is inferred."
     }
   },
   "historical_evidence": [
@@ -102,7 +112,7 @@
     "local_export": "pace_export binds the fixed committed controller FILES and supplied allocation evidence into an exclusive local bundle. pace_launch adds a length/hash-checked frame and exclusive receiver, but has no SSH/SFTP client or live transport. Evidence hashes do not establish allocation-policy truth; filesystem deadlines remain cooperative.",
     "cpu_launcher": "pace_launch renders the held CPU script and starts stdlib-first pace_trampoline. The trampoline creates an exclusive logs/cpu-<job-id>.log before importing launcher code, supervises the pace_launch.run_job child through pace_runtime, and caps combined metadata/output at 1 MB without a global file-size limit. It records only validated job identity and separate child-group-signal/direct-reap results; this is not whole-job termination proof. Existing submit intent, parent fsync, persisted sbatch ID, fresh admission, pidinfo/cgroup and receiver evidence checks are fixture-tested. No live PACE transport, allocation, site containment or install evidence is recorded."
   },
-  "next_action": "PR #96 closed unmerged after its bounded recovery. Replacement T030 epoch 6, session 62078662-bb97-46a3-b741-de7d9ae5ee1c, preserves the retained head and repairs isolated imports, retry durability and historical authority recovery for fresh review. Christopher remains accountable. Review the replacement exact head and the proposed read-only admission collector before further work. No live transport, CPU submission or installation is authorized by this record; current quota/filesystem/site-containment evidence and concrete-plan review remain required. Actual environment/package/ABI/checkpoint proof remains absent; all compute and scientific gates stay false.",
+  "next_action": "Review the replacement PR #110 exact head, including the separate v2 read-only admission helper and validator, before giving the owner its fixed command. No v2 collection or remote action has occurred. T030 epoch 6, session 62078662-bb97-46a3-b741-de7d9ae5ee1c, retains the prior work; Christopher remains accountable. Current quota/filesystem/site-containment evidence and concrete-plan review remain required. Actual environment/package/ABI/checkpoint proof remains absent; all compute and scientific gates stay false.",
   "retention": {
     "review_by": "2026-11-08",
     "consumer": "T030 provisioning reviewer and T006 manifest owner",

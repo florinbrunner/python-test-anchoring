@@ -25,6 +25,7 @@ from types import SimpleNamespace
 from typing import Any
 from unittest.mock import patch
 
+from scripts.slurm import pace_admission as admission_remote
 from scripts.slurm import pace_export as export
 from scripts.slurm import pace_install as install
 from scripts.slurm import pace_launch as launch
@@ -281,6 +282,471 @@ class PacePreflightTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "manually"):
                 local.collect_report(Path("/not-created.json"))
             spawn.assert_not_called()
+
+
+class PaceAdmissionTests(unittest.TestCase):
+    def test_v2_capture_preserves_v1_and_discards_authentication_bytes(self):
+        data = self.admission_validation_sample()
+        content = (
+            "Password: \n"
+            + admission_remote.BEGIN
+            + "\n"
+            + json.dumps(data)
+            + "\n"
+            + admission_remote.END
+            + "\n"
+        ).encode()
+        capture = local.MetadataCapture("admission-v2")
+        for index in range(0, len(content), 7):
+            capture.feed(content[index : index + 7])
+        self.assertEqual(capture.result(), data)
+        self.assertNotIn(b"Password", capture.payload)
+        legacy = local.MetadataCapture()
+        legacy.feed(frame(sample()))
+        self.assertEqual(legacy.result(), sample())
+        wrong = local.MetadataCapture("admission-v2")
+        wrong.feed(frame(sample()))
+        with self.assertRaisesRegex(local.CollectionError, "Incomplete"):
+            wrong.result()
+        duplicate = local.MetadataCapture("admission-v2")
+        raw = json.dumps(data).replace('"schema_version": 2', '"schema_version": 2, "schema_version": 2')
+        duplicate.feed((admission_remote.BEGIN + "\n" + raw + "\n" + admission_remote.END + "\n").encode())
+        with self.assertRaisesRegex(local.CollectionError, "Duplicate"):
+            duplicate.result()
+
+    def test_fixed_read_only_commands_and_inherited_limit_requests(self):
+        self.assertEqual(
+            set(admission_remote.COMMANDS), {"quota", "association", "qos", "partition", "config"}
+        )
+        self.assertEqual(admission_remote.COMMANDS["quota"], ["/opt/pace-common/bin/pace-quota"])
+        for name in ("association", "qos"):
+            self.assertEqual(
+                admission_remote.COMMANDS[name][:3], ["/opt/slurm/26.05.4/bin/sacctmgr", "-r", "-nP"]
+            )
+            self.assertNotIn("WOPLimits", " ".join(admission_remote.COMMANDS[name]))
+        self.assertIn("name=coc-ice,coc-cpu", admission_remote.COMMANDS["qos"])
+        self.assertEqual(
+            admission_remote.COMMANDS["partition"],
+            ["/opt/slurm/26.05.4/bin/scontrol", "-o", "show", "partition", "coc-cpu"],
+        )
+        self.assertEqual(admission_remote.HARD_SECONDS, 155)
+
+    def test_config_projection_preserves_exact_selected_lines_and_unknown_fields(self):
+        raw = "AuthInfo = fixture-secret\nClusterName = ice-slurm\nKillWait = 30\nKillWait = 40\nTaskPlugin = task/cgroup\n"
+        selected = admission_remote.project_output("config", raw)
+        self.assertNotIn("fixture-secret", selected)
+        self.assertEqual(selected, raw.split("\n", 1)[1])
+        fields = admission_remote.parse_fields("config", selected, "ok")
+        self.assertEqual(fields["ClusterName"], "ice-slurm")
+        self.assertIsNone(fields["KillWait"])
+        self.assertIsNone(fields["SLURM_CONF"])
+        for status in ("timeout", "output_limit", "invalid", "unavailable", "nonzero"):
+            self.assertTrue(
+                all(
+                    value is None
+                    for value in admission_remote.parse_fields("config", selected, status).values()
+                )
+            )
+        self.assertIsNone(admission_remote.parse_fields("config", "KillWait =\n", "ok")["KillWait"])
+
+    def test_partition_and_account_rows_refuse_missing_duplicate_and_truncated_identity(self):
+        output = admission_remote.project_output(
+            "partition", "PartitionName=coc-cpu State=UP Nodes=private-node MaxTime=00:30:00\n"
+        )
+        self.assertNotIn("private-node", output)
+        self.assertEqual(admission_remote.parse_fields("partition", output, "ok")["State"], "UP")
+        self.assertIsNone(admission_remote.parse_fields("partition", output + output, "ok")["State"])
+        values = ["ice-slurm", "coc", "fbrunner3", "", "coc-ice", "", "", "", "", "", "", ""]
+        row = "|".join(values) + "|\n"
+        parsed = admission_remote.parse_fields("association", row, "ok")["rows"]
+        self.assertIsNone(parsed[0]["MaxTRES"])
+        for broken in (row + row, row.replace("fbrunner3", "other"), "ice-slurm|coc|\n"):
+            self.assertIsNone(admission_remote.parse_fields("association", broken, "ok")["rows"])
+        qos = "coc-ice|" + "|" * (len(admission_remote.QOS_FIELDS) - 1) + "\n"
+        self.assertIsNone(admission_remote.parse_fields("qos", qos, "ok")["rows"])
+
+    def test_mount_selection_is_longest_component_match_without_policy_inference(self):
+        rows = (
+            "1 0 0:1 / / rw - rootfs rootfs rw\n"
+            "2 1 8:1 / /storage rw - xfs /dev/example rw\n"
+            "3 2 8:2 / /storage/ice1 rw - gpfs fixture rw\n"
+            "4 2 8:3 / /storage/ice10 rw - xfs wrong rw\n"
+        )
+        result = admission_remote.parse_mountinfo(rows, admission_remote.PARENT)
+        assert result is not None
+        self.assertEqual(result["mount_id"], "3")
+        self.assertEqual(set(result), set(admission_remote.MOUNT_FIELDS))
+        self.assertIsNone(admission_remote.parse_mountinfo(rows.rstrip(), admission_remote.PARENT))
+        self.assertIsNone(
+            admission_remote.parse_mountinfo(
+                rows + rows.splitlines(keepends=True)[2], admission_remote.PARENT
+            )
+        )
+        self.assertIsNone(admission_remote.parse_mountinfo("malformed\n", admission_remote.PARENT))
+
+    def test_no_cgroup_search_without_observed_canonical_config_path(self):
+        for value in (None, "", "relative/slurm.conf", "/etc/../slurm.conf", "/etc/slurm/other.conf"):
+            with self.subTest(value=value), patch.object(admission_remote, "open_directory") as opened:
+                row = admission_remote.cgroup_metadata({"SLURM_CONF": value})
+                self.assertEqual(row["status"], "unavailable")
+                self.assertIsNone(row["path"])
+                opened.assert_not_called()
+
+    def test_cgroup_projection_and_symlink_refusal_are_read_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            target = root / "cgroup.conf"
+            content = "UnrelatedSecret = fixture-secret\nCgroupPlugin = cgroup/v2\nCgroupJobIdPaths = no\n"
+            target.write_text(content)
+            original_open = admission_remote.open_directory
+            original_fstat = os.fstat
+
+            def owned(fd):
+                info = original_fstat(fd)
+                values = {
+                    key: getattr(info, key)
+                    for key in (
+                        "st_mode",
+                        "st_nlink",
+                        "st_gid",
+                        "st_dev",
+                        "st_ino",
+                        "st_size",
+                        "st_mtime_ns",
+                        "st_ctime_ns",
+                    )
+                }
+                return SimpleNamespace(st_uid=0, **values)
+
+            with (
+                patch.object(
+                    admission_remote, "open_directory", side_effect=lambda path, **_: original_open(path)
+                ),
+                patch.object(admission_remote.os, "fstat", side_effect=owned),
+            ):
+                observed = admission_remote.cgroup_metadata({"SLURM_CONF": str(root / "slurm.conf")})
+                self.assertEqual(observed["status"], "ok")
+                self.assertNotIn("fixture-secret", json.dumps(observed))
+                self.assertEqual(observed["observed_sha256"], hashlib.sha256(content.encode()).hexdigest())
+                self.assertEqual(observed["fields"]["CgroupJobIdPaths"], "no")
+                self.assertEqual(target.read_text(), content)
+                target.unlink()
+                target.symlink_to(root / "missing")
+                self.assertEqual(
+                    admission_remote.cgroup_metadata({"SLURM_CONF": str(root / "slurm.conf")})["status"],
+                    "error",
+                )
+
+    def test_untrusted_or_expired_command_never_spawns(self):
+        with (
+            patch.object(admission_remote, "trusted_executable", return_value=False),
+            patch.object(admission_remote.subprocess, "Popen") as spawn,
+        ):
+            for name in admission_remote.COMMANDS:
+                row = admission_remote.run_command(name, time.monotonic() + 1)
+                self.assertEqual(row["status"], "unavailable")
+                self.assertEqual(row["argv"], admission_remote.COMMANDS[name])
+            spawn.assert_not_called()
+
+    @unittest.skipUnless(hasattr(os, "waitid"), "Linux waitid(WNOWAIT) required")
+    def test_real_inert_command_filters_before_retention_and_bounds_flood(self):
+        raw = "AuthInfo = fixture-secret\nClusterName = ice-slurm\n"
+        command = [sys.executable, "-I", "-S", "-B", "-c", f"print({raw!r}, end='')"]
+        with (
+            patch.dict(admission_remote.COMMANDS, {"config": command}),
+            patch.object(admission_remote, "trusted_executable", return_value=True),
+        ):
+            row = admission_remote.run_command("config", time.monotonic() + 3)
+        self.assertEqual(row["status"], "ok")
+        self.assertEqual(row["stdout"], "ClusterName = ice-slurm\n")
+        # The injected test argv itself contains fixture text; production argv
+        # is fixed and contains no configuration values.
+        self.assertNotIn(
+            "fixture-secret", json.dumps({key: value for key, value in row.items() if key != "argv"})
+        )
+        self.assertEqual(row["observed_sha256"], hashlib.sha256(raw.encode()).hexdigest())
+        for code in ("import os; os.write(1, b'x' * 100000)", "import time; time.sleep(10)"):
+            with (
+                patch.dict(
+                    admission_remote.COMMANDS, {"config": [sys.executable, "-I", "-S", "-B", "-c", code]}
+                ),
+                patch.object(admission_remote, "trusted_executable", return_value=True),
+            ):
+                row = admission_remote.run_command("config", time.monotonic() + 0.2)
+            self.assertIn(row["status"], {"timeout", "output_limit"})
+            self.assertLessEqual(row["observed_bytes"], admission_remote.INPUT_LIMIT)
+            self.assertTrue(all(value is None for value in row["fields"].values()))
+
+    def admission_validation_sample(self):
+        from scripts.slurm import pace_admission as admission
+
+        timestamp = "2026-11-07T10:00:00+00:00"
+        empty_sha = hashlib.sha256(b"").hexdigest()
+        return {
+            "schema_version": 2,
+            "mode": "read-only-admission",
+            "observed_utc": timestamp,
+            "identity": {
+                "hostname": "login-fixture",
+                "uid": admission.EXPECTED_UID,
+                "principal": "fbrunner3",
+            },
+            "course_root": {
+                "components": [
+                    {"path": str(path), "exists": False}
+                    for path in reversed((admission.COURSE, *admission.COURSE.parents))
+                ],
+                "fresh_root_candidate": False,
+                "existing_root_refused": False,
+            },
+            "filesystem": {
+                "path": str(admission.PARENT),
+                "status": "unavailable",
+                "observed_utc": timestamp,
+                "st_dev": None,
+                "statvfs": None,
+                "mountinfo": {
+                    "status": "unavailable",
+                    "observed_bytes": 0,
+                    "observed_sha256": empty_sha,
+                    "selected_line": "",
+                    "mount": None,
+                },
+            },
+            "commands": {
+                name: {
+                    "argv": list(argv),
+                    "started_utc": timestamp,
+                    "finished_utc": timestamp,
+                    "status": "unavailable",
+                    "exit": None,
+                    "stdout": "",
+                    "stdout_sha256": empty_sha,
+                    "observed_bytes": 0,
+                    "observed_sha256": empty_sha,
+                    "projection": admission.PROJECTIONS[name],
+                    "fields": admission.parse_fields(name, "", "unavailable"),
+                }
+                for name, argv in admission.COMMANDS.items()
+            },
+            "cgroup_config": {
+                "path": None,
+                "observed_utc": timestamp,
+                "status": "unavailable",
+                "stdout": "",
+                "stdout_sha256": empty_sha,
+                "observed_bytes": 0,
+                "observed_sha256": empty_sha,
+                "fields": admission.parse_settings("", admission.CGROUP_FIELDS, "unavailable"),
+                "identity": None,
+            },
+            "launch_authorized": False,
+            "provisioning_authorized": False,
+            "runtime_verified": False,
+            "allocation_bound_verified": False,
+            "containment_verified": False,
+        }
+
+    def test_admission_validator_preserves_missing_observations_without_granting_authority(self):
+        from scripts.slurm import pace_admission_validation as validation
+
+        data = self.admission_validation_sample()
+        before = json.dumps(data, sort_keys=True)
+        validation.validate_metadata(data)
+        self.assertEqual(json.dumps(data, sort_keys=True), before)
+        for key in (
+            "launch_authorized",
+            "provisioning_authorized",
+            "runtime_verified",
+            "allocation_bound_verified",
+            "containment_verified",
+        ):
+            with self.subTest(key=key):
+                modified = self.admission_validation_sample()
+                modified[key] = True
+                with self.assertRaises(validation.CollectionError):
+                    validation.validate_metadata(modified)
+
+    def test_admission_validator_rejects_unbound_commands_digests_and_field_claims(self):
+        from scripts.slurm import pace_admission_validation as validation
+
+        for fault in (
+            "argv",
+            "digest",
+            "prefix_digest",
+            "prefix_size",
+            "projection",
+            "fields",
+            "exit",
+            "time",
+            "timezone",
+        ):
+            with self.subTest(fault=fault):
+                data = self.admission_validation_sample()
+                row = data["commands"]["quota"]
+                if fault == "argv":
+                    row["argv"].append("--unreviewed")
+                elif fault == "digest":
+                    row["stdout_sha256"] = "f" * 64
+                elif fault == "prefix_digest":
+                    row["observed_sha256"] = "f" * 64
+                elif fault == "prefix_size":
+                    row["observed_bytes"] = True
+                elif fault == "projection":
+                    row["projection"] = "unreviewed"
+                elif fault == "fields":
+                    row["fields"] = {"quota_reserved": True}
+                elif fault == "exit":
+                    row["status"], row["exit"] = "ok", True
+                elif fault == "time":
+                    row["finished_utc"] = "2026-11-07T09:59:59+00:00"
+                else:
+                    row["finished_utc"] = "2026-11-07T10:00:00"
+                with self.assertRaises(validation.CollectionError):
+                    validation.validate_metadata(data)
+
+    def test_admission_validator_quota_controls_are_narrow_and_exact_bytes_remain(self):
+        from scripts.slurm import pace_admission_validation as validation
+
+        data = self.admission_validation_sample()
+        row = data["commands"]["quota"]
+        output = "\x1b[91mICE Storage\x1b[m\n"
+        row.update(
+            stdout=output,
+            stdout_sha256=hashlib.sha256(output.encode()).hexdigest(),
+            observed_bytes=len(output.encode()),
+            observed_sha256=hashlib.sha256(output.encode()).hexdigest(),
+        )
+        validation.validate_metadata(data)
+        self.assertEqual(row["stdout"], output)
+        for output in ("\x1b[2J", "\x1b]0;title\x07", "\x00", "\x7f"):
+            with self.subTest(output=repr(output)):
+                row.update(stdout=output, stdout_sha256=hashlib.sha256(output.encode()).hexdigest())
+                with self.assertRaises(validation.CollectionError):
+                    validation.validate_metadata(data)
+        data = self.admission_validation_sample()
+        data["identity"]["hostname"] = "\x1b[31mhost"
+        with self.assertRaises(validation.CollectionError):
+            validation.validate_metadata(data)
+
+    def test_admission_validator_checks_mount_source_and_raw_statvfs_without_policy_claim(self):
+        from scripts.slurm import pace_admission as admission
+        from scripts.slurm import pace_admission_validation as validation
+
+        data = self.admission_validation_sample()
+        fs = data["filesystem"]
+        line = "33 22 8:1 / /storage rw - xfs /dev/fixture rw\n"
+        fs.update(status="ok", st_dev=1, statvfs={key: 4096 for key in admission.STATVFS_FIELDS})
+        fs["mountinfo"] = {
+            "status": "ok",
+            "observed_bytes": len(line.encode()),
+            "observed_sha256": hashlib.sha256(line.encode()).hexdigest(),
+            "selected_line": line,
+            "mount": admission.parse_mountinfo(line, admission.PARENT),
+        }
+        validation.validate_metadata(data)
+        self.assertFalse(data["allocation_bound_verified"])
+        fs["mountinfo"]["mount"]["source"] = "/dev/unobserved"
+        with self.assertRaises(validation.CollectionError):
+            validation.validate_metadata(data)
+        fs["mountinfo"]["mount"] = admission.parse_mountinfo(line, admission.PARENT)
+        fs["statvfs"][admission.STATVFS_FIELDS[0]] = True
+        with self.assertRaises(validation.CollectionError):
+            validation.validate_metadata(data)
+
+    def test_admission_validator_requires_derived_cgroup_path_and_trusted_file_identity(self):
+        from scripts.slurm import pace_admission as admission
+        from scripts.slurm import pace_admission_validation as validation
+
+        data = self.admission_validation_sample()
+        output = admission.project_output("config", "SLURM_CONF = /etc/slurm/slurm.conf\n")
+        row = data["commands"]["config"]
+        row.update(
+            status="ok",
+            exit=0,
+            stdout=output,
+            stdout_sha256=hashlib.sha256(output.encode()).hexdigest(),
+            observed_bytes=len(output.encode()),
+            observed_sha256=hashlib.sha256(output.encode()).hexdigest(),
+            fields=admission.parse_fields("config", output, "ok"),
+        )
+        config = data["cgroup_config"]
+        output = admission.project_settings("CgroupPlugin = cgroup/v2\n", admission.CGROUP_FIELDS)
+        config.update(
+            path="/etc/slurm/cgroup.conf",
+            status="ok",
+            stdout=output,
+            stdout_sha256=hashlib.sha256(output.encode()).hexdigest(),
+            observed_bytes=len(output.encode()),
+            observed_sha256=hashlib.sha256(output.encode()).hexdigest(),
+            fields=admission.parse_settings(output, admission.CGROUP_FIELDS, "ok"),
+            identity={
+                "uid": 0,
+                "gid": 0,
+                "mode": stat.S_IFREG | 0o644,
+                "device": 1,
+                "inode": 5,
+                "size": len(output.encode()),
+            },
+        )
+        validation.validate_metadata(data)
+        self.assertFalse(data["containment_verified"])
+        original = json.loads(json.dumps(data))
+        for fault in ("path", "owner", "writable", "symlink", "size", "extra_setting", "field_claim"):
+            with self.subTest(fault=fault):
+                changed = json.loads(json.dumps(original))
+                config = changed["cgroup_config"]
+                if fault == "path":
+                    config["path"] = "/etc/elsewhere/cgroup.conf"
+                elif fault == "owner":
+                    config["identity"]["uid"] = admission.EXPECTED_UID
+                elif fault == "writable":
+                    config["identity"]["mode"] |= 0o020
+                elif fault == "symlink":
+                    config["identity"]["mode"] = stat.S_IFLNK | 0o777
+                elif fault == "size":
+                    config["identity"]["size"] += 1
+                elif fault == "extra_setting":
+                    config["stdout"] += "UnreviewedSetting = secret\n"
+                    config["stdout_sha256"] = hashlib.sha256(config["stdout"].encode()).hexdigest()
+                else:
+                    config["fields"]["InventedContainment"] = "yes"
+                with self.assertRaises(validation.CollectionError):
+                    validation.validate_metadata(changed)
+
+    def test_admission_validator_malformed_records_have_fixed_local_diagnostics(self):
+        from scripts.slurm import pace_admission_validation as validation
+
+        for key in ("identity", "course_root", "filesystem", "commands", "cgroup_config"):
+            with self.subTest(key=key):
+                data = self.admission_validation_sample()
+                data[key] = "external-secret-text"
+                with self.assertRaises(validation.CollectionError) as caught:
+                    validation.validate_metadata(data)
+                self.assertNotIn("external-secret-text", str(caught.exception))
+
+    def test_admission_validator_accepts_actual_collector_with_unavailable_tools(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        from scripts.slurm import pace_admission as admission
+        from scripts.slurm import pace_admission_validation as validation
+
+        sample = self.admission_validation_sample()
+        with (
+            patch.object(admission.os, "getuid", return_value=admission.EXPECTED_UID),
+            patch.object(admission.pwd, "getpwuid", return_value=SimpleNamespace(pw_name="fbrunner3")),
+            patch.object(admission.platform, "node", return_value="login-fixture"),
+            patch.object(admission, "course_metadata", return_value=sample["course_root"]),
+            patch.object(admission, "filesystem_metadata", return_value=sample["filesystem"]),
+            patch.object(admission, "trusted_executable", return_value=False),
+            patch.object(admission.subprocess, "Popen") as spawn,
+        ):
+            observed = admission.collect()
+        spawn.assert_not_called()
+        validation.validate_metadata(observed)
+        self.assertTrue(all(row["status"] == "unavailable" for row in observed["commands"].values()))
+        self.assertFalse(observed["containment_verified"])
 
 
 class WheelStageTests(unittest.TestCase):

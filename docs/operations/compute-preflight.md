@@ -223,6 +223,52 @@ Missing, truncated or failed observations remain unresolved. Login metadata and
 installed Slurm documentation do not establish compute-node CUDA compatibility.
 The helper preserves historical evidence and does not activate generation.
 
+### Prepared v2 admission observations
+
+The separate [`pace_admission.py`](../../scripts/slurm/pace_admission.py) payload
+and [validator](../../scripts/slurm/pace_admission_validation.py) prepare the next
+read-only observation. Version 1 collection, framing and archived reports remain
+available. Version 2 has separate frame markers and requires `--mode admission-v2`;
+it does not silently change the old helper. The confined gateway and SSH command
+remain unchanged. From the exact reviewed checkout, the proposed owner command is:
+
+```sh
+'/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python' -m scripts.slurm.pace_preflight collect --mode admission-v2 --report '/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-admission-T030-e6.json'
+```
+
+This command is prepared for exact-helper lead review; it has not been run. The
+payload repeats only the fixed course path metadata and trusted quota query. It
+records the fixed parent's device and raw `statvfs` values, with the unique longest
+matching bounded `/proc/self/mountinfo` line. These observations do not establish
+physical allocation rounding or a conservative installation charging bound.
+
+The five fixed command argument lists are in `pace_admission.COMMANDS`. Slurm
+queries use the verified `/opt/slurm/26.05.4/bin` executables, the `ice-slurm` /
+`coc` / `fbrunner3` association with inherited limits, both `coc-ice` and `coc-cpu`
+QoS records, and the `coc-cpu` partition. The collector filters `scontrol show config`
+inside the remote process before retaining output; unrelated configuration lines
+are discarded. Partition output retains only selected exact tokens. It reads
+`cgroup.conf` only beside an observed canonical `SLURM_CONF` path, through a
+non-symlink, root-owned, non-writable directory chain and regular file. No path
+search or guessed fallback occurs. `CgroupJobIdPaths` remains an observation;
+the launcher does not guess how a site names a future job's cgroup.
+
+Each command retains fixed argv, timestamps, status, exit code, selected output
+and its digest, and the byte count/digest of the observed input prefix. A hash of
+discarded input is provenance, not a retained whole configuration dump. Input is
+capped at 65,536 bytes for filtered configuration/partition and mount observations;
+command retained output remains capped at 16,384 bytes. Commands have 12 seconds,
+the payload has a 150-second cooperative deadline and 155-second hard alarm, and
+the existing 240-second session, 131,072-byte report and 262,144-byte stream caps
+remain. Missing, duplicate, malformed or truncated fields stay unknown. The
+validator rejects changed argv, hashes, unselected configuration and false claims
+of permission or verification. It retains no authentication/banner bytes.
+
+All launch, provisioning, runtime, filesystem-bound and containment flags remain
+false. Login policy cannot prove future compute-job resource enforcement or
+termination, reserve storage or guarantee scheduler admission. Filesystem policy
+still needs independent support, and actual installation remains outstanding.
+
 Installation must happen inside a separately reviewed, bounded **CPU-only Slurm
 allocation**, following the existing T+ID installation policy. Recovered metadata
 supports `coc-cpu` / `coc` / `coc-ice` as a candidate for 2 CPUs, 8 GiB and 30 minutes,
