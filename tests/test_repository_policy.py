@@ -12,6 +12,7 @@ from unittest.mock import patch
 from scripts.quality import (
     CURATION_TYPE_FIXTURES,
     HISTORICAL_SANDBOX_SOURCES,
+    MBPP226_SOURCE,
     MBPP_ASSET_SHA256,
     MBPP_ASSET_URL,
     MBPP_ASSET_VERSION,
@@ -19,6 +20,7 @@ from scripts.quality import (
     quality_paths,
     sandbox_fixture_digests,
     target_lock_pins,
+    verified_source_input_finding,
 )
 from scripts.quality import main as quality_main
 from scripts.repository_policy import check_branch, owner_for
@@ -352,6 +354,193 @@ class QualityInventoryTests(unittest.TestCase):
                         with self.assertRaises(SystemExit) as failure:
                             quality_main()
                         self.assertEqual(failure.exception.code, 1)
+
+    def test_public_source_inputs_require_verified_identity_provenance_and_exact_fields(self):
+        value = "".join(chr(code) for code in range(97, 123))
+        record: dict[str, Any] = {
+            "task_id": "Mbpp/226",
+            "prompt": value,
+            "entry_point": "inert_fixture",
+            "canonical_solution": "inert source; never execute",
+            "contract": "",
+            "assertion": "",
+            "base_input": [[value]],
+            "atol": 0,
+            "plus_input": [[value], ['escaped "string"\n']],
+        }
+        identity = (
+            "sha256:"
+            + hashlib.sha256(
+                (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode()
+            ).hexdigest()
+        )
+        provenance_record = {
+            "evaluator": {
+                "provenance": {
+                    "source_url": MBPP_ASSET_URL,
+                    "version": MBPP_ASSET_VERSION,
+                    "asset_sha256": MBPP_ASSET_SHA256,
+                }
+            }
+        }
+        cases = (
+            "verified",
+            "escaped-string",
+            "production-pin",
+            "wrong-path",
+            "wrong-detector",
+            "wrong-fingerprint",
+            "wrong-line",
+            "bool-line",
+            "prompt-line",
+            "base-input-line",
+            "mutated-input",
+            "mutated-source",
+            "extra-field",
+            "extra-occurrence",
+            "moved-field",
+            "duplicate-source-key",
+            "duplicate-provenance-key",
+            "compact-json",
+            "missing-newline",
+            "invalid-json",
+            "nonfinite-value",
+            "wrong-task",
+            "wrong-shape",
+            "unknown-identity",
+            "wrong-url",
+            "wrong-version",
+            "wrong-asset",
+            "missing-source",
+            "missing-provenance",
+            "large-source",
+            "large-provenance",
+            "source-directory",
+            "source-symlink",
+            "provenance-symlink",
+            "outside-parent",
+        )
+        for case in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory) / "checkout"
+                data: dict[str, Any] = deepcopy(record)
+                provenance_data = deepcopy(provenance_record)
+                provenance = provenance_data["evaluator"]["provenance"]
+                name = "records/curation/moved.json" if case == "wrong-path" else MBPP226_SOURCE
+                path = root / name
+                provenance_path = root / "records/curation/mbpp-4-development.json"
+                path.parent.mkdir(parents=True)
+                if case == "mutated-input":
+                    data["plus_input"][0][0] += "changed"
+                elif case == "mutated-source":
+                    data["canonical_solution"] += "changed"
+                elif case == "extra-field":
+                    data["extra"] = 1
+                elif case == "extra-occurrence":
+                    data["plus_input"].append([value])
+                elif case == "moved-field":
+                    data["other_input"] = data.pop("plus_input")
+                elif case == "nonfinite-value":
+                    data["atol"] = float("nan")
+                elif case == "wrong-task":
+                    data["task_id"] = "Mbpp/227"
+                elif case == "wrong-shape":
+                    data["plus_input"][0] = value
+                elif case == "wrong-url":
+                    provenance["source_url"] = "https://example.invalid/asset"
+                elif case == "wrong-version":
+                    provenance["version"] = "unverified"
+                elif case == "wrong-asset":
+                    provenance["asset_sha256"] = "unverified"
+                text = json.dumps(data, indent=None if case == "compact-json" else 2) + "\n"
+                provenance_text = json.dumps(provenance_data, indent=2) + "\n"
+                if case == "duplicate-source-key":
+                    text = text.replace("{\n", ' {\n  "task_id": "hidden",\n', 1)
+                elif case == "duplicate-provenance-key":
+                    provenance_text = provenance_text.replace(
+                        '      "version":', '      "version": "hidden",\n      "version":', 1
+                    )
+                elif case == "missing-newline":
+                    text = text.rstrip("\n")
+                elif case == "invalid-json":
+                    text = "{"
+                elif case == "large-source":
+                    text += " " * 1_000_001
+                elif case == "large-provenance":
+                    provenance_text += " " * 1_000_001
+                path.write_text(text)
+                provenance_path.write_text(provenance_text)
+                original_lines = (json.dumps(record, indent=2) + "\n").splitlines()
+                value_lines = [i for i, line in enumerate(original_lines, 1) if json.dumps(value) in line]
+                line = value_lines[-1]
+                finding_value = value
+                if case == "escaped-string":
+                    finding_value = record["plus_input"][1][0]
+                    line = next(
+                        i for i, line in enumerate(original_lines, 1) if json.dumps(finding_value) in line
+                    )
+                elif case == "wrong-line":
+                    line += 1
+                elif case == "prompt-line":
+                    line = value_lines[0]
+                elif case == "base-input-line":
+                    line = value_lines[1]
+                elif case == "wrong-fingerprint":
+                    finding_value = "unknown string"
+                entry = {
+                    "type": "Other Detector" if case == "wrong-detector" else "Base64 High Entropy String",
+                    "line_number": True if case == "bool-line" else line,
+                    "hashed_secret": hashlib.sha1(finding_value.encode()).hexdigest(),
+                }
+                if case in {"missing-source", "source-directory", "source-symlink"}:
+                    path.unlink()
+                    if case == "source-directory":
+                        path.mkdir()
+                    elif case == "source-symlink":
+                        target = root / "linked-source.json"
+                        target.write_text(text)
+                        path.symlink_to(target)
+                elif case == "missing-provenance":
+                    provenance_path.unlink()
+                elif case == "provenance-symlink":
+                    provenance_path.unlink()
+                    target = root / "linked-provenance.json"
+                    target.write_text(provenance_text)
+                    provenance_path.symlink_to(target)
+                elif case == "outside-parent":
+                    outside = Path(directory) / "outside"
+                    path.parent.rename(outside)
+                    path.parent.symlink_to(outside, target_is_directory=True)
+                if case == "production-pin":
+                    self.assertFalse(verified_source_input_finding(name, entry, root))
+                    continue
+                with patch(
+                    "scripts.quality.MBPP226_IDENTITY",
+                    identity if case != "unknown-identity" else "sha256:unknown",
+                ):
+                    self.assertEqual(
+                        verified_source_input_finding(name, entry, root),
+                        case in {"verified", "escaped-string"},
+                    )
+                    if case in {"verified", "wrong-fingerprint"}:
+                        (root / "config").mkdir()
+                        (root / "records/source-hashes.json").write_text("{}")
+                        (root / "config/models.json").write_text('{"approved_models": {}}')
+                        result = json.dumps({"results": {name: [entry]}}).encode()
+                        with (
+                            patch("scripts.quality.ROOT", root),
+                            patch("scripts.quality.quality_paths", return_value=[name]),
+                            patch("scripts.quality.run"),
+                            patch("scripts.quality.subprocess.check_output", return_value=result),
+                            patch("sys.argv", ["quality.py", "check"]),
+                            patch("sys.stderr", new_callable=io.StringIO),
+                        ):
+                            if case == "verified":
+                                quality_main()
+                            else:
+                                with self.assertRaises(SystemExit) as failure:
+                                    quality_main()
+                                self.assertEqual(failure.exception.code, 1)
 
     def test_review_digest_findings_require_recomputed_material_and_exact_review_lines(self):
         material = {

@@ -21,6 +21,10 @@ MBPP_ASSET_VERSION = "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14"
 MBPP_ASSET_SHA256 = (
     "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"  # pragma: allowlist secret
 )
+MBPP226_SOURCE = "records/curation/development-v1/candidates/mbpp-226-upstream.json"
+# PR #98: every field independently matched the checksum-verified official v0.2.0 asset.
+# Identity is SHA256 of sorted compact JSON plus a newline, not a submitted manifest.
+MBPP226_IDENTITY = "sha256:ead61931e7e0cec18e52184277b794d6d2465cb3267ade4fa9c396d8ffb8eecd"
 HISTORICAL_SANDBOX_SOURCES = "records/curation/validation-mbpp4/supplement-01/historical-sources.json"
 HISTORICAL_SANDBOX_IDENTITY = "sha256:0f18e831e96c3d00dd31a028a2153beff1ba7b2a463185bca421804613695459"
 
@@ -94,6 +98,87 @@ def unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
             raise ValueError("Duplicate JSON key")
         result[key] = value
     return result
+
+
+def verified_source_input_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Recognize an unchanged public Mbpp/226 input at its actual serialized field.
+
+    Parse source only as data. Neither the submitted finding manifest nor a declared
+    digest supplies authority; the complete record must match independent verification.
+    """
+    if name != MBPP226_SOURCE or entry.get("type") != "Base64 High Entropy String":
+        return False
+    try:
+        documents = []
+        for source in (name, "records/curation/mbpp-4-development.json"):
+            path = root / source
+            if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
+                return False
+            with path.open("rb") as stream:
+                raw = stream.read(1_000_001)
+            if len(raw) > 1_000_000:
+                return False
+            text = raw.decode("utf-8")
+            documents.append((text, json.loads(text, object_pairs_hook=unique_json_object)))
+        (text, record), (_, provenance_record) = documents
+        if (
+            type(record) is not dict
+            or set(record)
+            != {
+                "task_id",
+                "prompt",
+                "entry_point",
+                "canonical_solution",
+                "base_input",
+                "atol",
+                "plus_input",
+                "contract",
+                "assertion",
+            }
+            or record["task_id"] != "Mbpp/226"
+            or type(record["plus_input"]) is not list
+            or any(
+                type(inputs) is not list or len(inputs) != 1 or type(inputs[0]) is not str
+                for inputs in record["plus_input"]
+            )
+        ):
+            return False
+        identity = hashlib.sha256(
+            (json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+        ).hexdigest()
+        provenance = provenance_record["evaluator"]["provenance"]
+        if (
+            "sha256:" + identity != MBPP226_IDENTITY
+            or type(provenance) is not dict
+            or any(
+                provenance.get(key) != value
+                for key, value in {
+                    "source_url": MBPP_ASSET_URL,
+                    "version": MBPP_ASSET_VERSION,
+                    "asset_sha256": MBPP_ASSET_SHA256,
+                }.items()
+            )
+        ):
+            return False
+        canonical = json.dumps(record, indent=2, allow_nan=False)
+        if text != canonical + "\n":
+            return False
+        # Mark only /plus_input/<index>/0. JSON escaping keeps every string on one
+        # serialized line, so differences identify the actual fields, not similar text.
+        for inputs in record["plus_input"]:
+            inputs[0] = None
+        marked = json.dumps(record, indent=2, allow_nan=False).splitlines()
+        lines = canonical.splitlines()
+        line_number = entry.get("line_number")
+        permitted_lines = {
+            i for i, (before, after) in enumerate(zip(lines, marked, strict=True), 1) if before != after
+        }
+        if type(line_number) is not int or line_number not in permitted_lines:
+            return False
+        value = json.loads(lines[line_number - 1])
+        return entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, RecursionError):
+        return False
 
 
 def verified_review_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
@@ -405,6 +490,7 @@ def main() -> None:
                 entry["type"] == "Hex High Entropy String" and entry["hashed_secret"] in public_fingerprints
             )
             and not verified_dataset_finding(name, entry, ROOT)
+            and not verified_source_input_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)
             and not verified_curation_output_finding(name, entry, ROOT)
         ]
