@@ -2,7 +2,7 @@
   "version": 1,
   "task": "T030",
   "owner": "Florin lead; Christopher accountable for inference",
-  "status": "Partial preparation; owner-run v2 admission report archived and association/QoS parser corrected offline; quota, mount and cgroup observations remain unresolved; provisioning pending",
+  "status": "Partial preparation; owner-run v2 evidence archived and parsed offline; separate targeted follow-up prepared for quota, exact-parent mount and configured cgroup path, not run; provisioning pending",
   "recorded_date": "2026-11-07",
   "launch_authorized": false,
   "provisioning_authorized": false,
@@ -20,7 +20,7 @@
       "metadata_bytes": 131072,
       "session_output_bytes": 262144
     },
-    "remaining_action": "Review the exact owner report archive and separate corrected association/QoS derivation, then prepare a targeted read-only plan for missing quota, mount and cgroup observations. No repeat login is needed for the retained association/QoS rows. Independent filesystem allocation policy and all provisioning gates remain required.",
+    "remaining_action": "Independently review the exact targeted follow-up payload, validator and unchanged transport route before any owner command. The existing association/QoS rows need no repeat login. Independent quantitative filesystem policy and all provisioning gates remain required.",
     "latest_attempt": {
       "reported_date": "2026-11-07",
       "observed_at": "2026-11-07T18:58:53.674112+00:00",
@@ -42,7 +42,18 @@
       "interpretation": "Unknown fields remain unknown. No filesystem allocation bound, scheduler admission, future job containment/termination, installation or authorization is inferred.",
       "evidence": "records/compute/2026-11-08-admission-report/observation.json",
       "derivation": "records/compute/2026-11-08-admission-report/derivation.json",
-      "remaining": "Fresh quota timed out, mountinfo exceeded its bound and cgroup configuration read returned error. The lead owns a targeted follow-up plan; no new probe, global limit change or authentication request is part of this correction."
+      "remaining": "Fresh quota timed out, mountinfo exceeded its bound and cgroup configuration returned error with unknown cause. These historical failures remain unchanged; a separate v3 follow-up is prepared but has not run."
+    },
+    "admission_followup_v3": {
+      "status": "Prepared locally; not executed on PACE; fresh exact-helper review required before owner action",
+      "payload": "scripts/slurm/pace_followup.py",
+      "validator": "scripts/slurm/pace_followup_validation.py",
+      "mode": "admission-followup-v3",
+      "transport": "Existing pace_preflight confined route, unchanged; report binds every imported repository helper",
+      "observations": "Fixed quota once with 45-second timeout; exact held parent fdinfo mnt_id and matching bounded mountinfo record; exact /etc/slurm/cgroup.conf based on the archived v2 SLURM_CONF observation, with trusted observed symlink traversal or precise failure diagnostics",
+      "bounds": "155-second hard payload deadline through emission; 240-second session; 131072-byte report; 262144-byte session stream; 16384-byte command/selected output; 1048576-byte, 8192-line, 16384-byte-per-line mount stream; 65536-byte cgroup file; at most 8 symlinks and 64 component observations",
+      "report_path": ".agent-state/pace-admission-followup-T030-e6.json",
+      "interpretation": "All five authorization/verification flags false. Historical failures remain unknown until separately collected evidence is reviewed. Mount metadata cannot establish quantitative allocation charges, and configuration cannot establish future job limits or termination. No installation, launch, path search, repeat association/QoS inventory or current authentication request."
     }
   },
   "historical_evidence": [
@@ -119,7 +130,7 @@
     "local_export": "pace_export binds the fixed committed controller FILES and supplied allocation evidence into an exclusive local bundle. pace_launch adds a length/hash-checked frame and exclusive receiver, but has no SSH/SFTP client or live transport. Evidence hashes do not establish allocation-policy truth; filesystem deadlines remain cooperative.",
     "cpu_launcher": "pace_launch renders the held CPU script and starts stdlib-first pace_trampoline. The trampoline creates an exclusive logs/cpu-<job-id>.log before importing launcher code, supervises the pace_launch.run_job child through pace_runtime, and caps combined metadata/output at 1 MB without a global file-size limit. It records only validated job identity and separate child-group-signal/direct-reap results; this is not whole-job termination proof. Existing submit intent, parent fsync, persisted sbatch ID, fresh admission, pidinfo/cgroup and receiver evidence checks are fixture-tested. The owner has completed read-only v2 metadata collection; no live CPU launch transport, allocation, site containment or install evidence is recorded."
   },
-  "next_action": "Review the exact archive, parser correction and separate offline derivation on PR #110. The owner has completed v2 collection; its quota timeout, mountinfo output limit and cgroup read error remain unresolved. The lead owns the next targeted read-only probe plan and any later owner action; no new authentication request or remote step is authorized by this record. T030 epoch 6 remains in review with Christopher accountable. Independent filesystem policy, concrete installation review, actual environment/package/ABI/checkpoint proof and all scientific/run gates remain required.",
+  "next_action": "Fresh independent exact-head review of the separate targeted follow-up on PR #110; then the lead owns any owner collection request. The mode is prepared, not run. Original v2 quota timeout, mountinfo output limit and cgroup error remain unresolved. T030 epoch 6 remains in review with Christopher accountable. Independent filesystem allocation policy, concrete installation review, actual environment/package/ABI/checkpoint proof and all scientific/run gates remain required.",
   "retention": {
     "review_by": "2026-11-08",
     "consumer": "T030 provisioning reviewer and T006 manifest owner",

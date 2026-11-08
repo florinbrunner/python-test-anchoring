@@ -19,12 +19,23 @@ import time
 from pathlib import Path
 from typing import Any, BinaryIO
 
-from scripts.slurm import pace_admission, pace_admission_validation, pace_metadata
+from scripts.slurm import (
+    pace_admission,
+    pace_admission_validation,
+    pace_followup,
+    pace_followup_validation,
+    pace_metadata,
+)
 
 SESSION_SECONDS = 240
 REPORT_LIMIT = 131_072
 STREAM_LIMIT = 262_144
 QUOTA_SGR = re.compile(r"\x1b\[[0-9;]*m")
+PAYLOADS = {
+    "compatibility": pace_metadata,
+    "admission-v2": pace_admission,
+    pace_followup.MODE: pace_followup,
+}
 EXPECTED_COMMANDS = {
     "python_identity",
     "quota",
@@ -53,10 +64,10 @@ class MetadataCapture:
     """Bounded exact-line framing; discard all authentication/banner bytes."""
 
     def __init__(self, mode: str = "compatibility") -> None:
-        if mode not in {"compatibility", "admission-v2"}:
+        if mode not in PAYLOADS:
             raise CollectionError("Unexpected collection mode")
         self.mode = mode
-        self.markers = pace_admission if mode == "admission-v2" else pace_metadata
+        self.markers = PAYLOADS[mode]
         self.pending = bytearray()
         self.payload = bytearray()
         self.started = False
@@ -89,12 +100,17 @@ class MetadataCapture:
         try:
             data = (
                 json.loads(self.payload, object_pairs_hook=_unique_metadata)
-                if self.mode == "admission-v2"
+                if self.mode != "compatibility"
                 else json.loads(self.payload)
             )
         except (json.JSONDecodeError, UnicodeDecodeError):
             raise CollectionError("Invalid metadata JSON") from None
-        if self.mode == "admission-v2":
+        if self.mode == pace_followup.MODE:
+            try:
+                pace_followup_validation.validate_metadata(data)
+            except pace_followup_validation.CollectionError as error:
+                raise CollectionError(str(error)) from None
+        elif self.mode == "admission-v2":
             try:
                 pace_admission_validation.validate_metadata(data)
             except pace_admission_validation.CollectionError as error:
@@ -307,14 +323,29 @@ def report_directory(report: Path) -> int:
         raise
 
 
+def helper_hashes() -> dict[str, str]:
+    paths = [Path(__file__), Path(__file__).with_name("__init__.py")]
+    for module in (
+        pace_metadata,
+        pace_admission,
+        pace_admission_validation,
+        pace_followup,
+        pace_followup_validation,
+    ):
+        if not isinstance(module.__file__, str):
+            raise CollectionError("Helper source is unavailable")
+        paths.append(Path(module.__file__))
+    return {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+
+
 def collect_report(report: Path, *, mode: str = "compatibility") -> None:
-    if mode not in {"compatibility", "admission-v2"}:
+    if mode not in PAYLOADS:
         raise CollectionError("Unexpected collection mode")
     if not sys.stdin.isatty():
         raise CollectionError("Run manually in a local terminal; authentication is never automated")
     directory = report_directory(report)
     try:
-        payload = pace_admission if mode == "admission-v2" else pace_metadata
+        payload = PAYLOADS[mode]
         payload_path = payload.__file__
         if not isinstance(payload_path, str):
             raise CollectionError("Payload source is unavailable")
@@ -335,6 +366,13 @@ def collect_report(report: Path, *, mode: str = "compatibility") -> None:
             document["validator_sha256"] = hashlib.sha256(
                 Path(pace_admission_validation.__file__).read_bytes()
             ).hexdigest()
+        elif mode == pace_followup.MODE:
+            document["validator_sha256"] = hashlib.sha256(
+                Path(pace_followup_validation.__file__).read_bytes()
+            ).hexdigest()
+            # Bind every repository module imported by this transport, including
+            # inactive legacy modes. Historical v2 reports keep their schema.
+            document["helper_sha256"] = helper_hashes()
         fd = os.open(
             report.name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=directory
         )
@@ -343,7 +381,7 @@ def collect_report(report: Path, *, mode: str = "compatibility") -> None:
             output.write("\n")
             output.flush()
             os.fsync(output.fileno())
-        print("\nCompatibility inventory saved: " + str(report))
+        print("\nRead-only inventory saved: " + str(report))
     finally:
         os.close(directory)
 
@@ -352,7 +390,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["collect"])
     parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--mode", choices=["compatibility", "admission-v2"], default="compatibility")
+    parser.add_argument("--mode", choices=list(PAYLOADS), default="compatibility")
     args = parser.parse_args()
     try:
         collect_report(args.report, mode=args.mode)

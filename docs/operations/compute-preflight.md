@@ -449,10 +449,47 @@ lookup checks the recorded authority at observation time; new effects require
 current, unexpired authority. Retry synchronizes the existing intent and attempt
 namespace before submission.
 
-The next step is independent review of the owner-report archive and offline
-parser correction, followed by a targeted plan for the missing quota, mount and
-cgroup observations. Path, association and QoS data from the completed collection
-are retained; an independently supported filesystem allocation bound and actual
-job containment remain unresolved. Login configuration cannot prove whole-job termination. Owner-
-controlled PACE access, the 20 GB course storage ceiling, and all scientific and
-GPU/model gates remain unchanged.
+The owner-report archive and offline parser correction have scoped independent
+acceptance at `1a49ee8`. A separate `admission-followup-v3` mode is now prepared
+for the three missing observations. It has not run on PACE and needs independent
+review of its exact helper bytes before any owner command. The v2 report, archived
+helpers and parser bindings remain unchanged.
+
+The [follow-up payload](../../scripts/slurm/pace_followup.py) invokes only the
+fixed quota executable, once, with a 45-second timeout. It holds the exact parent
+directory descriptor, reads its Linux `mnt_id`, and retains only the matching
+mountinfo record after checking the device identity. The mount stream is capped
+at 1 MiB, 8,192 lines and 16 KiB per line; reaching a cap remains unknown. No
+directory tree is enumerated and no full mount table is retained.
+
+The cgroup read targets `/etc/slurm/cgroup.conf`, derived from the exact archived
+report's `/etc/slurm/slurm.conf` observation. It does not infer a new site path or
+search for alternatives. Held directory descriptors, no-follow opens and
+before/after identities bind root-owned, non-writable ancestors and the final
+regular file. At most eight specifically observed root-owned symlinks are
+followed; targets containing `.` or `..` components are refused rather than
+lexically changing their meaning. Failures retain the stage, component, numeric
+errno when available and relevant component metadata, without exception text.
+Only allowlisted configuration lines, including `CgroupJobIdPaths`, are retained;
+missing, duplicate or failed fields remain unknown.
+
+The existing confined transport route and 240-second session limit are unchanged.
+The hard 155-second payload deadline includes frame emission. Reports bind all
+imported helper hashes, use a separate output path and refuse overwrite; no
+authentication or banner bytes are saved. The following command is prepared for
+the lead's later exact-head review, not a current authentication request:
+
+```sh
+cd '/Users/florinbrunner/Documents/CSE 8803/course-project-T030-e6-62078662'
+../course-project/.venv/bin/python -m scripts.slurm.pace_preflight collect \
+  --mode admission-followup-v3 \
+  --report '/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-admission-followup-T030-e6.json'
+```
+
+The original quota timeout, mount output limit and cgroup error remain unresolved.
+Path, association and QoS data from the completed collection are retained. An
+independently supported quantitative filesystem allocation bound and actual job
+containment remain separate requirements: mount metadata and login configuration
+cannot establish either. All five authorization/verification flags stay false.
+Owner-controlled PACE access, the 20 GB ceiling, scientific and GPU/model gates,
+and November 19 readiness / November 26 recovery targets remain unchanged.

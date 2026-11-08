@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import ast
 import base64
+import copy
 import csv
 import hashlib
 import io
@@ -28,6 +30,8 @@ from unittest.mock import patch
 
 from scripts.slurm import pace_admission as admission_remote
 from scripts.slurm import pace_export as export
+from scripts.slurm import pace_followup as followup
+from scripts.slurm import pace_followup_validation as followup_validation
 from scripts.slurm import pace_install as install
 from scripts.slurm import pace_launch as launch
 from scripts.slurm import pace_layout as layout
@@ -3051,6 +3055,386 @@ class InstallationLayoutTests(unittest.TestCase):
             (target / "lib/python3.11/site-packages/extra").write_bytes(b"existing")
             with self.assertRaises(ValueError):
                 self.estimate(root, target, [self.fixture()])
+
+
+class TargetedFollowupTests(unittest.TestCase):
+    def quota_row(self, content="", status="unavailable", code=None):
+        return {
+            "argv": followup.QUOTA,
+            "timeout_seconds": 45,
+            "started_utc": "2026-11-08T06:00:00+00:00",
+            "finished_utc": "2026-11-08T06:00:01+00:00",
+            "status": status,
+            "exit": code,
+            "stdout": content,
+            "stdout_sha256": followup.digest(content.encode()),
+            "observed_bytes": len(content.encode()),
+            "observed_sha256": followup.digest(content.encode()),
+        }
+
+    def metadata(self):
+        with patch.object(followup, "open_parent", side_effect=FileNotFoundError(2, "private message")):
+            mount = followup.mount_observation()
+        with patch.object(followup.os, "open", side_effect=PermissionError(13, "private message")):
+            cgroup = followup.cgroup_observation()
+        return {
+            "schema_version": 3,
+            "mode": followup.MODE,
+            "observed_utc": "2026-11-08T06:00:00+00:00",
+            "identity": {"hostname": "login-fixture", "uid": followup.EXPECTED_UID, "principal": "fbrunner3"},
+            "quota": self.quota_row(),
+            "parent_mount": mount,
+            "cgroup_config": cgroup,
+            **dict.fromkeys(followup.FLAGS, False),
+        }
+
+    def test_failures_are_valid_evidence_without_exception_text_or_authority(self):
+        data = self.metadata()
+        followup_validation.validate_metadata(data)
+        self.assertEqual(data["parent_mount"]["failure"]["errno"], 2)
+        self.assertEqual(data["cgroup_config"]["failure"]["errno"], 13)
+        self.assertNotIn("private message", json.dumps(data))
+        self.assertTrue(all(data[key] is False for key in followup.FLAGS))
+
+    def test_quota_exact_command_status_counts_hash_and_sgr(self):
+        row = self.quota_row("\x1b[31mquota warning\x1b[0m\n", "timeout", 0)
+        followup_validation.validate_quota(row)
+        for key, value in (
+            ("argv", ["/bin/sh"]),
+            ("timeout_seconds", 12),
+            ("observed_bytes", 0),
+            ("observed_sha256", "0" * 64),
+            ("status", "unavailable"),
+            ("status", "invalid"),
+            ("status", "output_limit"),
+        ):
+            changed = {**row, key: value}
+            with self.subTest(key=key, value=value), self.assertRaises(followup_validation.CollectionError):
+                followup_validation.validate_quota(changed)
+        for content in ("\x1b[2J", "\x1b]bad\x07", "\x00", "\x7f"):
+            with self.subTest(content=content), self.assertRaises(followup_validation.CollectionError):
+                followup_validation.validate_quota(self.quota_row(content, "ok", 0))
+        with (
+            patch.object(followup, "trusted_executable", return_value=False),
+            patch.object(followup.subprocess, "Popen") as start,
+        ):
+            followup_validation.validate_quota(followup.quota())
+            start.assert_not_called()
+
+    @unittest.skipUnless(sys.platform == "linux" and hasattr(os, "waitid"), "Linux waitid required")
+    def test_actual_quota_child_success_timeout_and_output_limit(self):
+        cases = (
+            ("print('inert quota')", "ok", 1, followup.OUTPUT_LIMIT),
+            ("import time;time.sleep(10)", "timeout", 0.05, followup.OUTPUT_LIMIT),
+            ("import os;os.write(1,b'x'*65536)", "output_limit", 1, 128),
+            ("import os;os.write(1,b'\\xff')", "invalid", 1, followup.OUTPUT_LIMIT),
+        )
+        for source, expected, seconds, limit in cases:
+            with (
+                self.subTest(expected=expected),
+                patch.object(followup, "QUOTA", [sys.executable, "-I", "-S", "-B", "-c", source]),
+                patch.object(followup, "trusted_executable", return_value=True),
+                patch.object(followup, "QUOTA_SECONDS", seconds),
+                patch.object(followup, "OUTPUT_LIMIT", limit),
+            ):
+                result = followup.quota()
+                self.assertEqual(result["status"], expected)
+                self.assertLessEqual(result["observed_bytes"], limit)
+                result["timeout_seconds"] = 45
+                followup_validation.validate_quota(result)
+
+    def test_standalone_python37_syntax_and_older_runtime_helpers(self):
+        source = Path(followup.__file__).read_text()
+        ast.parse(source, feature_version=(3, 7))
+        self.assertNotIn("datetime.UTC", source)
+        self.assertNotIn("strict=True", source.replace("resolve(strict=True)", ""))
+        if Path("/usr/bin/python3").exists():
+            result = subprocess.run(
+                [
+                    "/usr/bin/python3",
+                    "-I",
+                    "-S",
+                    "-B",
+                    "-c",
+                    "import runpy; m=runpy.run_path(" + repr(str(Path(followup.__file__).resolve())) + "); "
+                    "assert m['timestamp']().endswith('+00:00'); "
+                    "assert m['mount_id']('mnt_id:\\t7\\n') == '7'",
+                ],
+                capture_output=True,
+                timeout=5,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr.decode())
+
+    def test_hard_deadline_interrupts_observations_and_frame_emission(self):
+        for stage in ("quota", "mount_observation", "cgroup_observation"):
+            with (
+                self.subTest(stage=stage),
+                patch.object(followup.signal, "signal"),
+                patch.object(followup.signal, "alarm"),
+                patch.object(followup, "quota", return_value={}) as quota_call,
+                patch.object(followup, "mount_observation", return_value={}) as mount_call,
+                patch.object(followup, "cgroup_observation", return_value={}) as cgroup_call,
+            ):
+                calls = {
+                    "quota": quota_call,
+                    "mount_observation": mount_call,
+                    "cgroup_observation": cgroup_call,
+                }
+                calls[stage].side_effect = followup.DeadlineExpired()
+                captured = io.StringIO()
+                with redirect_stdout(captured), self.assertRaises(SystemExit):
+                    followup.main()
+                self.assertNotIn(followup.END, captured.getvalue())
+                if stage == "quota":
+                    mount_call.assert_not_called()
+                if stage != "cgroup_observation":
+                    cgroup_call.assert_not_called()
+        with (
+            patch.object(followup, "collect", return_value={}),
+            patch.object(followup.signal, "signal"),
+            patch.object(followup.signal, "alarm") as alarm,
+        ):
+
+            def blocked_print(*args, **kwargs):
+                self.assertEqual(alarm.call_args.args, (followup.HARD_SECONDS,))
+                raise followup.DeadlineExpired()
+
+            with patch("builtins.print", side_effect=blocked_print), self.assertRaises(SystemExit):
+                followup.main()
+            self.assertEqual(alarm.call_args.args, (0,))
+
+    def mount_fixture(self, root, raw, *, fdinfo=b"mnt_id:\t7\n"):
+        info = os.stat(root)
+        selected = f"7 1 {os.major(info.st_dev)}:{os.minor(info.st_dev)} / /fixture rw - tmpfs tmpfs rw\n"
+
+        def opened(path, mode):
+            return io.BytesIO(
+                fdinfo if str(path).startswith("/proc/self/fdinfo/") else raw or selected.encode()
+            )
+
+        with (
+            patch.object(followup, "PARENT", root),
+            patch.object(followup, "EXPECTED_UID", os.getuid()),
+            patch("builtins.open", side_effect=opened),
+        ):
+            result = followup.mount_observation()
+            # The mocked proc record represents Linux dev_t, even on a Mac host.
+            if sys.platform != "linux":
+                major, minor = os.major(info.st_dev), os.minor(info.st_dev)
+                device = (
+                    (major & 0xFFF) << 8 | (major & ~0xFFF) << 32 | (minor & 0xFF) | (minor & ~0xFF) << 12
+                )
+                for key in ("identity_before", "identity_after"):
+                    if result[key] is not None:
+                        result[key]["device"] = device
+            followup_validation.validate_mount(result)
+        return result
+
+    def test_actual_alarm_stops_before_later_observations(self):
+        previous = signal.getsignal(signal.SIGALRM)
+        captured = io.StringIO()
+        try:
+            with (
+                patch.object(followup, "HARD_SECONDS", 1),
+                patch.object(followup, "quota", side_effect=lambda: time.sleep(5)),
+                patch.object(followup, "mount_observation") as later,
+                redirect_stdout(captured),
+            ):
+                started = time.monotonic()
+                with self.assertRaises(SystemExit):
+                    followup.main()
+                self.assertLess(time.monotonic() - started, 3)
+                later.assert_not_called()
+                self.assertNotIn(followup.END, captured.getvalue())
+        finally:
+            signal.signal(signal.SIGALRM, previous)
+
+    def test_mount_stream_count_line_byte_bounds_and_invalid_identity(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            result = self.mount_fixture(root, b"")
+            self.assertEqual(result["status"], "ok")
+            for raw, expected in (
+                (b"broken\n", "invalid"),
+                (result["selected_line"].encode() * 2, "invalid"),
+            ):
+                self.assertEqual(self.mount_fixture(root, raw)["status"], expected)
+            self.assertEqual(
+                self.mount_fixture(root, b"", fdinfo=b"mnt_id: 7\nmnt_id: 7\n")["status"], "invalid"
+            )
+            with patch.object(followup, "MOUNT_LINES", 2):
+                limited = self.mount_fixture(root, result["selected_line"].encode() * 3)
+                self.assertEqual((limited["status"], limited["observed_lines"]), ("output_limit", 2))
+            with patch.object(followup, "MOUNT_LIMIT", 8):
+                limited = self.mount_fixture(root, b"x" * 9)
+                self.assertEqual((limited["status"], limited["observed_bytes"]), ("output_limit", 8))
+            with patch.object(followup, "LINE_LIMIT", 8):
+                self.assertEqual(self.mount_fixture(root, b"x" * 9)["status"], "output_limit")
+            with patch.object(followup, "PARENT", root), patch.object(followup, "EXPECTED_UID", os.getuid()):
+                for changes in (
+                    {"observed_bytes": 0, "observed_lines": 0, "observed_sha256": followup.digest(b"")},
+                    {"mount_id": "8"},
+                    {"identity_after": None},
+                    {"selected_line": "broken\n"},
+                ):
+                    with (
+                        self.subTest(changes=changes),
+                        self.assertRaises(followup_validation.CollectionError),
+                    ):
+                        followup_validation.validate_mount({**result, **changes})
+
+    @unittest.skipUnless(sys.platform == "linux", "Linux proc mount identity required")
+    def test_actual_linux_mount_identity_and_symlink_parent_refusal(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            with patch.object(followup, "PARENT", root), patch.object(followup, "EXPECTED_UID", os.getuid()):
+                result = followup.mount_observation()
+                self.assertEqual(result["status"], "ok", result["failure"])
+                followup_validation.validate_mount(result)
+                self.assertEqual(result["mount"]["major_minor"], followup.linux_device(os.stat(root).st_dev))
+            link = root / "link"
+            link.symlink_to(root, target_is_directory=True)
+            with patch.object(followup, "PARENT", link):
+                result = followup.mount_observation()
+                self.assertEqual(result["status"], "error")
+                followup_validation.validate_mount(result)
+
+    def test_observed_link_targets_preserve_semantics_or_refuse(self):
+        self.assertEqual(
+            followup.link_destination(Path("/etc/slurm"), "actual.conf"), Path("/etc/slurm/actual.conf")
+        )
+        self.assertEqual(
+            followup.link_destination(Path("/etc/slurm"), "/run/slurm/conf"), Path("/run/slurm/conf")
+        )
+        for target in ("inside/../conf", "../conf", "./conf", "", "bad\x00", "a" * 1025):
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                followup.link_destination(Path("/etc/slurm"), target)
+
+    @unittest.skipUnless(sys.platform == "linux" and os.getuid() == 0, "Trusted Linux root fixture required")
+    def test_actual_trusted_cgroup_link_chain_projection_and_diagnostics(self):
+        # Container /tmp is a private root-owned mode-0755 tmpfs; no host mounts.
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            config, target = root / "cgroup.conf", root / "actual.conf"
+            raw = b"CgroupPlugin=cgroup/v2\nCgroupJobIdPaths=yes\nSensitiveSetting=not-retained\n"
+            target.write_bytes(raw)
+            target.chmod(0o600)
+            config.symlink_to("actual.conf")
+
+            def observe():
+                with patch.object(followup, "CGROUP", config):
+                    row = followup.cgroup_observation()
+                    followup_validation.validate_cgroup(row)
+                    return row
+
+            result = observe()
+            self.assertEqual(result["status"], "ok", result["failure"])
+            self.assertNotIn("SensitiveSetting", json.dumps(result))
+            self.assertEqual(result["observed_sha256"], followup.digest(raw))
+            self.assertEqual(result["fields"]["CgroupJobIdPaths"], "yes")
+            for target_name in ("missing", "/", "inside/../actual.conf", "cgroup.conf"):
+                config.unlink()
+                config.symlink_to(target_name)
+                failed = observe()
+                self.assertNotEqual(failed["status"], "ok")
+                self.assertIsNotNone(failed["failure"])
+                if target_name == "missing":
+                    self.assertEqual(failed["failure"]["metadata"], None)
+                    self.assertEqual(failed["failure"]["errno"], 2)
+            config.unlink()
+            config.symlink_to("actual.conf")
+            target.chmod(0o666)
+            self.assertEqual(observe()["failure"]["stage"], "trust_component")
+            target.chmod(0o600)
+            original_stat = followup.os.stat
+            counts: dict[str, int] = {}
+
+            def vanished(path, *args, **kwargs):
+                counts[path] = counts.get(path, 0) + 1
+                if path == "tmp" and counts[path] == 3:
+                    raise FileNotFoundError(2, "private witness")
+                return original_stat(path, *args, **kwargs)
+
+            with patch.object(followup.os, "stat", side_effect=vanished):
+                failed = observe()
+            self.assertEqual(failed["failure"]["stage"], "verify_components")
+            self.assertEqual(failed["failure"]["component"], "/tmp")
+            self.assertEqual(failed["failure"]["metadata"], failed["components"][0]["before"])
+
+    def test_framing_and_corruptions_refuse_without_saving_authentication(self):
+        data = self.metadata()
+        raw = (
+            "credential banner\n" + followup.BEGIN + "\n" + json.dumps(data) + "\n" + followup.END + "\n"
+        ).encode()
+        capture = local.MetadataCapture(followup.MODE)
+        for offset in range(0, len(raw), 17):
+            capture.feed(raw[offset : offset + 17])
+        self.assertEqual(capture.result(), data)
+        self.assertNotIn(b"credential", capture.payload)
+        for section, key, value in (
+            (None, "launch_authorized", True),
+            (None, "schema_version", 2),
+            ("identity", "principal", "other"),
+            ("quota", "observed_sha256", "bad"),
+            ("parent_mount", "path", "/other"),
+            ("parent_mount", "extra", None),
+            ("cgroup_config", "basis", "other"),
+            ("cgroup_config", "fields", {}),
+            ("cgroup_config", "status", []),
+        ):
+            altered = copy.deepcopy(data)
+            (altered if section is None else altered[section])[key] = value
+            with (
+                self.subTest(section=section, key=key),
+                self.assertRaises(followup_validation.CollectionError),
+            ):
+                followup_validation.validate_metadata(altered)
+        duplicate = local.MetadataCapture(followup.MODE)
+        duplicate.feed(
+            (followup.BEGIN + '\n{"schema_version":3,"schema_version":3}\n' + followup.END + "\n").encode()
+        )
+        with self.assertRaises(local.CollectionError):
+            duplicate.result()
+
+    def test_transport_dependency_hashes_and_exclusive_report(self):
+        hashes = local.helper_hashes()
+        self.assertEqual(
+            set(hashes),
+            {
+                "pace_preflight.py",
+                "__init__.py",
+                "pace_metadata.py",
+                "pace_admission.py",
+                "pace_admission_validation.py",
+                "pace_followup.py",
+                "pace_followup_validation.py",
+            },
+        )
+        for name, digest in hashes.items():
+            self.assertEqual(digest, followup.digest((Path(local.__file__).parent / name).read_bytes()))
+        data = self.metadata()
+        with tempfile.TemporaryDirectory() as temporary:
+            report = Path(temporary).resolve() / "followup.json"
+            with (
+                patch.object(local.sys.stdin, "isatty", return_value=True),
+                patch.object(local.subprocess, "Popen") as process,
+                patch.object(local, "read_session", return_value=data),
+                patch.object(
+                    local.sys,
+                    "stdout",
+                    new=SimpleNamespace(
+                        buffer=io.BytesIO(), write=lambda value: len(value), flush=lambda: None
+                    ),
+                ),
+            ):
+                local.collect_report(report, mode=followup.MODE)
+                saved = json.loads(report.read_text())
+                self.assertEqual(saved["helper_sha256"], hashes)
+                self.assertEqual(saved["metadata"], data)
+                with self.assertRaises(FileExistsError):
+                    local.collect_report(report, mode=followup.MODE)
+                self.assertEqual(process.call_count, 1)
 
 
 if __name__ == "__main__":
