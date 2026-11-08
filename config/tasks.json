@@ -1068,5 +1068,42 @@
     "gate": null,
     "milestone": "M2",
     "issue": 114
+  },
+  {
+    "id": "T037",
+    "title": "Prepare two more development references without execution",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T036"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/execution/curation_types.py",
+      "tests/execution/**",
+      "scripts/curation/prepare_reference_batch03.py",
+      "tests/curation/**",
+      "config/sandbox/development-reference-batch-03/**",
+      "records/curation/development-reference-batch-03/**",
+      "docs/operations/curation-validation.md",
+      "scripts/quality.py",
+      "tests/test_repository_policy.py"
+    ],
+    "resources": [
+      "curation-validation",
+      "execution-contract"
+    ],
+    "acceptance": [
+      "Pin the four inactive proposal/upstream files for Mbpp/554 and Mbpp/11 at T011 PR98 commit 91c283be7ef6f1fadecd63954add78234d9d5182; preserve exact source bytes and all 213 originals in base/plus order with duplicates, separating 212 proposed-domain cases from the one Mbpp/554 upstream-only Boolean case at combined index 32 / plus index 29; inspect no later candidate body",
+      "Prepare fixed low-bit positional filtering and first/last matching-index omission oracles, explicit original-to-runtime mappings, exact list/int/string types and Mbpp/554 new-list/non-mutation checks; preserve exactly the eleven existing controls separately from originals, including the explicitly proposed empty-input extension whose human domain review remains pending; do not adopt domains or infer human approval",
+      "Prepare an immutable 24-request schedule of at most ten cases per request, with original and control batches separate, exact suite/reference hashes and pending source/build inputs; do not build, enroll active references, collect or execute candidate sources or suites, or describe preparation as runtime verification",
+      "Add only necessary separately identified finite batch03 source/suite-pair admission in curation_types.py using existing assertion syntax and fixed types; preserve default admission, the historical 24 and 49 pair tables and identities, active registry, reusable-image manifest and all prior preparation/receipts; refuse unknown or altered pairs without new AST capability, runtime backend or production identity weakening",
+      "Record that the current image remains historical when admission source inputs change; preserve exact old source bytes needed for historical test checks, and separate prospective build inputs from observed runtime evidence; any later execution needs a separately registered task, independent source/oracle/plan/build/image/schedule review and verified isolation",
+      "Keep T011 proposals, exposure/order, human-review arrays and candidate custody untouched; Aarnav retains two distinct human specification/reference reviews before defect preparation; place only inert artifacts in the new lead-owned subtree, do not expand completed T032/T035/T036 or use deferred Mbpp/429, and hand off exact identities on PR98",
+      "Run meaningful inert schema/AST/math and adversarial admission regressions, make check and all dependency audits; any scanner support must bind exact public-source or derived fields and reject altered/misplaced artifacts without blanket exemptions; no PACE/GPU/model operation, paid service, shared infrastructure change or coursework submission; retain November 19 readiness and November 26 recovery targets"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 117
   }
 ]
