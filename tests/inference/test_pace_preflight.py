@@ -4428,5 +4428,440 @@ class DirectoryReviewTests(unittest.TestCase):
                 os.close(write_fd)
 
 
+class SourceSnapshotTests(unittest.TestCase):
+    def metadata(self):
+        from scripts.slurm import pace_source_snapshot as source
+
+        with (
+            patch.object(storage_remote, "open_chain", side_effect=FileNotFoundError(2, "private")),
+            patch.object(source.platform, "system", return_value="Linux"),
+            patch.object(source.os, "getuid", return_value=storage_remote.UID),
+            patch.object(source.pwd, "getpwuid", return_value=SimpleNamespace(pw_name="fbrunner3")),
+        ):
+            return source.collect()
+
+    def test_private_display_suppresses_split_malformed_and_post_frame_content(self):
+        from scripts.slurm import pace_source_snapshot as source
+
+        raw = (
+            b"Password: \n"
+            + source.BEGIN.encode()
+            + b"\nmalformed private bytes\n"
+            + source.END.encode()
+            + b"\nprivate tail"
+        )
+        for size in range(1, len(source.BEGIN) + 3):
+            display = io.BytesIO()
+            hidden = local.PrivateFrameDisplay(display, source.BEGIN)
+            for offset in range(0, len(raw), size):
+                hidden.feed(raw[offset : offset + size])
+            self.assertEqual(display.getvalue(), b"Password: \n")
+        display = io.BytesIO()
+        hidden = local.PrivateFrameDisplay(display, source.BEGIN)
+        hidden.feed(b"Enter password: ")
+        self.assertEqual(display.getvalue(), b"Enter password: ")
+
+    def test_scope_preserves_recipes_and_actual_trial_overrides_without_checkpoint_bodies(self):
+        from scripts.slurm import pace_source_snapshot as source
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "soccer-twos-starter-main"
+            root.mkdir()
+            trial_path = (
+                Path("FLORIN_AGENT") / "ray_results" / "PACE_BALANCED_BUCKET" / "PPO_Soccer_fixture_trial"
+            )
+            trial = root / trial_path
+            trial.mkdir(parents=True)
+            selected = {
+                "remote_only.py": b"raise RuntimeError('never execute')\n",
+                "FLORIN_AGENT/policy.py": b"inert module",
+                "requirements.txt": b"soccer-twos",
+                str(trial_path / "params.json"): b'{"seed": 91}',
+            }
+            for name, content in selected.items():
+                (root / name).write_bytes(content)
+            (trial / "params.pkl").write_bytes(b"never deserialize")
+            (trial / "checkpoint_001").mkdir()
+            (trial / "checkpoint_001/source.py").write_bytes(b"not recipe source")
+            (root / ".git").mkdir()
+            (root / ".git/private.py").write_bytes(b"not selected")
+            with DirectoryReviewTests().fixture_walk(root):
+                result = source.directory(root, source.budget())
+            self.assertEqual(result["status"], "complete")
+            self.assertEqual(
+                {r["path"]: base64.b64decode(r["content_base64"]) for r in result["files"]}, selected
+            )
+            self.assertEqual([r["kind"] for r in result["files"]].count("trial"), 1)
+            self.assertFalse(source.source_file("../escape.py"))
+            self.assertFalse(source.source_file("scripts/.venv/private.py"))
+            self.assertFalse(source.trial_file("ray_results_deprecated", "one/checkpoint_001/params.json"))
+
+    def test_selected_unsafe_files_and_caps_leave_partial_without_content(self):
+        from scripts.slurm import pace_source_snapshot as source
+
+        for condition in ("symlink", "hardlink", "file_size", "byte_budget", "file_count", "race", "mount"):
+            with self.subTest(condition=condition), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary) / "soccer-twos-starter-main"
+                root.mkdir()
+                item = root / "recipe.py"
+                item.write_bytes(b"inert")
+                if condition == "symlink":
+                    item.unlink()
+                    item.symlink_to(root.parent / "outside.py")
+                elif condition == "hardlink":
+                    os.link(item, root / "duplicate.bin")
+                with DirectoryReviewTests().fixture_walk(root), ExitStack() as stack:
+                    if condition == "file_size":
+                        stack.enter_context(patch.dict(source.LIMITS, {"file_bytes": 1}))
+                    elif condition == "byte_budget":
+                        stack.enter_context(patch.dict(source.LIMITS, {"source_bytes": 1}))
+                    elif condition == "file_count":
+                        stack.enter_context(patch.dict(source.LIMITS, {"source_files": 0}))
+                    elif condition == "mount":
+                        stack.enter_context(
+                            patch.object(storage_remote, "mount_id", side_effect=[11, 11, 11, 12])
+                        )
+                    elif condition == "race":
+                        original = os.read
+
+                        def changed(fd, size, original=original, item=item):
+                            result = original(fd, size)
+                            item.write_bytes(b"different")
+                            return result
+
+                        stack.enter_context(patch.object(source.os, "read", side_effect=changed))
+                    result = source.directory(root, source.budget())
+                self.assertEqual(result["status"], "partial")
+                self.assertEqual(result["files"], [])
+                self.assertGreater(sum(result["issues"].values()), 0)
+
+    def test_validator_rejects_changed_scope_limits_authority_and_private_body(self):
+        from scripts.slurm import pace_source_snapshot as source
+        from scripts.slurm import pace_source_snapshot_validation as validation
+
+        metadata = self.metadata()
+        validation.validate_metadata(metadata)
+        for key, value in (
+            ("cleanup_authorized", True),
+            ("recreation_verified", True),
+            ("uid", True),
+            ("extra", "private"),
+        ):
+            modified = copy.deepcopy(metadata)
+            modified[key] = value
+            with self.assertRaises(validation.CollectionError):
+                validation.validate_metadata(modified)
+        modified = copy.deepcopy(metadata)
+        modified["limits"]["file_bytes"] += 1
+        with self.assertRaises(validation.CollectionError):
+            validation.validate_metadata(modified)
+        for body in ("not Base64", base64.b64encode(b"changed").decode()):
+            with self.assertRaises(validation.CollectionError):
+                validation.content(
+                    {"content_base64": body, "bytes": 3, "sha256": hashlib.sha256(b"old").hexdigest()}
+                )
+        capture = local.MetadataCapture(source.MODE)
+        duplicate = source.BEGIN + '\n{"schema_version":1,"schema_version":1}\n' + source.END + "\n"
+        capture.feed(duplicate.encode())
+        with self.assertRaises(local.CollectionError):
+            capture.result()
+
+    def test_source_mode_has_isolated_larger_bounds_and_bound_provenance(self):
+        from scripts.slurm import pace_source_snapshot as source
+
+        metadata = self.metadata()
+        capture = local.MetadataCapture(source.MODE)
+        capture.feed((source.BEGIN + "\n" + json.dumps(metadata) + "\n" + source.END + "\n").encode())
+        self.assertEqual(capture.result(), metadata)
+        self.assertEqual(capture.report_limit, 8388608)
+        self.assertEqual(local.MetadataCapture(directory_remote.MODE).report_limit, 131072)
+        payload, components = local.payload_source(source.MODE)
+        ast.parse(payload, feature_version=(3, 7))
+        ast.parse(Path(source.__file__).read_text(), feature_version=(3, 7))
+        self.assertEqual(
+            components["pace_source_snapshot.py"],
+            hashlib.sha256(Path(source.__file__).read_bytes()).hexdigest(),
+        )
+        self.assertIn("pace_source_compare.py", local.helper_hashes(source.MODE))
+
+    def test_comparison_preserves_remote_only_and_changed_bytes_without_extraction(self):
+        from scripts.slurm import pace_source_compare as compare
+        from scripts.slurm import pace_source_snapshot as source
+        from scripts.slurm import pace_source_snapshot_validation as validation
+
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary).resolve()
+            root = directory / "soccer-twos-starter-main"
+            root.mkdir()
+            (root / "same.py").write_bytes(b"same")
+            (root / "different.py").write_bytes(b"old")
+            (root / "remote_only.py").write_bytes(b"unique")
+            with DirectoryReviewTests().fixture_walk(root), patch.object(source, "ROOTS", (root,)):
+                metadata = self.metadata()
+                metadata["directories"] = [source.directory(root, source.budget())]
+                metadata["uid"] = os.getuid()
+                validation.validate_metadata(metadata)
+                candidate = directory / "candidate"
+                candidate.mkdir()
+                (candidate / "same.py").write_bytes(b"same")
+                (candidate / "different.py").write_bytes(b"new")
+                with patch.dict(compare.CANDIDATES, {root.name: (candidate,)}):
+                    result = compare.compare(metadata, "0" * 64)
+            statuses = {r["path"]: r["candidates"][0]["status"] for r in result["files"]}
+            self.assertEqual(
+                statuses, {"same.py": "match", "different.py": "different", "remote_only.py": "missing"}
+            )
+            self.assertFalse((candidate / "remote_only.py").exists())
+            self.assertNotIn("content_base64", json.dumps(result))
+            self.assertFalse(result["recreation_verified"])
+            self.assertFalse(result["cleanup_authorized"])
+            self.assertEqual(
+                base64.b64decode(
+                    next(r for r in metadata["directories"][0]["files"] if r["path"] == "remote_only.py")[
+                        "content_base64"
+                    ]
+                ),
+                b"unique",
+            )
+
+    def test_local_candidate_symlink_and_private_report_permissions_refused(self):
+        from scripts.slurm import pace_source_compare as compare
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            original = root / "original"
+            original.write_bytes(b"inert")
+            linked = root / "linked"
+            linked.symlink_to(original)
+            with self.assertRaises(ValueError):
+                compare.read_local(linked, 256)
+            original.chmod(0o644)
+            with self.assertRaises(ValueError):
+                compare.read_local(original, 256, private=True)
+            original.chmod(0o600)
+            self.assertEqual(compare.read_local(original, 256, private=True), b"inert")
+
+    def test_large_private_transport_and_exclusive_report_round_trip(self):
+        from scripts.slurm import pace_source_compare as compare
+        from scripts.slurm import pace_source_snapshot as source
+        from scripts.slurm import pace_source_snapshot_validation as validation
+
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary).resolve()
+            root = folder / "soccer-twos-starter-main"
+            root.mkdir()
+            (root / "large.py").write_bytes(b"# inert source bytes\n" * 8000)
+            with DirectoryReviewTests().fixture_walk(root), patch.object(source, "ROOTS", (root,)):
+                data = self.metadata()
+                data["directories"] = [source.directory(root, source.budget())]
+                data["uid"] = os.getuid()
+                validation.validate_metadata(data)
+                frame_path = folder / "frame"
+                frame_path.write_bytes(
+                    (
+                        "Password: \n"
+                        + source.BEGIN
+                        + "\n"
+                        + json.dumps(data)
+                        + "\n"
+                        + source.END
+                        + "\nprivate tail"
+                    ).encode()
+                )
+                process = subprocess.Popen(
+                    [
+                        sys.executable,
+                        "-I",
+                        "-S",
+                        "-c",
+                        "import pathlib,sys;sys.stdout.buffer.write(pathlib.Path(sys.argv[1]).read_bytes())",
+                        str(frame_path),
+                    ],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                )
+                displayed = io.BytesIO()
+                self.assertEqual(local.read_session(process, displayed, seconds=10, mode=source.MODE), data)
+                self.assertEqual(displayed.getvalue(), b"Password: \n")
+                report = folder / "private.json"
+                with (
+                    patch.object(local.sys.stdin, "isatty", return_value=True),
+                    patch.object(local.subprocess, "Popen") as start,
+                    patch.object(local, "read_session", return_value=data),
+                    patch.object(
+                        local.sys,
+                        "stdout",
+                        new=SimpleNamespace(
+                            buffer=io.BytesIO(), write=lambda value: len(value), flush=lambda: None
+                        ),
+                    ),
+                ):
+                    local.collect_report(report, mode=source.MODE)
+                    self.assertEqual(stat.S_IMODE(report.stat().st_mode), 0o600)
+                    recovered, digest = compare.load_report(report)
+                    self.assertEqual(recovered, data)
+                    self.assertEqual(digest, hashlib.sha256(report.read_bytes()).hexdigest())
+                    self.assertIn("never commit the raw report", json.loads(report.read_text())["retention"])
+                    with self.assertRaises(FileExistsError):
+                        local.collect_report(report, mode=source.MODE)
+                    self.assertEqual(start.call_count, 1)
+                tampered = json.loads(report.read_text())
+                tampered["helper_sha256"]["pace_source_snapshot.py"] = "0" * 64
+                report.write_text(json.dumps(tampered))
+                with self.assertRaises(validation.CollectionError):
+                    compare.load_report(report)
+                for change in ("scope", "duplicate", "authority", "status"):
+                    modified = copy.deepcopy(data)
+                    if change == "scope":
+                        modified["directories"][0]["files"][0]["path"] = "../outside.py"
+                    elif change == "duplicate":
+                        modified["directories"][0]["files"].append(modified["directories"][0]["files"][0])
+                    elif change == "authority":
+                        modified["cleanup_authorized"] = True
+                    else:
+                        modified["directories"][0]["status"] = "partial"
+                    with self.subTest(change=change), self.assertRaises(validation.CollectionError):
+                        validation.validate_metadata(modified)
+
+    def test_depth_entry_and_deadline_limits_never_claim_complete(self):
+        from scripts.slurm import pace_source_snapshot as source
+
+        for limit in ("depth", "entries", "time"):
+            with self.subTest(limit=limit), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary) / "soccer-twos-starter-main"
+                (root / "scripts/deeper").mkdir(parents=True)
+                (root / "scripts/deeper/recipe.py").write_bytes(b"inert")
+                with DirectoryReviewTests().fixture_walk(root), ExitStack() as stack:
+                    shared = source.budget()
+                    if limit == "depth":
+                        stack.enter_context(patch.dict(source.LIMITS, {"depth": 1}))
+                    elif limit == "entries":
+                        stack.enter_context(patch.dict(source.LIMITS, {"entries": 0}))
+                    else:
+                        shared["deadline"] = 0
+                    result = source.directory(root, shared)
+                self.assertEqual(result["status"], "partial")
+                self.assertGreater(result["issues"][limit], 0)
+                self.assertEqual(result["files"], [])
+
+    @unittest.skipUnless(hasattr(signal, "SIGALRM"), "Hard alarm required")
+    def test_source_hard_deadline_does_not_unwind_into_blocked_cleanup(self):
+        program = """
+import pathlib, sys, tempfile, time
+from unittest.mock import patch
+from tests.inference.test_pace_preflight import DirectoryReviewTests
+from scripts.slurm import pace_source_snapshot as source
+from scripts.slurm import pace_storage as base
+with tempfile.TemporaryDirectory() as temporary:
+    root = pathlib.Path(temporary) / 'soccer-twos-starter-main'
+    root.mkdir()
+    def blocked_cleanup(chain):
+        pathlib.Path(sys.argv[1]).write_text('cleanup entered')
+        time.sleep(30)
+        return True
+    with DirectoryReviewTests().fixture_walk(root), \
+         patch.dict(source.LIMITS, {'hard_seconds': 1}), \
+         patch.object(source.Snapshot, 'walk', side_effect=lambda *a: time.sleep(30)), \
+         patch.object(base, 'chain_unchanged', side_effect=blocked_cleanup), \
+         patch.object(source, 'collect', side_effect=lambda: source.directory(root, source.budget())):
+        source.main()
+"""
+        with tempfile.TemporaryDirectory() as temporary:
+            marker = Path(temporary) / "cleanup-marker"
+            started = time.monotonic()
+            result = subprocess.run(
+                [sys.executable, "-c", program, str(marker)], capture_output=True, timeout=4
+            )
+            self.assertEqual(result.returncode, 70, result.stderr)
+            self.assertLess(time.monotonic() - started, 4)
+            self.assertFalse(marker.exists())
+            self.assertEqual(result.stdout, b"")
+
+    def test_source_validator_rejects_double_counted_excluded_and_retained_entries(self):
+        from scripts.slurm import pace_source_snapshot as source
+        from scripts.slurm import pace_source_snapshot_validation as validation
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "soccer-twos-starter-main"
+            root.mkdir()
+            (root / "recipe.py").write_bytes(b"inert")
+            with DirectoryReviewTests().fixture_walk(root), patch.object(source, "ROOTS", (root,)):
+                data = self.metadata()
+                data["directories"] = [source.directory(root, source.budget())]
+                data["uid"] = os.getuid()
+                validation.validate_metadata(data)
+                row = data["directories"][0]
+                self.assertEqual(row["entries"], 1)
+                row["excluded_entries"] = 1
+                with self.assertRaises(validation.CollectionError):
+                    validation.validate_metadata(data)
+                row["entries"] = 2
+                row["status"] = "partial"
+                row["issues"]["error"] = 1
+                validation.validate_metadata(data)
+
+    @unittest.skipUnless(sys.platform in {"darwin", "linux"}, "Supported descriptor mount API required")
+    def test_actual_local_descriptor_mount_identity_and_failed_observation(self):
+        from scripts.slurm import pace_source_compare as compare
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            item = root / "recipe.py"
+            item.write_bytes(b"inert")
+            directory = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+            descriptor = os.open(item, os.O_RDONLY | os.O_NOFOLLOW)
+            try:
+                self.assertEqual(compare.descriptor_mount(directory), compare.descriptor_mount(descriptor))
+                self.assertEqual(compare.read_local(item, 256, root=root), b"inert")
+                if sys.platform == "darwin":
+                    self.assertEqual(compare.ctypes.sizeof(compare.DarwinStatFS), 2168)
+                    with patch.object(compare.ctypes, "CDLL", side_effect=OSError("unavailable")):
+                        with self.assertRaises(ValueError):
+                            compare.descriptor_mount(descriptor)
+                else:
+                    self.assertEqual(
+                        compare.descriptor_mount(descriptor), ("linux", storage_remote.mount_id(descriptor))
+                    )
+            finally:
+                os.close(descriptor)
+                os.close(directory)
+        with patch.object(compare.sys, "platform", "unsupported"):
+            with self.assertRaises(ValueError):
+                compare.descriptor_mount(-1)
+
+    def test_local_same_device_mount_aliases_are_rejected_before_read(self):
+        from scripts.slurm import pace_source_compare as compare
+
+        for alias in ("root", "directory", "file"):
+            with self.subTest(alias=alias), tempfile.TemporaryDirectory() as temporary:
+                parent = Path(temporary).resolve()
+                root = parent / "candidate"
+                nested = root / "scripts"
+                nested.mkdir(parents=True)
+                item = nested / "recipe.py"
+                item.write_bytes(b"inert")
+                selected = {"root": root, "directory": nested, "file": item}[alias]
+                alias_inode = selected.stat().st_ino
+                device = selected.stat().st_dev
+                self.assertEqual(item.stat().st_dev, root.stat().st_dev)
+
+                def mount(fd, alias_inode=alias_inode, device=device):
+                    observed = os.fstat(fd)
+                    return (
+                        "inert-fixture",
+                        "alias"
+                        if (observed.st_ino, observed.st_dev) == (alias_inode, device)
+                        else "expected",
+                    )
+
+                with (
+                    patch.object(compare, "descriptor_mount", side_effect=mount),
+                    patch.object(compare.os, "read") as read,
+                ):
+                    with self.assertRaises(ValueError):
+                        compare.read_local(item, 256, root=root)
+                    read.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

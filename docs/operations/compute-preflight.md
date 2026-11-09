@@ -1,6 +1,6 @@
 # Course compute preflight
 
-## Current decision — November 9, 2026, after directory review
+## Current decision — November 9, 2026, conditional soccer cleanup
 
 **No-go for provisioning or a model pilot.** The earlier v4
 [storage report and provenance](../../records/compute/2026-11-09-storage-inventory/observation.json)
@@ -13,15 +13,32 @@ non-atomic, and it identifies no disposable or guaranteed reclaimable bytes.
 The [provisioning plan](../../records/compute/pace-provisioning-plan.json) keeps
 the 20 GB course ceiling, conservative 20 GB headroom requirement and existing
 phase budgets. The [completed four-directory review](../../records/compute/2026-11-09-directory-review/observation.json)
-supports retaining all four whole roots: the observed names include trial outputs,
+initially supported retaining all four whole roots: the observed names include trial outputs,
 checkpoints, metrics and logs, while backups, Git cleanliness and sole consumers
 remain unverified. Three walks completed; `soccer-twos-deprecated` reached the
 64-group bound. The own-UID queue was empty at 07:00:36 UTC, which does not prove
-the directories idle. This review did not refresh quota. The progress chat owns
-the pending capacity-route choice; no route has been selected. The next gate is a
-concrete owner-selected storage route with verified capacity, filesystem charging
-and job containment. No broad inventory repeat,
-installation, alternate root, CPU/GPU job or model operation is authorized.
+the directories idle. This review did not refresh quota.
+
+Florin subsequently selected a conditional soccer cleanup route in progress-chat
+turn `01a1bf47-463a-70c0-8325-2d26dbda5514`: verify that this Mac retains the code
+needed to recreate the PACE soccer experiments; if so, the related soccer files
+may be deleted. That choice supersedes the generic capacity-route question.
+The local audit found recipes for all observed training families and baseline
+inputs, but remote-only source edits, executed configuration overrides and any
+exact dependency records remain unverified. A legacy default launcher also
+references a helper missing from its selected `utils.py`; a local implementation
+exists elsewhere, but that unrelated project has not been changed.
+
+The next step is a separately reviewed, bounded source/config snapshot within the
+four established roots, followed by offline comparison and reconciliation of
+missing files. Selected exact bytes remain private on the Mac. This collection
+contains no deletion operation. Conditional permission does not establish that
+the rerun condition has been met, and the helper cannot establish it by itself.
+Fresh retraining would not restore original metrics or trained checkpoints;
+bit-identical historical outputs are not an additional owner condition.
+After any later cleanup, capacity, filesystem charging and job containment still
+need verification before provisioning. No broad inventory repeat, alternate
+root, installation, CPU/GPU job or model operation follows from this choice.
 November 19 readiness and November 26 recovery remain the targets; T030 is incomplete.
 
 ## Historical authenticated inventory — November 7, 2026
@@ -696,8 +713,9 @@ not establish that the directories are idle or disposable.
 The visible `.mypy_cache` and `__pycache__` groups sum arithmetically to
 **18,694,144 allocated bytes**, which is immaterial to the 20 GB capacity
 requirement. This is not verified reclaimable space or cleanup authority. Backups
-and Git cleanliness remain unknown. The progress chat owns the consequential
-capacity-route choice; no route has been selected. This review did not refresh
+and Git cleanliness remain unknown. At this observation, the consequential
+capacity-route choice was pending; the subsequent conditional soccer route is
+recorded in the current decision above. This review did not refresh
 quota or earlier compatibility, course-root, association/QoS, mount and cgroup
 observations, and it supplies no new installation capacity.
 
@@ -739,3 +757,87 @@ All five flags remain false. T+ID assets/jobs, earlier raw reports and snapshots
 the 20 GB ceiling, provisioning gates, November 19 readiness and November 26
 recovery are unchanged. No deletion, installation, new traversal or job action is
 authorized by this archive or recommendation.
+
+## Conditional soccer source preservation — November 9, 2026
+
+The new owner choice is recorded in the current decision above and
+[Issue #29](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6735046333).
+The `source-snapshot-v6` mode prepares one read-only collection to compare the
+stored PACE recipes with their Mac candidates and preserve eligible PACE-only
+edits. It is separate from v5, which collected metadata without file contents.
+The old report and helper snapshots remain unchanged.
+
+The [snapshot payload](../../scripts/slurm/pace_source_snapshot.py) stays within
+the same four named roots. It selects root recipe files with `.py`, `.sh`,
+`.sbatch`, `.batch`, `.yaml`, `.yml`, `.toml`, `.ini` and `.cfg` suffixes,
+`requirements` inputs and explicitly named dependency records. It also discovers
+eligible files within `FLORIN_AGENT`, `FLORIN_AGENT_BEST`,
+`FLORIN_AGENT_SUBMISSION`, `FLORIN_AGENT_SIMPLE`, `ceia_baseline_agent`,
+`pace_project`, `pace_scripts`, `scripts`, `configs`, `tests`, `test`,
+`example_player_agent`, `example_team_agent` and `submission`.
+JSON files beneath `configs` are eligible configuration inputs. The exact
+selection predicates are part of the reviewed payload and validator.
+
+Source traversal excludes Git internals, hidden directories, caches,
+environments, checkpoint trees, outputs, logs and
+`corl_2026_template_cameraready`. A separate narrow selection retains only
+`params.json` from bounded trial paths in the known result locations; it never
+reads `params.pkl`, checkpoint bodies or metrics. A fixed scope can miss other
+recipes; its completion means completion of that scope, not proof that an
+experiment can be rebuilt. Limits, unsafe entries, changed files and failed
+reads remain explicit incomplete evidence.
+
+The shared entry budget is 40,000, source depth is at most 16 and trial paths
+have at most six components. At most 1,024 source files and 128 trial files are
+retained, with 256 KiB per file, 4 MiB total source bytes and 1 MiB trial bytes.
+The walk has a 90-second budget and a 150-second hard deadline; transport remains
+bounded to 240 seconds. Only v6 permits an 8 MiB report and 12 MiB session stream.
+Earlier mode limits do not change. Held no-follow descriptors, owner and mount
+checks, and before/after file identities protect the selected reads. No inspected
+project code is imported or executed, and no pickle is deserialized.
+
+After exact-head review, run both commands below from the reviewed worktree
+`/Users/florinbrunner/Documents/CSE 8803/course-project-T030-e6-62078662`.
+The main checkout does not yet contain v6. The owner runs the collector manually
+in a local terminal:
+
+```sh
+python3 -m scripts.slurm.pace_preflight collect --mode source-snapshot-v6 \
+  --report '/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-source-snapshot-T030-e6.json'
+```
+
+Authentication remains manual through the existing confined route. The v6 frame
+is suppressed from terminal display. The exclusive mode-0600 report contains
+the exact selected bytes encoded as Base64, their hashes and reviewed helper
+provenance. Base64 is not encryption: keep the report private, do not paste it
+into chat, and do not commit its source/config bodies. There is no deletion
+operation or automatic collection retry.
+
+The [offline comparison](../../scripts/slurm/pace_source_compare.py) needs no
+authentication and does not extract or overwrite project files:
+
+```sh
+python3 -m scripts.slurm.pace_source_compare \
+  --report '/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-source-snapshot-T030-e6.json' \
+  --comparison '/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-source-comparison-T030-e6.json'
+```
+
+It compares `soccer-twos-starter-main` and `soccer-twos-florin` with their
+same-named directories under `/Users/florinbrunner/Documents`. For remote
+`soccer-twos-deprecated`, it checks `soccer-twos-starter-original` and
+`soccer-twos-starter-v2` as alternatives. `ray_results_deprecated` has preserved
+trial inputs without a presumed local source-tree counterpart. Comparison
+output contains path/hash/status metadata and remains private pending review.
+Both commands refuse existing output files; reconcile any partial or completed
+prior attempt before retrying.
+
+Florin/T030 owns the private artifacts; the progress-chat reproduction audit and
+lead integration consume them. Retain unique selected bytes until their durable
+local replacement is verified and those consumers no longer need the original.
+The existing provisioning plan records this retention and next action. Repository
+records may contain only reviewed safe manifests, hashes and findings. Neither
+successful collection nor byte equality establishes a runnable dependency
+environment, resolves the legacy launcher mismatch, proves sole consumers or
+authorizes the helper to clean up. The owner condition must be evaluated from
+the combined evidence before a separate exact-path cleanup action is prepared.
+No new quota, installation or model-run authority follows from the snapshot.

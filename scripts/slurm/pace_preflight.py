@@ -42,7 +42,8 @@ PAYLOADS = {
     pace_storage.MODE: pace_storage,
 }
 DIRECTORY_MODE = "directory-review-v5"
-MODES = (*PAYLOADS, DIRECTORY_MODE)
+SOURCE_MODE = "source-snapshot-v6"
+MODES = (*PAYLOADS, DIRECTORY_MODE, SOURCE_MODE)
 EXPECTED_COMMANDS = {
     "python_identity",
     "quota",
@@ -59,6 +60,10 @@ class CollectionError(ValueError):
 
 
 def payload_for_mode(mode: str) -> ModuleType:
+    if mode == SOURCE_MODE:
+        from scripts.slurm import pace_source_snapshot
+
+        return pace_source_snapshot
     if mode == DIRECTORY_MODE:
         from scripts.slurm import pace_directory_review
 
@@ -73,12 +78,13 @@ def payload_source(mode: str) -> tuple[str, dict[str, str]]:
     if not isinstance(payload.__file__, str):
         raise CollectionError("Payload source is unavailable")
     raw = Path(payload.__file__).read_bytes()
-    if mode != DIRECTORY_MODE:
+    if mode not in {DIRECTORY_MODE, SOURCE_MODE}:
         return raw.decode("utf-8"), {}
+    extension = "pace_directory_review.py" if mode == DIRECTORY_MODE else "pace_source_snapshot.py"
     base = Path(pace_storage.__file__).read_bytes()
     components = {
         "pace_storage.py": hashlib.sha256(base).hexdigest(),
-        "pace_directory_review.py": hashlib.sha256(raw).hexdigest(),
+        extension: hashlib.sha256(raw).hexdigest(),
     }
     # Exactly two bound sources, no remote repository or inspected-code import.
     # Base64 keeps the nested SSH quoting below the per-argument system bound.
@@ -87,11 +93,11 @@ def payload_source(mode: str) -> tuple[str, dict[str, str]]:
         "b=base64.b64decode(" + repr(base64.b64encode(base).decode("ascii")) + ")\n"
         "e=base64.b64decode(" + repr(base64.b64encode(raw).decode("ascii")) + ")\n"
         "assert hashlib.sha256(b).hexdigest()==" + repr(components["pace_storage.py"]) + "\n"
-        "assert hashlib.sha256(e).hexdigest()==" + repr(components["pace_directory_review.py"]) + "\n"
+        "assert hashlib.sha256(e).hexdigest()==" + repr(components[extension]) + "\n"
         "m=types.ModuleType('_team18_storage_base')\n"
         "exec(compile(b,'pace_storage.py','exec'),m.__dict__)\n"
         "sys.modules[m.__name__]=m\n"
-        "exec(compile(e,'pace_directory_review.py','exec'),{'__name__':'__main__'})\n"
+        "exec(compile(e," + repr(extension) + ",'exec'),{'__name__':'__main__'})\n"
     )
     return source, components
 
@@ -112,6 +118,9 @@ class MetadataCapture:
         if mode not in MODES:
             raise CollectionError("Unexpected collection mode")
         self.mode = mode
+        self.report_limit = (
+            payload_for_mode(mode).LIMITS["report_bytes"] if mode == SOURCE_MODE else REPORT_LIMIT
+        )
         self.markers = payload_for_mode(mode)
         self.pending = bytearray()
         self.payload = bytearray()
@@ -134,9 +143,9 @@ class MetadataCapture:
                 self.finished = True
             elif self.started and not self.finished:
                 self.payload.extend(line + b"\n")
-            if len(self.payload) > REPORT_LIMIT:
+            if len(self.payload) > self.report_limit:
                 raise CollectionError("Metadata exceeds capture bound")
-        if len(self.pending) > REPORT_LIMIT:
+        if len(self.pending) > self.report_limit:
             raise CollectionError("Stream line exceeds capture bound")
 
     def result(self) -> dict[str, Any]:
@@ -150,7 +159,14 @@ class MetadataCapture:
             )
         except (json.JSONDecodeError, UnicodeDecodeError):
             raise CollectionError("Invalid metadata JSON") from None
-        if self.mode == DIRECTORY_MODE:
+        if self.mode == SOURCE_MODE:
+            from scripts.slurm import pace_source_snapshot_validation
+
+            try:
+                pace_source_snapshot_validation.validate_metadata(data)
+            except pace_source_snapshot_validation.CollectionError as error:
+                raise CollectionError(str(error)) from None
+        elif self.mode == DIRECTORY_MODE:
             from scripts.slurm import pace_directory_review_validation
 
             try:
@@ -314,6 +330,37 @@ exec """ + shlex.join(inner)
     ]
 
 
+class PrivateFrameDisplay:
+    """Display authentication bytes, then suppress the entire private frame and tail."""
+
+    def __init__(self, display: BinaryIO, begin: str) -> None:
+        self.display = display
+        self.marker = begin.encode()
+        self.pending = bytearray()
+        self.hidden = False
+
+    def feed(self, data: bytes) -> None:
+        if self.hidden:
+            return
+        self.pending.extend(data)
+        at = self.pending.find(self.marker)
+        if at >= 0:
+            self.display.write(self.pending[:at])
+            self.display.flush()
+            self.pending.clear()
+            self.hidden = True
+            return
+        keep = 0
+        for size in range(1, min(len(self.pending), len(self.marker) - 1) + 1):
+            if self.pending.endswith(self.marker[:size]):
+                keep = size
+        emit = len(self.pending) - keep
+        if emit:
+            self.display.write(self.pending[:emit])
+            self.display.flush()
+            del self.pending[:emit]
+
+
 def read_session(
     process: subprocess.Popen[bytes],
     display: BinaryIO,
@@ -323,6 +370,8 @@ def read_session(
 ) -> dict[str, Any]:
     capture = MetadataCapture(mode)
     stream_bytes = 0
+    stream_limit = payload_for_mode(mode).LIMITS["stream_bytes"] if mode == SOURCE_MODE else STREAM_LIMIT
+    private_display = PrivateFrameDisplay(display, capture.markers.BEGIN) if mode == SOURCE_MODE else None
     deadline = time.monotonic() + seconds
     assert process.stdout is not None
     try:
@@ -339,10 +388,13 @@ def read_session(
                     selector.unregister(process.stdout)
                     continue
                 stream_bytes += len(chunk)
-                if stream_bytes > STREAM_LIMIT:
+                if stream_bytes > stream_limit:
                     raise CollectionError("Whole-session output limit; no report saved")
-                display.write(chunk)
-                display.flush()
+                if private_display is not None:
+                    private_display.feed(chunk)
+                else:
+                    display.write(chunk)
+                    display.flush()
                 capture.feed(chunk)
         status = process.wait(timeout=max(0.001, deadline - time.monotonic()))
         if status:
@@ -394,6 +446,15 @@ def helper_hashes(mode: str = "compatibility") -> dict[str, str]:
         if not isinstance(module.__file__, str):
             raise CollectionError("Helper source is unavailable")
         paths.append(Path(module.__file__))
+    if mode == SOURCE_MODE:
+        paths.extend(
+            Path(__file__).with_name(name)
+            for name in (
+                "pace_source_snapshot.py",
+                "pace_source_snapshot_validation.py",
+                "pace_source_compare.py",
+            )
+        )
     if mode == DIRECTORY_MODE:
         paths.extend(
             Path(__file__).with_name(name)
@@ -426,8 +487,20 @@ def collect_report(report: Path, *, mode: str = "compatibility") -> None:
             document["validator_sha256"] = hashlib.sha256(
                 Path(pace_admission_validation.__file__).read_bytes()
             ).hexdigest()
-        elif mode in {pace_followup.MODE, pace_storage.MODE, DIRECTORY_MODE}:
-            if mode == DIRECTORY_MODE:
+        elif mode in {pace_followup.MODE, pace_storage.MODE, DIRECTORY_MODE, SOURCE_MODE}:
+            if mode == SOURCE_MODE:
+                from scripts.slurm import pace_source_snapshot_validation
+
+                validator: ModuleType = pace_source_snapshot_validation
+                document["payload_components_sha256"] = components
+                document["purpose"] = (
+                    "Private soccer source/config preservation and comparison; no execution or cleanup"
+                )
+                document["review_by"] = "2026-11-19"
+                document["retention"] = (
+                    "Keep source bytes private and local; never commit the raw report. Retain until reviewed durable replacement and consumer needs are verified. Safe manifests/hashes only may enter T030."
+                )
+            elif mode == DIRECTORY_MODE:
                 from scripts.slurm import pace_directory_review_validation
 
                 validator = pace_directory_review_validation
@@ -445,10 +518,12 @@ def collect_report(report: Path, *, mode: str = "compatibility") -> None:
             report.name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=directory
         )
         with os.fdopen(fd, "w") as output:
-            json.dump(document, output, indent=2)
+            json.dump(document, output, indent=None if mode == SOURCE_MODE else 2)
             output.write("\n")
             output.flush()
             os.fsync(output.fileno())
+        if mode == SOURCE_MODE:
+            os.fsync(directory)
         print("\nRead-only inventory saved: " + str(report))
     finally:
         os.close(directory)
