@@ -4905,6 +4905,7 @@ class SoccerCleanupTests(unittest.TestCase):
             quota = {name: {"status": "ok"} for name in ("version", "user", "root_group")}
             stack.enter_context(patch.object(storage_remote, "native_quota", return_value=quota))
             plan = {
+                "mode": "cleanup",
                 "operation": "03eeecdc-7b59-458a-ba86-71d058a505d5",
                 "recovery_sha256": cleanup.RECOVERY_SHA256,
                 "snapshot_sha256": cleanup.SNAPSHOT_SHA256,
@@ -4938,6 +4939,145 @@ class SoccerCleanupTests(unittest.TestCase):
             self.assertTrue(all(not p.exists() for p in roots))
             self.assertEqual((adjacent / "keep").read_bytes(), b"adjacent asset")
             self.assertIn("roots_absent", [e["event"] for e in events])
+
+    def test_diagnostic_main_completes_admission_without_entering_mutation(self):
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            plan["mode"] = "diagnose"
+            output = io.StringIO()
+            with (
+                patch.object(cleanup.platform, "system", return_value="Linux"),
+                patch.object(cleanup.pwd, "getpwuid", return_value=SimpleNamespace(pw_name="fbrunner3")),
+                patch.object(cleanup.signal, "signal"),
+                patch.object(cleanup.signal, "alarm"),
+                patch.object(cleanup.Cleanup, "run", side_effect=AssertionError("mutation run")) as run,
+                patch.object(cleanup.Cleanup, "remove", side_effect=AssertionError("remove")) as remove,
+                patch.object(cleanup.os, "unlink", side_effect=AssertionError("unlink")) as unlink,
+                patch.object(cleanup.os, "rmdir", side_effect=AssertionError("rmdir")) as rmdir,
+                redirect_stdout(output),
+            ):
+                cleanup.main(plan)
+            events = [
+                json.loads(line.removeprefix(cleanup.PREFIX)) for line in output.getvalue().splitlines()
+            ]
+            self.assertEqual([e["event"] for e in events], ["quota_before", "consumers", "admitted", "final"])
+            validator = runner.Events(plan)
+            for event in events:
+                validator.accept(event)
+            self.assertIsNotNone(validator.final)
+            self.assertEqual(events[-1]["status"], "admitted_read_only")
+            self.assertEqual(events[-1]["mutations"], 0)
+            self.assertIs(events[-1]["mutation_attempted"], False)
+            for forbidden in (run, remove, unlink, rmdir):
+                forbidden.assert_not_called()
+            self.assertTrue(all((root / "output.bin").read_bytes() == b"inert output" for root in roots))
+            self.assertEqual((adjacent / "keep").read_bytes(), b"adjacent asset")
+
+    def test_diagnostic_proc_denials_report_only_bounded_probe_context(self):
+        from scripts.slurm import pace_soccer_cleanup as cleanup
+
+        actual_consumers = cleanup.consumers_clear
+        for probe, stage, classified in (
+            ("proc_scan", "before_snapshot", False),
+            ("status_read", "before_snapshot", False),
+            ("stat_read", "before_snapshot", True),
+            ("cmdline_read", "consumers", True),
+            ("cwd_stat", "consumers", True),
+            ("root_stat", "consumers", True),
+            ("exe_stat", "consumers", True),
+            ("fd_scan", "consumers", True),
+            ("fd_stat", "consumers", True),
+            ("maps_read", "consumers", True),
+            ("status_read", "after_snapshot", False),
+        ):
+            with self.subTest(probe=probe, stage=stage), self.fixture() as (_, plan, roots, adjacent):
+                plan["mode"] = "diagnose"
+                snapshots = 0
+
+                def deny(label, probe=probe):
+                    if label == probe:
+                        raise PermissionError(
+                            13, "private exception and authentication text", "/private/target"
+                        )
+
+                def fd_stat(**kwargs):
+                    deny("fd_stat")
+                    return SimpleNamespace(st_dev=2, st_ino=88)
+
+                @contextmanager
+                def scan(path):
+                    if str(path) == "/proc":
+                        deny("proc_scan")
+                        yield [SimpleNamespace(name="123")]
+                    else:
+                        self.assertEqual(str(path), "/proc/123/fd")
+                        deny("fd_scan")
+                        yield [SimpleNamespace(stat=fd_stat)]
+
+                def contents(path, maximum, stage=stage):
+                    nonlocal snapshots
+                    if path.name == "status":
+                        snapshots += 1
+                        if stage != "after_snapshot" or snapshots == 2:
+                            deny("status_read")
+                        return b"Uid:\t" + b"\t".join([str(os.getuid()).encode()] * 4) + b"\n"
+                    deny(path.name + "_read")
+                    if path.name == "stat":
+                        return b"123 (inert) S " + b"0 " * 18 + b"100"
+                    return b""
+
+                def path_stat(path, **kwargs):
+                    deny(path.name + "_stat")
+                    return SimpleNamespace(st_dev=2, st_ino=88)
+
+                def consumers(inodes, check):
+                    with (
+                        patch.object(cleanup.os, "scandir", side_effect=scan),
+                        patch.object(cleanup, "read_proc", side_effect=contents),
+                        patch.object(Path, "stat", path_stat),
+                    ):
+                        return actual_consumers(inodes, check)
+
+                events: list[dict[str, Any]] = []
+                with (
+                    patch.object(cleanup, "consumers_clear", side_effect=consumers),
+                    patch.object(cleanup.os, "unlink", side_effect=AssertionError("unlink")) as unlink,
+                    patch.object(cleanup.os, "rmdir", side_effect=AssertionError("rmdir")) as rmdir,
+                ):
+                    cleanup.Cleanup(plan, events.append).diagnose()
+                self.assertEqual([e["event"] for e in events], ["quota_before", "final"])
+                self.assertEqual(events[-1]["status"], "refused")
+                self.assertEqual(events[-1]["reason"], "proc_permission_denied")
+                self.assertEqual(
+                    events[-1]["proc_denial"],
+                    {
+                        "probe": probe,
+                        "snapshot_stage": stage,
+                        "pid": 0 if probe == "proc_scan" else 123,
+                        "errno": 13,
+                        "uid_classified": classified,
+                    },
+                )
+                self.assertLess(len(json.dumps(events[-1])), 400)
+                self.assertNotIn("private", json.dumps(events))
+                self.assertEqual(events[-1]["mutations"], 0)
+                self.assertIs(events[-1]["mutation_attempted"], False)
+                unlink.assert_not_called()
+                rmdir.assert_not_called()
+                self.assertTrue(all((root / "output.bin").exists() for root in roots))
+
+    def test_diagnostic_other_admission_errors_still_refuse_without_exception_content(self):
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            plan["mode"] = "diagnose"
+            for error in (OSError(5, "private error text"), ValueError("private value text")):
+                events: list[dict[str, Any]] = []
+                with patch.object(cleanup, "consumers_clear", side_effect=error):
+                    cleanup.Cleanup(plan, events.append).diagnose()
+                self.assertEqual(events[-1]["status"], "refused")
+                self.assertEqual(events[-1]["reason"], type(error).__name__)
+                self.assertNotIn("private", json.dumps(events))
+                self.assertTrue(all(root.exists() for root in roots))
 
     @unittest.skipUnless(sys.platform == "linux", "Actual Linux O_PATH and proc mount identities required")
     def test_actual_linux_descriptor_deletion_fixture(self):
@@ -5116,7 +5256,13 @@ class SoccerCleanupTests(unittest.TestCase):
             path = adjacent / "receipt.jsonl"
             receipt = runner.Receipt(path)
             receipt.record({"kind": "dispatch", "status": "unknown_until_completion"})
-            event = {"operation": plan["operation"], "sequence": 1, "event": "quota_before", "quota": {}}
+            event = {
+                "mode": "cleanup",
+                "operation": plan["operation"],
+                "sequence": 1,
+                "event": "quota_before",
+                "quota": {},
+            }
             command = [
                 sys.executable,
                 "-c",
@@ -5146,9 +5292,12 @@ class SoccerCleanupTests(unittest.TestCase):
                 {"event": "quota_before", "sequence": 2},
             ):
                 with self.assertRaises(ValueError):
-                    runner.Events(plan).accept({"operation": plan["operation"], "sequence": 1, **event})
+                    runner.Events(plan).accept(
+                        {"mode": "cleanup", "operation": plan["operation"], "sequence": 1, **event}
+                    )
             events = runner.Events(plan)
             final = {
+                "mode": "cleanup",
                 "operation": plan["operation"],
                 "sequence": 1,
                 "event": "final",
@@ -5158,6 +5307,70 @@ class SoccerCleanupTests(unittest.TestCase):
             events.accept(final)
             with self.assertRaises(ValueError):
                 events.accept(final)
+
+    def test_diagnostic_events_reject_mutation_and_premature_or_unbound_admission(self):
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            plan["mode"] = "diagnose"
+
+            def accept(validator, event):
+                validator.accept(
+                    {
+                        "operation": plan["operation"],
+                        "mode": "diagnose",
+                        "sequence": validator.sequence + 1,
+                        **event,
+                    }
+                )
+
+            final = {
+                "event": "final",
+                "status": "admitted_read_only",
+                "mutations": 0,
+                "mutation_attempted": False,
+                "phase": "admission",
+            }
+            for event in (
+                final,
+                {"event": "admitted"},
+                {"event": "consumers"},
+                {"event": "quota_before", "mode": "cleanup"},
+                {"event": "quota_before", "mutations": 1},
+                {"event": "quota_before", "mutation_attempted": True},
+            ):
+                with self.subTest(event=event), self.assertRaises(ValueError):
+                    accept(runner.Events(plan), event)
+            for name in (
+                "mutation_started",
+                "root_started",
+                "root_removed",
+                "progress",
+                "roots_absent",
+                "quota_after",
+            ):
+                validator = runner.Events(plan)
+                for name_before in ("quota_before", "consumers", "admitted"):
+                    accept(validator, {"event": name_before})
+                with self.subTest(event=name), self.assertRaises(ValueError):
+                    accept(validator, {"event": name, "root": str(roots[0]), "mutations": 0})
+            for change in (
+                {"mutations": 1},
+                {"mutations": False},
+                {"mutation_attempted": True},
+                {"mutation_attempted": None},
+                {"status": "removed"},
+                {"status": "partial"},
+                {"phase": "mutation"},
+            ):
+                validator = runner.Events(plan)
+                for name in ("quota_before", "consumers", "admitted"):
+                    accept(validator, {"event": name})
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    accept(validator, {**final, **change})
+            validator = runner.Events(plan)
+            accept(validator, {**final, "status": "refused"})
+            self.assertIsNotNone(validator.final)
 
     def test_runner_records_unknown_on_failed_dispatch_without_retry(self):
         from scripts.slurm import pace_soccer_cleanup_runner as runner
@@ -5181,6 +5394,79 @@ class SoccerCleanupTests(unittest.TestCase):
             self.assertFalse(rows[-1]["automatic_retry"])
             self.assertTrue(all(datetime.fromisoformat(row["recorded_utc"]).tzinfo for row in rows))
             command.assert_called_once()
+
+    def test_diagnostic_cli_requires_exclusive_mode_and_manual_gates(self):
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        common = ["--quiet-window", "--reviewed-code-sha256", "fixture-digest", "--receipt", "/fixture.jsonl"]
+        for arguments in (
+            ["--execute", "--diagnose", *common],
+            ["--diagnose"],
+            ["--diagnose", *common[1:]],
+            ["--diagnose", "--print-code-sha256", *common],
+        ):
+            with (
+                self.subTest(arguments=arguments),
+                patch.object(sys, "argv", ["runner", *arguments]),
+                patch.object(sys, "stderr", io.StringIO()),
+                patch.object(runner, "execute") as execute,
+                self.assertRaises(SystemExit),
+            ):
+                runner.main()
+            execute.assert_not_called()
+        output = io.StringIO()
+        with (
+            patch.object(sys, "argv", ["runner", "--diagnose", *common]),
+            patch.object(runner, "execute", return_value="admitted_read_only") as execute,
+            redirect_stdout(output),
+        ):
+            runner.main()
+        execute.assert_called_once_with(Path("/fixture.jsonl"), "fixture-digest", mode="diagnose")
+        self.assertEqual(output.getvalue(), "Diagnostic outcome: admitted_read_only\n")
+        for terminal, digest in ((False, runner.code_digest()), (True, "wrong-digest")):
+            with (
+                self.subTest(terminal=terminal),
+                patch.object(runner.sys.stdin, "isatty", return_value=terminal),
+                patch.object(runner, "prepare") as prepare,
+                patch.object(runner.subprocess, "Popen") as popen,
+                self.assertRaisesRegex(ValueError, "Manual terminal and exact reviewed"),
+            ):
+                runner.execute(Path("/fixture.jsonl"), digest, mode="diagnose")
+            prepare.assert_not_called()
+            popen.assert_not_called()
+
+    def test_diagnostic_receipt_and_payload_bind_mode_with_fresh_receipt(self):
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            plan["mode"] = "diagnose"
+            source = runner.payload(plan, runner.code_hashes())
+            payload_tree = ast.parse(source)
+            final_call: Any = payload_tree.body[-1]
+            encoded_plan = final_call.value.args[0].args[0].args[0].value
+            self.assertEqual(json.loads(base64.b64decode(encoded_plan)), plan)
+            receipt = adjacent / "diagnostic.jsonl"
+            with (
+                patch.object(runner.sys.stdin, "isatty", return_value=True),
+                patch.object(runner, "prepare", return_value=plan) as prepare,
+                patch.object(runner, "payload", return_value="inert fixture"),
+                patch.object(
+                    runner.subprocess, "Popen", side_effect=OSError("inert dispatch failure")
+                ) as popen,
+            ):
+                with self.assertRaises(OSError):
+                    runner.execute(receipt, runner.code_digest(), mode="diagnose")
+                prepare.assert_called_once_with("diagnose")
+                popen.assert_called_once()
+                popen.reset_mock()
+                with self.assertRaises(FileExistsError):
+                    runner.execute(receipt, runner.code_digest(), mode="diagnose")
+                popen.assert_not_called()
+            rows = [json.loads(line) for line in receipt.read_text().splitlines()]
+            self.assertEqual([row["kind"] for row in rows], ["prepared", "dispatch", "outcome"])
+            self.assertTrue(all(row["mode"] == "diagnose" for row in rows))
+            self.assertEqual(rows[0]["operation"], plan["operation"])
+            self.assertEqual(rows[-1]["status"], "unknown")
 
     def test_receipt_short_writes_are_completed_and_zero_write_fails(self):
         from scripts.slurm import pace_soccer_cleanup_runner as runner

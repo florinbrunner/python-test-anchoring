@@ -54,7 +54,9 @@ def code_digest() -> str:
     ).hexdigest()
 
 
-def prepare() -> dict[str, Any]:
+def prepare(mode: str = "cleanup") -> dict[str, Any]:
+    if mode not in {"cleanup", "diagnose"}:
+        raise ValueError("Unknown cleanup mode")
     started = time.monotonic()
     raw = compare.read_local(RECOVERY / "manifest.json", 262144, private=True, root=RECOVERY)
     if hashlib.sha256(raw).hexdigest() != cleanup.RECOVERY_SHA256:
@@ -101,6 +103,7 @@ def prepare() -> dict[str, Any]:
             }
         )
     plan = {
+        "mode": mode,
         "operation": str(uuid.uuid4()),
         "recovery_sha256": cleanup.RECOVERY_SHA256,
         "snapshot_sha256": digest,
@@ -196,9 +199,14 @@ class Events:
         if (
             self.final is not None
             or event.get("operation") != self.plan["operation"]
+            or event.get("mode") != self.plan["mode"]
             or event.get("sequence") != self.sequence + 1
         ):
             raise ValueError("Cleanup event binding or ordering failed")
+        if self.plan["mode"] == "diagnose":
+            self.accept_diagnostic(event)
+            self.sequence += 1
+            return
         name = event.get("event")
         if name == "quota_before" and self.stage == "before":
             self.stage = "consumers"
@@ -244,6 +252,37 @@ class Events:
                 raise ValueError("Invalid cleanup mutation count")
             self.mutations = count
         self.sequence += 1
+
+    def accept_diagnostic(self, event: dict[str, Any]) -> None:
+        if (
+            "mutations" in event
+            and (type(event["mutations"]) is not int or event["mutations"] != 0)
+            or "mutation_attempted" in event
+            and event["mutation_attempted"] is not False
+        ):
+            raise ValueError("Diagnostic event reported mutation")
+        name = event.get("event")
+        if name == "quota_before" and self.stage == "before":
+            self.stage = "consumers"
+        elif name == "consumers" and self.stage == "consumers":
+            self.stage = "admission"
+        elif name == "admitted" and self.stage == "admission":
+            self.stage = "finished"
+        elif name == "final":
+            status = event.get("status")
+            if (
+                status not in {"admitted_read_only", "refused"}
+                or status == "admitted_read_only"
+                and self.stage != "finished"
+                or type(event.get("mutations")) is not int
+                or event["mutations"] != 0
+                or event.get("mutation_attempted") is not False
+                or event.get("phase") != "admission"
+            ):
+                raise ValueError("Invalid diagnostic outcome")
+            self.final = event
+        else:
+            raise ValueError("Unexpected diagnostic event")
 
 
 def read_session(
@@ -293,14 +332,16 @@ def read_session(
     return str(events.final["status"])
 
 
-def execute(receipt_path: Path, reviewed_digest: str) -> str:
+def execute(receipt_path: Path, reviewed_digest: str, *, mode: str = "cleanup") -> str:
     reviewed_hashes = code_hashes()
     observed_digest = hashlib.sha256(
         json.dumps(reviewed_hashes, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
     if not sys.stdin.isatty() or reviewed_digest != observed_digest:
         raise ValueError("Manual terminal and exact reviewed code digest required")
-    plan = prepare()
+    plan = prepare(mode)
+    if plan["mode"] != mode:
+        raise ValueError("Prepared operation mode changed")
     source = payload(plan, reviewed_hashes)
     if code_hashes() != reviewed_hashes:
         raise ValueError("Helper changed during preparation")
@@ -311,6 +352,7 @@ def execute(receipt_path: Path, reviewed_digest: str) -> str:
             {
                 "kind": "prepared",
                 "operation": plan["operation"],
+                "mode": mode,
                 "recovery_sha256": cleanup.RECOVERY_SHA256,
                 "snapshot_sha256": cleanup.SNAPSHOT_SHA256,
                 "code_sha256": reviewed_digest,
@@ -321,17 +363,18 @@ def execute(receipt_path: Path, reviewed_digest: str) -> str:
                 "status": "not_started",
             }
         )
-        receipt.record({"kind": "dispatch", "status": "unknown_until_completion"})
+        receipt.record({"kind": "dispatch", "mode": mode, "status": "unknown_until_completion"})
         process = subprocess.Popen(
             transport.command(source), stdout=subprocess.PIPE, stderr=subprocess.STDOUT
         )
         result = read_session(process, receipt, plan, sys.stdout.buffer)
-        receipt.record({"kind": "outcome", "status": result})
+        receipt.record({"kind": "outcome", "mode": mode, "status": result})
         return result
     except BaseException:
         receipt.record(
             {
                 "kind": "outcome",
+                "mode": mode,
                 "status": "unknown",
                 "automatic_retry": False,
                 "next_action": "Wait beyond remote lifetime, then read-only reconcile exact roots",
@@ -355,26 +398,31 @@ def execute(receipt_path: Path, reviewed_digest: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--print-code-sha256", action="store_true")
-    parser.add_argument("--execute", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--execute", action="store_true")
+    mode.add_argument("--diagnose", action="store_true")
     parser.add_argument("--quiet-window", action="store_true")
     parser.add_argument("--reviewed-code-sha256")
     parser.add_argument("--receipt", type=Path)
     args = parser.parse_args()
     if args.print_code_sha256 and not any(
-        (args.execute, args.quiet_window, args.reviewed_code_sha256, args.receipt)
+        (args.execute, args.diagnose, args.quiet_window, args.reviewed_code_sha256, args.receipt)
     ):
         print(code_digest())
     elif (
-        args.execute
+        (args.execute or args.diagnose)
         and args.quiet_window
         and args.reviewed_code_sha256
         and args.receipt
         and not args.print_code_sha256
     ):
-        print("Cleanup outcome: " + execute(args.receipt, args.reviewed_code_sha256))
+        operation_mode = "diagnose" if args.diagnose else "cleanup"
+        label = "Diagnostic outcome: " if args.diagnose else "Cleanup outcome: "
+        print(label + execute(args.receipt, args.reviewed_code_sha256, mode=operation_mode))
     else:
         parser.error(
-            "Use --print-code-sha256, or --execute --quiet-window --reviewed-code-sha256 SHA --receipt NEW_ABSOLUTE_PATH"
+            "Use --print-code-sha256, or (--execute | --diagnose) --quiet-window "
+            "--reviewed-code-sha256 SHA --receipt NEW_ABSOLUTE_PATH"
         )
 
 

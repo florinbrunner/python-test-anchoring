@@ -19,7 +19,8 @@ import stat
 import sys
 import time
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -61,6 +62,30 @@ class Refused(ValueError):
     """An admission or mutation invariant did not hold."""
 
 
+class ProcDenied(Refused):
+    """A proc permission denial with bounded, non-content diagnostic context."""
+
+    def __init__(
+        self, probe: str, stage: str, pid: int, uid_classified: bool, error: PermissionError
+    ) -> None:
+        super().__init__("proc_permission_denied")
+        self.context = {
+            "probe": probe,
+            "snapshot_stage": stage,
+            "pid": pid,
+            "errno": error.errno if type(error.errno) is int and 0 < error.errno < 4096 else 0,
+            "uid_classified": uid_classified,
+        }
+
+
+@contextmanager
+def proc_probe(probe: str, stage: str, pid: int, uid_classified: bool) -> Iterator[None]:
+    try:
+        yield
+    except PermissionError as error:
+        raise ProcDenied(probe, stage, pid, uid_classified, error) from None
+
+
 def stable(info: dict[str, int]) -> tuple[int, ...]:
     return tuple(info[k] for k in STABLE)
 
@@ -71,7 +96,8 @@ def key(info: dict[str, int]) -> tuple[int, int]:
 
 def validate_plan(plan: dict[str, Any]) -> None:
     if (
-        set(plan) != {"operation", "recovery_sha256", "snapshot_sha256", "roots"}
+        set(plan) != {"mode", "operation", "recovery_sha256", "snapshot_sha256", "roots"}
+        or plan["mode"] not in {"cleanup", "diagnose"}
         or str(uuid.UUID(plan["operation"])) != plan["operation"]
         or plan["recovery_sha256"] != RECOVERY_SHA256
         or plan["snapshot_sha256"] != SNAPSHOT_SHA256
@@ -112,9 +138,9 @@ def read_proc(path: Path, maximum: int) -> bytes:
     return raw
 
 
-def own_processes(check: Callable[[], None]) -> dict[int, bytes]:
+def own_processes(check: Callable[[], None], stage: str = "before_snapshot") -> dict[int, bytes]:
     result = {}
-    with os.scandir("/proc") as entries:
+    with proc_probe("proc_scan", stage, 0, False), os.scandir("/proc") as entries:
         for count, entry in enumerate(entries):
             check()
             if count >= LIMITS["processes"]:
@@ -122,17 +148,21 @@ def own_processes(check: Callable[[], None]) -> dict[int, bytes]:
             if not entry.name.isdecimal():
                 continue
             pid = int(entry.name)
+            if not 0 < pid < 2147483648:
+                raise Refused("proc_pid_invalid")
             if pid == os.getpid():
                 continue  # This payload necessarily holds the admitted directories.
             path = Path("/proc") / entry.name
             try:
-                status = read_proc(path / "status", 16384)
+                with proc_probe("status_read", stage, pid, False):
+                    status = read_proc(path / "status", 16384)
                 ids = [line.split()[1:] for line in status.splitlines() if line.startswith(b"Uid:")]
                 if len(ids) != 1 or len(ids[0]) != 4 or not all(x.isdigit() for x in ids[0]):
                     raise Refused("proc_uid_invalid")
                 if str(base.UID).encode() not in ids[0]:
                     continue
-                raw = read_proc(path / "stat", 8192)
+                with proc_probe("stat_read", stage, pid, True):
+                    raw = read_proc(path / "stat", 8192)
                 fields = raw[raw.rfind(b") ") + 2 :].split()
                 if len(fields) < 20 or not fields[19].isdigit():
                     raise Refused("proc_identity_invalid")
@@ -151,23 +181,28 @@ def consumers_clear(inodes: set[tuple[int, int]], check: Callable[[], None]) -> 
     for pid in before:
         check()
         path = Path("/proc") / str(pid)
-        command = read_proc(path / "cmdline", 65536)
+        with proc_probe("cmdline_read", "consumers", pid, True):
+            command = read_proc(path / "cmdline", 65536)
         if any(str(root).encode() in command for root in ROOTS):
             raise Refused("login_command_consumer")
         for name in ("cwd", "root", "exe"):
-            info = (path / name).stat()
+            with proc_probe(name + "_stat", "consumers", pid, True):
+                info = (path / name).stat()
             if (info.st_dev, info.st_ino) in inodes:
                 raise Refused("login_process_consumer")
-        with os.scandir(path / "fd") as entries:
+        with proc_probe("fd_scan", "consumers", pid, True), os.scandir(path / "fd") as entries:
             for entry in entries:
                 check()
                 fds += 1
                 if fds > LIMITS["fds"]:
                     raise Refused("proc_fd_limit")
-                info = entry.stat(follow_symlinks=True)
+                with proc_probe("fd_stat", "consumers", pid, True):
+                    info = entry.stat(follow_symlinks=True)
                 if (info.st_dev, info.st_ino) in inodes:
                     raise Refused("login_fd_consumer")
-        for line in read_proc(path / "maps", LIMITS["maps_bytes"]).splitlines():
+        with proc_probe("maps_read", "consumers", pid, True):
+            mappings = read_proc(path / "maps", LIMITS["maps_bytes"])
+        for line in mappings.splitlines():
             fields = line.split(None, 5)
             if len(fields) < 5:
                 raise Refused("proc_maps_invalid")
@@ -177,7 +212,7 @@ def consumers_clear(inodes: set[tuple[int, int]], check: Callable[[], None]) -> 
             inode = int(fields[4])
             if inode and (os.makedev(int(device[0], 16), int(device[1], 16)), inode) in inodes:
                 raise Refused("login_mapping_consumer")
-    if own_processes(check) != before:
+    if own_processes(check, "after_snapshot") != before:
         raise Refused("proc_set_changed")
     return {"own_processes": len(before), "fds": fds, "scope": "execution_login_host_only"}
 
@@ -374,6 +409,8 @@ class Cleanup:
 
     def run(self) -> None:
         try:
+            if self.plan["mode"] != "cleanup":
+                raise Refused("execution_mode")
             self.admit()
             self.phase = "mutation"
             self.deadline = time.monotonic() + 180
@@ -407,19 +444,44 @@ class Cleanup:
             self.emit({"event": "quota_after", "quota": self.quota_after()})
             self.emit({"event": "final", "status": "removed", "mutations": self.mutations})
         except (OSError, ValueError) as error:
-            self.emit(
-                {
-                    "event": "final",
-                    "status": "partial" if self.attempted else "refused",
-                    "mutations": self.mutations,
-                    "mutation_attempted": self.attempted,
-                    "phase": self.phase,
-                    "reason": str(error) if isinstance(error, Refused) else type(error).__name__,
-                }
-            )
+            self.refusal(error)
         finally:
             for chain in self.chains:
                 base.close_chain(chain)
+
+    def diagnose(self) -> None:
+        """Run the complete admission checks and close descriptors without mutation."""
+        try:
+            if self.plan["mode"] != "diagnose":
+                raise Refused("execution_mode")
+            self.admit()
+            self.emit(
+                {
+                    "event": "final",
+                    "status": "admitted_read_only",
+                    "mutations": 0,
+                    "mutation_attempted": False,
+                    "phase": self.phase,
+                }
+            )
+        except (OSError, ValueError) as error:
+            self.refusal(error)
+        finally:
+            for chain in self.chains:
+                base.close_chain(chain)
+
+    def refusal(self, error: OSError | ValueError) -> None:
+        self.emit(
+            {
+                "event": "final",
+                "status": "partial" if self.attempted else "refused",
+                "mutations": self.mutations,
+                "mutation_attempted": self.attempted,
+                "phase": self.phase,
+                "reason": str(error) if isinstance(error, Refused) else type(error).__name__,
+                **({"proc_denial": error.context} if isinstance(error, ProcDenied) else {}),
+            }
+        )
 
     def quota_after(self) -> dict[str, Any]:
         info = base.identity(os.fstat(self.chains[0][-1][0]))
@@ -445,6 +507,7 @@ def main(plan: dict[str, Any]) -> None:
             + json.dumps(
                 {
                     "operation": plan["operation"],
+                    "mode": plan["mode"],
                     "sequence": sequence,
                     "observed_utc": base.timestamp(),
                     **event,
@@ -454,6 +517,10 @@ def main(plan: dict[str, Any]) -> None:
         )
 
     try:
-        Cleanup(plan, emit).run()
+        operation = Cleanup(plan, emit)
+        if plan["mode"] == "diagnose":
+            operation.diagnose()
+        else:
+            operation.run()
     finally:
         signal.alarm(0)

@@ -43,11 +43,21 @@ code/input preservation condition for fresh reruns using the retained recipes.
 External dependencies have not been rebuilt, and historical trial overrides
 remain incomplete. This is preservation evidence, not operational deletion safety.
 
-The next step is a separately reviewed action limited to the four established
-PACE roots, with fresh identity/source-change and consumer checks, bounded
-partial/error behavior and before/after space evidence. The progress chat owns
-the manual authentication and command-outcome handoff. Keep the recovery copy
-while future recreation is wanted and retain both original private reports.
+The independently reviewed cleanup was run once manually and
+[refused before any deletion attempt](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6749659174)
+at 19:40:33 UTC on November 9. The complete receipt records an admission
+`PermissionError`, `mutation_attempted=false` and `mutations=0`. Root/source
+checks and the pre-cleanup quota observation preceded the failed login-host
+consumer check; the exact process or probe is unknown. User quota then reported
+`314568916*` kbytes against `314572800` soft/hard limits with grace `6d5h35m9s`.
+The arithmetic gap of 3,884 reported kbytes does not establish byte headroom.
+
+The consumed cleanup command must not be rerun or its receipt overwritten.
+The lead is preparing a separate admission-only diagnostic with sanitized
+failure details and no deletion path. It requires fresh review and technical CI
+before the progress chat provides one new manual command. That chat owns
+authentication and the command outcome. Keep the recovery copy while future
+recreation is wanted, both original private reports and the refusal receipt.
 No raw source/config bytes enter Git. No deletion has occurred.
 Fresh retraining would not restore original metrics or trained checkpoints;
 bit-identical historical outputs are not an additional owner condition.
@@ -904,16 +914,31 @@ concurrent same-UID writer. No inspected project code or serialized checkpoint i
 executed. The remote helper has a 360-second hard deadline; the local session is
 bounded to 420 seconds.
 
-After exact-head acceptance, the manual interface is:
+The original `--execute` handoff at head `96813952570f83b799625f97f7b4b205d245c68c`
+is consumed. Its exclusive receipt is
+`.agent-state/pace-soccer-cleanup-T030-e6.jsonl`: 3,891 bytes, SHA-256
+`e8c8afed94c99af606bf998775133670e9b5933c2e3951778fc7497399ed380c`.
+Operation `602d9106-96e2-4aa4-8784-bb72695f2d76` finished with `refused` during
+admission, no mutation attempt and zero mutations. The lead validated its
+reviewed code and operation-specific payload hashes, recovery bindings and event
+sequence; local Python and SSH processes exited. The original receipt remains
+private and unchanged. It establishes neither an active consumer nor a particular
+process-security policy, deletion-permission failure or reclaimed capacity.
 
-```sh
-python3 -m scripts.slurm.pace_soccer_cleanup_runner --execute --quiet-window \
-  --reviewed-code-sha256 REVIEWED_CODE_SHA256 \
-  --receipt '/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-soccer-cleanup-T030-e6.jsonl'
-```
+A separate `--diagnose` mode repeats bounded admission through an entry point
+that never invokes cleanup or deletion. It preserves permission failures as
+refusals and reports only fixed probe/stage labels, numeric process identifiers, error numbers and whether
+own-UID classification succeeded, with the fixed reason `proc_permission_denied`.
+It does not retain command lines, environment, memory-map contents, descriptor
+targets or raw exception text. A successful diagnostic means admission passed
+at that observation; it cannot authorize or report cleanup. Diagnostic event
+validation rejects mutation events. The new operation requires a different,
+exclusive receipt, proposed as
+`.agent-state/pace-soccer-admission-diagnostic-T030-e6.jsonl`.
 
-The progress-chat handoff must replace `REVIEWED_CODE_SHA256` with the accepted
-code digest, pin the reviewed Git head, and give the concrete command only once.
+After fresh exact-head acceptance and technical CI, the progress-chat handoff
+must pin the reviewed Git head and code digest and give the diagnostic command
+only once. No current cleanup retry is authorized by diagnostic preparation.
 The offline `--print-code-sha256` option reports current bytes; it is not a review
 and must not be used to self-approve changed code. Authentication stays in the owner's Terminal; the lead must not start
 SSH, automate Terminal or handle authentication responses. The receipt path must
