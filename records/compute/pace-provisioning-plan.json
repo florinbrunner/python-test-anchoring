@@ -55,6 +55,21 @@
       "report_path": ".agent-state/pace-admission-followup-T030-e6.json",
       "interpretation": "All five authorization/verification flags remain false. Scratch displays 283.4/300.0 GB and WARNING, about 16.6 GB nominal headroom. Parent mount is Lustre; trusted traversal retained ConstrainCores, ConstrainRAMSpace and ConstrainSwapSpace as yes, with missing fields unknown. These resolve observation gaps, not quantitative allocation charges, current job containment, termination or provisioning authority. No repeated association/QoS inventory occurred.",
       "evidence": "records/compute/2026-11-08-admission-followup/observation.json"
+    },
+    "storage_inventory_v4": {
+      "status": "Prepared for independent exact-head engineering review; not run on PACE",
+      "payload": "scripts/slurm/pace_storage.py",
+      "validator": "scripts/slurm/pace_storage_validation.py",
+      "mode": "storage-inventory-v4",
+      "report_path": ".agent-state/pace-storage-inventory-T030-e6.json",
+      "route": "Existing confined pace_preflight route and separate owner-authenticated SSH session, unchanged",
+      "scope": "Metadata-only exact scratch-root traversal, immediate-child totals and largest observed tid-lab second-level groups. Exact home parent and python-test-anchoring candidate metadata/existence only; no unrelated home listing or writes.",
+      "bounds": "200000 enumerated entries; depth 24; fewer than 64 directory descriptors; 64 immediate groups and 64 tid-lab groups, top 20 tid-lab groups emitted; 80-second walk; 45 seconds total command budgets; 4096 bytes per command and 100 own-job rows; 155-second hard payload deadline through emission; unchanged 240-second session and report/stream limits.",
+      "boundary": "Held descriptor-relative no-follow traversal, entry O_PATH metadata handles, device and mount-ID checks including same-filesystem bind mounts; no file contents, symlink following or mount crossing. Races, foreign ownership, failed or capped traversal yield explicit incomplete/null totals.",
+      "accounting": "Deduplicate inode identities within each scope and globally. Cross-group hardlinks mean group totals are not additive. Allocated/logical observations are not reclaimable estimates or an atomic quota snapshot; nothing is classified as disposable.",
+      "native_quota": "Trusted fixed-candidate lfs discovery, build version, UID3030262 user quota and observed root-GID quota only. Preserve raw unit-bearing headers; unknown tool, project/pool/default applicability and native home quota remain unknown. No quota mutation, lctl or all-users query.",
+      "jobs": "Fixed trusted squeue for UID3030262 only: job ID, UID and state. Active jobs flag possible consumers; absence never proves idle/disposable files.",
+      "authorization": "No cleanup, provisioning, model operation, job or root-location authority; all five report flags remain false. No automatic connection or repeated v2/v3 collection."
     }
   },
   "historical_evidence": [
@@ -147,7 +162,7 @@
     "local_export": "pace_export binds the fixed committed controller FILES and supplied allocation evidence into an exclusive local bundle. pace_launch adds a length/hash-checked frame and exclusive receiver, but has no SSH/SFTP client or live transport. Evidence hashes do not establish allocation-policy truth; filesystem deadlines remain cooperative.",
     "cpu_launcher": "pace_launch renders the held CPU script and starts stdlib-first pace_trampoline. The trampoline creates an exclusive logs/cpu-<job-id>.log before importing launcher code, supervises the pace_launch.run_job child through pace_runtime, and caps combined metadata/output at 1 MB without a global file-size limit. It records only validated job identity and separate child-group-signal/direct-reap results; this is not whole-job termination proof. Existing submit intent, parent fsync, persisted sbatch ID, fresh admission, pidinfo/cgroup and receiver evidence checks are fixture-tested. The owner has completed read-only v2 and targeted v3 metadata collection; no live CPU launch transport, allocation, site containment or install evidence is recorded."
   },
-  "next_action": "Lead independently reviews this evidence and narrow parser correction on PR #110, then resolves the concrete capacity and installation plan. The completed follow-up needs no repeat owner collection. Current displayed quota headroom is below retained provisional budgets and the unchanged conservative admission threshold. T030 epoch 6 remains in review with Christopher accountable. Quantitative filesystem allocation policy, actual job containment, concrete installation review, environment/package/ABI/checkpoint proof and all scientific/run gates remain required. Preserve November 19 readiness and November 26 recovery.",
+  "next_action": "Lead reviews the separate prepared storage-inventory-v4 helper and strict validator on PR #110, then supplies any exact owner-authenticated diagnostic command. It has not run. The progress chat owns the pending storage-route MCQ; no deletion, home write or reduced admission threshold is authorized. Use resulting evidence to reconcile a concrete capacity and installation plan; preserve current T030 ownership, filesystem/job/provisioning and scientific gates, November 19 readiness and November 26 recovery.",
   "retention": {
     "review_by": "2026-11-08",
     "consumer": "T030 provisioning reviewer and T006 manifest owner",

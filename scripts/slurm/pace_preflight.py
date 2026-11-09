@@ -25,6 +25,8 @@ from scripts.slurm import (
     pace_followup,
     pace_followup_validation,
     pace_metadata,
+    pace_storage,
+    pace_storage_validation,
 )
 
 SESSION_SECONDS = 240
@@ -35,6 +37,7 @@ PAYLOADS = {
     "compatibility": pace_metadata,
     "admission-v2": pace_admission,
     pace_followup.MODE: pace_followup,
+    pace_storage.MODE: pace_storage,
 }
 EXPECTED_COMMANDS = {
     "python_identity",
@@ -105,7 +108,12 @@ class MetadataCapture:
             )
         except (json.JSONDecodeError, UnicodeDecodeError):
             raise CollectionError("Invalid metadata JSON") from None
-        if self.mode == pace_followup.MODE:
+        if self.mode == pace_storage.MODE:
+            try:
+                pace_storage_validation.validate_metadata(data)
+            except pace_storage_validation.CollectionError as error:
+                raise CollectionError(str(error)) from None
+        elif self.mode == pace_followup.MODE:
             try:
                 pace_followup_validation.validate_metadata(data)
             except pace_followup_validation.CollectionError as error:
@@ -331,6 +339,8 @@ def helper_hashes() -> dict[str, str]:
         pace_admission_validation,
         pace_followup,
         pace_followup_validation,
+        pace_storage,
+        pace_storage_validation,
     ):
         if not isinstance(module.__file__, str):
             raise CollectionError("Helper source is unavailable")
@@ -366,10 +376,12 @@ def collect_report(report: Path, *, mode: str = "compatibility") -> None:
             document["validator_sha256"] = hashlib.sha256(
                 Path(pace_admission_validation.__file__).read_bytes()
             ).hexdigest()
-        elif mode == pace_followup.MODE:
-            document["validator_sha256"] = hashlib.sha256(
-                Path(pace_followup_validation.__file__).read_bytes()
-            ).hexdigest()
+        elif mode in {pace_followup.MODE, pace_storage.MODE}:
+            validator = pace_storage_validation if mode == pace_storage.MODE else pace_followup_validation
+            validator_path = validator.__file__
+            if not isinstance(validator_path, str):
+                raise CollectionError("Validator source is unavailable")
+            document["validator_sha256"] = hashlib.sha256(Path(validator_path).read_bytes()).hexdigest()
             # Bind every repository module imported by this transport, including
             # inactive legacy modes. Historical v2 reports keep their schema.
             document["helper_sha256"] = helper_hashes()

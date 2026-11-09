@@ -518,3 +518,66 @@ actual job admission/containment, provisioning and runtime verification remain
 pending. All five authorization/verification flags stay false. Owner-controlled
 PACE access, the 20 GB ceiling, scientific and GPU/model gates, and November 19
 readiness / November 26 recovery targets remain unchanged.
+
+### Prepared storage inventory
+
+The separate [`storage-inventory-v4` payload](../../scripts/slurm/pace_storage.py)
+and [validator](../../scripts/slurm/pace_storage_validation.py) are prepared for
+independent review. They have **not run on PACE** and do not authorize cleanup,
+installation, a CPU/GPU job or a change of course root. The owner's completed v2
+and v3 observations remain archived unchanged; this mode does not repeat them.
+The intended separate local report is
+`.agent-state/pace-storage-inventory-T030-e6.json`. The lead will supply an exact
+reviewed-head command only after engineering review.
+
+This diagnostic records allocated (`st_blocks * 512`) and logical bytes grouped
+by immediate children of `/storage/ice1/6/2/fbrunner3`, plus the largest observed
+second-level groups directly under `tid-lab`. It reads metadata only. Deeper
+names and file contents are not emitted. No files are marked disposable and no
+number is presented as reclaimable space. Directory metadata can change during
+the walk; this is not an atomic filesystem or quota snapshot.
+
+All path traversal uses held directory descriptors and no-follow opens. Every
+entry gets a Linux `O_PATH | O_NOFOLLOW` metadata descriptor and a bounded
+`/proc/self/fdinfo` mount-ID comparison against the held root; device checks alone
+would miss same-filesystem bind mounts. Missing descriptor support or mount
+identity, foreign-owned entries, races and special files leave totals incomplete.
+Symlinks are counted as link inodes without following their targets. Root/home
+ancestors are opened without following symlinks and rechecked. The exact fallback
+home parent and `python-test-anchoring` candidate are inspected only for metadata
+and existence; unrelated home contents are never listed, and no home write occurs.
+
+The walk is limited to 200,000 directory entries, depth 24, 64 immediate groups,
+64 `tid-lab` groups and 80 seconds. Every enumerated entry consumes the entry cap,
+including invalid names or failed metadata reads. Up to 20 `tid-lab` groups are
+emitted in descending observed allocation order; omitted-group counts are explicit.
+The depth and held-ancestor limits keep directory descriptors below 64. Incomplete
+totals are null, with partial observed counts named separately. Hardlinks are
+deduplicated within each reported group and the root total, while cross-group
+links are flagged: overlapping group totals are not additive and do not establish
+how many bytes any deletion would free. Sizes use the first observed identity of
+each inode consistently across groups; a later identity or size change makes all
+affected totals incomplete.
+
+Native quota commands use the first trusted executable found among `/usr/bin/lfs`,
+`/bin/lfs`, `/usr/sbin/lfs` and `/sbin/lfs`. Only `lfs --version`,
+`lfs quota -u 3030262 /storage/ice1` and a quota query for the observed root GID are
+allowed. The [upstream utility manual](https://raw.githubusercontent.com/lustre/lustre-release/master/Documentation/man1/lfs.1)
+documents the version query; the [quota guide](https://wiki.lustre.org/Lustre_Quota_Administration)
+and [Lustre manual](https://doc.lustre.org/lustre_manual.pdf) document user/group
+quota queries. Raw unit-bearing headers are retained. A user and root-group result
+does not establish every applicable group, project, default or pool constraint;
+project/pool policy and unsupported native home quota remain explicitly unknown.
+No `lctl`, quota mutation, all-users query or guessed home-quota command is used.
+
+The only Slurm query is a fixed `squeue` request for UID 3030262, retaining job ID,
+numeric UID and state. This follows the
+[version-matched Slurm format and user options](https://raw.githubusercontent.com/SchedMD/slurm/slurm-26-05-4-1/doc/man/man1/squeue.1).
+Unexpected UID/schema or incomplete output cannot establish an empty job list.
+Observed active jobs flag possible consumers; absence of listed jobs never proves
+files unused or disposable, because non-Slurm and other unobserved consumers may
+exist. Command limits total 45 seconds, each output is capped at 4,096 bytes, and
+at most 100 job rows are accepted. The 155-second hard payload deadline covers
+cleanup and JSON emission; existing 240-second transport, 128 KiB report and
+256 KiB stream bounds remain. All imported repository helper hashes are bound in
+the report. All five authorization/verification flags remain false.

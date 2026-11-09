@@ -20,7 +20,7 @@ import tempfile
 import time
 import unittest
 import zipfile
-from contextlib import redirect_stdout
+from contextlib import ExitStack, contextmanager, redirect_stdout
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -39,6 +39,8 @@ from scripts.slurm import pace_metadata as remote
 from scripts.slurm import pace_preflight as local
 from scripts.slurm import pace_provision as provision
 from scripts.slurm import pace_runtime as runtime
+from scripts.slurm import pace_storage as storage_remote
+from scripts.slurm import pace_storage_validation as storage_validation
 from scripts.slurm import pace_trampoline as trampoline
 from scripts.slurm import pace_wheels as wheels
 
@@ -3533,6 +3535,8 @@ class TargetedFollowupTests(unittest.TestCase):
                 "pace_admission_validation.py",
                 "pace_followup.py",
                 "pace_followup_validation.py",
+                "pace_storage.py",
+                "pace_storage_validation.py",
             },
         )
         for name, digest in hashes.items():
@@ -3559,6 +3563,536 @@ class TargetedFollowupTests(unittest.TestCase):
                 with self.assertRaises(FileExistsError):
                     local.collect_report(report, mode=followup.MODE)
                 self.assertEqual(process.call_count, 1)
+
+
+class StorageInventoryTests(unittest.TestCase):
+    def metadata(self):
+        def missing_tool(path):
+            return {"path": path, "resolved": None, "identity": None, "trusted": False}
+
+        with (
+            patch.object(storage_remote, "open_chain", side_effect=FileNotFoundError(2, "private")),
+            patch.object(storage_remote, "trusted_tool", side_effect=missing_tool),
+            patch.object(storage_remote.platform, "system", return_value="Linux"),
+            patch.object(storage_remote.os, "getuid", return_value=storage_remote.UID),
+            patch.object(storage_remote.pwd, "getpwuid", return_value=SimpleNamespace(pw_name="fbrunner3")),
+            patch.object(storage_remote.subprocess, "Popen") as start,
+        ):
+            result = storage_remote.collect()
+            start.assert_not_called()
+        return result
+
+    def command_row(self, output, status="ok", code=0, argv=None, seconds=10):
+        return {
+            "argv": [storage_remote.SQUEUE, *storage_remote.JOB_ARGS] if argv is None else argv,
+            "timeout_seconds": seconds,
+            "status": status,
+            "exit": code,
+            "stdout": output,
+            "stdout_sha256": hashlib.sha256(output.encode()).hexdigest(),
+            "retained_bytes": len(output.encode()),
+            "started_utc": "2026-11-08T23:59:00+00:00",
+            "finished_utc": "2026-11-08T23:59:01+00:00",
+        }
+
+    @contextmanager
+    def fixture_walk(self, root):
+        """Exercise regular-file/directory mechanics on Mac without claiming O_PATH proof."""
+        original_open = os.open
+        marker = 0x40000000
+
+        def safe_open(path, flags, *args, **kwargs):
+            if flags & marker:
+                info = os.stat(path, dir_fd=kwargs.get("dir_fd"), follow_symlinks=False)
+                if not (stat.S_ISREG(info.st_mode) or stat.S_ISDIR(info.st_mode)):
+                    raise AssertionError("Host fixture cannot simulate O_PATH for links or special files")
+                flags &= ~marker
+            return original_open(path, flags, *args, **kwargs)
+
+        def chain(path):
+            self.assertEqual(path, root)
+            fd = original_open(root, os.O_RDONLY | os.O_DIRECTORY)
+            return [(fd, "", storage_remote.identity(os.fstat(fd)))]
+
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(storage_remote, "ROOT", root))
+            stack.enter_context(patch.object(storage_remote, "UID", os.getuid()))
+            stack.enter_context(patch.object(storage_remote, "open_chain", side_effect=chain))
+            stack.enter_context(patch.object(storage_remote, "mount_id", return_value=11))
+            stack.enter_context(patch.object(storage_remote.os, "O_PATH", marker, create=True))
+            stack.enter_context(patch.object(storage_remote.os, "open", side_effect=safe_open))
+            yield
+
+    def test_unknowns_are_valid_bounded_evidence_without_authority(self):
+        metadata = self.metadata()
+        storage_validation.validate_metadata(metadata)
+        self.assertEqual(metadata["storage"]["status"], "unavailable")
+        self.assertIsNone(metadata["storage"]["complete_allocated_bytes"])
+        self.assertIsNone(metadata["own_jobs"]["possible_active_consumers"])
+        self.assertNotIn("private", json.dumps(metadata))
+        self.assertTrue(all(metadata[key] is False for key in storage_remote.FLAGS))
+
+    def test_strict_storage_schema_and_transport_refuse_unbound_interpretations(self):
+        data = self.metadata()
+        changes = [
+            (("schema_version",), True),
+            (("launch_authorized",), True),
+            (("limits", "entries"), 200001),
+            (("identity", "uid"), 12),
+            (("storage", "root"), "/storage/other"),
+            (("storage", "snapshot_atomic"), True),
+            (("storage", "complete_allocated_bytes"), 0),
+            (("storage", "status"), "complete"),
+            (("storage", "entries_considered"), storage_remote.LIMITS["entries"] + 1),
+            (("storage", "issues", "error"), True),
+            (("home", "candidate_path"), "/home/unrelated"),
+            (("native_quota", "project_quota"), "none"),
+            (("native_quota", "all_applicable_limits_known"), True),
+            (("native_quota", "root_gid"), 5),
+            (("own_jobs", "scope_complete"), True),
+            (("own_jobs", "possible_active_consumers"), False),
+            (("own_jobs", "command", "argv"), [storage_remote.SQUEUE, "--all"]),
+            (("own_jobs", "command", "retained_bytes"), 1),
+            (("own_jobs", "command", "stdout_sha256"), "0" * 64),
+        ]
+        for path, value in changes:
+            altered = copy.deepcopy(data)
+            node = altered
+            for key in path[:-1]:
+                node = node[key]
+            node[path[-1]] = value
+            with self.subTest(path=path), self.assertRaises(storage_validation.CollectionError):
+                storage_validation.validate_metadata(altered)
+        capture = local.MetadataCapture(storage_remote.MODE)
+        capture.feed(
+            (
+                "authentication not retained\n"
+                + storage_remote.BEGIN
+                + "\n"
+                + json.dumps(data)
+                + "\n"
+                + storage_remote.END
+                + "\n"
+            ).encode()
+        )
+        self.assertEqual(capture.result(), data)
+        duplicate = local.MetadataCapture(storage_remote.MODE)
+        duplicate.feed(
+            (
+                storage_remote.BEGIN
+                + '\n{"schema_version":4,"schema_version":4}\n'
+                + storage_remote.END
+                + "\n"
+            ).encode()
+        )
+        with self.assertRaises(local.CollectionError):
+            duplicate.result()
+
+    def test_hardlinks_count_once_globally_and_groups_do_not_claim_reclaimable_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            (root / "a").mkdir()
+            (root / "b").mkdir()
+            original = root / "a/data"
+            original.write_bytes(b"inert fixture" * 100)
+            os.link(original, root / "b/data")
+            (root / "tid-lab/cache").mkdir(parents=True)
+            (root / "tid-lab/cache/item").write_bytes(b"x" * 64)
+            with self.fixture_walk(root):
+                result = storage_remote.storage()
+                storage_validation.storage(result)
+            groups = {g["name"]: g for g in result["groups"]}
+            self.assertEqual(result["status"], "complete")
+            self.assertEqual(result["entries_seen"], 8)
+            self.assertEqual(result["unique_inodes_seen"], 7)
+            self.assertGreater(result["issues"]["shared_inode"], 0)
+            expected = sum(
+                p.lstat().st_blocks * 512
+                for p in (
+                    root,
+                    root / "a",
+                    root / "b",
+                    original,
+                    root / "tid-lab",
+                    root / "tid-lab/cache",
+                    root / "tid-lab/cache/item",
+                )
+            )
+            self.assertEqual(result["observed_allocated_bytes"], expected)
+            self.assertFalse(result["group_totals_additive"])
+            self.assertEqual([g["name"] for g in result["tid_lab_groups"]], ["cache"])
+            self.assertEqual(
+                groups["a"]["observed_logical_bytes"], (root / "a").stat().st_size + original.stat().st_size
+            )
+            self.assertNotIn("item", json.dumps(result))
+
+    def test_real_pre_epoch_mtime_is_valid_metadata_but_unsigned_fields_remain_strict(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            item = root / "old-metadata"
+            item.write_bytes(b"inert")
+            os.utime(item, ns=(-1_000_000_000, -1_000_000_000))
+            self.assertEqual(item.stat().st_mtime_ns, -1_000_000_000)
+            with self.fixture_walk(root):
+                result = storage_remote.storage()
+                storage_validation.storage(result)
+            self.assertEqual(result["status"], "complete")
+            observed = result["groups"][0]["identity"]
+            self.assertEqual(observed["mtime_ns"], -1_000_000_000)
+            # Native time_t seconds can exceed the signed64 nanosecond range.
+            storage_validation.identity({**observed, "mtime_ns": 2**64})
+            actual_identity = storage_remote.identity
+
+            def unsupported_child(info):
+                if info.st_ino == item.stat().st_ino:
+                    raise ValueError("Unsupported metadata timestamp")
+                return actual_identity(info)
+
+            with (
+                self.fixture_walk(root),
+                patch.object(storage_remote, "identity", side_effect=unsupported_child),
+            ):
+                incomplete = storage_remote.storage()
+                storage_validation.storage(incomplete)
+            self.assertEqual(incomplete["status"], "partial")
+            self.assertGreater(incomplete["issues"]["error"], 0)
+            self.assertIsNone(incomplete["complete_allocated_bytes"])
+            unsupported: Any = SimpleNamespace(st_mtime_ns=storage_remote.TIMESTAMP_LIMIT, st_ctime_ns=0)
+            with self.assertRaisesRegex(ValueError, "timestamp"):
+                storage_remote.identity(unsupported)
+            for key, value in (
+                ("mtime_ns", -storage_remote.TIMESTAMP_LIMIT - 1),
+                ("ctime_ns", storage_remote.TIMESTAMP_LIMIT),
+                ("mtime_ns", True),
+                ("size", -1),
+                ("blocks", -1),
+                ("uid", -1),
+            ):
+                with (
+                    self.subTest(key=key, value=value),
+                    self.assertRaises(storage_validation.CollectionError),
+                ):
+                    storage_validation.identity({**observed, key: value})
+
+    def test_hardlinks_between_tid_second_level_groups_are_explicitly_shared(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            (root / "tid-lab/a").mkdir(parents=True)
+            (root / "tid-lab/b").mkdir()
+            original = root / "tid-lab/a/data"
+            original.write_bytes(b"inert")
+            os.link(original, root / "tid-lab/b/data")
+            with self.fixture_walk(root):
+                result = storage_remote.storage()
+                storage_validation.storage(result)
+            self.assertEqual(result["status"], "complete")
+            self.assertEqual(len(result["tid_lab_groups"]), 2)
+            self.assertGreater(result["issues"]["shared_inode"], 0)
+            self.assertTrue(all(g["issues"]["shared_inode"] > 0 for g in result["tid_lab_groups"]))
+            self.assertFalse(result["group_totals_additive"])
+
+    def test_changed_hardlink_identity_invalidates_all_scopes_and_keeps_first_observed_sizes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            original = root / "data"
+            original.write_bytes(b"inert")
+            info = storage_remote.identity(original.stat())
+            info["nlink"] = 2
+            with patch.object(storage_remote, "mount_id", return_value=11):
+                inventory = storage_remote.Inventory(-1, storage_remote.identity(root.stat()))
+            first = inventory.group("a", info, False, [inventory.total])
+            second = inventory.group("b", info, False, [inventory.total])
+            inventory.account(info, [inventory.total, first])
+            grown = {**info, "size": info["size"] + 100, "blocks": info["blocks"] + 8}
+            inventory.account(grown, [inventory.total, second])
+            inventory.finish()
+            for scope in (inventory.total, first, second):
+                self.assertGreater(scope["issues"]["race"], 0)
+                self.assertIsNone(scope["complete_allocated_bytes"])
+                self.assertEqual(scope["observed_allocated_bytes"], info["blocks"] * 512)
+                self.assertEqual(scope["observed_logical_bytes"], info["size"])
+                storage_validation.counters(scope)
+
+    def test_entry_depth_time_and_group_caps_leave_complete_totals_unknown(self):
+        for cap in ("entries", "depth", "groups", "traversal_seconds"):
+            with self.subTest(cap=cap), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                (root / "a/nested").mkdir(parents=True)
+                (root / "b").write_bytes(b"inert")
+                with (
+                    self.fixture_walk(root),
+                    patch.dict(storage_remote.LIMITS, {cap: 0 if cap == "traversal_seconds" else 1}),
+                ):
+                    result = storage_remote.storage()
+                    storage_validation.storage(result)
+                self.assertEqual(result["status"], "partial")
+                self.assertIsNone(result["complete_allocated_bytes"])
+                expected = {
+                    "entries": "entry_limit",
+                    "depth": "depth_limit",
+                    "groups": "group_limit",
+                    "traversal_seconds": "time_limit",
+                }[cap]
+                self.assertGreater(result["issues"][expected], 0)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            (root / "only").write_bytes(b"inert")
+            with self.fixture_walk(root), patch.dict(storage_remote.LIMITS, {"entries": 1}):
+                result = storage_remote.storage()
+                storage_validation.storage(result)
+            self.assertEqual((result["entries_considered"], result["entries_seen"]), (1, 2))
+            self.assertEqual(result["status"], "partial")
+            self.assertGreater(result["issues"]["entry_limit"], 0)
+
+    def test_invalid_names_consume_entry_budget_and_do_not_leak_names(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            for name in ("bad\nname", "bad\tname", "plain"):
+                (root / name).write_bytes(b"inert")
+            with self.fixture_walk(root), patch.dict(storage_remote.LIMITS, {"entries": 2}):
+                result = storage_remote.storage()
+            self.assertEqual(result["entries_considered"], 2)
+            self.assertIsNone(result["complete_logical_bytes"])
+            self.assertNotIn("bad", json.dumps(result))
+
+    def test_mount_mismatch_foreign_ownership_and_identity_race_refuse_descent(self):
+        for fault in ("mount", "foreign_owner", "race"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                child = root / "group"
+                child.mkdir()
+                (child / "private-deeper-name").write_bytes(b"inert")
+                inode = child.stat().st_ino
+                old_identity = storage_remote.identity
+
+                def changed_identity(info, old_identity=old_identity, fault=fault, inode=inode):
+                    result = old_identity(info)
+                    if fault == "foreign_owner" and result["inode"] == inode:
+                        result["uid"] = 424242
+                    return result
+
+                with (
+                    self.fixture_walk(root),
+                    patch.object(storage_remote, "identity", side_effect=changed_identity),
+                ):
+                    with ExitStack() as changes:
+                        if fault == "mount":
+                            changes.enter_context(
+                                patch.object(storage_remote, "mount_id", side_effect=[11, 12])
+                            )
+                        if fault == "race":
+                            changes.enter_context(
+                                patch.object(storage_remote, "chain_unchanged", return_value=False)
+                            )
+                        result = storage_remote.storage()
+                        storage_validation.storage(result)
+                self.assertGreater(result["issues"][fault], 0)
+                self.assertIsNone(result["complete_allocated_bytes"])
+                self.assertNotIn("private-deeper-name", json.dumps(result))
+
+    @unittest.skipUnless(
+        sys.platform == "linux" and hasattr(os, "O_PATH"), "Actual Linux O_PATH/proc required"
+    )
+    def test_linux_metadata_descriptors_never_follow_symlinks_or_open_fifo_for_io(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            (root / "outside").symlink_to("/does-not-exist/secret")
+            os.mkfifo(root / "fifo")
+            fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                with patch.object(storage_remote, "UID", os.getuid()):
+                    inventory = storage_remote.Inventory(fd, storage_remote.identity(os.fstat(fd)))
+                    inventory.account(storage_remote.identity(os.fstat(fd)), [inventory.total])
+                    inventory.walk(fd, 0, [inventory.total])
+                    inventory.finish()
+                self.assertEqual(inventory.total["issues"]["symlink"], 1)
+                self.assertEqual(inventory.total["issues"]["special"], 1)
+                self.assertIsNone(inventory.total["complete_allocated_bytes"])
+            finally:
+                os.close(fd)
+
+    def test_own_jobs_filter_and_activity_are_exact_and_fail_closed(self):
+        for output, expected in (
+            ("123|3030262|RUNNING\n", True),
+            ("123|3030262|COMPLETED\n", False),
+            ("", False),
+            ("123|999|RUNNING\n", None),
+            ("unexpected federation banner\n", None),
+        ):
+            with (
+                self.subTest(output=output),
+                patch.object(storage_remote, "command", return_value=self.command_row(output)),
+            ):
+                result = storage_remote.own_jobs()
+            storage_validation.jobs(result)
+            self.assertIs(result["possible_active_consumers"], expected)
+            self.assertFalse(result["scope_complete"])
+            if expected is None:
+                self.assertEqual(result["command"]["stdout"], "")
+                self.assertEqual(result["rows"], [])
+        with patch.object(
+            storage_remote, "command", return_value=self.command_row("123|3030262|RUNNING\n", "timeout", -9)
+        ):
+            result = storage_remote.own_jobs()
+        storage_validation.jobs(result)
+        self.assertIsNone(result["possible_active_consumers"])
+        self.assertEqual(result["command"]["stdout"], "")
+
+    def test_home_refuses_symlink_ancestor_without_listing_and_flags_candidate_link(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            (root / "link").symlink_to(root)
+            with (
+                patch.object(storage_remote, "UID", os.getuid()),
+                patch.object(storage_remote.os, "scandir") as scan,
+            ):
+                with self.assertRaises((OSError, ValueError)):
+                    storage_remote.open_chain(root / "link")
+                scan.assert_not_called()
+            fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                chain = [(fd, "", storage_remote.identity(os.fstat(fd)))]
+                with (
+                    patch.object(storage_remote, "open_chain", return_value=chain),
+                    patch.object(storage_remote, "HOME_CANDIDATE", root / "link"),
+                    patch.object(storage_remote, "close_chain"),
+                ):
+                    result = storage_remote.home_metadata()
+                self.assertTrue(result["candidate_exists"])
+                self.assertTrue(stat.S_ISLNK(result["candidate"]["mode"]))
+            finally:
+                os.close(fd)
+
+    def test_storage_hard_deadline_covers_frame_emission_and_avoids_shutdown_flush(self):
+        read_fd, write_fd = os.pipe()
+        process = None
+        try:
+            os.set_blocking(write_fd, False)
+            while True:
+                try:
+                    os.write(write_fd, b"x" * 4096)
+                except BlockingIOError:
+                    break
+            os.set_blocking(write_fd, True)
+            for collector, expected in (("lambda:{}", 70), ("lambda:int('invalid')", 71)):
+                source = (
+                    "import runpy; m=runpy.run_path("
+                    + repr(str(Path(storage_remote.__file__).resolve()))
+                    + "); g=m['main'].__globals__; g['LIMITS']['hard_seconds']=1; g['collect']="
+                    + collector
+                    + "; m['main']()"
+                )
+                started = time.monotonic()
+                process = subprocess.Popen(
+                    [sys.executable, "-I", "-S", "-B", "-c", source],
+                    stdin=subprocess.DEVNULL,
+                    stdout=write_fd,
+                    stderr=write_fd,
+                )
+                self.assertEqual(process.wait(timeout=3), expected)
+                self.assertLess(time.monotonic() - started, 3)
+            os.set_blocking(read_fd, False)
+            self.assertNotIn(storage_remote.END.encode(), os.read(read_fd, 1048576))
+        finally:
+            if process is not None and process.poll() is None:
+                process.kill()
+                process.wait(timeout=2)
+            os.close(read_fd)
+            os.close(write_fd)
+
+    def test_storage_payload_keeps_python37_syntax_and_older_runtime_import_only(self):
+        source = Path(storage_remote.__file__).read_text()
+        ast.parse(source, feature_version=(3, 7))
+        older = Path("/usr/bin/python3")
+        if older.exists():
+            result = subprocess.run(
+                [
+                    str(older),
+                    "-I",
+                    "-S",
+                    "-B",
+                    "-c",
+                    "import runpy; m=runpy.run_path("
+                    + repr(str(Path(storage_remote.__file__).resolve()))
+                    + "); assert m['MODE']=='storage-inventory-v4'",
+                ],
+                capture_output=True,
+                timeout=10,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr.decode())
+
+    def test_native_quota_binds_candidates_root_group_and_unit_bearing_output(self):
+        info = {key: 0 for key in storage_remote.IDENTITY}
+        info.update(device=1, inode=2, uid=0, gid=0, mode=0o100755, nlink=1)
+        root_info = {**info, "uid": storage_remote.UID, "gid": 2626, "mode": 0o40700}
+        root = {"root_before": root_info, "root_after": root_info}
+        calls = []
+
+        def tool(path):
+            return {
+                "path": path,
+                "resolved": path,
+                "identity": info,
+                "trusted": path == storage_remote.LFS_CANDIDATES[0],
+            }
+
+        def run(argv, seconds):
+            calls.append((argv, seconds))
+            return self.command_row(
+                "Filesystem kbytes quota limit grace files quota limit grace\n", argv=argv, seconds=seconds
+            )
+
+        with (
+            patch.object(storage_remote, "trusted_tool", side_effect=tool),
+            patch.object(storage_remote, "command", side_effect=run),
+        ):
+            result = storage_remote.native_quota(root)
+        storage_validation.quota(result, root)
+        selected = storage_remote.LFS_CANDIDATES[0]
+        self.assertEqual(
+            calls,
+            [
+                ([selected, "--version"], 5),
+                ([selected, "quota", "-u", "3030262", "/storage/ice1"], 15),
+                ([selected, "quota", "-g", "2626", "/storage/ice1"], 15),
+            ],
+        )
+        self.assertIn("kbytes", result["user"]["stdout"])
+        self.assertFalse(result["all_applicable_limits_known"])
+        for section, key, value in (
+            (None, "root_gid", 3),
+            (None, "selected", "/tmp/lfs"),
+            ("user", "argv", [selected, "quota", "-u", "-a", "/storage/ice1"]),
+            ("user", "stdout", "\x1b[2J"),
+            ("root_group", "retained_bytes", 0),
+        ):
+            changed = copy.deepcopy(result)
+            target = changed if section is None else changed[section]
+            target[key] = value
+            with (
+                self.subTest(section=section, key=key),
+                self.assertRaises(storage_validation.CollectionError),
+            ):
+                storage_validation.quota(changed, root)
+
+    @unittest.skipUnless(sys.platform == "linux" and hasattr(os, "waitid"), "Actual Linux waitid required")
+    def test_actual_storage_command_timeout_output_limit_and_invalid_bytes(self):
+        for source, expected, seconds in (
+            ("print('Filesystem kbytes')", "ok", 2),
+            ("import time;time.sleep(10)", "timeout", 1),
+            ("import os;os.write(1,b'x'*65536)", "output_limit", 2),
+            ("import os;os.write(1,b'\\xff')", "invalid", 2),
+        ):
+            argv = [sys.executable, "-I", "-S", "-B", "-c", source]
+            with (
+                self.subTest(expected=expected),
+                patch.object(storage_remote, "trusted_tool", return_value={"trusted": True}),
+            ):
+                row = storage_remote.command(argv, seconds)
+            self.assertEqual(row["status"], expected)
+            self.assertLessEqual(row["retained_bytes"], storage_remote.LIMITS["command_output_bytes"])
+            self.assertEqual(hashlib.sha256(row["stdout"].encode()).hexdigest(), row["stdout_sha256"])
 
 
 if __name__ == "__main__":
