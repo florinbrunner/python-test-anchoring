@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "task": "T030",
+  "recorded_date": "2026-11-09",
+  "observed_utc": "2026-11-09T06:11:17.996209+00:00",
+  "observed_local": "2026-11-09T01:11:17.996209-05:00",
+  "owner": "Florin lead; Christopher accountable for inference",
+  "evidence_type": "Actual read-only storage observations retained in the exact saved report; nine reviewed helper snapshots",
+  "provenance": {
+    "owner_action": "Florin selected Inventory first, then reported Still running in the existing progress chat. The exact report subsequently appeared at the expected local path. No later owner completion attestation or terminal transcript is retained for this run.",
+    "progress_chat": "01a1b51d-4859-7783-9bc7-5c9a02469e3c",
+    "inventory_choice_turn": "01a1beeb-534b-7c52-a943-36876dbdbcb5",
+    "running_status_turn": "01a1beee-7fff-77d1-a4c8-b3520aba4517",
+    "helper_review": "https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6729288965",
+    "archival_coordination": "https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6733606748",
+    "archival_session": "5bc85f3d-8699-4f69-84c6-778e304990f7",
+    "source_report": ".agent-state/pace-storage-inventory-T030-e6.json in the primary checkout",
+    "source_mode": "0600",
+    "report_file": "report.json",
+    "report_bytes": 17161,
+    "report_sha256": "5cbb89b2dd421e2ad887338547ff615ba572c59b72004d59c219d8e27af60173",
+    "helper_commit": "672ed645fae57c6aaccbb40ad03208d8b07a6939",
+    "helper_snapshots": {
+      "pace_preflight.py": {
+        "git_path": "scripts/slurm/pace_preflight.py",
+        "snapshot": "pace_preflight.py.txt",
+        "bytes": 16593,
+        "sha256": "8413ec68bdcd6fe721ced0550fea7e6f695f071aefa3143526b403e2e810e6f2"
+      },
+      "__init__.py": {
+        "git_path": "scripts/slurm/__init__.py",
+        "snapshot": "__init__.py.txt",
+        "bytes": 74,
+        "sha256": "6a7ca03136846c29b51dd1c7edb78a969ec787aba150725005b7b5b5135d007f"
+      },
+      "pace_metadata.py": {
+        "git_path": "scripts/slurm/pace_metadata.py",
+        "snapshot": "pace_metadata.py.txt",
+        "bytes": 9675,
+        "sha256": "1bd86c2ada1d316fc48a30534c3c55bad5c3b6e71554ef03786cd1e51ab48f88"
+      },
+      "pace_admission.py": {
+        "git_path": "scripts/slurm/pace_admission.py",
+        "snapshot": "pace_admission.py.txt",
+        "bytes": 21359,
+        "sha256": "49350dc64becb099c8ca61d96b1c302266961befcbf6c9910718b4bb305bdb17"
+      },
+      "pace_admission_validation.py": {
+        "git_path": "scripts/slurm/pace_admission_validation.py",
+        "snapshot": "pace_admission_validation.py.txt",
+        "bytes": 14723,
+        "sha256": "b9687cc060600535e95c1a25bb9ea3d714432d9daa55bd9332aabf593320c408"
+      },
+      "pace_followup.py": {
+        "git_path": "scripts/slurm/pace_followup.py",
+        "snapshot": "pace_followup.py.txt",
+        "bytes": 19478,
+        "sha256": "e3a7bebbbfae5da7816ed3bb0a4b45445cf4b21edaf97a690adbb774b05de02e"
+      },
+      "pace_followup_validation.py": {
+        "git_path": "scripts/slurm/pace_followup_validation.py",
+        "snapshot": "pace_followup_validation.py.txt",
+        "bytes": 12740,
+        "sha256": "2cdaa3ba85b680bbc2a4a101103eb4eeb3bf381d98690389bc88b6fa0dcd9891"
+      },
+      "pace_storage.py": {
+        "git_path": "scripts/slurm/pace_storage.py",
+        "snapshot": "pace_storage.py.txt",
+        "bytes": 24207,
+        "sha256": "fd41933292a4fd37dd4818691977ae24dac052deed7e09eb8d14f692cab2d811"
+      },
+      "pace_storage_validation.py": {
+        "git_path": "scripts/slurm/pace_storage_validation.py",
+        "snapshot": "pace_storage_validation.py.txt",
+        "bytes": 17841,
+        "sha256": "299a8976cdd24dd40bceb360658f19c10db3e4259198f5e6e7aa7684df5cdf71"
+      }
+    },
+    "archival_verification": "Report copied byte for byte without JSON reserialization. All nine helper snapshots came from git show at the reviewed commit and match every helper_sha256 field and all three top-level source hashes. Strict duplicate-key/non-finite JSON checks and reviewed storage metadata validation pass. All four retained command output byte counts and SHA256 digests recompute exactly. Archived helpers are inert text, not executed.",
+    "outer_transport": "Under the reviewed source control flow, report saving follows a complete validated frame and outer SSH exit 0. This is an inference from the exact helper and saved report; the report has no separately serialized outer exit receipt, and no terminal transcript or later human success statement is claimed.",
+    "time_basis": "The observed_utc field precedes native quota and job commands, whose individual timestamps remain in the report. Archival time is not a second observation.",
+    "retention": "Retain this archive through submission and grading. Preserve the original local report until the lead verifies exact-byte durable archival and reconciles its retention record."
+  },
+  "observations": {
+    "native_quota": {
+      "tool": "/usr/bin/lfs",
+      "version_stdout": "lfs 2.14.0_ddn262\n",
+      "reported_unit": "kbytes",
+      "user_used": "314568652*",
+      "user_soft_limit": "314572800",
+      "user_hard_limit": "314572800",
+      "user_block_grace": "6d19h4m24s",
+      "user_files": "128194*",
+      "user_file_soft_limit": "1000000",
+      "user_file_hard_limit": "1000000",
+      "user_file_grace": "-",
+      "arithmetic_gap_reported_kbytes": 4148,
+      "positive_byte_headroom_verified": false,
+      "root_group_gid": 2626,
+      "root_group_block_soft_limit": "0",
+      "root_group_block_hard_limit": "0",
+      "root_group_file_soft_limit": "0",
+      "root_group_file_hard_limit": "0",
+      "project_quota": "unknown",
+      "pool_quota": "unknown",
+      "all_applicable_limits_known": false,
+      "interpretation": "Preserve the original kbytes header, both asterisks and grace string. The 4,148 reported kbytes difference is arithmetic only; exact unit semantics, asterisk/grace meaning and all applicable limits are unresolved. Zero root-group limits do not establish positive user headroom, unlimited overall capacity or course admission."
+    },
+    "storage": {
+      "status": "partial",
+      "traversal_limit_seconds": 80,
+      "entries_seen": 18554,
+      "time_limit_reached": true,
+      "observed_allocated_bytes": 311649890304,
+      "observed_logical_bytes": 311621586956,
+      "complete_allocated_bytes": null,
+      "complete_logical_bytes": null,
+      "tid_lab_cache_observed_allocated_bytes": 296267542528,
+      "tid_lab_cache_complete_allocated_bytes": null,
+      "complete_non_tid_directories": [
+        {
+          "name": "soccer-twos-florin",
+          "complete_allocated_bytes": 556204032,
+          "complete_logical_bytes": 555268330
+        },
+        {
+          "name": "soccer-twos-starter-main",
+          "complete_allocated_bytes": 9700753408,
+          "complete_logical_bytes": 9689724918
+        },
+        {
+          "name": "soccer-twos-deprecated",
+          "complete_allocated_bytes": 1386319872,
+          "complete_logical_bytes": 1384210788
+        },
+        {
+          "name": "ray_results_deprecated",
+          "complete_allocated_bytes": 3738845184,
+          "complete_logical_bytes": 3735544916
+        }
+      ],
+      "non_tid_arithmetic_allocated_sum_bytes": 15382122496,
+      "snapshot_atomic": false,
+      "group_totals_additive": false,
+      "interpretation": "The walk reached its 80-second cap after 18,554 entries. Root and tid-lab/cache totals are incomplete. The four complete non-TID directory observations sum arithmetically to 15,382,122,496 allocated bytes, but the snapshot is non-atomic and group totals are not additive. This is not guaranteed reclaimable space. Names, ownership and completed traversal do not establish obsolescence, disposal permission or the effect of deletion on quota."
+    },
+    "own_jobs": {
+      "rows": [
+        {
+          "job_id": "6881549",
+          "uid": 3030262,
+          "state": "PENDING"
+        },
+        {
+          "job_id": "6881548",
+          "uid": 3030262,
+          "state": "RUNNING"
+        }
+      ],
+      "possible_active_consumers": true,
+      "scope_complete": false,
+      "interpretation": "Job 6881548 is RUNNING and 6881549 is PENDING at their command timestamp. No job-to-path linkage was collected; neither row identifies a directory consumer or authorizes stopping a job."
+    },
+    "home": {
+      "parent_path": "/home/hice1/fbrunner3",
+      "parent_uid": 3030262,
+      "candidate_path": "/home/hice1/fbrunner3/python-test-anchoring",
+      "candidate_exists": false,
+      "native_quota": "unknown",
+      "interpretation": "The exact parent is owned by UID 3030262 and the candidate was absent. These metadata observations do not approve an alternate root or establish usable native home quota."
+    },
+    "scope_limit": "This collection did not refresh earlier compatibility, scratch course-root, association/QoS, mount or cgroup observations. Those retain their original timestamps."
+  },
+  "storage_disposition": {
+    "course_ceiling_bytes": 20000000000,
+    "provisional_installation_bytes": 17937284439,
+    "provisional_runtime_bytes": 18528255489,
+    "decision": "No installation admission or positive byte headroom is established. The conservative 20 GB headroom requirement and 20 GB course ceiling remain unchanged.",
+    "next_owner_action": "The existing progress chat owns the pending retention-status choice for the four named non-TID directories. No storage modification/installation route or deletion is authorized by that question. Reconcile a concrete owner-selected storage route with verified capacity, filesystem charging and job containment before any writes; do not repeat a broad inventory merely to restate the blocker."
+  },
+  "gates": {
+    "launch_authorized": false,
+    "provisioning_authorized": false,
+    "runtime_verified": false,
+    "allocation_bound_verified": false,
+    "containment_verified": false
+  },
+  "unresolved": [
+    "A concrete owner-selected storage route and verified capacity under all applicable limits; retention or obsolescence evidence alone does not authorize cleanup.",
+    "Independently supported filesystem allocation charging bounds, current job admission, effective containment and whole-job termination evidence.",
+    "Actual course environment provisioning, package/dependency/ABI/checkpoint/runtime verification and scientific/run approvals."
+  ],
+  "scope": "Local archival and offline validation only. No PACE connection, remote write, cleanup, package installation, Slurm submission, model operation or scientific execution occurred during archival.",
+  "targets": "November 19 readiness; November 26 recovery. T030 remains incomplete."
+}

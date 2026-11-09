@@ -2,7 +2,7 @@
   "version": 1,
   "task": "T030",
   "owner": "Florin lead; Christopher accountable for inference",
-  "status": "Partial preparation; owner-run v2 and targeted v3 follow-up evidence archived; current storage admission fails and provisioning remains pending",
+  "status": "Partial preparation; owner-run v2/v3 and saved v4 storage evidence archived; capacity is unverified and provisioning remains pending",
   "recorded_date": "2026-11-07",
   "launch_authorized": false,
   "provisioning_authorized": false,
@@ -20,7 +20,7 @@
       "metadata_bytes": 131072,
       "session_output_bytes": 262144
     },
-    "remaining_action": "The owner completed the reviewed follow-up; no repeat authentication action is needed for those observations. Lead reconciles a concrete capacity and installation plan, independently supported filesystem allocation bounds and actual job containment before any provisioning.",
+    "remaining_action": "The reviewed v4 report is archived. The progress chat owns the pending retention-status choice; no repeat broad collection is needed. Reconcile a concrete owner-selected storage route, verified capacity, independently supported filesystem allocation bounds and actual job containment before provisioning.",
     "latest_attempt": {
       "reported_date": "2026-11-07",
       "observed_at": "2026-11-07T18:58:53.674112+00:00",
@@ -57,7 +57,7 @@
       "evidence": "records/compute/2026-11-08-admission-followup/observation.json"
     },
     "storage_inventory_v4": {
-      "status": "Prepared for independent exact-head engineering review; not run on PACE",
+      "status": "Exact saved report observed on November 9 at 06:11:17 UTC and archived with all nine reviewed helpers; traversal is partial at its 80-second cap",
       "payload": "scripts/slurm/pace_storage.py",
       "validator": "scripts/slurm/pace_storage_validation.py",
       "mode": "storage-inventory-v4",
@@ -67,12 +67,18 @@
       "bounds": "200000 enumerated entries; depth 24; fewer than 64 directory descriptors; 64 immediate groups and 64 tid-lab groups, top 20 tid-lab groups emitted; 80-second walk; 45 seconds total command budgets; 4096 bytes per command and 100 own-job rows; 155-second hard payload deadline through emission; unchanged 240-second session and report/stream limits.",
       "boundary": "Held descriptor-relative no-follow traversal, entry O_PATH metadata handles, device and mount-ID checks including same-filesystem bind mounts; no file contents, symlink following or mount crossing. Races, foreign ownership, failed or capped traversal yield explicit incomplete/null totals.",
       "accounting": "Deduplicate inode identities within each scope and globally. Cross-group hardlinks mean group totals are not additive. Allocated/logical observations are not reclaimable estimates or an atomic quota snapshot; nothing is classified as disposable.",
-      "native_quota": "Trusted fixed-candidate lfs discovery, build version, UID3030262 user quota and observed root-GID quota only. Preserve raw unit-bearing headers; unknown tool, project/pool/default applicability and native home quota remain unknown. No quota mutation, lctl or all-users query.",
-      "jobs": "Fixed trusted squeue for UID3030262 only: job ID, UID and state. Active jobs flag possible consumers; absence never proves idle/disposable files.",
-      "authorization": "No cleanup, provisioning, model operation, job or root-location authority; all five report flags remain false. No automatic connection or repeated v2/v3 collection."
+      "native_quota": "Trusted fixed-candidate lfs discovery, build version, UID 3030262 user quota and observed root-GID quota only. Preserve raw unit-bearing headers; unknown tool, project/pool/default applicability and native home quota remain unknown. No quota mutation, lctl or all-users query.",
+      "jobs": "Fixed trusted squeue for UID 3030262 only: job ID, UID and state. Active jobs flag possible consumers; absence never proves idle/disposable files.",
+      "authorization": "No cleanup, provisioning, model operation, job or root-location authority; all five report flags remain false. No automatic connection or repeated v2/v3 collection.",
+      "evidence": "records/compute/2026-11-09-storage-inventory/observation.json",
+      "result": "Native user quota reports 314568652* kbytes used against 314572800 soft/hard, with grace 6d19h4m24s; the arithmetic gap is 4148 reported kbytes, not verified positive byte headroom. Root and tid-lab/cache totals are incomplete. Jobs 6881548 RUNNING and 6881549 PENDING have no path linkage. Home candidate absent, native home quota unknown; all five flags remain false."
     }
   },
   "historical_evidence": [
+    {
+      "path": "records/compute/2026-11-09-storage-inventory/observation.json",
+      "meaning": "Exact saved v4 report and nine Git snapshots at reviewed head 672ed645; no terminal transcript or later human success attestation retained. Native quota is near its reported limit, with stars/grace and unknown applicable constraints preserved. Non-atomic partial inventory and active job rows do not establish reclaimable bytes or installation capacity."
+    },
     {
       "path": "records/compute/2026-11-08-admission-followup/observation.json",
       "meaning": "Actual single owner-run follow-up at 23:33:11 UTC, with exact report and seven reviewed helper snapshots; two identical transcripts corroborate the same run. Quota, mount and cgroup observations succeeded. Displayed headroom is below provisional installation and runtime budgets; filesystem charging, effective job containment and provisioning remain unverified."
@@ -123,17 +129,28 @@
     "admission": "Provisional metadata-based plan, not observed installed usage. The 198 selected wheels match existing locked hashes; ZIP footer/index metadata supplies declared expansion sizes. Install while runtime caches remain empty; only enable their 6 GB allowance after verified disposal of the exact owned wheelhouse/staging. Allocated blocks, inode use and fresh quota still require checks; no shared-cache spill or cleanup of other projects.",
     "monitoring": "The future reviewed installer must use an exclusively created course root, course TMPDIR, no pip cache or bytecode compilation, exact whole-wheel hashes, and bounded stages with allocated-block accounting. Enforce both phase budgets within 20 GB; stop on unexpected files or size. Retain partial course artifacts with owner/next action until reconciled; do not retry implicitly. Fresh filesystem allocation-unit evidence and conservative per-entry rounding/directory/metadata bounds are required; polling is not an aggregate disk quota.",
     "installation_admission": "After whole-wheel verification, inspect all staged indices and destination mappings to bound each block-rounded file, implicit directory and pip-generated metadata before starting pip. The retained 62,625 member count permits almost 256,512,000 bytes of file-rounding overhead at 4 KiB or 4,104,192,000 bytes at 64 KiB, excluding directories; the latter exceeds the provisional 1 GB allowance. Recompute from fresh allocation-unit and quota evidence; do not treat the aggregate planning estimate or polling as an enforced peak.",
-    "current_quota_evidence": "records/compute/2026-11-08-admission-followup/observation.json",
+    "current_quota_evidence": "records/compute/2026-11-09-storage-inventory/observation.json",
     "current_storage_disposition": {
-      "observed_utc": "2026-11-08T23:33:11.496476+00:00",
-      "scratch_usage_display_gb": "283.4",
-      "scratch_limit_display_gb": "300.0",
-      "nominal_headroom_display_gb": "16.6",
-      "conservative_headroom_lower_bound_bytes": -4505807104,
-      "free_file_entries": 871974,
-      "interpretation": "Rounded GB display semantics remain unverified. The negative conservative decimal-limit/binary-usage bound means byte headroom cannot be established; it is not proof of actual quota exceedance. Nominal 16.6 GB, or about 17.82 decimal GB if interpreted as GiB, is below the provisional 17.937 GB installation budget. Neither phase is admitted.",
-      "admission": "The existing conservative 20 GB headroom requirement and 20 GB course ceiling remain unchanged. Exact WARNING suffix recognition corrects local parsing without changing capacity calculations. No installation, alternate course root or cleanup of other projects is authorized.",
-      "next_owner_action": "Lead reconciles a concrete storage and installation plan; any consequential storage choice requires the owner. No new owner collection is required for this local correction."
+      "observed_utc": "2026-11-09T06:11:17.996209+00:00",
+      "reported_unit": "kbytes",
+      "user_used": "314568652*",
+      "user_soft_limit": "314572800",
+      "user_hard_limit": "314572800",
+      "user_block_grace": "6d19h4m24s",
+      "user_files": "128194*",
+      "arithmetic_gap_reported_kbytes": 4148,
+      "positive_byte_headroom_verified": false,
+      "all_applicable_limits_known": false,
+      "inventory_status": "partial",
+      "complete_allocated_bytes": null,
+      "tid_lab_cache_observed_allocated_bytes": 296267542528,
+      "tid_lab_cache_complete_allocated_bytes": null,
+      "non_tid_arithmetic_allocated_sum_bytes": 15382122496,
+      "snapshot_atomic": false,
+      "group_totals_additive": false,
+      "interpretation": "Exact native output supersedes the earlier rounded display as the latest observation. Preserve both asterisks and grace; unit semantics and all applicable limits remain unresolved. The arithmetic gap is not a positive byte headroom certificate. The four complete non-TID directory observations sum arithmetically to 15,382,122,496 allocated bytes, but the snapshot is non-atomic and group totals are not additive; no guaranteed reclaimable or disposable amount is established. Active job rows have no path linkage.",
+      "admission": "The conservative 20 GB headroom requirement, provisional phase budgets and 20 GB course ceiling remain unchanged. No installation, cleanup, alternate course root, job or model operation is authorized. Native home quota and project/pool constraints remain unknown.",
+      "next_owner_action": "The progress chat owns the pending retention-status choice for the four named non-TID directories. That choice is not deletion authorization. Resolve a concrete owner-selected route and verified capacity/charging/containment before writes; no repeat broad inventory is requested."
     }
   },
   "installation_plan": {
@@ -160,13 +177,13 @@
     "prepared_input_boundary": "pace_launch binds the fixed local export and a reviewed plan hash, persists a unique T030 CPU submission intent and fresh quota/filesystem admission before any injected submit callback, and reconciles ambiguous responses by job name/principal without resubmitting. The held 2-CPU/8-GiB/30-minute script requests no GPU and no requeue. Its job entry checks scontrol resources, pidinfo self-membership, a unified job_<id> cgroup, quota and tree accounting before calling run_prepared. Fixture results are engineering evidence only; live route, current quota, independently justified filesystem bound, cgroup/job behavior and whole-job supervision remain unverified. No remote write or CPU submission until independent concrete-plan review.",
     "layout_admission": "scripts/slurm/pace_layout.py inspects fully verified staged wheels through held descriptors, maps the fixed Python 3.11 venv scheme, rejects protected-path/cross-wheel collisions and nonempty site-packages, and estimates rounded member files, directories, entry-point wrappers, generated metadata and adjacent temporary files. The controller must bind the actual empty-venv scheme, add existing course usage and reserved logs/results, and refuse an estimate beyond 20 GB. No estimate establishes a filesystem quota or installed runtime.",
     "local_export": "pace_export binds the fixed committed controller FILES and supplied allocation evidence into an exclusive local bundle. pace_launch adds a length/hash-checked frame and exclusive receiver, but has no SSH/SFTP client or live transport. Evidence hashes do not establish allocation-policy truth; filesystem deadlines remain cooperative.",
-    "cpu_launcher": "pace_launch renders the held CPU script and starts stdlib-first pace_trampoline. The trampoline creates an exclusive logs/cpu-<job-id>.log before importing launcher code, supervises the pace_launch.run_job child through pace_runtime, and caps combined metadata/output at 1 MB without a global file-size limit. It records only validated job identity and separate child-group-signal/direct-reap results; this is not whole-job termination proof. Existing submit intent, parent fsync, persisted sbatch ID, fresh admission, pidinfo/cgroup and receiver evidence checks are fixture-tested. The owner has completed read-only v2 and targeted v3 metadata collection; no live CPU launch transport, allocation, site containment or install evidence is recorded."
+    "cpu_launcher": "pace_launch renders the held CPU script and starts stdlib-first pace_trampoline. The trampoline creates an exclusive logs/cpu-<job-id>.log before importing launcher code, supervises the pace_launch.run_job child through pace_runtime, and caps combined metadata/output at 1 MB without a global file-size limit. It records only validated job identity and separate child-group-signal/direct-reap results; this is not whole-job termination proof. Existing submit intent, parent fsync, persisted sbatch ID, fresh admission, pidinfo/cgroup and receiver evidence checks are fixture-tested. Read-only v2/v3 reports and the saved v4 storage report are archived; no live CPU launch transport, allocation, site containment or install evidence is recorded."
   },
-  "next_action": "Lead reviews the separate prepared storage-inventory-v4 helper and strict validator on PR #110, then supplies any exact owner-authenticated diagnostic command. It has not run. The progress chat owns the pending storage-route MCQ; no deletion, home write or reduced admission threshold is authorized. Use resulting evidence to reconcile a concrete capacity and installation plan; preserve current T030 ownership, filesystem/job/provisioning and scientific gates, November 19 readiness and November 26 recovery.",
+  "next_action": "Use the archived v4 evidence to reconcile a concrete owner-selected storage route and capacity plan. The existing progress chat owns the pending retention-status choice; no storage modification or installation route has been selected and no deletion, home write, broad rerun or reduced admission threshold is authorized. Verify applicable quota, filesystem charging, current scheduler admission and job containment before separate provisioning review. Preserve current T030 ownership, scientific/model/GPU gates, November 19 readiness and November 26 recovery.",
   "retention": {
-    "review_by": "2026-11-08",
+    "review_by": "2026-11-09",
     "consumer": "T030 provisioning reviewer and T006 manifest owner",
     "retain": "Reviewed plan, actual observations and installed/checkpoint provenance through grading; supersede explicitly with evidence-linked updates. Delete local duplicate report only after exact-byte durable archival is verified."
   },
-  "updated_date": "2026-11-08"
+  "updated_date": "2026-11-09"
 }

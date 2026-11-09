@@ -36,6 +36,10 @@ FOLLOWUP_ARCHIVE = "records/compute/2026-11-08-admission-followup"
 FOLLOWUP_REPORT_IDENTITY = "sha256:1d11f21137a86fb731a80bbcd963145918eafaa57723f780a26ef300817ded01"
 FOLLOWUP_HELPER_COMMIT = "58c92e28dfd437e8bc6fb34e6dca802fb472bccd"  # pragma: allowlist secret
 FOLLOWUP_TRANSCRIPT_IDENTITY = "sha256:3746b40af48c24437a17c9741d5548d36160d5f2c76b4bda1cba4e1be24df074"
+STORAGE_ARCHIVE = "records/compute/2026-11-09-storage-inventory"
+# Exact owner-run report and all nine reviewed source snapshots independently verified for T030.
+STORAGE_REPORT_IDENTITY = "sha256:5cbb89b2dd421e2ad887338547ff615ba572c59b72004d59c219d8e27af60173"
+STORAGE_HELPER_COMMIT = "672ed645fae57c6aaccbb40ad03208d8b07a6939"  # pragma: allowlist secret
 
 
 def historical_sandbox_digests(root: Path = ROOT) -> set[str]:
@@ -346,6 +350,131 @@ def verified_followup_archive_finding(name: str, entry: dict[str, Any], root: Pa
                 ("provenance", "terminal_transcript_sha256"),
                 FOLLOWUP_TRANSCRIPT_IDENTITY.removeprefix("sha256:"),
             )
+            for leaf, raw in snapshots.items():
+                source = provenance["helper_snapshots"][leaf]
+                if (
+                    source["git_path"] != f"scripts/slurm/{leaf}"
+                    or source["snapshot"] != leaf + ".txt"
+                    or type(source["bytes"]) is not int
+                    or source["bytes"] != len(raw)
+                ):
+                    return False
+                bind(("provenance", "helper_snapshots", leaf, "sha256"), digests[leaf])
+        values = [digest for _, digest in bindings]
+        if any(text.count(value) != values.count(value) for value in set(values)):
+            return False
+        for path, _ in bindings:
+            node = record
+            for part in path[:-1]:
+                node = node[part]
+            node[path[-1]] = None
+        marked = json.dumps(record, indent=2, allow_nan=False).splitlines()
+        lines = canonical.splitlines()
+        permitted = {
+            i for i, (before, after) in enumerate(zip(lines, marked, strict=True), 1) if before != after
+        }
+        line_number = entry.get("line_number")
+        if type(line_number) is not int or line_number not in permitted:
+            return False
+        field = json.loads("{" + lines[line_number - 1].strip().rstrip(",") + "}")
+        value = next(iter(field.values())).removeprefix("sha256:")
+        return entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+        return False
+
+
+def verified_storage_archive_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Bind exact storage report and helper hashes to their fields without executing code."""
+    if (
+        name not in {f"{STORAGE_ARCHIVE}/{leaf}" for leaf in ("report.json", "observation.json")}
+        or entry.get("type") != "Hex High Entropy String"
+    ):
+        return False
+
+    def read(leaf: str) -> bytes:
+        relative = Path(STORAGE_ARCHIVE) / leaf
+        path = root / relative
+        if (
+            any((root / part).is_symlink() for part in (relative, *relative.parents))
+            or not path.is_file()
+            or not path.resolve().is_relative_to(root.resolve())
+        ):
+            raise ValueError("Storage inventory input is not an in-checkout regular file")
+        with path.open("rb") as source:
+            raw = source.read(1_000_001)
+        if len(raw) > 1_000_000:
+            raise ValueError("Storage inventory input exceeds bound")
+        return raw
+
+    try:
+        raw_report = read("report.json")
+        report_digest = hashlib.sha256(raw_report).hexdigest()
+        if "sha256:" + report_digest != STORAGE_REPORT_IDENTITY:
+            return False
+        report = json.loads(raw_report, object_pairs_hook=unique_json_object)
+        helpers = {
+            "__init__.py",
+            "pace_metadata.py",
+            "pace_admission.py",
+            "pace_admission_validation.py",
+            "pace_followup.py",
+            "pace_followup_validation.py",
+            "pace_preflight.py",
+            "pace_storage.py",
+            "pace_storage_validation.py",
+        }
+        if set(report["helper_sha256"]) != helpers:
+            return False
+        snapshots = {leaf: read(leaf + ".txt") for leaf in helpers}
+        digests = {leaf: hashlib.sha256(raw).hexdigest() for leaf, raw in snapshots.items()}
+        if digests != report["helper_sha256"]:
+            return False
+        text = read(Path(name).name).decode("utf-8")
+        record = json.loads(text, object_pairs_hook=unique_json_object)
+        canonical = json.dumps(record, indent=2, allow_nan=False)
+        if text != canonical + "\n":
+            return False
+        bindings: list[tuple[tuple[str, ...], str]] = []
+
+        def bind(path: tuple[str, ...], expected: str) -> None:
+            node = record
+            for part in path[:-1]:
+                node = node[part]
+            digest = expected.removeprefix("sha256:")
+            if re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", digest) is None or node[path[-1]] != expected:
+                raise ValueError("Storage inventory checksum field differs from its bound bytes")
+            bindings.append((path, digest))
+
+        if name.endswith("/report.json"):
+            for field, leaf in {
+                "payload_sha256": "pace_storage.py",
+                "validator_sha256": "pace_storage_validation.py",
+                "transport_sha256": "pace_preflight.py",
+            }.items():
+                bind((field,), digests[leaf])
+            for leaf, digest in digests.items():
+                bind(("helper_sha256", leaf), digest)
+            for command_path in (
+                ("metadata", "native_quota", "version"),
+                ("metadata", "native_quota", "user"),
+                ("metadata", "native_quota", "root_group"),
+                ("metadata", "own_jobs", "command"),
+            ):
+                row = report
+                for part in command_path:
+                    row = row[part]
+                bind((*command_path, "stdout_sha256"), hashlib.sha256(row["stdout"].encode()).hexdigest())
+        else:
+            provenance = record["provenance"]
+            if (
+                provenance["report_file"] != "report.json"
+                or type(provenance["report_bytes"]) is not int
+                or provenance["report_bytes"] != len(raw_report)
+                or set(provenance["helper_snapshots"]) != helpers
+            ):
+                return False
+            bind(("provenance", "report_sha256"), report_digest)
+            bind(("provenance", "helper_commit"), STORAGE_HELPER_COMMIT)
             for leaf, raw in snapshots.items():
                 source = provenance["helper_snapshots"][leaf]
                 if (
@@ -772,6 +901,7 @@ def main() -> None:
             and not verified_source_input_finding(name, entry, ROOT)
             and not verified_admission_archive_finding(name, entry, ROOT)
             and not verified_followup_archive_finding(name, entry, ROOT)
+            and not verified_storage_archive_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)
             and not verified_curation_output_finding(name, entry, ROOT)
         ]

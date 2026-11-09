@@ -1,6 +1,25 @@
 # Course compute preflight
 
-## Current decision — November 7, 2026, after authenticated inventory
+## Current decision — November 9, 2026, after storage inventory
+
+**No-go for provisioning or a model pilot.** The latest
+[storage report and provenance](../../records/compute/2026-11-09-storage-inventory/observation.json)
+retain native user quota of `314568652*` kbytes against `314572800` soft and hard
+limits, with grace `6d19h4m24s`. The arithmetic gap is 4,148 reported kbytes;
+unit semantics, the asterisks/grace and all applicable limits remain unresolved.
+This does not establish positive byte headroom. The inventory is partial and
+non-atomic, and it identifies no disposable or guaranteed reclaimable bytes.
+
+The [provisioning plan](../../records/compute/pace-provisioning-plan.json) keeps
+the 20 GB course ceiling, conservative 20 GB headroom requirement and existing
+phase budgets. The progress chat owns the pending retention-status choice for
+four named non-TID directories; no storage modification, installation or deletion
+authority follows from that question. The next gate is a concrete owner-selected storage route with verified
+capacity, filesystem charging and job containment. No broad inventory repeat,
+installation, alternate root, CPU/GPU job or model operation is authorized.
+November 19 readiness and November 26 recovery remain the targets; T030 is incomplete.
+
+## Historical authenticated inventory — November 7, 2026
 
 **No-go for a model pilot.** Florin completed the manually authenticated PACE
 inventory at **08:52:28 UTC**. Authentication and metadata collection are now
@@ -26,7 +45,7 @@ the report does not separately retain those outputs or authentication output.
 It does not establish fresh forbidden-destination, IPv6/DNS or tunnel-loss tests.
 No repeated authentication request is needed for this completed inventory.
 
-| Current observation | Meaning and limit |
+| November 7 observation | Meaning and limit |
 | --- | --- |
 | Login `login-ice-gnr-1.pace.gatech.edu`, principal `fbrunner3` | Authenticated PACE access succeeded for the observed session |
 | Association `ice-slurm`, account `coc`, QoS `coc-ice` | The account association was observed; it does not reserve capacity |
@@ -519,16 +538,57 @@ pending. All five authorization/verification flags stay false. Owner-controlled
 PACE access, the 20 GB ceiling, scientific and GPU/model gates, and November 19
 readiness / November 26 recovery targets remain unchanged.
 
-### Prepared storage inventory
+### Archived storage inventory — November 9, 2026
 
 The separate [`storage-inventory-v4` payload](../../scripts/slurm/pace_storage.py)
-and [validator](../../scripts/slurm/pace_storage_validation.py) are prepared for
-independent review. They have **not run on PACE** and do not authorize cleanup,
-installation, a CPU/GPU job or a change of course root. The owner's completed v2
-and v3 observations remain archived unchanged; this mode does not repeat them.
-The intended separate local report is
-`.agent-state/pace-storage-inventory-T030-e6.json`. The lead will supply an exact
-reviewed-head command only after engineering review.
+and [validator](../../scripts/slurm/pace_storage_validation.py) now have an
+[exact saved report, provenance and nine helper snapshots](../../records/compute/2026-11-09-storage-inventory/observation.json)
+from reviewed head `672ed645`. Its observation time is **06:11:17 UTC
+(01:11:17 America/New_York)**; the individual quota/job timestamps follow that
+field and remain in the report. Florin selected **Inventory first**, then reported
+**Still running** in the progress chat; the report subsequently appeared at its
+expected local path. No terminal transcript or later human success statement is
+claimed. Saving follows a validated frame and outer SSH exit 0 under the reviewed
+helper's control flow; that inference is not a separately retained transport receipt.
+
+The [17,161-byte report](../../records/compute/2026-11-09-storage-inventory/report.json)
+is copied without reserialization. All nine inert snapshots match their Git bytes
+and report hashes; all four retained command output digests and byte counts
+recompute exactly. [Checksums](../../records/compute/2026-11-09-storage-inventory/SHA256SUMS)
+bind the archive. Preserve the original local report until the lead verifies
+exact-byte durable archival. Earlier reports and helpers remain unchanged.
+
+| Latest observation | Meaning and limit |
+| --- | --- |
+| Native user usage `314568652*`, soft/hard `314572800` under the `kbytes` header; grace `6d19h4m24s`; files `128194*` | The arithmetic gap is 4,148 reported kbytes. Preserve both asterisks and grace; unit semantics and applicable limits remain unresolved, so positive byte headroom is unverified |
+| Root-group block/file limits `0`; project/pool quota unknown | Does not establish unlimited overall capacity or course admission |
+| Walk stopped at 80 seconds after 18,554 entries; root complete totals null | Partial metadata observation; aggregate usage is incomplete |
+| `tid-lab/cache` observed 296,267,542,528 allocated bytes; complete totals null | Incomplete observation, not a cache-cleanup recommendation or reclaimable estimate |
+| Jobs `6881548` RUNNING and `6881549` PENDING | Possible active consumers; no job-to-path linkage or authority to stop jobs |
+| Exact home parent UID 3030262, candidate absent; native home quota unknown | No alternate course root or usable home capacity is established |
+
+Four non-TID directories have complete per-directory traversal observations:
+
+| Directory | Observed allocated bytes |
+| --- | ---: |
+| `soccer-twos-florin` | 556,204,032 |
+| `soccer-twos-starter-main` | 9,700,753,408 |
+| `soccer-twos-deprecated` | 1,386,319,872 |
+| `ray_results_deprecated` | 3,738,845,184 |
+
+Their arithmetic sum is **15,382,122,496 bytes**. The report explicitly retains
+`snapshot_atomic=false` and `group_totals_additive=false`; this is not guaranteed
+reclaimable space. Names and ownership do not prove obsolescence, active use or
+disposal authority. The progress chat owns the pending retention-status choice
+for these four directories. That answer alone cannot authorize deletion, select
+an installation route or establish the resulting quota headroom.
+
+All five report flags remain false. A concrete owner-selected storage route,
+verified applicable capacity, independently supported filesystem charging and
+actual job containment remain gates before any installation. This archive does
+not request another broad collection, cleanup, a CPU/GPU job or a root change.
+Earlier compatibility, scratch course-root, association/QoS, mount and cgroup
+observations retain their original timestamps; v4 did not refresh them.
 
 This diagnostic records allocated (`st_blocks * 512`) and logical bytes grouped
 by immediate children of `/storage/ice1/6/2/fbrunner3`, plus the largest observed
