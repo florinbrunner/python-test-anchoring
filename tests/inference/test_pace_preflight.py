@@ -4242,7 +4242,7 @@ class DirectoryReviewTests(unittest.TestCase):
                 self.assertEqual(row["status"], "partial")
                 self.assertIsNone(row["complete_allocated_bytes"])
                 self.assertGreater(row["issues"][issue], 0)
-        with tempfile.TemporaryDirectory() as temporary:
+        with tempfile.TemporaryDirectory(prefix="valid-bad-root-") as temporary:
             root = Path(temporary).resolve()
             (root / "bad\nname").write_bytes(b"inert")
             (root / "bad\tname").write_bytes(b"inert")
@@ -4252,7 +4252,8 @@ class DirectoryReviewTests(unittest.TestCase):
                 exhausted = self.review(root, {"entries": 40000, "deadline": time.monotonic() + 20})
             self.assertEqual(row["entries_considered"], 2)
             self.assertEqual(row["issues"]["invalid_name"], 2)
-            self.assertNotIn("bad", json.dumps(row))
+            for invalid_name in ("bad\nname", "bad\tname"):
+                self.assertNotIn(json.dumps(invalid_name)[1:-1], json.dumps(row))
             self.assertGreater(expired["issues"]["time_limit"], 0)
             self.assertGreater(exhausted["issues"]["entry_limit"], 0)
 
