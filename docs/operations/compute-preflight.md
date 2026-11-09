@@ -860,3 +860,77 @@ environment, resolves the legacy launcher mismatch, proves sole consumers or
 authorizes the helper to clean up. The owner condition must be evaluated from
 the combined evidence before a separate exact-path cleanup action is used.
 No new quota, installation or model-run authority follows from the snapshot.
+
+## Separate soccer cleanup preparation
+
+The dedicated cleanup runner and payload are separate from the read-only v6
+collector. Preparation is not permission to run unreviewed code. The lead must
+record scoped acceptance of the exact final head and technical CI before the
+progress chat gives Florin a manual command. Full T030 acceptance remains withheld.
+
+The fixed deletion scope is only these four paths:
+
+- `/storage/ice1/6/2/fbrunner3/soccer-twos-starter-main`
+- `/storage/ice1/6/2/fbrunner3/ray_results_deprecated`
+- `/storage/ice1/6/2/fbrunner3/soccer-twos-deprecated`
+- `/storage/ice1/6/2/fbrunner3/soccer-twos-florin`
+
+There are no caller-selected roots or wildcard expansions. T+ID, other projects,
+Home assets, environments outside these roots, and every existing Mac project
+remain outside this action. The accepted private recovery manifest and source
+snapshot identities bind the preparation; local recovery files are rehashed
+before transport. The original private evidence remains unchanged.
+
+Admission must finish before the first unlink. It checks the expected root
+identities, ownership, ancestors and mount boundary; a bounded whole-tree metadata
+walk; and equality of the eligible source path/hash sets. New, missing or changed
+eligible source, incomplete traversal, unexpected objects and failed checks stop
+all deletion. The existing read-only source helpers retain their reviewed bytes.
+
+A successful current own-UID Slurm query must contain no jobs. The runner also
+checks the execution login host's own-UID processes for observable use of the
+admitted tree. Unknown or incomplete inspection is a veto. It never cancels a job
+or kills another process. The queue is checked again before mutation and between
+roots. These observations do not prove sole consumers across the cluster: ad hoc
+processes on other hosts and later submissions remain outside their coverage.
+Florin must use a quiet execution window, without starting soccer work or changing
+these trees while the command runs. `--quiet-window` acknowledges that operational
+condition; it does not request new cleanup authority or claim an exclusive lock.
+
+Deletion proceeds one root at a time through held no-follow directory descriptors,
+with immediate identity and mount checks. It stops on the first unexpected change,
+limit or error. Descriptor checks do not make check-and-unlink atomic against a
+concurrent same-UID writer. No inspected project code or serialized checkpoint is
+executed. The remote helper has a 360-second hard deadline; the local session is
+bounded to 420 seconds.
+
+After exact-head acceptance, the manual interface is:
+
+```sh
+python3 -m scripts.slurm.pace_soccer_cleanup_runner --execute --quiet-window \
+  --reviewed-code-sha256 REVIEWED_CODE_SHA256 \
+  --receipt '/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-soccer-cleanup-T030-e6.jsonl'
+```
+
+The progress-chat handoff must replace `REVIEWED_CODE_SHA256` with the accepted
+code digest, pin the reviewed Git head, and give the concrete command only once.
+The offline `--print-code-sha256` option reports current bytes; it is not a review
+and must not be used to self-approve changed code. Authentication stays in the owner's Terminal; the lead must not start
+SSH, automate Terminal or handle authentication responses. The receipt path must
+be new. The runner creates it exclusively before transport and retains bounded
+phase/progress evidence without authentication text or source/config bodies.
+
+A missing completion record, disconnect or timeout means **outcome unknown**;
+it does not mean nothing was deleted. A recorded partial failure likewise retains
+all evidence and stops. Do not rerun, replace the receipt or start a second operation.
+Allow the bounded remote lifetime to end and reconcile the remaining exact roots
+read-only before deciding any continuation. The progress chat owns the user's
+command-outcome handoff; the lead owns receipt interpretation and next action.
+
+Before/after quota observations retain their own timestamps, native units,
+statuses and warnings. Root absence and capacity are separate findings. A failed
+post-cleanup quota check does not undo a completed deletion or establish capacity.
+The historical root observations sum arithmetically to 15,382,122,496 allocated
+bytes; this is neither guaranteed reclaimable space nor enough to promise the
+conservative 20 GB admission requirement. No installation, alternate root, model
+load/download, CPU/GPU job or research run follows automatically from cleanup.

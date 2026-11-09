@@ -4879,5 +4879,351 @@ with tempfile.TemporaryDirectory(dir=pathlib.Path.home()) as temporary:
                     read.assert_not_called()
 
 
+class SoccerCleanupTests(unittest.TestCase):
+    @contextmanager
+    def fixture(self, *, native=False):
+        from scripts.slurm import pace_soccer_cleanup as cleanup
+
+        with tempfile.TemporaryDirectory(dir=Path.cwd()) as temporary, ExitStack() as stack:
+            parent = Path(temporary).resolve()
+            roots = tuple(parent / p.name for p in cleanup.ROOTS)
+            for root in roots:
+                root.mkdir(mode=0o700)
+                (root / "scripts").mkdir(mode=0o700)
+                (root / "scripts/run.py").write_text("# inert source fixture\n")
+                (root / "output.bin").write_bytes(b"inert output")
+            adjacent = parent / "tid-lab"
+            adjacent.mkdir()
+            (adjacent / "keep").write_bytes(b"adjacent asset")
+            stack.enter_context(patch.object(cleanup, "ROOTS", roots))
+            stack.enter_context(patch.object(storage_remote, "UID", os.getuid()))
+            if not native:
+                stack.enter_context(patch.object(storage_remote, "mount_id", return_value=1))
+                stack.enter_context(patch.object(os, "O_PATH", os.O_RDONLY, create=True))
+            stack.enter_context(patch.object(cleanup, "queue_clear", return_value={"status": "ok"}))
+            stack.enter_context(patch.object(cleanup, "consumers_clear", return_value={"scope": "fixture"}))
+            quota = {name: {"status": "ok"} for name in ("version", "user", "root_group")}
+            stack.enter_context(patch.object(storage_remote, "native_quota", return_value=quota))
+            plan = {
+                "operation": "03eeecdc-7b59-458a-ba86-71d058a505d5",
+                "recovery_sha256": cleanup.RECOVERY_SHA256,
+                "snapshot_sha256": cleanup.SNAPSHOT_SHA256,
+                "roots": [
+                    {
+                        "root": str(root),
+                        "identity": storage_remote.identity(root.stat()),
+                        "sources": {}
+                        if root.name == "ray_results_deprecated"
+                        else {
+                            "scripts/run.py": {
+                                "bytes": len(b"# inert source fixture\n"),
+                                "sha256": hashlib.sha256(b"# inert source fixture\n").hexdigest(),
+                            }
+                        },
+                    }
+                    for root in roots
+                ],
+            }
+            yield cleanup, plan, roots, adjacent
+
+    def run_fixture(self, cleanup, plan):
+        events: list[dict[str, Any]] = []
+        cleanup.Cleanup(plan, events.append).run()
+        return events
+
+    def test_exact_root_deletion_leaves_adjacent_tree(self):
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            events = self.run_fixture(cleanup, plan)
+            self.assertEqual(events[-1]["status"], "removed")
+            self.assertTrue(all(not p.exists() for p in roots))
+            self.assertEqual((adjacent / "keep").read_bytes(), b"adjacent asset")
+            self.assertIn("roots_absent", [e["event"] for e in events])
+
+    @unittest.skipUnless(sys.platform == "linux", "Actual Linux O_PATH and proc mount identities required")
+    def test_actual_linux_descriptor_deletion_fixture(self):
+        with self.fixture(native=True) as (cleanup, plan, roots, adjacent):
+            events = self.run_fixture(cleanup, plan)
+            self.assertEqual(events[-1]["status"], "removed")
+            self.assertTrue(all(not root.exists() for root in roots))
+            self.assertTrue((adjacent / "keep").is_file())
+
+    def test_changed_new_missing_source_or_root_refuses_all_mutation(self):
+        for change in ("changed", "new", "missing", "root"):
+            with self.subTest(change=change), self.fixture() as (cleanup, plan, roots, adjacent):
+                if change == "changed":
+                    (roots[-1] / "scripts/run.py").write_text("changed source\n")
+                elif change == "new":
+                    (roots[-1] / "scripts/new.py").write_text("new source\n")
+                elif change == "missing":
+                    (roots[-1] / "scripts/run.py").unlink()
+                else:
+                    plan["roots"][-1]["identity"]["inode"] += 1
+                events = self.run_fixture(cleanup, plan)
+                self.assertEqual(events[-1]["status"], "refused")
+                self.assertTrue(all(root.exists() for root in roots))
+                self.assertTrue((adjacent / "keep").exists())
+
+    def test_symlink_mount_owner_and_incomplete_admission_fail_closed(self):
+        for failure in ("symlink", "mount", "owner", "consumer", "queue", "quota"):
+            with (
+                self.subTest(failure=failure),
+                self.fixture() as (cleanup, plan, roots, adjacent),
+                ExitStack() as stack,
+            ):
+                if failure == "symlink":
+                    (roots[-1] / "alias").symlink_to(adjacent, target_is_directory=True)
+                    plan["roots"][-1]["identity"] = storage_remote.identity(roots[-1].stat())
+                elif failure == "mount":
+                    stack.enter_context(patch.object(storage_remote, "mount_id", side_effect=[1, 2]))
+                elif failure == "owner":
+                    (roots[-1] / "output.bin").chmod(0o666)
+                elif failure == "consumer":
+                    stack.enter_context(
+                        patch.object(cleanup, "consumers_clear", side_effect=cleanup.Refused("consumer"))
+                    )
+                elif failure == "queue":
+                    stack.enter_context(
+                        patch.object(cleanup, "queue_clear", side_effect=cleanup.Refused("queue"))
+                    )
+                else:
+                    stack.enter_context(
+                        patch.object(
+                            storage_remote,
+                            "native_quota",
+                            return_value={
+                                name: {"status": "timeout"} for name in ("version", "user", "root_group")
+                            },
+                        )
+                    )
+                events = self.run_fixture(cleanup, plan)
+                self.assertEqual(events[-1]["status"], "refused")
+                self.assertTrue(all(root.exists() for root in roots))
+                self.assertEqual((adjacent / "keep").read_bytes(), b"adjacent asset")
+
+    def test_first_unlink_error_is_partial_even_without_confirmed_count(self):
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            with patch.object(cleanup.os, "unlink", side_effect=OSError("inert I/O failure")):
+                events = self.run_fixture(cleanup, plan)
+            self.assertEqual(events[-1]["status"], "partial")
+            self.assertEqual(events[-1]["mutations"], 0)
+            self.assertTrue(events[-1]["mutation_attempted"])
+            self.assertTrue(all(root.exists() for root in roots))
+
+    def test_partial_deletion_stops_without_touching_later_roots(self):
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            unlink = os.unlink
+            calls = 0
+
+            def failing(name, **kwargs):
+                nonlocal calls
+                calls += 1
+                if calls == 2:
+                    raise OSError("inert unlink failure")
+                unlink(name, **kwargs)
+
+            with patch.object(cleanup.os, "unlink", side_effect=failing):
+                events = self.run_fixture(cleanup, plan)
+            self.assertEqual(events[-1]["status"], "partial")
+            self.assertGreaterEqual(events[-1]["mutations"], 1)
+            self.assertLess(events[-1]["mutations"], 4)
+            self.assertEqual((roots[1] / "output.bin").read_bytes(), b"inert output")
+            self.assertTrue((adjacent / "keep").exists())
+
+    def test_directory_replacement_during_recursion_preserves_moved_tree(self):
+        from scripts.slurm.pace_soccer_cleanup import Cleanup
+
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            events: list[dict[str, Any]] = []
+
+            class Replaced(Cleanup):
+                changed = False
+
+                def remove(self, fd, prefix, tree, mount):
+                    if prefix == "scripts/" and not self.changed:
+                        self.changed = True
+                        (roots[0] / "scripts").rename(adjacent / "moved")
+                        (roots[0] / "scripts").mkdir()
+                        (roots[0] / "scripts/keep").write_bytes(b"replacement")
+                    return super().remove(fd, prefix, tree, mount)
+
+            Replaced(plan, events.append).run()
+            self.assertIn(events[-1]["status"], {"refused", "partial"})
+            self.assertEqual(events[-1]["reason"], "active_directory_replaced")
+            self.assertTrue((adjacent / "moved/run.py").exists())
+            self.assertEqual((roots[0] / "scripts/keep").read_bytes(), b"replacement")
+            self.assertTrue((roots[1] / "scripts/run.py").exists())
+
+    def test_proc_consumers_cmdline_fds_maps_and_unknown_are_vetoes(self):
+        from scripts.slurm import pace_soccer_cleanup as cleanup
+
+        @contextmanager
+        def descriptors(path):
+            yield [SimpleNamespace(stat=lambda **kwargs: SimpleNamespace(st_dev=1, st_ino=77))]
+
+        @contextmanager
+        def empty(path):
+            yield []
+
+        for kind in ("command", "cwd", "fd", "maps", "unknown", "race"):
+            with self.subTest(kind=kind), ExitStack() as stack:
+                process_sets = (
+                    [{123: b"same"}, {123: b"different"}] if kind == "race" else [{123: b"same"}] * 2
+                )
+                stack.enter_context(patch.object(cleanup, "own_processes", side_effect=process_sets))
+                stack.enter_context(
+                    patch.object(cleanup.os, "scandir", side_effect=descriptors if kind == "fd" else empty)
+                )
+                if kind == "unknown":
+                    stack.enter_context(
+                        patch.object(Path, "stat", side_effect=PermissionError("inert proc denial"))
+                    )
+                else:
+                    info = SimpleNamespace(
+                        st_dev=1 if kind == "cwd" else 2, st_ino=77 if kind == "cwd" else 88
+                    )
+                    stack.enter_context(patch.object(Path, "stat", return_value=info))
+
+                def contents(path, maximum, kind=kind):
+                    if path.name == "cmdline":
+                        return str(cleanup.ROOTS[0]).encode() if kind == "command" else b"python\x00"
+                    return b"100-200 r--p 0 00:01 77 /mapped\n" if kind == "maps" else b""
+
+                stack.enter_context(patch.object(cleanup, "read_proc", side_effect=contents))
+                with self.assertRaises((cleanup.Refused, PermissionError)):
+                    cleanup.consumers_clear({(1, 77)}, lambda: None)
+
+    @unittest.skipUnless(sys.platform == "linux", "Actual Linux proc descriptors required")
+    def test_actual_linux_process_holding_descriptor_is_detected(self):
+        from scripts.slurm import pace_soccer_cleanup as cleanup
+
+        with tempfile.TemporaryFile() as stream:
+            child = subprocess.Popen(
+                [sys.executable, "-c", "import time; time.sleep(10)"], pass_fds=(stream.fileno(),)
+            )
+            try:
+                info = os.fstat(stream.fileno())
+                with patch.object(cleanup, "own_processes", return_value={child.pid: b"fixture"}):
+                    with self.assertRaisesRegex(cleanup.Refused, "login_fd_consumer"):
+                        cleanup.consumers_clear({(info.st_dev, info.st_ino)}, lambda: None)
+            finally:
+                child.terminate()
+                child.wait(timeout=2)
+
+    def test_runner_receipt_survives_truncated_session_and_refuses_overwrite(self):
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            path = adjacent / "receipt.jsonl"
+            receipt = runner.Receipt(path)
+            receipt.record({"kind": "dispatch", "status": "unknown_until_completion"})
+            event = {"operation": plan["operation"], "sequence": 1, "event": "quota_before", "quota": {}}
+            command = [
+                sys.executable,
+                "-c",
+                "import sys; print(" + repr(cleanup.PREFIX + json.dumps(event)) + ");sys.exit(1)",
+            ]
+            process = subprocess.Popen(command, stdout=subprocess.PIPE)
+            try:
+                with self.assertRaisesRegex(ValueError, "outcome unknown"):
+                    runner.read_session(process, receipt, plan, io.BytesIO())
+            finally:
+                assert process.stdout is not None
+                process.stdout.close()
+                receipt.close()
+            retained = [json.loads(line) for line in path.read_text().splitlines()]
+            self.assertEqual([e["kind"] for e in retained], ["dispatch", "remote_event"])
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+            with self.assertRaises(FileExistsError):
+                runner.Receipt(path)
+
+    def test_event_binding_and_premature_or_duplicate_completion_refused(self):
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            for event in (
+                {"event": "final", "status": "removed", "mutations": 1},
+                {"event": "quota_before", "operation": "different"},
+                {"event": "quota_before", "sequence": 2},
+            ):
+                with self.assertRaises(ValueError):
+                    runner.Events(plan).accept({"operation": plan["operation"], "sequence": 1, **event})
+            events = runner.Events(plan)
+            final = {
+                "operation": plan["operation"],
+                "sequence": 1,
+                "event": "final",
+                "status": "refused",
+                "mutations": 0,
+            }
+            events.accept(final)
+            with self.assertRaises(ValueError):
+                events.accept(final)
+
+    def test_runner_records_unknown_on_failed_dispatch_without_retry(self):
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            receipt = adjacent / "failed.jsonl"
+            with (
+                patch.object(runner.sys.stdin, "isatty", return_value=True),
+                patch.object(runner, "prepare", return_value=plan),
+                patch.object(runner, "payload", return_value="inert fixture"),
+                patch.object(
+                    runner.transport, "command", return_value=[sys.executable, "-c", "raise SystemExit(1)"]
+                ) as command,
+                patch.object(runner.sys, "stdout", SimpleNamespace(buffer=io.BytesIO())),
+            ):
+                with self.assertRaisesRegex(ValueError, "outcome unknown"):
+                    runner.execute(receipt, runner.code_digest())
+            rows = [json.loads(line) for line in receipt.read_text().splitlines()]
+            self.assertEqual([row["kind"] for row in rows], ["prepared", "dispatch", "outcome"])
+            self.assertEqual(rows[-1]["status"], "unknown")
+            self.assertFalse(rows[-1]["automatic_retry"])
+            self.assertTrue(all(datetime.fromisoformat(row["recorded_utc"]).tzinfo for row in rows))
+            command.assert_called_once()
+
+    def test_receipt_short_writes_are_completed_and_zero_write_fails(self):
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        class ShortStream(io.BytesIO):
+            def write(self, raw):
+                return super().write(raw[:7])
+
+            def fileno(self):
+                return 0
+
+        receipt: Any = object.__new__(runner.Receipt)
+        stream = ShortStream()
+        receipt.stream = stream
+        with patch.object(runner.os, "fsync"):
+            receipt.record({"kind": "fixture", "status": "unknown"})
+        self.assertEqual(json.loads(stream.getvalue())["status"], "unknown")
+        with patch.object(stream, "write", return_value=0):
+            with self.assertRaisesRegex(OSError, "Incomplete cleanup receipt"):
+                receipt.record({"kind": "fixture"})
+
+    def test_after_quota_failure_does_not_claim_capacity_or_undo_deletion(self):
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            good = {name: {"status": "ok"} for name in ("version", "user", "root_group")}
+            failed = {name: {"status": "timeout"} for name in ("version", "user", "root_group")}
+            with patch.object(storage_remote, "native_quota", side_effect=[good, failed]):
+                events = self.run_fixture(cleanup, plan)
+            self.assertEqual(events[-1]["status"], "removed")
+            self.assertEqual(events[-2], {"event": "quota_after", "quota": failed})
+            self.assertTrue(all(not root.exists() for root in roots))
+
+    def test_payload_binds_captured_component_hashes(self):
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            hashes = runner.code_hashes()
+            source = runner.payload(plan, hashes)
+            compile(source, "inert-cleanup-payload", "exec")
+            self.assertLess(len(runner.transport.command(source)[-1].encode()), 120000)
+            hashes["pace_soccer_cleanup.py"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "changed since reviewed"):
+                runner.payload(plan, hashes)
+
+
 if __name__ == "__main__":
     unittest.main()
