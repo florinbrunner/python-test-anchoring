@@ -1,0 +1,3452 @@
+{
+  "owner": "Florin lead / T030",
+  "purpose": "Read-only directory-review-v5 evidence; no provisioning",
+  "review_by": "2026-11-08",
+  "retention": "Integrate validated metadata and hashes in T030; remove this local report after exact-byte archival is verified",
+  "payload_sha256": "e79ed3d047afe510996bcb64be4b37bcdc96ad8645d43cdca936df43aaece6c0",
+  "transport_sha256": "d20c0585f95c3a25a733d37bbc6020e796b3b909b9ad7587ecc2fbd87a802a6f",
+  "metadata": {
+    "schema_version": 5,
+    "mode": "directory-review-v5",
+    "observed_utc": "2026-11-09T06:59:44.216822+00:00",
+    "identity": {
+      "hostname": "login-ice-gnr-1.pace.gatech.edu",
+      "uid": 3030262,
+      "principal": "fbrunner3"
+    },
+    "limits": {
+      "entries_total": 40000,
+      "depth": 16,
+      "directory_fds": 64,
+      "groups_per_root": 64,
+      "emitted_groups_per_root": 16,
+      "path_bytes": 384,
+      "largest_per_root": 8,
+      "examples_per_category": 2,
+      "traversal_seconds_total": 60,
+      "job_queries": 8,
+      "job_query_seconds": 3,
+      "command_seconds_total": 34,
+      "hard_seconds": 130,
+      "report_bytes": 131072
+    },
+    "directories": [
+      {
+        "root": "/storage/ice1/6/2/fbrunner3/soccer-twos-starter-main",
+        "started_utc": "2026-11-09T06:59:44.216843+00:00",
+        "finished_utc": "2026-11-09T07:00:20.462541+00:00",
+        "status": "complete",
+        "root_before": {
+          "device": 286833644,
+          "inode": 198158443666804204,
+          "uid": 3030262,
+          "gid": 2626,
+          "mode": 16832,
+          "nlink": 13,
+          "size": 4096,
+          "blocks": 8,
+          "mtime_ns": 1777946326000000000,
+          "ctime_ns": 1782896266000000000
+        },
+        "root_after": {
+          "device": 286833644,
+          "inode": 198158443666804204,
+          "uid": 3030262,
+          "gid": 2626,
+          "mode": 16832,
+          "nlink": 13,
+          "size": 4096,
+          "blocks": 8,
+          "mtime_ns": 1777946326000000000,
+          "ctime_ns": 1782896266000000000
+        },
+        "entries_seen": 7354,
+        "unique_inodes_seen": 7354,
+        "observed_allocated_bytes": 9700753408,
+        "observed_logical_bytes": 9689724918,
+        "complete_allocated_bytes": 9700753408,
+        "complete_logical_bytes": 9689724918,
+        "issues": {
+          "entry_limit": 0,
+          "depth_limit": 0,
+          "group_limit": 0,
+          "time_limit": 0,
+          "error": 0,
+          "race": 0,
+          "foreign_owner": 0,
+          "symlink": 0,
+          "mount": 0,
+          "special": 0,
+          "invalid_name": 0,
+          "hardlink": 0,
+          "shared_inode": 0
+        },
+        "types": {
+          "directory": 1501,
+          "regular": 5853,
+          "symlink": 0,
+          "other": 0
+        },
+        "entries_considered": 7353,
+        "groups": [
+          {
+            "name": "FLORIN_AGENT",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666822997,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16832,
+              "nlink": 4,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777317853000000000,
+              "ctime_ns": 1782896264000000000
+            },
+            "entries_seen": 6533,
+            "unique_inodes_seen": 6533,
+            "observed_allocated_bytes": 8825675776,
+            "observed_logical_bytes": 8816341927,
+            "complete_allocated_bytes": 8825675776,
+            "complete_logical_bytes": 8816341927,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 1272,
+              "regular": 5261,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "logs",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443683573151,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16832,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777307509000000000,
+              "ctime_ns": 1782896265000000000
+            },
+            "entries_seen": 49,
+            "unique_inodes_seen": 49,
+            "observed_allocated_bytes": 638267392,
+            "observed_logical_bytes": 638087049,
+            "complete_allocated_bytes": 638267392,
+            "complete_logical_bytes": 638087049,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 2,
+              "regular": 47,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "ceia_baseline_agent",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443683574213,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16832,
+              "nlink": 4,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777302539000000000,
+              "ctime_ns": 1782896266000000000
+            },
+            "entries_seen": 21,
+            "unique_inodes_seen": 21,
+            "observed_allocated_bytes": 155213824,
+            "observed_logical_bytes": 155165372,
+            "complete_allocated_bytes": 155213824,
+            "complete_logical_bytes": 155165372,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 6,
+              "regular": 15,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": ".git",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666806100,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16832,
+              "nlink": 8,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777933179000000000,
+              "ctime_ns": 1782896189000000000
+            },
+            "entries_seen": 580,
+            "unique_inodes_seen": 580,
+            "observed_allocated_bytes": 33173504,
+            "observed_logical_bytes": 32076228,
+            "complete_allocated_bytes": 33173504,
+            "complete_logical_bytes": 32076228,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 203,
+              "regular": 377,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "FLORIN_AGENT_BEST",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666804227,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16832,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777930024000000000,
+              "ctime_ns": 1782896179000000000
+            },
+            "entries_seen": 18,
+            "unique_inodes_seen": 18,
+            "observed_allocated_bytes": 16187392,
+            "observed_logical_bytes": 16153773,
+            "complete_allocated_bytes": 16187392,
+            "complete_logical_bytes": 16153773,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 4,
+              "regular": 14,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "FLORIN_AGENT_SUBMISSION",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666822256,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16832,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777930024000000000,
+              "ctime_ns": 1782896189000000000
+            },
+            "entries_seen": 18,
+            "unique_inodes_seen": 18,
+            "observed_allocated_bytes": 16187392,
+            "observed_logical_bytes": 16152832,
+            "complete_allocated_bytes": 16187392,
+            "complete_logical_bytes": 16152832,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 4,
+              "regular": 14,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "FLORIN_AGENT.zip",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666822874,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33152,
+              "nlink": 1,
+              "size": 14203414,
+              "blocks": 27744,
+              "mtime_ns": 1777322243000000000,
+              "ctime_ns": 1782896189000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 14204928,
+            "observed_logical_bytes": 14203414,
+            "complete_allocated_bytes": 14204928,
+            "complete_logical_bytes": 14203414,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "report_artifacts",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666805038,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16832,
+              "nlink": 4,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777948366000000000,
+              "ctime_ns": 1782896180000000000
+            },
+            "entries_seen": 27,
+            "unique_inodes_seen": 27,
+            "observed_allocated_bytes": 811008,
+            "observed_logical_bytes": 762718,
+            "complete_allocated_bytes": 811008,
+            "complete_logical_bytes": 762718,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 5,
+              "regular": 22,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "scripts",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443683574656,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16832,
+              "nlink": 2,
+              "size": 12288,
+              "blocks": 24,
+              "mtime_ns": 1777933179000000000,
+              "ctime_ns": 1782896267000000000
+            },
+            "entries_seen": 60,
+            "unique_inodes_seen": 60,
+            "observed_allocated_bytes": 311296,
+            "observed_logical_bytes": 170338,
+            "complete_allocated_bytes": 311296,
+            "complete_logical_bytes": 170338,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 1,
+              "regular": 59,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "__pycache__",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666862985,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16832,
+              "nlink": 2,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777318285000000000,
+              "ctime_ns": 1782896215000000000
+            },
+            "entries_seen": 5,
+            "unique_inodes_seen": 5,
+            "observed_allocated_bytes": 163840,
+            "observed_logical_bytes": 155161,
+            "complete_allocated_bytes": 163840,
+            "complete_logical_bytes": 155161,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 1,
+              "regular": 4,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_eval_checkpoints.py",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666805951,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33152,
+              "nlink": 1,
+              "size": 112350,
+              "blocks": 224,
+              "mtime_ns": 1777317201000000000,
+              "ctime_ns": 1782896180000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 114688,
+            "observed_logical_bytes": 112350,
+            "complete_allocated_bytes": 114688,
+            "complete_logical_bytes": 112350,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "README.md",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666805841,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33152,
+              "nlink": 1,
+              "size": 65576,
+              "blocks": 136,
+              "mtime_ns": 1777933013000000000,
+              "ctime_ns": 1782896180000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 69632,
+            "observed_logical_bytes": 65576,
+            "complete_allocated_bytes": 69632,
+            "complete_logical_bytes": 65576,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_train_selfplay.py",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666822984,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33152,
+              "nlink": 1,
+              "size": 68520,
+              "blocks": 136,
+              "mtime_ns": 1777319264000000000,
+              "ctime_ns": 1782896189000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 69632,
+            "observed_logical_bytes": 68520,
+            "complete_allocated_bytes": 69632,
+            "complete_logical_bytes": 68520,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "PACE_QUICKSTART.md",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443683574637,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33152,
+              "nlink": 1,
+              "size": 33511,
+              "blocks": 72,
+              "mtime_ns": 1777933013000000000,
+              "ctime_ns": 1782896265000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 36864,
+            "observed_logical_bytes": 33511,
+            "complete_allocated_bytes": 36864,
+            "complete_logical_bytes": 33511,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_report_bundle.py",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443683574630,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33152,
+              "nlink": 1,
+              "size": 24837,
+              "blocks": 56,
+              "mtime_ns": 1777930024000000000,
+              "ctime_ns": 1782896265000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 28672,
+            "observed_logical_bytes": 24837,
+            "complete_allocated_bytes": 28672,
+            "complete_logical_bytes": 24837,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_trial_report.py",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666805929,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33152,
+              "nlink": 1,
+              "size": 21206,
+              "blocks": 48,
+              "mtime_ns": 1777301988000000000,
+              "ctime_ns": 1782896180000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 24576,
+            "observed_logical_bytes": 21206,
+            "complete_allocated_bytes": 24576,
+            "complete_logical_bytes": 21206,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          }
+        ],
+        "groups_omitted": 27,
+        "largest_regular_files": [
+          {
+            "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_f475e_00000_0_2021-09-19_15-54-02/events.out.tfevents.1632077642.jarbas",
+            "type": "regular",
+            "logical_bytes": 84992586,
+            "allocated_bytes": 85000192
+          },
+          {
+            "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_f475e_00000_0_2021-09-19_15-54-02/result.json",
+            "type": "regular",
+            "logical_bytes": 49820231,
+            "allocated_bytes": 49827840
+          },
+          {
+            "path": "FLORIN_AGENT/ray_results/PACE_FAST_NOBENCH_BUCKET/PPO_Soccer_20260427_123316_3013/result.json",
+            "type": "regular",
+            "logical_bytes": 49674637,
+            "allocated_bytes": 49680384
+          },
+          {
+            "path": "FLORIN_AGENT/ray_results/PACE_BASEOBS_BUCKET/PPO_Soccer_20260427_110842_6699/result.json",
+            "type": "regular",
+            "logical_bytes": 43533016,
+            "allocated_bytes": 43540480
+          },
+          {
+            "path": "FLORIN_AGENT/ray_results/PACE_TRUNCATE_EPISODES_BENCH/PPO_Soccer_20260427_120217_1432/result.json",
+            "type": "regular",
+            "logical_bytes": 41647544,
+            "allocated_bytes": 41648128
+          },
+          {
+            "path": "FLORIN_AGENT/ray_results/PACE_LEAGUE_PURE_BENCH/PPO_Soccer_20260427_120215_8154/result.json",
+            "type": "regular",
+            "logical_bytes": 41507210,
+            "allocated_bytes": 41512960
+          },
+          {
+            "path": "FLORIN_AGENT/ray_results/PACE_PROGRESSIVE_BUCKET/PPO_Soccer_20260427_123311_4671/result.json",
+            "type": "regular",
+            "logical_bytes": 37981891,
+            "allocated_bytes": 37986304
+          },
+          {
+            "path": "FLORIN_AGENT/ray_results/PACE_FAST_NOBENCH_BUCKET/PPO_Soccer_20260427_110842_3013/result.json",
+            "type": "regular",
+            "logical_bytes": 37698478,
+            "allocated_bytes": 37703680
+          }
+        ],
+        "examples": {
+          "checkpoint": [
+            {
+              "path": "FLORIN_AGENT/ray_results/PACE_BALANCED_BUCKET/PPO_Soccer_20260427_114010_1824/best_checkpoint.json",
+              "type": "regular",
+              "logical_bytes": 23582,
+              "allocated_bytes": 24576
+            },
+            {
+              "path": "FLORIN_AGENT/ray_results/PACE_BALANCED_BUCKET/PPO_Soccer_20260427_114010_1824/checkpoint_000001/.is_checkpoint",
+              "type": "regular",
+              "logical_bytes": 0,
+              "allocated_bytes": 0
+            }
+          ],
+          "metrics": [
+            {
+              "path": "FLORIN_AGENT/ray_results/PACE_BALANCED_BUCKET/PPO_Soccer_20260427_110113_1824/events.out.tfevents.1777302080.atl1-1-01-005-4-2.pace.gatech.edu",
+              "type": "regular",
+              "logical_bytes": 40,
+              "allocated_bytes": 4096
+            },
+            {
+              "path": "FLORIN_AGENT/ray_results/PACE_BALANCED_BUCKET/PPO_Soccer_20260427_110113_1824/progress.csv",
+              "type": "regular",
+              "logical_bytes": 0,
+              "allocated_bytes": 0
+            }
+          ],
+          "log": [
+            {
+              "path": "logs/pace/florin_balanced-florin-bal-5091930.out",
+              "type": "regular",
+              "logical_bytes": 34289775,
+              "allocated_bytes": 34295808
+            },
+            {
+              "path": "logs/pace/florin_balanced-florin-bal-5093084.out",
+              "type": "regular",
+              "logical_bytes": 4388,
+              "allocated_bytes": 8192
+            }
+          ],
+          "trial_metadata": [
+            {
+              "path": "FLORIN_AGENT/ray_results/PACE_BALANCED_BUCKET/PPO_Soccer_20260427_110113_1824/params.json",
+              "type": "regular",
+              "logical_bytes": 29140,
+              "allocated_bytes": 32768
+            },
+            {
+              "path": "FLORIN_AGENT/ray_results/PACE_BALANCED_BUCKET/PPO_Soccer_20260427_110113_1824/params.pkl",
+              "type": "regular",
+              "logical_bytes": 10191,
+              "allocated_bytes": 12288
+            }
+          ]
+        },
+        "git_entry_type": "directory",
+        "git_cleanliness": "unknown",
+        "verified_backup": "unknown",
+        "snapshot_atomic": false,
+        "group_totals_additive": false
+      },
+      {
+        "root": "/storage/ice1/6/2/fbrunner3/ray_results_deprecated",
+        "started_utc": "2026-11-09T07:00:20.464969+00:00",
+        "finished_utc": "2026-11-09T07:00:29.856035+00:00",
+        "status": "complete",
+        "root_before": {
+          "device": 286833644,
+          "inode": 198158443666811684,
+          "uid": 3030262,
+          "gid": 2626,
+          "mode": 16877,
+          "nlink": 31,
+          "size": 4096,
+          "blocks": 8,
+          "mtime_ns": 1777030166000000000,
+          "ctime_ns": 1782896215000000000
+        },
+        "root_after": {
+          "device": 286833644,
+          "inode": 198158443666811684,
+          "uid": 3030262,
+          "gid": 2626,
+          "mode": 16877,
+          "nlink": 31,
+          "size": 4096,
+          "blocks": 8,
+          "mtime_ns": 1777030166000000000,
+          "ctime_ns": 1782896215000000000
+        },
+        "entries_seen": 2220,
+        "unique_inodes_seen": 2220,
+        "observed_allocated_bytes": 3738845184,
+        "observed_logical_bytes": 3735544916,
+        "complete_allocated_bytes": 3738845184,
+        "complete_logical_bytes": 3735544916,
+        "issues": {
+          "entry_limit": 0,
+          "depth_limit": 0,
+          "group_limit": 0,
+          "time_limit": 0,
+          "error": 0,
+          "race": 0,
+          "foreign_owner": 0,
+          "symlink": 0,
+          "mount": 0,
+          "special": 0,
+          "invalid_name": 0,
+          "hardlink": 0,
+          "shared_inode": 0
+        },
+        "types": {
+          "directory": 525,
+          "regular": 1695,
+          "symlink": 0,
+          "other": 0
+        },
+        "entries_considered": 2219,
+        "groups": [
+          {
+            "name": "instructor_dqn_5058614",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666837132,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777018035000000000,
+              "ctime_ns": 1782896209000000000
+            },
+            "entries_seen": 782,
+            "unique_inodes_seen": 782,
+            "observed_allocated_bytes": 1466142720,
+            "observed_logical_bytes": 1465233466,
+            "complete_allocated_bytes": 1466142720,
+            "complete_logical_bytes": 1465233466,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 196,
+              "regular": 586,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "FLORIN",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666826209,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 15,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777016905000000000,
+              "ctime_ns": 1782896196000000000
+            },
+            "entries_seen": 292,
+            "unique_inodes_seen": 292,
+            "observed_allocated_bytes": 347504640,
+            "observed_logical_bytes": 346991062,
+            "complete_allocated_bytes": 347504640,
+            "complete_logical_bytes": 346991062,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 60,
+              "regular": 232,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r1_overnight",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666857793,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 7,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777039582000000000,
+              "ctime_ns": 1782896213000000000
+            },
+            "entries_seen": 127,
+            "unique_inodes_seen": 127,
+            "observed_allocated_bytes": 264351744,
+            "observed_logical_bytes": 264143076,
+            "complete_allocated_bytes": 264351744,
+            "complete_logical_bytes": 264143076,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 27,
+              "regular": 100,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r9_overnight",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666855943,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777052493000000000,
+              "ctime_ns": 1782896211000000000
+            },
+            "entries_seen": 85,
+            "unique_inodes_seen": 85,
+            "observed_allocated_bytes": 253435904,
+            "observed_logical_bytes": 253288429,
+            "complete_allocated_bytes": 253435904,
+            "complete_logical_bytes": 253288429,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 21,
+              "regular": 64,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r7_overnight",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666815301,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777053955000000000,
+              "ctime_ns": 1782896186000000000
+            },
+            "entries_seen": 85,
+            "unique_inodes_seen": 85,
+            "observed_allocated_bytes": 247894016,
+            "observed_logical_bytes": 247751210,
+            "complete_allocated_bytes": 247894016,
+            "complete_logical_bytes": 247751210,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 21,
+              "regular": 64,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r8_overnight",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666818909,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777051392000000000,
+              "ctime_ns": 1782896188000000000
+            },
+            "entries_seen": 85,
+            "unique_inodes_seen": 85,
+            "observed_allocated_bytes": 219160576,
+            "observed_logical_bytes": 219016582,
+            "complete_allocated_bytes": 219160576,
+            "complete_logical_bytes": 219016582,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 21,
+              "regular": 64,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r5_overnight",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666811702,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 7,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777039404000000000,
+              "ctime_ns": 1782896185000000000
+            },
+            "entries_seen": 127,
+            "unique_inodes_seen": 127,
+            "observed_allocated_bytes": 215949312,
+            "observed_logical_bytes": 215745205,
+            "complete_allocated_bytes": 215949312,
+            "complete_logical_bytes": 215745205,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 27,
+              "regular": 100,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r4_overnight",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666861285,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 7,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777034826000000000,
+              "ctime_ns": 1782896215000000000
+            },
+            "entries_seen": 103,
+            "unique_inodes_seen": 103,
+            "observed_allocated_bytes": 202358784,
+            "observed_logical_bytes": 202176387,
+            "complete_allocated_bytes": 202358784,
+            "complete_logical_bytes": 202176387,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 21,
+              "regular": 82,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r10_overnight",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666823986,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777049317000000000,
+              "ctime_ns": 1782896191000000000
+            },
+            "entries_seen": 65,
+            "unique_inodes_seen": 65,
+            "observed_allocated_bytes": 190246912,
+            "observed_logical_bytes": 190130758,
+            "complete_allocated_bytes": 190246912,
+            "complete_logical_bytes": 190130758,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 16,
+              "regular": 49,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r3_overnight",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666834252,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 7,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777025301000000000,
+              "ctime_ns": 1782896197000000000
+            },
+            "entries_seen": 104,
+            "unique_inodes_seen": 104,
+            "observed_allocated_bytes": 124289024,
+            "observed_logical_bytes": 124131195,
+            "complete_allocated_bytes": 124289024,
+            "complete_logical_bytes": 124131195,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 21,
+              "regular": 83,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "instructor_ma_teams_5058615",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666855292,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777018036000000000,
+              "ctime_ns": 1782896210000000000
+            },
+            "entries_seen": 30,
+            "unique_inodes_seen": 30,
+            "observed_allocated_bytes": 49225728,
+            "observed_logical_bytes": 49170463,
+            "complete_allocated_bytes": 49225728,
+            "complete_logical_bytes": 49170463,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 8,
+              "regular": 22,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r2_overnight",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666821861,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 8,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777028871000000000,
+              "ctime_ns": 1782896190000000000
+            },
+            "entries_seen": 84,
+            "unique_inodes_seen": 84,
+            "observed_allocated_bytes": 46329856,
+            "observed_logical_bytes": 46181917,
+            "complete_allocated_bytes": 46329856,
+            "complete_logical_bytes": 46181917,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 15,
+              "regular": 69,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r6_overnight",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666818004,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777055498000000000,
+              "ctime_ns": 1782896187000000000
+            },
+            "entries_seen": 33,
+            "unique_inodes_seen": 33,
+            "observed_allocated_bytes": 39510016,
+            "observed_logical_bytes": 39452195,
+            "complete_allocated_bytes": 39510016,
+            "complete_logical_bytes": 39452195,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 8,
+              "regular": 25,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "instructor_ma_teams_5057760",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666825409,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777009677000000000,
+              "ctime_ns": 1782896191000000000
+            },
+            "entries_seen": 14,
+            "unique_inodes_seen": 14,
+            "observed_allocated_bytes": 6111232,
+            "observed_logical_bytes": 6090250,
+            "complete_allocated_bytes": 6111232,
+            "complete_logical_bytes": 6090250,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 4,
+              "regular": 10,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "instructor_ma_teams_5057887",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666814907,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777010876000000000,
+              "ctime_ns": 1782896185000000000
+            },
+            "entries_seen": 14,
+            "unique_inodes_seen": 14,
+            "observed_allocated_bytes": 6111232,
+            "observed_logical_bytes": 6091444,
+            "complete_allocated_bytes": 6111232,
+            "complete_logical_bytes": 6091444,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 4,
+              "regular": 10,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "instructor_ma_teams_5058313",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666825754,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777014777000000000,
+              "ctime_ns": 1782896191000000000
+            },
+            "entries_seen": 14,
+            "unique_inodes_seen": 14,
+            "observed_allocated_bytes": 6111232,
+            "observed_logical_bytes": 6091594,
+            "complete_allocated_bytes": 6111232,
+            "complete_logical_bytes": 6091594,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 4,
+              "regular": 10,
+              "symlink": 0,
+              "other": 0
+            }
+          }
+        ],
+        "groups_omitted": 13,
+        "largest_regular_files": [
+          {
+            "path": "instructor_dqn_5058614/DQN_1/DQN_Soccer_9b4ce_00000_0_2026-04-24_04-07-16/events.out.tfevents.1777018036.atl1-1-02-012-5-1.pace.gatech.edu",
+            "type": "regular",
+            "logical_bytes": 256360086,
+            "allocated_bytes": 256364544
+          },
+          {
+            "path": "instructor_dqn_5058614/DQN_1/DQN_Soccer_9b4ce_00000_0_2026-04-24_04-07-16/result.json",
+            "type": "regular",
+            "logical_bytes": 143190646,
+            "allocated_bytes": 143196160
+          },
+          {
+            "path": "florin_r9_overnight/PPO_SoccerPace_d9455_00000_0_2026-04-24_07-29-26/result.json",
+            "type": "regular",
+            "logical_bytes": 50213951,
+            "allocated_bytes": 50221056
+          },
+          {
+            "path": "florin_r7_overnight/PPO_SoccerPace_d9418_00000_0_2026-04-24_07-29-26/result.json",
+            "type": "regular",
+            "logical_bytes": 50021676,
+            "allocated_bytes": 50028544
+          },
+          {
+            "path": "florin_r1_overnight/PPO_SoccerPace_8e77b_00000_0_2026-04-24_04-06-54/result.json",
+            "type": "regular",
+            "logical_bytes": 49794802,
+            "allocated_bytes": 49799168
+          },
+          {
+            "path": "florin_r5_overnight/PPO_SoccerPace_8ecf0_00000_0_2026-04-24_04-06-55/events.out.tfevents.1777018015.atl1-1-03-007-24-1.pace.gatech.edu",
+            "type": "regular",
+            "logical_bytes": 44837906,
+            "allocated_bytes": 44843008
+          },
+          {
+            "path": "florin_r4_overnight/PPO_SoccerPace_8eaf9_00000_0_2026-04-24_04-06-54/result.json",
+            "type": "regular",
+            "logical_bytes": 41024735,
+            "allocated_bytes": 41029632
+          },
+          {
+            "path": "florin_r8_overnight/PPO_SoccerPace_d8f58_00000_0_2026-04-24_07-29-25/events.out.tfevents.1777030165.atl1-1-02-010-7-1.pace.gatech.edu",
+            "type": "regular",
+            "logical_bytes": 40495349,
+            "allocated_bytes": 40501248
+          }
+        ],
+        "examples": {
+          "checkpoint": [
+            {
+              "path": "FLORIN/PPO_SoccerPace_0739f_00000_0_2026-04-23_15-45-49/checkpoint_000050/.is_checkpoint",
+              "type": "regular",
+              "logical_bytes": 0,
+              "allocated_bytes": 0
+            },
+            {
+              "path": "FLORIN/PPO_SoccerPace_0739f_00000_0_2026-04-23_15-45-49/checkpoint_000050/checkpoint-50",
+              "type": "regular",
+              "logical_bytes": 3375589,
+              "allocated_bytes": 3379200
+            }
+          ],
+          "metrics": [
+            {
+              "path": "FLORIN/PPO_SoccerPace_0739f_00000_0_2026-04-23_15-45-49/events.out.tfevents.1776973549.atl1-1-03-007-28-1.pace.gatech.edu",
+              "type": "regular",
+              "logical_bytes": 3930589,
+              "allocated_bytes": 3932160
+            },
+            {
+              "path": "FLORIN/PPO_SoccerPace_0739f_00000_0_2026-04-23_15-45-49/progress.csv",
+              "type": "regular",
+              "logical_bytes": 5667100,
+              "allocated_bytes": 5668864
+            }
+          ],
+          "log": [],
+          "trial_metadata": [
+            {
+              "path": "FLORIN/PPO_SoccerPace_0739f_00000_0_2026-04-23_15-45-49/params.json",
+              "type": "regular",
+              "logical_bytes": 4399,
+              "allocated_bytes": 8192
+            },
+            {
+              "path": "FLORIN/PPO_SoccerPace_0739f_00000_0_2026-04-23_15-45-49/params.pkl",
+              "type": "regular",
+              "logical_bytes": 5448,
+              "allocated_bytes": 8192
+            }
+          ]
+        },
+        "git_entry_type": "absent",
+        "git_cleanliness": "unknown",
+        "verified_backup": "unknown",
+        "snapshot_atomic": false,
+        "group_totals_additive": false
+      },
+      {
+        "root": "/storage/ice1/6/2/fbrunner3/soccer-twos-deprecated",
+        "started_utc": "2026-11-09T07:00:29.857559+00:00",
+        "finished_utc": "2026-11-09T07:00:34.283625+00:00",
+        "status": "partial",
+        "root_before": {
+          "device": 286833644,
+          "inode": 198158443666779253,
+          "uid": 3030262,
+          "gid": 2626,
+          "mode": 16877,
+          "nlink": 13,
+          "size": 12288,
+          "blocks": 24,
+          "mtime_ns": 1777076249000000000,
+          "ctime_ns": 1782896183000000000
+        },
+        "root_after": {
+          "device": 286833644,
+          "inode": 198158443666779253,
+          "uid": 3030262,
+          "gid": 2626,
+          "mode": 16877,
+          "nlink": 13,
+          "size": 12288,
+          "blocks": 24,
+          "mtime_ns": 1777076249000000000,
+          "ctime_ns": 1782896183000000000
+        },
+        "entries_seen": 924,
+        "unique_inodes_seen": 924,
+        "observed_allocated_bytes": 1204105216,
+        "observed_logical_bytes": 1202241786,
+        "complete_allocated_bytes": null,
+        "complete_logical_bytes": null,
+        "issues": {
+          "entry_limit": 0,
+          "depth_limit": 0,
+          "group_limit": 1,
+          "time_limit": 0,
+          "error": 0,
+          "race": 0,
+          "foreign_owner": 0,
+          "symlink": 0,
+          "mount": 0,
+          "special": 0,
+          "invalid_name": 0,
+          "hardlink": 0,
+          "shared_inode": 0
+        },
+        "types": {
+          "directory": 168,
+          "regular": 756,
+          "symlink": 0,
+          "other": 0
+        },
+        "entries_considered": 924,
+        "groups": [
+          {
+            "name": "ceia_baseline_agent",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666788510,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777076249000000000,
+              "ctime_ns": 1782896181000000000
+            },
+            "entries_seen": 609,
+            "unique_inodes_seen": 609,
+            "observed_allocated_bytes": 821788672,
+            "observed_logical_bytes": 820616339,
+            "complete_allocated_bytes": 821788672,
+            "complete_logical_bytes": 820616339,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 146,
+              "regular": 463,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "ceia_optional-5059358.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666809263,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 48628241,
+              "blocks": 94992,
+              "mtime_ns": 1777055102000000000,
+              "ctime_ns": 1782896182000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 48635904,
+            "observed_logical_bytes": 48628241,
+            "complete_allocated_bytes": 48635904,
+            "complete_logical_bytes": 48628241,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "inst_teams-inst-ppo-tm-5058615.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666782034,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 40998271,
+              "blocks": 80088,
+              "mtime_ns": 1777046844000000000,
+              "ctime_ns": 1782896167000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 41005056,
+            "observed_logical_bytes": 40998271,
+            "complete_allocated_bytes": 41005056,
+            "complete_logical_bytes": 40998271,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r6-florin-r6-5059609.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666787816,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 40661934,
+              "blocks": 79432,
+              "mtime_ns": 1777055503000000000,
+              "ctime_ns": 1782896170000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 40669184,
+            "observed_logical_bytes": 40661934,
+            "complete_allocated_bytes": 40669184,
+            "complete_logical_bytes": 40661934,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r7-florin-r7-5059610.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666782063,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 37185905,
+              "blocks": 72640,
+              "mtime_ns": 1777053960000000000,
+              "ctime_ns": 1782896167000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 37191680,
+            "observed_logical_bytes": 37185905,
+            "complete_allocated_bytes": 37191680,
+            "complete_logical_bytes": 37185905,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r1-florin-r1-5058608.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666779822,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 29555612,
+              "blocks": 57736,
+              "mtime_ns": 1777039584000000000,
+              "ctime_ns": 1782896166000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 29560832,
+            "observed_logical_bytes": 29555612,
+            "complete_allocated_bytes": 29560832,
+            "complete_logical_bytes": 29555612,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r5-florin-r5-5058612.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666811180,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 29414382,
+              "blocks": 57464,
+              "mtime_ns": 1777039407000000000,
+              "ctime_ns": 1782896183000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 29421568,
+            "observed_logical_bytes": 29414382,
+            "complete_allocated_bytes": 29421568,
+            "complete_logical_bytes": 29414382,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r10-florin-r10-5059613.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666811528,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 29163228,
+              "blocks": 56960,
+              "mtime_ns": 1777049322000000000,
+              "ctime_ns": 1782896183000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 29163520,
+            "observed_logical_bytes": 29163228,
+            "complete_allocated_bytes": 29163520,
+            "complete_logical_bytes": 29163228,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r4-florin-r4-5058611.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666781876,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 22096731,
+              "blocks": 43160,
+              "mtime_ns": 1777034830000000000,
+              "ctime_ns": 1782896167000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 22097920,
+            "observed_logical_bytes": 22096731,
+            "complete_allocated_bytes": 22097920,
+            "complete_logical_bytes": 22096731,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r2-florin-r2-5058609.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666788439,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 15999882,
+              "blocks": 31256,
+              "mtime_ns": 1777028874000000000,
+              "ctime_ns": 1782896171000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 16003072,
+            "observed_logical_bytes": 15999882,
+            "complete_allocated_bytes": 16003072,
+            "complete_logical_bytes": 15999882,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "soccertwos-5051215.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666781527,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 14177095,
+              "blocks": 27696,
+              "mtime_ns": 1776980349000000000,
+              "ctime_ns": 1782896167000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 14180352,
+            "observed_logical_bytes": 14177095,
+            "complete_allocated_bytes": 14180352,
+            "complete_logical_bytes": 14177095,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "soccertwos-5051220.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666781912,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 14127704,
+              "blocks": 27600,
+              "mtime_ns": 1776981595000000000,
+              "ctime_ns": 1782896167000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 14131200,
+            "observed_logical_bytes": 14127704,
+            "complete_allocated_bytes": 14131200,
+            "complete_logical_bytes": 14127704,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "soccertwos-5051245.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666779438,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 14054851,
+              "blocks": 27456,
+              "mtime_ns": 1776982605000000000,
+              "ctime_ns": 1782896165000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 14057472,
+            "observed_logical_bytes": 14054851,
+            "complete_allocated_bytes": 14057472,
+            "complete_logical_bytes": 14054851,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "soccertwos-5052495.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666779322,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 12600678,
+              "blocks": 24616,
+              "mtime_ns": 1776984683000000000,
+              "ctime_ns": 1782896165000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 12603392,
+            "observed_logical_bytes": 12600678,
+            "complete_allocated_bytes": 12603392,
+            "complete_logical_bytes": 12600678,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_r3-florin-r3-5058610.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666787933,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 12198806,
+              "blocks": 23832,
+              "mtime_ns": 1777025304000000000,
+              "ctime_ns": 1782896170000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 12201984,
+            "observed_logical_bytes": 12198806,
+            "complete_allocated_bytes": 12201984,
+            "complete_logical_bytes": 12198806,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": ".mypy_cache",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666782158,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1776927157000000000,
+              "ctime_ns": 1782896169000000000
+            },
+            "entries_seen": 155,
+            "unique_inodes_seen": 155,
+            "observed_allocated_bytes": 9043968,
+            "observed_logical_bytes": 8727259,
+            "complete_allocated_bytes": 9043968,
+            "complete_logical_bytes": 8727259,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 12,
+              "regular": 143,
+              "symlink": 0,
+              "other": 0
+            }
+          }
+        ],
+        "groups_omitted": 48,
+        "largest_regular_files": [
+          {
+            "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_ef631_00000_0_2026-04-24_06-47-06/events.out.tfevents.1777027626.atl1-1-02-003-19-2.pace.gatech.edu",
+            "type": "regular",
+            "logical_bytes": 86090006,
+            "allocated_bytes": 86097920
+          },
+          {
+            "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_f475e_00000_0_2021-09-19_15-54-02/events.out.tfevents.1632077642.jarbas",
+            "type": "regular",
+            "logical_bytes": 84992586,
+            "allocated_bytes": 85000192
+          },
+          {
+            "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_ef631_00000_0_2026-04-24_06-47-06/result.json",
+            "type": "regular",
+            "logical_bytes": 53818733,
+            "allocated_bytes": 53825536
+          },
+          {
+            "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_f475e_00000_0_2021-09-19_15-54-02/result.json",
+            "type": "regular",
+            "logical_bytes": 49820231,
+            "allocated_bytes": 49827840
+          },
+          {
+            "path": "ceia_optional-5059358.out",
+            "type": "regular",
+            "logical_bytes": 48628241,
+            "allocated_bytes": 48635904
+          },
+          {
+            "path": "inst_teams-inst-ppo-tm-5058615.out",
+            "type": "regular",
+            "logical_bytes": 40998271,
+            "allocated_bytes": 41005056
+          },
+          {
+            "path": "florin_r6-florin-r6-5059609.out",
+            "type": "regular",
+            "logical_bytes": 40661934,
+            "allocated_bytes": 40669184
+          },
+          {
+            "path": "florin_r7-florin-r7-5059610.out",
+            "type": "regular",
+            "logical_bytes": 37185905,
+            "allocated_bytes": 37191680
+          }
+        ],
+        "examples": {
+          "checkpoint": [
+            {
+              "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_12e59_00000_0_2026-04-24_05-29-21/tmpwzbbgzf_restore_from_object/.is_checkpoint",
+              "type": "regular",
+              "logical_bytes": 0,
+              "allocated_bytes": 0
+            },
+            {
+              "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_12e59_00000_0_2026-04-24_05-29-21/tmpwzbbgzf_restore_from_object/checkpoint-2449",
+              "type": "regular",
+              "logical_bytes": 3715596,
+              "allocated_bytes": 3719168
+            }
+          ],
+          "metrics": [
+            {
+              "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_12e59_00000_0_2026-04-24_05-29-21/events.out.tfevents.1777022961.atl1-1-03-007-20-2.pace.gatech.edu",
+              "type": "regular",
+              "logical_bytes": 40,
+              "allocated_bytes": 4096
+            },
+            {
+              "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_12e59_00000_0_2026-04-24_05-29-21/progress.csv",
+              "type": "regular",
+              "logical_bytes": 0,
+              "allocated_bytes": 0
+            }
+          ],
+          "log": [
+            {
+              "path": "ceia_optional-5057765.out",
+              "type": "regular",
+              "logical_bytes": 742,
+              "allocated_bytes": 4096
+            },
+            {
+              "path": "ceia_optional-5057888.out",
+              "type": "regular",
+              "logical_bytes": 742,
+              "allocated_bytes": 4096
+            }
+          ],
+          "trial_metadata": [
+            {
+              "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_12e59_00000_0_2026-04-24_05-29-21/params.json",
+              "type": "regular",
+              "logical_bytes": 13878,
+              "allocated_bytes": 16384
+            },
+            {
+              "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_12e59_00000_0_2026-04-24_05-29-21/params.pkl",
+              "type": "regular",
+              "logical_bytes": 8751,
+              "allocated_bytes": 12288
+            }
+          ]
+        },
+        "git_entry_type": "unknown",
+        "git_cleanliness": "unknown",
+        "verified_backup": "unknown",
+        "snapshot_atomic": false,
+        "group_totals_additive": false
+      },
+      {
+        "root": "/storage/ice1/6/2/fbrunner3/soccer-twos-florin",
+        "started_utc": "2026-11-09T07:00:34.284101+00:00",
+        "finished_utc": "2026-11-09T07:00:36.533966+00:00",
+        "status": "complete",
+        "root_before": {
+          "device": 286833644,
+          "inode": 198158443666765480,
+          "uid": 3030262,
+          "gid": 2626,
+          "mode": 16877,
+          "nlink": 11,
+          "size": 4096,
+          "blocks": 8,
+          "mtime_ns": 1777942864000000000,
+          "ctime_ns": 1782896165000000000
+        },
+        "root_after": {
+          "device": 286833644,
+          "inode": 198158443666765480,
+          "uid": 3030262,
+          "gid": 2626,
+          "mode": 16877,
+          "nlink": 11,
+          "size": 4096,
+          "blocks": 8,
+          "mtime_ns": 1777942864000000000,
+          "ctime_ns": 1782896165000000000
+        },
+        "entries_seen": 553,
+        "unique_inodes_seen": 553,
+        "observed_allocated_bytes": 556204032,
+        "observed_logical_bytes": 555268330,
+        "complete_allocated_bytes": 556204032,
+        "complete_logical_bytes": 555268330,
+        "issues": {
+          "entry_limit": 0,
+          "depth_limit": 0,
+          "group_limit": 0,
+          "time_limit": 0,
+          "error": 0,
+          "race": 0,
+          "foreign_owner": 0,
+          "symlink": 0,
+          "mount": 0,
+          "special": 0,
+          "invalid_name": 0,
+          "hardlink": 0,
+          "shared_inode": 0
+        },
+        "types": {
+          "directory": 113,
+          "regular": 440,
+          "symlink": 0,
+          "other": 0
+        },
+        "entries_considered": 552,
+        "groups": [
+          {
+            "name": "ray_results",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666776852,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16832,
+              "nlink": 4,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777942889000000000,
+              "ctime_ns": 1782896165000000000
+            },
+            "entries_seen": 83,
+            "unique_inodes_seen": 83,
+            "observed_allocated_bytes": 346517504,
+            "observed_logical_bytes": 346416278,
+            "complete_allocated_bytes": 346517504,
+            "complete_logical_bytes": 346416278,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 22,
+              "regular": 61,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "ceia_baseline_agent",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666776355,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 4,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777942908000000000,
+              "ctime_ns": 1782896164000000000
+            },
+            "entries_seen": 21,
+            "unique_inodes_seen": 21,
+            "observed_allocated_bytes": 155213824,
+            "observed_logical_bytes": 155165360,
+            "complete_allocated_bytes": 155213824,
+            "complete_logical_bytes": 155165360,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 6,
+              "regular": 15,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin-soccertwos-5255692.out",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666772354,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33152,
+              "nlink": 1,
+              "size": 27377757,
+              "blocks": 53488,
+              "mtime_ns": 1777957282000000000,
+              "ctime_ns": 1782896161000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 27385856,
+            "observed_logical_bytes": 27377757,
+            "complete_allocated_bytes": 27385856,
+            "complete_logical_bytes": 27377757,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "FLORIN_AGENT",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666772575,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 4,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777942871000000000,
+              "ctime_ns": 1782896164000000000
+            },
+            "entries_seen": 137,
+            "unique_inodes_seen": 137,
+            "observed_allocated_bytes": 16801792,
+            "observed_logical_bytes": 16655275,
+            "complete_allocated_bytes": 16801792,
+            "complete_logical_bytes": 16655275,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 24,
+              "regular": 113,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": ".mypy_cache",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666768174,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 3,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777941929000000000,
+              "ctime_ns": 1782896161000000000
+            },
+            "entries_seen": 172,
+            "unique_inodes_seen": 172,
+            "observed_allocated_bytes": 9469952,
+            "observed_logical_bytes": 9118043,
+            "complete_allocated_bytes": 9469952,
+            "complete_logical_bytes": 9118043,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 13,
+              "regular": 159,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": ".git",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666765866,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 9,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777941928000000000,
+              "ctime_ns": 1782896158000000000
+            },
+            "entries_seen": 102,
+            "unique_inodes_seen": 102,
+            "observed_allocated_bytes": 622592,
+            "observed_logical_bytes": 425459,
+            "complete_allocated_bytes": 622592,
+            "complete_logical_bytes": 425459,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 43,
+              "regular": 59,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "example_player_agent",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666778986,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 2,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777941970000000000,
+              "ctime_ns": 1782896165000000000
+            },
+            "entries_seen": 5,
+            "unique_inodes_seen": 5,
+            "observed_allocated_bytes": 20480,
+            "observed_logical_bytes": 5508,
+            "complete_allocated_bytes": 20480,
+            "complete_logical_bytes": 5508,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 1,
+              "regular": 4,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "example_team_agent",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666772366,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 2,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777941915000000000,
+              "ctime_ns": 1782896161000000000
+            },
+            "entries_seen": 5,
+            "unique_inodes_seen": 5,
+            "observed_allocated_bytes": 20480,
+            "observed_logical_bytes": 7296,
+            "complete_allocated_bytes": 20480,
+            "complete_logical_bytes": 7296,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 1,
+              "regular": 4,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "__pycache__",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666765510,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 2,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777941969000000000,
+              "ctime_ns": 1782896157000000000
+            },
+            "entries_seen": 2,
+            "unique_inodes_seen": 2,
+            "observed_allocated_bytes": 16384,
+            "observed_logical_bytes": 15125,
+            "complete_allocated_bytes": 16384,
+            "complete_logical_bytes": 15125,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 1,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "example_colab.ipynb",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666765715,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 15847,
+              "blocks": 32,
+              "mtime_ns": 1777941912000000000,
+              "ctime_ns": 1782896157000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 16384,
+            "observed_logical_bytes": 15847,
+            "complete_allocated_bytes": 16384,
+            "complete_logical_bytes": 15847,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_curriculum.yaml",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666779139,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 9449,
+              "blocks": 24,
+              "mtime_ns": 1777941911000000000,
+              "ctime_ns": 1782896165000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 12288,
+            "observed_logical_bytes": 9449,
+            "complete_allocated_bytes": 12288,
+            "complete_logical_bytes": 9449,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "florin_train_selfplay.py",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666772556,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 9300,
+              "blocks": 24,
+              "mtime_ns": 1777941910000000000,
+              "ctime_ns": 1782896162000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 12288,
+            "observed_logical_bytes": 9300,
+            "complete_allocated_bytes": 12288,
+            "complete_logical_bytes": 9300,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "scripts",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666778906,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 16877,
+              "nlink": 2,
+              "size": 4096,
+              "blocks": 8,
+              "mtime_ns": 1777941929000000000,
+              "ctime_ns": 1782896165000000000
+            },
+            "entries_seen": 3,
+            "unique_inodes_seen": 3,
+            "observed_allocated_bytes": 12288,
+            "observed_logical_bytes": 5277,
+            "complete_allocated_bytes": 12288,
+            "complete_logical_bytes": 5277,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 1,
+              "regular": 2,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": ".DS_Store",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666765682,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 6148,
+              "blocks": 16,
+              "mtime_ns": 1777941911000000000,
+              "ctime_ns": 1782896157000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 8192,
+            "observed_logical_bytes": 6148,
+            "complete_allocated_bytes": 8192,
+            "complete_logical_bytes": 6148,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": ".gitignore",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666778895,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 1850,
+              "blocks": 8,
+              "mtime_ns": 1777941913000000000,
+              "ctime_ns": 1782896165000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 4096,
+            "observed_logical_bytes": 1850,
+            "complete_allocated_bytes": 4096,
+            "complete_logical_bytes": 1850,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          },
+          {
+            "name": "README.md",
+            "identity": {
+              "device": 286833644,
+              "inode": 198158443666765791,
+              "uid": 3030262,
+              "gid": 2626,
+              "mode": 33188,
+              "nlink": 1,
+              "size": 2949,
+              "blocks": 8,
+              "mtime_ns": 1777941912000000000,
+              "ctime_ns": 1782896157000000000
+            },
+            "entries_seen": 1,
+            "unique_inodes_seen": 1,
+            "observed_allocated_bytes": 4096,
+            "observed_logical_bytes": 2949,
+            "complete_allocated_bytes": 4096,
+            "complete_logical_bytes": 2949,
+            "issues": {
+              "entry_limit": 0,
+              "depth_limit": 0,
+              "group_limit": 0,
+              "time_limit": 0,
+              "error": 0,
+              "race": 0,
+              "foreign_owner": 0,
+              "symlink": 0,
+              "mount": 0,
+              "special": 0,
+              "invalid_name": 0,
+              "hardlink": 0,
+              "shared_inode": 0
+            },
+            "types": {
+              "directory": 0,
+              "regular": 1,
+              "symlink": 0,
+              "other": 0
+            }
+          }
+        ],
+        "groups_omitted": 15,
+        "largest_regular_files": [
+          {
+            "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_f475e_00000_0_2021-09-19_15-54-02/events.out.tfevents.1632077642.jarbas",
+            "type": "regular",
+            "logical_bytes": 84992586,
+            "allocated_bytes": 85000192
+          },
+          {
+            "path": "ceia_baseline_agent/ray_results/PPO_selfplay_twos/PPO_Soccer_f475e_00000_0_2021-09-19_15-54-02/result.json",
+            "type": "regular",
+            "logical_bytes": 49820231,
+            "allocated_bytes": 49827840
+          },
+          {
+            "path": "florin-soccertwos-5255692.out",
+            "type": "regular",
+            "logical_bytes": 27377757,
+            "allocated_bytes": 27385856
+          },
+          {
+            "path": "ray_results/FLORIN_SELFPLAY_FULL/PPO_Soccer_f2bcf_00000_0_2026-05-04_21-01-29/result.json",
+            "type": "regular",
+            "logical_bytes": 27309683,
+            "allocated_bytes": 27312128
+          },
+          {
+            "path": "ray_results/FLORIN_SELFPLAY_FULL/PPO_Soccer_f2bcf_00000_0_2026-05-04_21-01-29/events.out.tfevents.1777942889.atl1-1-02-003-20-1.pace.gatech.edu",
+            "type": "regular",
+            "logical_bytes": 18198421,
+            "allocated_bytes": 18198528
+          },
+          {
+            "path": "ray_results/FLORIN_SELFPLAY_FULL/PPO_Soccer_f2bcf_00000_0_2026-05-04_21-01-29/checkpoint_000225/checkpoint-225",
+            "type": "regular",
+            "logical_bytes": 16022383,
+            "allocated_bytes": 16023552
+          },
+          {
+            "path": "ray_results/FLORIN_SELFPLAY_FULL/PPO_Soccer_f2bcf_00000_0_2026-05-04_21-01-29/checkpoint_000250/checkpoint-250",
+            "type": "regular",
+            "logical_bytes": 16022383,
+            "allocated_bytes": 16023552
+          },
+          {
+            "path": "ray_results/FLORIN_SELFPLAY_FULL/PPO_Soccer_f2bcf_00000_0_2026-05-04_21-01-29/checkpoint_000275/checkpoint-275",
+            "type": "regular",
+            "logical_bytes": 16022383,
+            "allocated_bytes": 16023552
+          }
+        ],
+        "examples": {
+          "checkpoint": [
+            {
+              "path": "FLORIN_AGENT/ray_results/submission_run/checkpoint_000225/.is_checkpoint",
+              "type": "regular",
+              "logical_bytes": 0,
+              "allocated_bytes": 0
+            },
+            {
+              "path": "FLORIN_AGENT/ray_results/submission_run/checkpoint_000225/checkpoint-225",
+              "type": "regular",
+              "logical_bytes": 16022359,
+              "allocated_bytes": 16023552
+            }
+          ],
+          "metrics": [
+            {
+              "path": "FLORIN_AGENT/ray_results/opponent_trainer_scratch/rllib_opp_12nx1wwa/events.out.tfevents.1777942948.atl1-1-02-003-20-1.pace.gatech.edu",
+              "type": "regular",
+              "logical_bytes": 0,
+              "allocated_bytes": 0
+            },
+            {
+              "path": "FLORIN_AGENT/ray_results/opponent_trainer_scratch/rllib_opp_12nx1wwa/progress.csv",
+              "type": "regular",
+              "logical_bytes": 0,
+              "allocated_bytes": 0
+            }
+          ],
+          "log": [
+            {
+              "path": "florin-soccertwos-5255692.out",
+              "type": "regular",
+              "logical_bytes": 27377757,
+              "allocated_bytes": 27385856
+            }
+          ],
+          "trial_metadata": [
+            {
+              "path": "FLORIN_AGENT/ray_results/opponent_trainer_scratch/rllib_opp_12nx1wwa/params.json",
+              "type": "regular",
+              "logical_bytes": 13701,
+              "allocated_bytes": 16384
+            },
+            {
+              "path": "FLORIN_AGENT/ray_results/opponent_trainer_scratch/rllib_opp_12nx1wwa/params.pkl",
+              "type": "regular",
+              "logical_bytes": 5263,
+              "allocated_bytes": 8192
+            }
+          ]
+        },
+        "git_entry_type": "directory",
+        "git_cleanliness": "unknown",
+        "verified_backup": "unknown",
+        "snapshot_atomic": false,
+        "group_totals_additive": false
+      }
+    ],
+    "own_jobs": {
+      "queue": {
+        "command": {
+          "argv": [
+            "/opt/slurm/current/bin/squeue",
+            "--noheader",
+            "--user=3030262",
+            "--states=all",
+            "--format=%i|%U|%T"
+          ],
+          "timeout_seconds": 10,
+          "status": "ok",
+          "exit": 0,
+          "stdout": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "retained_bytes": 0,
+          "started_utc": "2026-11-09T07:00:36.534275+00:00",
+          "finished_utc": "2026-11-09T07:00:36.585685+00:00"
+        },
+        "rows": [],
+        "possible_active_consumers": false,
+        "scope_complete": false
+      },
+      "links": [],
+      "path_basis": "lexical_only_no_resolution",
+      "scope_complete": false,
+      "sole_consumers_verified": false
+    },
+    "launch_authorized": false,
+    "provisioning_authorized": false,
+    "runtime_verified": false,
+    "allocation_bound_verified": false,
+    "containment_verified": false
+  },
+  "payload_components_sha256": {
+    "pace_storage.py": "fd41933292a4fd37dd4818691977ae24dac052deed7e09eb8d14f692cab2d811",
+    "pace_directory_review.py": "c0081f3f4047462998132564db6ec9ce0934e557e32a64a9cd1f6cf78925e1a0"
+  },
+  "validator_sha256": "e79ffbfd3e331237032a0bbf45ee5b7addd56360d4d575ff8ed9ff2758aa112a",
+  "helper_sha256": {
+    "pace_preflight.py": "d20c0585f95c3a25a733d37bbc6020e796b3b909b9ad7587ecc2fbd87a802a6f",
+    "__init__.py": "6a7ca03136846c29b51dd1c7edb78a969ec787aba150725005b7b5b5135d007f",
+    "pace_metadata.py": "1bd86c2ada1d316fc48a30534c3c55bad5c3b6e71554ef03786cd1e51ab48f88",
+    "pace_admission.py": "49350dc64becb099c8ca61d96b1c302266961befcbf6c9910718b4bb305bdb17",
+    "pace_admission_validation.py": "b9687cc060600535e95c1a25bb9ea3d714432d9daa55bd9332aabf593320c408",
+    "pace_followup.py": "e3a7bebbbfae5da7816ed3bb0a4b45445cf4b21edaf97a690adbb774b05de02e",
+    "pace_followup_validation.py": "2cdaa3ba85b680bbc2a4a101103eb4eeb3bf381d98690389bc88b6fa0dcd9891",
+    "pace_storage.py": "fd41933292a4fd37dd4818691977ae24dac052deed7e09eb8d14f692cab2d811",
+    "pace_storage_validation.py": "299a8976cdd24dd40bceb360658f19c10db3e4259198f5e6e7aa7684df5cdf71",
+    "pace_directory_review.py": "c0081f3f4047462998132564db6ec9ce0934e557e32a64a9cd1f6cf78925e1a0",
+    "pace_directory_review_validation.py": "e79ffbfd3e331237032a0bbf45ee5b7addd56360d4d575ff8ed9ff2758aa112a"
+  }
+}

@@ -1,8 +1,8 @@
 # Course compute preflight
 
-## Current decision — November 9, 2026, after storage inventory
+## Current decision — November 9, 2026, after directory review
 
-**No-go for provisioning or a model pilot.** The latest
+**No-go for provisioning or a model pilot.** The earlier v4
 [storage report and provenance](../../records/compute/2026-11-09-storage-inventory/observation.json)
 retain native user quota of `314568652*` kbytes against `314572800` soft and hard
 limits, with grace `6d19h4m24s`. The arithmetic gap is 4,148 reported kbytes;
@@ -12,10 +12,15 @@ non-atomic, and it identifies no disposable or guaranteed reclaimable bytes.
 
 The [provisioning plan](../../records/compute/pace-provisioning-plan.json) keeps
 the 20 GB course ceiling, conservative 20 GB headroom requirement and existing
-phase budgets. Florin selected **Review contents and recommend** for the four
-named non-TID directories in the progress chat. A bounded metadata-only follow-up
-is prepared below and has not been executed. The next gate is a concrete owner-selected storage route with verified
-capacity, filesystem charging and job containment. No broad inventory repeat,
+phase budgets. The [completed four-directory review](../../records/compute/2026-11-09-directory-review/observation.json)
+supports retaining all four whole roots: the observed names include trial outputs,
+checkpoints, metrics and logs, while backups, Git cleanliness and sole consumers
+remain unverified. Three walks completed; `soccer-twos-deprecated` reached the
+64-group bound. The own-UID queue was empty at 07:00:36 UTC, which does not prove
+the directories idle. This review did not refresh quota. The progress chat owns
+the pending capacity-route choice; no route has been selected. The next gate is a
+concrete owner-selected storage route with verified capacity, filesystem charging
+and job containment. No broad inventory repeat,
 installation, alternate root, CPU/GPU job or model operation is authorized.
 November 19 readiness and November 26 recovery remain the targets; T030 is incomplete.
 
@@ -580,7 +585,7 @@ Their arithmetic sum is **15,382,122,496 bytes**. The report explicitly retains
 `snapshot_atomic=false` and `group_totals_additive=false`; this is not guaranteed
 reclaimable space. Names and ownership do not prove obsolescence, active use or
 disposal authority. Florin subsequently selected **Review contents and recommend**
-for these four directories. The prepared follow-up below does not authorize deletion,
+for these four directories. The completed follow-up below does not authorize deletion,
 select an installation route or establish the resulting quota headroom.
 
 All five report flags remain false. A concrete owner-selected storage route,
@@ -642,11 +647,11 @@ cleanup and JSON emission; existing 240-second transport, 128 KiB report and
 256 KiB stream bounds remain. All imported repository helper hashes are bound in
 the report. All five authorization/verification flags remain false.
 
-### Prepared four-directory review — not executed
+### Archived four-directory review — November 9, 2026
 
 The [`directory-review-v5` payload](../../scripts/slurm/pace_directory_review.py)
 and [strict validator](../../scripts/slurm/pace_directory_review_validation.py)
-prepare Florin's requested contents review using metadata only. The authority is
+completed Florin's requested contents review using metadata only. The authority is
 the progress chat's November 9 answer **Review contents and recommend**, referring
 to exactly these roots under `/storage/ice1/6/2/fbrunner3`:
 
@@ -655,13 +660,46 @@ to exactly these roots under `/storage/ice1/6/2/fbrunner3`:
 - `soccer-twos-deprecated`
 - `soccer-twos-florin`
 
-The existing confined transport composes the unchanged v4 helper and the small v5
-extension from two exact source files. The report binds both component hashes,
-the composed payload hash, the transport, validator and every imported repository
-helper. Legacy modes retain their original payloads and helper sets. The intended
-exclusive report is the main checkout's
-`.agent-state/pace-directory-review-T030-e6.json`. Independent review precedes a
-single manual owner-run command; no connection or collection has occurred here.
+The [110,132-byte report, provenance and eleven helper snapshots](../../records/compute/2026-11-09-directory-review/observation.json)
+retain the owner-run observation at **06:59:44 UTC (01:59:44 America/New_York)**
+from reviewed head `b52fee0`. Florin reported successful saving and then confirmed
+the exact local report path in the progress chat. No terminal transcript is
+retained or reconstructed. Saving follows a validated frame and outer SSH exit 0
+under the reviewed helper's control flow; that inference is separate from a
+serialized outer SSH receipt, which the report does not contain. The raw
+`review_by: 2026-11-08` field remains unchanged as historical helper metadata;
+the actual observation occurred on November 9.
+
+The [raw report](../../records/compute/2026-11-09-directory-review/report.json)
+is copied without reserialization. The eleven inert helper snapshots match exact
+Git blobs and every report helper hash. The unchanged transport's composition of
+the archived v4 and v5 source bytes reproduces both component hashes and the
+composed payload hash; the transport, validator and queue-output hashes also
+recompute exactly. [Checksums](../../records/compute/2026-11-09-directory-review/SHA256SUMS)
+bind the archive. Preserve the original local report until the lead verifies
+remote exact-byte archival. Earlier reports, helpers and source bytes remain unchanged.
+
+| Root | V5 status | Observed allocated bytes | Retention basis |
+| --- | --- | ---: | --- |
+| `soccer-twos-starter-main` | Complete | 9,700,753,408 | `FLORIN_AGENT` accounts for 8,825,675,776 bytes and `logs` for 638,267,392 bytes; selected names include trial metrics, parameters and checkpoints |
+| `ray_results_deprecated` | Complete | 3,738,845,184 | Observed trial results and checkpoint filenames; the directory name does not establish disposal safety |
+| `soccer-twos-deprecated` | Partial | 1,204,105,216 | Trial artifacts and logs remain; the 64 immediate-group limit leaves complete totals null |
+| `soccer-twos-florin` | Complete | 556,204,032 | `ray_results` accounts for 346,517,504 bytes, alongside selected checkpoint and trial metadata filenames |
+
+**Retain all four whole roots.** The partial walk records `group_limit=1` and
+`time_limit=0`; it did not exhaust the shared 60-second budget. Its partial value
+does not replace the earlier v4 complete observation. The new own-UID queue query
+succeeded with no rows at **07:00:36 UTC**, so no per-job query ran.
+`scope_complete` and `sole_consumers_verified` remain false. An empty queue does
+not establish that the directories are idle or disposable.
+
+The visible `.mypy_cache` and `__pycache__` groups sum arithmetically to
+**18,694,144 allocated bytes**, which is immaterial to the 20 GB capacity
+requirement. This is not verified reclaimable space or cleanup authority. Backups
+and Git cleanliness remain unknown. The progress chat owns the consequential
+capacity-route choice; no route has been selected. This review did not refresh
+quota or earlier compatibility, course-root, association/QoS, mount and cgroup
+observations, and it supplies no new installation capacity.
 
 Each root gets observed allocated/logical bytes and type counts, up to 64 immediate
 child groups, the 16 largest observed groups with omitted counts, eight largest
@@ -699,5 +737,5 @@ The 130-second hard deadline includes command cleanup and blocked report emissio
 the existing 240-second session, 128 KiB report and 256 KiB stream bounds remain.
 All five flags remain false. T+ID assets/jobs, earlier raw reports and snapshots,
 the 20 GB ceiling, provisioning gates, November 19 readiness and November 26
-recovery are unchanged. The progress chat owns the recommendation and subsequent
-owner choices after actual evidence is available.
+recovery are unchanged. No deletion, installation, new traversal or job action is
+authorized by this archive or recommendation.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -40,6 +41,10 @@ STORAGE_ARCHIVE = "records/compute/2026-11-09-storage-inventory"
 # Exact owner-run report and all nine reviewed source snapshots independently verified for T030.
 STORAGE_REPORT_IDENTITY = "sha256:5cbb89b2dd421e2ad887338547ff615ba572c59b72004d59c219d8e27af60173"
 STORAGE_HELPER_COMMIT = "672ed645fae57c6aaccbb40ad03208d8b07a6939"  # pragma: allowlist secret
+DIRECTORY_ARCHIVE = "records/compute/2026-11-09-directory-review"
+# Exact owner report and all eleven source snapshots independently verified for T030.
+DIRECTORY_REPORT_IDENTITY = "sha256:7485c82265789ab444fcf667d7922b8b50bf7579a1d7ba36151adf7dda2c6a4b"
+DIRECTORY_HELPER_COMMIT = "b52fee0efb352e326880e151626c7d63f0647d9b"  # pragma: allowlist secret
 
 
 def historical_sandbox_digests(root: Path = ROOT) -> set[str]:
@@ -508,6 +513,191 @@ def verified_storage_archive_finding(name: str, entry: dict[str, Any], root: Pat
         return False
 
 
+def verified_directory_archive_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Bind only reviewed checksum and six filename fields in the exact v5 archive."""
+    if name not in {
+        f"{DIRECTORY_ARCHIVE}/{leaf}" for leaf in ("report.json", "observation.json")
+    } or entry.get("type") not in {"Hex High Entropy String", "Base64 High Entropy String"}:
+        return False
+
+    def read(leaf: str) -> bytes:
+        relative = Path(DIRECTORY_ARCHIVE) / leaf
+        path = root / relative
+        if (
+            any((root / part).is_symlink() for part in (relative, *relative.parents))
+            or not path.is_file()
+            or not path.resolve().is_relative_to(root.resolve())
+        ):
+            raise ValueError("Directory review input is not an in-checkout regular file")
+        with path.open("rb") as source:
+            raw = source.read(1_000_001)
+        if len(raw) > 1_000_000:
+            raise ValueError("Directory review input exceeds bound")
+        return raw
+
+    try:
+        raw_report = read("report.json")
+        report_digest = hashlib.sha256(raw_report).hexdigest()
+        if "sha256:" + report_digest != DIRECTORY_REPORT_IDENTITY:
+            return False
+        report = json.loads(raw_report, object_pairs_hook=unique_json_object)
+        helpers = {
+            "__init__.py",
+            "pace_metadata.py",
+            "pace_admission.py",
+            "pace_admission_validation.py",
+            "pace_followup.py",
+            "pace_followup_validation.py",
+            "pace_preflight.py",
+            "pace_storage.py",
+            "pace_storage_validation.py",
+            "pace_directory_review.py",
+            "pace_directory_review_validation.py",
+        }
+        if set(report["helper_sha256"]) != helpers:
+            return False
+        snapshots = {leaf: read(leaf + ".txt") for leaf in helpers}
+        digests = {leaf: hashlib.sha256(raw).hexdigest() for leaf, raw in snapshots.items()}
+        if digests != report["helper_sha256"]:
+            return False
+        components = {leaf: digests[leaf] for leaf in ("pace_storage.py", "pace_directory_review.py")}
+        # Reproduce the reviewed transport's fixed wrapper as data; never import or
+        # execute snapshots, the composed payload, or anything in the report.
+        payload = (
+            "import base64,hashlib,sys,types\n"
+            "b=base64.b64decode("
+            + repr(base64.b64encode(snapshots["pace_storage.py"]).decode("ascii"))
+            + ")\n"
+            "e=base64.b64decode("
+            + repr(base64.b64encode(snapshots["pace_directory_review.py"]).decode("ascii"))
+            + ")\n"
+            "assert hashlib.sha256(b).hexdigest()==" + repr(components["pace_storage.py"]) + "\n"
+            "assert hashlib.sha256(e).hexdigest()==" + repr(components["pace_directory_review.py"]) + "\n"
+            "m=types.ModuleType('_team18_storage_base')\n"
+            "exec(compile(b,'pace_storage.py','exec'),m.__dict__)\n"
+            "sys.modules[m.__name__]=m\n"
+            "exec(compile(e,'pace_directory_review.py','exec'),{'__name__':'__main__'})\n"
+        )
+        payload_digest = hashlib.sha256(payload.encode()).hexdigest()
+        if (
+            report["payload_sha256"] != payload_digest
+            or report["payload_components_sha256"] != components
+            or report["transport_sha256"] != digests["pace_preflight.py"]
+            or report["validator_sha256"] != digests["pace_directory_review_validation.py"]
+        ):
+            return False
+        command = report["metadata"]["own_jobs"]["queue"]["command"]
+        stdout = command["stdout"].encode()
+        stdout_digest = hashlib.sha256(stdout).hexdigest()
+        if (
+            type(command["retained_bytes"]) is not int
+            or command["retained_bytes"] != len(stdout)
+            or command["stdout_sha256"] != stdout_digest
+        ):
+            return False
+        text = read(Path(name).name).decode("utf-8")
+        record = json.loads(text, object_pairs_hook=unique_json_object)
+        canonical = json.dumps(record, indent=2, allow_nan=False)
+        if text != canonical + "\n":
+            return False
+        bindings: list[tuple[tuple[str | int, ...], str, str]] = []
+
+        def bind(path: tuple[str | int, ...], expected: str, kind: str = "Hex High Entropy String") -> None:
+            node = record
+            for part in path[:-1]:
+                node = node[part]
+            if node[path[-1]] != expected or (
+                kind == "Hex High Entropy String"
+                and re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", expected) is None
+            ):
+                raise ValueError("Directory review field differs from its verified value")
+            bindings.append((path, expected, kind))
+
+        if name.endswith("/report.json"):
+            bind(("payload_sha256",), payload_digest)
+            bind(("transport_sha256",), digests["pace_preflight.py"])
+            bind(("validator_sha256",), digests["pace_directory_review_validation.py"])
+            for leaf, digest in components.items():
+                bind(("payload_components_sha256", leaf), digest)
+            for leaf, digest in digests.items():
+                bind(("helper_sha256", leaf), digest)
+            bind(("metadata", "own_jobs", "queue", "command", "stdout_sha256"), stdout_digest)
+            # These six reviewed checkpoint filename fields produced actual Base64
+            # findings. The exact report pin supplies their values, not arbitrary text
+            # or a general exemption for paths, filenames or metadata.
+            filename_fields: tuple[tuple[str | int, ...], ...] = (
+                (1, "examples", "checkpoint", 1, "path"),
+                (2, "examples", "checkpoint", 1, "path"),
+                (3, "largest_regular_files", 5, "path"),
+                (3, "largest_regular_files", 6, "path"),
+                (3, "largest_regular_files", 7, "path"),
+                (3, "examples", "checkpoint", 1, "path"),
+            )
+            for suffix in filename_fields:
+                path = ("metadata", "directories", *suffix)
+                value = report
+                for part in path:
+                    value = value[part]
+                bind(path, value, "Base64 High Entropy String")
+        else:
+            provenance = record["provenance"]
+            if (
+                provenance["report_file"] != "report.json"
+                or type(provenance["report_bytes"]) is not int
+                or provenance["report_bytes"] != len(raw_report)
+                or set(provenance["helper_snapshots"]) != helpers
+            ):
+                return False
+            bind(("provenance", "report_sha256"), report_digest)
+            bind(("provenance", "helper_commit"), DIRECTORY_HELPER_COMMIT)
+            for leaf, raw in snapshots.items():
+                source = provenance["helper_snapshots"][leaf]
+                if (
+                    source["git_path"] != f"scripts/slurm/{leaf}"
+                    or source["snapshot"] != leaf + ".txt"
+                    or type(source["bytes"]) is not int
+                    or source["bytes"] != len(raw)
+                ):
+                    return False
+                bind(("provenance", "helper_snapshots", leaf, "sha256"), digests[leaf])
+        values = [value for _, value, _ in bindings]
+        if any(text.count(value) != values.count(value) for value in set(values)):
+            return False
+        kinds = {value: kind for _, value, kind in bindings}
+        if any(kinds[value] != kind for _, value, kind in bindings):
+            return False
+        lines = canonical.splitlines()
+        for path, _, _ in bindings:
+            node = record
+            for part in path[:-1]:
+                node = node[part]
+            node[path[-1]] = None
+        marked = json.dumps(record, indent=2, allow_nan=False).splitlines()
+        permitted = {
+            i for i, (before, after) in enumerate(zip(lines, marked, strict=True), 1) if before != after
+        }
+        line_number = entry.get("line_number")
+        if type(line_number) is not int or line_number not in permitted:
+            return False
+        field = json.loads("{" + lines[line_number - 1].strip().rstrip(",") + "}")
+        value = next(iter(field.values()))
+        return (
+            entry.get("type") == kinds[value]
+            and entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
+        )
+    except (
+        OSError,
+        UnicodeError,
+        ValueError,
+        TypeError,
+        KeyError,
+        IndexError,
+        AttributeError,
+        RecursionError,
+    ):
+        return False
+
+
 def verified_source_input_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
     """Recognize an unchanged public Mbpp/226 input at its actual serialized field.
 
@@ -902,6 +1092,7 @@ def main() -> None:
             and not verified_admission_archive_finding(name, entry, ROOT)
             and not verified_followup_archive_finding(name, entry, ROOT)
             and not verified_storage_archive_finding(name, entry, ROOT)
+            and not verified_directory_archive_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)
             and not verified_curation_output_finding(name, entry, ROOT)
         ]

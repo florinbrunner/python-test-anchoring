@@ -13,6 +13,7 @@ from unittest.mock import patch
 from scripts.quality import (
     ADMISSION_ARCHIVE,
     CURATION_TYPE_FIXTURES,
+    DIRECTORY_ARCHIVE,
     FOLLOWUP_ARCHIVE,
     HISTORICAL_SANDBOX_SOURCES,
     MBPP226_SOURCE,
@@ -25,6 +26,7 @@ from scripts.quality import (
     sandbox_fixture_digests,
     target_lock_pins,
     verified_admission_archive_finding,
+    verified_directory_archive_finding,
     verified_followup_archive_finding,
     verified_source_input_finding,
     verified_storage_archive_finding,
@@ -34,6 +36,192 @@ from scripts.repository_policy import check_branch, owner_for
 
 
 class QualityInventoryTests(unittest.TestCase):
+    def test_directory_archive_findings_bind_exact_artifacts_fields_and_types(self):
+        repository = Path(__file__).resolve().parents[1]
+        original = {
+            str(path.relative_to(repository)): path.read_bytes()
+            for path in (repository / DIRECTORY_ARCHIVE).iterdir()
+            if path.name != "SHA256SUMS"
+        }
+
+        def candidates(text: str, filenames: bool = False) -> list[dict[str, Any]]:
+            entries = []
+            for line_number, line in enumerate(text.splitlines(), 1):
+                match = re.fullmatch(r'\s*"[^"\n]+": "([0-9a-f]{40}|[0-9a-f]{64})",?', line)
+                if match:
+                    value, kind = match[1], "Hex High Entropy String"
+                elif filenames and line_number in (1671, 2504, 3323, 3329, 3335, 3350):
+                    value = json.loads("{" + line.strip().rstrip(",") + "}")["path"]
+                    kind = "Base64 High Entropy String"
+                else:
+                    continue
+                entries.append(
+                    {
+                        "type": kind,
+                        "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+                        "line_number": line_number,
+                    }
+                )
+            return entries
+
+        for leaf in ("report.json", "observation.json"):
+            name = f"{DIRECTORY_ARCHIVE}/{leaf}"
+            entries = candidates(original[name].decode(), leaf == "report.json")
+            self.assertEqual(len(entries), 23 if leaf == "report.json" else 13)
+            for entry in entries:
+                with self.subTest(leaf=leaf, line=entry["line_number"]):
+                    self.assertTrue(verified_directory_archive_finding(name, entry, repository))
+                    for changed in (
+                        {**entry, "type": "Other Secret Type"},
+                        {
+                            **entry,
+                            "type": "Base64 High Entropy String"
+                            if entry["type"] == "Hex High Entropy String"
+                            else "Hex High Entropy String",
+                        },
+                        {**entry, "hashed_secret": hashlib.sha1(b"unknown candidate").hexdigest()},
+                        {**entry, "line_number": entry["line_number"] + 1},
+                        {**entry, "line_number": 1},
+                        {**entry, "line_number": True},
+                    ):
+                        self.assertFalse(verified_directory_archive_finding(name, changed, repository))
+                    self.assertFalse(
+                        verified_directory_archive_finding("elsewhere/" + leaf, entry, repository)
+                    )
+
+        # Even benign paths in the pinned report have no general metadata exemption.
+        report_name = f"{DIRECTORY_ARCHIVE}/report.json"
+        lines = original[report_name].decode().splitlines()
+        for line_number, line in enumerate(lines, 1):
+            if '"path":' in line and line_number not in (1671, 2504, 3323, 3329, 3335, 3350):
+                value = json.loads("{" + line.strip().rstrip(",") + "}")["path"]
+                entry = {
+                    "type": "Base64 High Entropy String",
+                    "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+                    "line_number": line_number,
+                }
+                self.assertFalse(verified_directory_archive_finding(report_name, entry, repository))
+                break
+
+        cases = [
+            "report-tampered",
+            "metadata-path-changed",
+            "metadata-path-moved",
+            "metadata-path-repeated",
+            "report-symlink",
+            "observation-symlink",
+            "parent-symlink",
+            "oversized-observation",
+            "wrong-report-size",
+            "bool-report-size",
+            "wrong-report-name",
+            "wrong-report-hash",
+            "wrong-commit",
+            "wrong-snapshot-size",
+            "bool-snapshot-size",
+            "wrong-git-path",
+            "wrong-snapshot-path",
+            "missing-helper",
+            "extra-helper",
+            "wrong-helper-hash",
+            "misplaced-field",
+            "extra-occurrence",
+            "duplicate-key",
+            "nonfinite-json",
+            "compact-json",
+            "unrelated-entropy",
+        ]
+        helpers = json.loads(original[report_name])["helper_sha256"]
+        cases += [f"snapshot-tampered:{helper}" for helper in helpers]
+        cases += [f"snapshot-symlink:{helper}" for helper in helpers]
+        for case in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                for name, raw in original.items():
+                    path = root / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(raw)
+                name = f"{DIRECTORY_ARCHIVE}/observation.json"
+                path = root / name
+                record = json.loads(path.read_bytes())
+                provenance = record["provenance"]
+                if case == "report-tampered":
+                    with (root / report_name).open("ab") as stream:
+                        stream.write(b" ")
+                elif case.startswith("metadata-path-"):
+                    report = json.loads(original[report_name])
+                    selected = report["metadata"]["directories"][1]["examples"]["checkpoint"][1]
+                    if case == "metadata-path-changed":
+                        selected["path"] += "unverified"
+                    elif case == "metadata-path-moved":
+                        selected["unrelated"] = selected.pop("path")
+                    else:
+                        report["unrelated"] = selected["path"]
+                    (root / report_name).write_text(json.dumps(report, indent=2) + "\n")
+                elif case in {"report-symlink", "observation-symlink", "parent-symlink"} or case.startswith(
+                    "snapshot-symlink:"
+                ):
+                    target = (
+                        root / DIRECTORY_ARCHIVE
+                        if case == "parent-symlink"
+                        else root
+                        / DIRECTORY_ARCHIVE
+                        / (
+                            "report.json"
+                            if case == "report-symlink"
+                            else "observation.json"
+                            if case == "observation-symlink"
+                            else case.split(":", 1)[1] + ".txt"
+                        )
+                    )
+                    alternate = root / "retained-copy"
+                    target.rename(alternate)
+                    target.symlink_to(alternate, target_is_directory=case == "parent-symlink")
+                elif case.startswith("snapshot-tampered:"):
+                    with (root / DIRECTORY_ARCHIVE / (case.split(":", 1)[1] + ".txt")).open("ab") as stream:
+                        stream.write(b" ")
+                elif case in {"wrong-report-size", "bool-report-size"}:
+                    provenance["report_bytes"] = True if case == "bool-report-size" else 1
+                elif case == "wrong-report-name":
+                    provenance["report_file"] = "other.json"
+                elif case == "wrong-report-hash":
+                    provenance["report_sha256"] = hashlib.sha256(b"other report").hexdigest()
+                elif case == "wrong-commit":
+                    provenance["helper_commit"] = hashlib.sha1(b"other commit").hexdigest()
+                elif case in {"wrong-snapshot-size", "bool-snapshot-size"}:
+                    provenance["helper_snapshots"]["__init__.py"]["bytes"] = (
+                        True if case == "bool-snapshot-size" else 1
+                    )
+                elif case == "wrong-git-path":
+                    provenance["helper_snapshots"]["__init__.py"]["git_path"] = "elsewhere.py"
+                elif case == "wrong-snapshot-path":
+                    provenance["helper_snapshots"]["__init__.py"]["snapshot"] = "elsewhere.txt"
+                elif case == "missing-helper":
+                    del provenance["helper_snapshots"]["__init__.py"]
+                elif case == "extra-helper":
+                    provenance["helper_snapshots"]["extra.py"] = {}
+                elif case == "wrong-helper-hash":
+                    provenance["helper_snapshots"]["__init__.py"]["sha256"] = hashlib.sha256(
+                        b"other"
+                    ).hexdigest()
+                elif case == "misplaced-field":
+                    record["report_sha256"] = provenance.pop("report_sha256")
+                elif case == "extra-occurrence":
+                    record["unrelated"] = provenance["report_sha256"]
+                elif case == "nonfinite-json":
+                    record["unrelated"] = float("nan")
+                elif case == "unrelated-entropy":
+                    record["unrelated"] = hashlib.sha256(b"unverified candidate").hexdigest()
+                text = json.dumps(record, indent=None if case == "compact-json" else 2) + "\n"
+                if case == "duplicate-key":
+                    text = text.replace('  "version": 1,', '  "version": 0,\n  "version": 1,', 1)
+                if case == "oversized-observation":
+                    text += " " * 1_000_001
+                path.write_text(text)
+                entries = candidates(text) if case != "compact-json" else candidates(original[name].decode())
+                entry = entries[-1] if case == "unrelated-entropy" else entries[0]
+                self.assertFalse(verified_directory_archive_finding(name, entry, root))
+
     def test_storage_archive_checksums_are_bound_to_exact_fields_and_bytes(self):
         repository = Path(__file__).resolve().parents[1]
         original = {
