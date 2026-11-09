@@ -1,0 +1,61 @@
+from implementation import odd_values_string
+
+def test_base_000():
+    argument_0 = 'abcdef'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'ace'
+
+def test_base_001():
+    argument_0 = 'python'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'pto'
+
+def test_base_002():
+    argument_0 = 'data'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'dt'
+
+def test_base_003():
+    argument_0 = 'lambs'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'lms'
+
+def test_plus_000():
+    argument_0 = ''
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == ''
+
+def test_plus_001():
+    argument_0 = 'abcdefghijklmnopqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegikmoqsuwy'
+
+def test_plus_002():
+    argument_0 = 'bbbbbbbb'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'bbbb'
+
+def test_plus_003():
+    argument_0 = 'abcdijklmnopqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acikmoqsuwy'
+
+def test_plus_004():
+    argument_0 = 'ZD'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'Z'
+
+def test_plus_005():
+    argument_0 = 'ZZD'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'ZD'

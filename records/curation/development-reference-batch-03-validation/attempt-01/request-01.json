@@ -1,0 +1,57 @@
+{
+  "case": "request",
+  "execution_enabled": true,
+  "boundary_verified": true,
+  "cleanup_confirmed": true,
+  "image_id": "sha256:4a776e801952e692ac7091f1d2fdf734e8ee5f8d35423216d58356ea2b8f4cc2",
+  "container_name": "course-t002-9a48dce964024b7d97d4c1c0a79722f6",
+  "run_id": "9a48dce964024b7d97d4c1c0a79722f6",
+  "container_id": "0a1b8977a53d3833f0301b6e04240357ffab42943bb941e2d3e3b473787d6355",
+  "configuration_verified": true,
+  "elapsed_seconds": 0.204,
+  "outer_state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-11-08T20:26:54.089904423Z",
+    "FinishedAt": "2026-11-08T20:26:54.252409548Z"
+  },
+  "capture": {
+    "returncode": 0,
+    "timed_out": false,
+    "overflow": false,
+    "input_requested": 10814,
+    "input_written": 10814,
+    "input_complete": true,
+    "input_error": null,
+    "client_reaped": true
+  },
+  "raw_output": "{\"grammar_version\": \"restricted-curation-types-batch03-v1\", \"implementation_sha256\": \"694501b134f23c6d7ed8fae21a1805529a3d20cb45438ce5f7f7baed96efcfda\", \"kind\": \"restricted_input_v1_candidate\", \"public_functions\": [\"Split\"], \"pytest_version\": \"9.2.0\", \"registry_sha256\": \"7d430207534c2cff7a6f18660dd78c91568913f99c653540a89f38fd85281f0d\", \"suite_sha256\": \"a24275fd3af0942dae7038e7e4da54bcf67897ffb3b12cfb3e563bebfcc80819\"}\n{\"collection\": [{\"name\": \"test_plus_007\", \"nodeid\": \"test_suite.py::test_plus_007\"}, {\"name\": \"test_plus_008\", \"nodeid\": \"test_suite.py::test_plus_008\"}, {\"name\": \"test_plus_009\", \"nodeid\": \"test_suite.py::test_plus_009\"}, {\"name\": \"test_plus_010\", \"nodeid\": \"test_suite.py::test_plus_010\"}, {\"name\": \"test_plus_011\", \"nodeid\": \"test_suite.py::test_plus_011\"}, {\"name\": \"test_plus_012\", \"nodeid\": \"test_suite.py::test_plus_012\"}, {\"name\": \"test_plus_013\", \"nodeid\": \"test_suite.py::test_plus_013\"}, {\"name\": \"test_plus_014\", \"nodeid\": \"test_suite.py::test_plus_014\"}, {\"name\": \"test_plus_015\", \"nodeid\": \"test_suite.py::test_plus_015\"}, {\"name\": \"test_plus_016\", \"nodeid\": \"test_suite.py::test_plus_016\"}], \"collection_completed\": true, \"collection_failures\": [], \"disposition\": \"completed\", \"grammar_version\": \"restricted-curation-types-batch03-v1\", \"implementation_sha256\": \"694501b134f23c6d7ed8fae21a1805529a3d20cb45438ce5f7f7baed96efcfda\", \"kind\": \"restricted_pytest_curation_types_batch03_v1\", \"predicted\": [{\"cases\": 1, \"name\": \"test_plus_007\"}, {\"cases\": 1, \"name\": \"test_plus_008\"}, {\"cases\": 1, \"name\": \"test_plus_009\"}, {\"cases\": 1, \"name\": \"test_plus_010\"}, {\"cases\": 1, \"name\": \"test_plus_011\"}, {\"cases\": 1, \"name\": \"test_plus_012\"}, {\"cases\": 1, \"name\": \"test_plus_013\"}, {\"cases\": 1, \"name\": \"test_plus_014\"}, {\"cases\": 1, \"name\": \"test_plus_015\"}, {\"cases\": 1, \"name\": \"test_plus_016\"}], \"public_functions\": [\"Split\"], \"pytest_exit_code\": 0, \"pytest_version\": \"9.2.0\", \"reason\": null, \"registry_sha256\": \"7d430207534c2cff7a6f18660dd78c91568913f99c653540a89f38fd85281f0d\", \"reports\": [{\"nodeid\": \"test_suite.py::test_plus_007\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_plus_007\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_plus_007\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}, {\"nodeid\": \"test_suite.py::test_plus_008\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_plus_008\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_plus_008\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}, {\"nodeid\": \"test_suite.py::test_plus_009\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_plus_009\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_plus_009\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}, {\"nodeid\": \"test_suite.py::test_plus_010\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_plus_010\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_plus_010\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}, {\"nodeid\": \"test_suite.py::test_plus_011\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_plus_011\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_plus_011\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}, {\"nodeid\": \"test_suite.py::test_plus_012\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_plus_012\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_plus_012\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}, {\"nodeid\": \"test_suite.py::test_plus_013\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_plus_013\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_plus_013\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}, {\"nodeid\": \"test_suite.py::test_plus_014\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_plus_014\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_plus_014\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}, {\"nodeid\": \"test_suite.py::test_plus_015\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_plus_015\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_plus_015\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}, {\"nodeid\": \"test_suite.py::test_plus_016\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_plus_016\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_plus_016\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}], \"suite_completed\": true, \"suite_sha256\": \"a24275fd3af0942dae7038e7e4da54bcf67897ffb3b12cfb3e563bebfcc80819\", \"transcript\": \"..........                                                               [100%]\\n10 passed in 0.00s\\n\", \"transcript_complete\": true, \"transcript_sha256\": \"7d563884d88a979ac48011567f15a0714dd217876cf469a1baf78294dc45b266\"}\n",
+  "raw_output_encoding": "latin-1",
+  "output_sha256": "46ce2722f33ff6f75a5eeb207f5c8ad55b3015c945287d68d42d9c3edf03d664",
+  "active_at_stop": false,
+  "removal_response_uncertain": false,
+  "outcome": {
+    "status": "passed",
+    "collected": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "trusted_outer_completion": true,
+    "suite_sha256": "a24275fd3af0942dae7038e7e4da54bcf67897ffb3b12cfb3e563bebfcc80819",
+    "implementation_sha256": "694501b134f23c6d7ed8fae21a1805529a3d20cb45438ce5f7f7baed96efcfda",
+    "runtime_provenance": {
+      "backend": "authorized restricted request",
+      "image_id": "sha256:4a776e801952e692ac7091f1d2fdf734e8ee5f8d35423216d58356ea2b8f4cc2",
+      "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+      "container_id": "0a1b8977a53d3833f0301b6e04240357ffab42943bb941e2d3e3b473787d6355"
+    },
+    "reason": null
+  }
+}

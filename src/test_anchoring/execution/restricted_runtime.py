@@ -18,9 +18,8 @@ from typing import Any
 
 from .curation_diagnostics import WitnessObserver, diagnostic_request
 from .curation_types import (
-    CURATION_GRAMMAR_VERSION,
-    CURATION_TYPE_REPORT_KIND,
     admit_request_suite,
+    curation_report_kind,
     request_grammar,
 )
 from .framing import read_frame
@@ -156,7 +155,7 @@ def main() -> int:
     sys.stdout.buffer.write(receipt)
     sys.stdout.buffer.flush()
     grammar_version = request_grammar(request)
-    kind = CURATION_TYPE_REPORT_KIND if grammar_version == CURATION_GRAMMAR_VERSION else REPORT_KIND
+    kind = curation_report_kind(grammar_version, REPORT_KIND)
     report: dict[str, Any] = {
         "kind": CURATION_REPORT_KIND if observer is not None else kind,
         "grammar_version": grammar_version,

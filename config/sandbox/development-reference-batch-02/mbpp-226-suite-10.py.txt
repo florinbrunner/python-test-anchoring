@@ -1,0 +1,43 @@
+from implementation import odd_values_string
+
+def test_plus_096():
+    argument_0 = 'babcdefghijklmnopqdrstuvwxyzbbbbbbb'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'bbdfhjlnpdsuwybbbb'
+
+def test_plus_097():
+    argument_0 = 'ZabcdefghbbxybbbbbbbijpkltabcdijklmnopqrbabcdefghijklmnopqrstuvwxyzbbbbbbbstuvwxyzmnopqrstuvwxyzDZD'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'ZbdfhbybbbiplacikmoqbbdfhjlnprtvxzbbbsuwymoqsuwyDD'
+
+def test_plus_098():
+    argument_0 = 'babcdefbabcdefghijklmnopqrsabcdlefghijklmnopqrstuvwxyzlghijklmnopqrstuvwuxyzbbbbbbbb'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'bbdfacegikmoqsbdegikmoqsuwylhjlnprtvuybbbb'
+
+def test_plus_099():
+    argument_0 = 'abcdefghiZDjklmnopqrstuvabcdabcdefghbbbbbbbbbijpklabbcdijklmnopqrbabcdefghijklmnopqrstuvwxyzbbbbbbbstuvwxyzmnopqruvwxyzefghbbbbbbbbbijklabcdmijklmnopqrstuvwxyzmnopqrstuvwxyizwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegiDkmoqsuacacegbbbbbjkabdjlnpracegikmoqsuwybbbbtvxznprvxzfhbbbbikacmjlnprtvxznprtvxiwy'
+
+def test_plus_100():
+    argument_0 = 'aZDbcdefghijkqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'aDcegikrtvxz'
+
+def test_plus_101():
+    argument_0 = 'abcdefghbbbbbbebbbijklabcdijklmnopqrstuvwxzabicdijklmnopqrstuvwxyzyzmnopqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acegbbbebikacikmoqsuwzbcikmoqsuwyymoqsuwy'
+
+def test_plus_102():
+    argument_0 = 'abcadijklmnopqrstuvwxyz'
+    actual = odd_values_string(argument_0)
+    assert type(actual) is str
+    assert actual == 'acdjlnprtvxz'

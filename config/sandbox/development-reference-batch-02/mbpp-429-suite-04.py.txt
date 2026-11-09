@@ -1,0 +1,303 @@
+from implementation import and_tuples
+
+def test_plus_037():
+    argument_0 = (0, -1, 2, -3, -1)
+    original_0 = argument_0[:]
+    argument_1 = (0, -1, 2, -3, -1)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (0, -1, 2, -3, -1)
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    element_4 = actual[4]
+    assert type(element_4) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+    assert argument_1[4] is original_1[4]
+
+def test_plus_038():
+    argument_0 = (0, 0, -1, 0)
+    original_0 = argument_0[:]
+    argument_1 = (0, 0, 0, 0)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (0, 0, 0, 0)
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+
+def test_plus_039():
+    argument_0 = (-10000, 10000, -100000, -1000000)
+    original_0 = argument_0[:]
+    argument_1 = (1000, 10000, 100000, 1000000)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (224, 10000, 32, 64)
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+
+def test_plus_040():
+    argument_0 = (500000, 1250000, 1250001, 2500000, 1250000)
+    original_0 = argument_0[:]
+    argument_1 = (500000, 1250000, 1250001, 2500000, 1250000)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (500000, 1250000, 1250001, 2500000, 1250000)
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    element_4 = actual[4]
+    assert type(element_4) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+    assert argument_1[4] is original_1[4]
+
+def test_plus_041():
+    argument_0 = (-5, -6, -7, -8)
+    original_0 = argument_0[:]
+    argument_1 = (-5, -6, -7, -8)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (-5, -6, -7, -8)
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+
+def test_plus_042():
+    argument_0 = (0, -1, 2, -2, 40)
+    original_0 = argument_0[:]
+    argument_1 = (0, -1, 2, -2, 40)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (0, -1, 2, -2, 40)
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    element_4 = actual[4]
+    assert type(element_4) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert argument_0[4] is original_0[4]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+    assert argument_1[4] is original_1[4]
+
+def test_plus_043():
+    argument_0 = (-5, -6, -7, -8)
+    original_0 = argument_0[:]
+    argument_1 = (-1, -2, -3, -20)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (-5, -6, -7, -24)
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+
+def test_plus_044():
+    argument_0 = (-10000, 9999, 12, 3000000)
+    original_0 = argument_0[:]
+    argument_1 = (-10000, 9999, 12, -1000000)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (-10000, 9999, 12, 2131136)
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+
+def test_plus_045():
+    argument_0 = (0, 1, 2, 3)
+    original_0 = argument_0[:]
+    argument_1 = (0, 1, 2, 3)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (0, 1, 2, 3)
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]
+
+def test_plus_046():
+    argument_0 = (0, 0, 2, 3)
+    original_0 = argument_0[:]
+    argument_1 = (0, 1, 2, 3)
+    original_1 = argument_1[:]
+    actual = and_tuples(argument_0, argument_1)
+    assert type(actual) is tuple
+    assert actual == (0, 0, 2, 3)
+    element_0 = actual[0]
+    assert type(element_0) is int
+    element_1 = actual[1]
+    assert type(element_1) is int
+    element_2 = actual[2]
+    assert type(element_2) is int
+    element_3 = actual[3]
+    assert type(element_3) is int
+    assert len(argument_0) == len(original_0)
+    assert argument_0 == original_0
+    assert argument_0[0] is original_0[0]
+    assert argument_0[1] is original_0[1]
+    assert argument_0[2] is original_0[2]
+    assert argument_0[3] is original_0[3]
+    assert len(argument_1) == len(original_1)
+    assert argument_1 == original_1
+    assert argument_1[0] is original_1[0]
+    assert argument_1[1] is original_1[1]
+    assert argument_1[2] is original_1[2]
+    assert argument_1[3] is original_1[3]

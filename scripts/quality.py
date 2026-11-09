@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import base64
+import copy
 import hashlib
 import json
 import os
@@ -849,9 +851,25 @@ def verified_review_finding(name: str, entry: dict[str, Any], root: Path = ROOT)
     )
 
 
-CURATION_OUTPUT_RECEIPTS = frozenset(
-    f"records/curation/development-reference-validation/attempt-01/{stem}.json"
-    for stem in ("probe", *(f"request-{index:02}" for index in range(49)))
+BATCH02_REQUEST_RECEIPTS = {
+    f"records/curation/development-reference-batch-02-validation/attempt-01/request-{index}.json": index
+    for index in range(13, 49)
+}
+BATCH03_REQUEST_RECEIPTS = {
+    f"records/curation/development-reference-batch-03-validation/attempt-01/request-{index:02}.json": index
+    for index in range(24)
+}
+CURATION_OUTPUT_RECEIPTS = (
+    frozenset(
+        f"records/curation/development-reference-validation/attempt-01/{stem}.json"
+        for stem in ("probe", *(f"request-{index:02}" for index in range(49)))
+    )
+    | frozenset(BATCH02_REQUEST_RECEIPTS)
+    | frozenset(BATCH03_REQUEST_RECEIPTS)
+    | {
+        "records/curation/development-reference-batch-02-validation/attempt-01/probe.json",
+        "records/curation/development-reference-batch-03-validation/attempt-01/probe.json",
+    }
 )
 
 
@@ -891,6 +909,474 @@ def verified_curation_output_finding(name: str, entry: dict[str, Any], root: Pat
         and 1 <= line_number <= len(lines)
         and re.fullmatch(rf'  "output_sha256": "{digest}",?', lines[line_number - 1]) is not None
     )
+
+
+BATCH02_HISTORY = "records/curation/development-reference-batch-02/historical-sources.json"
+BATCH02_HISTORY_IDENTITY = "sha256:499bdf5b445788893a47a1f55d48fc403632f1c90cc7848743e213ec64bf4040"
+BATCH02_HISTORICAL_FILES = {
+    "records/curation/development-reference-batch-02-validation/reusable-image-before.json": "sha256:962198899827007d8788e9064b986c5dc59ebe442f31c5a2c17e09840571a07d",
+    "records/curation/development-reference-validation/build-01.json": "sha256:8179f233dfc50da98a37bd0396b01bc0bb52e957c2152f9d7220be45f9e21058",
+    "records/curation/development-reference-validation/execution-plan.json": "sha256:546fd91a6d410ff0f8924f8d30de2027bdd8241ac3cab4371846068375f4ba69",
+    "records/curation/development-reference-validation/image.json": "sha256:e2abc0b0de4aea3cc15b0a18989aa7c901f179ccbe394c2a3763d08f8cc3c7fc",
+    "records/curation/development-reference-validation/attempt-01/runtime.json": "sha256:1bc3d9b0cf7bebbb0bacce5b503a040191c5271ca8577f4dd10e245a687b2ccf",
+    "records/curation/development-reference-validation/attempt-01/plan.json": "sha256:e420edb245722f08195533893252f111db6098a8d0bfafd6b84131b37a59d0d7",
+    "records/curation/development-reference-validation/attempt-01/image.json": "sha256:e2abc0b0de4aea3cc15b0a18989aa7c901f179ccbe394c2a3763d08f8cc3c7fc",
+}
+
+
+def batch02_bytes(root: Path, name: str) -> bytes:
+    path = root / name
+    if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
+        raise ValueError("batch02 requires an in-checkout regular file")
+    with path.open("rb") as stream:
+        raw = stream.read(1_000_001)
+    if len(raw) > 1_000_000:
+        raise ValueError("batch02 artifact byte bound")
+    return raw
+
+
+def batch02_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
+    """Verify finite artifacts against the independently reviewed immutable master."""
+    from scripts.curation import prepare_reference_batch02 as preparation
+
+    expected: dict[str, bytes] = {}
+    # Synthetic policy repositories need not contain this independent evidence subtree.
+    if not (root / preparation.RECORDS).exists():
+        return expected
+    for name, identity in preparation.SOURCE_DIGESTS.items():
+        relative = f"{preparation.RECORDS}/sources/{name}"
+        raw = batch02_bytes(root, relative)
+        if preparation.common.digest(raw) != identity:
+            raise ValueError("batch02 pinned source differs")
+        expected[relative] = raw
+    # The fixed master digest anchors the retained artifact digests independently
+    # of registry evolution; altered masters and source/suite bytes fail closed.
+    from scripts.curation import reference_batch02_baseline as baseline
+
+    _, artifacts = baseline.verified_master()
+    expected.update(artifacts)
+    expected["config/sandbox/implementation-registry.json"] = baseline.subset_registry()
+    return expected
+
+
+def verified_batch02_finding(
+    name: str,
+    entry: dict[str, Any],
+    root: Path = ROOT,
+    expected: dict[str, bytes] | None = None,
+) -> bool:
+    """Bind each exemption to exact source/derived bytes and its actual field/line."""
+    from scripts.curation import prepare_reference_batch02 as preparation
+
+    if entry.get("type") not in {"Base64 High Entropy String", "Hex High Entropy String"}:
+        return False
+    try:
+        expected = batch02_expected_artifacts(root) if expected is None else expected
+        if not expected:
+            return False
+        raw = batch02_bytes(root, name)
+        text = raw.decode()
+        lines = text.splitlines()
+        line = entry.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        value: str | None = None
+        if name == "src/test_anchoring/execution/curation_types.py":
+            if entry["type"] != "Hex High Entropy String":
+                return False
+            tree = ast.parse(text)
+            assignments = [
+                node
+                for node in tree.body
+                if isinstance(node, ast.AnnAssign)
+                and isinstance(node.target, ast.Name)
+                and node.target.id == "BATCH02_AUTHORIZATIONS"
+            ]
+            if len(assignments) != 1 or assignments[0].value is None:
+                return False
+            authorization_node = assignments[0].value
+            pairs = []
+            for task in preparation.TASKS:
+                reference = expected[f"{preparation.FIXTURES}/mbpp-{task}-reference.py.txt"]
+                suites = [
+                    content
+                    for path, content in sorted(expected.items())
+                    if path.startswith(f"{preparation.FIXTURES}/mbpp-{task}-suite-")
+                ]
+                pairs.append(
+                    (
+                        hashlib.sha256(reference).hexdigest(),
+                        preparation.PUBLIC[task],
+                        tuple(hashlib.sha256(suite).hexdigest() for suite in suites),
+                    )
+                )
+            if ast.literal_eval(authorization_node) != tuple(pairs):
+                return False
+            values = [
+                part.value
+                for part in ast.walk(authorization_node)
+                if isinstance(part, ast.Constant)
+                and type(part.value) is str
+                and part.lineno == line
+                and re.fullmatch(r"[0-9a-f]{64}", part.value)
+            ]
+            if len(values) != 1:
+                return False
+            value = values[0]
+        elif name in BATCH02_REQUEST_RECEIPTS:
+            if entry["type"] != "Hex High Entropy String":
+                return False
+            record = json.loads(text, object_pairs_hook=unique_json_object)
+            canonical = json.dumps(record, indent=2, allow_nan=False)
+            if (
+                text not in {canonical, canonical + "\n"}
+                or type(record) is not dict
+                or type(record.get("outcome")) is not dict
+            ):
+                return False
+            outcome = record["outcome"]
+            fragment = '  "outcome": ' + json.dumps(outcome, indent=2).replace("\n", "\n  ")
+            start = canonical.find(fragment)
+            if start < 0:
+                return False
+            first_line = canonical[:start].count("\n") + 1
+            if not first_line < line < first_line + len(fragment.splitlines()) - 1:
+                return False
+            master = json.loads(expected[f"{preparation.RECORDS}/plan.json"])
+            row = master["schedule"][BATCH02_REQUEST_RECEIPTS[name]]
+            for field, path_key in (
+                ("suite_sha256", "suite_path"),
+                ("implementation_sha256", "reference_path"),
+            ):
+                material = batch02_bytes(root, row[path_key])
+                digest = hashlib.sha256(material).hexdigest()
+                if material != expected[row[path_key]] or row[field] != "sha256:" + digest:
+                    return False
+                if outcome.get(field) != digest:
+                    return False
+                if re.fullmatch(rf'    "{field}": "{digest}",?', lines[line - 1]):
+                    value = digest
+        elif name in expected:
+            if raw != expected[name]:
+                return False
+            if entry["type"] == "Hex High Entropy String":
+                if name not in {
+                    f"{preparation.RECORDS}/proposed-registry.json",
+                    "config/sandbox/implementation-registry.json",
+                }:
+                    return False
+                match = re.fullmatch(r'\s*"implementation_sha256": "([0-9a-f]{64})",?', lines[line - 1])
+                value = match[1] if match else None
+            elif name.endswith(".py.txt"):
+                # Only the exact Mbpp/226 argument and derived expected literals.
+                if not name.startswith(f"{preparation.FIXTURES}/mbpp-226-suite-"):
+                    return False
+                for node in ast.walk(ast.parse(text)):
+                    if isinstance(node, ast.Assign) and node.lineno == line:
+                        if (
+                            len(node.targets) == 1
+                            and isinstance(node.targets[0], ast.Name)
+                            and node.targets[0].id == "argument_0"
+                            and isinstance(node.value, ast.Constant)
+                            and type(node.value.value) is str
+                        ):
+                            value = node.value.value
+                    if (
+                        isinstance(node, ast.Assert)
+                        and node.lineno == line
+                        and isinstance(node.test, ast.Compare)
+                    ):
+                        if (
+                            len(node.test.comparators) == 1
+                            and isinstance(node.test.comparators[0], ast.Constant)
+                            and type(node.test.comparators[0].value) is str
+                        ):
+                            value = node.test.comparators[0].value
+            else:
+                record = json.loads(text, object_pairs_hook=unique_json_object)
+                marked = copy.deepcopy(record)
+                if name == f"{preparation.RECORDS}/sources/mbpp-226-upstream.json":
+                    for inputs in marked["plus_input"]:
+                        inputs[0] = None
+                elif name == f"{preparation.RECORDS}/plan.json":
+                    for request in marked["schedule"]:
+                        if request["task_id"] == "Mbpp/226":
+                            for case in request["cases"]:
+                                case["original_args"][0] = None
+                                case["runtime_arguments"][0]["literal"] = None
+                                case["expected"] = None
+                                case["expected_literal"] = None
+                else:
+                    return False
+                marked_lines = json.dumps(
+                    marked, indent=2, ensure_ascii=name.endswith("upstream.json"), allow_nan=False
+                ).splitlines()
+                if len(marked_lines) != len(lines) or marked_lines[line - 1] == lines[line - 1]:
+                    return False
+                fragment = lines[line - 1].strip().removesuffix(",")
+                parsed = json.loads("{" + fragment + "}" if ": " in fragment else fragment)
+                value = next(iter(parsed.values())) if type(parsed) is dict else parsed
+        else:
+            return False
+        return type(value) is str and entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, SyntaxError, RecursionError):
+        return False
+
+
+def verified_batch02_history_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Preserve historical source hashes only at exact fields in pinned old records."""
+    if name not in BATCH02_HISTORICAL_FILES or entry.get("type") != "Hex High Entropy String":
+        return False
+    try:
+        archive = batch02_bytes(root, BATCH02_HISTORY)
+        raw = batch02_bytes(root, name)
+        if (
+            "sha256:" + hashlib.sha256(archive).hexdigest() != BATCH02_HISTORY_IDENTITY
+            or "sha256:" + hashlib.sha256(raw).hexdigest() != BATCH02_HISTORICAL_FILES[name]
+        ):
+            return False
+        sources = json.loads(archive, object_pairs_hook=unique_json_object)["sources"]
+        lines = raw.decode().splitlines()
+        line = entry.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        for module, source in sources.items():
+            digest = hashlib.sha256(source.encode()).hexdigest()
+            field_matches = (
+                re.fullmatch(rf'\s*"{re.escape(module)}": "{digest}",?', lines[line - 1]) is not None
+            )
+            if name.endswith("/build-01.json") and lines[line - 1].startswith("{"):
+                retained = json.loads(lines[line - 1].removesuffix(","), object_pairs_hook=unique_json_object)
+                field_matches = (
+                    retained.get("kind") == "image_verified"
+                    and retained.get("candidate_manifest", {}).get("inputs_sha256", {}).get(module) == digest
+                )
+            if field_matches and entry.get("hashed_secret") == hashlib.sha1(digest.encode()).hexdigest():
+                return True
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, RecursionError):
+        return False
+    return False
+
+
+BATCH03_REGISTRY_BEFORE = "records/curation/development-reference-batch-03-validation/registry-before.json"
+BATCH03_REUSABLE_BEFORE = (
+    "records/curation/development-reference-batch-03-validation/reusable-image-before.json"
+)
+BATCH03_HISTORY = "records/curation/development-reference-batch-03/historical-sources.json"
+BATCH03_HISTORY_IDENTITY = "sha256:c13415be708efe8409ea368a4510c45458e27df5854f9d99783f223018a1513b"
+BATCH03_HISTORICAL_FILES = {
+    BATCH03_REUSABLE_BEFORE: "sha256:204f74ad790e4c5a62b41f162aa3bc4fb2d1870aef0237a58b3487eb856fedf6",
+    "records/curation/development-reference-batch-02-validation/attempt-01/image.json": "sha256:7ea36c8ffd06de661b1d4e63d68a3476ab158b884220711665a8d9a35bc7cef1",
+    "records/curation/development-reference-batch-02-validation/attempt-01/plan.json": "sha256:2b784733f5485f3d7ac43857cad8a736325b6b09cb81ee98fc11c78877c688cb",
+    "records/curation/development-reference-batch-02-validation/attempt-01/runtime.json": "sha256:1e4bae966c5c85a4571826e7e51f8ac8ead44da38885a08302ff6166e21919bf",
+    "records/curation/development-reference-batch-02-validation/build-plan.json": "sha256:21fc76dd01eae970b816c9bf4b9ceb213bfb7c6d75acae9f009276d940320672",
+    "records/curation/development-reference-batch-02-validation/execution-plan.json": "sha256:e23de1ec3226a0cc6c48f1a1252156f46555fb4edb16df58041b97e0124107a0",
+    "records/curation/development-reference-batch-02-validation/image.json": "sha256:7ea36c8ffd06de661b1d4e63d68a3476ab158b884220711665a8d9a35bc7cef1",
+}
+
+
+def batch03_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
+    """Recompute finite batch03 suites and proposed registry from four pinned sources."""
+    from scripts.curation import prepare_reference_batch03 as preparation
+    from scripts.curation import reference_batch02_baseline as baseline
+
+    if not (root / preparation.RECORDS).exists():
+        return {}
+    expected: dict[str, bytes] = {}
+    for name, identity in preparation.SOURCE_DIGESTS.items():
+        path = f"{preparation.RECORDS}/sources/{name}"
+        raw = batch02_bytes(root, path)
+        if preparation.common.digest(raw) != identity:
+            raise ValueError("batch03 pinned source differs")
+        expected[path] = raw
+    # The completed T036 subset is independently anchored to its immutable T035
+    # master. Never accept new registry entries merely because a manifest lists them.
+    expected[BATCH03_REGISTRY_BEFORE] = baseline.subset_registry()
+    registry = preparation.common.json_value(expected[BATCH03_REGISTRY_BEFORE])
+    for task in preparation.TASKS:
+        source = preparation.common.json_value(
+            expected[f"{preparation.RECORDS}/sources/mbpp-{task}-upstream.json"]
+        )
+        packet = preparation.common.json_value(
+            expected[f"{preparation.RECORDS}/sources/mbpp-{task}-reference-review.json"]
+        )
+        reference = source["canonical_solution"].encode()
+        expected[f"{preparation.FIXTURES}/mbpp-{task}-reference.py.txt"] = reference
+        registry["entries"].append(
+            {
+                "implementation_sha256": hashlib.sha256(reference).hexdigest(),
+                "public_functions": [preparation.PUBLIC[task]],
+            }
+        )
+        originals: list[dict[str, Any]] = []
+        for origin in ("base", "plus"):
+            for index, args in enumerate(source[f"{origin}_input"]):
+                originals.append(preparation.case_record(task, args, origin, index, len(originals)))
+        controls = [
+            preparation.case_record(task, check["args"], "control", index, None)
+            for index, check in enumerate(packet["hand_derived_checks"])
+        ]
+        batches = [originals[start : start + 10] for start in range(0, len(originals), 10)]
+        batches.extend(controls[start : start + 10] for start in range(0, len(controls), 10))
+        for index, batch in enumerate(batches):
+            expected[f"{preparation.FIXTURES}/mbpp-{task}-suite-{index:02d}.py.txt"] = preparation.suite(
+                task, batch
+            )
+    proposal = preparation.common.encoded(registry)
+    expected[f"{preparation.RECORDS}/proposed-registry.json"] = proposal
+    expected["config/sandbox/implementation-registry.json"] = proposal
+    return expected
+
+
+def verified_batch03_finding(
+    name: str, entry: dict[str, Any], root: Path = ROOT, expected: dict[str, bytes] | None = None
+) -> bool:
+    """Bind finite pair, registry and request-outcome hashes to verified source bytes."""
+    from scripts.curation import prepare_reference_batch03 as preparation
+
+    if entry.get("type") != "Hex High Entropy String" or name not in {
+        "src/test_anchoring/execution/curation_types.py",
+        "config/sandbox/implementation-registry.json",
+        BATCH03_REGISTRY_BEFORE,
+        f"{preparation.RECORDS}/proposed-registry.json",
+        *BATCH03_REQUEST_RECEIPTS,
+    }:
+        return False
+    try:
+        expected = batch03_expected_artifacts(root) if expected is None else expected
+        if not expected:
+            return False
+        raw = batch02_bytes(root, name)
+        text = raw.decode()
+        lines = text.splitlines()
+        line = entry.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        value: str | None = None
+        if name.endswith("curation_types.py"):
+            assignments = [
+                node
+                for node in ast.parse(raw).body
+                if isinstance(node, ast.AnnAssign)
+                and isinstance(node.target, ast.Name)
+                and node.target.id == "BATCH03_AUTHORIZATIONS"
+            ]
+            if len(assignments) != 1 or assignments[0].value is None:
+                return False
+            table = assignments[0].value
+            pairs = tuple(
+                (
+                    hashlib.sha256(
+                        expected[f"{preparation.FIXTURES}/mbpp-{task}-reference.py.txt"]
+                    ).hexdigest(),
+                    preparation.PUBLIC[task],
+                    tuple(
+                        hashlib.sha256(content).hexdigest()
+                        for path, content in sorted(expected.items())
+                        if path.startswith(f"{preparation.FIXTURES}/mbpp-{task}-suite-")
+                    ),
+                )
+                for task in preparation.TASKS
+            )
+            if ast.literal_eval(table) != pairs:
+                return False
+            values = [
+                node.value
+                for node in ast.walk(table)
+                if isinstance(node, ast.Constant)
+                and type(node.value) is str
+                and node.lineno == line
+                and re.fullmatch(r"[0-9a-f]{64}", node.value)
+            ]
+            if len(values) != 1:
+                return False
+            value = values[0]
+        elif name in BATCH03_REQUEST_RECEIPTS:
+            from scripts.curation import reference_batch03_baseline as baseline
+
+            master_raw = batch02_bytes(root, f"{preparation.RECORDS}/plan.json")
+            if preparation.common.digest(master_raw) != baseline.MASTER:
+                return False
+            master = json.loads(master_raw, object_pairs_hook=unique_json_object)
+            row = master["schedule"][BATCH03_REQUEST_RECEIPTS[name]]
+            record = json.loads(text, object_pairs_hook=unique_json_object)
+            canonical = json.dumps(record, indent=2, allow_nan=False)
+            if (
+                text not in {canonical, canonical + "\n"}
+                or type(record) is not dict
+                or type(record.get("outcome")) is not dict
+            ):
+                return False
+            outcome = record["outcome"]
+            fragment = '  "outcome": ' + json.dumps(outcome, indent=2).replace("\n", "\n  ")
+            start = canonical.find(fragment)
+            first_line = canonical[:start].count("\n") + 1
+            if start < 0 or not first_line < line < first_line + len(fragment.splitlines()) - 1:
+                return False
+            for field, path_key in (
+                ("suite_sha256", "suite_path"),
+                ("implementation_sha256", "reference_path"),
+            ):
+                material = batch02_bytes(root, row[path_key])
+                digest = hashlib.sha256(material).hexdigest()
+                if material != expected[row[path_key]] or row[field] != "sha256:" + digest:
+                    return False
+                if outcome.get(field) != digest:
+                    return False
+                if re.fullmatch(rf'    "{field}": "{digest}",?', lines[line - 1]):
+                    value = digest
+        else:
+            if raw != expected[name]:
+                return False
+            match = re.fullmatch(r'      "implementation_sha256": "([0-9a-f]{64})",?', lines[line - 1])
+            if match is None:
+                return False
+            value = match[1]
+        return type(value) is str and entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, SyntaxError, RecursionError):
+        return False
+
+
+def verified_batch03_history_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Bind old admission and registry hashes to exact fields in pinned old records."""
+    if name not in BATCH03_HISTORICAL_FILES or entry.get("type") != "Hex High Entropy String":
+        return False
+    try:
+        raw = batch02_bytes(root, name)
+        if "sha256:" + hashlib.sha256(raw).hexdigest() != BATCH03_HISTORICAL_FILES[name]:
+            return False
+        record = json.loads(raw, object_pairs_hook=unique_json_object)
+        lines = raw.decode().splitlines()
+        line = entry.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        match = re.fullmatch(r'    "([^\"]+)": "([0-9a-f]{64})",?', lines[line - 1])
+        if match is None:
+            return False
+        module = match[1]
+        if module == "src/test_anchoring/execution/curation_types.py":
+            archive = batch02_bytes(root, BATCH03_HISTORY)
+            if "sha256:" + hashlib.sha256(archive).hexdigest() != BATCH03_HISTORY_IDENTITY:
+                return False
+            sources = json.loads(archive, object_pairs_hook=unique_json_object)["sources"]
+            if set(sources) != {module}:
+                return False
+            material = sources[module].encode()
+        elif module == "config/sandbox/implementation-registry.json":
+            from scripts.curation import reference_batch02_baseline as baseline
+
+            material = batch02_bytes(root, BATCH03_REGISTRY_BEFORE)
+            if material != baseline.subset_registry():
+                return False
+        else:
+            return False
+        digest = hashlib.sha256(material).hexdigest()
+        return (
+            record["inputs_sha256"][module] == digest == match[2]
+            and entry.get("hashed_secret") == hashlib.sha1(digest.encode()).hexdigest()
+        )
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, RecursionError):
+        return False
 
 
 def quality_paths(root: Path = ROOT) -> list[str]:
@@ -1080,6 +1566,8 @@ def main() -> None:
             public.add(hashlib.sha256((ROOT / name).read_bytes()).hexdigest())
     public.update(json.loads((ROOT / "config/models.json").read_text())["approved_models"].values())
     public_fingerprints = {hashlib.sha1(value.encode()).hexdigest() for value in public}
+    batch02_expected = batch02_expected_artifacts(ROOT)
+    batch03_expected = batch03_expected_artifacts(ROOT)
     findings = {
         name: [
             entry
@@ -1095,6 +1583,10 @@ def main() -> None:
             and not verified_directory_archive_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)
             and not verified_curation_output_finding(name, entry, ROOT)
+            and not verified_batch02_finding(name, entry, ROOT, batch02_expected)
+            and not verified_batch02_history_finding(name, entry, ROOT)
+            and not verified_batch03_finding(name, entry, ROOT, batch03_expected)
+            and not verified_batch03_history_finding(name, entry, ROOT)
         ]
         for name, entries in findings.items()
     }

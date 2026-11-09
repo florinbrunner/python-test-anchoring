@@ -11,18 +11,35 @@ from typing import Any
 from unittest.mock import patch
 
 from scripts.curation import validate_development_references as driver
+from src.test_anchoring.execution.restricted_image import verify_inputs
+from tests.curation.historical_inputs import retained_inputs
 
 
 class DevelopmentExecutionTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(retained_inputs())
+
     def test_activation_plan_and_explicitly_disabled_gates(self):
-        plan, selected = driver.verified_plan()
+        # The old image/plan must reject today's changed source. Historical proof
+        # is checked only under a pinned inert snapshot in this test.
+        with self.assertRaisesRegex(ValueError, "execution plan differs"):
+            driver.verified_plan()
+        with self.assertRaisesRegex(ValueError, "image/source identity mismatch"):
+            verify_inputs(json.loads(driver.preparation.read("config/sandbox/reusable-image.json")))
+        archive = json.loads(
+            driver.preparation.read("records/curation/development-reference-batch-02/historical-sources.json")
+        )
+        historical = driver.source_snapshot()
+        historical.update({name: source.encode() for name, source in archive["sources"].items()})
+        with patch.object(driver, "source_snapshot", return_value=historical):
+            plan, selected = driver.verified_plan()
         self.assertEqual(len(selected), 49)
         self.assertTrue(plan["build_authorized"])
         self.assertTrue(plan["execution_authorized"])
         self.assertEqual(plan["build_target"], "development-references")
         self.assertEqual(
             plan["inputs_sha256"],
-            {name: hashlib.sha256(raw).hexdigest() for name, raw in driver.source_snapshot().items()},
+            {name: hashlib.sha256(raw).hexdigest() for name, raw in historical.items()},
         )
         self.assertIn("src/test_anchoring/execution/curation_types.py", plan["inputs_sha256"])
         disabled_execution = copy.deepcopy(plan)
@@ -40,6 +57,9 @@ class DevelopmentExecutionTests(unittest.TestCase):
             mkdir.assert_not_called()
         disabled = copy.deepcopy(plan)
         disabled["build_authorized"] = False
+        disabled["build_operator_sha256"] = driver.builder.digest(
+            driver.builder.ordinary_bytes(Path(driver.builder.__file__))
+        )
         disabled_raw = driver.common.encoded(disabled)
         read = driver.builder.ordinary_bytes
         with (
@@ -52,7 +72,7 @@ class DevelopmentExecutionTests(unittest.TestCase):
         ):
             with self.assertRaisesRegex(ValueError, "build is not authorized"):
                 driver.builder.build(
-                    plan["build_operator_sha256"],
+                    disabled["build_operator_sha256"],
                     driver.common.digest(disabled_raw),
                     target="development-references",
                 )
