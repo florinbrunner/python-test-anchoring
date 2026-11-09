@@ -23,17 +23,32 @@ Florin subsequently selected a conditional soccer cleanup route in progress-chat
 turn `01a1bf47-463a-70c0-8325-2d26dbda5514`: verify that this Mac retains the code
 needed to recreate the PACE soccer experiments; if so, the related soccer files
 may be deleted. That choice supersedes the generic capacity-route question.
-The local audit found recipes for all observed training families and baseline
-inputs, but remote-only source edits, executed configuration overrides and any
-exact dependency records remain unverified. A legacy default launcher also
-references a helper missing from its selected `utils.py`; a local implementation
-exists elsewhere, but that unrelated project has not been changed.
+The completed [private source snapshot review](https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6745347886)
+verified the exact reviewed helpers and preserved 262 eligible source files
+(1,364,354 bytes). The only collection issues were trial byte-budget skips;
+the fixed source scope finished, while all four raw root statuses remain
+`partial`. Only 72 of 803 eligible visited trial configurations were retained
+(1,048,388 bytes); 731 configurations remain unpreserved. This is a bounded,
+non-atomic observation, not complete preservation of excluded recipes or overrides.
 
-The next step is a separately reviewed, bounded source/config snapshot within the
-four established roots, followed by offline comparison and reconciliation of
-missing files. Selected exact bytes remain private on the Mac. This collection
-contains no deletion operation. Conditional permission does not establish that
-the rerun condition has been met, and the helper cannot establish it by itself.
+The progress-chat static audit found that the captured legacy `utils.py` already
+imports and uses the port helper missing from the original Mac copy. Saved local
+comparison results include guard refusals for existing writable paths;
+`unavailable` does not mean missing or different. No permissions were changed.
+
+The exclusive [private recovery copy passed independent review](https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6745473423),
+including its exact manifest, captured recipes, required baseline inputs and
+unchanged original evidence. The lead accepts that this supports Florin's
+code/input preservation condition for fresh reruns using the retained recipes.
+External dependencies have not been rebuilt, and historical trial overrides
+remain incomplete. This is preservation evidence, not operational deletion safety.
+
+The next step is a separately reviewed action limited to the four established
+PACE roots, with fresh identity/source-change and consumer checks, bounded
+partial/error behavior and before/after space evidence. The progress chat owns
+the manual authentication and command-outcome handoff. Keep the recovery copy
+while future recreation is wanted and retain both original private reports.
+No raw source/config bytes enter Git. No deletion has occurred.
 Fresh retraining would not restore original metrics or trained checkpoints;
 bit-identical historical outputs are not an additional owner condition.
 After any later cleanup, capacity, filesystem charging and job containment still
@@ -762,7 +777,7 @@ authorized by this archive or recommendation.
 
 The new owner choice is recorded in the current decision above and
 [Issue #29](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6735046333).
-The `source-snapshot-v6` mode prepares one read-only collection to compare the
+The `source-snapshot-v6` mode provides one read-only collection to compare the
 stored PACE recipes with their Mac candidates and preserve eligible PACE-only
 edits. It is separate from v5, which collected metadata without file contents.
 The old report and helper snapshots remain unchanged.
@@ -796,10 +811,14 @@ Earlier mode limits do not change. Held no-follow descriptors, owner and mount
 checks, and before/after file identities protect the selected reads. No inspected
 project code is imported or executed, and no pickle is deserialized.
 
-After exact-head review, run both commands below from the reviewed worktree
+The owner completed both commands below at reviewed helper head
+`eb4f01109c3558fee0716c67a66a4b3e402f764e`. The
+[observation receipt](https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6745347886)
+records exact artifact sizes and hashes, independent validation and the incomplete
+trial scope. Both private output files now exist; do not rerun these historical
+commands or overwrite the files. They were run from the reviewed worktree
 `/Users/florinbrunner/Documents/CSE 8803/course-project-T030-e6-62078662`.
-The main checkout does not yet contain v6. The owner runs the collector manually
-in a local terminal:
+The main checkout does not yet contain v6. Collection used a manual local terminal:
 
 ```sh
 python3 -m scripts.slurm.pace_preflight collect --mode source-snapshot-v6 \
@@ -839,5 +858,5 @@ records may contain only reviewed safe manifests, hashes and findings. Neither
 successful collection nor byte equality establishes a runnable dependency
 environment, resolves the legacy launcher mismatch, proves sole consumers or
 authorizes the helper to clean up. The owner condition must be evaluated from
-the combined evidence before a separate exact-path cleanup action is prepared.
+the combined evidence before a separate exact-path cleanup action is used.
 No new quota, installation or model-run authority follows from the snapshot.
