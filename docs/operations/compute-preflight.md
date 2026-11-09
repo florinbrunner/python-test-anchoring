@@ -12,9 +12,9 @@ non-atomic, and it identifies no disposable or guaranteed reclaimable bytes.
 
 The [provisioning plan](../../records/compute/pace-provisioning-plan.json) keeps
 the 20 GB course ceiling, conservative 20 GB headroom requirement and existing
-phase budgets. The progress chat owns the pending retention-status choice for
-four named non-TID directories; no storage modification, installation or deletion
-authority follows from that question. The next gate is a concrete owner-selected storage route with verified
+phase budgets. Florin selected **Review contents and recommend** for the four
+named non-TID directories in the progress chat. A bounded metadata-only follow-up
+is prepared below and has not been executed. The next gate is a concrete owner-selected storage route with verified
 capacity, filesystem charging and job containment. No broad inventory repeat,
 installation, alternate root, CPU/GPU job or model operation is authorized.
 November 19 readiness and November 26 recovery remain the targets; T030 is incomplete.
@@ -579,9 +579,9 @@ Four non-TID directories have complete per-directory traversal observations:
 Their arithmetic sum is **15,382,122,496 bytes**. The report explicitly retains
 `snapshot_atomic=false` and `group_totals_additive=false`; this is not guaranteed
 reclaimable space. Names and ownership do not prove obsolescence, active use or
-disposal authority. The progress chat owns the pending retention-status choice
-for these four directories. That answer alone cannot authorize deletion, select
-an installation route or establish the resulting quota headroom.
+disposal authority. Florin subsequently selected **Review contents and recommend**
+for these four directories. The prepared follow-up below does not authorize deletion,
+select an installation route or establish the resulting quota headroom.
 
 All five report flags remain false. A concrete owner-selected storage route,
 verified applicable capacity, independently supported filesystem charging and
@@ -641,3 +641,63 @@ at most 100 job rows are accepted. The 155-second hard payload deadline covers
 cleanup and JSON emission; existing 240-second transport, 128 KiB report and
 256 KiB stream bounds remain. All imported repository helper hashes are bound in
 the report. All five authorization/verification flags remain false.
+
+### Prepared four-directory review — not executed
+
+The [`directory-review-v5` payload](../../scripts/slurm/pace_directory_review.py)
+and [strict validator](../../scripts/slurm/pace_directory_review_validation.py)
+prepare Florin's requested contents review using metadata only. The authority is
+the progress chat's November 9 answer **Review contents and recommend**, referring
+to exactly these roots under `/storage/ice1/6/2/fbrunner3`:
+
+- `soccer-twos-starter-main`
+- `ray_results_deprecated`
+- `soccer-twos-deprecated`
+- `soccer-twos-florin`
+
+The existing confined transport composes the unchanged v4 helper and the small v5
+extension from two exact source files. The report binds both component hashes,
+the composed payload hash, the transport, validator and every imported repository
+helper. Legacy modes retain their original payloads and helper sets. The intended
+exclusive report is the main checkout's
+`.agent-state/pace-directory-review-T030-e6.json`. Independent review precedes a
+single manual owner-run command; no connection or collection has occurred here.
+
+Each root gets observed allocated/logical bytes and type counts, up to 64 immediate
+child groups, the 16 largest observed groups with omitted counts, eight largest
+observed regular filenames, and two filename examples for each checkpoint,
+metrics, log and trial-metadata category. Relative paths are capped at 384 bytes.
+Names and categories are hints for owner review, not evidence that files are
+disposable. Local clones and selected checkpoints are not verified backups;
+`progress.csv`, `result.json`, event files and trial parameters may be unique
+evidence. Git metadata records only the root `.git` entry's presence/type.
+Cleanliness and verified backups remain unknown, and no Git command, config,
+worktree pointer, checkpoint, pickle or other file body is read.
+
+The shared traversal budget is 40,000 entries and 60 seconds across all four roots,
+with depth 16 and fewer than 64 directory descriptors. Invalid/error entries consume
+the budget. Held ancestors, descriptor identities and mount IDs are rechecked;
+symlinks and same-device bind mounts are not followed, including mounted regular
+files or a mounted root. Partial totals stay null. Totals are non-atomic and
+non-additive, including across roots; they do not estimate reclaimable storage.
+
+A fixed own-UID `squeue` read is followed by at most eight unique, strictly validated
+job-ID queries through the trusted `/opt/slurm/current/bin/scontrol` executable.
+The [version-matched command manual](https://raw.githubusercontent.com/SchedMD/slurm/slurm-26-05-4-1/doc/man/man1/scontrol.1)
+documents `show job`; the collector requests no updates or extra detail. Each
+bounded reply must recheck the requested job identity and UID 3030262. Only
+`WorkDir`, `Command`, `StdOut` and `StdErr` path fields survive parsing; raw job
+output and environment fields are never emitted. Spaces, command arguments,
+conflicting keys and unsupported formats remain unknown. Path membership is
+lexical only: outside paths are classified without traversal or symlink resolution.
+Neither an empty queue nor a path match proves that all consumers are known or
+that a directory is idle. Unresolved current jobs remain retention blockers.
+
+Command timeout budgets total 34 seconds: ten for the queue plus eight queries
+at three seconds each, with 4,096 captured bytes per command and 100 queue rows.
+The 130-second hard deadline includes command cleanup and blocked report emission;
+the existing 240-second session, 128 KiB report and 256 KiB stream bounds remain.
+All five flags remain false. T+ID assets/jobs, earlier raw reports and snapshots,
+the 20 GB ceiling, provisioning gates, November 19 readiness and November 26
+recovery are unchanged. The progress chat owns the recommendation and subsequent
+owner choices after actual evidence is available.

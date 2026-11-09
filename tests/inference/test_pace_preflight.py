@@ -29,6 +29,8 @@ from typing import Any
 from unittest.mock import patch
 
 from scripts.slurm import pace_admission as admission_remote
+from scripts.slurm import pace_directory_review as directory_remote
+from scripts.slurm import pace_directory_review_validation as directory_validation
 from scripts.slurm import pace_export as export
 from scripts.slurm import pace_followup as followup
 from scripts.slurm import pace_followup_validation as followup_validation
@@ -4093,6 +4095,337 @@ class StorageInventoryTests(unittest.TestCase):
             self.assertEqual(row["status"], expected)
             self.assertLessEqual(row["retained_bytes"], storage_remote.LIMITS["command_output_bytes"])
             self.assertEqual(hashlib.sha256(row["stdout"].encode()).hexdigest(), row["stdout_sha256"])
+
+
+class DirectoryReviewTests(unittest.TestCase):
+    def metadata(self):
+        with (
+            patch.object(storage_remote, "open_chain", side_effect=FileNotFoundError(2, "private")),
+            patch.object(storage_remote, "trusted_tool", return_value={"trusted": False}),
+            patch.object(directory_remote.platform, "system", return_value="Linux"),
+            patch.object(directory_remote.os, "getuid", return_value=storage_remote.UID),
+            patch.object(directory_remote.pwd, "getpwuid", return_value=SimpleNamespace(pw_name="fbrunner3")),
+            patch.object(storage_remote.subprocess, "Popen") as start,
+        ):
+            result = directory_remote.collect()
+            start.assert_not_called()
+        return result
+
+    @contextmanager
+    def fixture_walk(self, root):
+        original_open = os.open
+
+        def chain(path):
+            self.assertEqual(path, root)
+            parent = original_open(root.parent, os.O_RDONLY | os.O_DIRECTORY)
+            fd = original_open(root, os.O_RDONLY | os.O_DIRECTORY)
+            return [
+                (parent, "", storage_remote.identity(os.fstat(parent))),
+                (fd, root.name, storage_remote.identity(os.fstat(fd))),
+            ]
+
+        with (
+            StorageInventoryTests().fixture_walk(root),
+            patch.object(directory_remote, "ROOTS", (root,)),
+            patch.object(storage_remote, "open_chain", side_effect=chain),
+        ):
+            yield
+
+    def review(self, root, budget=None):
+        if budget is None:
+            budget = {"entries": 0, "deadline": time.monotonic() + 20}
+        return directory_remote.directory(root, budget)
+
+    def job_text(self, job_id="123", uid="3030262", path=None):
+        path = str(directory_remote.ROOTS[0] / "run.py") if path is None else path
+        return (
+            f"JobId={job_id} JobName=inert\n"
+            f"   UserId=fbrunner3({uid}) GroupId=inert(2626)\n"
+            f"   Command={path}\n   WorkDir={path}\n   StdErr={path}\n   StdOut={path}\n"
+            "   UnselectedPrivateField=never-retained\n"
+        )
+
+    def test_unknown_four_root_report_framing_and_strict_schema(self):
+        data = self.metadata()
+        directory_validation.validate_metadata(data)
+        self.assertEqual([row["root"] for row in data["directories"]], list(map(str, directory_remote.ROOTS)))
+        capture = local.MetadataCapture(directory_remote.MODE)
+        raw = (
+            "private banner\n"
+            + directory_remote.BEGIN
+            + "\n"
+            + json.dumps(data)
+            + "\n"
+            + directory_remote.END
+            + "\n"
+        ).encode()
+        for offset in range(0, len(raw), 23):
+            capture.feed(raw[offset : offset + 23])
+        self.assertEqual(capture.result(), data)
+        self.assertNotIn(b"private", capture.payload)
+        for path, value in (
+            (("schema_version",), True),
+            (("launch_authorized",), True),
+            (("limits", "path_bytes"), 4096),
+            (("directories", 0, "root"), str(storage_remote.ROOT / "tid-lab")),
+            (("directories", 0, "complete_allocated_bytes"), 0),
+            (("directories", 0, "snapshot_atomic"), True),
+            (("directories", 0, "git_cleanliness"), "clean"),
+            (("own_jobs", "scope_complete"), True),
+            (("own_jobs", "path_basis"), "resolved"),
+        ):
+            altered = copy.deepcopy(data)
+            node = altered
+            for key in path[:-1]:
+                node = node[key]
+            node[path[-1]] = value
+            with self.subTest(path=path), self.assertRaises(directory_validation.CollectionError):
+                directory_validation.validate_metadata(altered)
+        duplicate = local.MetadataCapture(directory_remote.MODE)
+        duplicate.feed(
+            (
+                directory_remote.BEGIN
+                + '\n{"schema_version":5,"schema_version":5}\n'
+                + directory_remote.END
+                + "\n"
+            ).encode()
+        )
+        with self.assertRaises(local.CollectionError):
+            duplicate.result()
+        with patch.object(storage_remote, "open_chain") as opened, self.assertRaises(ValueError):
+            self.review(storage_remote.ROOT / "tid-lab")
+        opened.assert_not_called()
+
+    def test_filename_metadata_groups_ranked_examples_and_no_contents(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            (root / ".git").write_text("gitdir: /outside/private\n")
+            for index in range(20):
+                group = root / f"trial-{index:02}"
+                group.mkdir()
+                (group / "progress.csv").write_bytes(b"private-file-body" * (index + 1))
+                (group / "params.pkl").write_bytes(b"not-a-pickle")
+                (group / "checkpoint.bin").write_bytes(b"inert")
+                (group / "worker.log").write_bytes(b"inert")
+            with self.fixture_walk(root):
+                row = self.review(root)
+                directory_validation.directory(row, str(root))
+            self.assertEqual(row["status"], "complete")
+            self.assertEqual(row["git_entry_type"], "regular")
+            self.assertEqual(row["git_cleanliness"], "unknown")
+            self.assertEqual(len(row["groups"]), 16)
+            self.assertEqual(row["groups_omitted"], 5)
+            self.assertEqual(row["entries_considered"], 101)
+            self.assertEqual(row["types"], {"directory": 21, "regular": 81, "symlink": 0, "other": 0})
+            self.assertEqual(len(row["largest_regular_files"]), 8)
+            self.assertTrue(all(len(rows) == 2 for rows in row["examples"].values()))
+            self.assertTrue(
+                all(item["path"].endswith("params.pkl") for item in row["examples"]["trial_metadata"])
+            )
+            for private in ("private-file-body", "not-a-pickle", "/outside/private"):
+                self.assertNotIn(private, json.dumps(row))
+
+    def test_caps_charge_invalid_errors_and_leave_totals_unknown(self):
+        for cap, value, issue in (
+            ("entries_total", 1, "entry_limit"),
+            ("depth", 1, "depth_limit"),
+            ("groups_per_root", 1, "group_limit"),
+            ("path_bytes", 1, "invalid_name"),
+        ):
+            with self.subTest(cap=cap), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                (root / "aa/nested").mkdir(parents=True)
+                (root / "bb").write_bytes(b"inert")
+                with self.fixture_walk(root), patch.dict(directory_remote.LIMITS, {cap: value}):
+                    row = self.review(root)
+                    directory_validation.directory(row, str(root))
+                self.assertEqual(row["status"], "partial")
+                self.assertIsNone(row["complete_allocated_bytes"])
+                self.assertGreater(row["issues"][issue], 0)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            (root / "bad\nname").write_bytes(b"inert")
+            (root / "bad\tname").write_bytes(b"inert")
+            with self.fixture_walk(root):
+                row = self.review(root)
+                expired = self.review(root, {"entries": 0, "deadline": 0})
+                exhausted = self.review(root, {"entries": 40000, "deadline": time.monotonic() + 20})
+            self.assertEqual(row["entries_considered"], 2)
+            self.assertEqual(row["issues"]["invalid_name"], 2)
+            self.assertNotIn("bad", json.dumps(row))
+            self.assertGreater(expired["issues"]["time_limit"], 0)
+            self.assertGreater(exhausted["issues"]["entry_limit"], 0)
+
+    def test_mounts_including_regular_bind_mounts_and_races_are_incomplete(self):
+        for fault in ("root_mount", "regular_mount", "race", "error"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                (root / "file").write_bytes(b"inert")
+                with self.fixture_walk(root), ExitStack() as stack:
+                    if fault.endswith("mount"):
+                        stack.enter_context(
+                            patch.object(
+                                storage_remote,
+                                "mount_id",
+                                side_effect=[11, 12] if fault == "root_mount" else [11, 11, 12],
+                            )
+                        )
+                    elif fault == "race":
+                        stack.enter_context(
+                            patch.object(storage_remote, "chain_unchanged", return_value=False)
+                        )
+                    else:
+                        stack.enter_context(
+                            patch.object(directory_remote.Review, "visit", side_effect=OSError("private"))
+                        )
+                    row = self.review(root)
+                self.assertIsNone(row["complete_allocated_bytes"])
+                self.assertGreater(row["issues"]["mount" if fault.endswith("mount") else fault], 0)
+                if fault.endswith("mount"):
+                    self.assertFalse(row["largest_regular_files"])
+
+    def test_own_job_linkage_strict_uid_ids_paths_and_selected_fields_only(self):
+        output = "123|3030262|RUNNING\n"
+
+        def run(argv, seconds):
+            return StorageInventoryTests().command_row(
+                output if argv[0] == storage_remote.SQUEUE else self.job_text(), argv=argv, seconds=seconds
+            )
+
+        with patch.object(storage_remote, "command", side_effect=run) as command:
+            row = directory_remote.job_links()
+        directory_validation.jobs(row)
+        self.assertEqual(
+            command.call_args_list[1].args, ([directory_remote.SCONTROL, "show", "job", "123"], 3)
+        )
+        self.assertEqual(row["links"][0]["fields"]["WorkDir"]["classification"], "inside")
+        self.assertNotIn("never-retained", json.dumps(row))
+        for text in (
+            self.job_text(uid="9"),
+            self.job_text(job_id="456"),
+            self.job_text() + "   WorkDir=/forged\n",
+            self.job_text().replace("JobName=inert", "JobName=inert UserId=fbrunner3(3030262)"),
+        ):
+            self.assertIsNone(directory_remote.parse_job(text, "123"))
+        for path in (
+            "/path with spaces/file",
+            "/path/../escape",
+            "/path;cmd",
+            "/path\nWorkDir=/fake",
+            "/" + "x" * 400,
+            "python /path",
+        ):
+            self.assertEqual(directory_remote.selected_path(path)["classification"], "unknown")
+        outside = directory_remote.parse_job(self.job_text(path=str(storage_remote.ROOT / "tid-lab")), "123")
+        assert outside is not None
+        self.assertEqual(outside["WorkDir"]["classification"], "outside")
+        for bad in ("123|9|RUNNING\n", "123;touch|3030262|RUNNING\n"):
+            with patch.object(
+                storage_remote, "command", return_value=StorageInventoryTests().command_row(bad)
+            ) as command:
+                row = directory_remote.job_links()
+            self.assertFalse(row["links"])
+            self.assertEqual(command.call_count, 1)
+
+    def test_query_budget_and_duplicates_and_unsupported_ids_remain_unknown(self):
+        output = "".join(f"{job}|3030262|RUNNING\n" for job in ["1_[2-8]", "1", "1", *map(str, range(2, 12))])
+
+        def run(argv, seconds):
+            return StorageInventoryTests().command_row(
+                output if argv[0] == storage_remote.SQUEUE else self.job_text(job_id=argv[-1]),
+                argv=argv,
+                seconds=seconds,
+            )
+
+        with patch.object(storage_remote, "command", side_effect=run) as command:
+            row = directory_remote.job_links()
+        directory_validation.jobs(row)
+        self.assertEqual(command.call_count, 9)
+        self.assertEqual([item["status"] for item in row["links"][:3]], ["unqueried", "ok", "unqueried"])
+        self.assertTrue(all(item["status"] == "unqueried" for item in row["links"][-3:]))
+        for status in ("timeout", "output_limit", "invalid", "unavailable"):
+            with (
+                patch.object(storage_remote, "own_jobs", return_value=row["queue"]),
+                patch.object(
+                    storage_remote, "command", return_value={"status": status, "stdout": self.job_text()}
+                ),
+            ):
+                failed = directory_remote.job_links()
+            self.assertTrue(all(item["fields"] is None for item in failed["links"]))
+
+    def test_composition_exact_sources_python37_and_exclusive_report(self):
+        source, components = local.payload_source(directory_remote.MODE)
+        ast.parse(source, feature_version=(3, 7))
+        ast.parse(Path(directory_remote.__file__).read_text(), feature_version=(3, 7))
+        self.assertLess(max(len(part.encode()) for part in local.command(source)), 120000)
+        for name, digest in components.items():
+            self.assertEqual(
+                digest, hashlib.sha256((Path(local.__file__).parent / name).read_bytes()).hexdigest()
+            )
+        # Load only the two engineering modules; replacing main avoids collection.
+        inert = source.replace("{'__name__':'__main__'}", "{'__name__':'inert_fixture'}")
+        process = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", "-c", inert], capture_output=True, timeout=10
+        )
+        self.assertEqual(process.returncode, 0, process.stderr)
+        corrupted = inert.replace(components["pace_storage.py"], "0" * 64)
+        refused = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", "-c", corrupted], capture_output=True, timeout=10
+        )
+        self.assertNotEqual(refused.returncode, 0)
+        data = self.metadata()
+        with tempfile.TemporaryDirectory() as temporary:
+            report = Path(temporary).resolve() / "review.json"
+            with (
+                patch.object(local.sys.stdin, "isatty", return_value=True),
+                patch.object(local.subprocess, "Popen") as start,
+                patch.object(local, "read_session", return_value=data),
+                patch.object(
+                    local.sys,
+                    "stdout",
+                    new=SimpleNamespace(
+                        buffer=io.BytesIO(), write=lambda value: len(value), flush=lambda: None
+                    ),
+                ),
+            ):
+                local.collect_report(report, mode=directory_remote.MODE)
+                saved = json.loads(report.read_text())
+                self.assertEqual(saved["payload_components_sha256"], components)
+                self.assertEqual(saved["payload_sha256"], hashlib.sha256(source.encode()).hexdigest())
+                self.assertEqual(saved["helper_sha256"], local.helper_hashes(directory_remote.MODE))
+                self.assertEqual(len(saved["helper_sha256"]), 11)
+                with self.assertRaises(FileExistsError):
+                    local.collect_report(report, mode=directory_remote.MODE)
+                self.assertEqual(start.call_count, 1)
+
+    @unittest.skipUnless(hasattr(signal, "SIGALRM"), "Hard alarm required")
+    def test_hard_deadline_includes_blocked_directory_report_emission(self):
+        source, _ = local.payload_source(directory_remote.MODE)
+        source = source.replace(
+            "exec(compile(e,'pace_directory_review.py','exec'),{'__name__':'__main__'})",
+            "n={'__name__':'inert_fixture'}\n"
+            "exec(compile(e,'pace_directory_review.py','exec'),n)\n"
+            "n['collect']=lambda:{'padding':'x'*120000}\n"
+            "n['LIMITS']['hard_seconds']=1\n"
+            "n['main']()",
+        )
+        read_fd, write_fd = os.pipe()
+        process = None
+        try:
+            process = subprocess.Popen(
+                [sys.executable, "-I", "-S", "-B", "-c", source], stdout=write_fd, stderr=subprocess.DEVNULL
+            )
+            os.close(write_fd)
+            write_fd = -1
+            self.assertEqual(process.wait(timeout=5), 70)
+            self.assertNotIn(directory_remote.END.encode(), os.read(read_fd, 131072))
+        finally:
+            if process is not None and process.poll() is None:
+                process.kill()
+                process.wait(timeout=2)
+            os.close(read_fd)
+            if write_fd != -1:
+                os.close(write_fd)
 
 
 if __name__ == "__main__":

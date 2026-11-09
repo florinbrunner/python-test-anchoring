@@ -2,7 +2,7 @@
   "version": 1,
   "task": "T030",
   "owner": "Florin lead; Christopher accountable for inference",
-  "status": "Partial preparation; owner-run v2/v3 and saved v4 storage evidence archived; capacity is unverified and provisioning remains pending",
+  "status": "Partial preparation; v2/v3/v4 evidence archived; narrow four-directory v5 review prepared but not executed; capacity unverified and provisioning pending",
   "recorded_date": "2026-11-07",
   "launch_authorized": false,
   "provisioning_authorized": false,
@@ -20,7 +20,7 @@
       "metadata_bytes": 131072,
       "session_output_bytes": 262144
     },
-    "remaining_action": "The reviewed v4 report is archived. The progress chat owns the pending retention-status choice; no repeat broad collection is needed. Reconcile a concrete owner-selected storage route, verified capacity, independently supported filesystem allocation bounds and actual job containment before provisioning.",
+    "remaining_action": "Florin selected Review contents and recommend for exactly four named non-TID directories. Independently review the prepared metadata-only v5 collector before one manual owner-run collection; no repeat broad inventory. Reconcile retention, verified capacity, independently supported filesystem allocation bounds and actual job containment before provisioning.",
     "latest_attempt": {
       "reported_date": "2026-11-07",
       "observed_at": "2026-11-07T18:58:53.674112+00:00",
@@ -38,7 +38,7 @@
       "mode": "admission-v2",
       "transport": "Existing pace_preflight confined route and separate SSH sessions, unchanged",
       "observations": "Fixed quota/path, parent device/statvfs and longest matching mount; inherited association limits, both job and partition QoS, target partition; selected Slurm and observed-path cgroup configuration only",
-      "limits": "12 seconds per command; 150-second cooperative payload deadline and 155-second hard alarm; existing 240-second session, 131072-byte report and 262144-byte stream limits",
+      "limits": "12 seconds per command; 150-second cooperative payload deadline and 155-second hard alarm; existing 240-second session, 131,072-byte report and 262,144-byte stream limits",
       "interpretation": "Unknown fields remain unknown. No filesystem allocation bound, scheduler admission, future job containment/termination, installation or authorization is inferred.",
       "evidence": "records/compute/2026-11-08-admission-report/observation.json",
       "derivation": "records/compute/2026-11-08-admission-report/derivation.json",
@@ -72,6 +72,28 @@
       "authorization": "No cleanup, provisioning, model operation, job or root-location authority; all five report flags remain false. No automatic connection or repeated v2/v3 collection.",
       "evidence": "records/compute/2026-11-09-storage-inventory/observation.json",
       "result": "Native user quota reports 314568652* kbytes used against 314572800 soft/hard, with grace 6d19h4m24s; the arithmetic gap is 4148 reported kbytes, not verified positive byte headroom. Root and tid-lab/cache totals are incomplete. Jobs 6881548 RUNNING and 6881549 PENDING have no path linkage. Home candidate absent, native home quota unknown; all five flags remain false."
+    },
+    "directory_review_v5": {
+      "status": "Prepared and locally fixture-tested; not executed on PACE",
+      "payload": "scripts/slurm/pace_directory_review.py",
+      "base_payload": "scripts/slurm/pace_storage.py",
+      "validator": "scripts/slurm/pace_directory_review_validation.py",
+      "mode": "directory-review-v5",
+      "report_path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-directory-review-T030-e6.json",
+      "authority": "Progress chat 01a1b51d-4859-7783-9bc7-5c9a02469e3c, turn 01a1bef8-cc76-7d11-931c-ee1db55e6a0c: Review contents and recommend for the four roots below. Read-only review only; no deletion, installation or new root scope.",
+      "roots": [
+        "/storage/ice1/6/2/fbrunner3/soccer-twos-starter-main",
+        "/storage/ice1/6/2/fbrunner3/ray_results_deprecated",
+        "/storage/ice1/6/2/fbrunner3/soccer-twos-deprecated",
+        "/storage/ice1/6/2/fbrunner3/soccer-twos-florin"
+      ],
+      "route": "Existing confined pace_preflight transport and separate owner-authenticated SSH session. V5 alone composes the exact unchanged storage helper into a private module and the fixed extension; component and composed-source hashes plus all imported repository helper hashes are retained.",
+      "metadata": "Per-root and immediate-child observed allocated/logical bytes and type counts; 16 largest observed immediate groups from at most 64 with omitted counts; eight largest observed regular filenames; two representative filenames per checkpoint/metrics/log/trial-metadata category; root .git presence/type only. No file bodies, default content hashes, Git commands/config/pointers, pickle deserialization or inspected-code execution.",
+      "bounds": "Shared budget of 40,000 entries and 60 seconds across four roots, depth 16, fewer than 64 directory descriptors, relative paths capped at 384 bytes; eight unique strict own-job queries at 3 seconds plus fixed 10-second squeue, 4,096 captured bytes per command and 100 queue rows; 130-second hard deadline through cleanup/emission; existing 240-second session, 131,072-byte report and 262,144-byte stream limits.",
+      "boundary": "Reuse held no-follow ancestors, identities, O_PATH entry metadata and mount IDs. Refuse cross-device and same-device bind mounts, including regular-file/root mounts; count invalid/error entries toward caps and retain null incomplete totals. No traversal of T+ID, caches, home or paths obtained from jobs.",
+      "jobs": "UID 3030262 squeue only, then trusted fixed scontrol show job for at most eight unique strictly validated IDs. Recheck exact JobId and own UserId; retain only WorkDir/Command/StdOut/StdErr path fields. Never emit raw job output or environment fields. Ambiguous/spaced/argument-bearing paths remain unknown; inside/outside is lexical only with no resolution. Unsupported or incomplete current jobs remain retention blockers.",
+      "interpretation": "Names/categories are hints, not obsolescence or disposal evidence. Snapshot is non-atomic; group and cross-root totals are not additive. Git cleanliness, verified backups and sole consumers remain unknown. Local clones/select checkpoints are not verified backups, and trial outputs may be unique evidence. Preserve all T+ID assets/jobs and historical raw bytes.",
+      "authorization": "All five report flags remain false. No automatic connection, repeat broad walk, cleanup, provisioning, alternate root, job change, model operation or installation admission; unchanged 20 GB ceiling and November 19/November 26 targets."
     }
   },
   "historical_evidence": [
@@ -150,7 +172,7 @@
       "group_totals_additive": false,
       "interpretation": "Exact native output supersedes the earlier rounded display as the latest observation. Preserve both asterisks and grace; unit semantics and all applicable limits remain unresolved. The arithmetic gap is not a positive byte headroom certificate. The four complete non-TID directory observations sum arithmetically to 15,382,122,496 allocated bytes, but the snapshot is non-atomic and group totals are not additive; no guaranteed reclaimable or disposable amount is established. Active job rows have no path linkage.",
       "admission": "The conservative 20 GB headroom requirement, provisional phase budgets and 20 GB course ceiling remain unchanged. No installation, cleanup, alternate course root, job or model operation is authorized. Native home quota and project/pool constraints remain unknown.",
-      "next_owner_action": "The progress chat owns the pending retention-status choice for the four named non-TID directories. That choice is not deletion authorization. Resolve a concrete owner-selected route and verified capacity/charging/containment before writes; no repeat broad inventory is requested."
+      "next_owner_action": "The progress chat owns Florin's Review contents and recommend choice for the exact four named non-TID directories. Review the prepared bounded v5 helper before one manual collection, then recommend retention using actual evidence and unknown backups/consumers. No deletion or installation route is authorized; no broad inventory repeat."
     }
   },
   "installation_plan": {
@@ -179,7 +201,7 @@
     "local_export": "pace_export binds the fixed committed controller FILES and supplied allocation evidence into an exclusive local bundle. pace_launch adds a length/hash-checked frame and exclusive receiver, but has no SSH/SFTP client or live transport. Evidence hashes do not establish allocation-policy truth; filesystem deadlines remain cooperative.",
     "cpu_launcher": "pace_launch renders the held CPU script and starts stdlib-first pace_trampoline. The trampoline creates an exclusive logs/cpu-<job-id>.log before importing launcher code, supervises the pace_launch.run_job child through pace_runtime, and caps combined metadata/output at 1 MB without a global file-size limit. It records only validated job identity and separate child-group-signal/direct-reap results; this is not whole-job termination proof. Existing submit intent, parent fsync, persisted sbatch ID, fresh admission, pidinfo/cgroup and receiver evidence checks are fixture-tested. Read-only v2/v3 reports and the saved v4 storage report are archived; no live CPU launch transport, allocation, site containment or install evidence is recorded."
   },
-  "next_action": "Use the archived v4 evidence to reconcile a concrete owner-selected storage route and capacity plan. The existing progress chat owns the pending retention-status choice; no storage modification or installation route has been selected and no deletion, home write, broad rerun or reduced admission threshold is authorized. Verify applicable quota, filesystem charging, current scheduler admission and job containment before separate provisioning review. Preserve current T030 ownership, scientific/model/GPU gates, November 19 readiness and November 26 recovery.",
+  "next_action": "Independently review the prepared directory-review-v5 source, validator, composed payload and concrete manual command before the progress chat hands off a single owner-run collection. Florin requested Review contents and recommend for exactly four named directories; no new evidence or recommendation is claimed yet. Preserve archived v4 bytes, all T+ID assets/jobs and the unchanged 20 GB ceiling. Resolve retention, applicable quota, filesystem charging, current scheduler admission and job containment before separate provisioning review. No cleanup, home write, broad rerun or reduced admission threshold. Retain current T030 ownership, scientific/model/GPU gates, November 19 readiness and November 26 recovery.",
   "retention": {
     "review_by": "2026-11-09",
     "consumer": "T030 provisioning reviewer and T006 manifest owner",

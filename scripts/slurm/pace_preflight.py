@@ -7,6 +7,7 @@ or asking for help does not connect. Authentication output is never persisted.
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -17,6 +18,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from types import ModuleType
 from typing import Any, BinaryIO
 
 from scripts.slurm import (
@@ -39,6 +41,8 @@ PAYLOADS = {
     pace_followup.MODE: pace_followup,
     pace_storage.MODE: pace_storage,
 }
+DIRECTORY_MODE = "directory-review-v5"
+MODES = (*PAYLOADS, DIRECTORY_MODE)
 EXPECTED_COMMANDS = {
     "python_identity",
     "quota",
@@ -54,6 +58,44 @@ class CollectionError(ValueError):
     """A fixed, local diagnostic; never construct from captured or external text."""
 
 
+def payload_for_mode(mode: str) -> ModuleType:
+    if mode == DIRECTORY_MODE:
+        from scripts.slurm import pace_directory_review
+
+        return pace_directory_review
+    if mode not in PAYLOADS:
+        raise CollectionError("Unexpected collection mode")
+    return PAYLOADS[mode]
+
+
+def payload_source(mode: str) -> tuple[str, dict[str, str]]:
+    payload = payload_for_mode(mode)
+    if not isinstance(payload.__file__, str):
+        raise CollectionError("Payload source is unavailable")
+    raw = Path(payload.__file__).read_bytes()
+    if mode != DIRECTORY_MODE:
+        return raw.decode("utf-8"), {}
+    base = Path(pace_storage.__file__).read_bytes()
+    components = {
+        "pace_storage.py": hashlib.sha256(base).hexdigest(),
+        "pace_directory_review.py": hashlib.sha256(raw).hexdigest(),
+    }
+    # Exactly two bound sources, no remote repository or inspected-code import.
+    # Base64 keeps the nested SSH quoting below the per-argument system bound.
+    source = (
+        "import base64,hashlib,sys,types\n"
+        "b=base64.b64decode(" + repr(base64.b64encode(base).decode("ascii")) + ")\n"
+        "e=base64.b64decode(" + repr(base64.b64encode(raw).decode("ascii")) + ")\n"
+        "assert hashlib.sha256(b).hexdigest()==" + repr(components["pace_storage.py"]) + "\n"
+        "assert hashlib.sha256(e).hexdigest()==" + repr(components["pace_directory_review.py"]) + "\n"
+        "m=types.ModuleType('_team18_storage_base')\n"
+        "exec(compile(b,'pace_storage.py','exec'),m.__dict__)\n"
+        "sys.modules[m.__name__]=m\n"
+        "exec(compile(e,'pace_directory_review.py','exec'),{'__name__':'__main__'})\n"
+    )
+    return source, components
+
+
 def _unique_metadata(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key, value in pairs:
@@ -67,10 +109,10 @@ class MetadataCapture:
     """Bounded exact-line framing; discard all authentication/banner bytes."""
 
     def __init__(self, mode: str = "compatibility") -> None:
-        if mode not in PAYLOADS:
+        if mode not in MODES:
             raise CollectionError("Unexpected collection mode")
         self.mode = mode
-        self.markers = PAYLOADS[mode]
+        self.markers = payload_for_mode(mode)
         self.pending = bytearray()
         self.payload = bytearray()
         self.started = False
@@ -108,7 +150,14 @@ class MetadataCapture:
             )
         except (json.JSONDecodeError, UnicodeDecodeError):
             raise CollectionError("Invalid metadata JSON") from None
-        if self.mode == pace_storage.MODE:
+        if self.mode == DIRECTORY_MODE:
+            from scripts.slurm import pace_directory_review_validation
+
+            try:
+                pace_directory_review_validation.validate_metadata(data)
+            except pace_directory_review_validation.CollectionError as error:
+                raise CollectionError(str(error)) from None
+        elif self.mode == pace_storage.MODE:
             try:
                 pace_storage_validation.validate_metadata(data)
             except pace_storage_validation.CollectionError as error:
@@ -331,7 +380,7 @@ def report_directory(report: Path) -> int:
         raise
 
 
-def helper_hashes() -> dict[str, str]:
+def helper_hashes(mode: str = "compatibility") -> dict[str, str]:
     paths = [Path(__file__), Path(__file__).with_name("__init__.py")]
     for module in (
         pace_metadata,
@@ -345,21 +394,22 @@ def helper_hashes() -> dict[str, str]:
         if not isinstance(module.__file__, str):
             raise CollectionError("Helper source is unavailable")
         paths.append(Path(module.__file__))
+    if mode == DIRECTORY_MODE:
+        paths.extend(
+            Path(__file__).with_name(name)
+            for name in ("pace_directory_review.py", "pace_directory_review_validation.py")
+        )
     return {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
 
 
 def collect_report(report: Path, *, mode: str = "compatibility") -> None:
-    if mode not in PAYLOADS:
+    if mode not in MODES:
         raise CollectionError("Unexpected collection mode")
     if not sys.stdin.isatty():
         raise CollectionError("Run manually in a local terminal; authentication is never automated")
     directory = report_directory(report)
     try:
-        payload = PAYLOADS[mode]
-        payload_path = payload.__file__
-        if not isinstance(payload_path, str):
-            raise CollectionError("Payload source is unavailable")
-        source = Path(payload_path).read_text()
+        source, components = payload_source(mode)
         print("Read-only PACE metadata. Enter credentials only at the terminal prompts.", flush=True)
         process = subprocess.Popen(command(source), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         data = read_session(process, sys.stdout.buffer, mode=mode)
@@ -376,15 +426,21 @@ def collect_report(report: Path, *, mode: str = "compatibility") -> None:
             document["validator_sha256"] = hashlib.sha256(
                 Path(pace_admission_validation.__file__).read_bytes()
             ).hexdigest()
-        elif mode in {pace_followup.MODE, pace_storage.MODE}:
-            validator = pace_storage_validation if mode == pace_storage.MODE else pace_followup_validation
+        elif mode in {pace_followup.MODE, pace_storage.MODE, DIRECTORY_MODE}:
+            if mode == DIRECTORY_MODE:
+                from scripts.slurm import pace_directory_review_validation
+
+                validator = pace_directory_review_validation
+                document["payload_components_sha256"] = components
+            else:
+                validator = pace_storage_validation if mode == pace_storage.MODE else pace_followup_validation
             validator_path = validator.__file__
             if not isinstance(validator_path, str):
                 raise CollectionError("Validator source is unavailable")
             document["validator_sha256"] = hashlib.sha256(Path(validator_path).read_bytes()).hexdigest()
             # Bind every repository module imported by this transport, including
             # inactive legacy modes. Historical v2 reports keep their schema.
-            document["helper_sha256"] = helper_hashes()
+            document["helper_sha256"] = helper_hashes(mode)
         fd = os.open(
             report.name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=directory
         )
@@ -402,7 +458,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["collect"])
     parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--mode", choices=list(PAYLOADS), default="compatibility")
+    parser.add_argument("--mode", choices=list(MODES), default="compatibility")
     args = parser.parse_args()
     try:
         collect_report(args.report, mode=args.mode)
