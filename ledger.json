@@ -47132,6 +47132,50 @@
         "op": "d34a0574-9ce2-4723-8ce2-d26fb551da6c",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794208371,
+      "command": {
+        "action": "submit",
+        "epoch": 6,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "62078662-bb97-46a3-b741-de7d9ae5ee1c",
+          "base": "main",
+          "epoch": 6,
+          "head": "fb06379b5685b258ca9b828def00992ab01b1804",
+          "merge_commit": null,
+          "merged": false,
+          "pr": 110,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "op": "ddc58a5d-d4e6-4e14-a182-2767ed18c32c",
+        "pr": 110,
+        "session": "62078662-bb97-46a3-b741-de7d9ae5ee1c",
+        "task": "T030"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 6,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794111935,
+          "progress": "claimed",
+          "session": "62078662-bb97-46a3-b741-de7d9ae5ee1c",
+          "started_at": 1794108335
+        },
+        "op": "ddc58a5d-d4e6-4e14-a182-2767ed18c32c",
+        "state": "review",
+        "submission": {
+          "head": "fb06379b5685b258ca9b828def00992ab01b1804",
+          "pr": 110,
+          "submitted_at": 1794208371
+        },
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -61769,6 +61813,28 @@
         "task": "T036"
       }
     },
+    "ddc58a5d-d4e6-4e14-a182-2767ed18c32c": {
+      "fingerprint": "abaf5c036394849bb827b66bca17e9cca3a702174514bcd777ad1c49a0c76a25",
+      "result": {
+        "action": "submit",
+        "epoch": 6,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794111935,
+          "progress": "claimed",
+          "session": "62078662-bb97-46a3-b741-de7d9ae5ee1c",
+          "started_at": 1794108335
+        },
+        "op": "ddc58a5d-d4e6-4e14-a182-2767ed18c32c",
+        "state": "review",
+        "submission": {
+          "head": "fb06379b5685b258ca9b828def00992ab01b1804",
+          "pr": 110,
+          "submitted_at": 1794208371
+        },
+        "task": "T030"
+      }
+    },
     "de28c9c0-985e-4613-b8ab-004aeef5a439": {
       "fingerprint": "4cb18d8d9ec9b90969fb69d1e1281c749f7ecdb2d9b4e36b8acc25e4626383c3",
       "result": {
@@ -66011,9 +66077,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "b52fee0efb352e326880e151626c7d63f0647d9b",
+        "head": "fb06379b5685b258ca9b828def00992ab01b1804",
         "pr": 110,
-        "submitted_at": 1794206490
+        "submitted_at": 1794208371
       },
       "title": "Verify PACE compatibility and prepare the course-owned environment"
     },
