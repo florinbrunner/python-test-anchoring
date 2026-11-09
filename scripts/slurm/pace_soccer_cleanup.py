@@ -44,6 +44,8 @@ SNAPSHOT_SHA256 = (
     "f298f07bab471d53ab42c6b5b3052f7be04e28df1dd087c76bf20019b3959aac"  # pragma: allowlist secret
 )
 PREFIX = "TEAM18_SOCCER_CLEANUP_EVENT "
+ATTESTED_MODE = "cleanup-owner-attested"
+CONSUMER_PROBES = {"cmdline_read", "cwd_stat", "root_stat", "exe_stat", "fd_scan", "fd_stat", "maps_read"}
 LIMITS = {
     "entries": 40000,
     "depth": 24,
@@ -52,6 +54,7 @@ LIMITS = {
     "own_processes": 128,
     "fds": 8192,
     "maps_bytes": 1048576,
+    "permission_denials": 64,
     "admission_seconds": 150,
     "hard_seconds": 360,
 }
@@ -95,9 +98,15 @@ def key(info: dict[str, int]) -> tuple[int, int]:
 
 
 def validate_plan(plan: dict[str, Any]) -> None:
+    attested = plan.get("mode") == ATTESTED_MODE
+    fields = {"mode", "operation", "recovery_sha256", "snapshot_sha256", "roots"}
+    if attested:
+        fields.add("owner_attested_idle")
     if (
-        set(plan) != {"mode", "operation", "recovery_sha256", "snapshot_sha256", "roots"}
-        or plan["mode"] not in {"cleanup", "diagnose"}
+        set(plan) != fields
+        or plan["mode"] not in {"cleanup", "diagnose", ATTESTED_MODE}
+        or attested
+        and plan.get("owner_attested_idle") is not True
         or str(uuid.UUID(plan["operation"])) != plan["operation"]
         or plan["recovery_sha256"] != RECOVERY_SHA256
         or plan["snapshot_sha256"] != SNAPSHOT_SHA256
@@ -175,34 +184,60 @@ def own_processes(check: Callable[[], None], stage: str = "before_snapshot") -> 
     return result
 
 
-def consumers_clear(inodes: set[tuple[int, int]], check: Callable[[], None]) -> dict[str, Any]:
+def consumers_clear(
+    inodes: set[tuple[int, int]],
+    check: Callable[[], None],
+    *,
+    owner_attested_idle: bool = False,
+    permission_denials: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    denials = permission_denials if permission_denials is not None else []
+    if denials or type(owner_attested_idle) is not bool:
+        raise Refused("consumer_policy_invalid")
+
+    @contextmanager
+    def observed(probe: str, pid: int) -> Iterator[None]:
+        try:
+            with proc_probe(probe, "consumers", pid, True):
+                yield
+        except ProcDenied as error:
+            if not owner_attested_idle:
+                raise
+            if len(denials) >= LIMITS["permission_denials"]:
+                raise Refused("proc_denial_limit") from None
+            denials.append(error.context)
+
     before = own_processes(check)
     fds = 0
     for pid in before:
         check()
         path = Path("/proc") / str(pid)
-        with proc_probe("cmdline_read", "consumers", pid, True):
+        command = None
+        with observed("cmdline_read", pid):
             command = read_proc(path / "cmdline", 65536)
-        if any(str(root).encode() in command for root in ROOTS):
+        if command is not None and any(str(root).encode() in command for root in ROOTS):
             raise Refused("login_command_consumer")
         for name in ("cwd", "root", "exe"):
-            with proc_probe(name + "_stat", "consumers", pid, True):
+            info = None
+            with observed(name + "_stat", pid):
                 info = (path / name).stat()
-            if (info.st_dev, info.st_ino) in inodes:
+            if info is not None and (info.st_dev, info.st_ino) in inodes:
                 raise Refused("login_process_consumer")
-        with proc_probe("fd_scan", "consumers", pid, True), os.scandir(path / "fd") as entries:
+        with observed("fd_scan", pid), os.scandir(path / "fd") as entries:
             for entry in entries:
                 check()
                 fds += 1
                 if fds > LIMITS["fds"]:
                     raise Refused("proc_fd_limit")
-                with proc_probe("fd_stat", "consumers", pid, True):
+                info = None
+                with observed("fd_stat", pid):
                     info = entry.stat(follow_symlinks=True)
-                if (info.st_dev, info.st_ino) in inodes:
+                if info is not None and (info.st_dev, info.st_ino) in inodes:
                     raise Refused("login_fd_consumer")
-        with proc_probe("maps_read", "consumers", pid, True):
+        mappings = None
+        with observed("maps_read", pid):
             mappings = read_proc(path / "maps", LIMITS["maps_bytes"])
-        for line in mappings.splitlines():
+        for line in mappings.splitlines() if mappings is not None else []:
             fields = line.split(None, 5)
             if len(fields) < 5:
                 raise Refused("proc_maps_invalid")
@@ -214,7 +249,14 @@ def consumers_clear(inodes: set[tuple[int, int]], check: Callable[[], None]) -> 
                 raise Refused("login_mapping_consumer")
     if own_processes(check, "after_snapshot") != before:
         raise Refused("proc_set_changed")
-    return {"own_processes": len(before), "fds": fds, "scope": "execution_login_host_only"}
+    result: dict[str, Any] = {"own_processes": len(before), "fds": fds, "scope": "execution_login_host_only"}
+    if owner_attested_idle:
+        result.update(
+            status="incomplete" if denials else "complete",
+            policy="owner_attested_idle",
+            permission_denials=denials,
+        )
+    return result
 
 
 class Cleanup:
@@ -230,6 +272,7 @@ class Cleanup:
         self.mutations = 0
         self.attempted = False
         self.phase = "admission"
+        self.permission_denials: list[dict[str, Any]] = []
         self.active: list[tuple[int, str, int, dict[str, int]]] = []
 
     def check(self) -> None:
@@ -365,7 +408,13 @@ class Cleanup:
         if any(quota[name]["status"] != "ok" for name in ("version", "user", "root_group")):
             raise Refused("before_quota_unknown")
         inodes = {key(info) for tree in self.trees for info in tree.values()}
-        self.emit({"event": "consumers", "observation": consumers_clear(inodes, self.check)})
+        if self.plan["mode"] == ATTESTED_MODE:
+            observation = consumers_clear(
+                inodes, self.check, owner_attested_idle=True, permission_denials=self.permission_denials
+            )
+        else:
+            observation = consumers_clear(inodes, self.check)
+        self.emit({"event": "consumers", "observation": observation})
         queue_clear()
         self.chains_current(exact=True)
         self.emit({"event": "admitted", "entries": self.entries})
@@ -409,7 +458,7 @@ class Cleanup:
 
     def run(self) -> None:
         try:
-            if self.plan["mode"] != "cleanup":
+            if self.plan["mode"] not in {"cleanup", ATTESTED_MODE}:
                 raise Refused("execution_mode")
             self.admit()
             self.phase = "mutation"
@@ -480,6 +529,11 @@ class Cleanup:
                 "phase": self.phase,
                 "reason": str(error) if isinstance(error, Refused) else type(error).__name__,
                 **({"proc_denial": error.context} if isinstance(error, ProcDenied) else {}),
+                **(
+                    {"incomplete_consumer_permission_denials": self.permission_denials}
+                    if self.permission_denials
+                    else {}
+                ),
             }
         )
 
@@ -508,6 +562,7 @@ def main(plan: dict[str, Any]) -> None:
                 {
                     "operation": plan["operation"],
                     "mode": plan["mode"],
+                    **({"owner_attested_idle": True} if plan["mode"] == ATTESTED_MODE else {}),
                     "sequence": sequence,
                     "observed_utc": base.timestamp(),
                     **event,

@@ -897,7 +897,7 @@ walk; and equality of the eligible source path/hash sets. New, missing or change
 eligible source, incomplete traversal, unexpected objects and failed checks stop
 all deletion. The existing read-only source helpers retain their reviewed bytes.
 
-A successful current own-UID Slurm query must contain no jobs. The runner also
+A successful current own-UID Slurm query must contain no jobs. The original strict runner also
 checks the execution login host's own-UID processes for observable use of the
 admitted tree. Unknown or incomplete inspection is a veto. It never cancels a job
 or kills another process. The queue is checked again before mutation and between
@@ -932,13 +932,28 @@ own-UID classification succeeded, with the fixed reason `proc_permission_denied`
 It does not retain command lines, environment, memory-map contents, descriptor
 targets or raw exception text. A successful diagnostic means admission passed
 at that observation; it cannot authorize or report cleanup. Diagnostic event
-validation rejects mutation events. The new operation requires a different,
-exclusive receipt, proposed as
-`.agent-state/pace-soccer-admission-diagnostic-T030-e6.jsonl`.
+validation rejects mutation events. Its single manual operation used the separate
+exclusive receipt `.agent-state/pace-soccer-admission-diagnostic-T030-e6.jsonl`.
 
-After fresh exact-head acceptance and technical CI, the progress-chat handoff
-must pin the reviewed Git head and code digest and give the diagnostic command
-only once. No current cleanup retry is authorized by diagnostic preparation.
+That diagnostic is now consumed. Operation `9bc68796-f421-413c-8146-372806930f75`
+at head `8224b258cb459b5dfe02714b3162689fd13f0f63` finished with `refused` at
+2026-11-09 22:49:32 UTC, before any mutation attempt. Its five-record receipt is
+4,121 bytes, SHA-256
+`4058f3ee1dd4844e432b29e40034f8506ae2a1955d1ea4687100986d8f5cc700`.
+The denied probe was `cwd_stat` in the `consumers` stage, PID `3154631`, errno `13`,
+with `uid_classified=true`. That classification means an earlier snapshot matched
+UID 3030262 in at least one of the process's four UID fields. It does not identify
+the program, prove a soccer consumer, establish stable PID identity at the denied
+lookup, identify the permission mechanism, or prove the original refusal had the
+same cause. The lead verified the exact code/payload and recovery/source bindings,
+event sequence, matching local refusal and stopped local runner. The independent
+assessment found no demonstrated helper defect. Preserve both receipts; do not
+rerun either consumed command. The [outcome and assessment](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6753643575)
+retain the exact interpretation.
+
+Any subsequent operation requires fresh exact-head acceptance and technical CI.
+The progress-chat handoff must pin the reviewed Git head and code digest and give
+the new command only once. Diagnostic completion itself grants no cleanup retry.
 The offline `--print-code-sha256` option reports current bytes; it is not a review
 and must not be used to self-approve changed code. Authentication stays in the owner's Terminal; the lead must not start
 SSH, automate Terminal or handle authentication responses. The receipt path must
@@ -959,3 +974,50 @@ The historical root observations sum arithmetically to 15,382,122,496 allocated
 bytes; this is neither guaranteed reclaimable space nor enough to promise the
 conservative 20 GB admission requirement. No installation, alternate root, model
 load/download, CPU/GPU job or research run follows automatically from cleanup.
+
+## Owner-attested cleanup amendment
+
+After the recorded diagnostic refusal, Florin stated that nothing should be using
+soccer-twos and authorized trying removal with graceful failure. This is a narrow
+change to the consumer-assurance basis, not evidence that the denied process was
+harmless or that PACE prohibited deletion. The lead verified the direct human
+message and recorded [branch ownership and scope](https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6754025827).
+
+The distinct `cleanup-owner-attested` mode requires
+`--execute --owner-attested-idle --quiet-window`. Its plan requires
+`owner_attested_idle` to be exactly true; that attestation is retained in each
+remote event and the local prepared/dispatch/outcome receipt records. Legacy
+cleanup and diagnostic modes remain strict. The new route binds the owner's
+idle-soccer assurance into its plan and durable receipt. At most 64 sanitized
+permission-denial records may be retained; exceeding that bound refuses the
+operation. Only detail probes of already UID-classified processes qualify;
+UID discovery, identity reads and snapshot changes remain strict. Readable probes
+and remaining processes are still checked after a denial.
+Incomplete process permission observations remain explicitly incomplete;
+any observed consumer conflict still vetoes cleanup. Recovery/source equality,
+the fixed four paths, no-follow directory descriptors, ownership and mount checks,
+successful empty queue checks and operation bounds remain required. Unrelated
+filesystem errors and unknown process ownership are not excused by attestation.
+Keep soccer experiments stopped throughout the operation. Linux may unlink an
+open file successfully, so a graceful filesystem failure policy does not prove
+inactivity or prevent a later writer.
+
+Preserve the existing stop on the first unexpected filesystem error. The receipt
+records completed roots and confirmed mutation counts/partial progress, not a
+per-file inventory or an atomic rollback. A mutation attempt followed by error is
+partial, including when no removal was confirmed. Missing final evidence is
+unknown; never retry or overwrite a receipt to find out what happened. The new
+exclusive path is
+`.agent-state/pace-soccer-owner-attested-cleanup-T030-e6.jsonl`; both earlier paths
+remain consumed. Preparation requires distinct exact-head review and technical CI
+before any new manual command. No remote action has occurred from this amendment.
+
+The separately requested home assessment is paused as a fallback. Its incomplete
+188-line payload sketch remains private and byte-identical under
+`.agent-state/T030-home-assessment-paused/pace_home.py`; it is not integrated,
+reviewed or runnable through the transport. If resumed, validate the mount-field
+names, add the validator/transport and meaningful fixtures, and review the exact
+head before one manual read-only collection. The candidate
+`/home/hice1/fbrunner3/python-test-anchoring` is not an approved installation root.
+Native quota, inode limits and allocation charging remain unverified. Neither
+cleanup nor assessment clears provisioning or the scientific/model/GPU gates.

@@ -55,7 +55,7 @@ def code_digest() -> str:
 
 
 def prepare(mode: str = "cleanup") -> dict[str, Any]:
-    if mode not in {"cleanup", "diagnose"}:
+    if mode not in {"cleanup", "diagnose", cleanup.ATTESTED_MODE}:
         raise ValueError("Unknown cleanup mode")
     started = time.monotonic()
     raw = compare.read_local(RECOVERY / "manifest.json", 262144, private=True, root=RECOVERY)
@@ -102,13 +102,15 @@ def prepare(mode: str = "cleanup") -> dict[str, Any]:
                 },
             }
         )
-    plan = {
+    plan: dict[str, Any] = {
         "mode": mode,
         "operation": str(uuid.uuid4()),
         "recovery_sha256": cleanup.RECOVERY_SHA256,
         "snapshot_sha256": digest,
         "roots": roots,
     }
+    if mode == cleanup.ATTESTED_MODE:
+        plan["owner_attested_idle"] = True
     cleanup.validate_plan(plan)
     return plan
 
@@ -188,6 +190,7 @@ class Receipt:
 
 class Events:
     def __init__(self, plan: dict[str, Any]) -> None:
+        cleanup.validate_plan(plan)
         self.plan = plan
         self.sequence = 0
         self.stage = "before"
@@ -201,6 +204,11 @@ class Events:
             or event.get("operation") != self.plan["operation"]
             or event.get("mode") != self.plan["mode"]
             or event.get("sequence") != self.sequence + 1
+            or (
+                event.get("owner_attested_idle") is not True
+                if self.plan["mode"] == cleanup.ATTESTED_MODE
+                else "owner_attested_idle" in event
+            )
         ):
             raise ValueError("Cleanup event binding or ordering failed")
         if self.plan["mode"] == "diagnose":
@@ -211,6 +219,8 @@ class Events:
         if name == "quota_before" and self.stage == "before":
             self.stage = "consumers"
         elif name == "consumers" and self.stage == "consumers":
+            if self.plan["mode"] == cleanup.ATTESTED_MODE:
+                self.accept_attested_observation(event.get("observation"))
             self.stage = "admission"
         elif name == "admitted" and self.stage == "admission":
             self.stage = "start"
@@ -232,6 +242,10 @@ class Events:
         elif name == "quota_after" and self.stage == "quota":
             self.stage = "finished"
         elif name == "final":
+            if "incomplete_consumer_permission_denials" in event:
+                if self.plan["mode"] != cleanup.ATTESTED_MODE:
+                    raise ValueError("Unexpected attested consumer evidence")
+                self.accept_denials(event["incomplete_consumer_permission_denials"])
             status = event.get("status")
             if status not in {"removed", "partial", "refused"}:
                 raise ValueError("Unknown cleanup outcome")
@@ -252,6 +266,41 @@ class Events:
                 raise ValueError("Invalid cleanup mutation count")
             self.mutations = count
         self.sequence += 1
+
+    @staticmethod
+    def accept_denials(value: Any) -> None:
+        if not isinstance(value, list) or not 0 <= len(value) <= cleanup.LIMITS["permission_denials"]:
+            raise ValueError("Invalid consumer permission evidence")
+        for row in value:
+            if (
+                not isinstance(row, dict)
+                or set(row) != {"probe", "snapshot_stage", "pid", "errno", "uid_classified"}
+                or not isinstance(row["probe"], str)
+                or row["probe"] not in cleanup.CONSUMER_PROBES
+                or row["snapshot_stage"] != "consumers"
+                or type(row["pid"]) is not int
+                or not 0 < row["pid"] < 2147483648
+                or type(row["errno"]) is not int
+                or not 0 <= row["errno"] < 4096
+                or row["uid_classified"] is not True
+            ):
+                raise ValueError("Invalid consumer permission evidence")
+
+    def accept_attested_observation(self, value: Any) -> None:
+        if (
+            not isinstance(value, dict)
+            or set(value) != {"own_processes", "fds", "scope", "status", "policy", "permission_denials"}
+            or value["scope"] != "execution_login_host_only"
+            or value["policy"] != "owner_attested_idle"
+            or type(value["own_processes"]) is not int
+            or not 0 <= value["own_processes"] <= cleanup.LIMITS["own_processes"]
+            or type(value["fds"]) is not int
+            or not 0 <= value["fds"] <= cleanup.LIMITS["fds"]
+        ):
+            raise ValueError("Invalid attested consumer observation")
+        self.accept_denials(value["permission_denials"])
+        if value["status"] != ("incomplete" if value["permission_denials"] else "complete"):
+            raise ValueError("Consumer completeness differs from permission evidence")
 
     def accept_diagnostic(self, event: dict[str, Any]) -> None:
         if (
@@ -340,12 +389,14 @@ def execute(receipt_path: Path, reviewed_digest: str, *, mode: str = "cleanup") 
     if not sys.stdin.isatty() or reviewed_digest != observed_digest:
         raise ValueError("Manual terminal and exact reviewed code digest required")
     plan = prepare(mode)
+    cleanup.validate_plan(plan)
     if plan["mode"] != mode:
         raise ValueError("Prepared operation mode changed")
     source = payload(plan, reviewed_hashes)
     if code_hashes() != reviewed_hashes:
         raise ValueError("Helper changed during preparation")
     receipt = Receipt(receipt_path)
+    attestation = {"owner_attested_idle": True} if mode == cleanup.ATTESTED_MODE else {}
     process = None
     try:
         receipt.record(
@@ -353,6 +404,7 @@ def execute(receipt_path: Path, reviewed_digest: str, *, mode: str = "cleanup") 
                 "kind": "prepared",
                 "operation": plan["operation"],
                 "mode": mode,
+                **attestation,
                 "recovery_sha256": cleanup.RECOVERY_SHA256,
                 "snapshot_sha256": cleanup.SNAPSHOT_SHA256,
                 "code_sha256": reviewed_digest,
@@ -363,18 +415,21 @@ def execute(receipt_path: Path, reviewed_digest: str, *, mode: str = "cleanup") 
                 "status": "not_started",
             }
         )
-        receipt.record({"kind": "dispatch", "mode": mode, "status": "unknown_until_completion"})
+        receipt.record(
+            {"kind": "dispatch", "mode": mode, "status": "unknown_until_completion", **attestation}
+        )
         process = subprocess.Popen(
             transport.command(source), stdout=subprocess.PIPE, stderr=subprocess.STDOUT
         )
         result = read_session(process, receipt, plan, sys.stdout.buffer)
-        receipt.record({"kind": "outcome", "mode": mode, "status": result})
+        receipt.record({"kind": "outcome", "mode": mode, "status": result, **attestation})
         return result
     except BaseException:
         receipt.record(
             {
                 "kind": "outcome",
                 "mode": mode,
+                **attestation,
                 "status": "unknown",
                 "automatic_retry": False,
                 "next_action": "Wait beyond remote lifetime, then read-only reconcile exact roots",
@@ -402,11 +457,19 @@ def main() -> None:
     mode.add_argument("--execute", action="store_true")
     mode.add_argument("--diagnose", action="store_true")
     parser.add_argument("--quiet-window", action="store_true")
+    parser.add_argument("--owner-attested-idle", action="store_true")
     parser.add_argument("--reviewed-code-sha256")
     parser.add_argument("--receipt", type=Path)
     args = parser.parse_args()
     if args.print_code_sha256 and not any(
-        (args.execute, args.diagnose, args.quiet_window, args.reviewed_code_sha256, args.receipt)
+        (
+            args.execute,
+            args.diagnose,
+            args.quiet_window,
+            args.owner_attested_idle,
+            args.reviewed_code_sha256,
+            args.receipt,
+        )
     ):
         print(code_digest())
     elif (
@@ -415,14 +478,18 @@ def main() -> None:
         and args.reviewed_code_sha256
         and args.receipt
         and not args.print_code_sha256
+        and (not args.owner_attested_idle or args.execute)
     ):
-        operation_mode = "diagnose" if args.diagnose else "cleanup"
+        operation_mode = (
+            cleanup.ATTESTED_MODE if args.owner_attested_idle else "diagnose" if args.diagnose else "cleanup"
+        )
         label = "Diagnostic outcome: " if args.diagnose else "Cleanup outcome: "
         print(label + execute(args.receipt, args.reviewed_code_sha256, mode=operation_mode))
     else:
         parser.error(
             "Use --print-code-sha256, or (--execute | --diagnose) --quiet-window "
-            "--reviewed-code-sha256 SHA --receipt NEW_ABSOLUTE_PATH"
+            "--reviewed-code-sha256 SHA --receipt NEW_ABSOLUTE_PATH; "
+            "--owner-attested-idle is permitted only with --execute"
         )
 
 

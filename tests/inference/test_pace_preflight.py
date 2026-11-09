@@ -5232,6 +5232,155 @@ class SoccerCleanupTests(unittest.TestCase):
                 with self.assertRaises((cleanup.Refused, PermissionError)):
                     cleanup.consumers_clear({(1, 77)}, lambda: None)
 
+    @contextmanager
+    def attested_proc_fixture(self, *, denied="cwd_stat", conflict=None, error=None, race=False):
+        from scripts.slurm import pace_soccer_cleanup as cleanup
+
+        def probe(label, pid):
+            if label == denied and pid == 123:
+                raise error if error is not None else PermissionError(13, "private detail", "/private")
+
+        def information(label, pid):
+            probe(label, pid)
+            matched = conflict == label and pid == 124
+            return SimpleNamespace(st_dev=1 if matched else 2, st_ino=77 if matched else 88)
+
+        @contextmanager
+        def descriptors(path):
+            pid = int(path.parts[2])
+            probe("fd_scan", pid)
+            yield [SimpleNamespace(stat=lambda **kwargs: information("fd_stat", pid))]
+
+        def path_stat(path, **kwargs):
+            return information(path.name + "_stat", int(path.parts[2]))
+
+        def contents(path, maximum):
+            pid = int(path.parts[2])
+            probe(path.name + "_read", pid)
+            if path.name == "cmdline":
+                return str(cleanup.ROOTS[0]).encode() if conflict == "cmdline_read" and pid == 124 else b""
+            return b"100-200 r--p 0 00:01 77 /mapped\n" if conflict == "maps_read" and pid == 124 else b""
+
+        before = {123: b"first", 124: b"second"}
+        after = {123: b"reused", 124: b"second"} if race else before
+        with (
+            patch.object(cleanup, "own_processes", side_effect=[before, after]),
+            patch.object(cleanup.os, "scandir", side_effect=descriptors),
+            patch.object(cleanup, "read_proc", side_effect=contents),
+            patch.object(Path, "stat", path_stat),
+        ):
+            yield cleanup
+
+    def test_owner_attestation_records_permission_denials_without_claiming_complete(self):
+        from scripts.slurm import pace_soccer_cleanup as cleanup
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        for probe in sorted(cleanup.CONSUMER_PROBES):
+            with self.subTest(probe=probe), self.attested_proc_fixture(denied=probe):
+                observation = cleanup.consumers_clear({(1, 77)}, lambda: None, owner_attested_idle=True)
+            expected = {
+                "probe": probe,
+                "snapshot_stage": "consumers",
+                "pid": 123,
+                "errno": 13,
+                "uid_classified": True,
+            }
+            self.assertEqual(observation["status"], "incomplete")
+            self.assertEqual(observation["policy"], "owner_attested_idle")
+            self.assertEqual(observation["permission_denials"], [expected])
+            self.assertEqual(observation["own_processes"], 2)
+            self.assertNotIn("private", json.dumps(observation))
+            runner.Events.accept_denials(observation["permission_denials"])
+            with self.subTest(strict_probe=probe), self.attested_proc_fixture(denied=probe):
+                with self.assertRaisesRegex(cleanup.ProcDenied, "proc_permission_denied"):
+                    cleanup.consumers_clear({(1, 77)}, lambda: None)
+
+    def test_attested_permission_gap_never_hides_later_observed_consumer(self):
+        for conflict in ("cmdline_read", "cwd_stat", "root_stat", "exe_stat", "fd_stat", "maps_read"):
+            with self.subTest(conflict=conflict), self.attested_proc_fixture(conflict=conflict) as cleanup:
+                denials: list[dict[str, Any]] = []
+                with self.assertRaisesRegex(cleanup.Refused, "login_.*consumer"):
+                    cleanup.consumers_clear(
+                        {(1, 77)}, lambda: None, owner_attested_idle=True, permission_denials=denials
+                    )
+                self.assertEqual(len(denials), 1)
+
+    def test_attestation_preserves_nonpermission_identity_and_bound_vetoes(self):
+        from scripts.slurm import pace_soccer_cleanup as cleanup
+
+        for error in (OSError(5, "I/O error"), FileNotFoundError(2, "process vanished")):
+            with self.subTest(error=type(error)), self.attested_proc_fixture(error=error):
+                with self.assertRaises(type(error)):
+                    cleanup.consumers_clear({(1, 77)}, lambda: None, owner_attested_idle=True)
+        with self.attested_proc_fixture(race=True):
+            with self.assertRaisesRegex(cleanup.Refused, "proc_set_changed"):
+                cleanup.consumers_clear({(1, 77)}, lambda: None, owner_attested_idle=True)
+        for probe, classified in (("status_read", False), ("stat_read", True)):
+            denied = cleanup.ProcDenied(probe, "before_snapshot", 123, classified, PermissionError(13, "x"))
+            with patch.object(cleanup, "own_processes", side_effect=denied):
+                with self.assertRaises(cleanup.ProcDenied):
+                    cleanup.consumers_clear({(1, 77)}, lambda: None, owner_attested_idle=True)
+        with self.attested_proc_fixture(), patch.dict(cleanup.LIMITS, permission_denials=0):
+            with self.assertRaisesRegex(cleanup.Refused, "proc_denial_limit"):
+                cleanup.consumers_clear({(1, 77)}, lambda: None, owner_attested_idle=True)
+
+    def test_attested_cleanup_records_incomplete_observation_and_preserves_removal_boundary(self):
+        from scripts.slurm import pace_soccer_cleanup as cleanup
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        actual_consumers = cleanup.consumers_clear
+        for failure in (None, "consumer", "unlink"):
+            with self.subTest(failure=failure), self.fixture() as (_, plan, roots, adjacent):
+                plan.update(mode=cleanup.ATTESTED_MODE, owner_attested_idle=True)
+
+                def consumers(inodes, check, failure=failure, **kwargs):
+                    with self.attested_proc_fixture(
+                        conflict="cmdline_read" if failure == "consumer" else None
+                    ):
+                        return actual_consumers(inodes, check, **kwargs)
+
+                output = io.StringIO()
+                with ExitStack() as stack:
+                    stack.enter_context(patch.object(cleanup, "consumers_clear", side_effect=consumers))
+                    stack.enter_context(patch.object(cleanup.platform, "system", return_value="Linux"))
+                    stack.enter_context(
+                        patch.object(
+                            cleanup.pwd, "getpwuid", return_value=SimpleNamespace(pw_name="fbrunner3")
+                        )
+                    )
+                    stack.enter_context(patch.object(cleanup.signal, "signal"))
+                    stack.enter_context(patch.object(cleanup.signal, "alarm"))
+                    if failure == "unlink":
+                        stack.enter_context(
+                            patch.object(cleanup.os, "unlink", side_effect=OSError(5, "inert failure"))
+                        )
+                    stack.enter_context(redirect_stdout(output))
+                    cleanup.main(plan)
+                events = [
+                    json.loads(line.removeprefix(cleanup.PREFIX)) for line in output.getvalue().splitlines()
+                ]
+                validator = runner.Events(plan)
+                for event in events:
+                    self.assertIs(event["owner_attested_idle"], True)
+                    validator.accept(event)
+                final = events[-1]
+                self.assertEqual(
+                    final["status"], {None: "removed", "consumer": "refused", "unlink": "partial"}[failure]
+                )
+                if failure:
+                    self.assertEqual(len(final["incomplete_consumer_permission_denials"]), 1)
+                    self.assertEqual(final["mutations"], 0)
+                    self.assertIs(final["mutation_attempted"], failure == "unlink")
+                    self.assertTrue(all(root.exists() for root in roots))
+                else:
+                    self.assertTrue(all(not root.exists() for root in roots))
+                if failure != "consumer":
+                    observation = next(
+                        event["observation"] for event in events if event["event"] == "consumers"
+                    )
+                    self.assertEqual(observation["status"], "incomplete")
+                self.assertEqual((adjacent / "keep").read_bytes(), b"adjacent asset")
+
     @unittest.skipUnless(sys.platform == "linux", "Actual Linux proc descriptors required")
     def test_actual_linux_process_holding_descriptor_is_detected(self):
         from scripts.slurm import pace_soccer_cleanup as cleanup
@@ -5404,6 +5553,9 @@ class SoccerCleanupTests(unittest.TestCase):
             ["--diagnose"],
             ["--diagnose", *common[1:]],
             ["--diagnose", "--print-code-sha256", *common],
+            ["--diagnose", "--owner-attested-idle", *common],
+            ["--owner-attested-idle", *common],
+            ["--print-code-sha256", "--owner-attested-idle"],
         ):
             with (
                 self.subTest(arguments=arguments),
@@ -5423,6 +5575,15 @@ class SoccerCleanupTests(unittest.TestCase):
             runner.main()
         execute.assert_called_once_with(Path("/fixture.jsonl"), "fixture-digest", mode="diagnose")
         self.assertEqual(output.getvalue(), "Diagnostic outcome: admitted_read_only\n")
+        with (
+            patch.object(sys, "argv", ["runner", "--execute", "--owner-attested-idle", *common]),
+            patch.object(runner, "execute", return_value="refused") as execute,
+            redirect_stdout(io.StringIO()),
+        ):
+            runner.main()
+        execute.assert_called_once_with(
+            Path("/fixture.jsonl"), "fixture-digest", mode="cleanup-owner-attested"
+        )
         for terminal, digest in ((False, runner.code_digest()), (True, "wrong-digest")):
             with (
                 self.subTest(terminal=terminal),
@@ -5434,6 +5595,121 @@ class SoccerCleanupTests(unittest.TestCase):
                 runner.execute(Path("/fixture.jsonl"), digest, mode="diagnose")
             prepare.assert_not_called()
             popen.assert_not_called()
+
+    def test_attested_plan_and_event_binding_cannot_upgrade_unknown_evidence(self):
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            attested = {**plan, "mode": cleanup.ATTESTED_MODE, "owner_attested_idle": True}
+            for changed in (
+                {**attested, "owner_attested_idle": False},
+                {**attested, "owner_attested_idle": 1},
+                {k: v for k, v in attested.items() if k != "owner_attested_idle"},
+                {**plan, "owner_attested_idle": True},
+                {**attested, "mode": "diagnose"},
+            ):
+                with self.subTest(changed=changed["mode"]), self.assertRaises(ValueError):
+                    cleanup.validate_plan(changed)
+                with (
+                    patch.object(runner.sys.stdin, "isatty", return_value=True),
+                    patch.object(runner, "prepare", return_value=changed),
+                    patch.object(runner.subprocess, "Popen") as popen,
+                    self.assertRaises(ValueError),
+                ):
+                    runner.execute(adjacent / "unused.jsonl", runner.code_digest(), mode=changed["mode"])
+                popen.assert_not_called()
+                self.assertFalse((adjacent / "unused.jsonl").exists())
+
+            def event(validator, **values):
+                return {
+                    "operation": attested["operation"],
+                    "mode": attested["mode"],
+                    "owner_attested_idle": True,
+                    "sequence": validator.sequence + 1,
+                    **values,
+                }
+
+            for value in (False, 1, None, "true"):
+                validator = runner.Events(attested)
+                with self.subTest(attestation=value), self.assertRaises(ValueError):
+                    validator.accept(event(validator, event="quota_before", owner_attested_idle=value))
+            validator = runner.Events(attested)
+            missing = event(validator, event="quota_before")
+            del missing["owner_attested_idle"]
+            with self.assertRaises(ValueError):
+                validator.accept(missing)
+            with self.assertRaises(ValueError):
+                runner.Events(plan).accept({**missing, "mode": "cleanup", "owner_attested_idle": True})
+
+            denial = {
+                "probe": "cwd_stat",
+                "snapshot_stage": "consumers",
+                "pid": 123,
+                "errno": 13,
+                "uid_classified": True,
+            }
+            observation = {
+                "own_processes": 1,
+                "fds": 0,
+                "scope": "execution_login_host_only",
+                "status": "incomplete",
+                "policy": "owner_attested_idle",
+                "permission_denials": [denial],
+            }
+            for change in (
+                {"status": "complete"},
+                {"policy": "clear"},
+                {"permission_denials": [{**denial, "uid_classified": False}]},
+                {"permission_denials": [{**denial, "probe": "status_read"}]},
+                {"permission_denials": [{**denial, "snapshot_stage": "before_snapshot"}]},
+                {"permission_denials": [denial] * (cleanup.LIMITS["permission_denials"] + 1)},
+            ):
+                validator = runner.Events(attested)
+                validator.accept(event(validator, event="quota_before"))
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    validator.accept(
+                        event(validator, event="consumers", observation={**observation, **change})
+                    )
+            validator = runner.Events(attested)
+            validator.accept(event(validator, event="quota_before"))
+            validator.accept(event(validator, event="consumers", observation=observation))
+            validator.accept(event(validator, event="admitted"))
+            validator.accept(event(validator, event="mutation_started"))
+
+    def test_attested_payload_and_exclusive_receipt_bind_explicit_owner_attestation(self):
+        from scripts.slurm import pace_soccer_cleanup_runner as runner
+
+        with self.fixture() as (cleanup, plan, roots, adjacent):
+            plan.update(mode=cleanup.ATTESTED_MODE, owner_attested_idle=True)
+            source = runner.payload(plan, runner.code_hashes())
+            final_call: Any = ast.parse(source).body[-1]
+            encoded_plan = final_call.value.args[0].args[0].args[0].value
+            self.assertEqual(json.loads(base64.b64decode(encoded_plan)), plan)
+            receipt = adjacent / "attested.jsonl"
+            with (
+                patch.object(runner.sys.stdin, "isatty", return_value=True),
+                patch.object(runner, "prepare", return_value=plan),
+                patch.object(runner, "payload", return_value="inert fixture"),
+                patch.object(
+                    runner.subprocess, "Popen", side_effect=OSError("inert dispatch failure")
+                ) as popen,
+            ):
+                with self.assertRaises(OSError):
+                    runner.execute(receipt, runner.code_digest(), mode=cleanup.ATTESTED_MODE)
+                popen.assert_called_once()
+                popen.reset_mock()
+                with self.assertRaises(FileExistsError):
+                    runner.execute(receipt, runner.code_digest(), mode=cleanup.ATTESTED_MODE)
+                popen.assert_not_called()
+            rows = [json.loads(line) for line in receipt.read_text().splitlines()]
+            self.assertEqual([row["kind"] for row in rows], ["prepared", "dispatch", "outcome"])
+            self.assertTrue(
+                all(
+                    row["mode"] == cleanup.ATTESTED_MODE and row["owner_attested_idle"] is True
+                    for row in rows
+                )
+            )
+            self.assertEqual(rows[-1]["status"], "unknown")
 
     def test_diagnostic_receipt_and_payload_bind_mode_with_fresh_receipt(self):
         from scripts.slurm import pace_soccer_cleanup_runner as runner
