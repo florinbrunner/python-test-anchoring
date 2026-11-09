@@ -4429,6 +4429,21 @@ class DirectoryReviewTests(unittest.TestCase):
 
 
 class SourceSnapshotTests(unittest.TestCase):
+    def test_local_shared_ancestor_is_rejected(self):
+        from scripts.slurm import pace_source_compare as compare
+
+        # Positive fixtures use private home directories on macOS and Linux;
+        # shared /tmp must not cause unrelated negative tests to pass early.
+        with tempfile.TemporaryDirectory(dir=Path.home()) as temporary:
+            root = Path(temporary).resolve()
+            shared = root / "shared"
+            shared.mkdir()
+            shared.chmod(0o777)
+            item = shared / "recipe.py"
+            item.write_bytes(b"inert")
+            with self.assertRaisesRegex(ValueError, "Untrusted local ancestor"):
+                compare.read_local(item, 256, root=root)
+
     def metadata(self):
         from scripts.slurm import pace_source_snapshot as source
 
@@ -4464,7 +4479,7 @@ class SourceSnapshotTests(unittest.TestCase):
     def test_scope_preserves_recipes_and_actual_trial_overrides_without_checkpoint_bodies(self):
         from scripts.slurm import pace_source_snapshot as source
 
-        with tempfile.TemporaryDirectory() as temporary:
+        with tempfile.TemporaryDirectory(dir=Path.home()) as temporary:
             root = Path(temporary) / "soccer-twos-starter-main"
             root.mkdir()
             trial_path = (
@@ -4500,7 +4515,7 @@ class SourceSnapshotTests(unittest.TestCase):
         from scripts.slurm import pace_source_snapshot as source
 
         for condition in ("symlink", "hardlink", "file_size", "byte_budget", "file_count", "race", "mount"):
-            with self.subTest(condition=condition), tempfile.TemporaryDirectory() as temporary:
+            with self.subTest(condition=condition), tempfile.TemporaryDirectory(dir=Path.home()) as temporary:
                 root = Path(temporary) / "soccer-twos-starter-main"
                 root.mkdir()
                 item = root / "recipe.py"
@@ -4589,7 +4604,7 @@ class SourceSnapshotTests(unittest.TestCase):
         from scripts.slurm import pace_source_snapshot as source
         from scripts.slurm import pace_source_snapshot_validation as validation
 
-        with tempfile.TemporaryDirectory() as temporary:
+        with tempfile.TemporaryDirectory(dir=Path.home()) as temporary:
             directory = Path(temporary).resolve()
             root = directory / "soccer-twos-starter-main"
             root.mkdir()
@@ -4627,7 +4642,7 @@ class SourceSnapshotTests(unittest.TestCase):
     def test_local_candidate_symlink_and_private_report_permissions_refused(self):
         from scripts.slurm import pace_source_compare as compare
 
-        with tempfile.TemporaryDirectory() as temporary:
+        with tempfile.TemporaryDirectory(dir=Path.home()) as temporary:
             root = Path(temporary).resolve()
             original = root / "original"
             original.write_bytes(b"inert")
@@ -4646,7 +4661,7 @@ class SourceSnapshotTests(unittest.TestCase):
         from scripts.slurm import pace_source_snapshot as source
         from scripts.slurm import pace_source_snapshot_validation as validation
 
-        with tempfile.TemporaryDirectory() as temporary:
+        with tempfile.TemporaryDirectory(dir=Path.home()) as temporary:
             folder = Path(temporary).resolve()
             root = folder / "soccer-twos-starter-main"
             root.mkdir()
@@ -4727,7 +4742,7 @@ class SourceSnapshotTests(unittest.TestCase):
         from scripts.slurm import pace_source_snapshot as source
 
         for limit in ("depth", "entries", "time"):
-            with self.subTest(limit=limit), tempfile.TemporaryDirectory() as temporary:
+            with self.subTest(limit=limit), tempfile.TemporaryDirectory(dir=Path.home()) as temporary:
                 root = Path(temporary) / "soccer-twos-starter-main"
                 (root / "scripts/deeper").mkdir(parents=True)
                 (root / "scripts/deeper/recipe.py").write_bytes(b"inert")
@@ -4752,7 +4767,7 @@ from unittest.mock import patch
 from tests.inference.test_pace_preflight import DirectoryReviewTests
 from scripts.slurm import pace_source_snapshot as source
 from scripts.slurm import pace_storage as base
-with tempfile.TemporaryDirectory() as temporary:
+with tempfile.TemporaryDirectory(dir=pathlib.Path.home()) as temporary:
     root = pathlib.Path(temporary) / 'soccer-twos-starter-main'
     root.mkdir()
     def blocked_cleanup(chain):
@@ -4766,7 +4781,7 @@ with tempfile.TemporaryDirectory() as temporary:
          patch.object(source, 'collect', side_effect=lambda: source.directory(root, source.budget())):
         source.main()
 """
-        with tempfile.TemporaryDirectory() as temporary:
+        with tempfile.TemporaryDirectory(dir=Path.home()) as temporary:
             marker = Path(temporary) / "cleanup-marker"
             started = time.monotonic()
             result = subprocess.run(
@@ -4781,7 +4796,7 @@ with tempfile.TemporaryDirectory() as temporary:
         from scripts.slurm import pace_source_snapshot as source
         from scripts.slurm import pace_source_snapshot_validation as validation
 
-        with tempfile.TemporaryDirectory() as temporary:
+        with tempfile.TemporaryDirectory(dir=Path.home()) as temporary:
             root = Path(temporary) / "soccer-twos-starter-main"
             root.mkdir()
             (root / "recipe.py").write_bytes(b"inert")
@@ -4804,7 +4819,7 @@ with tempfile.TemporaryDirectory() as temporary:
     def test_actual_local_descriptor_mount_identity_and_failed_observation(self):
         from scripts.slurm import pace_source_compare as compare
 
-        with tempfile.TemporaryDirectory() as temporary:
+        with tempfile.TemporaryDirectory(dir=Path.home()) as temporary:
             root = Path(temporary).resolve()
             item = root / "recipe.py"
             item.write_bytes(b"inert")
@@ -4833,7 +4848,7 @@ with tempfile.TemporaryDirectory() as temporary:
         from scripts.slurm import pace_source_compare as compare
 
         for alias in ("root", "directory", "file"):
-            with self.subTest(alias=alias), tempfile.TemporaryDirectory() as temporary:
+            with self.subTest(alias=alias), tempfile.TemporaryDirectory(dir=Path.home()) as temporary:
                 parent = Path(temporary).resolve()
                 root = parent / "candidate"
                 nested = root / "scripts"
