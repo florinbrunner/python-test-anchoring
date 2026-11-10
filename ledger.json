@@ -63257,6 +63257,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794343046,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "5a07dafa-3e24-499d-a510-99f5d30a308d",
+          "base": "main",
+          "epoch": 1,
+          "head": "5e688bcc0acfd617e73521d79e2311330a631495",
+          "merge_commit": "17bc48ba484f97d86e26692aed23835e2b6844d2",
+          "merged": true,
+          "pr": 125,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T039"
+        },
+        "op": "c79d8498-b513-4bf9-a381-2fc78476c499",
+        "pr": 125,
+        "task": "T039"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794344385,
+          "progress": "Implemented pinned packet catalog, local HTTP persistence and guided interface; all 383 make check tests pass. Browser QA and independent full-app review in progress.",
+          "session": "5a07dafa-3e24-499d-a510-99f5d30a308d",
+          "started_at": 1794339935
+        },
+        "op": "c79d8498-b513-4bf9-a381-2fc78476c499",
+        "state": "done",
+        "submission": {
+          "head": "5e688bcc0acfd617e73521d79e2311330a631495",
+          "pr": 125,
+          "submitted_at": 1794340979
+        },
+        "task": "T039"
+      }
     }
   ],
   "intake": {
@@ -82744,6 +82786,28 @@
         "task": "_intake"
       }
     },
+    "c79d8498-b513-4bf9-a381-2fc78476c499": {
+      "fingerprint": "2f6f34cd8f55872596bd20b9474aba17c4c74d7c32600a48a730960728f59d38",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794344385,
+          "progress": "Implemented pinned packet catalog, local HTTP persistence and guided interface; all 383 make check tests pass. Browser QA and independent full-app review in progress.",
+          "session": "5a07dafa-3e24-499d-a510-99f5d30a308d",
+          "started_at": 1794339935
+        },
+        "op": "c79d8498-b513-4bf9-a381-2fc78476c499",
+        "state": "done",
+        "submission": {
+          "head": "5e688bcc0acfd617e73521d79e2311330a631495",
+          "pr": 125,
+          "submitted_at": 1794340979
+        },
+        "task": "T039"
+      }
+    },
     "c7d6f3d9-669e-4c61-b6b8-63cf5164e195": {
       "fingerprint": "7042c3f8b3d79855c78e79399ad0d015183d68b74e554f9f2d63e7af4d383280",
       "result": {
@@ -90394,12 +90458,13 @@
         "session": "5a07dafa-3e24-499d-a510-99f5d30a308d",
         "started_at": 1794339935
       },
+      "merge_commit": "17bc48ba484f97d86e26692aed23835e2b6844d2",
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "human-review-app"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "5e688bcc0acfd617e73521d79e2311330a631495",
         "pr": 125,
