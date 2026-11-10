@@ -1142,5 +1142,31 @@
     "gate": null,
     "milestone": "M2",
     "issue": 120
+  },
+  {
+    "id": "T039",
+    "title": "Build a local interactive human review app",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [],
+    "allowed_paths": [
+      "scripts/human_review/**",
+      "tests/human_review/**",
+      "docs/operations/human-review-app.md"
+    ],
+    "resources": [
+      "human-review-app"
+    ],
+    "acceptance": [
+      "Provide a local-only browser interface and easy launcher for pinned human specification/reference and oracle review packets, including Mbpp/429 and the pending development references; show an explicit balanced three-person assignment view",
+      "Guide inspection of exact source, domain, prepared cases and existing evidence without executing reference/generated Python or changing supplied source/protocol artifacts; bind viewed materials and submitted attestations to source revisions and hashes",
+      "Save resumable local drafts and explicit immutable human-entered verdicts, rationale, inspected materials and exposure/assistance declarations; preserve distinct reviewer identities and independent review visibility, and export records for lead reconciliation without automatically granting scientific approval",
+      "Use loopback-only serving and local assets, validate and bound writes, keep saved reviews outside Git and provide meaningful persistence, content-binding and request-boundary tests plus browser workflow verification; run make check and make audit",
+      "Keep scientific candidate custody and two-human validation unchanged; no remote upload, paid service, model download, generated-code execution or coursework submission"
+    ],
+    "gate": null,
+    "milestone": "M1",
+    "issue": 123
   }
 ]
