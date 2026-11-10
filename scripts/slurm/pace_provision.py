@@ -39,7 +39,12 @@ SCONTROL = Path("/opt/slurm/current/bin/scontrol")
 QUOTA = Path("/opt/pace-common/bin/pace-quota")
 CEILING = 20_000_000_000
 RESERVE = 2_000_000_000
+ENTRY_CEILING = 200_000
 MAX_RECEIPT = 10_000_000
+# Remaining admission/pip/inventory/outcome or failure receipts, directory growth
+# and the bounded launch log must still fit after crediting consumed reserve.
+FINAL_RECEIPT_BYTES = 5 * MAX_RECEIPT + 26_000_000 + MAX_LOG_BYTES + 16 * 65536
+FINAL_RECEIPT_ENTRIES = 16
 FILES = frozenset(
     {
         "scripts/slurm/__init__.py",
@@ -88,6 +93,8 @@ class Admission:
     observed_monotonic: float
     job_text: str
     quota_text: str
+    filesystem_free_bytes: int = 0
+    filesystem_free_entries: int = 0
 
 
 def quota_headroom(text: str) -> tuple[int, int]:
@@ -250,8 +257,16 @@ def _command(
     return result
 
 
-def fresh_admission(job_id: str, deadline: float) -> Admission:
+def fresh_admission(
+    job_id: str,
+    deadline: float,
+    *,
+    required_bytes: int = CEILING,
+    required_entries: int = ENTRY_CEILING,
+) -> Admission:
     """Verify live job metadata; the launcher separately proves process membership."""
+    if any(type(value) is not int or value < 0 for value in (required_bytes, required_entries)):
+        raise ValueError("Invalid remaining capacity requirement")
     _target()
     fd = wheels._directory(COURSE, private=True)
     try:
@@ -260,8 +275,8 @@ def fresh_admission(job_id: str, deadline: float) -> Admission:
         if (
             not (4096 <= unit <= 65536)
             or unit & (unit - 1)
-            or fs.f_bavail * fs.f_frsize < CEILING
-            or fs.f_favail < 200_000
+            or fs.f_bavail * fs.f_frsize < required_bytes
+            or fs.f_favail < required_entries
         ):
             raise ValueError("Insufficient or unsupported filesystem capacity")
     finally:
@@ -278,11 +293,21 @@ def fresh_admission(job_id: str, deadline: float) -> Admission:
     ).output.decode("utf-8")
     quota = _command([str(QUOTA)], min(deadline, time.monotonic() + 15), limit=32_768).output.decode("utf-8")
     free, entries = quota_headroom(quota)
-    if free < CEILING or entries < 200_000:
+    if free < required_bytes or entries < required_entries:
         raise ValueError("Insufficient conservative user quota")
     remaining = job_admission(job, job_id, socket.gethostname())
     return Admission(
-        job_id, socket.gethostname(), remaining, free, entries, unit, time.monotonic(), job, quota
+        job_id,
+        socket.gethostname(),
+        remaining,
+        free,
+        entries,
+        unit,
+        time.monotonic(),
+        job,
+        quota,
+        fs.f_bavail * fs.f_frsize,
+        fs.f_favail,
     )
 
 
@@ -428,6 +453,143 @@ def _venv_admission(deadline: float, receipt: Path) -> None:
         raise ValueError("Target venv scheme differs from reviewed layout")
 
 
+def _wheel_bindings(admitted: tuple[wheels.Wheel, ...]) -> dict[str, Any]:
+    """Bind the verified layout's staged files without following replacements."""
+    root = wheels._directory(COURSE / "staging/wheels", private=True)
+    try:
+        result = {}
+        for wheel in admitted:
+            info = os.stat(wheel.filename, dir_fd=root, follow_symlinks=False)
+            if (
+                not stat.S_ISREG(info.st_mode)
+                or info.st_uid != os.getuid()
+                or info.st_nlink != 1
+                or info.st_mode & 0o022
+                or info.st_size != wheel.size
+            ):
+                raise ValueError("Unsafe staged layout input")
+            result[wheel.filename] = {"sha256": wheel.sha256, "identity": list(install._identity(info))}
+        return result
+    finally:
+        os.close(root)
+
+
+def _strict_json(raw: bytes) -> Any:
+    def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate phase receipt field")
+            result[key] = value
+        return result
+
+    return json.loads(raw, object_pairs_hook=unique)
+
+
+def _pre_pip_requirements(
+    inputs: ReviewedInputs,
+    reviewed_sha256: str,
+    attempt: Path,
+    spec_hash: str,
+    worker_output: bytes,
+    deadline: float,
+) -> dict[str, Any]:
+    """Validate the exact supervised layout, then measure U and unconsumed R.
+
+    Staging and the empty venv are already in U. Only the fixed, disjoint
+    checkout/log/attempt trees consume the 2 GB reserve. Bracket U
+    with matching reserve measurements; quota observations remain non-atomic.
+    """
+    _verify_inputs(inputs, reviewed_sha256)
+    if hashlib.sha256(wheels._read(attempt / "inputs.json")).hexdigest() != spec_hash:
+        raise ValueError("Phase inputs changed")
+    raw = wheels._read(attempt / "layout.json")
+    expected_output = {"phase": "layout", "recorded": True, "receipt_sha256": hashlib.sha256(raw).hexdigest()}
+    if _strict_json(worker_output) != expected_output:
+        raise ValueError("Layout receipt differs from supervised worker output")
+    record = _strict_json(raw)
+    if not isinstance(record, dict) or set(record) != {
+        "version",
+        "phase",
+        "spec_sha256",
+        "reviewed_sha256",
+        "venv",
+        "wheels",
+        "layout",
+    }:
+        raise ValueError("Malformed installation layout receipt")
+    admitted = wheels.load_inventory(
+        CHECKOUT / "records/compute/2026-11-07-wheel-admission",
+        CHECKOUT / "requirements/inference.txt",
+        manifest_sha256=inputs.files["records/compute/2026-11-07-wheel-admission/SHA256SUMS"],
+    )
+    if (
+        type(record["version"]) is not int
+        or record["version"] != 1
+        or record["phase"] != "layout"
+        or record["spec_sha256"] != spec_hash
+        or record["reviewed_sha256"] != reviewed_sha256
+        or record["venv"] != str(COURSE / "venvs/inference")
+        or json.dumps(record["wheels"], sort_keys=True)
+        != json.dumps(_wheel_bindings(admitted), sort_keys=True)
+    ):
+        raise ValueError("Installation layout input binding changed")
+    values = record["layout"]
+    if (
+        not isinstance(values, dict)
+        or set(values)
+        != {"additional_bytes", "additional_entries", "wheel_count", "member_count", "allocation_unit"}
+        or any(type(value) is not int or value < 0 for value in values.values())
+        or values["allocation_unit"] != inputs.allocation_unit_upper_bound
+        or values["wheel_count"] != len(admitted)
+        or values["member_count"] != sum(wheel.entries for wheel in admitted)
+    ):
+        raise ValueError("Invalid remaining installation layout")
+    estimate = layout.InstallationLayout(**values)
+    reserve_paths = (COURSE / "checkouts", COURSE / "logs", attempt)
+
+    def reserve_usage() -> dict[str, runtime.AllocationSnapshot]:
+        return {path.name: runtime.course_allocation(path, deadline=deadline) for path in reserve_paths}
+
+    consumed = reserve_usage()
+    snapshot = runtime.course_allocation(COURSE, deadline=deadline)
+    if consumed != reserve_usage():
+        raise ValueError("Reserve allocation changed during admission")
+    unit = inputs.allocation_unit_upper_bound
+    existing_bytes = _charged(snapshot, unit)
+    consumed_bytes = sum(_charged(item, unit) for item in consumed.values())
+    consumed_entries = sum(item.entries for item in consumed.values())
+    if (
+        consumed_bytes > existing_bytes
+        or consumed_entries > snapshot.entries
+        or consumed_bytes + FINAL_RECEIPT_BYTES > RESERVE
+    ):
+        raise ValueError("Inconsistent or exhausted checkout/log/result reserve")
+    remaining_bytes = RESERVE - consumed_bytes
+    remaining_entries = FINAL_RECEIPT_ENTRIES
+    required_bytes = estimate.additional_bytes + remaining_bytes
+    required_entries = estimate.additional_entries + remaining_entries
+    result = {
+        "layout_sha256": expected_output["receipt_sha256"],
+        "existing": asdict(snapshot),
+        "existing_charged_bytes": existing_bytes,
+        "layout": values,
+        "reserve_consumed": {name: asdict(item) for name, item in consumed.items()},
+        "remaining_reserve_bytes": remaining_bytes,
+        "remaining_reserve_entries": remaining_entries,
+        "required_bytes": required_bytes,
+        "required_entries": required_entries,
+        "course_budget_fits": (
+            existing_bytes + required_bytes <= CEILING
+            and snapshot.entries + required_entries <= ENTRY_CEILING
+        ),
+    }
+    if not result["course_budget_fits"]:
+        _write(attempt / "pre-pip-requirements.json", result)
+        raise ValueError("Installed peak exceeds course budget")
+    return result
+
+
 def _worker(arguments: list[str]) -> None:
     """Private phase entry; parent supplies exact spec bytes and hard supervision."""
     _target()
@@ -486,20 +648,24 @@ def _worker(arguments: list[str]) -> None:
         )
         result = {"bootstrap": "pip26.3"}
     elif phase == "layout":
-        snapshot = runtime.course_allocation(COURSE, deadline=deadline)
+        bindings = _wheel_bindings(admitted)
         estimate = layout.estimate_installation(
             [(wheelhouse / w.filename, w) for w in admitted],
             venv,
             allocation_unit=inputs.allocation_unit_upper_bound,
             deadline=deadline,
         )
-        if (
-            _charged(snapshot, inputs.allocation_unit_upper_bound) + estimate.additional_bytes + RESERVE
-            > CEILING
-            or snapshot.entries + estimate.additional_entries > 200_000
-        ):
-            raise ValueError("Installed peak exceeds course budget")
-        result = {"existing": asdict(snapshot), "layout": asdict(estimate), "reserved_bytes": RESERVE}
+        if bindings != _wheel_bindings(admitted):
+            raise ValueError("Staged layout input changed")
+        result = {
+            "version": 1,
+            "phase": "layout",
+            "spec_sha256": spec_hash,
+            "reviewed_sha256": spec["reviewed_sha256"],
+            "venv": str(venv),
+            "wheels": bindings,
+            "layout": asdict(estimate),
+        }
     else:
         result = {
             "packages": [
@@ -517,8 +683,17 @@ def _worker(arguments: list[str]) -> None:
             "base_libc": platform.libc_ver(),
             "runtime_verified": False,
         }
-    _write(COURSE / attempt_name / f"{phase}.json", result, limit=26_000_000)
-    print(json.dumps({"phase": phase, "recorded": True}))
+    receipt = COURSE / attempt_name / f"{phase}.json"
+    _write(receipt, result, limit=26_000_000)
+    print(
+        json.dumps(
+            {
+                "phase": phase,
+                "recorded": True,
+                "receipt_sha256": hashlib.sha256(wheels._read(receipt, 26_000_000)).hexdigest(),
+            }
+        )
+    )
 
 
 def _run_prepared(inputs: ReviewedInputs, *, reviewed_sha256: str, job_id: str) -> Path:
@@ -566,10 +741,10 @@ def _run_prepared(inputs: ReviewedInputs, *, reviewed_sha256: str, job_id: str) 
             os.mkdir(COURSE / relative, 0o700)
         code = "import sys; sys.path.insert(0,sys.argv[1]); from scripts.slurm.pace_provision import _worker; _worker(sys.argv[2:])"
 
-        def phase(name: str) -> None:
+        def phase(name: str) -> bytes:
             # Same checkout/bytes remain exclusively owned throughout this attempt.
             _verify_inputs(inputs, reviewed_sha256)
-            _command(
+            return _command(
                 [
                     str(metadata.KNOWN_PYTHON),
                     "-I",
@@ -585,7 +760,7 @@ def _run_prepared(inputs: ReviewedInputs, *, reviewed_sha256: str, job_id: str) 
                 ],
                 deadline,
                 receipt=attempt / f"{name}-command.json",
-            )
+            ).output
 
         phase("stage")
         phase("extract")
@@ -611,8 +786,17 @@ def _run_prepared(inputs: ReviewedInputs, *, reviewed_sha256: str, job_id: str) 
             receipt=attempt / "venv-command.json",
         )
         _venv_admission(deadline, attempt / "venv-scheme.json")
-        phase("layout")
-        refreshed = fresh_admission(job_id, deadline)
+        output = phase("layout")
+        requirements = _pre_pip_requirements(inputs, reviewed_sha256, attempt, spec_hash, output, deadline)
+        try:
+            refreshed = fresh_admission(
+                job_id,
+                deadline,
+                required_bytes=requirements["required_bytes"],
+                required_entries=requirements["required_entries"],
+            )
+        finally:
+            _write(attempt / "pre-pip-requirements.json", requirements)
         if refreshed.allocation_unit > inputs.allocation_unit_upper_bound:
             raise ValueError("Observed allocation unit exceeds reviewed bound")
         deadline = min(deadline, time.monotonic() + refreshed.remaining_seconds - 20)

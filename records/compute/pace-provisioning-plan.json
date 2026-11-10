@@ -2,7 +2,7 @@
   "version": 1,
   "task": "T030",
   "owner": "Florin lead; Christopher accountable for inference",
-  "status": "Partial preparation; cleanup and read-only home assessment completed and reconciled. Home has 24.55 GB nominal user-quota headroom. November 10 proposal revision removes unnecessary repeated full-budget headroom gates; no root approval or provisioning.",
+  "status": "Partial preparation; cleanup and read-only home assessment reconciled. The local controller now checks remaining installation growth before pip, with verified layout and fresh usage/reserve accounting. Home-root, native-quota, initial admission and manual transport adaptation remain unfinished; no root approval or provisioning.",
   "recorded_date": "2026-11-07",
   "launch_authorized": false,
   "provisioning_authorized": false,
@@ -505,6 +505,11 @@
       "course_budget_provenance": "T029 PR88 proposed 20 GB (12 GB environment, 6 GB caches, 2 GB records); agent lead Issue89 and catalog PR90 made it a reviewed T030 acceptance criterion. No direct owner numerical instruction was found in the inspected original Issues/PRs. Retain the current task ceiling; any increase needs an explicit reviewed task/plan amendment.",
       "engineering_defaults": "Repeated 20 GB free-space gates, 200000 entries, 2 CPUs/8 GiB/30 minutes, fixed 64 KiB model/probe and one-attempt wording were agent-selected, not established site maxima or direct owner numerical requirements. Keep useful defaults adjustable through engineering review within authorized scope.",
       "supersedes": "The policy proposal at 90d9e45, including its repeated 20 GB free floor, mandatory fixed-model probe and no-recalibration rule. Historical reports, code and observations remain unchanged."
+    },
+    "implementation_progress": {
+      "pre_pip_controller": "The supervised layout receipt binds its input spec, reviewed files, target venv and exact staged-wheel identities. The parent verifies its digest and fields, measures current course usage and disjoint checkout/log/current-attempt reserve usage, and rejects inconsistent or exhausted reserve. Only remaining installation growth plus unconsumed byte reserve and finite remaining receipt entries are compared with fresh native-user and shared-filesystem headroom. The whole course must separately fit its total byte/entry ceiling.",
+      "preserved_boundaries": "Initial/root/job-entry admission, scratch root/quota route and allocation-bound semantics remain unchanged. This narrow correction neither implements nor authorizes the home command; existing failure/no-retry/locked-input and remote-execution gates remain.",
+      "next_action": "Finish home-root/native-quota/initial-phase admission and review-authority/transport binding, then obtain independent exact-command review and technical CI before the progress chat presents the home-root/write scope decision."
     }
   }
 }

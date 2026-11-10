@@ -1696,6 +1696,7 @@ class InstallerControllerTests(unittest.TestCase):
     def prepared(self, root):
         source = Path(__file__).resolve().parents[2]
         checkout = root / "checkouts/pilot"
+        (root / "checkouts").mkdir(mode=0o700)
         log_directory = root / "logs"
         log_directory.mkdir(mode=0o700)
         (log_directory / "cpu-123.log").write_bytes(b"")
@@ -1712,6 +1713,291 @@ class InstallerControllerTests(unittest.TestCase):
         return provision.Admission(
             "123", "ice-node", 1740, 50_000_000_000, 800_000, 4096, time.monotonic(), self.job(), self.quota()
         )
+
+    def installation_command(self, root, commands, fixture, *, change_layout=None):
+        raw, wheel = fixture
+
+        def command(argv, deadline, **kwargs):
+            commands.append(argv)
+            if "venv" in argv:
+                (root / "venvs/inference/lib/python3.11/site-packages").mkdir(parents=True)
+            elif "stage" == argv[-2]:
+                (root / "staging/wheels" / wheel.filename).write_bytes(raw)
+            elif "layout" == argv[-2]:
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    provision._worker(argv[-4:])
+                if change_layout is not None:
+                    return change_layout(root / argv[-1], output.getvalue().encode())
+                return runtime.CommandResult("ok", 0, output.getvalue().encode(), True, True, None)
+            return runtime.CommandResult("ok", 0, b"{}", True, True, None)
+
+        return command
+
+    @contextmanager
+    def pre_pip_fixture(self, *, estimate=None):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            checkout, inputs = self.prepared(root)
+            attempt = root / "attempt-12345678-1234-4234-8234-123456789abc"
+            attempt.mkdir(mode=0o700)
+            (root / "staging/wheels").mkdir(parents=True, mode=0o700)
+            (root / "venvs/inference/lib/python3.11/site-packages").mkdir(parents=True)
+            raw, wheel = InstallationLayoutTests().fixture()
+            (root / "staging/wheels" / wheel.filename).write_bytes(raw)
+            provision._write(
+                attempt / "inputs.json",
+                {
+                    "files": inputs.files,
+                    "allocation_unit_upper_bound": 4096,
+                    "reviewed_sha256": inputs.digest(),
+                    "phase_seconds": 10,
+                },
+            )
+            spec_hash = hashlib.sha256((attempt / "inputs.json").read_bytes()).hexdigest()
+            with (
+                patch.object(provision, "COURSE", root),
+                patch.object(provision, "CHECKOUT", checkout),
+                patch.object(provision, "_target"),
+                patch.object(provision.wheels, "load_inventory", return_value=(wheel,)),
+                ExitStack() as stack,
+            ):
+                if estimate is not None:
+                    stack.enter_context(
+                        patch.object(layout, "estimate_installation", return_value=estimate(wheel))
+                    )
+                output = io.StringIO()
+                previous = os.umask(0o077)
+                try:
+                    with redirect_stdout(output):
+                        provision._worker([str(attempt / "inputs.json"), spec_hash, "layout", attempt.name])
+                finally:
+                    os.umask(previous)
+                yield root, inputs, attempt, spec_hash, output.getvalue().encode()
+
+    def test_remaining_budget_counts_staging_and_consumed_reserve_once(self):
+        def estimate(wheel):
+            return layout.InstallationLayout(13_000_000_000, 100_000, 1, wheel.entries, 4096)
+
+        with self.pre_pip_fixture(estimate=estimate) as (root, inputs, attempt, spec_hash, output):
+            usage = {
+                root: runtime.AllocationSnapshot(6_000_000_000, 60_000, 4096, False),
+                root / "checkouts": runtime.AllocationSnapshot(1_000_000_000, 50, 4096, False),
+                root / "logs": runtime.AllocationSnapshot(100_000_000, 2, 4096, False),
+                attempt: runtime.AllocationSnapshot(100_000_000, 8, 4096, False),
+            }
+            with (
+                patch.object(provision, "_verify_inputs"),
+                patch.object(runtime, "course_allocation", side_effect=lambda path, **kwargs: usage[path]),
+            ):
+                result = provision._pre_pip_requirements(
+                    inputs, inputs.digest(), attempt, spec_hash, output, time.monotonic() + 5
+                )
+            self.assertEqual(result["remaining_reserve_bytes"], 800_000_000)
+            self.assertEqual(result["required_bytes"], 13_800_000_000)
+            self.assertEqual(result["required_entries"], 100_000 + provision.FINAL_RECEIPT_ENTRIES)
+            self.assertTrue(result["course_budget_fits"])
+            self.assertEqual(set(result["reserve_consumed"]), {"checkouts", "logs", attempt.name})
+
+    def test_changed_or_excess_reserve_credit_refused(self):
+        for defect in ("changed", "excess", "exhausted"):
+            with (
+                self.subTest(defect=defect),
+                self.pre_pip_fixture() as (root, inputs, attempt, spec_hash, output),
+            ):
+                calls = 0
+
+                def usage(path, *, defect=defect, **kwargs):
+                    nonlocal calls
+                    if path == root:
+                        return runtime.AllocationSnapshot(
+                            100_000_000 if defect == "excess" else 3_000_000_000, 100, 4096, False
+                        )
+                    calls += 1
+                    size = 100_000_000 if defect != "exhausted" else 660_000_000
+                    if defect == "changed" and calls > 3:
+                        size += 4096
+                    return runtime.AllocationSnapshot(size, 10, 4096, False)
+
+                with (
+                    patch.object(provision, "_verify_inputs"),
+                    patch.object(runtime, "course_allocation", side_effect=usage),
+                    self.assertRaisesRegex(ValueError, "[Rr]eserve"),
+                ):
+                    provision._pre_pip_requirements(
+                        inputs, inputs.digest(), attempt, spec_hash, output, time.monotonic() + 5
+                    )
+
+    def test_remaining_layout_refuses_course_byte_and_entry_overflow(self):
+        for defect in ("bytes", "entries"):
+
+            def estimate(wheel, defect=defect):
+                return layout.InstallationLayout(
+                    provision.CEILING if defect == "bytes" else 1,
+                    provision.ENTRY_CEILING if defect == "entries" else 1,
+                    1,
+                    wheel.entries,
+                    4096,
+                )
+
+            with (
+                self.subTest(defect=defect),
+                self.pre_pip_fixture(estimate=estimate) as (_, inputs, attempt, spec_hash, output),
+            ):
+                with self.assertRaisesRegex(ValueError, "course budget"):
+                    provision._pre_pip_requirements(
+                        inputs, inputs.digest(), attempt, spec_hash, output, time.monotonic() + 5
+                    )
+                self.assertFalse(
+                    json.loads((attempt / "pre-pip-requirements.json").read_bytes())["course_budget_fits"]
+                )
+
+    def test_layout_receipt_refuses_malformed_or_changed_requirements_and_bindings(self):
+        for defect in (
+            "hash",
+            "duplicate",
+            "negative",
+            "boolean",
+            "fraction",
+            "unit",
+            "venv",
+            "spec",
+            "wheel",
+            "unsafe-wheel",
+        ):
+            with (
+                self.subTest(defect=defect),
+                self.pre_pip_fixture() as (root, inputs, attempt, spec_hash, output),
+            ):
+                path = attempt / "layout.json"
+                record = json.loads(path.read_bytes())
+                if defect == "negative":
+                    record["layout"]["additional_bytes"] = -1
+                elif defect == "boolean":
+                    record["layout"]["additional_entries"] = True
+                elif defect == "fraction":
+                    record["layout"]["additional_bytes"] = 1.5
+                elif defect == "unit":
+                    record["layout"]["allocation_unit"] = 65536
+                elif defect == "venv":
+                    record["venv"] = str(root / "other")
+                elif defect == "spec":
+                    record["spec_sha256"] = "0" * 64
+                elif defect in ("wheel", "unsafe-wheel"):
+                    staged = next((root / "staging/wheels").iterdir())
+                    if defect == "wheel":
+                        staged.write_bytes(b"changed")
+                    else:
+                        staged.chmod(0o666)
+                raw = json.dumps(record).encode()
+                if defect == "duplicate":
+                    raw = raw.replace(
+                        b'"additional_bytes":', b'"additional_bytes": 0, "additional_bytes":', 1
+                    )
+                path.chmod(0o600)
+                path.write_bytes(raw)
+                if defect != "hash":
+                    output = json.dumps(
+                        {
+                            "phase": "layout",
+                            "recorded": True,
+                            "receipt_sha256": hashlib.sha256(raw).hexdigest(),
+                        }
+                    ).encode()
+                with self.assertRaises(ValueError):
+                    provision._pre_pip_requirements(
+                        inputs, inputs.digest(), attempt, spec_hash, output, time.monotonic() + 5
+                    )
+
+    def test_pre_pip_refusal_keeps_receipts_and_never_invokes_pip(self):
+        for defect in ("quota", "filesystem", "entries", "layout"):
+            with self.subTest(defect=defect), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                checkout, inputs = self.prepared(root)
+                commands: list[list[str]] = []
+                fixture = InstallationLayoutTests().fixture()
+
+                def changed(attempt, output):
+                    return runtime.CommandResult("ok", 0, b"{}", True, True, None)
+
+                with (
+                    patch.object(provision, "COURSE", root),
+                    patch.object(provision, "CHECKOUT", checkout),
+                    patch.object(provision, "_target"),
+                    patch.object(
+                        provision,
+                        "fresh_admission",
+                        side_effect=[self.admission(), ValueError(f"Insufficient {defect}")],
+                    ),
+                    patch.object(provision.wheels, "load_inventory", return_value=(fixture[1],)),
+                    patch.object(
+                        provision,
+                        "_command",
+                        side_effect=self.installation_command(
+                            root, commands, fixture, change_layout=changed if defect == "layout" else None
+                        ),
+                    ),
+                    patch.object(provision, "_venv_admission"),
+                    patch.object(provision.metadata, "KNOWN_PYTHON", Path(sys.executable)),
+                    self.assertRaises(ValueError),
+                ):
+                    provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
+                self.assertFalse(any("install" in command for command in commands))
+                attempt = next(root.glob("attempt-*"))
+                self.assertFalse(json.loads((attempt / "failure.json").read_bytes())["automatic_retry"])
+                self.assertTrue((attempt / "layout.json").is_file())
+                if defect != "layout":
+                    self.assertTrue((attempt / "pre-pip-requirements.json").is_file())
+
+    def test_fresh_admission_uses_remaining_capacity_and_preserves_initial_floor(self):
+        invalid: list[tuple[Any, Any]] = [(-1, 1), (True, 1), (1.5, 1), (1, -1), (1, False), (1, 1.5)]
+        for byte_need, entry_need in invalid:
+            with (
+                self.subTest(requirements=(byte_need, entry_need)),
+                self.assertRaisesRegex(ValueError, "Invalid"),
+            ):
+                provision.fresh_admission(
+                    "123", time.monotonic() + 5, required_bytes=byte_need, required_entries=entry_need
+                )
+        required = 3 * 1024**3
+        for fs_bytes, fs_entries, quota_bytes, quota_entries, admitted in (
+            (required, 100, required, 100, True),
+            (required - 1, 100, required, 100, False),
+            (required, 99, required, 100, False),
+            (required, 100, required - 1, 100, False),
+            (required, 100, required, 99, False),
+        ):
+            with tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                fs = SimpleNamespace(
+                    f_frsize=4096, f_bsize=4096, f_bavail=fs_bytes // 4096, f_favail=fs_entries
+                )
+                results = [
+                    runtime.CommandResult("ok", 0, text.encode(), True, True, None)
+                    for text in ("slurm 26.05.4", self.job(), self.quota())
+                ]
+                with (
+                    self.subTest(capacity=(fs_bytes, fs_entries, quota_bytes, quota_entries)),
+                    patch.object(provision, "COURSE", root),
+                    patch.object(provision, "_target"),
+                    patch.object(provision.os, "fstatvfs", return_value=fs),
+                    patch.object(provision.socket, "gethostname", return_value="ice-node"),
+                    patch.object(provision, "_command", side_effect=results),
+                    patch.object(provision, "quota_headroom", return_value=(quota_bytes, quota_entries)),
+                ):
+                    if admitted:
+                        result = provision.fresh_admission(
+                            "123", time.monotonic() + 5, required_bytes=required, required_entries=100
+                        )
+                        self.assertEqual(result.quota_free_bytes_lower_bound, required)
+                        self.assertLess(result.quota_free_bytes_lower_bound, provision.CEILING)
+                    else:
+                        with self.assertRaises(ValueError):
+                            provision.fresh_admission(
+                                "123", time.monotonic() + 5, required_bytes=required, required_entries=100
+                            )
+                    with self.assertRaisesRegex(ValueError, "filesystem capacity"):
+                        provision.fresh_admission("123", time.monotonic() + 5)
 
     def test_changed_export_and_extra_content_refused_before_attempt(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -1748,26 +2034,49 @@ class InstallerControllerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary).resolve()
             checkout, inputs = self.prepared(root)
-            commands = []
-
-            def command(argv, deadline, **kwargs):
-                commands.append(argv)
-                if "venv" in argv:
-                    (root / "venvs/inference/lib/python3.11/site-packages").mkdir(parents=True)
-                return runtime.CommandResult("ok", 0, b"{}", True, True, None)
+            commands: list[list[str]] = []
+            fixture = InstallationLayoutTests().fixture()
 
             with (
                 patch.object(provision, "COURSE", root),
                 patch.object(provision, "CHECKOUT", checkout),
                 patch.object(provision, "_target"),
-                patch.object(provision, "fresh_admission", return_value=self.admission()),
-                patch.object(provision, "_command", side_effect=command),
+                patch.object(
+                    provision,
+                    "fresh_admission",
+                    side_effect=[
+                        self.admission(),
+                        replace(
+                            self.admission(),
+                            quota_free_bytes_lower_bound=3_000_000_000,
+                            quota_free_entries=1000,
+                        ),
+                    ],
+                ) as capacity,
+                patch.object(provision.wheels, "load_inventory", return_value=(fixture[1],)),
+                patch.object(
+                    provision, "_command", side_effect=self.installation_command(root, commands, fixture)
+                ),
                 patch.object(provision, "_venv_admission"),
                 patch.object(provision.metadata, "KNOWN_PYTHON", Path(sys.executable)),
             ):
                 attempt = provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
                 with self.assertRaisesRegex(ValueError, "preparation"):
                     provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
+                self.assertEqual(capacity.call_count, 2)
+                requirements = json.loads((attempt / "pre-pip-requirements.json").read_bytes())
+                self.assertLess(capacity.call_args.kwargs["required_bytes"], provision.RESERVE + 1_000_000)
+                self.assertEqual(capacity.call_args.kwargs["required_bytes"], requirements["required_bytes"])
+                self.assertEqual(
+                    requirements["required_entries"],
+                    requirements["layout"]["additional_entries"] + provision.FINAL_RECEIPT_ENTRIES,
+                )
+                self.assertLess(
+                    json.loads((attempt / "pre-pip-admission.json").read_bytes())[
+                        "quota_free_bytes_lower_bound"
+                    ],
+                    provision.CEILING,
+                )
             pip = [i for i, c in enumerate(commands) if "install" in c]
             self.assertEqual(len(pip), 1)
             self.assertIn("--require-hashes", commands[pip[0]])

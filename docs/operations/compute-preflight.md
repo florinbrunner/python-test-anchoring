@@ -11,9 +11,11 @@ remaining phases, plus unconsumed reserve, with fresh headroom. The current task
 20 GB total course ceiling remains in place. The former approve-one-attempt versus
 hard-guarantee question is superseded; the owner question grants no write authority.
 
-The installer still implements the older scratch policy. This documentation
-revision does not change executable admission or enable a command. The lead owns
-the local adaptation and independent review; the progress chat owns the later
+The controller now checks the remaining installation growth before pip, using the
+verified layout receipt and fresh course/reserve measurements. It still uses the
+older scratch root, quota route and initial admission; the home adaptation and
+manual command are unfinished. The lead owns that adaptation and independent
+review; the progress chat owns the later
 owner scope decision and manual authentication handoff. No repeat home collection
 is needed. November 19 readiness and November 26 recovery remain the targets.
 
@@ -1169,3 +1171,21 @@ partial artifacts are reconciled, a controlled retry can be reviewed within
 explicitly authorized aggregate resources; one attempt is not a permanent ban.
 Preserve evidence, exact wheel locks, course-path confinement and other-project
 boundaries. November 19 readiness and November 26 recovery remain the targets.
+
+### Implemented controller correction
+
+Immediately before pip, the controller now consumes the supervised layout result
+instead of demanding the full course budget again. The receipt binds its input
+specification, reviewed files, target venv and staged-wheel identities; its digest
+must match the supervised worker output. Fresh whole-course usage and matching
+measurements of the disjoint checkout, log and current-attempt trees determine
+unconsumed reserve. Existing staging receives no reserve credit. Inconsistent
+measurements, exhausted receipt space, altered inputs or insufficient remaining
+byte/entry capacity stop before pip and retain failure evidence.
+
+The remaining growth is checked against fresh native-user and filesystem headroom,
+while current usage plus that growth must fit the total course ceiling. Finite
+remaining controller receipts are included. Initial admission still uses the old
+scratch policy; home-root/native-quota support, the initial phase budget and the
+manual command remain required work. This correction is local engineering, not
+remote provisioning or permission to run a command.
