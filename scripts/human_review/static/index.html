@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Review desk · Team 18</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to review workspace</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Review workspace navigation">
+        <a class="brand" href="#queue" aria-label="Team 18 review desk home">
+          <span class="brand-mark" aria-hidden="true">18</span>
+          <span><strong>Review desk</strong><small>PYTHON TEST ANCHORING</small></span>
+        </a>
+        <div class="reviewer-control">
+          <label for="reviewer-select">Reviewing as</label>
+          <select id="reviewer-select" aria-describedby="reviewer-help" disabled>
+            <option>Loading reviewers…</option>
+          </select>
+          <p id="reviewer-help">Choose your own name. Reviews are saved on this computer.</p>
+        </div>
+        <nav class="primary-nav" aria-label="Main">
+          <button type="button" data-route="queue" class="nav-item active"><span aria-hidden="true">▤</span> My queue <span id="queue-count" class="nav-count">—</span></button>
+          <button type="button" data-route="team" class="nav-item"><span aria-hidden="true">◫</span> Team workload</button>
+          <button type="button" data-route="saved" class="nav-item"><span aria-hidden="true">✓</span> Saved reviews <span id="saved-count" class="nav-count">0</span></button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="eyebrow">A HUMAN CHECKPOINT</span>
+          <p>Read the evidence.<br>Make your own call.</p>
+          <small>Saving a record keeps your reasoning for lead verification. It does not approve a research task automatically.</small>
+        </div>
+        <div class="local-status"><span class="status-dot" aria-hidden="true"></span> Local workspace <span id="connection-label">· connecting</span></div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <span id="breadcrumb">Development reviews</span>
+          <span class="topbar-meta"><span class="small-dot" aria-hidden="true"></span> Pinned source materials</span>
+        </header>
+        <main id="main" tabindex="-1"><div class="loading-state"><span class="spinner" aria-hidden="true"></span><h1>Opening your review desk</h1><p>Loading pinned packets and your saved work.</p></div></main>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="material-dialog" class="material-dialog" aria-labelledby="material-title">
+      <header class="dialog-header"><div><span class="eyebrow">PINNED MATERIAL</span><h2 id="material-title">Source material</h2></div><button type="button" class="icon-button" data-action="close-material" aria-label="Close source material">×</button></header>
+      <p id="material-path" class="material-path"></p>
+      <pre id="material-text" class="source-code material-source" tabindex="0"></pre>
+      <footer class="dialog-footer"><label class="check-label"><input type="checkbox" id="material-inspected"> Include this in the materials I inspected</label><a id="material-download" class="button secondary" download>Download exact file</a></footer>
+    </dialog>
+    <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-title">
+      <header class="dialog-header"><div><span class="eyebrow">YOUR REVIEW RECORD</span><h2 id="preview-title">Check before saving</h2></div><button type="button" class="icon-button" data-action="close-preview" aria-label="Close review preview">×</button></header>
+      <div id="preview-content"></div>
+      <div class="attestation"><label class="check-label"><input id="affirm-review" type="checkbox"><span id="affirm-label">These are my own conclusions about the materials I inspected. I have recorded my prior exposure and assistance.</span></label></div>
+      <p id="submit-error" class="form-error" role="alert" hidden></p>
+      <footer class="dialog-footer"><span class="muted">Saved locally · pending lead verification</span><button id="submit-review" type="button" class="button primary" data-action="submit" disabled>Save review record <span aria-hidden="true">→</span></button></footer>
+    </dialog>
+  </body>
+</html>
