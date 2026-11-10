@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from scripts.slurm import pace_attempt_observer as observer
+from scripts.slurm import pace_attempt_status as status
 from scripts.slurm import pace_cpu_scheduler as scheduler
 from scripts.slurm import pace_export as export
 from scripts.slurm import pace_launch as launch
@@ -33,6 +34,7 @@ MODULE_FILES = frozenset(
     | {
         f"scripts/slurm/pace_{name}.py"
         for name in (
+            "attempt_status",
             "attempt_observer",
             "attempt_observer_runner",
             "cpu_scheduler",
@@ -68,6 +70,7 @@ STAGES = (
     "receipt_identity",
     "scheduler_lookup",
     "scheduler_reconciliation",
+    "scheduler_snapshots",
 )
 STATES = {"ok", "present", "absent", "permission_denied", "timeout", "invalid", "unavailable"}
 IDENTITY_FIELDS = {"dev", "ino", "mode", "uid", "nlink", "size", "mtime_ns", "ctime_ns"}
@@ -167,6 +170,68 @@ def _originals(package: Path, launch_receipt: Path, reconciliation_receipt: Path
     return retained
 
 
+def _reservation(value: Any) -> dict[str, Any]:
+    if (
+        type(value) is not dict
+        or set(value) != {"actor", "session", "epoch", "pr"}
+        or value["actor"] != "florinbrunner"
+        or type(value["epoch"]) is not int
+        or value["epoch"] < 8
+        or type(value["pr"]) is not int
+        or value["pr"] <= 110
+    ):
+        raise ValueError("A fresh observer reservation is required")
+    _uuid(value["session"])
+    if value["session"] == launch.REVIEW_RESERVATION[1]:
+        raise ValueError("Observer cannot reuse the original launch session")
+    return value
+
+
+def _verify_observation_review(
+    package: Path,
+    review_path: Path,
+    main: Path,
+    *,
+    deadline: float,
+    requirements: dict[str, Any],
+    excluded_sessions: tuple[str, ...],
+) -> dict[str, Any]:
+    review = runner.decode(wheels._read(review_path, MAX_RESULT))
+    if (
+        set(review) != set(requirements) | {"reviewer_session", "review_source"}
+        or any(review.get(k) != v for k, v in requirements.items())
+        or _uuid(review["reviewer_session"]) in {*excluded_sessions, launch.REVIEW_RESERVATION[1]}
+    ):
+        raise ValueError("Observation needs a distinct exact-package engineering review")
+    pr = _reservation(requirements["reservation"])["pr"]
+    match = re.fullmatch(
+        r"https://github.com/florinbrunner/python-test-anchoring/pull/"
+        + str(pr)
+        + r"#issuecomment-([1-9][0-9]*)",
+        review["review_source"],
+    )
+    if match is None:
+        raise ValueError("Observation review belongs to another PR")
+    comment = json.loads(
+        runner._bounded(
+            ["gh", "api", f"repos/{runner.REPO}/issues/comments/{match[1]}"],
+            main,
+            limit=runner.MAX_STATUS,
+            deadline=deadline,
+        )
+    )
+    marker = "T030 command review SHA256: " + runner.digest(
+        runner.canonical({key: value for key, value in review.items() if key != "review_source"})
+    )
+    if (
+        comment.get("user", {}).get("login") != requirements["reservation"]["actor"]
+        or comment.get("issue_url") != f"https://api.github.com/repos/{runner.REPO}/issues/{pr}"
+        or marker not in comment.get("body", "").splitlines()
+    ):
+        raise ValueError("Observation engineering review comment no longer matches")
+    return review
+
+
 def current_authority(raw: bytes, request: dict[str, Any]) -> dict[str, Any]:
     """Current REVIEW submission authorizes observation, not the original launch."""
     if not 0 < len(raw) <= launch.MAX_AUTHORITY_SOURCE:
@@ -186,7 +251,8 @@ def current_authority(raw: bytes, request: dict[str, Any]) -> dict[str, Any]:
     if len(matches) != 1:
         raise ValueError("Observation needs one T030 reservation")
     task = matches[0]
-    actor, session, epoch, pr = launch.REVIEW_RESERVATION
+    binding = _reservation(request["reservation"])
+    actor, session, epoch, pr = (binding[k] for k in ("actor", "session", "epoch", "pr"))
     lease, submission = task.get("lease"), task.get("submission")
     if (
         task.get("state") != "review"
@@ -219,6 +285,8 @@ def _request(raw: bytes) -> dict[str, Any]:
         "purpose",
         "operation",
         "source_commit",
+        "reservation",
+        "accounting_window",
         "attempt_id",
         "originals",
         "original_hashes",
@@ -231,6 +299,8 @@ def _request(raw: bytes) -> dict[str, Any]:
     _uuid(request["operation"])
     _uuid(request["attempt_id"])
     _sha(request["source_commit"], 40)
+    _reservation(request["reservation"])
+    status.window(request["accounting_window"])
     originals = request["originals"]
     hashes = request["original_hashes"]
     if (
@@ -373,6 +443,7 @@ def validate_result(result: dict[str, Any], request: dict[str, Any]) -> None:
         "scheduler_match",
         "scheduler_evidence",
         "scheduler_observation",
+        "scheduler_snapshots",
     }
     if type(data) is not dict or not common <= set(data) or set(data) - common - optional:
         raise ValueError("Unexpected observation data")
@@ -438,6 +509,10 @@ def validate_result(result: dict[str, Any], request: dict[str, Any]) -> None:
                 raise ValueError("Unexpected observation file names")
             for fact in data[field].values():
                 _fact(fact)
+    if "scheduler_snapshots" in data:
+        status.validate(
+            data["scheduler_snapshots"], original["intent"]["job_name"], request["accounting_window"]
+        )
     if "scheduler_match" in data:
         matches = data["scheduler_match"]
         if type(matches) is not list or len(matches) > 1:
@@ -487,20 +562,46 @@ class ObservationReplies:
         self.result: dict[str, Any] | None = None
         self.upload_verified = False
         self.diagnostics: list[str] = []
+        self.tail_bytes = 0
+        self.tail_hash = hashlib.sha256()
+        self.tail_failed = False
+
+    def _tail(self, raw: bytes) -> None:
+        self.tail_failed = True
+        self.tail_bytes += len(raw)
+        self.tail_hash.update(raw)
 
     def feed(self, raw: bytes) -> bytes:
         self.upload_verified = True
+        if self.tail_failed:
+            self._tail(raw)
+            return b""
         self.pending.extend(raw)
         if len(self.pending) > MAX_RESULT * 2:
             raise ValueError("Observation output exceeds bound")
         while b"\n" in self.pending:
             line, _, rest = self.pending.partition(b"\n")
+            original_line = bytes(line) + b"\n"
             self.pending = bytearray(rest)
             # Application frames permit LF/CRLF. An additional PTY-generated
             # CR is accepted only for the exact SSH close diagnostic below.
             line = line.removesuffix(b"\r")
             if not line:
                 continue
+            if self.result is not None and not (
+                not line
+                or (
+                    line
+                    in (
+                        b"Connection to factcheck-hetzner closed.",
+                        b"Connection to factcheck-hetzner closed.\r",
+                    )
+                    and not self.diagnostics
+                )
+            ):
+                self._tail(original_line + bytes(self.pending))
+                self.pending.clear()
+                return b""
             if line.startswith(b"TEAM18-OBSERVATION "):
                 fields = line.split(b" ")
                 if (
@@ -528,6 +629,9 @@ class ObservationReplies:
                 self.diagnostics.append("ssh_connection_closed")
             else:
                 raise ValueError("Unexpected observation output")
+        if self.result is not None and len(self.pending) > 512:
+            self._tail(bytes(self.pending))
+            self.pending.clear()
         return b""
 
 
@@ -540,6 +644,7 @@ def remote_main(request: dict[str, Any]) -> None:
             base64.b64decode(request["originals"]["manifest"], validate=True),
             manifest_sha256=request["original_hashes"]["manifest"],
             deadline=time.monotonic() + 150,
+            accounting_window=request["accounting_window"],
         )
         validate_result(result, request)
     except Exception:
@@ -601,6 +706,10 @@ def prepare_observation(
     reconciliation_receipt: Path,
     receipt: Path,
     author_session: str,
+    epoch: int,
+    pr: int,
+    window_start: str,
+    window_end: str,
 ) -> Path:
     _uuid(author_session)
     if not receipt.is_absolute():
@@ -617,6 +726,10 @@ def prepare_observation(
         "purpose": PURPOSE,
         "operation": operation,
         "source_commit": head,
+        "reservation": _reservation(
+            {"actor": "florinbrunner", "session": author_session, "epoch": epoch, "pr": pr}
+        ),
+        "accounting_window": status.window({"start": window_start, "end": window_end}),
         "attempt_id": old["intent"]["attempt_id"],
         "originals": {k: base64.b64encode(retained[k]).decode() for k in ("launch_request", "manifest")},
         "original_hashes": {k: runner.digest(v) for k, v in retained.items()},
@@ -640,6 +753,8 @@ def prepare_observation(
         "command_sha256": runner.digest(runner.canonical(argv)),
         "program_sha256": runner.digest(program.encode()),
         "author_session": author_session,
+        "reservation": request["reservation"],
+        "accounting_window": request["accounting_window"],
         "receipt": str(receipt),
     }
     parent = wheels._directory(destination.parent, private=True)
@@ -683,6 +798,8 @@ def _inputs(
         "command_sha256": runner.digest(runner.canonical(argv)),
         "program_sha256": runner.digest(program.encode()),
         "author_session": _uuid(required.get("author_session")),
+        "reservation": request["reservation"],
+        "accounting_window": request["accounting_window"],
         "receipt": str(receipt),
     }
     if (
@@ -715,9 +832,13 @@ def _run_session(
             sys.stdout.buffer,
             deadline - time.monotonic(),
             replies.feed,
+            retain_application_output=False,
         )
         exit_code = outcome.exit_code
-        if exit_code or replies.result is None or replies.pending:
+        if replies.result is not None and replies.pending:
+            replies._tail(bytes(replies.pending))
+            replies.pending.clear()
+        if exit_code or replies.result is None or replies.pending or replies.tail_failed:
             raise ValueError("Observation lacks a complete result")
         result = dict(replies.result)
         completed = True
@@ -738,6 +859,11 @@ def _run_session(
             "upload_verified": replies.upload_verified,
             "diagnostics": replies.diagnostics,
             "incomplete_output_bytes": len(replies.pending),
+            "unexpected_tail": {
+                "state": "unexpected" if replies.tail_failed else "none",
+                "bytes": replies.tail_bytes,
+                "sha256": replies.tail_hash.hexdigest(),
+            },
         }
         if not completed and replies.result is not None:
             result["validated_application_result"] = replies.result
@@ -763,7 +889,7 @@ def observe_existing(
     request, raw, argv, required = _inputs(package, original, launch_receipt, reconciliation_receipt, receipt)
     deadline = time.monotonic() + transport.preflight.SESSION_SECONDS
     runner._verify_review(original, original_review, main, deadline=deadline)
-    runner._verify_review(
+    _verify_observation_review(
         package,
         review,
         main,
@@ -796,6 +922,10 @@ def main() -> None:
     for name in ("source", "original", "destination", "launch-receipt", "reconciliation-receipt", "receipt"):
         prep.add_argument("--" + name, type=Path, required=True)
     prep.add_argument("--author-session", required=True)
+    prep.add_argument("--epoch", type=int, required=True)
+    prep.add_argument("--pr", type=int, required=True)
+    prep.add_argument("--window-start", required=True)
+    prep.add_argument("--window-end", required=True)
     operation = sub.add_parser("observe-existing")
     for name in (
         "package",

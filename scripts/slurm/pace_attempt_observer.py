@@ -17,6 +17,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+from scripts.slurm import pace_attempt_status as status
 from scripts.slurm import pace_cpu_scheduler as scheduler
 from scripts.slurm import pace_launch as launch
 from scripts.slurm import pace_provision as provision
@@ -89,17 +90,6 @@ def _platform() -> dict[str, Any]:
     }
 
 
-def _evidence(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return [
-        {key: item[key] for key in ("tool", "args", "status", "exit")}
-        | {
-            "stdout_bytes": len(item["stdout"].encode()),
-            "stdout_sha256": runner.digest(item["stdout"].encode()),
-        }
-        for item in items
-    ]
-
-
 def _original(request_raw: bytes, manifest_raw: bytes, expected: str) -> dict[str, Any]:
     if (
         len(request_raw) > runner.MAX_REQUEST
@@ -144,6 +134,7 @@ def observe_original_attempt(
     *,
     manifest_sha256: str,
     deadline: float,
+    accounting_window: dict[str, str] | None = None,
     run: scheduler.Run | None = None,
 ) -> dict[str, Any]:
     """Observe fixed paths and read-only scheduler queries; never repair journals.
@@ -216,37 +207,20 @@ def observe_original_attempt(
         if time.monotonic() >= deadline:
             raise TimeoutError("Observation deadline")
 
-        def read_only_run(
-            argv: list[str], data: bytes | None, end: float, limit: int
-        ) -> provision.runtime.CommandResult:
-            if (
-                argv[0] not in {str(scheduler.BIN / "squeue"), str(scheduler.BIN / "sacct")}
-                or data is not None
-            ):
-                raise ValueError("Observer refuses a mutating scheduler command")
-            return (run or scheduler._native_run)(argv, data, end, limit)
-
-        adapter = scheduler.Scheduler(intent, deadline=deadline, run=read_only_run)
+        if accounting_window is None:
+            raise ValueError("A reviewed accounting window is required")
         stored_job = records.get("job.json")
-        if stored_job is None:
-            stage = "scheduler_lookup"
-            try:
-                result["scheduler_match"] = adapter.lookup(
-                    intent["job_name"], launch.CPU_PRINCIPAL, launch.CPU_CLUSTER
-                )
-                result["stages"].append({"stage": stage, "state": "ok"})
-            finally:
-                result["scheduler_evidence"] = _evidence(adapter.evidence)
-        else:
+        if stored_job is not None:
             stage = "receipt_identity"
-            receipt = {key: value for key, value in stored_job.items() if key != "version"}
-            adapter._receipt(receipt)
+            scheduler.Scheduler(intent, deadline=deadline)._receipt(
+                {key: value for key, value in stored_job.items() if key != "version"}
+            )
             result["stages"].append({"stage": stage, "state": "ok"})
-            stage = "scheduler_reconciliation"
-            observation = adapter.reconcile(receipt)
-            observation["evidence"] = _evidence(observation["evidence"])
-            result["scheduler_observation"] = observation
-            result["stages"].append({"stage": stage, "state": "ok"})
+        stage = "scheduler_snapshots"
+        result["scheduler_snapshots"] = status.collect(
+            intent["job_name"], accounting_window, deadline=deadline, run=run
+        )
+        result["stages"].append({"stage": stage, "state": "ok"})
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         result["stages"].append({"stage": stage, "state": _category(error)})
     return result

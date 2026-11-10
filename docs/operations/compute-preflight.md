@@ -1420,12 +1420,23 @@ stops at the first entry outside the fixed namespace. Only `squeue` and `sacct`
 can reach the scheduler command boundary; there is no submission, release,
 cancellation, journal repair or lock acquisition.
 
-A missing receipt permits only a bounded name/user/cluster lookup and cannot
-produce a reconstructed receipt. An existing receipt must pass the original
-journal hash chain before read-only reconciliation. Missing, invalid, unavailable
-or empty observations remain unknown; scheduler termination evidence is reported
-separately from the overall unverified outcome. Scheduler stdout is retained only
-as byte counts and hashes alongside fixed command/status fields.
+The replacement diagnostic independently attempts queue and accounting snapshots.
+Each tool is checked against the pinned Slurm version with a 12-second limit; each
+substantive query has its own 30-second limit inside a 150-second collector and
+240-second manual session. Queue failure does not suppress accounting, or the
+reverse. Both queries filter the original unique job name, user/UID and cluster.
+Accounting uses explicit reviewed UTC start/end seconds (at most seven days),
+allocation-only rows and duplicate history, without favorable state filtering.
+Every command retains its arguments, status, exit, elapsed milliseconds, cleanup
+flags, output byte count and hash. Only strictly validated candidate identity/state
+fields are retained from its output; ambiguous or foreign records are rejected.
+
+A missing receipt cannot produce a reconstructed receipt. Existing receipts must
+pass the original journal hash chain. Missing, invalid, unavailable or empty
+observations remain unknown. In particular, name-filtered accounting can omit a
+held job without an Eligible timestamp; an empty history is never job-absence
+proof. Conflicting queue/accounting IDs are recorded as a conflict and never
+promoted to authority. These are engineering observations, not scientific results.
 
 The separate `pace_attempt_observer_runner` packages that core without changing
 either consumed operation. Local preparation uses:
@@ -1434,7 +1445,9 @@ either consumed operation. Local preparation uses:
 python -m scripts.slurm.pace_attempt_observer_runner prepare-observation \
   --source CLEAN_CURRENT_CHECKOUT --original ORIGINAL_PACKAGE --destination NEW_PACKAGE \
   --launch-receipt ORIGINAL_LAUNCH_RECEIPT --reconciliation-receipt CONSUMED_RECONCILIATION_RECEIPT \
-  --receipt ABSOLUTE_NEW_RECEIPT --author-session UUID
+  --receipt ABSOLUTE_NEW_RECEIPT --author-session CURRENT_TASK_SESSION \
+  --epoch CURRENT_TASK_EPOCH --pr REPLACEMENT_PR \
+  --window-start YYYY-MM-DDTHH:MM:SS --window-end YYYY-MM-DDTHH:MM:SS
 ```
 
 This generates a fresh operation for the original attempt and binds the original
@@ -1442,7 +1455,10 @@ requests, manifest, review requirements, launch marker and both receipts. It als
 binds the clean current commit, explicitly enumerated observer and client module
 hashes, fixed loader, complete SSH argv and absolute output path. A distinct
 engineering reviewer must review those exact requirements and record their digest
-on PR110 before a prepared command is handed to the owner. Preparation itself
+on the new replacement PR before a prepared command is handed to the owner.
+The original PR110 review remains an immutable launch input; it cannot authorize
+the replacement observer. Current actor/session/epoch/PR and the accounting window
+are separately bound in the new package and exact command review. Preparation itself
 does not contact PACE or establish the remote outcome.
 
 The owner-terminal `observe-existing` mode takes `--package NEW_PACKAGE`,
@@ -1460,5 +1476,22 @@ module bytes remain data. Its protocol accepts observation frames only, with
 bounded sanitized platform, file and scheduler facts; it has no authority-reply
 phase. Overall status remains `unknown` and termination remains `unverified`,
 including when scheduler evidence reports a terminal allocation. Neither runner
-adds remote writes, job control, automatic retry or journal repair. Both consumed
-commands and their original receipts remain immutable and must not be retried.
+adds remote writes, job control, automatic retry or journal repair. The original launch, reconciliation and failed observer commands and their receipts
+remain immutable and must not be retried.
+
+After one strictly validated application frame, unexpected transport tails are
+counted and hashed without retaining their text. They still fail the transport;
+the observer waits for bounded local SSH exit and records that exit beside the
+validated application result. This does not broaden accepted SSH chatter or turn
+failed transport into success. The observation-only relay streams application
+bytes without retaining a second copy; original launch/reconciliation relay
+behavior and all launch guards remain unchanged.
+
+The owner-run observer at source `2030fa6` retained valid platform/export/journal
+and submission-chain facts, then a 12-second `squeue` timeout. It did not run
+accounting. Its unexpected trailing output was discarded, so its contents cannot
+be inferred or added to an allowlist. The [byte-exact saved receipt](../../records/compute/2026-11-10-attempt-observation/observation-receipt.json)
+is retained with its [checksum](../../records/compute/2026-11-10-attempt-observation/SHA256SUMS).
+The submission marker does not prove `sbatch` returned, the job exists or the
+installation ran. November 19 readiness and November 26 recovery targets do not
+relax this uncertainty or the remaining human validation gates.

@@ -8016,7 +8016,6 @@ class ProvisionRunnerTests(unittest.TestCase):
         from scripts.slurm import pace_attempt_observer as observer
         from scripts.slurm import pace_attempt_observer_runner as observer_runner
         from scripts.slurm import pace_cpu_scheduler as cpu
-        from scripts.slurm import pace_provision_runner as runner
 
         with self.prepared_course() as (course, intent, authority, admission):
             receipt = launch.submit_once(
@@ -8032,7 +8031,7 @@ class ProvisionRunnerTests(unittest.TestCase):
 
             def inert(argv, data, deadline, limit):
                 self.assertIsNone(data)
-                self.assertLessEqual(deadline, time.monotonic() + 12)
+                self.assertLessEqual(deadline, time.monotonic() + 30)
                 self.assertLessEqual(limit, 16_384)
                 tool = Path(argv[0]).name
                 self.assertIn(tool, {"squeue", "sacct"})
@@ -8085,19 +8084,26 @@ class ProvisionRunnerTests(unittest.TestCase):
                         patch.object(obj, name, side_effect=AssertionError("observer mutation"))
                     )
                 result = observer.observe_original_attempt(
-                    raw, manifest, manifest_sha256=sha, deadline=time.monotonic() + 30, run=inert
+                    raw,
+                    manifest,
+                    manifest_sha256=sha,
+                    deadline=time.monotonic() + 120,
+                    accounting_window={"start": "2026-11-01T00:00:00", "end": "2026-11-02T00:00:00"},
+                    run=inert,
                 )
             self.assertEqual(snapshot(), before)
-            self.assertEqual(result["scheduler_observation"]["status"], "terminal")
-            self.assertEqual(result["scheduler_observation"]["job"], receipt)
+            self.assertEqual(
+                result["scheduler_snapshots"]["queries"][1]["candidates"][0]["id"], receipt["id"]
+            )
             self.assertEqual((result["status"], result["termination"]), ("unknown", "unverified"))
             self.assertEqual(len(commands), 4)
-            self.assertTrue(all("stdout" not in row for row in result["scheduler_observation"]["evidence"]))
+            self.assertTrue(all("stdout" not in row for row in result["scheduler_snapshots"]["queries"]))
             observed_request = {
                 "version": 1,
                 "purpose": observer_runner.PURPOSE,
                 "operation": "c8951b59-a349-47e3-bf75-2b7e86ba8ae7",
                 "source_commit": intent["source_commit"],
+                "accounting_window": {"start": "2026-11-01T00:00:00", "end": "2026-11-02T00:00:00"},
                 "attempt_id": intent["attempt_id"],
                 "originals": {"launch_request": base64.b64encode(raw).decode()},
                 "original_hashes": {"manifest": sha, "launch_request": hashlib.sha256(raw).hexdigest()},
@@ -8106,58 +8112,21 @@ class ProvisionRunnerTests(unittest.TestCase):
                 observer_runner._base_result(observed_request) | {"observation": result}, observed_request
             )
 
-            terminal = result["scheduler_observation"]
-            scheduler_common = {key: terminal[key] for key in ("job", "evidence")}
-            scheduler_results = (
-                terminal,
-                scheduler_common | {"status": "active", "scheduler_stopped": False, "state": "RUNNING"},
-                scheduler_common
-                | {
-                    "status": "unknown",
-                    "scheduler_stopped": False,
-                    "reason": "no_terminal_allocation_evidence",
-                },
-            )
-            prohibited = {
-                "version": 1,
-                "mode": "reconcile",
-                "operation": runner.decode(raw)["operation"],
-                "attempt_id": intent["attempt_id"],
-            }
-            for scheduler_result in scheduler_results:
-                baseline = observer_runner._base_result(observed_request) | {
-                    "observation": result | {"scheduler_observation": scheduler_result}
-                }
-                observer_runner.validate_result(baseline, observed_request)
-                for key, matching_value in prohibited.items():
-                    for value in (matching_value, {"unexpected": "inert\x1bpayload"}):
-                        changed = copy.deepcopy(baseline)
-                        changed["observation"]["scheduler_observation"][key] = value
-                        with self.subTest(status=scheduler_result["status"], key=key, value=value):
-                            with self.assertRaisesRegex(ValueError, "Invalid scheduler observation"):
-                                observer_runner.validate_result(changed, observed_request)
-                            body = runner.canonical(changed)
-                            frame = (
-                                f"TEAM18-OBSERVATION {observed_request['operation']} {runner.digest(body)} ".encode()
-                                + base64.b64encode(body)
-                                + b"\n"
-                            )
-                            parser = observer_runner.ObservationReplies(observed_request)
-                            with self.assertRaisesRegex(ValueError, "Invalid scheduler observation"):
-                                for start in range(0, len(frame), 17):
-                                    parser.feed(frame[start : start + 17])
-                            self.assertIsNone(parser.result)
-
             attempt = course / "logs" / f"launch-{intent['attempt_id']}"
             (attempt / "job.json").unlink()
             before = snapshot()
             with patch.object(provision, "_target"):
                 missing = observer.observe_original_attempt(
-                    raw, manifest, manifest_sha256=sha, deadline=time.monotonic() + 30, run=inert
+                    raw,
+                    manifest,
+                    manifest_sha256=sha,
+                    deadline=time.monotonic() + 120,
+                    accounting_window={"start": "2026-11-01T00:00:00", "end": "2026-11-02T00:00:00"},
+                    run=inert,
                 )
             self.assertEqual(snapshot(), before)
             self.assertEqual(missing["journals"]["job.json"], {"state": "absent"})
-            self.assertEqual(missing["stages"][-1], {"stage": "scheduler_lookup", "state": "invalid"})
+            self.assertEqual(missing["stages"][-1], {"stage": "scheduler_snapshots", "state": "ok"})
             self.assertNotIn("scheduler_observation", missing)
             observer_runner.validate_result(
                 observer_runner._base_result(observed_request) | {"observation": missing}, observed_request
@@ -9093,6 +9062,97 @@ class CPUSchedulerTests(unittest.TestCase):
                 self.assertTrue(capped.group_cleanup_signalled and capped.direct_child_reaped)
 
 
+class IndependentAttemptStatusTests(unittest.TestCase):
+    """Scheduler command boundaries are inert; no PACE or credential access."""
+
+    def setUp(self):
+        from scripts.slurm import pace_attempt_status as api
+        from scripts.slurm import pace_cpu_scheduler as cpu
+
+        self.api, self.cpu = api, cpu
+        self.name = "team18-cpu-c79f0912ff96"
+        self.bounds = {"start": "2026-11-10T00:00:00", "end": "2026-11-10T22:00:00"}
+        self.queue = f"123 {self.name} fbrunner3 {provision.UID} ice-slurm PENDING\n".encode()
+        self.account = f"123|123|{self.name}|fbrunner3|{provision.UID}|ice-slurm|PENDING|0:0|Unknown|2026-11-10T17:00:00\n".encode()
+        self.calls = []
+
+    def collect(self, responses):
+        def run(argv, data, deadline, limit):
+            self.calls.append(argv)
+            self.assertIsNone(data)
+            self.assertLessEqual(limit, 16384)
+            tool = Path(argv[0]).name
+            self.assertIn(tool, {"squeue", "sacct"})
+            seconds = 12 if argv[1:] == ["--version"] else 30
+            self.assertLessEqual(deadline, time.monotonic() + seconds)
+            if argv[1:] == ["--version"]:
+                return runtime.CommandResult("ok", 0, (self.cpu.VERSION + "\n").encode(), True, True, 1)
+            status, code, raw = responses[tool]
+            return runtime.CommandResult(status, code, raw, True, True, 1)
+
+        result = self.api.collect(self.name, self.bounds, deadline=time.monotonic() + 150, run=run)
+        self.api.validate(result, self.name, self.bounds)
+        return result
+
+    def test_timeout_is_independent_in_both_directions_with_fixed_accounting_window(self):
+        for failed in ("squeue", "sacct"):
+            responses = {"squeue": ("ok", 0, self.queue), "sacct": ("ok", 0, self.account)}
+            responses[failed] = ("timeout", -9, b"")
+            self.calls.clear()
+            result = self.collect(responses)
+            items = {item["tool"]: item for item in result["queries"]}
+            self.assertEqual(items[failed]["query"]["status"], "timeout")
+            other = "sacct" if failed == "squeue" else "squeue"
+            self.assertEqual(items[other]["state"], "matched")
+            self.assertEqual(len(self.calls), 4)
+            account_args = next(
+                args for args in self.calls if Path(args[0]).name == "sacct" and "--version" not in args
+            )
+            self.assertIn("--starttime=2026-11-10T00:00:00", account_args)
+            self.assertIn("--endtime=2026-11-10T22:00:00", account_args)
+            self.assertIn("--duplicates", account_args)
+            self.assertIn("held_jobs_may_lack_eligible_time", result["coverage"])
+            self.assertEqual(result["identity_consistency"], "unresolved")
+
+    def test_ambiguous_mismatched_missing_and_out_of_window_records(self):
+        for bad in (
+            self.account * 2,
+            self.account.replace(b"fbrunner3", b"foreign"),
+            self.account.replace(b"2026-11-10T17:00:00", b"2026-11-09T17:00:00"),
+            self.account.replace(b"123|123", b"123.batch|123.batch"),
+        ):
+            result = self.collect({"squeue": ("ok", 0, self.queue), "sacct": ("ok", 0, bad)})
+            self.assertEqual(result["queries"][1]["state"], "invalid")
+            self.assertEqual(result["queries"][1]["candidates"], [])
+        for tool in ("squeue", "sacct"):
+            responses = {"squeue": ("ok", 0, b""), "sacct": ("ok", 0, b"")}
+            responses[tool] = ("nonzero", 1, b"private scheduler error")
+            result = self.collect(responses)
+            self.assertNotIn("private scheduler error", json.dumps(result))
+            self.assertEqual(result["identity_consistency"], "unresolved")
+        result = self.collect(
+            {
+                "squeue": ("ok", 0, self.queue),
+                "sacct": ("ok", 0, self.account.replace(b"123|123", b"124|124")),
+            }
+        )
+        self.assertEqual(result["identity_consistency"], "conflict")
+
+    def test_schema_rejects_fabricated_success_changed_arguments_or_candidate(self):
+        result = self.collect({"squeue": ("ok", 0, self.queue), "sacct": ("ok", 0, self.account)})
+        for mutate in (
+            lambda x: x["queries"][0]["query"].update(status="timeout"),
+            lambda x: x["queries"][1]["version"].update(stdout_sha256="a" * 64),
+            lambda x: x["queries"][1]["query"]["args"].append("--jobs=777"),
+            lambda x: x["queries"][1]["candidates"][0].update(principal="foreign"),
+            lambda x: x["queries"][0]["query"].update(stdout="private"),
+        ):
+            changed = copy.deepcopy(result)
+            mutate(changed)
+            with self.assertRaises(ValueError):
+                self.api.validate(changed, self.name, self.bounds)
+
+
 class AttemptObserverRunnerTests(unittest.TestCase):
     """Trusted local fixtures only: no remote transport or research code execution."""
 
@@ -9188,11 +9248,18 @@ class AttemptObserverRunnerTests(unittest.TestCase):
             reconciliation_receipt=self.reconciliation_receipt,
             receipt=self.receipt,
             author_session="8f4116b6-c693-45cd-957d-8c73bde8b7c2",
+            epoch=8,
+            pr=130,
+            window_start="2026-11-01T00:00:00",
+            window_end="2026-11-02T00:00:00",
         )
         self.raw = (self.package / "request.json").read_bytes()
         self.request = runner.decode(self.raw)
         self.status = runner.decode(self.fixture.authority(self.fixture.intent).status_snapshot)
-        self.status["tasks"][0]["submission"]["head"] = self.request["source_commit"]
+        task = self.status["tasks"][0]
+        task["epoch"] = 8
+        task["lease"]["session"] = self.request["reservation"]["session"]
+        task["submission"].update(pr=130, head=self.request["source_commit"])
 
     def inputs(self):
         with patch.object(
@@ -9272,6 +9339,57 @@ class AttemptObserverRunnerTests(unittest.TestCase):
                     self.runner.canonical(self.status | {"server_time": server_time}), self.request
                 )
 
+    def test_command_review_binds_new_pr_and_excludes_current_author(self):
+        required = self.inputs()[3]
+        reviewer = "0fcfa858-74cf-4281-97c6-62935b97c6b0"
+        review = required | {
+            "reviewer_session": reviewer,
+            "review_source": "https://github.com/florinbrunner/python-test-anchoring/pull/130#issuecomment-1234",
+        }
+        path = self.root / "review.json"
+        path.write_bytes(self.runner.canonical(review))
+        marker = "T030 command review SHA256: " + self.runner.digest(
+            self.runner.canonical({key: value for key, value in review.items() if key != "review_source"})
+        )
+        comment = {
+            "user": {"login": "florinbrunner"},
+            "body": marker,
+            "issue_url": "https://api.github.com/repos/florinbrunner/python-test-anchoring/issues/130",
+        }
+
+        def verify():
+            return self.api._verify_observation_review(
+                self.package,
+                path,
+                self.source,
+                deadline=time.monotonic() + 5,
+                requirements=required,
+                excluded_sessions=(required["author_session"],),
+            )
+
+        with patch.object(self.runner, "_bounded", return_value=json.dumps(comment).encode()):
+            self.assertEqual(verify(), review)
+            for change in (
+                {"reviewer_session": required["author_session"]},
+                {
+                    "review_source": "https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-1234"
+                },
+                {"accounting_window": {"start": "2026-11-01T00:00:00", "end": "2026-11-03T00:00:00"}},
+            ):
+                path.write_bytes(self.runner.canonical(review | change))
+                with self.assertRaises(ValueError):
+                    verify()
+            path.write_bytes(self.runner.canonical(review))
+        with patch.object(
+            self.runner,
+            "_bounded",
+            return_value=json.dumps(
+                comment | {"issue_url": comment["issue_url"].replace("130", "110")}
+            ).encode(),
+        ):
+            with self.assertRaises(ValueError):
+                verify()
+
     def test_changed_original_or_current_source_is_refused_before_transport(self):
         self.launch_receipt.chmod(0o600)
         self.launch_receipt.write_bytes(
@@ -9321,9 +9439,11 @@ class AttemptObserverRunnerTests(unittest.TestCase):
         ):
             parser = self.api.ObservationReplies(self.request)
             parser.feed(self.frame())
-            with self.subTest(output=bad), self.assertRaises(ValueError):
+            with self.subTest(output=bad):
                 for i in range(0, len(bad), 17):
                     parser.feed(bad[i : i + 17])
+            self.assertTrue(parser.tail_failed)
+            self.assertGreater(parser.tail_bytes, 0)
             self.assertEqual(parser.result, self.result())
         parser = self.api.ObservationReplies(self.request)
         with self.assertRaises(ValueError):
@@ -9410,12 +9530,51 @@ class AttemptObserverRunnerTests(unittest.TestCase):
         self.assertIsNotNone(parser.result)
         self.assertNotIn("error", parser.result)
 
+        import pty
+
+        for label, tail, exit_code in (
+            ("prepared", b"", 0),
+            ("prepared-error-tail", b"unrecognized secret\n", 7),
+        ):
+            # An inert local gateway adds a second PTY, like the real confined route.
+            child_program = (
+                program.replace(
+                    "from __future__ import annotations\n",
+                    "from __future__ import annotations\nimport termios;attrs=termios.tcgetattr(0);attrs[3] &= ~(termios.ECHO|termios.ECHONL);termios.tcsetattr(0,termios.TCSANOW,attrs)\n",
+                    1,
+                )
+                + f"\nsys.stdout.buffer.write({tail!r});sys.stdout.buffer.flush();sys.exit({exit_code})\n"
+            )
+            gateway = "import pty,sys,os,termios;attrs=termios.tcgetattr(1);attrs[1] &= ~termios.OPOST;termios.tcsetattr(1,termios.TCSANOW,attrs);code=pty.spawn([sys.executable,'-I','-S','-B','-c',sys.argv[1]]);sys.exit(os.waitstatus_to_exitcode(code))"
+            master, terminal = pty.openpty()
+            receipt = self.root / (label + ".json")
+            try:
+                with (
+                    patch.object(self.api.sys, "stdin", SimpleNamespace(fileno=lambda fd=terminal: fd)),
+                    patch.object(self.api.sys, "stdout", SimpleNamespace(buffer=io.BytesIO())),
+                ):
+                    argv = [sys.executable, "-I", "-S", "-B", "-c", gateway, child_program]
+                    if tail:
+                        with self.assertRaises(ValueError):
+                            self.api._run_session(request, raw, argv, receipt, time.monotonic() + 8)
+                    else:
+                        self.api._run_session(request, raw, argv, receipt, time.monotonic() + 8)
+            finally:
+                os.close(master)
+                os.close(terminal)
+            saved = self.runner.decode(receipt.read_bytes())
+            self.assertEqual(saved["local_transport"]["exit_code"], exit_code)
+            self.assertEqual(saved["local_transport"]["status"], "failed" if tail else "complete")
+            self.assertEqual("validated_application_result" in saved, bool(tail))
+            self.assertNotIn(b"unrecognized secret", receipt.read_bytes())
+
     def test_one_shot_marker_survives_failure_including_missing_receipt(self):
         prepared = self.inputs()
         with (
             patch.object(self.api.sys, "stdin", SimpleNamespace(isatty=lambda: True)),
             patch.object(self.api, "_inputs", return_value=prepared),
-            patch.object(self.runner, "_verify_review") as reviews,
+            patch.object(self.runner, "_verify_review"),
+            patch.object(self.api, "_verify_observation_review") as reviews,
             patch.object(self.runner, "actual_status", return_value=self.runner.canonical(self.status)),
             patch.object(self.api, "_run_session", side_effect=TimeoutError("inert")) as run,
         ):
@@ -9437,6 +9596,7 @@ class AttemptObserverRunnerTests(unittest.TestCase):
             patch.object(self.api.sys, "stdin", SimpleNamespace(isatty=lambda: True)),
             patch.object(self.api, "_inputs", return_value=prepared),
             patch.object(self.runner, "_verify_review"),
+            patch.object(self.api, "_verify_observation_review"),
             patch.object(
                 self.runner,
                 "actual_status",
@@ -9458,6 +9618,8 @@ class AttemptObserverRunnerTests(unittest.TestCase):
         cases = (
             ("complete", self.frame() + b"Connection to factcheck-hetzner closed.\r\n", 0, False),
             ("nonzero", self.frame(), 7, True),
+            ("unknown_tail", self.frame() + b"unrecognized private tail\r\n", 7, True),
+            ("large_tail", self.frame() + b"x" * 140_000, 0, True),
             ("partial", self.frame()[:-10], 0, True),
             ("authority", b"TEAM18-AUTH x root\n", 0, True),
         )
@@ -9485,7 +9647,12 @@ class AttemptObserverRunnerTests(unittest.TestCase):
             value = self.runner.decode(receipt.read_bytes())
             self.assertEqual((value["status"], value["termination"]), ("unknown", "unverified"))
             self.assertEqual(value["local_transport"]["status"], "failed" if fails else "complete")
-            self.assertEqual("validated_application_result" in value, label == "nonzero")
+            self.assertEqual(
+                "validated_application_result" in value, label in {"nonzero", "unknown_tail", "large_tail"}
+            )
+            if label in {"nonzero", "unknown_tail", "large_tail"}:
+                self.assertEqual(value["local_transport"]["exit_code"], exit_code)
+            self.assertNotIn(b"unrecognized private tail", receipt.read_bytes())
         with (
             patch.object(self.api.sys, "stdin", SimpleNamespace(fileno=lambda: 0)),
             patch.object(self.api.sys, "stdout", SimpleNamespace(buffer=io.BytesIO())),

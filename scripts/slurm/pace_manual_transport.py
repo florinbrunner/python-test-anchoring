@@ -231,6 +231,8 @@ def _relay(
     display: BinaryIO,
     seconds: float,
     application: Callable[[bytes], bytes] | None = None,
+    *,
+    retain_application_output: bool = True,
 ) -> UploadResult:
     if not os.isatty(terminal):
         raise TransferError("Run manually in an interactive owner terminal")
@@ -296,6 +298,9 @@ def _relay(
                                     part = bytes(capture.result[application_offset:])
                                     application_offset = len(capture.result)
                                     response = application(part)
+                                    if not retain_application_output:
+                                        capture.result.clear()
+                                        application_offset = 0
                                     if time.monotonic() >= deadline:
                                         raise TransferError(
                                             "Manual session timed out during authority acquisition"
