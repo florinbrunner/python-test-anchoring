@@ -49,6 +49,12 @@ DIRECTORY_REPORT_IDENTITY = "sha256:7485c82265789ab444fcf667d7922b8b50bf7579a1d7
 DIRECTORY_HELPER_COMMIT = "b52fee0efb352e326880e151626c7d63f0647d9b"  # pragma: allowlist secret
 
 
+HOME_ARCHIVE = "records/compute/2026-11-10-home-assessment"
+# Exact saved report and all eleven source snapshots independently verified for T030.
+HOME_REPORT_IDENTITY = "sha256:0393ff00f162c156ab225ccc80fccfffc92a0d0bd54605b0068619f85d29c083"
+HOME_HELPER_COMMIT = "33aae170771a18d79a648eeb94855b5d8364c55c"  # pragma: allowlist secret
+
+
 def historical_sandbox_digests(root: Path = ROOT) -> set[str]:
     """Recompute only independently verified historical source bytes, never manifest hashes."""
     path = root / HISTORICAL_SANDBOX_SOURCES
@@ -697,6 +703,174 @@ def verified_directory_archive_finding(name: str, entry: dict[str, Any], root: P
         AttributeError,
         RecursionError,
     ):
+        return False
+
+
+def verified_home_archive_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Bind only exact home-report checksum fields; never execute archived sources."""
+    if (
+        name not in {f"{HOME_ARCHIVE}/{leaf}" for leaf in ("report.json", "observation.json")}
+        or entry.get("type") != "Hex High Entropy String"
+    ):
+        return False
+
+    def read(leaf: str) -> bytes:
+        relative = Path(HOME_ARCHIVE) / leaf
+        path = root / relative
+        if (
+            any((root / part).is_symlink() for part in (relative, *relative.parents))
+            or not path.is_file()
+            or not path.resolve().is_relative_to(root.resolve())
+        ):
+            raise ValueError("Home archive input is not an in-checkout regular file")
+        with path.open("rb") as source:
+            raw = source.read(1_000_001)
+        if len(raw) > 1_000_000:
+            raise ValueError("Home archive input exceeds bound")
+        return raw
+
+    try:
+        raw_report = read("report.json")
+        report_digest = hashlib.sha256(raw_report).hexdigest()
+        if "sha256:" + report_digest != HOME_REPORT_IDENTITY:
+            return False
+        report = json.loads(raw_report, object_pairs_hook=unique_json_object)
+        helpers = {
+            "__init__.py",
+            "pace_preflight.py",
+            "pace_metadata.py",
+            "pace_admission.py",
+            "pace_admission_validation.py",
+            "pace_followup.py",
+            "pace_followup_validation.py",
+            "pace_storage.py",
+            "pace_storage_validation.py",
+            "pace_home.py",
+            "pace_home_validation.py",
+        }
+        if set(report["helper_sha256"]) != helpers:
+            return False
+        snapshots = {leaf: read(leaf + ".txt") for leaf in helpers}
+        digests = {leaf: hashlib.sha256(raw).hexdigest() for leaf, raw in snapshots.items()}
+        if digests != report["helper_sha256"]:
+            return False
+        components = {leaf: digests[leaf] for leaf in ("pace_storage.py", "pace_followup.py", "pace_home.py")}
+        # Reproduce the exact reviewed wrapper as text, without importing snapshots.
+        payload = "import base64,hashlib,sys,types\n"
+        for leaf, module in (
+            ("pace_storage.py", "_team18_storage_base"),
+            ("pace_followup.py", "_team18_home_followup"),
+            ("pace_home.py", "__main__"),
+        ):
+            payload += (
+                "b=base64.b64decode(" + repr(base64.b64encode(snapshots[leaf]).decode("ascii")) + ")\n"
+                "assert hashlib.sha256(b).hexdigest()==" + repr(components[leaf]) + "\n"
+                "m=types.ModuleType(" + repr(module) + ")\n"
+                "sys.modules[m.__name__]=m\n"
+                "exec(compile(b," + repr(leaf) + ",'exec'),m.__dict__)\n"
+            )
+        payload_digest = hashlib.sha256(payload.encode()).hexdigest()
+        metadata_digest = hashlib.sha256(
+            json.dumps(report["metadata"], sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        ).hexdigest()
+        helper_digest = hashlib.sha256(
+            json.dumps(digests, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        if (
+            report["payload_sha256"] != payload_digest
+            or report["payload_components_sha256"] != components
+            or report["transport_sha256"] != digests["pace_preflight.py"]
+            or report["validator_sha256"] != digests["pace_home_validation.py"]
+            or report["metadata_sha256"] != metadata_digest
+        ):
+            return False
+        text = read(Path(name).name).decode("utf-8")
+        record = json.loads(text, object_pairs_hook=unique_json_object)
+        canonical = json.dumps(record, indent=2, allow_nan=False)
+        if text != canonical + "\n":
+            return False
+        bindings: list[tuple[tuple[str, ...], str]] = []
+
+        def bind(path: tuple[str, ...], expected: str) -> None:
+            node = record
+            for part in path[:-1]:
+                node = node[part]
+            if node[path[-1]] != expected or re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", expected) is None:
+                raise ValueError("Home archive checksum field differs from its bound bytes")
+            bindings.append((path, expected))
+
+        if name.endswith("/report.json"):
+            bind(("payload_sha256",), payload_digest)
+            bind(("transport_sha256",), digests["pace_preflight.py"])
+            bind(("validator_sha256",), digests["pace_home_validation.py"])
+            bind(("metadata_sha256",), metadata_digest)
+            for leaf, digest in components.items():
+                bind(("payload_components_sha256", leaf), digest)
+            for leaf, digest in digests.items():
+                bind(("helper_sha256", leaf), digest)
+            for section in ("version", "native_user"):
+                row = report["metadata"]["quota"][section]
+                stdout = row["stdout"].encode()
+                if type(row["retained_bytes"]) is not int or row["retained_bytes"] != len(stdout):
+                    return False
+                bind(("metadata", "quota", section, "stdout_sha256"), hashlib.sha256(stdout).hexdigest())
+            fdinfo_paths: list[tuple[str, ...]] = [("metadata", "home", "parent_path_fdinfo_after")]
+            for section in ("mount_before", "mount_after"):
+                path: tuple[str, ...] = ("metadata", "home", section)
+                # These full stream hashes cannot be reproduced from selected lines;
+                # their authority is the exact independently verified report pin.
+                bind((*path, "observed_sha256"), report["metadata"]["home"][section]["observed_sha256"])
+                fdinfo_paths.extend((*path, field) for field in ("fdinfo_before", "fdinfo_after"))
+            for path in fdinfo_paths:
+                row = report
+                for part in path:
+                    row = row[part]
+                raw = row["text"].encode()
+                if type(row["bytes"]) is not int or row["bytes"] != len(raw):
+                    return False
+                bind((*path, "sha256"), hashlib.sha256(raw).hexdigest())
+        else:
+            provenance = record["provenance"]
+            if (
+                provenance["report_file"] != "report.json"
+                or type(provenance["report_bytes"]) is not int
+                or provenance["report_bytes"] != len(raw_report)
+                or set(provenance["helper_snapshots"]) != helpers
+            ):
+                return False
+            bind(("provenance", "report_sha256"), report_digest)
+            bind(("provenance", "helper_commit"), HOME_HELPER_COMMIT)
+            bind(("provenance", "helper_digest_sha256"), helper_digest)
+            for leaf, raw in snapshots.items():
+                source = provenance["helper_snapshots"][leaf]
+                if (
+                    source["git_path"] != f"scripts/slurm/{leaf}"
+                    or source["snapshot"] != leaf + ".txt"
+                    or type(source["bytes"]) is not int
+                    or source["bytes"] != len(raw)
+                ):
+                    return False
+                bind(("provenance", "helper_snapshots", leaf, "sha256"), digests[leaf])
+        values = [digest for _, digest in bindings]
+        if any(text.count(value) != values.count(value) for value in set(values)):
+            return False
+        for path, _ in bindings:
+            node = record
+            for part in path[:-1]:
+                node = node[part]
+            node[path[-1]] = None
+        marked = json.dumps(record, indent=2, allow_nan=False).splitlines()
+        lines = canonical.splitlines()
+        permitted = {
+            i for i, (before, after) in enumerate(zip(lines, marked, strict=True), 1) if before != after
+        }
+        line_number = entry.get("line_number")
+        if type(line_number) is not int or line_number not in permitted:
+            return False
+        field = json.loads("{" + lines[line_number - 1].strip().rstrip(",") + "}")
+        value = next(iter(field.values()))
+        return entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
         return False
 
 
@@ -1581,6 +1755,7 @@ def main() -> None:
             and not verified_followup_archive_finding(name, entry, ROOT)
             and not verified_storage_archive_finding(name, entry, ROOT)
             and not verified_directory_archive_finding(name, entry, ROOT)
+            and not verified_home_archive_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)
             and not verified_curation_output_finding(name, entry, ROOT)
             and not verified_batch02_finding(name, entry, ROOT, batch02_expected)

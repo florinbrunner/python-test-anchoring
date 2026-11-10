@@ -996,13 +996,12 @@ and source bindings validate, and the local runner exited. All three commands
 are now consumed; retain their evidence without retries or overwrites.
 
 The earlier 188-line home sketch remains byte-identical under
-`.agent-state/T030-home-assessment-paused/pace_home.py`. The lead has resumed
-preparation of the separately authorized read-only assessment because nominal
-scratch headroom remains below 20 GB. The candidate
-`/home/hice1/fbrunner3/python-test-anchoring` is not an approved installation root.
-Native home quota, inode limits, ACL suitability and allocation charging remain
-unverified. Neither cleanup nor assessment clears provisioning or the
-scientific/model/GPU gates.
+`.agent-state/T030-home-assessment-paused/pace_home.py`. The separately authorized
+read-only assessment subsequently completed and is reconciled below. Scratch
+still has only 13.44 GB nominal headroom. The home candidate
+`/home/hice1/fbrunner3/python-test-anchoring` now has supporting capacity evidence,
+but remains an unapproved installation root. Neither cleanup nor assessment
+clears provisioning or the scientific/model/GPU gates.
 
 ## Read-only home assessment
 
@@ -1049,3 +1048,87 @@ unknown. No ACL command or mode-bit-only suitability inference is used. The
 assessment can support a subsequent concrete capacity decision; it cannot approve
 home installation, lower the existing 20 GB / 200,000-entry admission requirements,
 or clear containment, model, GPU or scientific gates.
+
+### Completed home observation and capacity derivation
+
+The owner-manual collection at reviewed head
+`33aae170771a18d79a648eeb94855b5d8364c55c` completed at
+**2026-11-10 03:55:42 UTC**. The [evidence archive](../../records/compute/2026-11-10-home-assessment/observation.json)
+retains the exact 12,163-byte report and eleven helper snapshots. Report SHA-256
+is `0393ff00f162c156ab225ccc80fccfffc92a0d0bd54605b0068619f85d29c083`.
+The strict validator, regenerated payload, helper and canonical metadata bindings
+passed; the local collection runner exited. The manual command is consumed.
+Retain the original report, cleanup receipts, source evidence and private recovery.
+
+The expected-UID home parent remained a private mode-0700 directory, the course
+child remained absent, and the selected NFS4 mount binding was stable. Its options
+include `rw,nosuid,noatime`, with no observed `noexec`. These observations support
+using the candidate in a concrete plan; they are not a runtime-execution test or
+proof of every applicable permission or server policy.
+
+The native 4.09 quota reply reports **7,479,056 blocks used** against equal soft
+and hard limits of **31,457,280 blocks**. Version-specific primary sources describe
+the historical blocks label as kbytes and define a 1,024-byte quota block
+([quota.1](https://sources.debian.org/src/quota/4.09-1/quota.1/),
+[quota.h](https://sources.debian.org/src/quota/4.09-1/quota.h/)). The separate
+derivation is `(31,457,280 - 7,479,056) * 1,024 = 24,553,701,376 bytes`:
+**24.55 GB nominal user headroom**, **4,553,701,376 bytes above** the unchanged
+20 GB admission floor. The raw report's unknown unit/verification fields are
+preserved rather than rewritten. The file-limit value `4294967295` may reflect
+an RPC maximum representation; it does not certify billions of available entries.
+Shared filesystem free space is separate from the user's quota.
+
+The 32,768-byte statvfs fragment size is an observation, not an independently
+justified server charging bound. The provisional installation estimate remains
+provisional until complete staged-wheel layout, actual venv paths and course usage
+are admitted. Lead review of a concrete home adaptation is the next action;
+the existing installer and launcher still bind scratch and cannot be pointed at
+home by changing this document alone. The proposal must retain the 20 GB course
+ceiling, 200,000-entry cap, exact wheel locks and bounded CPU profile, and state
+its allocation assumptions and failure behavior before the owner decides.
+No new metadata-only collection is needed to recommend the home candidate.
+
+### Proposed home provisioning scope
+
+The [concrete proposal](../../records/compute/pace-provisioning-plan.json) keeps
+all writes below `/home/hice1/fbrunner3/python-test-anchoring`, created privately
+and exclusively only after fresh admission. It proposes one held CPU job on
+`coc-cpu` / `coc` / `coc-ice`: **2 CPUs, 8 GiB, 30 minutes, zero GPUs and no
+requeue**. Inputs are the existing 198 hash-locked wheels (4,264,939,436 compressed
+bytes) and staging-only pip 26.3 (1,950,951 compressed bytes). It permits no
+additional packages, model downloads or installed-code execution after metadata
+inventory.
+
+The proposed storage policy retains the **20 GB course budget**, **20 GB fresh
+native byte-headroom floor**, **200,000 course entries** and **2 GB
+checkout/log/result reserve**. Before downloads, a consistency check inside that same
+job would write only fixed small, attempt-owned files: at most 128 entries,
+4 MiB logical data, 16 MiB model-charged space and 60 seconds. A conservative
+64 KiB per-allocation planning model must cover observed charges and then the
+complete verified wheel layout, actual venv scheme, existing course usage and
+reserve before pip may start. Any mismatch or inconclusive observation refuses
+the next stage. This check can disprove the assumption; it cannot prove a
+universal server charging bound. Keep the 64 KiB assumption fixed throughout the
+attempt; do not lower it after favourable observations. The proposed 20 GB
+admission budget is **not a
+server-enforced project quota**. This is an explicit policy choice for the owner,
+not a retroactive verification flag in the saved report.
+
+Staging the compressed wheels leaves only about 0.289 GB above the unchanged
+20 GB pre-pip quota floor, before bootstrap, venv and other preparation charges.
+A legitimate result is therefore refusal before pip, even if the final installed
+layout would otherwise fit. The attempt must retain that result and partial
+artifacts; it must not lower the floor, retry, delete files or reuse the root
+automatically. The 6 GB runtime-cache allowance stays disabled; a later verified
+staging-disposal decision is needed before runtime use.
+
+The requested consequential decision is to **adopt home and permit this one
+bounded attempt under the stated empirical storage policy**, conditional on
+independent review and technical CI of the exact local adaptation and manual
+command. Neither this proposal nor the read-only report is approval. The lead
+must first implement consistent home-root binding, native quota admission,
+explicit allocation-policy semantics, current review-authority binding and the
+owned submission/termination path. The progress chat owns the owner decision and
+manual authentication handoff. Failure preserves evidence and requires
+reconciliation; it does not authorize another attempt. November 19 readiness and
+November 26 recovery remain the targets.
