@@ -49,7 +49,7 @@ removed by user instruction, Llama 3.1-8B primary and Mistral 7B-v0.3 replicatio
 
 Owner decisions and remaining checkpoints are mirrored as `owner-inbox` Issues.
 Clear owner answers are accepted without asking for receipts or repeating the question.
-The November 6–7 replies resolve or narrow the following items:
+The November 6–10 replies resolve or narrow the following items:
 
 | ID | Recorded decision / remaining work | Next action / owner |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ The November 6–7 replies resolve or narrow the following items:
 | [O004](https://github.com/florinbrunner/python-test-anchoring/issues/27) | Google Drive selected for durable artifacts; walkthrough supplied | Confirm Drive account/access and team sharing identities; register ownership, hashes and retention before upload |
 | [O005](https://github.com/florinbrunner/python-test-anchoring/issues/28#issuecomment-6697071380) | Agents prepare and provisionally review when humans are unavailable; video comes after other deliverables are finished | Track genuinely required human checks here; lead rechecks them all before submission |
 | [O006](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6697942631) | Florin confirmed gateway ownership and approved course reuse of the existing confined OpenConnect route on November 6 | T004 / Christopher's lane verifies the route before use, with separate SSH sessions and course directories; no restart/firewall/service changes |
-| [CI budget](https://github.com/florinbrunner/python-test-anchoring/issues/40) | On November 7, Florin approved $25 total paid project CI through December 3, 2026, including prior charges and Actions compute/artifact/cache storage | Lead checks actual cost and forecast during normal passes; stop new paid hosted jobs before the forecast exhausts the remaining budget, preserving the existing Hetzner capacity/isolation requirements |
+| [CI budget](https://github.com/florinbrunner/python-test-anchoring/issues/40#issuecomment-6778554527) | November 10: retain the initial $25 budget, with a conditional $50 total ceiling if Actions becomes a bottleneck; begin private-runner planning around $35 total project spend. The December 3, 2026 scope includes prior charges and Actions compute/artifact/cache storage | Lead checks actuals and forecast, records the need before using the extension, and plans private runners at the trigger; stop paid hosted jobs before the applicable ceiling is exhausted and preserve existing capacity/isolation requirements. Florin controls the account-wide limit |
 
 Agent reviews may advance preparation, but are not the proposal's two-human dataset/defect
 validation. Preserve required validation before affected runs; changing that timing

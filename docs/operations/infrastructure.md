@@ -13,9 +13,16 @@ Both already host private runners and services; existing workloads take priority
 No runner or host configuration changes were made for this contingency.
 
 On November 7, 2026, Florin approved **$25 total paid GitHub CI** for this project
-through December 3, 2026, in the same decision Issue. The ceiling includes charges
-already incurred and project-attributed Actions compute, artifact and cache storage.
-It is the total project budget, not an additional $25 or a configured platform cap.
+through December 3, 2026. His [November 10 amendment](https://github.com/florinbrunner/python-test-anchoring/issues/40#issuecomment-6778554527)
+retains that initial budget and permits increasing the total ceiling to **$50 if
+Actions becomes a bottleneck**. The lead records the need before using the extension.
+Both amounts include already-incurred project charges and Actions compute, artifact
+and cache storage; they are total budgets, not additional allowances or platform caps.
+
+Begin private-runner planning as total project spend approaches **$35**, or the
+forecast indicates it soon will. Assess capacity, isolation, costs and rollback under
+the migration requirements below. Planning does not activate runners or change shared
+infrastructure. Florin retains control of the account-wide Actions budget adjustment.
 
 During normal lead passes, at most daily while CI is active, check actual account
 usage, project-attributed cost and projected spend against the owner's CI budget
@@ -23,7 +30,8 @@ and remaining shared allowance. Include artifact/cache storage; moving compute
 alone does not eliminate those charges. Use current [GitHub billing information](https://docs.github.com/en/billing/concepts/product-billing/github-actions),
 not assumed prices or a repository-only allowance. Allow for billing lag and queued
 work when forecasting; stop new paid hosted project jobs before the forecast would
-exhaust the remaining project budget. Any increase needs a new owner decision;
+exhaust the remaining project budget. Any increase beyond the conditional $50 ceiling
+needs a new owner decision;
 do not silently increase account spending limits. First remove redundant runs and
 excess storage without weakening required checks. This is a lead responsibility,
 not an installed billing monitor, automatic migration or account-wide spending cap.
