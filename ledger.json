@@ -63756,6 +63756,50 @@
         },
         "task": "T030"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794345221,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "62078662-bb97-46a3-b741-de7d9ae5ee1c",
+          "base": "main",
+          "epoch": 6,
+          "head": "0eb4967c474954d7e65113b406d9b0fe288ab2f2",
+          "merge_commit": "e5d82fef43d6e6325f4b18c4521fdf81e43d8b8e",
+          "merged": false,
+          "pr": 110,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "head": "0eb4967c474954d7e65113b406d9b0fe288ab2f2",
+        "note": "Fresh reviewer 0166173a-6951-4fb0-a5fc-a94805781ce4 independently reproduced two defects at this exact head: scheduler_observation adaptation masks prohibited version/mode/operation/attempt_id values retained raw; CR stripping admits doubled-CR frames and triple-CR close lines. Two substantive rounds already used. Enter the single fresh-context recovery: reproduce, choose strict input-field rejection before adaptation and exact close-only CR normalization, then record resume before bounded repair. No command handoff, remote execution or full-task acceptance; preserve immutable consumed artifacts.",
+        "op": "690d6971-a930-4e11-9be0-6a493358ab0e",
+        "pr": 110,
+        "session": "0166173a-6951-4fb0-a5fc-a94805781ce4",
+        "task": "_review",
+        "verdict": "recovery"
+      },
+      "result": {
+        "action": "review",
+        "op": "690d6971-a930-4e11-9be0-6a493358ab0e",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794345221,
+          "fix_rounds": 2,
+          "head": "0eb4967c474954d7e65113b406d9b0fe288ab2f2",
+          "note": "Fresh reviewer 0166173a-6951-4fb0-a5fc-a94805781ce4 independently reproduced two defects at this exact head: scheduler_observation adaptation masks prohibited version/mode/operation/attempt_id values retained raw; CR stripping admits doubled-CR frames and triple-CR close lines. Two substantive rounds already used. Enter the single fresh-context recovery: reproduce, choose strict input-field rejection before adaptation and exact close-only CR normalization, then record resume before bounded repair. No command handoff, remote execution or full-task acceptance; preserve immutable consumed artifacts.",
+          "pr": 110,
+          "recoveries": 0,
+          "session": "0166173a-6951-4fb0-a5fc-a94805781ce4",
+          "task": "T030",
+          "verdict": "recovery"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -75618,6 +75662,26 @@
           "session": "baa992f8-c150-48bc-821f-991ad4bf5c88",
           "task": "ADMIN",
           "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
+    "690d6971-a930-4e11-9be0-6a493358ab0e": {
+      "fingerprint": "44e7d229142fe5e41e33eeafe11f947a875199870a1a4db90ae554d2982edc3e",
+      "result": {
+        "action": "review",
+        "op": "690d6971-a930-4e11-9be0-6a493358ab0e",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794345221,
+          "fix_rounds": 2,
+          "head": "0eb4967c474954d7e65113b406d9b0fe288ab2f2",
+          "note": "Fresh reviewer 0166173a-6951-4fb0-a5fc-a94805781ce4 independently reproduced two defects at this exact head: scheduler_observation adaptation masks prohibited version/mode/operation/attempt_id values retained raw; CR stripping admits doubled-CR frames and triple-CR close lines. Two substantive rounds already used. Enter the single fresh-context recovery: reproduce, choose strict input-field rejection before adaptation and exact close-only CR normalization, then record resume before bounded repair. No command handoff, remote execution or full-task acceptance; preserve immutable consumed artifacts.",
+          "pr": 110,
+          "recoveries": 0,
+          "session": "0166173a-6951-4fb0-a5fc-a94805781ce4",
+          "task": "T030",
+          "verdict": "recovery"
         },
         "task": "_review"
       }
@@ -88796,15 +88860,15 @@
     },
     "110": {
       "actor": "florinbrunner",
-      "at": 1794341628,
+      "at": 1794345221,
       "fix_rounds": 2,
-      "head": "c20e4d6beb75da9690c0ebc864727fbe9a438b1b",
-      "note": "Second consolidated correction after fresh read-only diagnosis: inert PTY OPOST/ONLCR reproduces exact SSH close tail with doubled CR, which current parser rejects after preserving result, matching receipt shape but not proving actual discarded bytes. Frozen remote runner suppresses the caught ValueError stage, so old same-attempt reconciliation cannot diagnose it. Prepare narrow tested close-line normalization plus separately reviewed read-only observation bound to original attempt/package with fixed stage codes and bounded journal/scheduler observations; no submit/release/cancel path, retry of consumed commands or remote effect. Root retains exclusive branch ownership via bounded helper8bd0b0b0-bf4d-4686-88f7-36580f8a7d3e; full acceptance stays withheld. CI account budget blocks publishing/required checks; preserve exact artifacts and next owner action.",
+      "head": "0eb4967c474954d7e65113b406d9b0fe288ab2f2",
+      "note": "Fresh reviewer 0166173a-6951-4fb0-a5fc-a94805781ce4 independently reproduced two defects at this exact head: scheduler_observation adaptation masks prohibited version/mode/operation/attempt_id values retained raw; CR stripping admits doubled-CR frames and triple-CR close lines. Two substantive rounds already used. Enter the single fresh-context recovery: reproduce, choose strict input-field rejection before adaptation and exact close-only CR normalization, then record resume before bounded repair. No command handoff, remote execution or full-task acceptance; preserve immutable consumed artifacts.",
       "pr": 110,
       "recoveries": 0,
-      "session": "3c8de036-4287-4f55-a963-ecf25e181b26",
+      "session": "0166173a-6951-4fb0-a5fc-a94805781ce4",
       "task": "T030",
-      "verdict": "changes"
+      "verdict": "recovery"
     },
     "112": {
       "actor": "florinbrunner",
