@@ -62877,6 +62877,50 @@
         "op": "52fcc21a-5c69-4a8a-a584-80a2e5f3574b",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794341628,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "62078662-bb97-46a3-b741-de7d9ae5ee1c",
+          "base": "main",
+          "epoch": 6,
+          "head": "c20e4d6beb75da9690c0ebc864727fbe9a438b1b",
+          "merge_commit": "c60dbc896774b3c0096a8a7228df353ce0772999",
+          "merged": false,
+          "pr": 110,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "head": "c20e4d6beb75da9690c0ebc864727fbe9a438b1b",
+        "note": "Second consolidated correction after fresh read-only diagnosis: inert PTY OPOST/ONLCR reproduces exact SSH close tail with doubled CR, which current parser rejects after preserving result, matching receipt shape but not proving actual discarded bytes. Frozen remote runner suppresses the caught ValueError stage, so old same-attempt reconciliation cannot diagnose it. Prepare narrow tested close-line normalization plus separately reviewed read-only observation bound to original attempt/package with fixed stage codes and bounded journal/scheduler observations; no submit/release/cancel path, retry of consumed commands or remote effect. Root retains exclusive branch ownership via bounded helper8bd0b0b0-bf4d-4686-88f7-36580f8a7d3e; full acceptance stays withheld. CI account budget blocks publishing/required checks; preserve exact artifacts and next owner action.",
+        "op": "60321c13-deed-486d-a0eb-126e1dc5c50d",
+        "pr": 110,
+        "session": "3c8de036-4287-4f55-a963-ecf25e181b26",
+        "task": "_review",
+        "verdict": "changes"
+      },
+      "result": {
+        "action": "review",
+        "op": "60321c13-deed-486d-a0eb-126e1dc5c50d",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794341628,
+          "fix_rounds": 2,
+          "head": "c20e4d6beb75da9690c0ebc864727fbe9a438b1b",
+          "note": "Second consolidated correction after fresh read-only diagnosis: inert PTY OPOST/ONLCR reproduces exact SSH close tail with doubled CR, which current parser rejects after preserving result, matching receipt shape but not proving actual discarded bytes. Frozen remote runner suppresses the caught ValueError stage, so old same-attempt reconciliation cannot diagnose it. Prepare narrow tested close-line normalization plus separately reviewed read-only observation bound to original attempt/package with fixed stage codes and bounded journal/scheduler observations; no submit/release/cancel path, retry of consumed commands or remote effect. Root retains exclusive branch ownership via bounded helper8bd0b0b0-bf4d-4686-88f7-36580f8a7d3e; full acceptance stays withheld. CI account budget blocks publishing/required checks; preserve exact artifacts and next owner action.",
+          "pr": 110,
+          "recoveries": 0,
+          "session": "3c8de036-4287-4f55-a963-ecf25e181b26",
+          "task": "T030",
+          "verdict": "changes"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -73337,6 +73381,26 @@
         },
         "op": "5e0e603d-b74f-4a56-98b6-a7a6f5187099",
         "task": "_intake"
+      }
+    },
+    "60321c13-deed-486d-a0eb-126e1dc5c50d": {
+      "fingerprint": "cd50b518b98a1a84aa6989a7b540aa87283cf67fc64bf7261f0c824b4405603f",
+      "result": {
+        "action": "review",
+        "op": "60321c13-deed-486d-a0eb-126e1dc5c50d",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794341628,
+          "fix_rounds": 2,
+          "head": "c20e4d6beb75da9690c0ebc864727fbe9a438b1b",
+          "note": "Second consolidated correction after fresh read-only diagnosis: inert PTY OPOST/ONLCR reproduces exact SSH close tail with doubled CR, which current parser rejects after preserving result, matching receipt shape but not proving actual discarded bytes. Frozen remote runner suppresses the caught ValueError stage, so old same-attempt reconciliation cannot diagnose it. Prepare narrow tested close-line normalization plus separately reviewed read-only observation bound to original attempt/package with fixed stage codes and bounded journal/scheduler observations; no submit/release/cancel path, retry of consumed commands or remote effect. Root retains exclusive branch ownership via bounded helper8bd0b0b0-bf4d-4686-88f7-36580f8a7d3e; full acceptance stays withheld. CI account budget blocks publishing/required checks; preserve exact artifacts and next owner action.",
+          "pr": 110,
+          "recoveries": 0,
+          "session": "3c8de036-4287-4f55-a963-ecf25e181b26",
+          "task": "T030",
+          "verdict": "changes"
+        },
+        "task": "_review"
       }
     },
     "60694e05-e8ac-4906-b782-7d5399f00ace": {
@@ -87449,13 +87513,13 @@
     },
     "110": {
       "actor": "florinbrunner",
-      "at": 1794337514,
-      "fix_rounds": 1,
-      "head": "dd329a6c9ef481f27e7a63159fdeb3b9250d22d9",
-      "note": "Consolidated runtime correction after authentic owner attempt c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0: AuthorityReplies rejects post-upload unframed output and operate discards validated phase/result evidence on error; actual remote outcome unknown. Preserve original package/marker/receipt, reproduce diagnostic-tail and early-loader paths with inert fixtures, retain bounded sanitized evidence without promoting failed transport to success, validate result before assignment, and implement separately reviewed same-attempt reconciliation-only controller using frozen original request/argv. New controller review and original review both required; no launch retry, resubmit, source-guard weakening or remote operation by agents. Return interface correction to existing author reservation via fresh supervised implementation helper568dab03-b3d7-4726-9748-228621939a0b; exclusive retained branch ownership, no old-lease renewal. PR110#6776253140 contains evidence; fresh independent final review and required checks precede owner handoff. Full task acceptance remains withheld.",
+      "at": 1794341628,
+      "fix_rounds": 2,
+      "head": "c20e4d6beb75da9690c0ebc864727fbe9a438b1b",
+      "note": "Second consolidated correction after fresh read-only diagnosis: inert PTY OPOST/ONLCR reproduces exact SSH close tail with doubled CR, which current parser rejects after preserving result, matching receipt shape but not proving actual discarded bytes. Frozen remote runner suppresses the caught ValueError stage, so old same-attempt reconciliation cannot diagnose it. Prepare narrow tested close-line normalization plus separately reviewed read-only observation bound to original attempt/package with fixed stage codes and bounded journal/scheduler observations; no submit/release/cancel path, retry of consumed commands or remote effect. Root retains exclusive branch ownership via bounded helper8bd0b0b0-bf4d-4686-88f7-36580f8a7d3e; full acceptance stays withheld. CI account budget blocks publishing/required checks; preserve exact artifacts and next owner action.",
       "pr": 110,
       "recoveries": 0,
-      "session": "a6c01e52-e88b-4d13-9565-7292f449b5d2",
+      "session": "3c8de036-4287-4f55-a963-ecf25e181b26",
       "task": "T030",
       "verdict": "changes"
     },
