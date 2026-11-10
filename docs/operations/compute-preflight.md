@@ -1,70 +1,44 @@
 # Course compute preflight
 
-## Current decision — November 9, 2026, conditional soccer cleanup
+## Current decision — November 9, 2026, cleanup complete; capacity insufficient
 
-**No-go for provisioning or a model pilot.** The earlier v4
-[storage report and provenance](../../records/compute/2026-11-09-storage-inventory/observation.json)
-retain native user quota of `314568652*` kbytes against `314572800` soft and hard
-limits, with grace `6d19h4m24s`. The arithmetic gap is 4,148 reported kbytes;
-unit semantics, the asterisks/grace and all applicable limits remain unresolved.
-This does not establish positive byte headroom. The inventory is partial and
-non-atomic, and it identifies no disposable or guaranteed reclaimable bytes.
+**No-go for provisioning or a model pilot.** The single owner-attested soccer
+cleanup completed at 2026-11-10 00:09:12 UTC (November 9, 7:09 p.m. Eastern).
+The [reconciled outcome](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6755030523)
+confirms removal of all four fixed roots, `roots_absent`, 11,156 confirmed
+mutations and matching remote/local `removed` outcomes. The local runner exited.
+The lead validated the exact reviewed code, operation-bound payload, 102 remote
+events, all 346 private recovery-file hashes and 262 source bindings.
+Consumer observation remains incomplete: five detail probes were permission-denied
+and covered by Florin's explicit idle-work assurance. Removal is not evidence of
+complete process visibility or of guaranteed immediate block reclamation.
 
-The [provisioning plan](../../records/compute/pace-provisioning-plan.json) keeps
-the 20 GB course ceiling, conservative 20 GB headroom requirement and existing
-phase budgets. The [completed four-directory review](../../records/compute/2026-11-09-directory-review/observation.json)
-initially supported retaining all four whole roots: the observed names include trial outputs,
-checkpoints, metrics and logs, while backups, Git cleanliness and sole consumers
-remain unverified. Three walks completed; `soccer-twos-deprecated` reached the
-64-group bound. The own-UID queue was empty at 07:00:36 UTC, which does not prove
-the directories idle. This review did not refresh quota.
+Native user quota usage decreased from `314568916*` to `301449488` reported
+kbytes against soft/hard limits of `314572800`; the marker and grace cleared.
+At 1,024 bytes per reported kbyte, the nominal remaining user-quota gap is
+13,438,271,488 bytes (about 13.44 GB). It is 6,561,728,512 bytes below the unchanged
+20 GB admission floor and below both provisional phase budgets. File usage fell
+from 128,209 to 117,053, leaving a nominal 882,947 below the user file limit.
+Group limits report zero; applicable project/pool limits remain unknown. These
+quota observations do not certify usable filesystem capacity or admission.
 
-Florin subsequently selected a conditional soccer cleanup route in progress-chat
-turn `01a1bf47-463a-70c0-8325-2d26dbda5514`: verify that this Mac retains the code
-needed to recreate the PACE soccer experiments; if so, the related soccer files
-may be deleted. That choice supersedes the generic capacity-route question.
-The completed [private source snapshot review](https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6745347886)
-verified the exact reviewed helpers and preserved 262 eligible source files
-(1,364,354 bytes). The only collection issues were trial byte-budget skips;
-the fixed source scope finished, while all four raw root statuses remain
-`partial`. Only 72 of 803 eligible visited trial configurations were retained
-(1,048,388 bytes); 731 configurations remain unpreserved. This is a bounded,
-non-atomic observation, not complete preservation of excluded recipes or overrides.
+The [provisioning plan](../../records/compute/pace-provisioning-plan.json) preserves
+the 20 GB ceiling, conservative headroom requirement and existing phase budgets.
+The lead is completing the already-authorized read-only home assessment. It is
+limited to current quota and metadata for `/home/hice1/fbrunner3` and its candidate
+`python-test-anchoring` child, followed by fresh exact-head review before one
+manual collection through the progress chat. Home is not an approved installation
+root; its native limits, ACL suitability and allocation charging remain unverified.
 
-The progress-chat static audit found that the captured legacy `utils.py` already
-imports and uses the port helper missing from the original Mac copy. Saved local
-comparison results include guard refusals for existing writable paths;
-`unavailable` does not mean missing or different. No permissions were changed.
-
-The exclusive [private recovery copy passed independent review](https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6745473423),
-including its exact manifest, captured recipes, required baseline inputs and
-unchanged original evidence. The lead accepts that this supports Florin's
-code/input preservation condition for fresh reruns using the retained recipes.
-External dependencies have not been rebuilt, and historical trial overrides
-remain incomplete. This is preservation evidence, not operational deletion safety.
-
-The independently reviewed cleanup was run once manually and
-[refused before any deletion attempt](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6749659174)
-at 19:40:33 UTC on November 9. The complete receipt records an admission
-`PermissionError`, `mutation_attempted=false` and `mutations=0`. Root/source
-checks and the pre-cleanup quota observation preceded the failed login-host
-consumer check; the exact process or probe is unknown. User quota then reported
-`314568916*` kbytes against `314572800` soft/hard limits with grace `6d5h35m9s`.
-The arithmetic gap of 3,884 reported kbytes does not establish byte headroom.
-
-The consumed cleanup command must not be rerun or its receipt overwritten.
-The lead is preparing a separate admission-only diagnostic with sanitized
-failure details and no deletion path. It requires fresh review and technical CI
-before the progress chat provides one new manual command. That chat owns
-authentication and the command outcome. Keep the recovery copy while future
-recreation is wanted, both original private reports and the refusal receipt.
-No raw source/config bytes enter Git. No deletion has occurred.
-Fresh retraining would not restore original metrics or trained checkpoints;
-bit-identical historical outputs are not an additional owner condition.
-After any later cleanup, capacity, filesystem charging and job containment still
-need verification before provisioning. No broad inventory repeat, alternate
-root, installation, CPU/GPU job or model operation follows from this choice.
-November 19 readiness and November 26 recovery remain the targets; T030 is incomplete.
+The [private recovery copy](https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6745473423)
+retains code and inputs supporting fresh reruns of the preserved recipes. It does
+not reconstruct historical metrics/checkpoints or all unpreserved trial overrides.
+Keep that recovery copy, both original private source reports and all three
+consumed operation receipts unchanged. Do not rerun cleanup or diagnostics, and
+do not commit raw source/config bytes. Earlier inventory and refusal observations
+below remain historical evidence. No installation, CPU/GPU job or model operation
+follows from cleanup or assessment. T030 remains incomplete; November 19 readiness
+and November 26 recovery remain the targets.
 
 ## Historical authenticated inventory — November 7, 2026
 
@@ -1009,15 +983,69 @@ partial, including when no removal was confirmed. Missing final evidence is
 unknown; never retry or overwrite a receipt to find out what happened. The new
 exclusive path is
 `.agent-state/pace-soccer-owner-attested-cleanup-T030-e6.jsonl`; both earlier paths
-remain consumed. Preparation requires distinct exact-head review and technical CI
-before any new manual command. No remote action has occurred from this amendment.
+remain consumed. After independent review and technical CI, Florin ran the new
+command once. The [reconciled outcome](https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6755030523)
+records `removed` at 2026-11-10 00:09:12 UTC. The 38,663-byte private receipt has
+SHA-256 `31da2ae18aa6fd50902e3cf87177df4f62812f0ca4f7351c66bd82668e70b5d4`;
+operation `8d5c2345-cbda-4463-8ba2-e2b1c26e50a9`. Its 105 complete local records
+contain 102 contiguous remote events. All four roots completed, then
+`roots_absent`, `quota_after` and matching final/local removal outcomes, with
+11,156 mutations. Five permission-denied process details remain recorded as
+incomplete. The reviewed helper digest and regenerated payload match, all recovery
+and source bindings validate, and the local runner exited. All three commands
+are now consumed; retain their evidence without retries or overwrites.
 
-The separately requested home assessment is paused as a fallback. Its incomplete
-188-line payload sketch remains private and byte-identical under
-`.agent-state/T030-home-assessment-paused/pace_home.py`; it is not integrated,
-reviewed or runnable through the transport. If resumed, validate the mount-field
-names, add the validator/transport and meaningful fixtures, and review the exact
-head before one manual read-only collection. The candidate
+The earlier 188-line home sketch remains byte-identical under
+`.agent-state/T030-home-assessment-paused/pace_home.py`. The lead has resumed
+preparation of the separately authorized read-only assessment because nominal
+scratch headroom remains below 20 GB. The candidate
 `/home/hice1/fbrunner3/python-test-anchoring` is not an approved installation root.
-Native quota, inode limits and allocation charging remain unverified. Neither
-cleanup nor assessment clears provisioning or the scientific/model/GPU gates.
+Native home quota, inode limits, ACL suitability and allocation charging remain
+unverified. Neither cleanup nor assessment clears provisioning or the
+scientific/model/GPU gates.
+
+## Read-only home assessment
+
+The separately authorized `home-assessment-v1` mode observes only
+`/home/hice1/fbrunner3` and metadata/existence of its `python-test-anchoring`
+child. It does not list home contents, read source/configuration files, create a
+write probe or install anything. The original paused sketch remains unchanged;
+the continuation uses a separate [collector](../../scripts/slurm/pace_home.py),
+[strict validator](../../scripts/slurm/pace_home_validation.py) and the existing
+manual preflight transport. Fresh exact-head review and technical CI are required
+before the progress chat provides one command with a new exclusive report path.
+
+Held no-follow descriptors bind parent/candidate identities and mount observations
+around quota collection. The report retains bounded fdinfo evidence, the selected
+mountinfo line and complete-stream digest, filesystem/source/options and raw
+statvfs counters. Races, ambiguous mounts and unavailable evidence are explicit.
+Shared-filesystem available bytes/inodes do not establish a user's quota or an
+allocation-charging bound; unavailable inode counters remain unknown.
+
+Only trusted fixed-candidate quota tools are queried, with version and exact
+current-user argv `quota -u -v -w -f -- OBSERVED_MOUNT`. In
+[upstream quota-tools](https://kernel.googlesource.com/pub/scm/utils/quota/quota-tools/+/refs/heads/master/quota.c),
+`-f` selects explicit filesystems and no user operand selects the invoking UID.
+The actual installed build and raw unit-bearing output remain evidence to review;
+this collector does not infer parser support, unlimited capacity or admission.
+Native NFS quota may contact a read-only quota service. The existing bounded
+command helper retains stdout, argv, timestamps, exit/status and hash; stderr is
+not retained and must not be described as empty. Historical PACE display observations remain separate; this mode does not refresh
+that display or treat it as native filesystem admission evidence.
+
+Bounds are 155 seconds for the remote payload, 15 seconds per native quota query,
+5 seconds for version, 4,096 captured bytes per command and fdinfo observation,
+and a mountinfo scan capped at 1 MiB / 8,192 lines / 16 KiB per line. Existing
+transport limits remain 240 seconds, a 131,072-byte report and a 262,144-byte
+stream. The mode binds component, composed-payload, transport, validator and
+imported-helper hashes and creates the report exclusively; it does not overwrite
+a previous collection. Authentication stays in the owner's Terminal and outside
+the saved metadata.
+
+All authority flags remain false, including `home_root_approved` and
+`capacity_verified`. Access/default ACL applicability, permission suitability,
+allocation charging, installed peak and unverified group/project/pool limits stay
+unknown. No ACL command or mode-bit-only suitability inference is used. The
+assessment can support a subsequent concrete capacity decision; it cannot approve
+home installation, lower the existing 20 GB / 200,000-entry admission requirements,
+or clear containment, model, GPU or scientific gates.

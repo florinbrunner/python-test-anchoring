@@ -34,6 +34,8 @@ from scripts.slurm import pace_directory_review_validation as directory_validati
 from scripts.slurm import pace_export as export
 from scripts.slurm import pace_followup as followup
 from scripts.slurm import pace_followup_validation as followup_validation
+from scripts.slurm import pace_home as home_remote
+from scripts.slurm import pace_home_validation as home_validation
 from scripts.slurm import pace_install as install
 from scripts.slurm import pace_launch as launch
 from scripts.slurm import pace_layout as layout
@@ -5785,6 +5787,445 @@ class SoccerCleanupTests(unittest.TestCase):
             hashes["pace_soccer_cleanup.py"] = "0" * 64
             with self.assertRaisesRegex(ValueError, "changed since reviewed"):
                 runner.payload(plan, hashes)
+
+
+class HomeAssessmentTests(unittest.TestCase):
+    @contextmanager
+    def fixture(
+        self,
+        *,
+        quota_status="ok",
+        quota_output="Disk quotas for user fbrunner3 (uid 3030262):\nFilesystem blocks quota limit grace files quota limit grace\n/home/hice1 12 1024 2048 3 100 200\n",
+        tools_available=True,
+    ):
+        """Only inert local directories and kernel-metadata byte fixtures are observed."""
+        with tempfile.TemporaryDirectory() as temporary:
+            parent = Path(temporary)
+            fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY)
+            real_identity = storage_remote.identity
+
+            def identity(info):
+                result = real_identity(info)
+                result["uid"] = storage_remote.UID
+                return result
+
+            info = identity(os.fstat(fd))
+            chain = [(fd, "", info)]
+            line = f"42 1 {followup.linux_device(info['device'])} / /home/hice1 rw,nosuid - nfs4 server:/home rw,vers=4.1\n"
+            fdtext = b"pos:\t0\nflags:\t02300000\nmnt_id:\t42\n"
+            commands = []
+
+            def proc_open(path, mode):
+                self.assertEqual(mode, "rb")
+                if path == "/proc/self/mountinfo":
+                    return io.BytesIO(line.encode())
+                self.assertEqual(path, f"/proc/self/fdinfo/{fd}")
+                return io.BytesIO(fdtext)
+
+            def trusted(path):
+                self.assertIn(path, home_remote.QUOTA_CANDIDATES)
+                executable = {**info, "uid": 0, "mode": stat.S_IFREG | 0o755}
+                return {
+                    "path": path,
+                    "resolved": path if tools_available else None,
+                    "identity": executable if tools_available else None,
+                    "trusted": tools_available,
+                }
+
+            def command(argv, seconds):
+                # The collector must retain its parent descriptor across both observations.
+                self.assertEqual(os.fstat(fd).st_ino, info["inode"])
+                commands.append(argv)
+                text = "quota-tools 4.09\n" if "--version" in argv else quota_output
+                status = "ok" if "--version" in argv else quota_status
+                if not argv:
+                    text, status = "", "unavailable"
+                now = storage_remote.timestamp()
+                return {
+                    "argv": argv,
+                    "timeout_seconds": seconds,
+                    "status": status,
+                    "exit": None if not argv else (0 if status == "ok" else -9),
+                    "stdout": text,
+                    "stdout_sha256": storage_remote.digest(text.encode()),
+                    "retained_bytes": len(text.encode()),
+                    "started_utc": now,
+                    "finished_utc": now,
+                }
+
+            try:
+                with (
+                    patch.object(
+                        storage_remote,
+                        "open_chain",
+                        side_effect=lambda path: (
+                            chain if path == home_remote.PARENT else self.fail("Unexpected home path")
+                        ),
+                    ),
+                    patch.object(storage_remote, "identity", side_effect=identity),
+                    patch.object(storage_remote, "close_chain"),
+                    patch.object(storage_remote, "trusted_tool", side_effect=trusted),
+                    patch.object(storage_remote, "command", side_effect=command),
+                    patch.object(home_remote, "open", side_effect=proc_open, create=True),
+                    patch.object(home_remote.platform, "system", return_value="Linux"),
+                    patch.object(home_remote.os, "getuid", return_value=storage_remote.UID),
+                    patch.object(
+                        home_remote.pwd, "getpwuid", return_value=SimpleNamespace(pw_name="fbrunner3")
+                    ),
+                    patch.object(home_remote.platform, "node", return_value="login-fixture"),
+                ):
+                    yield parent, fd, commands
+            finally:
+                os.close(fd)
+
+    def metadata(self):
+        with self.fixture():
+            result = home_remote.collect()
+        home_validation.validate_metadata(result)
+        return result
+
+    def test_fixed_read_only_collector_preserves_exact_mount_and_raw_capacity(self):
+        with self.fixture() as (parent, fd, commands):
+            # These functions would expose content, enumerate children or mutate the fixture.
+            with (
+                patch.object(home_remote.os, "scandir", side_effect=AssertionError("No walks")),
+                patch.object(Path, "read_bytes", side_effect=AssertionError("No content reads")),
+                patch.object(home_remote.os, "mkdir", side_effect=AssertionError("No writes")),
+                patch.object(home_remote.os, "unlink", side_effect=AssertionError("No writes")),
+            ):
+                result = home_remote.collect()
+            self.assertEqual(list(parent.iterdir()), [])
+            raw = os.fstatvfs(fd)
+        home_validation.validate_metadata(result)
+        self.assertEqual(result["home"]["status"], "ok")
+        self.assertEqual(result["home"]["statvfs"]["available_bytes"], raw.f_bavail * raw.f_frsize)
+        self.assertEqual(result["home"]["statvfs"]["available_inodes"], raw.f_favail)
+        self.assertEqual(result["home"]["mount_before"]["record"]["filesystem_type"], "nfs4")
+        self.assertEqual(
+            commands,
+            [
+                ["/usr/bin/quota", "--version"],
+                ["/usr/bin/quota", "-u", "-v", "-w", "-f", "--", "/home/hice1"],
+            ],
+        )
+        self.assertTrue(all(result[key] is False for key in home_remote.FLAGS))
+        for key in (
+            "access_acl",
+            "default_acl",
+            "permission_suitability",
+            "allocation_charging",
+            "installed_peak",
+        ):
+            self.assertEqual(result[key], "unknown")
+        self.assertEqual(result["quota"]["units"], "unknown")
+        self.assertEqual(result["quota"]["stderr_capture"], "discarded")
+        self.assertIsNone(result["verified_user_headroom_bytes"])
+
+    def test_unsupported_quota_missing_tools_timeouts_and_output_bound_stay_unknown(self):
+        for status, output, available in (
+            ("ok", "unrecognized native output\n", True),
+            ("nonzero", "", True),
+            ("timeout", "partial\n", True),
+            ("output_limit", "x" * storage_remote.LIMITS["command_output_bytes"], True),
+            ("ok", "", False),
+        ):
+            with (
+                self.subTest(status=status, available=available),
+                self.fixture(quota_status=status, quota_output=output, tools_available=available),
+            ):
+                result = home_remote.collect()
+            home_validation.validate_metadata(result)
+            self.assertEqual(result["quota"]["user_limits"], "unknown")
+            self.assertIs(result["quota"]["all_applicable_limits_known"], False)
+            if not available:
+                self.assertEqual(result["quota"]["native_user"]["argv"], [])
+        altered = self.metadata()
+        altered["quota"]["native_user"]["stdout"] = "x" * (storage_remote.LIMITS["command_output_bytes"] + 1)
+        with self.assertRaises(home_validation.CollectionError):
+            home_validation.validate_metadata(altered)
+
+    def test_parent_candidate_and_mount_changes_during_quota_are_races(self):
+        for condition in ("parent", "candidate", "mount", "tool"):
+            with self.subTest(condition=condition), self.fixture() as (parent, _fd, _commands):
+                original = storage_remote.command
+                calls = [0]
+                original_mount = home_remote.mount_for_fd
+
+                def mount(fd, original_mount=original_mount, condition=condition, calls=calls):
+                    result = original_mount(fd)
+                    if condition == "mount" and calls[0]:
+                        result["selected_line"] = result["selected_line"].replace("rw,nosuid", "ro,nosuid")
+                        result["mount_options"] = "ro,nosuid"
+                        result["observed_sha256"] = storage_remote.digest(result["selected_line"].encode())
+                    return result
+
+                def command(
+                    argv, seconds, original=original, condition=condition, calls=calls, parent=parent
+                ):
+                    result = original(argv, seconds)
+                    if "--version" not in argv:
+                        calls[0] += 1
+                        if condition == "parent":
+                            parent.chmod(0o710)
+                        if condition == "candidate":
+                            (parent / home_remote.CANDIDATE.name).mkdir()
+                    return result
+
+                real_trusted = storage_remote.trusted_tool
+
+                def tool(path, real_trusted=real_trusted, condition=condition, calls=calls):
+                    row = real_trusted(path)
+                    if condition == "tool" and calls[0]:
+                        row["identity"]["inode"] += 1
+                    return row
+
+                with (
+                    patch.object(storage_remote, "command", side_effect=command),
+                    patch.object(home_remote, "mount_for_fd", side_effect=mount),
+                    patch.object(storage_remote, "trusted_tool", side_effect=tool),
+                ):
+                    result = home_remote.collect()
+            home_validation.validate_metadata(result)
+            self.assertEqual(result["home"]["status"], "race")
+            self.assertEqual(result["home"]["failure"]["stage"], "recheck")
+            self.assertIs(result["capacity_verified"], False)
+
+    def test_ambiguous_mount_and_fdinfo_bounds_do_not_select_a_quota_filesystem(self):
+        for condition in ("duplicate", "missing", "fdinfo", "line_limit"):
+            with self.subTest(condition=condition), self.fixture() as (_parent, fd, commands):
+                original = vars(home_remote)["open"]
+
+                def proc_open(path, mode, original=original, condition=condition):
+                    raw = original(path, mode).read()
+                    if path == "/proc/self/mountinfo":
+                        raw = raw * 2 if condition == "duplicate" else raw
+                        raw = raw.replace(b"42 1", b"43 1") if condition == "missing" else raw
+                        raw = (
+                            b"x" * home_remote.LIMITS["mount_line_bytes"]
+                            if condition == "line_limit"
+                            else raw
+                        )
+                    elif condition == "fdinfo":
+                        raw = b"x" * (home_remote.LIMITS["fdinfo_bytes"] + 1)
+                    return io.BytesIO(raw)
+
+                with patch.object(home_remote, "open", side_effect=proc_open, create=True):
+                    result = home_remote.collect()
+            home_validation.validate_metadata(result)
+            self.assertEqual(result["home"]["status"], "unavailable")
+            self.assertIsNone(result["quota"]["filesystem"])
+            self.assertEqual(commands, [[], []])
+            self.assertEqual(
+                result["home"]["mount_before"]["status"],
+                "output_limit" if condition == "line_limit" else "invalid",
+            )
+
+    def test_unavailable_parent_does_not_run_commands_or_expose_exception_text(self):
+        with self.fixture() as (_parent, _fd, commands):
+            with patch.object(
+                storage_remote, "open_chain", side_effect=OSError(13, "private credential text")
+            ):
+                result = home_remote.collect()
+        home_validation.validate_metadata(result)
+        self.assertEqual(result["home"]["failure"], {"stage": "open_parent", "errno": 13})
+        self.assertEqual(commands, [[], []])
+        self.assertNotIn("private", json.dumps(result))
+
+    def test_strict_validator_rejects_forged_flags_paths_commands_mount_units_and_hashes(self):
+        data = self.metadata()
+        changes = [
+            (("schema_version",), True),
+            (("extra",), "unexpected"),
+            (("home_root_approved",), True),
+            (("capacity_verified",), 1),
+            (("statvfs_is_user_quota",), True),
+            (("access_acl",), "supported"),
+            (("permission_suitability",), "suitable"),
+            (("verified_user_headroom_bytes",), 10**12),
+            (("home", "parent_path"), "/home/another-user"),
+            (("home", "candidate_path"), "/home/hice1/fbrunner3/other"),
+            (("home", "status"), []),
+            (("home", "candidate_exists"), True),
+            (("home", "statvfs", "available_bytes"), 123),
+            (("home", "mount_before", "record", "filesystem_type"), "lustre"),
+            (("home", "mount_before", "mount_options"), "different"),
+            (("home", "mount_before", "fdinfo_before", "mount_id"), "43"),
+            (("home", "mount_before", "fdinfo_before", "sha256"), "0" * 64),
+            (("home", "mount_before", "observed_sha256"), "0" * 64),
+            (("quota", "filesystem"), "/storage/ice1"),
+            (("quota", "units"), "bytes"),
+            (("quota", "all_applicable_limits_known"), True),
+            (("quota", "native_user", "argv"), ["/usr/bin/quota", "-a"]),
+            (("quota", "native_user", "stdout_sha256"), "0" * 64),
+        ]
+        for keys, value in changes:
+            changed = copy.deepcopy(data)
+            target = changed
+            for key in keys[:-1]:
+                target = target[key]
+            target[keys[-1]] = value
+            with self.subTest(keys=keys), self.assertRaises(home_validation.CollectionError):
+                home_validation.validate_metadata(changed)
+
+    def test_private_framing_payload_hashes_and_exclusive_evidence_report(self):
+        data = self.metadata()
+        raw = (
+            "Password: never persist\n"
+            + home_remote.BEGIN
+            + "\n"
+            + json.dumps(data)
+            + "\n"
+            + home_remote.END
+            + "\nprivate tail\n"
+        ).encode()
+        capture = local.MetadataCapture(home_remote.MODE)
+        display = io.BytesIO()
+        private = local.PrivateFrameDisplay(display, home_remote.BEGIN)
+        for index in range(0, len(raw), 7):
+            capture.feed(raw[index : index + 7])
+            private.feed(raw[index : index + 7])
+        self.assertEqual(capture.result(), data)
+        self.assertNotIn(b"Password", capture.payload)
+        self.assertNotIn(b"Disk quotas", display.getvalue())
+        self.assertNotIn(b"private tail", display.getvalue())
+        for malformed in (
+            home_remote.BEGIN + '\n{"mode":1,"mode":2}\n' + home_remote.END + "\n",
+            home_remote.BEGIN + "\n{}\n",
+            home_remote.END + "\n",
+            home_remote.BEGIN + "\n" + home_remote.BEGIN + "\n",
+        ):
+            with self.subTest(malformed=malformed), self.assertRaises(local.CollectionError):
+                bad = local.MetadataCapture(home_remote.MODE)
+                bad.feed(malformed.encode())
+                bad.result()
+        source, components = local.payload_source(home_remote.MODE)
+        ast.parse(source, feature_version=(3, 7))
+        ast.parse(Path(home_remote.__file__).read_text(), feature_version=(3, 7))
+        self.assertEqual(set(components), {"pace_storage.py", "pace_followup.py", "pace_home.py"})
+        self.assertLess(max(len(part.encode()) for part in local.command(source)), 120000)
+        inert = source.replace("types.ModuleType('__main__')", "types.ModuleType('inert_fixture')")
+        for command_source, expected in (
+            (inert, 0),
+            (inert.replace(components["pace_home.py"], "0" * 64), 1),
+        ):
+            result = subprocess.run(
+                [sys.executable, "-I", "-S", "-B", "-c", command_source], capture_output=True, timeout=10
+            )
+            self.assertEqual(result.returncode, expected, result.stderr)
+        with tempfile.TemporaryDirectory() as temporary:
+            report = Path(temporary).resolve() / "home.json"
+            with (
+                patch.object(local.sys.stdin, "isatty", return_value=True),
+                patch.object(local.subprocess, "Popen") as start,
+                patch.object(local, "read_session", return_value=data),
+                redirect_stdout(io.StringIO()),
+            ):
+                # collect_report needs the real terminal interface, but this remains an inert transport.
+                with patch.object(
+                    local.sys,
+                    "stdout",
+                    new=SimpleNamespace(
+                        buffer=io.BytesIO(), write=lambda value: len(value), flush=lambda: None
+                    ),
+                ):
+                    local.collect_report(report, mode=home_remote.MODE)
+                    saved = json.loads(report.read_text())
+                    home_validation.validate_report(saved)
+                    self.assertEqual(saved["payload_components_sha256"], components)
+                    self.assertEqual(stat.S_IMODE(report.stat().st_mode), 0o600)
+                    with self.assertRaises(FileExistsError):
+                        local.collect_report(report, mode=home_remote.MODE)
+                    self.assertEqual(start.call_count, 1)
+            for field in ("payload_sha256", "metadata_sha256", "transport_sha256", "validator_sha256"):
+                altered = copy.deepcopy(saved)
+                altered[field] = "0" * 64
+                with self.subTest(field=field), self.assertRaises(home_validation.CollectionError):
+                    home_validation.validate_report(altered)
+
+    def test_same_inode_parent_mount_rebind_is_detected(self):
+        with self.fixture():
+            original = home_remote.fdinfo
+            calls = 0
+
+            def rebound(fd):
+                nonlocal calls
+                calls += 1
+                row = original(fd)
+                # Before/after held descriptor records remain 42. Only the
+                # freshly opened pathname now resolves to same-inode mount 43.
+                if calls == 5:
+                    row["text"] = row["text"].replace("42", "43")
+                    row["sha256"] = storage_remote.digest(row["text"].encode())
+                    row["mount_id"] = "43"
+                return row
+
+            with patch.object(home_remote, "fdinfo", side_effect=rebound):
+                result = home_remote.collect()
+        home_validation.validate_metadata(result)
+        observed = result["home"]
+        self.assertEqual(observed["parent_before"], observed["parent_after"])
+        self.assertEqual(observed["parent_before"], observed["parent_path_after"])
+        self.assertEqual(observed["mount_before"]["selected_line"], observed["mount_after"]["selected_line"])
+        self.assertEqual(observed["status"], "race")
+        altered = copy.deepcopy(result)
+        altered["home"].update(status="ok", failure=None)
+        with self.assertRaises(home_validation.CollectionError):
+            home_validation.validate_metadata(altered)
+
+    @unittest.skipUnless(hasattr(os, "O_PATH"), "Linux metadata-only O_PATH required")
+    def test_candidate_no_follow_descriptor_and_mount_rebind(self):
+        for rebound in (False, True):
+            with self.subTest(rebound=rebound), self.fixture() as (parent, _fd, _commands):
+                candidate = parent / home_remote.CANDIDATE.name
+                candidate.mkdir()
+                # The fixture chain's prior parent stat changes when this child
+                # is created; its own chain predicate is tested separately.
+                with (
+                    patch.object(storage_remote, "chain_unchanged", return_value=True),
+                    patch.object(storage_remote, "mount_id", side_effect=[42, 42, 43 if rebound else 42]),
+                ):
+                    result = home_remote.collect()
+            home_validation.validate_metadata(result)
+            self.assertTrue(result["home"]["candidate_exists"])
+            self.assertEqual(result["home"]["status"], "race" if rebound else "ok")
+            self.assertEqual(result["home"]["candidate_before"], result["home"]["candidate_path_after"])
+
+    def test_unavailable_inode_counts_preserve_raw_and_stay_unknown(self):
+        for files, available in ((0, 0), (2**64 - 1, 2**64 - 1), (-1, -1)):
+            with self.subTest(files=files), self.fixture() as (_parent, fd, _commands):
+                values = {field: getattr(os.fstatvfs(fd), field) for field in home_remote.STATVFS_FIELDS}
+                values.update(f_files=files, f_favail=available)
+                with patch.object(home_remote.os, "fstatvfs", return_value=SimpleNamespace(**values)):
+                    result = home_remote.collect()
+            home_validation.validate_metadata(result)
+            self.assertEqual(result["home"]["statvfs"]["f_favail"], available)
+            self.assertIsNone(result["home"]["statvfs"]["available_inodes"])
+            result["home"]["statvfs"]["available_inodes"] = 10**12
+            with self.assertRaises(home_validation.CollectionError):
+                home_validation.validate_metadata(result)
+
+    @unittest.skipUnless(hasattr(signal, "SIGALRM"), "Hard alarm required")
+    def test_home_hard_deadline_includes_blocked_frame_emission(self):
+        source, _ = local.payload_source(home_remote.MODE)
+        source = source.replace("types.ModuleType('__main__')", "types.ModuleType('inert_fixture')")
+        source += "m.collect=lambda:{'padding':'x'*120000}\nm.LIMITS['hard_seconds']=1\nm.main()\n"
+        read_fd, write_fd = os.pipe()
+        process = None
+        try:
+            process = subprocess.Popen(
+                [sys.executable, "-I", "-S", "-B", "-c", source], stdout=write_fd, stderr=subprocess.DEVNULL
+            )
+            os.close(write_fd)
+            write_fd = -1
+            self.assertEqual(process.wait(timeout=5), 70)
+            self.assertNotIn(home_remote.END.encode(), os.read(read_fd, 131072))
+        finally:
+            if process is not None and process.poll() is None:
+                process.kill()
+                process.wait(timeout=2)
+            os.close(read_fd)
+            if write_fd != -1:
+                os.close(write_fd)
 
 
 if __name__ == "__main__":

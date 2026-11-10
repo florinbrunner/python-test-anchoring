@@ -43,7 +43,8 @@ PAYLOADS = {
 }
 DIRECTORY_MODE = "directory-review-v5"
 SOURCE_MODE = "source-snapshot-v6"
-MODES = (*PAYLOADS, DIRECTORY_MODE, SOURCE_MODE)
+HOME_MODE = "home-assessment-v1"
+MODES = (*PAYLOADS, DIRECTORY_MODE, SOURCE_MODE, HOME_MODE)
 EXPECTED_COMMANDS = {
     "python_identity",
     "quota",
@@ -60,6 +61,10 @@ class CollectionError(ValueError):
 
 
 def payload_for_mode(mode: str) -> ModuleType:
+    if mode == HOME_MODE:
+        from scripts.slurm import pace_home
+
+        return pace_home
     if mode == SOURCE_MODE:
         from scripts.slurm import pace_source_snapshot
 
@@ -78,6 +83,8 @@ def payload_source(mode: str) -> tuple[str, dict[str, str]]:
     if not isinstance(payload.__file__, str):
         raise CollectionError("Payload source is unavailable")
     raw = Path(payload.__file__).read_bytes()
+    if mode == HOME_MODE:
+        return home_payload_source(raw)
     if mode not in {DIRECTORY_MODE, SOURCE_MODE}:
         return raw.decode("utf-8"), {}
     extension = "pace_directory_review.py" if mode == DIRECTORY_MODE else "pace_source_snapshot.py"
@@ -100,6 +107,30 @@ def payload_source(mode: str) -> tuple[str, dict[str, str]]:
         "exec(compile(e," + repr(extension) + ",'exec'),{'__name__':'__main__'})\n"
     )
     return source, components
+
+
+def home_payload_source(raw: bytes) -> tuple[str, dict[str, str]]:
+    """Compose the three exact reviewed sources without a remote repo import."""
+    sources = {
+        "pace_storage.py": Path(pace_storage.__file__).read_bytes(),
+        "pace_followup.py": Path(pace_followup.__file__).read_bytes(),
+        "pace_home.py": raw,
+    }
+    hashes = {name: hashlib.sha256(content).hexdigest() for name, content in sources.items()}
+    source = "import base64,hashlib,sys,types\n"
+    for name, module in (
+        ("pace_storage.py", "_team18_storage_base"),
+        ("pace_followup.py", "_team18_home_followup"),
+        ("pace_home.py", "__main__"),
+    ):
+        source += (
+            "b=base64.b64decode(" + repr(base64.b64encode(sources[name]).decode("ascii")) + ")\n"
+            "assert hashlib.sha256(b).hexdigest()==" + repr(hashes[name]) + "\n"
+            "m=types.ModuleType(" + repr(module) + ")\n"
+            "sys.modules[m.__name__]=m\n"
+            "exec(compile(b," + repr(name) + ",'exec'),m.__dict__)\n"
+        )
+    return source, hashes
 
 
 def _unique_metadata(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -159,7 +190,14 @@ class MetadataCapture:
             )
         except (json.JSONDecodeError, UnicodeDecodeError):
             raise CollectionError("Invalid metadata JSON") from None
-        if self.mode == SOURCE_MODE:
+        if self.mode == HOME_MODE:
+            from scripts.slurm import pace_home_validation
+
+            try:
+                pace_home_validation.validate_metadata(data)
+            except pace_home_validation.CollectionError as error:
+                raise CollectionError(str(error)) from None
+        elif self.mode == SOURCE_MODE:
             from scripts.slurm import pace_source_snapshot_validation
 
             try:
@@ -371,7 +409,9 @@ def read_session(
     capture = MetadataCapture(mode)
     stream_bytes = 0
     stream_limit = payload_for_mode(mode).LIMITS["stream_bytes"] if mode == SOURCE_MODE else STREAM_LIMIT
-    private_display = PrivateFrameDisplay(display, capture.markers.BEGIN) if mode == SOURCE_MODE else None
+    private_display = (
+        PrivateFrameDisplay(display, capture.markers.BEGIN) if mode in {SOURCE_MODE, HOME_MODE} else None
+    )
     deadline = time.monotonic() + seconds
     assert process.stdout is not None
     try:
@@ -446,6 +486,8 @@ def helper_hashes(mode: str = "compatibility") -> dict[str, str]:
         if not isinstance(module.__file__, str):
             raise CollectionError("Helper source is unavailable")
         paths.append(Path(module.__file__))
+    if mode == HOME_MODE:
+        paths.extend(Path(__file__).with_name(name) for name in ("pace_home.py", "pace_home_validation.py"))
     if mode == SOURCE_MODE:
         paths.extend(
             Path(__file__).with_name(name)
@@ -470,7 +512,12 @@ def collect_report(report: Path, *, mode: str = "compatibility") -> None:
         raise CollectionError("Run manually in a local terminal; authentication is never automated")
     directory = report_directory(report)
     try:
+        frozen_hashes = helper_hashes(mode) if mode == HOME_MODE else None
         source, components = payload_source(mode)
+        if frozen_hashes is not None and any(
+            frozen_hashes[name] != value for name, value in components.items()
+        ):
+            raise CollectionError("Home payload sources changed before collection")
         print("Read-only PACE metadata. Enter credentials only at the terminal prompts.", flush=True)
         process = subprocess.Popen(command(source), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         data = read_session(process, sys.stdout.buffer, mode=mode)
@@ -487,11 +534,21 @@ def collect_report(report: Path, *, mode: str = "compatibility") -> None:
             document["validator_sha256"] = hashlib.sha256(
                 Path(pace_admission_validation.__file__).read_bytes()
             ).hexdigest()
-        elif mode in {pace_followup.MODE, pace_storage.MODE, DIRECTORY_MODE, SOURCE_MODE}:
-            if mode == SOURCE_MODE:
+        elif mode in {pace_followup.MODE, pace_storage.MODE, DIRECTORY_MODE, SOURCE_MODE, HOME_MODE}:
+            validator: ModuleType
+            if mode == HOME_MODE:
+                from scripts.slurm import pace_home_validation
+
+                validator = pace_home_validation
+                document["payload_components_sha256"] = components
+                document["metadata_sha256"] = hashlib.sha256(
+                    json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
+                ).hexdigest()
+                document["review_by"] = "2026-11-19"
+            elif mode == SOURCE_MODE:
                 from scripts.slurm import pace_source_snapshot_validation
 
-                validator: ModuleType = pace_source_snapshot_validation
+                validator = pace_source_snapshot_validation
                 document["payload_components_sha256"] = components
                 document["purpose"] = (
                     "Private soccer source/config preservation and comparison; no execution or cleanup"
@@ -514,6 +571,10 @@ def collect_report(report: Path, *, mode: str = "compatibility") -> None:
             # Bind every repository module imported by this transport, including
             # inactive legacy modes. Historical v2 reports keep their schema.
             document["helper_sha256"] = helper_hashes(mode)
+        if mode == HOME_MODE:
+            if document["helper_sha256"] != frozen_hashes:
+                raise CollectionError("Home helpers changed during collection")
+            pace_home_validation.validate_report(document)
         fd = os.open(
             report.name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=directory
         )
