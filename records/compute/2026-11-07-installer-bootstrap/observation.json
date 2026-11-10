@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "task": "T030",
+  "owner": "Florin lead; Christopher accountable for compute",
+  "observed_at": "2026-11-07T19:30:54.028007+00:00",
+  "status": "Bootstrap metadata verified; full wheel and executable installer remain unverified",
+  "package": "pip",
+  "version": "26.3",
+  "lock": "requirements/dev.txt",
+  "filename": "pip-26.3-py3-none-any.whl",
+  "url": "https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl",
+  "metadata_url": "https://pypi.org/pypi/pip/26.3/json",
+  "metadata_bytes": 6671,
+  "requires_python": ">=3.10",
+  "yanked": false,
+  "compressed_bytes": 1950951,
+  "declared_member_bytes": 6187545,
+  "largest_member_bytes": 237174,
+  "entries": 513,
+  "central_offset": 1909744,
+  "central_bytes": 41185,
+  "footer_bytes": 22,
+  "requested_range_bytes": 41207,
+  "source_checksum_manifest": "EXPECTED_SHA256SUMS",
+  "method": "Bounded official release JSON; footer and central-directory HTTPS requests required 206, exact Content-Range, identity encoding and no redirect. Ordinary single-disk, comment-free ZIP layout and counts verified. No member content read or extracted; expected whole-wheel hash belongs to the existing pip 26.3 lock entry.",
+  "limit": "Expected whole-wheel digest and declared expansion metadata only. No package installation, full-wheel hash verification or remote action. Bootstrap fits inside the provisional 256 MB installer/venv allowance; that allowance still needs actual allocated accounting.",
+  "installation_findings": [
+    "Pinned pip --python re-exec does not preserve interpreter -I/-B flags. Invoke the fresh venv interpreter directly with -I -B and the extracted pip runner for the single installation process.",
+    "Use venv --without-pip --copies; Linux can still create lib64 -> lib. Future course-wide accounting must recognize only that exact expected link without following it, while refusing symlinked writable ancestors. The staging-only accountant rejects all links.",
+    "Use trusted base Python -I -S -B and importlib.metadata.distributions(path=[explicit course site-packages]) for inventory without executing installed .pth files. A normal target-interpreter pip check may execute .pth and must not be called inert.",
+    "Wheel member streaming and no bytecode compilation avoid a complete unpacked staging copy. Before installation, bound allocation rounding, unique directories and generated metadata from verified wheel contents; reconcile actual usage between stages. Polling and per-file RLIMIT_FSIZE do not impose an aggregate disk quota.",
+    "Fresh filesystem allocation-unit observations are required. pace-quota labels its display format unstable; any future parser must refuse changed or ambiguous output. Shared-filesystem free space is not user quota."
+  ],
+  "provisioning_authorized": false,
+  "runtime_verified": false,
+  "launch_authorized": false,
+  "retention": {
+    "consumer": "T030 installer/reviewer",
+    "review_by": "2026-11-08",
+    "disposition": "Retain reviewed metadata and source digests through grading; supersede with actual whole-wheel and installed evidence without rewriting this observation."
+  },
+  "attribution": "Codex bounded metadata advisory; no human scientific validation or model result."
+}

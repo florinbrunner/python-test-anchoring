@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "task": "T030",
+  "recorded_date": "2026-11-08",
+  "evidence_type": "Offline parser derivation from the unchanged owner-run report; no new observation",
+  "source": {
+    "file": "report.json",
+    "bytes": 10413,
+    "sha256": "7d155785228a1846964a908939a7042f76d96e5241acedcaf96c6750892491e7",
+    "observed_utc": "2026-11-08T05:36:17.488444+00:00"
+  },
+  "parser": {
+    "path": "scripts/slurm/pace_admission.py",
+    "sha256": "49350dc64becb099c8ca61d96b1c302266961befcbf6c9910718b4bb305bdb17",
+    "rule": "Exact sacctmgr -P column count; the final empty value is a requested column, not an extra delimiter. No optional extra separator is accepted.",
+    "format_reference": "https://raw.githubusercontent.com/SchedMD/slurm/slurm-26-05-4-1/doc/man/man1/sacctmgr.1"
+  },
+  "validator": {
+    "path": "scripts/slurm/pace_admission_validation.py",
+    "sha256": "b9687cc060600535e95c1a25bb9ea3d714432d9daa55bd9332aabf593320c408",
+    "result": "A separate in-memory metadata copy with only association/QoS parsed fields recomputed passes the corrected validator. The original report remains unchanged and validates with its archived original helpers."
+  },
+  "commands": {
+    "association": {
+      "original_fields": {
+        "rows": null
+      },
+      "status": "ok",
+      "stdout_sha256": "ba742bfec3b922dd74b56c5936119ea135a8b9f4954602c865c32acee6203b17",
+      "columns": [
+        "Cluster",
+        "Account",
+        "User",
+        "Partition",
+        "QOS",
+        "DefaultQOS",
+        "MaxTRES",
+        "MaxTRESPerNode",
+        "MaxWall",
+        "GrpTRES",
+        "GrpJobs",
+        "GrpSubmit"
+      ],
+      "derived_fields": {
+        "rows": [
+          {
+            "Cluster": "ice-slurm",
+            "Account": "coc",
+            "User": "fbrunner3",
+            "Partition": null,
+            "QOS": "coc-ice",
+            "DefaultQOS": "coc-ice",
+            "MaxTRES": null,
+            "MaxTRESPerNode": null,
+            "MaxWall": null,
+            "GrpTRES": null,
+            "GrpJobs": null,
+            "GrpSubmit": null
+          }
+        ]
+      }
+    },
+    "qos": {
+      "original_fields": {
+        "rows": null
+      },
+      "status": "ok",
+      "stdout_sha256": "e36739b7e52e131e728c4f97b2fa883b074675157d9059e9f2bb3bf7911474ec",
+      "columns": [
+        "Name",
+        "Flags",
+        "MaxTRESPerJob",
+        "MaxTRESPerUser",
+        "MaxTRESPerAccount",
+        "MinTRESPerJob",
+        "MaxWall",
+        "GrpTRES",
+        "MaxJobsPerUser",
+        "MaxSubmitJobsPerUser"
+      ],
+      "derived_fields": {
+        "rows": [
+          {
+            "Name": "coc-cpu",
+            "Flags": null,
+            "MaxTRESPerJob": null,
+            "MaxTRESPerUser": null,
+            "MaxTRESPerAccount": null,
+            "MinTRESPerJob": null,
+            "MaxWall": null,
+            "GrpTRES": "cpu=2536",
+            "MaxJobsPerUser": null,
+            "MaxSubmitJobsPerUser": null
+          },
+          {
+            "Name": "coc-ice",
+            "Flags": null,
+            "MaxTRESPerJob": null,
+            "MaxTRESPerUser": null,
+            "MaxTRESPerAccount": null,
+            "MinTRESPerJob": null,
+            "MaxWall": null,
+            "GrpTRES": null,
+            "MaxJobsPerUser": null,
+            "MaxSubmitJobsPerUser": "50"
+          }
+        ]
+      }
+    }
+  },
+  "preserved_failures": {
+    "quota": "timeout",
+    "mountinfo": "output_limit",
+    "cgroup_config": "error"
+  },
+  "gates": {
+    "launch_authorized": false,
+    "provisioning_authorized": false,
+    "runtime_verified": false,
+    "allocation_bound_verified": false,
+    "containment_verified": false
+  },
+  "limitations": [
+    "Empty cells remain unknown, not unlimited or inherited guarantees.",
+    "Login association, QoS and selected policy values do not guarantee scheduler admission or whole-job containment/termination.",
+    "Fresh quota, selected mount identity, filesystem allocation policy and readable cgroup policy remain unresolved; no course installation or runtime is established."
+  ],
+  "scope": "Local derivation only; no new authentication, remote query, probe, write, job, install or download."
+}

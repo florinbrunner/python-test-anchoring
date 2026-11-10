@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "task": "T030",
+  "recorded_date": "2026-11-09",
+  "observed_utc": "2026-11-09T06:59:44.216822+00:00",
+  "observed_local": "2026-11-09T01:59:44.216822-05:00",
+  "owner": "Florin lead; Christopher accountable for inference",
+  "evidence_type": "Actual read-only four-directory metadata observations retained in the exact saved report; eleven reviewed helper snapshots",
+  "provenance": {
+    "owner_action": "Florin reported successful report saving, then confirmed the exact local path in the existing progress chat. No terminal transcript is retained or reconstructed.",
+    "progress_chat": "01a1b51d-4859-7783-9bc7-5c9a02469e3c",
+    "contents_review_choice_turn": "01a1bef8-cc76-7d11-931c-ee1db55e6a0c",
+    "archival_coordination": "https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6734272406",
+    "archival_session": "dc443927-110b-4151-ad41-a4f8cf932317",
+    "source_report": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-directory-review-T030-e6.json",
+    "source_mode": "0600",
+    "report_file": "report.json",
+    "report_bytes": 110132,
+    "report_sha256": "7485c82265789ab444fcf667d7922b8b50bf7579a1d7ba36151adf7dda2c6a4b",
+    "helper_commit": "b52fee0efb352e326880e151626c7d63f0647d9b",
+    "helper_snapshots": {
+      "pace_preflight.py": {
+        "git_path": "scripts/slurm/pace_preflight.py",
+        "snapshot": "pace_preflight.py.txt",
+        "bytes": 19064,
+        "sha256": "d20c0585f95c3a25a733d37bbc6020e796b3b909b9ad7587ecc2fbd87a802a6f"
+      },
+      "__init__.py": {
+        "git_path": "scripts/slurm/__init__.py",
+        "snapshot": "__init__.py.txt",
+        "bytes": 74,
+        "sha256": "6a7ca03136846c29b51dd1c7edb78a969ec787aba150725005b7b5b5135d007f"
+      },
+      "pace_metadata.py": {
+        "git_path": "scripts/slurm/pace_metadata.py",
+        "snapshot": "pace_metadata.py.txt",
+        "bytes": 9675,
+        "sha256": "1bd86c2ada1d316fc48a30534c3c55bad5c3b6e71554ef03786cd1e51ab48f88"
+      },
+      "pace_admission.py": {
+        "git_path": "scripts/slurm/pace_admission.py",
+        "snapshot": "pace_admission.py.txt",
+        "bytes": 21359,
+        "sha256": "49350dc64becb099c8ca61d96b1c302266961befcbf6c9910718b4bb305bdb17"
+      },
+      "pace_admission_validation.py": {
+        "git_path": "scripts/slurm/pace_admission_validation.py",
+        "snapshot": "pace_admission_validation.py.txt",
+        "bytes": 14723,
+        "sha256": "b9687cc060600535e95c1a25bb9ea3d714432d9daa55bd9332aabf593320c408"
+      },
+      "pace_followup.py": {
+        "git_path": "scripts/slurm/pace_followup.py",
+        "snapshot": "pace_followup.py.txt",
+        "bytes": 19478,
+        "sha256": "e3a7bebbbfae5da7816ed3bb0a4b45445cf4b21edaf97a690adbb774b05de02e"
+      },
+      "pace_followup_validation.py": {
+        "git_path": "scripts/slurm/pace_followup_validation.py",
+        "snapshot": "pace_followup_validation.py.txt",
+        "bytes": 12740,
+        "sha256": "2cdaa3ba85b680bbc2a4a101103eb4eeb3bf381d98690389bc88b6fa0dcd9891"
+      },
+      "pace_storage.py": {
+        "git_path": "scripts/slurm/pace_storage.py",
+        "snapshot": "pace_storage.py.txt",
+        "bytes": 24207,
+        "sha256": "fd41933292a4fd37dd4818691977ae24dac052deed7e09eb8d14f692cab2d811"
+      },
+      "pace_storage_validation.py": {
+        "git_path": "scripts/slurm/pace_storage_validation.py",
+        "snapshot": "pace_storage_validation.py.txt",
+        "bytes": 17841,
+        "sha256": "299a8976cdd24dd40bceb360658f19c10db3e4259198f5e6e7aa7684df5cdf71"
+      },
+      "pace_directory_review.py": {
+        "git_path": "scripts/slurm/pace_directory_review.py",
+        "snapshot": "pace_directory_review.py.txt",
+        "bytes": 14950,
+        "sha256": "c0081f3f4047462998132564db6ec9ce0934e557e32a64a9cd1f6cf78925e1a0"
+      },
+      "pace_directory_review_validation.py": {
+        "git_path": "scripts/slurm/pace_directory_review_validation.py",
+        "snapshot": "pace_directory_review_validation.py.txt",
+        "bytes": 12475,
+        "sha256": "e79ffbfd3e331237032a0bbf45ee5b7addd56360d4d575ff8ed9ff2758aa112a"
+      }
+    },
+    "archival_verification": "Report copied byte for byte without JSON reserialization. Strict duplicate-key/non-finite JSON checks and reviewed v5 metadata validation pass. All eleven inert snapshots came from exact Git blobs at the reviewed commit and match every helper hash. Both payload component hashes, the transport and validator hashes, and the composed payload hash recompute exactly. The retained queue output byte count and digest also recompute exactly. No archived helper or collected file is executed.",
+    "payload_reproduction": "The archived pace_preflight.py.txt payload_source function defines the exact composition of the archived pace_storage.py.txt and pace_directory_review.py.txt bytes. Their base64 encoding and fixed wrapper reproduce the report payload_sha256; no separate executable payload is needed.",
+    "outer_transport": "Saving follows a complete validated frame and outer SSH exit 0 under the reviewed helper control flow. That inference and the owner saving attestation are distinct from a serialized outer SSH receipt, which the report does not contain.",
+    "time_basis": "The actual metadata observation is November 9 at 06:59:44.216822 UTC; directory and queue timestamps follow in the report. The unchanged raw review_by value 2026-11-08 is a historical helper field, not the observation date. Archival time is not another observation.",
+    "retention": "Retain this archive through submission and grading. Preserve the original local report until the lead verifies remote exact-byte archival and reconciles retention.",
+    "saved_success_turn": "01a1bf1a-7b31-7e70-960e-f9fd6fb37adf",
+    "exact_path_confirmation_turn": "01a1bf1b-d602-7090-b751-1221f9b54495"
+  },
+  "observations": {
+    "directories": [
+      {
+        "root": "/storage/ice1/6/2/fbrunner3/soccer-twos-starter-main",
+        "started_utc": "2026-11-09T06:59:44.216843+00:00",
+        "finished_utc": "2026-11-09T07:00:20.462541+00:00",
+        "status": "complete",
+        "entries_seen": 7354,
+        "entries_considered": 7353,
+        "observed_allocated_bytes": 9700753408,
+        "observed_logical_bytes": 9689724918,
+        "complete_allocated_bytes": 9700753408,
+        "complete_logical_bytes": 9689724918,
+        "issues": {
+          "entry_limit": 0,
+          "depth_limit": 0,
+          "group_limit": 0,
+          "time_limit": 0,
+          "error": 0,
+          "race": 0,
+          "foreign_owner": 0,
+          "symlink": 0,
+          "mount": 0,
+          "special": 0,
+          "invalid_name": 0,
+          "hardlink": 0,
+          "shared_inode": 0
+        },
+        "groups_omitted": 27,
+        "git_entry_type": "directory",
+        "git_cleanliness": "unknown",
+        "verified_backup": "unknown",
+        "snapshot_atomic": false,
+        "group_totals_additive": false
+      },
+      {
+        "root": "/storage/ice1/6/2/fbrunner3/ray_results_deprecated",
+        "started_utc": "2026-11-09T07:00:20.464969+00:00",
+        "finished_utc": "2026-11-09T07:00:29.856035+00:00",
+        "status": "complete",
+        "entries_seen": 2220,
+        "entries_considered": 2219,
+        "observed_allocated_bytes": 3738845184,
+        "observed_logical_bytes": 3735544916,
+        "complete_allocated_bytes": 3738845184,
+        "complete_logical_bytes": 3735544916,
+        "issues": {
+          "entry_limit": 0,
+          "depth_limit": 0,
+          "group_limit": 0,
+          "time_limit": 0,
+          "error": 0,
+          "race": 0,
+          "foreign_owner": 0,
+          "symlink": 0,
+          "mount": 0,
+          "special": 0,
+          "invalid_name": 0,
+          "hardlink": 0,
+          "shared_inode": 0
+        },
+        "groups_omitted": 13,
+        "git_entry_type": "absent",
+        "git_cleanliness": "unknown",
+        "verified_backup": "unknown",
+        "snapshot_atomic": false,
+        "group_totals_additive": false
+      },
+      {
+        "root": "/storage/ice1/6/2/fbrunner3/soccer-twos-deprecated",
+        "started_utc": "2026-11-09T07:00:29.857559+00:00",
+        "finished_utc": "2026-11-09T07:00:34.283625+00:00",
+        "status": "partial",
+        "entries_seen": 924,
+        "entries_considered": 924,
+        "observed_allocated_bytes": 1204105216,
+        "observed_logical_bytes": 1202241786,
+        "complete_allocated_bytes": null,
+        "complete_logical_bytes": null,
+        "issues": {
+          "entry_limit": 0,
+          "depth_limit": 0,
+          "group_limit": 1,
+          "time_limit": 0,
+          "error": 0,
+          "race": 0,
+          "foreign_owner": 0,
+          "symlink": 0,
+          "mount": 0,
+          "special": 0,
+          "invalid_name": 0,
+          "hardlink": 0,
+          "shared_inode": 0
+        },
+        "groups_omitted": 48,
+        "git_entry_type": "unknown",
+        "git_cleanliness": "unknown",
+        "verified_backup": "unknown",
+        "snapshot_atomic": false,
+        "group_totals_additive": false
+      },
+      {
+        "root": "/storage/ice1/6/2/fbrunner3/soccer-twos-florin",
+        "started_utc": "2026-11-09T07:00:34.284101+00:00",
+        "finished_utc": "2026-11-09T07:00:36.533966+00:00",
+        "status": "complete",
+        "entries_seen": 553,
+        "entries_considered": 552,
+        "observed_allocated_bytes": 556204032,
+        "observed_logical_bytes": 555268330,
+        "complete_allocated_bytes": 556204032,
+        "complete_logical_bytes": 555268330,
+        "issues": {
+          "entry_limit": 0,
+          "depth_limit": 0,
+          "group_limit": 0,
+          "time_limit": 0,
+          "error": 0,
+          "race": 0,
+          "foreign_owner": 0,
+          "symlink": 0,
+          "mount": 0,
+          "special": 0,
+          "invalid_name": 0,
+          "hardlink": 0,
+          "shared_inode": 0
+        },
+        "groups_omitted": 15,
+        "git_entry_type": "directory",
+        "git_cleanliness": "unknown",
+        "verified_backup": "unknown",
+        "snapshot_atomic": false,
+        "group_totals_additive": false
+      }
+    ],
+    "traversal_interpretation": "Three root walks completed. soccer-twos-deprecated is partial at the 64 immediate-group bound: group_limit is 1 and time_limit is 0. Its complete totals remain null; the observed 1,204,105,216 allocated bytes do not replace the earlier v4 complete observation. The four-root snapshot is non-atomic and non-additive.",
+    "own_jobs": {
+      "started_utc": "2026-11-09T07:00:36.534275+00:00",
+      "finished_utc": "2026-11-09T07:00:36.585685+00:00",
+      "status": "ok",
+      "exit": 0,
+      "rows": [],
+      "scope_complete": false,
+      "sole_consumers_verified": false,
+      "interpretation": "The successful own-UID squeue command returned no rows at 07:00:36 UTC, so no per-job query ran. This is a new point-in-time queue observation; it does not establish idle directories, sole consumers or disposal authority."
+    },
+    "visible_cache_groups": [
+      {
+        "root": "/storage/ice1/6/2/fbrunner3/soccer-twos-starter-main",
+        "name": "__pycache__",
+        "observed_allocated_bytes": 163840
+      },
+      {
+        "root": "/storage/ice1/6/2/fbrunner3/soccer-twos-deprecated",
+        "name": ".mypy_cache",
+        "observed_allocated_bytes": 9043968
+      },
+      {
+        "root": "/storage/ice1/6/2/fbrunner3/soccer-twos-florin",
+        "name": ".mypy_cache",
+        "observed_allocated_bytes": 9469952
+      },
+      {
+        "root": "/storage/ice1/6/2/fbrunner3/soccer-twos-florin",
+        "name": "__pycache__",
+        "observed_allocated_bytes": 16384
+      }
+    ],
+    "visible_cache_arithmetic_allocated_sum_bytes": 18694144,
+    "scope_limit": "This review did not refresh quota, compatibility, course-root, association/QoS, mount or cgroup observations. The earlier native quota remains historical v4 evidence; the new contents and queue observations establish no fresh capacity."
+  },
+  "storage_disposition": {
+    "recommendation": "Retain all four whole roots. Trial outputs, checkpoint files, metrics and logs appear in the observed names; verified backups, Git cleanliness and sole consumers remain unknown.",
+    "basis": [
+      "soccer-twos-starter-main contains FLORIN_AGENT with 8,825,675,776 observed allocated bytes and logs with 638,267,392 bytes; selected names include trial metrics, parameters and checkpoints.",
+      "ray_results_deprecated contains trial results and checkpoint filenames despite its directory name; a deprecated label does not establish disposal safety.",
+      "soccer-twos-deprecated contains trial artifacts and logs, and its root walk is incomplete at the group bound.",
+      "soccer-twos-florin contains ray_results with 346,517,504 observed allocated bytes, as well as selected checkpoint and trial metadata filenames.",
+      "Visible .mypy_cache and __pycache__ groups sum arithmetically to 18,694,144 allocated bytes. This is immaterial to the 20 GB capacity requirement and is not verified reclaimable space or cleanup authority."
+    ],
+    "course_ceiling_bytes": 20000000000,
+    "next_owner_action": "The existing progress chat owns the consequential capacity-route choice. No route has been selected; retain all four roots while that choice is pending. Verified applicable capacity, independently supported filesystem charging and actual job containment remain required before provisioning."
+  },
+  "gates": {
+    "launch_authorized": false,
+    "provisioning_authorized": false,
+    "runtime_verified": false,
+    "allocation_bound_verified": false,
+    "containment_verified": false
+  },
+  "scope": "Local archival and offline validation only. No remote collection, deletion, installation, job change, model operation or scientific execution occurred during archival.",
+  "targets": "November 19 readiness; November 26 recovery. T030 remains incomplete."
+}

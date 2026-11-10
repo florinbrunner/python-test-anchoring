@@ -1,0 +1,536 @@
+{
+  "version": 1,
+  "task": "T030",
+  "owner": "Florin lead; Christopher accountable for inference",
+  "status": "Florin approved the reviewed home-root, pinned-wheel download and single CPU installation scope on November 10. Provisioning remains unexecuted; independent review and technical CI of the amended exact command package precede owner-manual authentication and one bounded attempt.",
+  "recorded_date": "2026-11-07",
+  "launch_authorized": false,
+  "provisioning_authorized": true,
+  "runtime_verified": false,
+  "course_root": "/home/hice1/fbrunner3/python-test-anchoring",
+  "collector": {
+    "payload": "scripts/slurm/pace_metadata.py",
+    "transport": "scripts/slurm/pace_preflight.py",
+    "mode": "Owner manually ran the reviewed helper; local validation rejected quota color controls and saved no report. Complete framed metadata was recovered locally with explicit transcript provenance.",
+    "bounds": {
+      "per_command_seconds": 12,
+      "payload_seconds": 155,
+      "session_seconds": 240,
+      "command_stdout_bytes": 16384,
+      "metadata_bytes": 131072,
+      "session_output_bytes": 262144
+    },
+    "remaining_action": "The home report is archived. Lead prepares and independently reviews the concrete home-root adapter and manual command using phase-aware remaining-space admission. The prior approve-one-attempt versus hard-guarantee question is superseded by the November 10 bounds reassessment. Progress chat owns the later home-root/write decision and manual handoff; no execution approval is inferred from the owner question. Do not repeat consumed collection or cleanup. Preserve all evidence; November 19 readiness and November 26 recovery remain the targets.",
+    "latest_attempt": {
+      "reported_date": "2026-11-07",
+      "observed_at": "2026-11-07T18:58:53.674112+00:00",
+      "evidence": "records/compute/2026-11-07-compatibility-transcript/observation.json",
+      "helper_version": "8730eee, exact full head in PR91 review comment 6705465250",
+      "outcome": "No original success report. Full owner transcript provides a complete frame with seven status ok/exit 0 metadata command records.",
+      "confirmed_rejection": "Original validator rejects ordinary SGR color escapes in quota stdout. Narrow validation now permits only quota SGR while retaining original JSON evidence and refusing other controls.",
+      "additional_correction": "Producer newline prevents a separately reproduced unterminated-prompt framing bug; fixed local diagnostics expose rejection reasons without external exception text.",
+      "scope": "Local recovery and inert checks only; no lead SSH, installation, allocation, model access or remote writes."
+    },
+    "admission_v2": {
+      "status": "Owner manually completed reviewed v2 collection at 9cfd760 on November 8, 05:36 UTC; report preserves partial failures",
+      "payload": "scripts/slurm/pace_admission.py",
+      "validator": "scripts/slurm/pace_admission_validation.py",
+      "mode": "admission-v2",
+      "transport": "Existing pace_preflight confined route and separate SSH sessions, unchanged",
+      "observations": "Fixed quota/path, parent device/statvfs and longest matching mount; inherited association limits, both job and partition QoS, target partition; selected Slurm and observed-path cgroup configuration only",
+      "limits": "12 seconds per command; 150-second cooperative payload deadline and 155-second hard alarm; existing 240-second session, 131,072-byte report and 262,144-byte stream limits",
+      "interpretation": "Unknown fields remain unknown. No filesystem allocation bound, scheduler admission, future job containment/termination, installation or authorization is inferred.",
+      "evidence": "records/compute/2026-11-08-admission-report/observation.json",
+      "derivation": "records/compute/2026-11-08-admission-report/derivation.json",
+      "remaining": "Historical quota timeout, mountinfo output limit and cgroup error remain unchanged in the exact v2 report. The separately retained v3 follow-up resolves these three observations at its own later timestamp; it does not refresh path, association or QoS observations."
+    },
+    "admission_followup_v3": {
+      "status": "Owner completed the independently reviewed helper on November 8 at 23:33:11 UTC; quota, held-parent mount and cgroup configuration statuses are ok",
+      "payload": "scripts/slurm/pace_followup.py",
+      "validator": "scripts/slurm/pace_followup_validation.py",
+      "mode": "admission-followup-v3",
+      "transport": "Existing pace_preflight confined route, unchanged; report binds every imported repository helper",
+      "observations": "Fixed quota once with 45-second timeout; exact held parent fdinfo mnt_id and matching bounded mountinfo record; exact /etc/slurm/cgroup.conf based on the archived v2 SLURM_CONF observation, with trusted observed symlink traversal or precise failure diagnostics",
+      "bounds": "155-second hard payload deadline through emission; 240-second session; 131072-byte report; 262144-byte session stream; 16384-byte command/selected output; 1048576-byte, 8192-line, 16384-byte-per-line mount stream; 65536-byte cgroup file; at most 8 symlinks and 64 component observations",
+      "report_path": ".agent-state/pace-admission-followup-T030-e6.json",
+      "interpretation": "All five authorization/verification flags remain false. Scratch displays 283.4/300.0 GB and WARNING, about 16.6 GB nominal headroom. Parent mount is Lustre; trusted traversal retained ConstrainCores, ConstrainRAMSpace and ConstrainSwapSpace as yes, with missing fields unknown. These resolve observation gaps, not quantitative allocation charges, current job containment, termination or provisioning authority. No repeated association/QoS inventory occurred.",
+      "evidence": "records/compute/2026-11-08-admission-followup/observation.json"
+    },
+    "storage_inventory_v4": {
+      "status": "Exact saved report observed on November 9 at 06:11:17 UTC and archived with all nine reviewed helpers; traversal is partial at its 80-second cap",
+      "payload": "scripts/slurm/pace_storage.py",
+      "validator": "scripts/slurm/pace_storage_validation.py",
+      "mode": "storage-inventory-v4",
+      "report_path": ".agent-state/pace-storage-inventory-T030-e6.json",
+      "route": "Existing confined pace_preflight route and separate owner-authenticated SSH session, unchanged",
+      "scope": "Metadata-only exact scratch-root traversal, immediate-child totals and largest observed tid-lab second-level groups. Exact home parent and python-test-anchoring candidate metadata/existence only; no unrelated home listing or writes.",
+      "bounds": "200000 enumerated entries; depth 24; fewer than 64 directory descriptors; 64 immediate groups and 64 tid-lab groups, top 20 tid-lab groups emitted; 80-second walk; 45 seconds total command budgets; 4096 bytes per command and 100 own-job rows; 155-second hard payload deadline through emission; unchanged 240-second session and report/stream limits.",
+      "boundary": "Held descriptor-relative no-follow traversal, entry O_PATH metadata handles, device and mount-ID checks including same-filesystem bind mounts; no file contents, symlink following or mount crossing. Races, foreign ownership, failed or capped traversal yield explicit incomplete/null totals.",
+      "accounting": "Deduplicate inode identities within each scope and globally. Cross-group hardlinks mean group totals are not additive. Allocated/logical observations are not reclaimable estimates or an atomic quota snapshot; nothing is classified as disposable.",
+      "native_quota": "Trusted fixed-candidate lfs discovery, build version, UID 3030262 user quota and observed root-GID quota only. Preserve raw unit-bearing headers; unknown tool, project/pool/default applicability and native home quota remain unknown. No quota mutation, lctl or all-users query.",
+      "jobs": "Fixed trusted squeue for UID 3030262 only: job ID, UID and state. Active jobs flag possible consumers; absence never proves idle/disposable files.",
+      "authorization": "No cleanup, provisioning, model operation, job or root-location authority; all five report flags remain false. No automatic connection or repeated v2/v3 collection.",
+      "evidence": "records/compute/2026-11-09-storage-inventory/observation.json",
+      "result": "Native user quota reports 314568652* kbytes used against 314572800 soft/hard, with grace 6d19h4m24s; the arithmetic gap is 4148 reported kbytes, not verified positive byte headroom. Root and tid-lab/cache totals are incomplete. Jobs 6881548 RUNNING and 6881549 PENDING have no path linkage. Home candidate absent, native home quota unknown; all five flags remain false."
+    },
+    "directory_review_v5": {
+      "status": "Owner completed the independently reviewed helper; exact saved report observed November 9 at 06:59:44 UTC and archived with all eleven helper snapshots. Three walks completed; soccer-twos-deprecated is partial at the 64-group bound.",
+      "payload": "scripts/slurm/pace_directory_review.py",
+      "base_payload": "scripts/slurm/pace_storage.py",
+      "validator": "scripts/slurm/pace_directory_review_validation.py",
+      "mode": "directory-review-v5",
+      "report_path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-directory-review-T030-e6.json",
+      "authority": "Progress chat 01a1b51d-4859-7783-9bc7-5c9a02469e3c, turn 01a1bef8-cc76-7d11-931c-ee1db55e6a0c: Review contents and recommend for the four roots below. Read-only review only; no deletion, installation or new root scope.",
+      "roots": [
+        "/storage/ice1/6/2/fbrunner3/soccer-twos-starter-main",
+        "/storage/ice1/6/2/fbrunner3/ray_results_deprecated",
+        "/storage/ice1/6/2/fbrunner3/soccer-twos-deprecated",
+        "/storage/ice1/6/2/fbrunner3/soccer-twos-florin"
+      ],
+      "route": "Existing confined pace_preflight transport and separate owner-authenticated SSH session. V5 alone composes the exact unchanged storage helper into a private module and the fixed extension; component and composed-source hashes plus all imported repository helper hashes are retained.",
+      "metadata": "Per-root and immediate-child observed allocated/logical bytes and type counts; 16 largest observed immediate groups from at most 64 with omitted counts; eight largest observed regular filenames; two representative filenames per checkpoint/metrics/log/trial-metadata category; root .git presence/type only. No file bodies, default content hashes, Git commands/config/pointers, pickle deserialization or inspected-code execution.",
+      "bounds": "Shared budget of 40,000 entries and 60 seconds across four roots, depth 16, fewer than 64 directory descriptors, relative paths capped at 384 bytes; eight unique strict own-job queries at 3 seconds plus fixed 10-second squeue, 4,096 captured bytes per command and 100 queue rows; 130-second hard deadline through cleanup/emission; existing 240-second session, 131,072-byte report and 262,144-byte stream limits.",
+      "boundary": "Reuse held no-follow ancestors, identities, O_PATH entry metadata and mount IDs. Refuse cross-device and same-device bind mounts, including regular-file/root mounts; count invalid/error entries toward caps and retain null incomplete totals. Traversal stays within the four named roots, including their observed local .mypy_cache/__pycache__ groups. No traversal of outside roots, including T+ID model/cache roots, home or paths obtained from jobs.",
+      "jobs": "UID 3030262 squeue only, then trusted fixed scontrol show job for at most eight unique strictly validated IDs. Recheck exact JobId and own UserId; retain only WorkDir/Command/StdOut/StdErr path fields. Never emit raw job output or environment fields. Ambiguous/spaced/argument-bearing paths remain unknown; inside/outside is lexical only with no resolution. Unsupported or incomplete current jobs remain retention blockers.",
+      "interpretation": "Names/categories are hints, not obsolescence or disposal evidence. Snapshot is non-atomic; group and cross-root totals are not additive. Git cleanliness, verified backups and sole consumers remain unknown. Local clones/select checkpoints are not verified backups, and trial outputs may be unique evidence. Preserve all T+ID assets/jobs and historical raw bytes.",
+      "authorization": "All five report flags remain false. No automatic connection, repeat broad walk, cleanup, provisioning, alternate root, job change, model operation or installation admission; unchanged 20 GB ceiling and November 19/November 26 targets.",
+      "evidence": "records/compute/2026-11-09-directory-review/observation.json",
+      "result": "Retain all four whole roots. Starter FLORIN_AGENT accounts for 8,825,675,776 observed allocated bytes and logs for 638,267,392 bytes; ray_results_deprecated retains trial and checkpoint filenames; florin ray_results accounts for 346,517,504 bytes. soccer-twos-deprecated records group_limit=1, time_limit=0 and null complete totals. Visible .mypy_cache/__pycache__ groups sum arithmetically to 18,694,144 allocated bytes, immaterial to the 20 GB requirement and not a reclaimable estimate. The own-UID queue succeeded with no rows at 07:00:36 UTC; scope_complete and sole_consumers_verified remain false. Backups and Git cleanliness remain unknown.",
+      "provenance": "Florin reported successful saving and then confirmed the exact local path in the progress chat. The report is preserved byte for byte; all eleven Git snapshots and the composed payload/component/transport/validator hashes match reviewed head b52fee0. No terminal transcript or serialized outer SSH exit receipt is claimed. Raw review_by 2026-11-08 remains historical helper metadata; actual observed_utc is 2026-11-09T06:59:44.216822+00:00.",
+      "remaining": "The subsequent owner-selected conditional soccer cleanup route is recorded separately in source_snapshot_v6. The exact v5 report remains historical and did not refresh quota, compatibility, course-root, association/QoS, mount or cgroup observations. Its retention recommendation is superseded only if the new owner condition is supported; the archive itself authorizes no action."
+    },
+    "source_snapshot_v6": {
+      "status": "Owner collection and offline comparison completed; both private files retained unchanged. Independent observation review passed at exact helper head eb4f01109c3558fee0716c67a66a4b3e402f764e; all four raw root statuses remain partial.",
+      "mode": "source-snapshot-v6",
+      "authority": "Direct Florin reply in progress-chat 01a1b51d-4859-7783-9bc7-5c9a02469e3c, turn 01a1bf47-463a-70c0-8325-2d26dbda5514: check Mac code can recreate the PACE soccer experiments; if so, related soccer files may be deleted. The progress chat requested the precise bounded source/config comparison and preservation. This supersedes the prior capacity-route MCQ.",
+      "roots": [
+        "/storage/ice1/6/2/fbrunner3/soccer-twos-starter-main",
+        "/storage/ice1/6/2/fbrunner3/ray_results_deprecated",
+        "/storage/ice1/6/2/fbrunner3/soccer-twos-deprecated",
+        "/storage/ice1/6/2/fbrunner3/soccer-twos-florin"
+      ],
+      "purpose": "Preserve exact eligible remote source/config bytes privately in one read-only owner-authenticated report, discover remote-only files in the scoped trees, then compare offline with local candidate recipes. No deletion combined with collection.",
+      "local_audit": "Progress-chat static audit found recipes for the observed training families and local baseline inputs. Captured legacy utils.py already imports and uses the required port helper; no invented repair is needed. Saved unavailable comparison statuses reflect existing writable local-path guard refusals, not missing or different source. No chmod or inspected-source execution occurred. Private usable recovery and recipe/dependency assessment remain separate from snapshot integrity.",
+      "interpretation": "The owner condition concerns rerunning experiments. Exact historical metrics/checkpoints are not all local and fresh retraining would not restore them; bit-identical outputs and actual retraining are not additional owner conditions. A snapshot or hash match alone does not establish that all recipes are runnable.",
+      "retention": "Private report under the existing .agent-state root, owned by Florin/T030 and consumed by the progress-chat reproduction audit and lead integration. Never commit raw source/config bodies or print them to the terminal. Retain unique selected bytes until a verified durable local replacement and consumer disposition; repository evidence is limited to reviewed safe manifests, hashes and findings. No automatic raw-report deletion.",
+      "next_action": "The lead prepares and independently reviews a separate action limited to the four established PACE soccer roots, with fresh identity/source-change and consumer checks, bounded partial/error behavior and before/after space evidence. The progress chat owns the manual authentication and command-outcome handoff. Preserve the private recovery copy while future recreation is wanted and retain both original reports unchanged. No remote retry, raw-source Git archival, deletion, installation or job operation follows from collection alone. Current capacity, filesystem charging and job containment remain unverified. Preserve T+ID, the 20 GB ceiling, scientific/model/GPU gates, November 19 readiness and November 26 recovery.",
+      "payload": "scripts/slurm/pace_source_snapshot.py",
+      "validator": "scripts/slurm/pace_source_snapshot_validation.py",
+      "comparison": "scripts/slurm/pace_source_compare.py",
+      "report_path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-source-snapshot-T030-e6.json",
+      "comparison_path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-source-comparison-T030-e6.json",
+      "bounds": "40,000 shared entries; source depth 16, trial paths at most 6 components; 1,024 source files and 128 trial files; 262,144 bytes per file, 4,194,304 source bytes plus 1,048,576 trial bytes; 90-second walk, 150-second hard deadline and 240-second session; mode-specific 8,388,608-byte report and 12,582,912-byte stream. Earlier modes retain their bounds.",
+      "boundary": "Fixed root/prefix/suffix selection; no-follow held descriptors and stable identity/owner/mount checks; no inspected project import, code execution, pickle deserialization, checkpoint body, bulk result backup, remote mutation or deletion. Exact file bytes remain in exclusive mode-0600 private report, suppressed from terminal output; offline comparison emits only path/hash/status evidence and never overwrites local projects.",
+      "validation": "make check passed 531 tests with 13 expected platform skips; all three dependency audits passed. Fourteen source-snapshot regressions cover scope, private framing, source receipts, strict counts, partial evidence, non-unwinding hard timeout and descriptor mount boundaries. Darwin statfs ABI and actual Mac descriptor behavior were independently checked against installed Apple SDK headers. Engineering checks of preparation only. The later owner-authenticated collection is separately validated below; neither establishes recreation or cleanup acceptance.",
+      "reviewer_session": "bdd1ecd3-75db-4cec-b4a4-c94c32f92681",
+      "observation": {
+        "evidence": "https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6745347886",
+        "reviewer_session": "cbe18a24-7c3b-42b8-91bf-6e11bbcaac06",
+        "snapshot_bytes": 3360529,
+        "comparison_bytes": 195789,
+        "artifact_hashes": "Exact SHA-256 values are retained in the linked independent observation receipt; raw artifacts remain private.",
+        "root_status": "All four partial, with byte_budget as the only nonzero issue.",
+        "source_files_retained": 262,
+        "source_bytes_retained": 1364354,
+        "trial_configs_retained": 72,
+        "trial_configs_visited": 803,
+        "trial_configs_skipped": 731,
+        "trial_bytes_retained": 1048388,
+        "source_scope_inference": "The collector continued traversal after per-file budget skips. Final source bytes plus maximum eligible file bytes remain below the separate source cap, so every byte-budget skip was a trial config. This establishes completion only of the fixed eligible source scope, not excluded recipes or atomic whole-root preservation.",
+        "candidate_results": {
+          "match": 81,
+          "different": 16,
+          "missing": 10,
+          "unavailable": 264
+        },
+        "interpretation": "Unavailable establishes neither absence nor difference. Executed trial overrides are incompletely preserved; original metrics/checkpoints and exact historical reruns are not claimed.",
+        "recreation_verified": false,
+        "cleanup_condition_established": false,
+        "helper_commit": "https://github.com/florinbrunner/python-test-anchoring/commit/eb4f01109c3558fee0716c67a66a4b3e402f764e"
+      },
+      "recovery_assessment": {
+        "evidence": "https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6745473423",
+        "private_path": "/Users/florinbrunner/Documents/soccer-twos-pace-recovery-2026-11-09",
+        "manifest_identity": "Exact SHA-256 retained in linked receipt; private manifest lists every payload file.",
+        "payload_files": 346,
+        "total_regular_files": 348,
+        "payload_bytes": 9837512,
+        "artifact_review": "Independent /root/soccer_recovery_review in progress chat 01a1b51d-4859-7783-9bc7-5c9a02469e3c accepted the exact manifest. No separate session UUID was exposed for this read-only artifact review.",
+        "lead_assessment": "Code and required inputs are retained for fresh reruns using preserved recipes. This supports the owner preservation condition, not operational deletion safety, dependency rebuild or exact historical reruns.",
+        "owner": "Florin Brunner; progress chat prepared the private copy and owns human command/outcome coordination; T030 lead owns cleanup engineering review.",
+        "consumer": "Future fresh soccer reruns and lead cleanup assessment.",
+        "retention": "Retain the recovery folder while future recreation is wanted; supersede only with a verified replacement and explicit consumer disposition. Both original private reports remain unchanged.",
+        "fresh_rerun_preservation_condition_supported": true,
+        "operational_cleanup_ready": false,
+        "cleanup_executed": false
+      }
+    }
+  },
+  "historical_evidence": [
+    {
+      "path": "records/compute/2026-11-09-directory-review/observation.json",
+      "meaning": "Exact saved v5 report and eleven inert Git snapshots at reviewed head b52fee0, with owner saving and exact-path confirmation. Three root walks complete; soccer-twos-deprecated is partial at the 64-group bound, not the time limit. Later successful own-UID queue is empty, but consumers, backups and cleanliness remain unverified. The observation supported retaining all four whole roots; quota was not refreshed and the capacity choice was then pending. Subsequent conditional owner steering is recorded separately; provisioning remains blocked."
+    },
+    {
+      "path": "records/compute/2026-11-09-storage-inventory/observation.json",
+      "meaning": "Exact saved v4 report and nine Git snapshots at reviewed head 672ed645; no terminal transcript or later human success attestation retained. Native quota is near its reported limit, with stars/grace and unknown applicable constraints preserved. Non-atomic partial inventory and active job rows do not establish reclaimable bytes or installation capacity."
+    },
+    {
+      "path": "records/compute/2026-11-08-admission-followup/observation.json",
+      "meaning": "Actual single owner-run follow-up at 23:33:11 UTC, with exact report and seven reviewed helper snapshots; two identical transcripts corroborate the same run. Quota, mount and cgroup observations succeeded. Displayed headroom is below provisional installation and runtime budgets; filesystem charging, effective job containment and provisioning remain unverified."
+    },
+    {
+      "path": "records/compute/2026-11-08-admission-report/observation.json",
+      "meaning": "Actual owner-run login observations at 05:36 UTC, with exact original report and reviewed helper snapshots. Course root absent; selected Slurm policy and raw association/QoS output retained. Quota timeout, mount output_limit and cgroup error remain unknown. Separate offline derivation corrects empty final -P columns without changing the original report; no installation or runtime proof."
+    },
+    {
+      "path": "records/compute/2026-11-07-compatibility-transcript/observation.json",
+      "meaning": "Owner-transcript login metadata at 18:58 UTC: glibc 2.34, Python 3.11.9, Slurm 26.05.4, current quota and absent course root. Not an original collector-success receipt, NIL proof, compute-node runtime or installed course environment."
+    },
+    {
+      "path": "records/compute/2026-11-07-authenticated/observation.json",
+      "meaning": "Authenticated login/quota/cache metadata at 08:52 UTC, not current compatibility or course runtime proof"
+    },
+    {
+      "local_source": "/Users/florinbrunner/Documents/T+ID Lab/fact-checking-benchmark/deploy/pace/README.md",
+      "meaning": "Historical x86_64/glibc 2.34/Python 3.11.9; October 13 L40S driver 615.71.09; existing Llama/Mistral with vLLM 0.31.0. Installation must run inside an allocated compute job. Do not activate or modify T+ID environments."
+    },
+    {
+      "local_source": "/Users/florinbrunner/Documents/T+ID Lab/handoffs/pace-long-controls-runtime-20261022-r8/OLD_SERVING_READY_RECEIPT.json",
+      "meaning": "Historical Python executable provenance only; not course runtime proof",
+      "verification": "Lead checked the original local receipt digest before this task; historical context only, not a trusted execution input."
+    }
+  ],
+  "admission_before_writes": [
+    "Matching live T030 authority, independently reviewed collector report, Linux x86_64 and glibc at least 2.31, trusted executable Python 3.11 with compatible SOABI",
+    "Inspect all course-root path components, UID/modes and fresh quota; refuse any root already present including empty directories or dangling symlinks until its contents and owner are explicitly reconciled. Do not delete or reuse unexplained content.",
+    "Use observed Slurm 26.05.4 executable paths. Version-matched upstream NIL documentation is accepted for script preparation separately from missing installed manpages; site behavior remains untested. Retain both evidence sources and refuse restart before installation writes.",
+    "Candidate: coc-cpu partition, coc account and coc-ice QoS, supported by recovered association/partition metadata. Confirm current scheduler admission and account/QoS ceilings for 2 CPUs, 8 GiB and 30 minutes, no GPU GRES and no requeue. Never install packages on the login node.",
+    "Lead reviews a fully bound installation command/script and storage admission before course writes or CPU submission. This record is not a runnable allocation request or authorization."
+  ],
+  "capacity": {
+    "ceiling_bytes": 20000000000,
+    "evidence": "records/compute/2026-11-07-wheel-admission/observation.json",
+    "compressed_wheel_bytes": 4264939436,
+    "declared_uncompressed_member_bytes": 9272255489,
+    "largest_declared_uncompressed_wheel_bytes": 1144089514,
+    "installed_allocated_bytes": null,
+    "installer_venv_staging_allowance_bytes": 256000000,
+    "filesystem_metadata_slack_allowance_bytes": 1000000000,
+    "existing_course_bytes": null,
+    "runtime_cache_reserve_bytes": 6000000000,
+    "checkout_logs_results_reserve_bytes": 2000000000,
+    "installation_phase_budget_bytes": 17937284439,
+    "runtime_phase_budget_bytes": 18528255489,
+    "admission": "Provisional metadata-based plan, not observed installed usage. The 198 selected wheels match existing locked hashes; ZIP footer/index metadata supplies declared expansion sizes. Install while runtime caches remain empty; only enable their 6 GB allowance after verified disposal of the exact owned wheelhouse/staging. Allocated blocks, inode use and fresh quota still require checks; no shared-cache spill or cleanup of other projects.",
+    "monitoring": "The future reviewed installer must use an exclusively created course root, course TMPDIR, no pip cache or bytecode compilation, exact whole-wheel hashes, and bounded stages with allocated-block accounting. Enforce both phase budgets within 20 GB; stop on unexpected files or size. Retain partial course artifacts with owner/next action until reconciled; do not retry implicitly. Fresh filesystem allocation-unit evidence and conservative per-entry rounding/directory/metadata bounds are required; polling is not an aggregate disk quota.",
+    "installation_admission": "After whole-wheel verification, inspect all staged indices and destination mappings to bound each block-rounded file, implicit directory and pip-generated metadata before starting pip. The retained 62,625 member count permits almost 256,512,000 bytes of file-rounding overhead at 4 KiB or 4,104,192,000 bytes at 64 KiB, excluding directories; the latter exceeds the provisional 1 GB allowance. Recompute from fresh allocation-unit and quota evidence; do not treat the aggregate planning estimate or polling as an enforced peak.",
+    "current_quota_evidence": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6755030523",
+    "current_storage_disposition": {
+      "observed_utc": "2026-11-10T00:09:12.517644+00:00",
+      "evidence": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6755030523",
+      "reported_unit": "kbytes",
+      "user_used": "301449488",
+      "user_soft_limit": "314572800",
+      "user_hard_limit": "314572800",
+      "user_block_grace": "-",
+      "user_files": "117053",
+      "user_file_limit": "1000000",
+      "arithmetic_gap_reported_kbytes": 13123312,
+      "nominal_byte_headroom_at_1024_bytes_per_reported_kbyte": 13438271488,
+      "positive_byte_headroom_verified": false,
+      "all_applicable_limits_known": false,
+      "interpretation": "Post-cleanup native user quota improves after removal of all four fixed roots. Markers/grace cleared, but the nominal remaining gap at 1024 bytes per reported kbyte is below 20 GB and both provisional phase budgets. Group limits report zero; project/pool applicability is unknown. User quota is not a certificate of available filesystem capacity. Earlier v4/v5 inventory and active-job observations remain historical in their immutable evidence records; no further reclaimable amount is inferred.",
+      "admission": "The scratch observation remains historical: nominal 13.44 GB is below the unchanged 20 GB floor. The later home report is separate evidence and does not alter scratch values or approve a new course root. All three cleanup commands are consumed; original receipts/recovery/source reports remain retained.",
+      "next_owner_action": "Lead archives the validated home report and prepares an independently reviewed home-root adaptation with concrete allocation/layout and CPU-admission constraints; progress chat presents the resulting owner decision. Home is a plausible capacity route with 24.55 GB nominal user-quota headroom, but the candidate root and provisioning attempt are not yet approved. Do not repeat the consumed collection. Preserve all cleanup receipts, private recovery and original source reports. November 19 readiness and November 26 recovery remain the targets."
+    },
+    "historical_storage_inventory_evidence": "records/compute/2026-11-09-storage-inventory/observation.json"
+  },
+  "installation_plan": {
+    "inference_lock": "requirements/inference.txt",
+    "installer": "Pip 26.3 is already pinned and audited in requirements/dev.txt. scripts/slurm/pace_install.py binds bootstrap evidence and the audited pip lock, verifies the full wheel through the extraction descriptor, reserves rounded member/directory space and exclusively extracts without executing code. Synthetic fixture checks are not actual bootstrap verification or installation. No ensurepip, system/user pip mutation, T+ID activation or pip package in the target environment. Callable orchestration joins these components; independent controller review and the external preparation/allocated-job launch path remain required.",
+    "command_templates": [
+      "KNOWN_PYTHON -I -S -B -m venv --without-pip --copies COURSE/venvs/inference",
+      "COURSE/venvs/inference/bin/python -I -B COURSE/staging/pip/pip/__pip-runner__.py --isolated --disable-pip-version-check install --require-hashes --only-binary=:all: --no-deps --no-compile --no-cache-dir --no-index --find-links COURSE/staging/wheels -r COURSE/checkouts/pilot/requirements/inference.txt"
+    ],
+    "template_status": "Illustrative commands only. The callable controller binds the fixed executable and course paths, checks fresh CPU-job/quota admission and empty-venv scheme, supervises phases, admits the verified installation layout and invokes pip once. The separately reviewed preparation/launch path must establish current task authority, actual process membership in the allocated CPU job and filesystem allocation evidence before invocation. No --python re-exec or target startup after installation.",
+    "environment": "Construct an explicit minimal job environment after NIL support is established. HOME, XDG_CACHE_HOME, HF_HOME, TMPDIR, TORCHINDUCTOR_CACHE_DIR, TRITON_CACHE_DIR and VLLM_CACHE_ROOT must be course-owned. No PYTHONPATH, PYTHONHOME, LD_PRELOAD, shared caches or inherited credentials. Compare exact normalized distribution names/versions to all 198 lock pins; pip/setuptools extras must not silently appear.",
+    "post_install": "The callable controller invokes pace_install.installed_inventory with explicit site-packages and reviewed lock/hash arguments under trusted base Python -I -S -B, without .pth processing, installed imports or a target-interpreter restart. Retain exact interpreter/package/lock/Linux/glibc/SOABI and installed allocation evidence; separately validate dependencies without assuming normal target pip check is inert. CUDA/checkpoint/model proof remains separately gated; self-hashes alone do not establish upstream checkpoint identity.",
+    "inference_lock_digest_record": "records/compute/inference-environment-plan.json",
+    "wheel_inventory": "records/compute/2026-11-07-wheel-admission/selection.json",
+    "wheel_hash_manifest": {
+      "directory": "records/compute/2026-11-07-wheel-admission",
+      "file": "WHEEL_SHA256SUMS"
+    },
+    "bootstrap_evidence": "records/compute/2026-11-07-installer-bootstrap/observation.json",
+    "wheel_staging": "scripts/slurm/pace_wheels.py provides separately reviewed primitives for the bound inventory, exclusive byte/hash-limited staging and safe ZIP metadata checks. Caller must bind fresh task/allocation/path/quota authority and hard process supervision; these primitives have no remote CLI and grant no provisioning authority.",
+    "metadata_inventory": "scripts/slurm/pace_install.py reads bounded explicit dist-info/METADATA files with no target-interpreter startup, .pth processing or installed imports. It requires exact normalized correspondence to all 198 lock pins, preserves metadata hashes and Requires-Dist data, and refuses missing/duplicate/extra distribution identities. This establishes package inventory only when used on actual installed files; dependency, ABI and runtime checks remain separate.",
+    "process_supervision": "scripts/slurm/pace_runtime.py supervises one reviewed Linux command with an explicit restricted environment, combined output limit and deadline. A non-reaping wait retains the direct child identity until owned group signalling, then bounded reaping; unsupported platforms are refused before spawn. Group-signalling and direct-child-reaping results remain separate and do not prove every descendant exited or provide hostile-code isolation. No retry or partial-file deletion. The controller binds reviewed argv, course-owned environment paths and current admission.",
+    "course_accounting": "scripts/slurm/pace_runtime.py provides a bounded-entry course-tree snapshot using per-entry maximum allocated blocks and rounded logical size. Only the exact venvs/inference/lib64 -> lib link is allowed without following it, with its own allocation charged and a real owned sibling lib required. Other symlinks, hardlinked files, mounts, unsafe modes and special files are refused. This snapshot is neither a peak reservation nor an aggregate user quota; blocking filesystem I/O requires outer process supervision.",
+    "prepared_input_boundary": "pace_launch binds the fixed local export and a reviewed plan hash, persists a unique T030 CPU submission intent and fresh quota/filesystem admission before any injected submit callback, and reconciles ambiguous responses by job name/principal without resubmitting. The held 2-CPU/8-GiB/30-minute script requests no GPU and no requeue. Its job entry checks scontrol resources, pidinfo self-membership, a unified job_<id> cgroup, quota and tree accounting before calling run_prepared. Fixture results are engineering evidence only; live route, current quota, independently justified filesystem bound, cgroup/job behavior and whole-job supervision remain unverified. No remote write or CPU submission until independent concrete-plan review.",
+    "layout_admission": "scripts/slurm/pace_layout.py inspects fully verified staged wheels through held descriptors, maps the fixed Python 3.11 venv scheme, rejects protected-path/cross-wheel collisions and nonempty site-packages, and estimates rounded member files, directories, entry-point wrappers, generated metadata and adjacent temporary files. The controller must bind the actual empty-venv scheme, add existing course usage and reserved logs/results, and refuse an estimate beyond 20 GB. No estimate establishes a filesystem quota or installed runtime.",
+    "local_export": "pace_export binds fixed committed controller files and allocation evidence in an exclusive local bundle. pace_provision_runner adds exact plan/attempt/command/review bindings and fixed in-memory bootstrap transfer; no remote action occurs during preparation. Evidence hashes alone do not establish allocation-policy truth or owner authorization.",
+    "cpu_launcher": "The connected owner-manual runner uses held CPU launch through pace_launch/pace_trampoline, with exact authority and prepared-root admissions. The trampoline retains bounded identity/output and separate local child cleanup results, not whole-job proof. Exact scheduler reconciliation and filtered cancellation preserve unknown outcomes. No real CPU launch, installation, model or site-containment validation has occurred."
+  },
+  "next_action": "Prepare the command package from this committed owner-authorized amendment, obtain fresh independent exact-source/manifest/command review and technical CI, then provide one owner-manual authentication handoff. No repeated scope question, consumed collection or cleanup. Preserve immutable evidence and private recovery. Provisioning and runtime evidence remain outstanding; November 19 readiness and November 26 recovery remain the targets.",
+  "retention": {
+    "review_by": "2026-11-09",
+    "consumer": "T030 provisioning reviewer and T006 manifest owner",
+    "retain": "Reviewed plan, actual observations and installed/checkpoint provenance through grading; supersede explicitly with evidence-linked updates. Delete local duplicate report only after exact-byte durable archival is verified."
+  },
+  "updated_date": "2026-11-10",
+  "soccer_cleanup": {
+    "status": "Original cleanup and diagnostic refused before mutation; subsequent owner-attested operation removed all four fixed roots with matching remote/local outcomes and retained evidence.",
+    "authority": "Existing direct Florin conditional instruction and accepted code/input preservation assessment in collector.source_snapshot_v6.recovery_assessment; no new generic cleanup approval required.",
+    "runner": "scripts/slurm/pace_soccer_cleanup_runner.py",
+    "payload": "scripts/slurm/pace_soccer_cleanup.py",
+    "roots": [
+      "/storage/ice1/6/2/fbrunner3/soccer-twos-starter-main",
+      "/storage/ice1/6/2/fbrunner3/ray_results_deprecated",
+      "/storage/ice1/6/2/fbrunner3/soccer-twos-deprecated",
+      "/storage/ice1/6/2/fbrunner3/soccer-twos-florin"
+    ],
+    "bindings": "Accepted private recovery manifest and source snapshot hashes; expected remote root identities and fixed eligible source path/hash set; explicit --reviewed-code-sha256 binding of dedicated modules and imported helpers. Offline digest calculation alone is not acceptance.",
+    "admission": "Fresh local recovery hashes; complete remote tree/source equality; trusted no-follow ancestors, owner and mount boundaries; successful empty own-UID Slurm queue. Legacy cleanup and diagnose require complete execution-host own-UID process checks. The separate owner-attested mode permits only bounded classified-process permission denials as explicitly incomplete evidence, with all observed conflicts and other checks still vetoing mutation.",
+    "consumer_limit": "Execution-host process metadata and scheduler-visible own jobs do not prove cluster-wide sole consumers or prevent later writers. Owner must keep a cooperative quiet execution window; no job cancellation, process killing or global-lock claim.",
+    "mutation": "Fixed roots only, one at a time, descriptor-anchored bottom-up unlink/rmdir with immediate identity/mount checks and bounded time/entries. Stop on first error or unexpected change; no inspected-source execution or checkpoint deserialization.",
+    "remote_hard_seconds": 360,
+    "local_session_seconds": 420,
+    "receipt_path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-soccer-cleanup-T030-e6.jsonl",
+    "outcome": "Exclusive durable local phase receipt before transport. Missing completion is unknown, not no deletion; partial/error outcomes require read-only reconciliation after bounded remote lifetime. Never auto-retry or overwrite evidence.",
+    "space_evidence": "Record fresh native quota before and after, keeping timestamps/status/units/warnings. Root absence and capacity are separate. Historical totals do not guarantee reclaim or satisfy 20 GB admission.",
+    "next_owner_action": "Lead archives the validated home report and prepares an independently reviewed home-root adaptation with concrete allocation/layout and CPU-admission constraints; progress chat presents the resulting owner decision. Home is a plausible capacity route with 24.55 GB nominal user-quota headroom, but the candidate root and provisioning attempt are not yet approved. Do not repeat the consumed collection. Preserve all cleanup receipts, private recovery and original source reports. November 19 readiness and November 26 recovery remain the targets.",
+    "operational_cleanup_ready": false,
+    "cleanup_executed": true,
+    "provisioning_authorized": false,
+    "launch_authorized": false,
+    "cleanup_attempted": true,
+    "last_attempt": {
+      "operation": "602d9106-96e2-4aa4-8784-bb72695f2d76",
+      "observed_utc": "2026-11-09T19:40:33.784420+00:00",
+      "receipt_bytes": 3891,
+      "evidence": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6749659174",
+      "status": "refused",
+      "phase": "admission",
+      "reason": "PermissionError",
+      "mutation_attempted": false,
+      "mutations": 0,
+      "validation": "Exact reviewed code digest, regenerated operation-bound payload hash, all 346 recovery-file hashes, remote event order and local final outcome verified; local Python/SSH processes exited.",
+      "failure_boundary": "After fixed root/source checks and successful quota_before, inside consumers_clear before consumers/admitted events; exact denied process/probe and errno unknown.",
+      "user_quota": "314568916* kbytes used vs bquota/blimit 314572800, grace 6d5h35m9s; arithmetic gap 3884 reported kbytes is not verified byte headroom; applicable project/pool limits remain unknown.",
+      "retention": "Keep original private receipt unchanged. No deletion, recovered capacity, exact consumer or permission-policy conclusion; no retry.",
+      "helper_commit": "https://github.com/florinbrunner/python-test-anchoring/commit/96813952570f83b799625f97f7b4b205d245c68c",
+      "receipt_identity": "Exact SHA-256 retained in the linked outcome evidence and compute-preflight.md; the original private receipt remains unchanged."
+    },
+    "diagnostic": {
+      "status": "One reviewed manual diagnostic completed with refused during admission; no mutation attempted. Its command and receipt are consumed.",
+      "mode": "diagnose",
+      "scope": "Repeat admission only through a dedicated entry point that never invokes cleanup run/remove; no deletion path, permission bypass or process killing.",
+      "evidence": "Fixed probe/stage labels, numeric process identifier, errno and own-UID classification state only; fixed proc_permission_denied reason, no raw exception text, process contents or descriptor targets.",
+      "receipt_path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-soccer-admission-diagnostic-T030-e6.jsonl",
+      "transport": "Existing owner-manual confined SSH, reviewed code and payload binding, fresh operation, exclusive durable receipt and existing resource bounds.",
+      "interpretation": "Diagnostic completion cannot be cleanup success or mutation authority; event validation rejects mutation events. Preserve both original reports, recovery and consumed cleanup receipt.",
+      "last_attempt": {
+        "operation": "9bc68796-f421-413c-8146-372806930f75",
+        "helper_commit": "https://github.com/florinbrunner/python-test-anchoring/commit/8224b258cb459b5dfe02714b3162689fd13f0f63",
+        "evidence": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6753643575",
+        "observed_utc": "2026-11-09T22:49:32.562724+00:00",
+        "receipt_bytes": 4121,
+        "receipt_identity": "Exact SHA-256 retained in linked outcome evidence and compute-preflight.md; private original retained unchanged.",
+        "status": "refused",
+        "phase": "admission",
+        "reason": "proc_permission_denied",
+        "proc_denial": {
+          "probe": "cwd_stat",
+          "snapshot_stage": "consumers",
+          "pid": 3154631,
+          "errno": 13,
+          "uid_classified": true
+        },
+        "mutation_attempted": false,
+        "mutations": 0,
+        "interpretation": "Following the working-directory entry was denied. Earlier UID classification matched at least one of four UID fields; process purpose, stable identity at failure, precise permission mechanism and the cause of the earlier generic refusal are not established. No local implementation defect demonstrated.",
+        "validation": "Reviewed code digest, regenerated operation-bound payload, all recovery hashes, source binding and event sequence verified; matching local refused outcome and no local runner remained. Fresh independent assessment by session ccaeb88d-daed-433b-8999-62029f7af682.",
+        "user_quota": "314568916* vs 314572800 under kbytes header; no verified positive byte headroom; project/pool limits unknown."
+      }
+    },
+    "owner_attested_preparation": {
+      "status": "Exact head independently reviewed, all technical CI passed; owner ran once and complete removal is reconciled. Consumed command must not be retried.",
+      "authority": "Direct Florin instruction: Okay, nothing should be using soccer-twos, so we can try to remove them in a way that fails gracefully. Verified human message in progress chat; ownership coordination recorded in PR110 comment6754025827.",
+      "scope": "Same four established roots and unchanged recovery/source identity bindings. Explicit plan/receipt-bound owner assurance that soccer work is idle supplements incomplete process permissions; observed conflicts still veto.",
+      "limits": "No inference that unreadable processes are harmless or clear. No sudo, process killing, shared security change, unrelated-tree changes, remote test writes or installation. Filesystem unlink can succeed for open files; graceful failure is not proof of inactivity.",
+      "receipt_path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-soccer-owner-attested-cleanup-T030-e6.jsonl",
+      "failure_behavior": "Retain first-error stop, completed-root and confirmed mutation-count evidence, partial after a mutation attempt and unknown after lost completion; no automatic retry or receipt overwrite.",
+      "remote_hard_seconds": 360,
+      "local_session_seconds": 420,
+      "operational_cleanup_ready": false,
+      "executed": true,
+      "mode": "cleanup-owner-attested",
+      "required_cli_flags": [
+        "--execute",
+        "--owner-attested-idle",
+        "--quiet-window"
+      ],
+      "plan_attestation": "owner_attested_idle must be exactly true for the distinct mode and is retained in every attested remote event and prepared/dispatch/outcome receipt; legacy modes remain strict.",
+      "permission_exception": "Only PermissionError on detail probes after UID classification may remain incomplete, with at most 64 sanitized denial records. Continue readable probes and processes; any observed command/path/inode consumer vetoes. UID discovery, identity/snapshot changes, unrelated errors and overflow still refuse.",
+      "last_attempt": {
+        "operation": "8d5c2345-cbda-4463-8ba2-e2b1c26e50a9",
+        "helper_commit": "https://github.com/florinbrunner/python-test-anchoring/commit/32f3a5fd8948bd795e911933278af635468bbc26",
+        "evidence": "https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6755030523",
+        "observed_utc": "2026-11-10T00:09:12.517791+00:00",
+        "receipt_bytes": 38663,
+        "receipt_identity": "Exact SHA-256 retained in linked outcome evidence and compute-preflight.md; private original unchanged.",
+        "status": "removed",
+        "local_outcome": "removed",
+        "completed_roots": 4,
+        "remote_events": 102,
+        "mutations": 11156,
+        "consumer_observation": "Incomplete; five classified-process detail permission denials covered by explicit owner idle attestation. Not complete visibility.",
+        "validation": "Exact 14-helper digest, regenerated operation-bound payload, all 346 recovery-file hashes, 262 source bindings and event sequence validated; original reports/receipts/sketch unchanged and no local runner remained.",
+        "quota": {
+          "reported_unit": "kbytes",
+          "before_used": 314568916,
+          "after_used": 301449488,
+          "soft_limit": 314572800,
+          "hard_limit": 314572800,
+          "bytes_per_reported_kbyte_for_nominal_arithmetic": 1024,
+          "nominal_remaining_bytes": 13438271488,
+          "below_required_20_gb_bytes": 6561728512,
+          "before_files": 128209,
+          "after_files": 117053,
+          "file_limit": 1000000,
+          "interpretation": "Nominal user-quota improvement only. Group limits report zero; project/pool applicability remains unknown. No capacity or provisioning admission."
+        }
+      }
+    }
+  },
+  "home_assessment": {
+    "status": "Completed owner-manual collection at 2026-11-10T03:55:42.471463+00:00; exact report, metadata, payload and eleven helper bindings validated; no local collection runner remains.",
+    "candidate_root": "/home/hice1/fbrunner3/python-test-anchoring",
+    "scope": "Read-only current native quota/inode and exact parent filesystem/allocation evidence; no remote writes or installation-root approval.",
+    "partial_work": "Original 188-line sketch retained unchanged in private ignored .agent-state/T030-home-assessment-paused/pace_home.py; continuation adds a separate collector, strict validator and existing manual transport mode.",
+    "owner": "Florin lead; implementation session 5ea3b9a0-99dc-412c-bcc2-1df5bc985911",
+    "next_action": "The home report is archived. Lead prepares and independently reviews the concrete home-root adapter and manual command using phase-aware remaining-space admission. The prior approve-one-attempt versus hard-guarantee question is superseded by the November 10 bounds reassessment. Progress chat owns the later home-root/write decision and manual handoff; no execution approval is inferred from the owner question. Do not repeat consumed collection or cleanup. Preserve all evidence; November 19 readiness and November 26 recovery remain the targets.",
+    "payload": "scripts/slurm/pace_home.py",
+    "validator": "scripts/slurm/pace_home_validation.py",
+    "mode": "home-assessment-v1",
+    "transport": "Existing owner-manual preflight gateway and separate course SSH session; exact component/payload/transport/validator/helper hashes; new exclusive local report, no agent connection or authentication capture.",
+    "report_path": ".agent-state/pace-home-assessment-T030-e6.json",
+    "bounds": "155-second remote payload; native quota 15 seconds, version 5 seconds; 4096 bytes per command/fdinfo; mountinfo 1 MiB, 8192 lines, 16 KiB per line; existing 240-second session, 131072-byte report and 262144-byte stream.",
+    "observations": "Held no-follow parent/candidate identities and mount binding across commands; bounded fdinfo/mountinfo provenance, filesystem/source/options and statvfs; trusted fixed-candidate current-user native quota on observed mount. Raw command output/status/hash retained; stderr discarded explicitly. Native NFS quota may use a read-only quota service.",
+    "interpretation": "The raw report remains byte-identical with all unknowns and false authority flags. Its observations support recommending the home candidate for a concrete bounded plan; they do not establish ACL/defaultACL behavior, server allocation charging, installed peak or effective job containment. Necessary live admission belongs in that plan, not another generic read-only collection.",
+    "evidence": "records/compute/2026-11-10-home-assessment/observation.json",
+    "result": "Stable expected-UID mode-0700 home parent, candidate child absent and stable NFS4 mount with rw/nosuid/noatime and no observed noexec. Native quota-tools 4.09 reports 7479056 blocks used with equal 31457280 soft/hard limits. A separate version-specific 1024-byte derivation gives 24553701376 nominal bytes remaining, 4553701376 above the unchanged 20 GB floor. Shared statvfs availability is not user quota; the reported 4294967295 file limit may reflect an RPC maximum, not reserved usable entries. No root adoption, installation, runtime or universal allocation bound is established."
+  },
+  "home_adoption_proposal": {
+    "status": "Owner approved the exact home-root, 199 pinned wheels and one bounded CPU installation attempt on November 10; amended-package review and owner-manual handoff pending, no provisioning executed.",
+    "root": "/home/hice1/fbrunner3/python-test-anchoring",
+    "owner_decision": "codex://threads/01a1b29a-e88e-7ff3-8f9d-8b5e8125347f?turn=01a1c670-fc34-7ec2-9543-c7cdb979d760&item=01a1c670-fc57-7cf0-83f0-0dba1a3741b8",
+    "authorized": true,
+    "paths": [
+      "checkouts/pilot",
+      "venvs/inference",
+      "staging/wheels",
+      "staging/pip",
+      "logs",
+      "tmp",
+      "home",
+      "cache",
+      "attempt-<uuid>"
+    ],
+    "creation": "Fresh held no-follow parent/candidate identity, mount and UID checks; create only the absent course child exclusively at mode 0700. Refuse pre-existing or unexplained content. Every writable path and cache stays under this child; no shell/profile or other-project changes.",
+    "input_scope": {
+      "lock": "requirements/inference.txt",
+      "selected_wheels": 198,
+      "compressed_bytes": 4264939436,
+      "bootstrap": "pip 26.3, requirements/dev.txt, staging-only",
+      "bootstrap_compressed_bytes": 1950951,
+      "evidence": [
+        "records/compute/2026-11-07-wheel-admission/observation.json",
+        "records/compute/2026-11-07-installer-bootstrap/observation.json"
+      ],
+      "rule": "Only the exact existing wheel selections, URLs, expected sizes and locked SHA-256 values; full-body hash verification before extraction. No sdist, dependency resolution, extra package, model, license or paid service."
+    },
+    "cpu": {
+      "partition": "coc-cpu",
+      "account": "coc",
+      "qos": "coc-ice",
+      "nodes": 1,
+      "cpus": 2,
+      "memory_mib": 8192,
+      "wall_seconds": 1800,
+      "gpus": 0,
+      "requeue": false,
+      "submissions": 1,
+      "admission": "Unique durable intent; held submission and exact job identity before release; current ledger authority, scheduler policy and observed process/job membership, resource limits and cancellation behavior must match. Reconcile an ambiguous submission without a second submission. No installation on the login node.",
+      "profile_kind": "Initial bounded engineering request, not a PACE maximum; verify current scheduler constraints. Adjustments need a reviewed concrete plan within actual authorization, not blind retries."
+    },
+    "storage_policy": {
+      "course_ceiling_bytes": 20000000000,
+      "course_entry_cap": 200000,
+      "logs_checkout_results_reserve_bytes": 2000000000,
+      "runtime_cache_allowance_bytes": 6000000000,
+      "runtime_cache_enabled_by_attempt": false,
+      "allocation_model_bytes": 32768,
+      "allocation_model_kind": "Initial layout rounding uses the observed 32768-byte filesystem fragment size as an engineering estimate, not a server charging bound. Compare with actual course allocation and native quota during ordinary staging; document and review necessary recalibration before dependent installation. Do not change research outputs or historical report flags.",
+      "checks": "At root creation, job/controller entry and before each material staging, extraction, venv or pip phase, obtain fresh exact-current-user quota and shared-filesystem availability. Require that phase additional peak plus unconsumed reserve to fit each observed byte headroom. Separately require current course usage plus that growth and reserve within 20 GB. Apply total-versus-additional accounting to finite entries; never demand the full course budget again after staging. Preserve explicit non-atomic/concurrent-usage and reported-file-limit caveats; stop on failed, inconsistent or unusable accounting.",
+      "before_pip": "Inspect every fully verified wheel and actual empty-venv scheme. Derive the maximum additional concurrent bytes and entries for the remaining installation phases, including extraction, metadata, wrappers and temporary overlap. Add current course usage and unconsumed reserve for the course-total check, but only additional usage and unconsumed reserve for native/shared headroom. Do not subtract estimated current usage from an unrelated full-peak estimate or count staging/reserve twice. Refuse if the realistic estimate does not fit.",
+      "limits": "The 20 GB ceiling is the current reviewed task planning/admission limit, not a server-enforced project quota. Native headroom is nominal and changes with other home usage; measured allocation and reserve reduce risk but cannot guarantee all server charges or temporary peaks. Preserve quota/permission failures and partial outcomes. A universal charging guarantee or separate empirical probe is not a prerequisite.",
+      "phase_accounting": {
+        "U": "Current course usage, using observed allocated bytes with documented conservative accounting; includes all staged inputs already present.",
+        "A": "Estimated maximum ADDITIONAL concurrent usage from the next admitted phase, derived directly from its layout and overlap; includes temporary files and entries, not just final size. Before pip this covers the full verified remaining installation layout. Earlier bounded staging does not claim the complete installed peak is known.",
+        "R": "Unconsumed part of the explicit 2 GB checkout/log/result reserve; bytes already charged to this reserve are in U and cannot be reserved again.",
+        "B": "Current 20 GB course working ceiling.",
+        "course_total": "U + A + R <= B",
+        "fresh_headroom": "A + R <= each fresh native-user and shared-filesystem byte headroom",
+        "entries": "Apply the same distinction to course entry totals and remaining required entries. The 200000 entry cap is a bounded accounting default; the native RPC-maximum file-limit value is not proof of reserved entry capacity."
+      }
+    },
+    "execution": "After all admissions pass, run venv --without-pip --copies and one offline, --require-hashes --only-binary=:all: --no-deps --no-compile --no-cache-dir pip invocation. Stage only pinned public wheels over the reviewed route; pip installation itself is offline. Inventory installed metadata with trusted base Python without target imports or .pth processing. Do not enable runtime caches, load models, execute generated suites or claim runtime/scientific validation.",
+    "failure": "Stop progression on a failed, mismatched or uncertain result; cancel only the exact recorded owned CPU job when needed and confirm termination. Preserve bounded logs and partial artifacts. Never repeat an ambiguous submission. A known stopped failure may support a separately reviewed controlled retry within explicitly authorized aggregate resources after reconciliation; the initial command has one submission and no automatic retry, cleanup, reuse or budget increase. No other-project cleanup or correspondence.",
+    "implementation_required_before_command": [
+      "Prepare and independently review the exact committed command package and technical CI from this source-bound owner authorization before the manual operational handoff."
+    ],
+    "targets": [
+      "2026-11-19 readiness",
+      "2026-11-26 recovery"
+    ],
+    "revision_basis": {
+      "date": "2026-11-10",
+      "owner_question": "Progress chat 01a1b51d-4859-7783-9bc7-5c9a02469e3c, turn 01a1c3f7-f3f7-7882-b7eb-b017cf07ed86, direct user item 01a1c3f7-f422-71e2-89d0-a440b38df80c questions whether the strict self-imposed bounds are necessary; no approval inferred.",
+      "course_budget_provenance": "T029 PR88 proposed 20 GB (12 GB environment, 6 GB caches, 2 GB records); agent lead Issue89 and catalog PR90 made it a reviewed T030 acceptance criterion. No direct owner numerical instruction was found in the inspected original Issues/PRs. Retain the current task ceiling; any increase needs an explicit reviewed task/plan amendment.",
+      "engineering_defaults": "Repeated 20 GB free-space gates, 200000 entries, 2 CPUs/8 GiB/30 minutes, fixed 64 KiB model/probe and one-attempt wording were agent-selected, not established site maxima or direct owner numerical requirements. Keep useful defaults adjustable through engineering review within authorized scope.",
+      "supersedes": "The policy proposal at 90d9e45, including its repeated 20 GB free floor, mandatory fixed-model probe and no-recalibration rule. Historical reports, code and observations remain unchanged."
+    },
+    "implementation_progress": {
+      "pre_pip_controller": "The supervised layout receipt binds its input spec, reviewed files, target venv and exact staged-wheel identities. The parent verifies its digest and fields, measures current course usage and disjoint checkout/log/current-attempt reserve usage, and rejects inconsistent or exhausted reserve. Only remaining installation growth plus unconsumed byte reserve and finite remaining receipt entries are compared with fresh native-user and shared-filesystem headroom. The whole course must separately fit its total byte/entry ceiling.",
+      "preserved_boundaries": "The owner-authorized scope retains the total 20 GB course ceiling and fixed 199 pinned wheels. Exact amended prepared-command review and actual provisioning evidence remain required. Historical collectors and raw observations are unchanged; no GPU/model, generated-suite, paid service or other-project authority is added.",
+      "next_action": "Prepare a new package from the committed authorization amendment and independently review its exact source/command/manifest hashes and technical CI. Then provide the owner-manual authentication handoff. Do not repeat the approved scope question or operate the earlier disabled package.",
+      "native_home_adapter": "Implemented fixed proposed home root through export inputs, intent, receiver, batch and installer. Runtime observations use the unchanged home collector under its real alarm and bounded process supervision. Strict native 4.09 interpretation binds current UID, private paths, NFS4 mount/source and trusted command, derives 1024-byte user headroom, and retains explicit RPC-maximum file-limit uncertainty. Fresh native/shared capacity constrains admission; historical collectors and raw reports remain unchanged.",
+      "review_authority": "Versioned REVIEW admission validates retained actual CLI status and exact reviewed plan bytes: task state, epoch, actor, author session, PR and submitted/exported head, with compact ledger_head/server_time/full-snapshot hash and same-attempt binding. First-write/root-creation/submit/release effect checks remain distinct from historical lookup. The current home proposal is explicitly authorized by the original owner-decision source recorded above. The manual caller must authenticate source provenance; parsed bytes, hashes and URLs alone cannot establish approval.",
+      "initial_and_material_phases": "Initial intent binds finite staging bytes/entries from all 199 fixed wheels, explicit startup growth, controller/export entries and the record reserve. Checkout/export bytes are reserved once. Job/controller entry and staging/extraction/venv use shared measured U plus stable disjoint consumed-reserve accounting, explicit remaining requirements and finite entries. Bootstrap uses verified extraction layout; the existing 256000000-byte empty-venv estimate is measured afterward. Primitive subtree allowances include current subtree usage once. Legacy allocation-unit identifiers denote the reviewed rounding estimate/provenance, not a universal server charge bound.",
+      "prepared_root_and_job_authority": "Prepared-root admission checks the actual private export and precise launch journal namespace against fresh native path/mount/capacity evidence and remaining phase demand; it never fabricates root absence. Release retains exact status/plan source bytes and same-attempt bindings. Delayed job entry validates the durable intent/job/admission/release chain and refuses stale or mismatched retained authority before provisioning. Historical ambiguous submission/release remains reconciliation-only.",
+      "manual_upload_transport": "The connected runner uses the separate owner-terminal transport and fixed operation-bound authority exchanges. Authentication is displayed but not saved. A fixed trusted Python 3.11 bootstrap verifies uploaded source bytes in memory before controller execution. Upload completion is separate from bounded application results and scheduler termination evidence.",
+      "connected_manual_runner": "Local prepare binds committed inputs, plan, allocation evidence, immutable attempt/operations and exact command hashes. Operational modes require interactive owner execution, approved source-bound plan and a distinct engineering review record verified against its existing PR110 comment marker. Launch obtains actual status from clean current main at fixed root/submit/release boundaries, observes home before creation without checkout imports, then uses exact existing admission/journal APIs. Reconcile/cancel preserve original identity without requiring a renewed implementation lease or resubmitting.",
+      "scheduler_reconciliation": "Fixed trusted version-checked Slurm tools and bounded stdin/output/deadlines bind exact name, numeric ID, principal/UID and cluster. Cancel adds server-side exact name/user/cluster/ID filters after fresh identity checks. Matching whole-allocation terminal accounting with termination time is scheduler evidence; missing/ambiguous/conflicting rows, scancel success and local child cleanup alone never prove termination. No automatic retry or broad job action."
+    },
+    "owner_decision_provenance": {
+      "date": "2026-11-10",
+      "human": "Florin Brunner",
+      "thread_id": "01a1b29a-e88e-7ff3-8f9d-8b5e8125347f",
+      "turn_id": "01a1c670-fc34-7ec2-9543-c7cdb979d760",
+      "user_item_id": "01a1c670-fc57-7cf0-83f0-0dba1a3741b8",
+      "question_call_id": "call_97c6e11d53e543748487c145a02edbd2",
+      "question_index": 0,
+      "question": "Approve the reviewed PACE environment setup? This creates /home/hice1/fbrunner3/python-test-anchoring, downloads 199 pinned package wheels (about 4.27 GB), and runs one CPU installation attempt with 2 CPUs, 8 GiB RAM and a 30-minute limit, within the 20 GB course budget. Space estimates are checked during the attempt; they are not a hard filesystem guarantee. This excludes GPU work, model downloads, new licenses and changes to other projects. Source: https://github.com/florinbrunner/python-test-anchoring/issues/29#issuecomment-6763023217",
+      "answer": "A. Approve the reviewed setup (Recommended)",
+      "interpretation": "Direct owner answer approves the stated scope, including the existing 20 GB total course budget and phase checks with explicitly estimated storage assurance. It is not a scientific verdict, successful provisioning, runtime proof or authority for GPU/model work, extra packages, new licenses, paid services or other-project changes.",
+      "engineering_followup": "The previously reviewed disabled package must be rebuilt from this amendment and independently reviewed with its new exact bindings before owner-manual execution; the answered scope question is not repeated."
+    }
+  },
+  "authorization_scope": {
+    "provisioning_authorized": "Only the home_adoption_proposal scope approved by the original owner decision; exact amended-package engineering review, current authority and fresh admission are still required before effects.",
+    "launch_authorized": "This false top-level flag retains the GPU/model/research launch gate. The separately approved home_adoption_proposal.cpu permits one CPU-only installation attempt; it grants no GPU, model or research execution.",
+    "historical_records": "Nested collector, cleanup and home-assessment observations, authority flags and next actions are retained as recorded. The current authorization and next action here supersede their historical pending-scope narratives; no past execution or approval is inferred."
+  }
+}

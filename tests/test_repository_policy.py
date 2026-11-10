@@ -3,6 +3,7 @@ import hashlib
 import io
 import itertools
 import json
+import re
 import subprocess
 import tempfile
 import unittest
@@ -12,23 +13,792 @@ from typing import Any
 from unittest.mock import patch
 
 from scripts.quality import (
+    ADMISSION_ARCHIVE,
     CURATION_TYPE_FIXTURES,
+    DIRECTORY_ARCHIVE,
+    FOLLOWUP_ARCHIVE,
     HISTORICAL_SANDBOX_SOURCES,
+    HOME_ARCHIVE,
     MBPP226_SOURCE,
     MBPP_ASSET_SHA256,
     MBPP_ASSET_URL,
     MBPP_ASSET_VERSION,
+    STORAGE_ARCHIVE,
     historical_sandbox_digests,
     quality_paths,
     sandbox_fixture_digests,
     target_lock_pins,
+    verified_admission_archive_finding,
+    verified_directory_archive_finding,
+    verified_followup_archive_finding,
+    verified_home_archive_finding,
     verified_source_input_finding,
+    verified_storage_archive_finding,
 )
 from scripts.quality import main as quality_main
 from scripts.repository_policy import check_branch, owner_for
 
 
 class QualityInventoryTests(unittest.TestCase):
+    def test_home_archive_findings_bind_exact_artifacts_fields_and_types(self):
+        repository = Path(__file__).resolve().parents[1]
+        original = {
+            str(path.relative_to(repository)): path.read_bytes()
+            for path in (repository / HOME_ARCHIVE).iterdir()
+            if path.name != "SHA256SUMS"
+        }
+
+        def candidates(text: str) -> list[dict[str, Any]]:
+            entries = []
+            for line_number, line in enumerate(text.splitlines(), 1):
+                match = re.fullmatch(r'\s*"[^"\n]+": "([0-9a-f]{40}|[0-9a-f]{64})",?', line)
+                if match:
+                    entries.append(
+                        {
+                            "type": "Hex High Entropy String",
+                            "hashed_secret": hashlib.sha1(match[1].encode()).hexdigest(),
+                            "line_number": line_number,
+                        }
+                    )
+            return entries
+
+        for leaf, count in (("report.json", 27), ("observation.json", 14)):
+            name = f"{HOME_ARCHIVE}/{leaf}"
+            entries = candidates(original[name].decode())
+            self.assertEqual(len(entries), count)
+            for entry in entries:
+                with self.subTest(leaf=leaf, line=entry["line_number"]):
+                    self.assertTrue(verified_home_archive_finding(name, entry, repository))
+                    for changed in (
+                        {**entry, "type": "Base64 High Entropy String"},
+                        {**entry, "hashed_secret": hashlib.sha1(b"unknown candidate").hexdigest()},
+                        {**entry, "line_number": 1},
+                        {**entry, "line_number": True},
+                    ):
+                        self.assertFalse(verified_home_archive_finding(name, changed, repository))
+                    self.assertFalse(verified_home_archive_finding("elsewhere/" + leaf, entry, repository))
+                    self.assertFalse(
+                        verified_home_archive_finding(f"{HOME_ARCHIVE}/pace_home.py.txt", entry, repository)
+                    )
+
+        report_name = f"{HOME_ARCHIVE}/report.json"
+        observation_name = f"{HOME_ARCHIVE}/observation.json"
+        helpers = json.loads(original[report_name])["helper_sha256"]
+        cases = [
+            "report-tampered",
+            "report-symlink",
+            "observation-symlink",
+            "parent-symlink",
+            "oversized-observation",
+            "wrong-report-size",
+            "bool-report-size",
+            "wrong-report-name",
+            "wrong-report-hash",
+            "wrong-commit",
+            "wrong-helper-digest",
+            "wrong-snapshot-size",
+            "bool-snapshot-size",
+            "wrong-git-path",
+            "wrong-snapshot-path",
+            "missing-helper",
+            "extra-helper",
+            "wrong-helper-hash",
+            "misplaced-field",
+            "extra-occurrence",
+            "duplicate-key",
+            "nonfinite-json",
+            "compact-json",
+            "unrelated-entropy",
+        ]
+        cases += [f"snapshot-tampered:{helper}" for helper in helpers]
+        cases += [f"snapshot-symlink:{helper}" for helper in helpers]
+        for case in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                for name, raw in original.items():
+                    path = root / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(raw)
+                path = root / observation_name
+                record = json.loads(path.read_bytes())
+                provenance = record["provenance"]
+                if case == "report-tampered":
+                    with (root / report_name).open("ab") as stream:
+                        stream.write(b" ")
+                elif case in {"report-symlink", "observation-symlink", "parent-symlink"} or case.startswith(
+                    "snapshot-symlink:"
+                ):
+                    target = (
+                        root / HOME_ARCHIVE
+                        if case == "parent-symlink"
+                        else root
+                        / HOME_ARCHIVE
+                        / (
+                            "report.json"
+                            if case == "report-symlink"
+                            else "observation.json"
+                            if case == "observation-symlink"
+                            else case.split(":", 1)[1] + ".txt"
+                        )
+                    )
+                    alternate = root / "retained-copy"
+                    target.rename(alternate)
+                    target.symlink_to(alternate, target_is_directory=case == "parent-symlink")
+                elif case.startswith("snapshot-tampered:"):
+                    with (root / HOME_ARCHIVE / (case.split(":", 1)[1] + ".txt")).open("ab") as stream:
+                        stream.write(b" ")
+                elif case in {"wrong-report-size", "bool-report-size"}:
+                    provenance["report_bytes"] = True if case == "bool-report-size" else 1
+                elif case == "wrong-report-name":
+                    provenance["report_file"] = "other.json"
+                elif case in {"wrong-report-hash", "wrong-commit", "wrong-helper-digest"}:
+                    field = {
+                        "wrong-report-hash": "report_sha256",
+                        "wrong-commit": "helper_commit",
+                        "wrong-helper-digest": "helper_digest_sha256",
+                    }[case]
+                    provenance[field] = hashlib.sha256(b"other").hexdigest()
+                elif case in {"wrong-snapshot-size", "bool-snapshot-size"}:
+                    provenance["helper_snapshots"]["__init__.py"]["bytes"] = (
+                        True if case == "bool-snapshot-size" else 1
+                    )
+                elif case == "wrong-git-path":
+                    provenance["helper_snapshots"]["__init__.py"]["git_path"] = "elsewhere.py"
+                elif case == "wrong-snapshot-path":
+                    provenance["helper_snapshots"]["__init__.py"]["snapshot"] = "elsewhere.txt"
+                elif case == "missing-helper":
+                    del provenance["helper_snapshots"]["__init__.py"]
+                elif case == "extra-helper":
+                    provenance["helper_snapshots"]["extra.py"] = {}
+                elif case == "wrong-helper-hash":
+                    provenance["helper_snapshots"]["__init__.py"]["sha256"] = hashlib.sha256(
+                        b"other"
+                    ).hexdigest()
+                elif case == "misplaced-field":
+                    record["report_sha256"] = provenance.pop("report_sha256")
+                elif case == "extra-occurrence":
+                    record["unrelated"] = provenance["report_sha256"]
+                elif case == "nonfinite-json":
+                    record["unrelated"] = float("nan")
+                elif case == "unrelated-entropy":
+                    record["unrelated"] = hashlib.sha256(b"unverified candidate").hexdigest()
+                text = json.dumps(record, indent=None if case == "compact-json" else 2) + "\n"
+                if case == "duplicate-key":
+                    text = text.replace('  "version": 1,', '  "version": 0,\n  "version": 1,', 1)
+                if case == "oversized-observation":
+                    text += " " * 1_000_001
+                path.write_text(text)
+                entries = (
+                    candidates(text)
+                    if case != "compact-json"
+                    else candidates(original[observation_name].decode())
+                )
+                entry = entries[-1] if case == "unrelated-entropy" else entries[0]
+                self.assertFalse(verified_home_archive_finding(observation_name, entry, root))
+
+    def test_directory_archive_findings_bind_exact_artifacts_fields_and_types(self):
+        repository = Path(__file__).resolve().parents[1]
+        original = {
+            str(path.relative_to(repository)): path.read_bytes()
+            for path in (repository / DIRECTORY_ARCHIVE).iterdir()
+            if path.name != "SHA256SUMS"
+        }
+
+        def candidates(text: str, filenames: bool = False) -> list[dict[str, Any]]:
+            entries = []
+            for line_number, line in enumerate(text.splitlines(), 1):
+                match = re.fullmatch(r'\s*"[^"\n]+": "([0-9a-f]{40}|[0-9a-f]{64})",?', line)
+                if match:
+                    value, kind = match[1], "Hex High Entropy String"
+                elif filenames and line_number in (1671, 2504, 3323, 3329, 3335, 3350):
+                    value = json.loads("{" + line.strip().rstrip(",") + "}")["path"]
+                    kind = "Base64 High Entropy String"
+                else:
+                    continue
+                entries.append(
+                    {
+                        "type": kind,
+                        "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+                        "line_number": line_number,
+                    }
+                )
+            return entries
+
+        for leaf in ("report.json", "observation.json"):
+            name = f"{DIRECTORY_ARCHIVE}/{leaf}"
+            entries = candidates(original[name].decode(), leaf == "report.json")
+            self.assertEqual(len(entries), 23 if leaf == "report.json" else 13)
+            for entry in entries:
+                with self.subTest(leaf=leaf, line=entry["line_number"]):
+                    self.assertTrue(verified_directory_archive_finding(name, entry, repository))
+                    for changed in (
+                        {**entry, "type": "Other Secret Type"},
+                        {
+                            **entry,
+                            "type": "Base64 High Entropy String"
+                            if entry["type"] == "Hex High Entropy String"
+                            else "Hex High Entropy String",
+                        },
+                        {**entry, "hashed_secret": hashlib.sha1(b"unknown candidate").hexdigest()},
+                        {**entry, "line_number": entry["line_number"] + 1},
+                        {**entry, "line_number": 1},
+                        {**entry, "line_number": True},
+                    ):
+                        self.assertFalse(verified_directory_archive_finding(name, changed, repository))
+                    self.assertFalse(
+                        verified_directory_archive_finding("elsewhere/" + leaf, entry, repository)
+                    )
+
+        # Even benign paths in the pinned report have no general metadata exemption.
+        report_name = f"{DIRECTORY_ARCHIVE}/report.json"
+        lines = original[report_name].decode().splitlines()
+        for line_number, line in enumerate(lines, 1):
+            if '"path":' in line and line_number not in (1671, 2504, 3323, 3329, 3335, 3350):
+                value = json.loads("{" + line.strip().rstrip(",") + "}")["path"]
+                entry = {
+                    "type": "Base64 High Entropy String",
+                    "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+                    "line_number": line_number,
+                }
+                self.assertFalse(verified_directory_archive_finding(report_name, entry, repository))
+                break
+
+        cases = [
+            "report-tampered",
+            "metadata-path-changed",
+            "metadata-path-moved",
+            "metadata-path-repeated",
+            "report-symlink",
+            "observation-symlink",
+            "parent-symlink",
+            "oversized-observation",
+            "wrong-report-size",
+            "bool-report-size",
+            "wrong-report-name",
+            "wrong-report-hash",
+            "wrong-commit",
+            "wrong-snapshot-size",
+            "bool-snapshot-size",
+            "wrong-git-path",
+            "wrong-snapshot-path",
+            "missing-helper",
+            "extra-helper",
+            "wrong-helper-hash",
+            "misplaced-field",
+            "extra-occurrence",
+            "duplicate-key",
+            "nonfinite-json",
+            "compact-json",
+            "unrelated-entropy",
+        ]
+        helpers = json.loads(original[report_name])["helper_sha256"]
+        cases += [f"snapshot-tampered:{helper}" for helper in helpers]
+        cases += [f"snapshot-symlink:{helper}" for helper in helpers]
+        for case in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                for name, raw in original.items():
+                    path = root / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(raw)
+                name = f"{DIRECTORY_ARCHIVE}/observation.json"
+                path = root / name
+                record = json.loads(path.read_bytes())
+                provenance = record["provenance"]
+                if case == "report-tampered":
+                    with (root / report_name).open("ab") as stream:
+                        stream.write(b" ")
+                elif case.startswith("metadata-path-"):
+                    report = json.loads(original[report_name])
+                    selected = report["metadata"]["directories"][1]["examples"]["checkpoint"][1]
+                    if case == "metadata-path-changed":
+                        selected["path"] += "unverified"
+                    elif case == "metadata-path-moved":
+                        selected["unrelated"] = selected.pop("path")
+                    else:
+                        report["unrelated"] = selected["path"]
+                    (root / report_name).write_text(json.dumps(report, indent=2) + "\n")
+                elif case in {"report-symlink", "observation-symlink", "parent-symlink"} or case.startswith(
+                    "snapshot-symlink:"
+                ):
+                    target = (
+                        root / DIRECTORY_ARCHIVE
+                        if case == "parent-symlink"
+                        else root
+                        / DIRECTORY_ARCHIVE
+                        / (
+                            "report.json"
+                            if case == "report-symlink"
+                            else "observation.json"
+                            if case == "observation-symlink"
+                            else case.split(":", 1)[1] + ".txt"
+                        )
+                    )
+                    alternate = root / "retained-copy"
+                    target.rename(alternate)
+                    target.symlink_to(alternate, target_is_directory=case == "parent-symlink")
+                elif case.startswith("snapshot-tampered:"):
+                    with (root / DIRECTORY_ARCHIVE / (case.split(":", 1)[1] + ".txt")).open("ab") as stream:
+                        stream.write(b" ")
+                elif case in {"wrong-report-size", "bool-report-size"}:
+                    provenance["report_bytes"] = True if case == "bool-report-size" else 1
+                elif case == "wrong-report-name":
+                    provenance["report_file"] = "other.json"
+                elif case == "wrong-report-hash":
+                    provenance["report_sha256"] = hashlib.sha256(b"other report").hexdigest()
+                elif case == "wrong-commit":
+                    provenance["helper_commit"] = hashlib.sha1(b"other commit").hexdigest()
+                elif case in {"wrong-snapshot-size", "bool-snapshot-size"}:
+                    provenance["helper_snapshots"]["__init__.py"]["bytes"] = (
+                        True if case == "bool-snapshot-size" else 1
+                    )
+                elif case == "wrong-git-path":
+                    provenance["helper_snapshots"]["__init__.py"]["git_path"] = "elsewhere.py"
+                elif case == "wrong-snapshot-path":
+                    provenance["helper_snapshots"]["__init__.py"]["snapshot"] = "elsewhere.txt"
+                elif case == "missing-helper":
+                    del provenance["helper_snapshots"]["__init__.py"]
+                elif case == "extra-helper":
+                    provenance["helper_snapshots"]["extra.py"] = {}
+                elif case == "wrong-helper-hash":
+                    provenance["helper_snapshots"]["__init__.py"]["sha256"] = hashlib.sha256(
+                        b"other"
+                    ).hexdigest()
+                elif case == "misplaced-field":
+                    record["report_sha256"] = provenance.pop("report_sha256")
+                elif case == "extra-occurrence":
+                    record["unrelated"] = provenance["report_sha256"]
+                elif case == "nonfinite-json":
+                    record["unrelated"] = float("nan")
+                elif case == "unrelated-entropy":
+                    record["unrelated"] = hashlib.sha256(b"unverified candidate").hexdigest()
+                text = json.dumps(record, indent=None if case == "compact-json" else 2) + "\n"
+                if case == "duplicate-key":
+                    text = text.replace('  "version": 1,', '  "version": 0,\n  "version": 1,', 1)
+                if case == "oversized-observation":
+                    text += " " * 1_000_001
+                path.write_text(text)
+                entries = candidates(text) if case != "compact-json" else candidates(original[name].decode())
+                entry = entries[-1] if case == "unrelated-entropy" else entries[0]
+                self.assertFalse(verified_directory_archive_finding(name, entry, root))
+
+    def test_storage_archive_checksums_are_bound_to_exact_fields_and_bytes(self):
+        repository = Path(__file__).resolve().parents[1]
+        original = {
+            str(path.relative_to(repository)): path.read_bytes()
+            for path in (repository / STORAGE_ARCHIVE).iterdir()
+            if path.name != "SHA256SUMS"
+        }
+
+        def candidates(text: str) -> list[dict[str, Any]]:
+            entries = []
+            for line_number, line in enumerate(text.splitlines(), 1):
+                match = re.fullmatch(r'\s*"[^"\n]+": "(?:sha256:)?([0-9a-f]{40}|[0-9a-f]{64})",?', line)
+                if match:
+                    entries.append(
+                        {
+                            "type": "Hex High Entropy String",
+                            "hashed_secret": hashlib.sha1(match[1].encode()).hexdigest(),
+                            "line_number": line_number,
+                        }
+                    )
+            return entries
+
+        for leaf in ("report.json", "observation.json"):
+            name = f"{STORAGE_ARCHIVE}/{leaf}"
+            entries = candidates(original[name].decode())
+            self.assertEqual(len(entries), 16 if leaf == "report.json" else 11)
+            for entry in entries:
+                with self.subTest(leaf=leaf, line=entry["line_number"]):
+                    self.assertTrue(verified_storage_archive_finding(name, entry, repository))
+                    for changed in (
+                        {**entry, "type": "Other Secret Type"},
+                        {**entry, "hashed_secret": hashlib.sha1(b"not this digest").hexdigest()},
+                        {**entry, "line_number": entry["line_number"] + 1},
+                        {**entry, "line_number": 1},
+                        {**entry, "line_number": True},
+                    ):
+                        self.assertFalse(verified_storage_archive_finding(name, changed, repository))
+                    self.assertFalse(verified_storage_archive_finding("elsewhere/" + leaf, entry, repository))
+
+        cases = [
+            "report-tampered",
+            "report-symlink",
+            "observation-symlink",
+            "oversized-observation",
+            "wrong-report-size",
+            "bool-report-size",
+            "wrong-report-name",
+            "wrong-report-hash",
+            "wrong-commit",
+            "wrong-snapshot-size",
+            "bool-snapshot-size",
+            "wrong-git-path",
+            "wrong-snapshot-path",
+            "missing-helper",
+            "extra-helper",
+            "wrong-helper-hash",
+            "misplaced-field",
+            "extra-occurrence",
+            "duplicate-key",
+            "compact-json",
+            "parent-symlink",
+        ]
+        helpers = json.loads(original[f"{STORAGE_ARCHIVE}/report.json"])["helper_sha256"]
+        cases += [f"snapshot-tampered:{helper}" for helper in helpers]
+        cases += [f"snapshot-symlink:{helper}" for helper in helpers]
+        for case in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                for name, raw in original.items():
+                    path = root / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(raw)
+                name = f"{STORAGE_ARCHIVE}/observation.json"
+                path = root / name
+                record = json.loads(path.read_bytes())
+                provenance = record["provenance"]
+                if case == "report-tampered":
+                    with (root / STORAGE_ARCHIVE / "report.json").open("ab") as stream:
+                        stream.write(b" ")
+                elif case in {"report-symlink", "observation-symlink", "parent-symlink"} or case.startswith(
+                    "snapshot-symlink:"
+                ):
+                    target = (
+                        root / STORAGE_ARCHIVE
+                        if case == "parent-symlink"
+                        else root
+                        / STORAGE_ARCHIVE
+                        / (
+                            "report.json"
+                            if case == "report-symlink"
+                            else "observation.json"
+                            if case == "observation-symlink"
+                            else case.split(":", 1)[1] + ".txt"
+                        )
+                    )
+                    alternate = root / "retained-copy"
+                    target.rename(alternate)
+                    target.symlink_to(alternate, target_is_directory=case == "parent-symlink")
+                elif case.startswith("snapshot-tampered:"):
+                    with (root / STORAGE_ARCHIVE / (case.split(":", 1)[1] + ".txt")).open("ab") as stream:
+                        stream.write(b" ")
+                elif case in {"wrong-report-size", "bool-report-size"}:
+                    provenance["report_bytes"] = True if case == "bool-report-size" else 1
+                elif case == "wrong-report-name":
+                    provenance["report_file"] = "other.json"
+                elif case == "wrong-report-hash":
+                    provenance["report_sha256"] = hashlib.sha256(b"other").hexdigest()
+                elif case == "wrong-commit":
+                    provenance["helper_commit"] = hashlib.sha1(b"other").hexdigest()
+                elif case in {"wrong-snapshot-size", "bool-snapshot-size"}:
+                    provenance["helper_snapshots"]["__init__.py"]["bytes"] = (
+                        True if case == "bool-snapshot-size" else 1
+                    )
+                elif case == "wrong-git-path":
+                    provenance["helper_snapshots"]["__init__.py"]["git_path"] = "elsewhere.py"
+                elif case == "wrong-snapshot-path":
+                    provenance["helper_snapshots"]["__init__.py"]["snapshot"] = "elsewhere.txt"
+                elif case == "missing-helper":
+                    del provenance["helper_snapshots"]["__init__.py"]
+                elif case == "extra-helper":
+                    provenance["helper_snapshots"]["extra.py"] = {}
+                elif case == "wrong-helper-hash":
+                    provenance["helper_snapshots"]["__init__.py"]["sha256"] = hashlib.sha256(
+                        b"other"
+                    ).hexdigest()
+                elif case == "misplaced-field":
+                    record["report_sha256"] = provenance.pop("report_sha256")
+                elif case == "extra-occurrence":
+                    record["unrelated"] = provenance["report_sha256"]
+                text = json.dumps(record, indent=None if case == "compact-json" else 2) + "\n"
+                if case == "duplicate-key":
+                    text = text.replace('  "version": 1,', '  "version": 0,\n  "version": 1,', 1)
+                if case == "oversized-observation":
+                    text += " " * 1_000_001
+                path.write_text(text)
+                entry = (
+                    candidates(text)[0] if case != "compact-json" else candidates(original[name].decode())[0]
+                )
+                self.assertFalse(verified_storage_archive_finding(name, entry, root))
+
+    def test_followup_archive_checksums_are_bound_to_exact_fields_and_bytes(self):
+        repository = Path(__file__).resolve().parents[1]
+        original = {
+            str(path.relative_to(repository)): path.read_bytes()
+            for path in (repository / FOLLOWUP_ARCHIVE).iterdir()
+            if path.name != "SHA256SUMS"
+        }
+
+        def candidates(text: str) -> list[dict[str, Any]]:
+            entries = []
+            for line_number, line in enumerate(text.splitlines(), 1):
+                match = re.fullmatch(r'\s*"[^"\n]+": "(?:sha256:)?([0-9a-f]{40}|[0-9a-f]{64})",?', line)
+                if match:
+                    entries.append(
+                        {
+                            "type": "Hex High Entropy String",
+                            "hashed_secret": hashlib.sha1(match[1].encode()).hexdigest(),
+                            "line_number": line_number,
+                        }
+                    )
+            return entries
+
+        for leaf in ("report.json", "observation.json"):
+            name = f"{FOLLOWUP_ARCHIVE}/{leaf}"
+            entries = candidates(original[name].decode())
+            self.assertEqual(len(entries), 16 if leaf == "report.json" else 10)
+            for entry in entries:
+                with self.subTest(leaf=leaf, line=entry["line_number"]):
+                    self.assertTrue(verified_followup_archive_finding(name, entry, repository))
+                    for changed in (
+                        {**entry, "type": "Other Secret Type"},
+                        {**entry, "hashed_secret": hashlib.sha1(b"not this digest").hexdigest()},
+                        {**entry, "line_number": 1},
+                        {**entry, "line_number": True},
+                    ):
+                        self.assertFalse(verified_followup_archive_finding(name, changed, repository))
+                    self.assertFalse(
+                        verified_followup_archive_finding("elsewhere/" + leaf, entry, repository)
+                    )
+
+        cases = [
+            "report-tampered",
+            "report-symlink",
+            "wrong-report-size",
+            "bool-report-size",
+            "wrong-report-name",
+            "wrong-report-hash",
+            "wrong-commit",
+            "wrong-transcript-hash",
+            "wrong-transcript-size",
+            "wrong-snapshot-size",
+            "wrong-snapshot-path",
+            "missing-helper",
+            "extra-helper",
+            "wrong-helper-hash",
+            "misplaced-field",
+            "extra-occurrence",
+            "duplicate-key",
+            "compact-json",
+            "parent-symlink",
+        ]
+        helpers = json.loads(original[f"{FOLLOWUP_ARCHIVE}/report.json"])["helper_sha256"]
+        cases += [f"snapshot-tampered:{helper}" for helper in helpers]
+        cases += [f"snapshot-symlink:{helper}" for helper in helpers]
+        for case in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                for name, raw in original.items():
+                    path = root / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(raw)
+                name = f"{FOLLOWUP_ARCHIVE}/observation.json"
+                path = root / name
+                record = json.loads(path.read_bytes())
+                provenance = record["provenance"]
+                if case == "report-tampered":
+                    with (root / FOLLOWUP_ARCHIVE / "report.json").open("ab") as stream:
+                        stream.write(b" ")
+                elif case in {"report-symlink", "parent-symlink"} or case.startswith("snapshot-symlink:"):
+                    target = (
+                        root / FOLLOWUP_ARCHIVE
+                        if case == "parent-symlink"
+                        else root
+                        / FOLLOWUP_ARCHIVE
+                        / ("report.json" if case == "report-symlink" else case.split(":", 1)[1] + ".txt")
+                    )
+                    alternate = root / "retained-copy"
+                    target.rename(alternate)
+                    target.symlink_to(alternate, target_is_directory=case == "parent-symlink")
+                elif case.startswith("snapshot-tampered:"):
+                    with (root / FOLLOWUP_ARCHIVE / (case.split(":", 1)[1] + ".txt")).open("ab") as stream:
+                        stream.write(b" ")
+                elif case in {"wrong-report-size", "bool-report-size"}:
+                    provenance["report_bytes"] = True if case == "bool-report-size" else 1
+                elif case == "wrong-report-name":
+                    provenance["report_file"] = "other.json"
+                elif case == "wrong-report-hash":
+                    provenance["report_sha256"] = hashlib.sha256(b"other").hexdigest()
+                elif case == "wrong-commit":
+                    provenance["helper_commit"] = hashlib.sha1(b"other").hexdigest()
+                elif case == "wrong-transcript-hash":
+                    provenance["terminal_transcript_sha256"] = hashlib.sha256(b"other transcript").hexdigest()
+                elif case == "wrong-transcript-size":
+                    provenance["terminal_transcript_bytes"] = 1
+                elif case == "wrong-snapshot-size":
+                    provenance["helper_snapshots"]["__init__.py"]["bytes"] = True
+                elif case == "wrong-snapshot-path":
+                    provenance["helper_snapshots"]["__init__.py"]["snapshot"] = "elsewhere.txt"
+                elif case == "missing-helper":
+                    del provenance["helper_snapshots"]["__init__.py"]
+                elif case == "extra-helper":
+                    provenance["helper_snapshots"]["extra.py"] = {}
+                elif case == "wrong-helper-hash":
+                    provenance["helper_snapshots"]["__init__.py"]["sha256"] = hashlib.sha256(
+                        b"other"
+                    ).hexdigest()
+                elif case == "misplaced-field":
+                    record["report_sha256"] = provenance.pop("report_sha256")
+                elif case == "extra-occurrence":
+                    record["unrelated"] = provenance["report_sha256"]
+                text = json.dumps(record, indent=None if case == "compact-json" else 2) + "\n"
+                if case == "duplicate-key":
+                    text = text.replace('  "version": 1,', '  "version": 0,\n  "version": 1,', 1)
+                path.write_text(text)
+                entry = (
+                    candidates(text)[0] if case != "compact-json" else candidates(original[name].decode())[0]
+                )
+                self.assertFalse(verified_followup_archive_finding(name, entry, root))
+
+    def test_admission_archive_checksums_bind_exact_artifacts_fields_and_lines(self):
+        repository = Path(__file__).resolve().parents[1]
+        files = [
+            f"{ADMISSION_ARCHIVE}/{leaf}"
+            for leaf in (
+                "report.json",
+                "observation.json",
+                "derivation.json",
+                "pace_admission.py.txt",
+                "pace_admission_validation.py.txt",
+                "pace_preflight.py.txt",
+            )
+        ] + ["scripts/slurm/pace_admission.py", "scripts/slurm/pace_admission_validation.py"]
+        original = {name: (repository / name).read_bytes() for name in files}
+
+        def finding(text: str, key: str) -> dict[str, Any]:
+            line, value = next(
+                (index, json.loads("{" + content.strip().rstrip(",") + "}")[key])
+                for index, content in enumerate(text.splitlines(), 1)
+                if re.fullmatch(rf'\s*"{key}": "[0-9a-f]+",?', content)
+            )
+            return {
+                "type": "Hex High Entropy String",
+                "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+                "line_number": line,
+            }
+
+        cases = (
+            "report",
+            "observation",
+            "derivation",
+            "wrong-path",
+            "wrong-detector",
+            "wrong-fingerprint",
+            "wrong-line",
+            "bool-line",
+            "tampered-report",
+            "tampered-snapshot",
+            "snapshot-symlink",
+            "tampered-parser",
+            "tampered-validator",
+            "arbitrary-parser-path",
+            "wrong-value",
+            "wrong-commit",
+            "misplaced-field",
+            "extra-occurrence",
+            "duplicate-key",
+            "compact-json",
+        )
+        for case in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                for relative, raw in original.items():
+                    path = root / relative
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(raw)
+                leaf = "report.json" if case == "report" else "observation.json"
+                if case in {"derivation", "tampered-parser", "tampered-validator", "arbitrary-parser-path"}:
+                    leaf = "derivation.json"
+                name = f"{ADMISSION_ARCHIVE}/{leaf}"
+                path = root / name
+                record = json.loads(path.read_bytes())
+                key = (
+                    "payload_sha256"
+                    if leaf == "report.json"
+                    else "sha256"
+                    if leaf == "derivation.json"
+                    else "report_sha256"
+                )
+                if case == "tampered-report":
+                    with (root / ADMISSION_ARCHIVE / "report.json").open("ab") as stream:
+                        stream.write(b" ")
+                elif case == "tampered-snapshot":
+                    with (root / ADMISSION_ARCHIVE / "pace_admission.py.txt").open("ab") as stream:
+                        stream.write(b"changed")
+                elif case == "snapshot-symlink":
+                    snapshot = root / ADMISSION_ARCHIVE / "pace_admission.py.txt"
+                    copy = root / "copy.txt"
+                    copy.write_bytes(snapshot.read_bytes())
+                    snapshot.unlink()
+                    snapshot.symlink_to(copy)
+                elif case in {"tampered-parser", "tampered-validator"}:
+                    source = (
+                        "pace_admission.py" if case == "tampered-parser" else "pace_admission_validation.py"
+                    )
+                    with (root / "scripts/slurm" / source).open("ab") as stream:
+                        stream.write(b"changed")
+                elif case == "arbitrary-parser-path":
+                    record["parser"]["path"] = "scripts/slurm/elsewhere.py"
+                elif case == "wrong-value":
+                    record["provenance"]["report_sha256"] = hashlib.sha256(b"unverified bytes").hexdigest()
+                elif case == "wrong-commit":
+                    key = "helper_commit"
+                    record["provenance"][key] = hashlib.sha1(b"unreviewed revision").hexdigest()
+                elif case == "misplaced-field":
+                    record["report_sha256"] = record["provenance"].pop("report_sha256")
+                elif case == "extra-occurrence":
+                    record["unrelated"] = record["provenance"]["report_sha256"]
+                text = json.dumps(record, indent=None if case == "compact-json" else 2) + "\n"
+                if case == "duplicate-key":
+                    text = text.replace('  "version": 1,', '  "version": 0,\n  "version": 1,', 1)
+                if case != "compact-json":
+                    entry = finding(text, key)
+                else:
+                    entry = finding(original[name].decode(), key)
+                path.write_text(text)
+                if case == "wrong-path":
+                    name = name.replace("2026-11-08-admission-report", "unreviewed-admission-report")
+                elif case == "wrong-detector":
+                    entry["type"] = "Other Secret Type"
+                elif case == "wrong-fingerprint":
+                    entry["hashed_secret"] = hashlib.sha1(b"unknown candidate").hexdigest()
+                elif case == "wrong-line":
+                    entry["line_number"] += 1
+                elif case == "bool-line":
+                    entry["line_number"] = True
+                accepted = case in {"report", "observation", "derivation"}
+                self.assertEqual(verified_admission_archive_finding(name, entry, root), accepted)
+                if accepted:
+                    for index, line in enumerate(text.splitlines(), 1):
+                        match = re.fullmatch(
+                            r'\s*"(?:[a-z_]*sha256|helper_commit)": "([0-9a-f]{40}|[0-9a-f]{64})",?', line
+                        )
+                        if match:
+                            candidate = {
+                                "type": "Hex High Entropy String",
+                                "hashed_secret": hashlib.sha1(match[1].encode()).hexdigest(),
+                                "line_number": index,
+                            }
+                            self.assertTrue(
+                                verified_admission_archive_finding(name, candidate, root), (case, index)
+                            )
+                if case == "observation":
+                    (root / "records/source-hashes.json").write_text("{}")
+                    (root / "config").mkdir()
+                    (root / "config/models.json").write_text('{"approved_models": {}}')
+                    with (
+                        patch("scripts.quality.ROOT", root),
+                        patch("scripts.quality.quality_paths", return_value=[name]),
+                        patch("scripts.quality.run"),
+                        patch(
+                            "scripts.quality.subprocess.check_output",
+                            return_value=json.dumps({"results": {name: [entry]}}).encode(),
+                        ),
+                        patch("sys.argv", ["quality.py", "check"]),
+                    ):
+                        quality_main()
+
     def test_curation_output_checksums_require_exact_receipt_field_and_recomputed_bytes(self):
         output = "inert output with Latin-1 bytes: \u00e9\u00ff\n"
         digest = hashlib.sha256(output.encode("latin-1")).hexdigest()

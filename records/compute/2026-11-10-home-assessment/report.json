@@ -1,0 +1,316 @@
+{
+  "owner": "Florin lead / T030",
+  "purpose": "Read-only home-assessment-v1 evidence; no provisioning",
+  "review_by": "2026-11-19",
+  "retention": "Integrate validated metadata and hashes in T030; remove this local report after exact-byte archival is verified",
+  "payload_sha256": "b9d3ae815f24b7fc7d0b8f8909011dfcdb588357d6406c40e11c78a89609faa0",
+  "transport_sha256": "03a0fa1858e969d578759311150179743ec73177b4cf8be8cd9d52c0c639034c",
+  "metadata": {
+    "schema_version": 1,
+    "mode": "home-assessment-v1",
+    "observed_utc": "2026-11-10T03:55:42.471463+00:00",
+    "identity": {
+      "hostname": "login-ice-gnr-1.pace.gatech.edu",
+      "uid": 3030262,
+      "principal": "fbrunner3"
+    },
+    "limits": {
+      "hard_seconds": 155,
+      "report_bytes": 131072,
+      "native_quota_seconds": 15,
+      "version_seconds": 5,
+      "mount_bytes": 1048576,
+      "mount_lines": 8192,
+      "mount_line_bytes": 16384,
+      "fdinfo_bytes": 4096,
+      "command_output_bytes": 4096
+    },
+    "home": {
+      "parent_path": "/home/hice1/fbrunner3",
+      "candidate_path": "/home/hice1/fbrunner3/python-test-anchoring",
+      "status": "ok",
+      "started_utc": "2026-11-10T03:55:40.406711+00:00",
+      "finished_utc": "2026-11-10T03:55:42.471445+00:00",
+      "failure": null,
+      "parent_before": {
+        "device": 48,
+        "inode": 7694053,
+        "uid": 3030262,
+        "gid": 2626,
+        "mode": 16832,
+        "nlink": 16,
+        "size": 4096,
+        "blocks": 8,
+        "mtime_ns": 1793999311852421715,
+        "ctime_ns": 1793999311852421715
+      },
+      "parent_after": {
+        "device": 48,
+        "inode": 7694053,
+        "uid": 3030262,
+        "gid": 2626,
+        "mode": 16832,
+        "nlink": 16,
+        "size": 4096,
+        "blocks": 8,
+        "mtime_ns": 1793999311852421715,
+        "ctime_ns": 1793999311852421715
+      },
+      "parent_path_after": {
+        "device": 48,
+        "inode": 7694053,
+        "uid": 3030262,
+        "gid": 2626,
+        "mode": 16832,
+        "nlink": 16,
+        "size": 4096,
+        "blocks": 8,
+        "mtime_ns": 1793999311852421715,
+        "ctime_ns": 1793999311852421715
+      },
+      "parent_path_fdinfo_after": {
+        "text": "pos:\t0\nflags:\t02700000\nmnt_id:\t10178\nino:\t7694053\n",
+        "bytes": 50,
+        "sha256": "e838f05c58b2b91c6078c3b1ae070ad42616a4e7c3700a60fbbeae6bae147c0d",
+        "mount_id": "10178"
+      },
+      "candidate_path_after": null,
+      "candidate_path_mount_after": null,
+      "snapshot_atomic": false,
+      "candidate_exists": false,
+      "candidate_before": null,
+      "candidate_after": null,
+      "candidate_mount_before": null,
+      "candidate_mount_after": null,
+      "chain_unchanged": true,
+      "statvfs": {
+        "f_bsize": 32768,
+        "f_frsize": 32768,
+        "f_blocks": 2768240640,
+        "f_bfree": 1487411133,
+        "f_bavail": 1487411133,
+        "f_files": 2040109451,
+        "f_ffree": 1469290211,
+        "f_favail": 1469290211,
+        "f_flag": 1026,
+        "f_namemax": 255,
+        "available_bytes": 48739488006144,
+        "available_inodes": 1469290211
+      },
+      "mount_before": {
+        "status": "ok",
+        "fdinfo_before": {
+          "text": "pos:\t0\nflags:\t02700000\nmnt_id:\t10178\nino:\t7694053\n",
+          "bytes": 50,
+          "sha256": "e838f05c58b2b91c6078c3b1ae070ad42616a4e7c3700a60fbbeae6bae147c0d",
+          "mount_id": "10178"
+        },
+        "fdinfo_after": {
+          "text": "pos:\t0\nflags:\t02700000\nmnt_id:\t10178\nino:\t7694053\n",
+          "bytes": 50,
+          "sha256": "e838f05c58b2b91c6078c3b1ae070ad42616a4e7c3700a60fbbeae6bae147c0d",
+          "mount_id": "10178"
+        },
+        "observed_bytes": 146929,
+        "observed_lines": 626,
+        "observed_sha256": "9504e0efcf17c22a182a6bd4f1695f53ded39ee5f85d58351c19f785b8ea63bd",
+        "selected_line": "10178 1005 0:48 / /home/hice1/fbrunner3 rw,nosuid,noatime shared:3896 - nfs4 172.27.5.33:/ice/ice_home/6/2/fbrunner3 rw,vers=4.1,rsize=32768,wsize=32768,namlen=255,soft,rdirplus=force,forcerdirplus,proto=tcp,timeo=600,retrans=5,sec=sys,clientaddr=128.61.254.151,local_lock=none,addr=172.27.5.33\n",
+        "record": {
+          "mount_id": "10178",
+          "parent_id": "1005",
+          "major_minor": "0:48",
+          "root": "/",
+          "mountpoint": "/home/hice1/fbrunner3",
+          "filesystem_type": "nfs4",
+          "source": "172.27.5.33:/ice/ice_home/6/2/fbrunner3"
+        },
+        "mount_options": "rw,nosuid,noatime",
+        "super_options": "rw,vers=4.1,rsize=32768,wsize=32768,namlen=255,soft,rdirplus=force,forcerdirplus,proto=tcp,timeo=600,retrans=5,sec=sys,clientaddr=128.61.254.151,local_lock=none,addr=172.27.5.33",
+        "failure": null
+      },
+      "mount_after": {
+        "status": "ok",
+        "fdinfo_before": {
+          "text": "pos:\t0\nflags:\t02700000\nmnt_id:\t10178\nino:\t7694053\n",
+          "bytes": 50,
+          "sha256": "e838f05c58b2b91c6078c3b1ae070ad42616a4e7c3700a60fbbeae6bae147c0d",
+          "mount_id": "10178"
+        },
+        "fdinfo_after": {
+          "text": "pos:\t0\nflags:\t02700000\nmnt_id:\t10178\nino:\t7694053\n",
+          "bytes": 50,
+          "sha256": "e838f05c58b2b91c6078c3b1ae070ad42616a4e7c3700a60fbbeae6bae147c0d",
+          "mount_id": "10178"
+        },
+        "observed_bytes": 147098,
+        "observed_lines": 627,
+        "observed_sha256": "df3a041c1572e12102659a28ec8bd6d0a4fce9c5b6e87f8e1633b246999fc174",
+        "selected_line": "10178 1005 0:48 / /home/hice1/fbrunner3 rw,nosuid,noatime shared:3896 - nfs4 172.27.5.33:/ice/ice_home/6/2/fbrunner3 rw,vers=4.1,rsize=32768,wsize=32768,namlen=255,soft,rdirplus=force,forcerdirplus,proto=tcp,timeo=600,retrans=5,sec=sys,clientaddr=128.61.254.151,local_lock=none,addr=172.27.5.33\n",
+        "record": {
+          "mount_id": "10178",
+          "parent_id": "1005",
+          "major_minor": "0:48",
+          "root": "/",
+          "mountpoint": "/home/hice1/fbrunner3",
+          "filesystem_type": "nfs4",
+          "source": "172.27.5.33:/ice/ice_home/6/2/fbrunner3"
+        },
+        "mount_options": "rw,nosuid,noatime",
+        "super_options": "rw,vers=4.1,rsize=32768,wsize=32768,namlen=255,soft,rdirplus=force,forcerdirplus,proto=tcp,timeo=600,retrans=5,sec=sys,clientaddr=128.61.254.151,local_lock=none,addr=172.27.5.33",
+        "failure": null
+      }
+    },
+    "quota": {
+      "tools_before": [
+        {
+          "path": "/usr/bin/quota",
+          "resolved": "/usr/bin/quota",
+          "identity": {
+            "device": 64768,
+            "inode": 33743299,
+            "uid": 0,
+            "gid": 0,
+            "mode": 33261,
+            "nlink": 1,
+            "size": 83632,
+            "blocks": 168,
+            "mtime_ns": 1726146646000000000,
+            "ctime_ns": 1793649520860487445
+          },
+          "trusted": true
+        },
+        {
+          "path": "/bin/quota",
+          "resolved": "/usr/bin/quota",
+          "identity": {
+            "device": 64768,
+            "inode": 33743299,
+            "uid": 0,
+            "gid": 0,
+            "mode": 33261,
+            "nlink": 1,
+            "size": 83632,
+            "blocks": 168,
+            "mtime_ns": 1726146646000000000,
+            "ctime_ns": 1793649520860487445
+          },
+          "trusted": true
+        }
+      ],
+      "tools_after": [
+        {
+          "path": "/usr/bin/quota",
+          "resolved": "/usr/bin/quota",
+          "identity": {
+            "device": 64768,
+            "inode": 33743299,
+            "uid": 0,
+            "gid": 0,
+            "mode": 33261,
+            "nlink": 1,
+            "size": 83632,
+            "blocks": 168,
+            "mtime_ns": 1726146646000000000,
+            "ctime_ns": 1793649520860487445
+          },
+          "trusted": true
+        },
+        {
+          "path": "/bin/quota",
+          "resolved": "/usr/bin/quota",
+          "identity": {
+            "device": 64768,
+            "inode": 33743299,
+            "uid": 0,
+            "gid": 0,
+            "mode": 33261,
+            "nlink": 1,
+            "size": 83632,
+            "blocks": 168,
+            "mtime_ns": 1726146646000000000,
+            "ctime_ns": 1793649520860487445
+          },
+          "trusted": true
+        }
+      ],
+      "selected": "/usr/bin/quota",
+      "tool_identity_stable": true,
+      "filesystem": "/home/hice1/fbrunner3",
+      "version": {
+        "argv": [
+          "/usr/bin/quota",
+          "--version"
+        ],
+        "timeout_seconds": 5,
+        "status": "ok",
+        "exit": 0,
+        "stdout": "Quota utilities version 4.09.\nCompiled with: USE_LDAP_MAIL_LOOKUP EXT2_DIRECT RPC RPC_SETQUOTA BSD_BEHAVIOUR\nBugs to jack@suse.cz\n",
+        "stdout_sha256": "def4d40846367e1658c99dcb9bb67fb398686439665c136a7b049ed34b5f7b56",
+        "retained_bytes": 130,
+        "started_utc": "2026-11-10T03:55:40.413589+00:00",
+        "finished_utc": "2026-11-10T03:55:40.418076+00:00"
+      },
+      "native_user": {
+        "argv": [
+          "/usr/bin/quota",
+          "-u",
+          "-v",
+          "-w",
+          "-f",
+          "--",
+          "/home/hice1/fbrunner3"
+        ],
+        "timeout_seconds": 15,
+        "status": "ok",
+        "exit": 0,
+        "stdout": "Disk quotas for user fbrunner3 (uid 3030262): \n     Filesystem  blocks   quota   limit   grace   files   quota   limit   grace\n172.27.5.33:/ice/ice_home/6/2/fbrunner3 7479056  31457280 31457280           37907  4294967295 4294967295        \n",
+        "stdout_sha256": "ee466522ea609071587d3bca7557bf94d44a7d5f54b1787b08512c3b9b4ba753",
+        "retained_bytes": 241,
+        "started_utc": "2026-11-10T03:55:40.418111+00:00",
+        "finished_utc": "2026-11-10T03:55:42.465202+00:00"
+      },
+      "units": "unknown",
+      "user_limits": "unknown",
+      "group_limits": "unknown",
+      "project_limits": "unknown",
+      "pool_limits": "unknown",
+      "all_applicable_limits_known": false,
+      "stderr_capture": "discarded",
+      "network_behavior": "native quota may issue read-only RPC"
+    },
+    "access_acl": "unknown",
+    "default_acl": "unknown",
+    "permission_suitability": "unknown",
+    "allocation_charging": "unknown",
+    "installed_peak": "unknown",
+    "verified_user_headroom_bytes": null,
+    "statvfs_is_user_quota": false,
+    "launch_authorized": false,
+    "provisioning_authorized": false,
+    "runtime_verified": false,
+    "allocation_bound_verified": false,
+    "containment_verified": false,
+    "home_root_approved": false,
+    "capacity_verified": false
+  },
+  "payload_components_sha256": {
+    "pace_storage.py": "fd41933292a4fd37dd4818691977ae24dac052deed7e09eb8d14f692cab2d811",
+    "pace_followup.py": "e3a7bebbbfae5da7816ed3bb0a4b45445cf4b21edaf97a690adbb774b05de02e",
+    "pace_home.py": "f7d498e5e7e5b0c222aa1408059bff808b1e1f1604967145cbd24578ea50cd91"
+  },
+  "metadata_sha256": "a078bb617f9a57059350450c1a25eacc17ce799a847eeacb6f58b799d1d35cf8",
+  "validator_sha256": "4cd1ad0938e9a140f16036dc8fef9d62c35d9705fdfefaa0f5b11e14d3eb61e3",
+  "helper_sha256": {
+    "pace_preflight.py": "03a0fa1858e969d578759311150179743ec73177b4cf8be8cd9d52c0c639034c",
+    "__init__.py": "6a7ca03136846c29b51dd1c7edb78a969ec787aba150725005b7b5b5135d007f",
+    "pace_metadata.py": "1bd86c2ada1d316fc48a30534c3c55bad5c3b6e71554ef03786cd1e51ab48f88",
+    "pace_admission.py": "49350dc64becb099c8ca61d96b1c302266961befcbf6c9910718b4bb305bdb17",
+    "pace_admission_validation.py": "b9687cc060600535e95c1a25bb9ea3d714432d9daa55bd9332aabf593320c408",
+    "pace_followup.py": "e3a7bebbbfae5da7816ed3bb0a4b45445cf4b21edaf97a690adbb774b05de02e",
+    "pace_followup_validation.py": "2cdaa3ba85b680bbc2a4a101103eb4eeb3bf381d98690389bc88b6fa0dcd9891",
+    "pace_storage.py": "fd41933292a4fd37dd4818691977ae24dac052deed7e09eb8d14f692cab2d811",
+    "pace_storage_validation.py": "299a8976cdd24dd40bceb360658f19c10db3e4259198f5e6e7aa7684df5cdf71",
+    "pace_home.py": "f7d498e5e7e5b0c222aa1408059bff808b1e1f1604967145cbd24578ea50cd91",
+    "pace_home_validation.py": "4cd1ad0938e9a140f16036dc8fef9d62c35d9705fdfefaa0f5b11e14d3eb61e3"
+  }
+}

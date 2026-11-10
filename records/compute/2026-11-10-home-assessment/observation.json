@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "task": "T030",
+  "recorded_date": "2026-11-10",
+  "observed_utc": "2026-11-10T03:55:42.471463+00:00",
+  "observed_local": "2026-11-09T22:55:42.471463-05:00",
+  "owner": "Florin lead; Christopher accountable for inference",
+  "evidence_type": "Actual read-only home-assessment-v1 metadata in the exact saved report; eleven reviewed helper snapshots",
+  "provenance": {
+    "source_report": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/pace-home-assessment-T030-e6.json",
+    "source_mode": "0600",
+    "report_file": "report.json",
+    "report_bytes": 12163,
+    "report_sha256": "0393ff00f162c156ab225ccc80fccfffc92a0d0bd54605b0068619f85d29c083",
+    "helper_commit": "33aae170771a18d79a648eeb94855b5d8364c55c",
+    "helper_digest_sha256": "a68d1fa9786df91ce8c2fba13abee4abf555e9100f77cc2a22ff2271aa767328",
+    "helper_digest_encoding": "SHA256 of helper_sha256 serialized as UTF-8 JSON with sorted keys and comma/colon separators, without a trailing newline",
+    "helper_snapshots": {
+      "pace_preflight.py": {
+        "git_path": "scripts/slurm/pace_preflight.py",
+        "snapshot": "pace_preflight.py.txt",
+        "bytes": 25026,
+        "sha256": "03a0fa1858e969d578759311150179743ec73177b4cf8be8cd9d52c0c639034c"
+      },
+      "__init__.py": {
+        "git_path": "scripts/slurm/__init__.py",
+        "snapshot": "__init__.py.txt",
+        "bytes": 74,
+        "sha256": "6a7ca03136846c29b51dd1c7edb78a969ec787aba150725005b7b5b5135d007f"
+      },
+      "pace_metadata.py": {
+        "git_path": "scripts/slurm/pace_metadata.py",
+        "snapshot": "pace_metadata.py.txt",
+        "bytes": 9675,
+        "sha256": "1bd86c2ada1d316fc48a30534c3c55bad5c3b6e71554ef03786cd1e51ab48f88"
+      },
+      "pace_admission.py": {
+        "git_path": "scripts/slurm/pace_admission.py",
+        "snapshot": "pace_admission.py.txt",
+        "bytes": 21359,
+        "sha256": "49350dc64becb099c8ca61d96b1c302266961befcbf6c9910718b4bb305bdb17"
+      },
+      "pace_admission_validation.py": {
+        "git_path": "scripts/slurm/pace_admission_validation.py",
+        "snapshot": "pace_admission_validation.py.txt",
+        "bytes": 14723,
+        "sha256": "b9687cc060600535e95c1a25bb9ea3d714432d9daa55bd9332aabf593320c408"
+      },
+      "pace_followup.py": {
+        "git_path": "scripts/slurm/pace_followup.py",
+        "snapshot": "pace_followup.py.txt",
+        "bytes": 19478,
+        "sha256": "e3a7bebbbfae5da7816ed3bb0a4b45445cf4b21edaf97a690adbb774b05de02e"
+      },
+      "pace_followup_validation.py": {
+        "git_path": "scripts/slurm/pace_followup_validation.py",
+        "snapshot": "pace_followup_validation.py.txt",
+        "bytes": 12740,
+        "sha256": "2cdaa3ba85b680bbc2a4a101103eb4eeb3bf381d98690389bc88b6fa0dcd9891"
+      },
+      "pace_storage.py": {
+        "git_path": "scripts/slurm/pace_storage.py",
+        "snapshot": "pace_storage.py.txt",
+        "bytes": 24207,
+        "sha256": "fd41933292a4fd37dd4818691977ae24dac052deed7e09eb8d14f692cab2d811"
+      },
+      "pace_storage_validation.py": {
+        "git_path": "scripts/slurm/pace_storage_validation.py",
+        "snapshot": "pace_storage_validation.py.txt",
+        "bytes": 17841,
+        "sha256": "299a8976cdd24dd40bceb360658f19c10db3e4259198f5e6e7aa7684df5cdf71"
+      },
+      "pace_home.py": {
+        "git_path": "scripts/slurm/pace_home.py",
+        "snapshot": "pace_home.py.txt",
+        "bytes": 14686,
+        "sha256": "f7d498e5e7e5b0c222aa1408059bff808b1e1f1604967145cbd24578ea50cd91"
+      },
+      "pace_home_validation.py": {
+        "git_path": "scripts/slurm/pace_home_validation.py",
+        "snapshot": "pace_home_validation.py.txt",
+        "bytes": 18535,
+        "sha256": "4cd1ad0938e9a140f16036dc8fef9d62c35d9705fdfefaa0f5b11e14d3eb61e3"
+      }
+    },
+    "archival_coordination": "https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6758637803",
+    "archival_session": "d1e8199a-4270-4ac9-abd9-f58da1c07b95",
+    "source_scope": "The lead supplied the named saved report and collection timestamp. No local collection runner or terminal transcript was available to this archival session; neither is reconstructed.",
+    "archival_verification": "The report is copied byte for byte without JSON reserialization. Strict duplicate-key and non-finite JSON checks, reviewed home metadata/report validation, exact Git-blob helper checks, composed payload reproduction and canonical metadata hashing pass. Every helper hash matches the supplied report. Archived helpers and collected content are treated as data; no payload or collection is run.",
+    "payload_reproduction": "The archived pace_preflight.py.txt home_payload_source wrapper composes pace_storage.py.txt, pace_followup.py.txt and pace_home.py.txt in that order. Reconstructing this fixed wrapper as data reproduces payload_sha256.",
+    "outer_transport": "Successful report creation is consistent with the reviewed transport control flow after a complete validated frame and SSH exit 0. The report does not contain a serialized outer SSH receipt or retained terminal transcript.",
+    "time_basis": "Collection finished on November 10 at 03:55:42 UTC, November 9 at 22:55:42 EST. Archival is not a fresh remote observation.",
+    "retention": "Retain this archive through submission and grading. Preserve the original local report until the lead verifies remote exact-byte archival and reconciles retention."
+  },
+  "observations": {
+    "home_parent": "/home/hice1/fbrunner3",
+    "course_candidate": "/home/hice1/fbrunner3/python-test-anchoring",
+    "home_status": "ok",
+    "parent_owner_uid": 3030262,
+    "parent_mode": "0700",
+    "parent_identity_stable": true,
+    "candidate_exists": false,
+    "snapshot_atomic": false,
+    "filesystem_type": "nfs4",
+    "mount_options": "rw,nosuid,noatime",
+    "noexec_observed": false,
+    "statvfs_available_bytes": 48739488006144,
+    "statvfs_available_inodes": 1469290211,
+    "statvfs_frsize_bytes": 32768,
+    "statvfs_is_user_quota": false,
+    "quota_tool": "/usr/bin/quota",
+    "quota_tool_identity_stable": true,
+    "quota_version": "4.09",
+    "quota_command_status": "ok",
+    "quota_command_exit": 0,
+    "native_user_blocks_used": 7479056,
+    "native_user_blocks_soft_limit": 31457280,
+    "native_user_blocks_hard_limit": 31457280,
+    "native_user_files_used": 37907,
+    "native_user_files_soft_limit": 4294967295,
+    "native_user_files_hard_limit": 4294967295,
+    "raw_quota_units": "unknown",
+    "raw_user_limits": "unknown",
+    "raw_group_limits": "unknown",
+    "raw_project_limits": "unknown",
+    "raw_pool_limits": "unknown",
+    "raw_all_applicable_limits_known": false,
+    "raw_verified_user_headroom_bytes": null,
+    "quota_stderr_capture": "discarded"
+  },
+  "interpretation": {
+    "status": "Home is a plausible capacity route for further review; it is not approved, provisioned or runtime verified.",
+    "quota_units_basis": "The retained command omits the human-readable option. Quota 4.09 documents default space values as kbytes under the historical blocks heading; quota.h defines QUOTABLOCK_BITS as 10 and QUOTABLOCK_SIZE as 1 shifted by 10. Applying that documented convention gives 1,024 bytes per displayed block. This is a cited interpretation, not a change to raw unknown units or verification flags.",
+    "quota_sources": [
+      {
+        "url": "https://sources.debian.org/src/quota/4.09-1/quota.1/",
+        "locator": "DESCRIPTION, source lines 68-78",
+        "supports": "Default displayed space units and NFS quota RPC behavior"
+      },
+      {
+        "url": "https://sources.debian.org/src/quota/4.09-1/quota.h/",
+        "locator": "Source lines 36-43",
+        "supports": "1,024-byte quota blocks and quota-block/kbyte conversions"
+      }
+    ],
+    "derived_quota_block_bytes": 1024,
+    "nominal_user_headroom_formula": "(31457280 - 7479056) * 1024",
+    "nominal_user_headroom_bytes": 24553701376,
+    "course_ceiling_bytes": 20000000000,
+    "nominal_margin_above_course_ceiling_bytes": 4553701376,
+    "capacity_limit": "This nominal point-in-time user headroom is not reserved course capacity. Group, project and pool limits remain unknown, and other home consumers can change usage.",
+    "inode_limit": "The displayed 4,294,967,295 inode limits may be an RPC maximum or representation ceiling. They do not certify billions of reserved files or independently verified inode headroom.",
+    "permission_limit": "The observed parent is owned by the intended UID with mode 0700 and an unchanged identity. The course child is absent. Access/default ACLs and permission suitability remain unknown.",
+    "mount_limit": "The selected nfs4 mount is rw,nosuid,noatime with no observed noexec token. This is mount metadata, not a successful runtime or sandbox execution check.",
+    "allocation_limit": "Shared statvfs free space is not the user quota. Its 32,768-byte fragment size is not an independently supported bound on filesystem allocation charging; allocation charging and installed peak remain unknown.",
+    "next_gate": "The lead prepares a concrete home-root/provisioning proposal for owner decision, explicitly distinguishing empirical allocation assumptions from guaranteed bounds; exact adapter/transport review precedes a command, and fresh path/quota and actual CPU-job membership/resource checks precede installation. No root or run authority follows from this archive."
+  },
+  "gates": {
+    "launch_authorized": false,
+    "provisioning_authorized": false,
+    "runtime_verified": false,
+    "allocation_bound_verified": false,
+    "containment_verified": false,
+    "home_root_approved": false,
+    "capacity_verified": false
+  },
+  "scope": "Local archival, offline validation and public source citation review only. No remote collection, PACE write, cleanup, installation, job launch, model operation or scientific execution occurred during archival.",
+  "targets": "November 19 readiness; November 26 recovery. T030 remains incomplete."
+}
