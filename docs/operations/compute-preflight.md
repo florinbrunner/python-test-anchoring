@@ -1,15 +1,26 @@
 # Course compute preflight
 
-## Current decision — November 10, 2026, home proposal simplified
+## Current decision — November 10, 2026, home setup approved
 
-**Provisioning remains pending a concrete reviewed home command and owner scope
-decision.** The completed home assessment supports 24.55 GB nominal user-quota
-headroom. Florin questioned the accumulated self-imposed bounds; the revised
+**Florin approved the reviewed home setup; provisioning has not run.** His direct
+lead-chat answer authorizes creation of the private course directory, the existing
+199 pinned wheels (about 4.27 GB) and one CPU installation attempt with 2 CPUs,
+8 GiB RAM and a 30-minute limit within the 20 GB total course budget. The exact
+question, answer and original message identifiers are recorded in
+`home_adoption_proposal.owner_decision_provenance` in the
+[provisioning plan](../../records/compute/pace-provisioning-plan.json).
+Independent review and technical CI of the newly bound command package precede
+the owner-manual authentication handoff. No additional scope approval is needed.
+
+The completed home assessment supports 24.55 GB nominal user-quota headroom.
+Florin questioned the accumulated self-imposed bounds; the revised
 [home proposal](#revised-home-provisioning-scope) removes the unnecessary requirement
 to retain another 20 GB free after staging. It compares the additional peak of the
 remaining phases, plus unconsumed reserve, with fresh headroom. The current task's
-20 GB total course ceiling remains in place. The former approve-one-attempt versus
-hard-guarantee question is superseded; the owner question grants no write authority.
+20 GB total course ceiling remains in place. The approved scope explicitly treats
+space estimates and usage checks as engineering estimates, not a hard filesystem
+guarantee. GPU work, model downloads, new licenses and other-project changes are
+excluded. The former approve-one-attempt versus hard-guarantee question is superseded.
 
 The controller now checks the remaining installation growth before pip, using the
 verified layout receipt and fresh course/reserve measurements. The provisioning
@@ -18,10 +29,18 @@ scratch collectors remain unchanged. Local REVIEW source bindings, finite phase
 admission, prepared-root checks and retained authority at delayed job entry are
 implemented. The connected owner-manual runner prepares exact local command
 artifacts and connects authenticated upload, held submission and scheduler
-reconciliation. The checked-in proposal remains disabled. The lead owns exact
-prepared-command review and technical CI; the progress chat owns the subsequent
-owner scope decision and manual authentication handoff. No repeat home collection
-is needed. November 19 readiness and November 26 recovery remain the targets.
+reconciliation. The checked-in plan now binds the direct owner approval. The lead
+owns exact amended-package review and technical CI; the progress chat retains
+manual authentication and outcome handoff. The earlier disabled package remains
+historical and must not be used. No repeat home collection is needed. November 19
+readiness and November 26 recovery remain the targets.
+
+The plan's `provisioning_authorized` flag applies only to this approved CPU setup.
+Its top-level `launch_authorized: false` preserves the GPU/model/research gate;
+the single CPU installation is scoped separately in `home_adoption_proposal.cpu`.
+Historical collector, cleanup and home-assessment records keep their original
+flags and observations. Authorization does not establish installed compatibility,
+effective runtime isolation or scientific validation.
 
 ## Historical cleanup outcome — November 9, 2026
 
@@ -1101,9 +1120,10 @@ Shared filesystem free space is separate from the user's quota.
 The 32,768-byte statvfs fragment size is an observation, not an independently
 justified server charging bound. The provisional installation estimate remains
 provisional until complete staged-wheel layout, actual venv paths and course usage
-are admitted. Lead review of a concrete home adaptation is the next action;
-the existing installer and launcher still bind scratch and cannot be pointed at
-home by changing this document alone. The current task retains a 20 GB course
+are admitted. At the assessment stage, the installer and launcher still bound
+scratch. The home adaptation and connected runner described below are now
+implemented; the owner-approved amendment still needs exact package review.
+The current task retains a 20 GB course
 ceiling and exact wheel locks. Entry accounting and the CPU request remain bounded,
 with their particular values identified as engineering defaults below. The concrete
 adapter must state its estimates and failure behavior before execution.
@@ -1162,11 +1182,12 @@ accounting and verify current scheduler policy when preparing the command.
 The 6 GB runtime-cache allowance stays disabled; later runtime use needs its own
 reviewed phase budget and any verified staging disposal.
 
-The lead must finish independent review of the exact prepared command artifacts,
-meaningful checks, audit and technical CI before the progress chat presents the consequential
-home-root/write decision and manual handoff. The earlier binary question is no
-longer pending. Defaults do not each require another owner decision, and the
-question about bounds supplies no execution approval.
+Florin subsequently approved the exact home-root/write/download/CPU scope in the
+lead chat, as recorded in the plan's original-source provenance. The lead must
+finish independent review of the newly bound command artifacts, meaningful checks,
+audit and technical CI before the manual handoff. The earlier binary question and
+the home scope question are no longer pending. Defaults do not each require another
+owner decision; the approval covers only the stated single attempt and resources.
 
 The initial command has one recorded submission and no automatic retry or cleanup.
 Never repeat an ambiguous submission. Once a failed job is known stopped and its
@@ -1221,7 +1242,8 @@ The owner-manual runner below connects the prepared-root, upload and REVIEW
 adapters. Local source bindings and upload framing do not authenticate an owner
 decision or establish scheduler termination; those obligations remain explicit. Recheck fresh authority before each new effect.
 Historical lease expiry is not extended or reinterpreted, and a REVIEW reservation grants no home-write or job
-authority. Exact-command review and the owner scope decision remain necessary.
+authority. The original owner scope decision is now recorded; exact-command review
+of the resulting amended package remains necessary.
 
 ### REVIEW reservation and owner scope
 
@@ -1233,10 +1255,11 @@ time and attempt. The old implementation lease remains historical identity; its
 expired deadline is neither extended nor converted into a REVIEW deadline.
 
 New effects also require an explicitly authorized home proposal in the exact
-reviewed plan and its matching owner decision source. The current proposal is
-still unauthorized. Parsing a snapshot, a hash or a source URL cannot establish
-authenticity or human approval: the manual caller must obtain actual ledger
-status and verify the original owner decision. Inert fixtures supply no authority.
+reviewed plan and its matching owner decision source. The current plan records
+Florin's direct approval and exact message provenance. Parsing a snapshot, a hash
+or a source URL cannot establish authenticity or human approval: the manual caller
+must obtain actual ledger status and verify the original owner decision. Inert
+fixtures supply no authority.
 
 The receiver rechecks after validating the complete frame and immediately before
 root creation. First-attempt submission checks precede its first write and its
@@ -1254,8 +1277,8 @@ the durable intent, job, admission and release chain and refuses stale authority
 before provisioning. The manual caller obtains actual CLI status at the fixed
 post-authentication root, submission and release boundaries. Its scheduler adapter
 checks the exact owned job and preserves uncertain termination outcomes. No command
-is ready for owner execution until its prepared artifacts are reviewed and the
-owner approves the home-write/download/CPU scope; no such approval is inferred.
+is ready for owner execution until its newly bound prepared artifacts are reviewed;
+the home-write/download/CPU scope is approved by the recorded direct answer.
 
 ### Admission for each material phase
 
@@ -1322,9 +1345,10 @@ the approved source-bound plan and a separate engineering review of the exact
 prepared command set. The review record binds the manifest and source commit to
 a distinct reviewer session and an exact marker fetched from the existing PR110
 comment. It is an engineering review, not human approval or full T030 acceptance.
-The original human decision must first be verified through the progress chat and
-recorded in the reviewed plan amendment. The current false authorization refuses
-operational modes before GitHub review/status acquisition or SSH.
+The original human decision was verified in the lead chat and is recorded in this
+plan amendment. The previous disabled proposal still refuses operational modes
+before GitHub review/status acquisition or SSH; the new authorized package needs
+its own exact engineering review before the owner-manual handoff.
 
 The remote bootstrap verifies the bounded upload and every fixed module hash in
 memory before loading reviewed code. A trusted fixed Python 3.11 handoff precedes

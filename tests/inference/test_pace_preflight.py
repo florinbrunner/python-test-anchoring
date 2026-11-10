@@ -7945,7 +7945,10 @@ class ProvisionRunnerTests(unittest.TestCase):
         plan_path = self.source / "records/compute/pace-provisioning-plan.json"
         plan_path.parent.mkdir(parents=True, exist_ok=True)
         original = Path(__file__).resolve().parents[2] / "records/compute/pace-provisioning-plan.json"
-        plan_path.write_bytes(original.read_bytes())
+        fixture_plan = json.loads(original.read_bytes())
+        fixture_plan["home_adoption_proposal"].update(authorized=False, owner_decision="pending")
+        fixture_plan["provisioning_authorized"] = False
+        plan_path.write_bytes(runner.canonical(fixture_plan))
         self.assertFalse(json.loads(plan_path.read_bytes())["home_adoption_proposal"]["authorized"])
         for args in (
             ["add", "records/compute/pace-provisioning-plan.json"],
