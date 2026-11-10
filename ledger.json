@@ -57673,6 +57673,83 @@
         "op": "61652bf2-ae2d-4d8a-a839-cc5c3ad082d0",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794330915,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 27,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "e9e1ce23e8bbac25e108e59ad5f6685b0cb1b483a94481bfaeb541793368382c",
+              "id": "issue:27",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "a3e26ed4ec9ebcc88264cf19c0f21526430642ae5459ea833b00f4e75a6fe9b3",
+              "id": 6696948927,
+              "updated_at": "2026-11-06T22:00:46Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6696948927"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "b1cae0f1ccb5568e203275da9cab48bc879683e2f0ac8a851a1649036b26de11",
+              "id": 6774014962,
+              "updated_at": "2026-11-10T17:14:06Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6774014962"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27",
+          "version": "44c5a8163ac0634e054c35771a42434107623eca4dc33dd77fd239a1f7683529"
+        },
+        "issue": 27,
+        "op": "131b5bc0-5e42-4225-8798-605b83d2d997",
+        "session": "ee4d780f-5b6a-4c91-bfda-a5cd475a308a",
+        "task": "_intake",
+        "version": "44c5a8163ac0634e054c35771a42434107623eca4dc33dd77fd239a1f7683529"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794331815,
+            "session": "ee4d780f-5b6a-4c91-bfda-a5cd475a308a",
+            "version": "44c5a8163ac0634e054c35771a42434107623eca4dc33dd77fd239a1f7683529"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794005737,
+            "disposition": "waiting",
+            "issue": 27,
+            "note": "Florin selected Google Drive in the November 6 chat MCQ. Selection recorded in PR #44 and Issue #27; account/connection and teammate sharing identities remain with Florin. No folder or upload created.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "e9e1ce23e8bbac25e108e59ad5f6685b0cb1b483a94481bfaeb541793368382c",
+                "id": "issue:27",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "a3e26ed4ec9ebcc88264cf19c0f21526430642ae5459ea833b00f4e75a6fe9b3",
+                "id": 6696948927,
+                "updated_at": "2026-11-06T22:00:46Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6696948927"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27",
+            "version": "6411663443b4f19a0fd214c2aeb445e8fc2a05eda73925dc37c5940a289c1c50"
+          }
+        },
+        "op": "131b5bc0-5e42-4225-8798-605b83d2d997",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -58354,8 +58431,13 @@
       }
     },
     "27": {
-      "epoch": 3,
-      "lease": null,
+      "epoch": 4,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794331815,
+        "session": "ee4d780f-5b6a-4c91-bfda-a5cd475a308a",
+        "version": "44c5a8163ac0634e054c35771a42434107623eca4dc33dd77fd239a1f7683529"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794005737,
@@ -60446,6 +60528,47 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "131b5bc0-5e42-4225-8798-605b83d2d997": {
+      "fingerprint": "37632aeca80e9762ea49394c33dc50419ee9b52e2ccc81335da34a6ae94c2930",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794331815,
+            "session": "ee4d780f-5b6a-4c91-bfda-a5cd475a308a",
+            "version": "44c5a8163ac0634e054c35771a42434107623eca4dc33dd77fd239a1f7683529"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794005737,
+            "disposition": "waiting",
+            "issue": 27,
+            "note": "Florin selected Google Drive in the November 6 chat MCQ. Selection recorded in PR #44 and Issue #27; account/connection and teammate sharing identities remain with Florin. No folder or upload created.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "e9e1ce23e8bbac25e108e59ad5f6685b0cb1b483a94481bfaeb541793368382c",
+                "id": "issue:27",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "a3e26ed4ec9ebcc88264cf19c0f21526430642ae5459ea833b00f4e75a6fe9b3",
+                "id": 6696948927,
+                "updated_at": "2026-11-06T22:00:46Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27#issuecomment-6696948927"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/27",
+            "version": "6411663443b4f19a0fd214c2aeb445e8fc2a05eda73925dc37c5940a289c1c50"
+          }
+        },
+        "op": "131b5bc0-5e42-4225-8798-605b83d2d997",
+        "task": "_intake"
       }
     },
     "133d7507-11c4-4184-84ee-5ccfab581232": {
