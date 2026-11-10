@@ -650,6 +650,21 @@ def _check_cpu_log(state: Path, job_id: str) -> None:
     _read_private(state / f"cpu-{job_id}.log", provision.MAX_LOG_BYTES)
 
 
+def _journal_names(path: Path, allowed: set[str]) -> set[str]:
+    """Bound journal enumeration by the fixed namespace; never follow a link."""
+    fd = wheels._directory(path, private=True)
+    try:
+        names: set[str] = set()
+        with os.scandir(fd) as entries:
+            for entry in entries:
+                if entry.name not in allowed or entry.name in names:
+                    raise ValueError("Launch directory contains unexpected entries")
+                names.add(entry.name)
+        return names
+    finally:
+        os.close(fd)
+
+
 def validate_launch_journals(
     state: Path, intent: dict[str, Any], *, job_id: str | None = None, complete: bool = False
 ) -> dict[str, Any]:
@@ -662,7 +677,7 @@ def validate_launch_journals(
     allowed = {intent_name, attempt_name}
     if job_id is not None:
         allowed.add(f"cpu-{job_id}.log")
-    names = {path.name for path in state.iterdir()}
+    names = _journal_names(state, allowed)
     if not names <= allowed or (complete and names != allowed):
         raise ValueError("Course log directory contains unexpected entries")
     if job_id is not None and f"cpu-{job_id}.log" in names:
@@ -687,7 +702,7 @@ def validate_launch_journals(
         "release-authority.json",
         "release-started.json",
     }
-    found = {path.name for path in attempt.iterdir()}
+    found = _journal_names(attempt, records | sources | {"launcher.lock"})
     if not found <= records | sources | {"launcher.lock"} or (
         complete and not ((records - {"sbatch-response.json"}) | sources | {"launcher.lock"}) <= found
     ):

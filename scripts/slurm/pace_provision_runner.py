@@ -456,7 +456,17 @@ class AuthorityReplies:
                 if result["status"] == "released" and self.phase != len(PHASES):
                     raise ValueError("Release result preceded launch authority phases")
                 self.result = result
-            elif line == b"Connection to factcheck-hetzner closed." and self.result is not None:
+            elif (
+                line
+                in (
+                    b"Connection to factcheck-hetzner closed.",
+                    b"Connection to factcheck-hetzner closed.\r",
+                )
+                and self.result is not None
+            ):
+                # An SSH CRLF traversing OPOST/ONLCR becomes CRCRLF. The
+                # ordinary CR above removes only one; accept the extra CR
+                # exclusively on this fixed diagnostic, never arbitrary output.
                 if self.diagnostics:
                     raise ValueError("Duplicate SSH close diagnostic")
                 self.diagnostics.append("ssh_connection_closed")

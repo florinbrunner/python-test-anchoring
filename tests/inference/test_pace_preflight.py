@@ -7799,6 +7799,36 @@ class ProvisionRunnerTests(unittest.TestCase):
         spec = transport.TransferSpec(request["operation"], len(raw), runner.digest(raw))
         cases = (
             ("close", self.result_frame(request) + b"Connection to factcheck-hetzner closed.\n", 0, False),
+            (
+                "close_crlf",
+                self.result_frame(request) + b"Connection to factcheck-hetzner closed.\r\n",
+                0,
+                False,
+            ),
+            (
+                "close_nonzero",
+                self.result_frame(request) + b"Connection to factcheck-hetzner closed.\r\n",
+                7,
+                True,
+            ),
+            (
+                "embedded_cr",
+                self.result_frame(request) + b"Connection to factcheck-\rhetzner closed.\r\n",
+                0,
+                True,
+            ),
+            (
+                "extra_cr",
+                self.result_frame(request) + b"Connection to factcheck-hetzner closed.\r\r\n",
+                0,
+                True,
+            ),
+            (
+                "duplicate_close",
+                self.result_frame(request) + b"Connection to factcheck-hetzner closed.\r\n" * 2,
+                0,
+                True,
+            ),
             ("unexpected", self.result_frame(request) + b"PRIVATE-UNFRAMED-TEXT\n", 0, True),
             ("nonzero", self.result_frame(request), 7, True),
             ("loader", b"Traceback: PRIVATE-UNFRAMED-TEXT\n", 1, True),
@@ -7807,8 +7837,11 @@ class ProvisionRunnerTests(unittest.TestCase):
         for name, output, code, fails in cases:
             with self.subTest(name=name):
                 program = (
-                    transport.bootstrap_source(spec)
-                    + f"\nimport os\nos.write(1,{output!r})\nos._exit({code})\n"
+                    transport.bootstrap_source(spec) + "\nimport os,termios\n"
+                    "attrs=termios.tcgetattr(1)\n"
+                    "attrs[1] |= termios.OPOST | termios.ONLCR\n"
+                    "termios.tcsetattr(1,termios.TCSANOW,attrs)\n"
+                    + f"os.write(1,{output!r})\nos._exit({code})\n"
                 )
                 master, terminal = pty.openpty()
                 receipt = self.root / f"pty-{name}.json"
@@ -7929,6 +7962,183 @@ class ProvisionRunnerTests(unittest.TestCase):
                 ["/usr/bin/git", "-C", str(self.source), *args], check=True, timeout=5, capture_output=True
             )
         return package, receipt, request, argv
+
+    def observation_input(self, intent, authority):
+        from scripts.slurm import pace_provision_runner as runner
+
+        request = self.request(intent, authority)
+        request["modules"] = {
+            name: base64.b64encode((self.source / name).read_bytes()).decode()
+            for name in intent["input_files"]
+            if name.endswith(".py")
+        }
+        raw = runner.canonical(request)
+        manifest = runner.canonical(
+            {
+                "version": 1,
+                "task": "T030",
+                "source_commit": intent["source_commit"],
+                "intent_sha256": runner.digest(runner.canonical(intent)),
+                "plan_sha256": intent["reviewed_plan_sha256"],
+                "requests": {"launch": runner.digest(raw)},
+            }
+        )
+        return raw, manifest, runner.digest(manifest)
+
+    def test_observer_refuses_unbound_input_before_target_or_filesystem_observation(self):
+        from scripts.slurm import pace_attempt_observer as observer
+        from scripts.slurm import pace_provision_runner as runner
+
+        raw, manifest, sha = self.observation_input(self.intent, self.authority(self.intent))
+        cases = [(raw + b" ", manifest, sha), (raw, manifest, "0" * 64)]
+        changes: list[dict[str, Any]] = [{"mode": "reconcile"}, {"modules": {}}, {"plan": ""}]
+        for change in changes:
+            changed = runner.canonical(runner.decode(raw) | change)
+            bound = runner.canonical(
+                runner.decode(manifest) | {"requests": {"launch": runner.digest(changed)}}
+            )
+            cases.append((changed, bound, runner.digest(bound)))
+        with patch.object(provision, "_target", side_effect=AssertionError("unbound target access")):
+            for data, binding, expected in cases:
+                result = observer.observe_original_attempt(
+                    data, binding, manifest_sha256=expected, deadline=time.monotonic() + 10
+                )
+                self.assertEqual(result["stages"], [{"stage": "original_binding", "state": "invalid"}])
+                self.assertNotIn("exports", result)
+        result = observer.observe_original_attempt(
+            raw, manifest, manifest_sha256=sha, deadline=time.monotonic() + 10
+        )
+        self.assertEqual(result["stages"][-1], {"stage": "target_platform", "state": "invalid"})
+        self.assertEqual(result["platform"]["python"], provision.platform.python_version())
+        self.assertNotIn("exports", result)
+
+    def test_observer_reads_real_journals_without_mutation_and_queries_only_read_tools(self):
+        from scripts.slurm import pace_attempt_observer as observer
+        from scripts.slurm import pace_cpu_scheduler as cpu
+
+        with self.prepared_course() as (course, intent, authority, admission):
+            receipt = launch.submit_once(
+                course / "logs",
+                intent,
+                fresh_admission=admission,
+                review_authority=authority,
+                submit=lambda _: "123",
+                lookup=lambda *_: [self.candidate(intent)],
+            )
+            raw, manifest, sha = self.observation_input(intent, authority)
+            commands = []
+
+            def inert(argv, data, deadline, limit):
+                self.assertIsNone(data)
+                self.assertLessEqual(deadline, time.monotonic() + 12)
+                self.assertLessEqual(limit, 16_384)
+                tool = Path(argv[0]).name
+                self.assertIn(tool, {"squeue", "sacct"})
+                commands.append(argv)
+                output = (
+                    cpu.VERSION + "\n"
+                    if argv[1:] == ["--version"]
+                    else (
+                        ""
+                        if tool == "squeue"
+                        else f"123|123|{intent['job_name']}|fbrunner3|{os.getuid()}|ice-slurm|COMPLETED|0:0|2026-11-01T10:01:00|2026-11-01T10:00:00\n"
+                    )
+                )
+                process = subprocess.run(
+                    [
+                        sys.executable,
+                        "-I",
+                        "-S",
+                        "-B",
+                        "-c",
+                        "import sys;sys.stdout.write(sys.argv[1])",
+                        output,
+                    ],
+                    capture_output=True,
+                    timeout=3,
+                    check=True,
+                )
+                return runtime.CommandResult("ok", process.returncode, process.stdout, True, True, 123)
+
+            def snapshot():
+                return {
+                    str(path.relative_to(course)): (
+                        observer._identity(path.lstat()),
+                        path.read_bytes() if path.is_file() else None,
+                    )
+                    for path in course.rglob("*")
+                }
+
+            before = snapshot()
+            with ExitStack() as stack:
+                stack.enter_context(patch.object(provision, "_target"))
+                for obj, name in (
+                    (launch, "submit_once"),
+                    (launch, "release_once"),
+                    (cpu.Scheduler, "submit"),
+                    (cpu.Scheduler, "release"),
+                    (cpu.Scheduler, "cancel"),
+                ):
+                    stack.enter_context(
+                        patch.object(obj, name, side_effect=AssertionError("observer mutation"))
+                    )
+                result = observer.observe_original_attempt(
+                    raw, manifest, manifest_sha256=sha, deadline=time.monotonic() + 30, run=inert
+                )
+            self.assertEqual(snapshot(), before)
+            self.assertEqual(result["scheduler_observation"]["status"], "terminal")
+            self.assertEqual(result["scheduler_observation"]["job"], receipt)
+            self.assertEqual((result["status"], result["termination"]), ("unknown", "unverified"))
+            self.assertEqual(len(commands), 4)
+            self.assertTrue(all("stdout" not in row for row in result["scheduler_observation"]["evidence"]))
+
+            attempt = course / "logs" / f"launch-{intent['attempt_id']}"
+            (attempt / "job.json").unlink()
+            before = snapshot()
+            with patch.object(provision, "_target"):
+                missing = observer.observe_original_attempt(
+                    raw, manifest, manifest_sha256=sha, deadline=time.monotonic() + 30, run=inert
+                )
+            self.assertEqual(snapshot(), before)
+            self.assertEqual(missing["journals"]["job.json"], {"state": "absent"})
+            self.assertEqual(missing["stages"][-1], {"stage": "scheduler_lookup", "state": "invalid"})
+            self.assertNotIn("scheduler_observation", missing)
+
+    def test_observer_rejects_symlinks_and_malformed_partial_journals_without_repairs(self):
+        from scripts.slurm import pace_attempt_observer as observer
+
+        with self.prepared_course() as (course, intent, authority, _):
+            raw, manifest, sha = self.observation_input(intent, authority)
+            state = course / "logs"
+            attempt = state / f"launch-{intent['attempt_id']}"
+            attempt.mkdir(mode=0o700)
+            lock = attempt / "launcher.lock"
+            lock.write_bytes(b"")
+            started = attempt / "submission-started.json"
+            started.write_bytes(b"PRIVATE-MALFORMED-RECORD")
+            with patch.object(provision, "_target"):
+                result = observer.observe_original_attempt(
+                    raw,
+                    manifest,
+                    manifest_sha256=sha,
+                    deadline=time.monotonic() + 10,
+                    run=lambda *_: self.fail("unsafe journal reached scheduler"),
+                )
+            self.assertEqual(result["stages"][-1], {"stage": "submission_chain", "state": "invalid"})
+            self.assertNotIn("PRIVATE", json.dumps(result))
+            self.assertEqual(started.read_bytes(), b"PRIVATE-MALFORMED-RECORD")
+            lock.unlink()
+            lock.symlink_to(started)
+            with patch.object(provision, "_target"):
+                result = observer.observe_original_attempt(
+                    raw,
+                    manifest,
+                    manifest_sha256=sha,
+                    deadline=time.monotonic() + 10,
+                    run=lambda *_: self.fail("symlink reached scheduler"),
+                )
+            self.assertEqual(result["stages"][-1], {"stage": "journal_identity", "state": "invalid"})
+            self.assertTrue(lock.is_symlink())
 
     def test_reviewed_reconciliation_keeps_original_attempt_command_and_evidence(self):
         from scripts.slurm import pace_manual_transport as transport

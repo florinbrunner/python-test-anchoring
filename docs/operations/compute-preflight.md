@@ -1381,6 +1381,10 @@ messages are never saved. Only the exact outer SSH connection-close diagnostic
 is accepted after a validated result; other output, duplicate results and foreign
 protocol frames remain fatal. The corrected loader emits a fixed framed refusal
 for import or validation errors instead of an unframed traceback.
+The exact close diagnostic also accepts the doubled carriage return produced
+when an SSH CRLF passes through PTY `OPOST`/`ONLCR`. This normalization applies
+only to that fixed line. A nonzero transport exit still leaves the overall
+receipt unknown, even when the application result and close diagnostic validate.
 
 An already consumed launch with an original unknown receipt must not be prepared
 or launched again. `prepare-reconciliation --package ORIGINAL --destination NEW
@@ -1404,3 +1408,27 @@ The old remote loader and its original input hashes remain in force. If that
 loader still fails, or the retained export/journals are missing, reconciliation
 can remain inconclusive. Neither result implies that no remote job exists. No
 automatic retry, cleanup, GPU/model work or other-project mutation is added.
+
+The separate `pace_attempt_observer.py` module provides a read-only diagnostic
+core for an original launch request and manifest, bound to an independently
+reviewed manifest digest. It checks original intent, plan and module hashes as
+data; it never loads the uploaded modules. Fixed stages identify original binding,
+target platform, retained export, journal identity, submission chain, receipt
+identity and scheduler observation failures. File observations retain numeric
+identities and hashes, not contents or exception messages. Journal enumeration
+stops at the first entry outside the fixed namespace. Only `squeue` and `sacct`
+can reach the scheduler command boundary; there is no submission, release,
+cancellation, journal repair or lock acquisition.
+
+A missing receipt permits only a bounded name/user/cluster lookup and cannot
+produce a reconstructed receipt. An existing receipt must pass the original
+journal hash chain before read-only reconciliation. Missing, invalid, unavailable
+or empty observations remain unknown; scheduler termination evidence is reported
+separately from the overall unverified outcome. Scheduler stdout is retained only
+as byte counts and hashes alongside fixed command/status fields.
+
+This module is local review material, not a prepared or approved owner command.
+It has no CLI, transport, remote loader or receipt writer. It cannot resolve the
+remote outcome until a separately packaged operation with fresh IDs, exact-source
+engineering review and owner authority is provided. Both consumed commands and
+their original receipts remain immutable and must not be retried.
