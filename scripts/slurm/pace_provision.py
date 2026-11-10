@@ -25,6 +25,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from scripts.slurm import pace_home_quota as home_quota
 from scripts.slurm import pace_install as install
 from scripts.slurm import pace_layout as layout
 from scripts.slurm import pace_metadata as metadata
@@ -32,11 +33,10 @@ from scripts.slurm import pace_runtime as runtime
 from scripts.slurm import pace_wheels as wheels
 from scripts.slurm.pace_trampoline import MAX_LOG_BYTES
 
-COURSE = metadata.COURSE
+COURSE = home_quota.COURSE
 CHECKOUT = COURSE / "checkouts/pilot"
 UID = 3030262
 SCONTROL = Path("/opt/slurm/current/bin/scontrol")
-QUOTA = Path("/opt/pace-common/bin/pace-quota")
 CEILING = 20_000_000_000
 RESERVE = 2_000_000_000
 ENTRY_CEILING = 200_000
@@ -53,7 +53,20 @@ FILES = frozenset(
         "scripts/slurm/pace_trampoline.py",
         *{
             f"scripts/slurm/pace_{name}.py"
-            for name in ("wheels", "install", "layout", "metadata", "runtime", "provision")
+            for name in (
+                "wheels",
+                "install",
+                "layout",
+                "metadata",
+                "runtime",
+                "provision",
+                "home_quota",
+                "home",
+                "home_validation",
+                "storage",
+                "storage_validation",
+                "followup",
+            )
         },
         "requirements/dev.txt",
         "requirements/inference.txt",
@@ -217,7 +230,7 @@ def _target() -> None:
     ):
         raise ValueError("Unsupported controller ABI")
     if Path(sys.executable).resolve() != metadata.KNOWN_PYTHON.resolve() or not all(
-        metadata.trusted_executable(p) for p in (metadata.KNOWN_PYTHON, SCONTROL, QUOTA)
+        metadata.trusted_executable(p) for p in (metadata.KNOWN_PYTHON, SCONTROL)
     ):
         raise ValueError("Untrusted controller executable")
 
@@ -291,10 +304,9 @@ def fresh_admission(
     job = _command(
         [str(SCONTROL), "show", "job", "-o", job_id], min(deadline, time.monotonic() + 15), limit=32_768
     ).output.decode("utf-8")
-    quota = _command([str(QUOTA)], min(deadline, time.monotonic() + 15), limit=32_768).output.decode("utf-8")
-    free, entries = quota_headroom(quota)
-    if free < required_bytes or entries < required_entries:
-        raise ValueError("Insufficient conservative user quota")
+    quota = home_quota.observe(deadline)
+    capacity = home_quota.from_text(quota, required_bytes=required_bytes, required_entries=required_entries)
+    free, entries = capacity.nominal_user_bytes, capacity.available_entries
     remaining = job_admission(job, job_id, socket.gethostname())
     return Admission(
         job_id,

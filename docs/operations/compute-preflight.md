@@ -12,11 +12,12 @@ remaining phases, plus unconsumed reserve, with fresh headroom. The current task
 hard-guarantee question is superseded; the owner question grants no write authority.
 
 The controller now checks the remaining installation growth before pip, using the
-verified layout receipt and fresh course/reserve measurements. It still uses the
-older scratch root, quota route and initial admission; the home adaptation and
-manual command are unfinished. The lead owns that adaptation and independent
-review; the progress chat owns the later
-owner scope decision and manual authentication handoff. No repeat home collection
+verified layout receipt and fresh course/reserve measurements. The provisioning
+code now binds the proposed home root and reads native home quota; the historical
+scratch collectors remain unchanged. Initial phase accounting, current review
+authority and the manual command are unfinished. The lead owns those corrections
+and independent review; the progress chat owns the later owner scope decision
+and manual authentication handoff. No repeat home collection
 is needed. November 19 readiness and November 26 recovery remain the targets.
 
 ## Historical cleanup outcome — November 9, 2026
@@ -1158,7 +1159,7 @@ accounting and verify current scheduler policy when preparing the command.
 The 6 GB runtime-cache allowance stays disabled; later runtime use needs its own
 reviewed phase budget and any verified staging disposal.
 
-The lead must finish the concrete home-root, native-quota, phase-accounting and
+The lead must finish initial phase accounting, current review authority and the
 owned submission/termination adapter, with independent review, meaningful checks,
 audit and technical CI, before the progress chat presents the consequential
 home-root/write decision and manual handoff. The earlier binary question is no
@@ -1185,7 +1186,38 @@ byte/entry capacity stop before pip and retain failure evidence.
 
 The remaining growth is checked against fresh native-user and filesystem headroom,
 while current usage plus that growth must fit the total course ceiling. Finite
-remaining controller receipts are included. Initial admission still uses the old
-scratch policy; home-root/native-quota support, the initial phase budget and the
-manual command remain required work. This correction is local engineering, not
-remote provisioning or permission to run a command.
+remaining controller receipts are included. Initial admission still requests the
+full course budget; its phase accounting and the manual command remain required
+work. This correction is local engineering, not remote provisioning or permission
+to run a command.
+
+### Native home admission adapter
+
+The provisioning path now fixes the course root to
+`/home/hice1/fbrunner3/python-test-anchoring` across its input bundle, intent,
+receiver, batch and installer. A caller cannot substitute the former scratch root
+or another home directory. Historical collectors and archived reports retain
+their original roots and bytes.
+
+The new native quota adapter validates the unchanged home observer's result and
+binds the expected UID, private parent/candidate, current NFS4 mount/source and
+trusted quota command. It parses one unscaled quota-tools 4.09 user row in
+1,024-byte units and rejects ambiguous, exceeded, stale or unknown byte limits.
+Finite reported file limits constrain available entries. When both file limits
+are the RPC maximum, that uncertainty remains explicit; fresh shared-filesystem
+entry availability is observed capacity, not a reserved user allowance. The
+original report's unknown fields and false authorization flags are unchanged.
+
+Runtime observations use the unchanged collector's real alarm inside an isolated
+Python child, with bounded output and the caller's deadline. The supervisor
+signals the child's process group and confirms the direct child was reaped; it
+does not establish whole-job containment or termination. Those checks remain part
+of the unfinished submission path. No remote observation was executed for this
+local change.
+
+The remaining command work is initial phase accounting and allocation estimates,
+a versioned admission binding the actual T030 REVIEW reservation and submitted
+head, and one owner-manual transfer/submission/reconciliation path. Recheck fresh
+authority immediately before each new effect. Historical lease expiry is not
+extended or reinterpreted, and a REVIEW reservation grants no home-write or job
+authority. Exact-command review and the owner scope decision remain necessary.

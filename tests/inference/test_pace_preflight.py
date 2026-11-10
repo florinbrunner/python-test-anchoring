@@ -35,6 +35,7 @@ from scripts.slurm import pace_export as export
 from scripts.slurm import pace_followup as followup
 from scripts.slurm import pace_followup_validation as followup_validation
 from scripts.slurm import pace_home as home_remote
+from scripts.slurm import pace_home_quota as home_quota
 from scripts.slurm import pace_home_validation as home_validation
 from scripts.slurm import pace_install as install
 from scripts.slurm import pace_launch as launch
@@ -47,6 +48,31 @@ from scripts.slurm import pace_storage as storage_remote
 from scripts.slurm import pace_storage_validation as storage_validation
 from scripts.slurm import pace_trampoline as trampoline
 from scripts.slurm import pace_wheels as wheels
+
+
+def native_home_observation():
+    """Archived bytes in an explicitly fresh inert fixture; never runtime evidence."""
+    path = Path(__file__).resolve().parents[2] / "records/compute/2026-11-10-home-assessment/report.json"
+    data = json.loads(path.read_text())["metadata"]
+    now = (datetime.now(UTC) - timedelta(seconds=1)).isoformat()
+
+    def refresh(value):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key in {"started_utc", "finished_utc", "observed_utc"}:
+                    value[key] = now
+                else:
+                    refresh(child)
+        elif isinstance(value, list):
+            for child in value:
+                refresh(child)
+
+    refresh(data)
+    return data
+
+
+def native_quota_text():
+    return json.dumps(native_home_observation())
 
 
 def sample() -> dict:
@@ -1983,7 +2009,28 @@ class InstallerControllerTests(unittest.TestCase):
                     patch.object(provision.os, "fstatvfs", return_value=fs),
                     patch.object(provision.socket, "gethostname", return_value="ice-node"),
                     patch.object(provision, "_command", side_effect=results),
-                    patch.object(provision, "quota_headroom", return_value=(quota_bytes, quota_entries)),
+                    patch.object(home_quota, "observe", return_value=native_quota_text()),
+                    patch.object(
+                        home_quota,
+                        "from_text",
+                        side_effect=(
+                            lambda text, quota_bytes=quota_bytes, quota_entries=quota_entries, fs_bytes=fs_bytes, fs_entries=fs_entries, **kwargs: (
+                                home_quota.Capacity(
+                                    quota_bytes,
+                                    quota_entries,
+                                    1,
+                                    1000,
+                                    1000,
+                                    "finite_reported_limit",
+                                    fs_bytes,
+                                    fs_entries,
+                                )
+                                if quota_bytes >= kwargs["required_bytes"]
+                                and quota_entries >= kwargs["required_entries"]
+                                else (_ for _ in ()).throw(ValueError("Insufficient fresh quota"))
+                            )
+                        ),
+                    ),
                 ):
                     if admitted:
                         result = provision.fresh_admission(
@@ -2303,7 +2350,7 @@ class CPULaunchTests(unittest.TestCase):
             launch.canonical(
                 {
                     "version": 1,
-                    "filesystem": "/fixture/scratch",
+                    "filesystem": str(home_quota.PARENT),
                     "observed_at": "2026-11-07T10:00:00+00:00",
                     "allocation_unit_upper_bound": 4096,
                     "source": "inert fixture; not a real filesystem-policy observation",
@@ -2347,7 +2394,7 @@ class CPULaunchTests(unittest.TestCase):
             "quota_free_bytes": provision.CEILING,
             "quota_free_entries": 200_000,
             "quota_evidence_sha256": "b" * 64,
-            "filesystem": "/fixture/scratch",
+            "filesystem": str(home_quota.PARENT),
             "allocation_unit_upper_bound": bound["allocation_unit_upper_bound"],
             "allocation_evidence_sha256": bound["allocation_evidence_sha256"],
             "reviewed_plan_sha256": bound["reviewed_plan_sha256"],
@@ -2759,6 +2806,12 @@ class CPULaunchTests(unittest.TestCase):
         self.assertNotIn("--gres", script)
         self.assertIn("pace_trampoline.py", script)
         self.assertNotIn("ulimit -f", script)
+        self.assertIn(str(home_quota.COURSE), script)
+        for other_root in (remote.COURSE, Path("/unrelated/course")):
+            with self.subTest(root=other_root), self.assertRaises(ValueError):
+                launch.render_cpu_batch(self.intent, course_root=other_root)
+        with self.assertRaises(ValueError):
+            launch.validate_intent(self.intent | {"filesystem": "/storage/ice1"})
         with self.assertRaises(ValueError):
             launch.render_cpu_batch(self.intent | {"job": {**launch.JOB_PROFILE, "gpu_count": 1}})
 
@@ -3075,7 +3128,7 @@ class CPULaunchTests(unittest.TestCase):
         pidinfo = (
             "Slurm JobId=123.batch ends at Sat Nov 7 22:00:00 2026\nJob remaining time is 1500 seconds\n"
         )
-        quota = InstallerControllerTests().quota()
+        quota = native_quota_text()
         outputs = iter(
             (
                 runtime.CommandResult("ok", 0, job_text.encode(), True, True, 10),
@@ -3092,6 +3145,7 @@ class CPULaunchTests(unittest.TestCase):
         with (
             patch.object(provision, "_target"),
             patch.object(provision, "_command", side_effect=lambda *args, **kwargs: next(outputs)),
+            patch.object(home_quota, "observe", return_value=quota),
             patch.object(
                 launch.Path,
                 "read_text",
@@ -3125,7 +3179,7 @@ class CPULaunchTests(unittest.TestCase):
                     runtime.CommandResult(
                         "ok",
                         0,
-                        (quota if field != "quota" else quota.replace("232.0", "300.0")).encode(),
+                        (quota if field != "quota" else quota.replace("7479056", "31457280")).encode(),
                         True,
                         True,
                         12,
@@ -3152,6 +3206,11 @@ class CPULaunchTests(unittest.TestCase):
                     provision, "_command", side_effect=lambda *args, results=outputs, **kwargs: next(results)
                 ),
                 patch.object(launch.Path, "read_text", return_value=cgroup),
+                patch.object(
+                    home_quota,
+                    "observe",
+                    return_value=quota if field != "quota" else quota.replace("7479056", "31457280"),
+                ),
                 patch.object(launch.socket, "gethostname", return_value="ice-node.example"),
                 patch.object(
                     runtime,
@@ -3199,7 +3258,7 @@ class CPULaunchTests(unittest.TestCase):
             "Slurm JobId=123.batch ends at Sat Nov 7 22:00:00 2026\nJob remaining time is 1500 seconds\n"
         )
         cgroup = "0::/system.slice/slurmstepd.scope/job_123/step_batch\n"
-        quota = InstallerControllerTests().quota()
+        quota = native_quota_text()
         allocation = runtime.AllocationSnapshot(100, 10, 4096, False)
         receipt = self.candidate(self.intent)
         environ = {
@@ -3224,7 +3283,7 @@ class CPULaunchTests(unittest.TestCase):
             {"cgroup_text": cgroup.replace("job_123", "job_124")},
             {"job_text": job_text.replace("Restarts=0", "Restarts=1")},
             {"allocation": runtime.AllocationSnapshot(100, 10, 65536, False)},
-            {"quota_text": quota.replace("232.0", "300.0")},
+            {"quota_text": quota.replace("7479056", "31457280")},
         ):
             args = {
                 "job_text": job_text,
@@ -6535,6 +6594,170 @@ class HomeAssessmentTests(unittest.TestCase):
             os.close(read_fd)
             if write_fd != -1:
                 os.close(write_fd)
+
+
+class NativeHomeQuotaTests(unittest.TestCase):
+    def test_native_units_reported_file_semantics_and_raw_unknowns_are_preserved(self):
+        data = native_home_observation()
+        before = copy.deepcopy(data)
+        capacity = home_quota.interpret(data, required_bytes=20_000_000_000, required_entries=200_000)
+        self.assertEqual(capacity.nominal_user_bytes, 24_553_701_376)
+        self.assertEqual(capacity.entry_limit_semantics, "reported_rpc_maximum_unresolved")
+        self.assertEqual(capacity.reported_soft_entries, 4_294_967_295)
+        self.assertEqual(capacity.available_entries, data["home"]["statvfs"]["available_inodes"])
+        self.assertEqual(data, before)
+        self.assertEqual(data["quota"]["units"], "unknown")
+        self.assertFalse(data["capacity_verified"])
+
+    def test_existing_private_course_root_accepts_matching_mount_only(self):
+        data = native_home_observation()
+        observed = data["home"]
+        candidate = dict(observed["parent_before"], inode=observed["parent_before"]["inode"] + 1)
+        observed["candidate_exists"] = True
+        for key in ("candidate_before", "candidate_after", "candidate_path_after"):
+            observed[key] = candidate.copy()
+        mount_id = int(observed["mount_before"]["record"]["mount_id"])
+        for delta in (0, 1):
+            for key in ("candidate_mount_before", "candidate_mount_after", "candidate_path_mount_after"):
+                observed[key] = mount_id + delta
+            home_validation.validate_metadata(data)
+            if delta:
+                with self.assertRaisesRegex(ValueError, "Course root ownership or mount"):
+                    home_quota.interpret(data, required_bytes=1, required_entries=1)
+            else:
+                self.assertEqual(
+                    home_quota.interpret(data, required_bytes=1, required_entries=1).nominal_user_bytes,
+                    24_553_701_376,
+                )
+
+    def test_native_parser_accepts_dynamic_limits_but_refuses_ambiguity(self):
+        raw = native_home_observation()["quota"]["native_user"]["stdout"]
+        args: dict[str, Any] = {
+            "version": home_quota.VERSION,
+            "source": home_quota.SOURCE,
+            "uid": home_quota.UID,
+        }
+        self.assertEqual(
+            home_quota.native_headroom(raw.replace("31457280 31457280", "30000000 31457280"), **args)[0],
+            (30_000_000 - 7_479_056) * 1024,
+        )
+        for bad in (
+            raw.replace("blocks", "kbytes"),
+            raw.replace("7479056", "7479056*"),
+            raw.replace("7479056", "7.1G"),
+            raw.replace("31457280 31457280", "0 0"),
+            raw.replace("7479056", "31457280"),
+            raw.replace("37907", "7days 37907"),
+            raw + raw.splitlines()[-1] + "\n",
+            raw.replace(home_quota.SOURCE, "other:/home"),
+            raw.replace("3030262", "3030263"),
+            raw + "\x1b[0m",
+        ):
+            with self.subTest(raw=bad), self.assertRaises(ValueError):
+                home_quota.native_headroom(bad, **args)
+        for changed in (
+            {"version": home_quota.VERSION.replace("4.09", "4.10")},
+            {"uid": 1},
+        ):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                home_quota.native_headroom(raw, **(args | changed))
+
+    def test_fresh_identity_mount_tool_command_and_time_bindings_fail_closed(self):
+        for path, value in (
+            (("identity", "uid"), 1),
+            (("home", "parent_before", "uid"), 1),
+            (("home", "parent_before", "mode"), stat.S_IFDIR | 0o755),
+            (("home", "mount_before", "record", "source"), "other:/home"),
+            (("home", "mount_before", "record", "filesystem_type"), "ext4"),
+            (("home", "started_utc"), "2026-01-01T00:00:00+00:00"),
+            (("quota", "version", "status"), "timeout"),
+            (("quota", "native_user", "exit"), 1),
+            (("quota", "native_user", "argv"), ["/usr/bin/quota", "-s"]),
+            (("quota", "tools_before", 0, "trusted"), False),
+        ):
+            data = native_home_observation()
+            row = data
+            for component in path[:-1]:
+                row = row[component]
+            row[path[-1]] = value
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                home_quota.interpret(data, required_bytes=1, required_entries=1)
+
+    def test_finite_entry_demand_is_checked_against_both_available_counters(self):
+        for soft, hard, free, needed, expected in (
+            (40000, 50000, 3000, 2093, True),
+            (40000, 50000, 3000, 2094, False),
+            (4294967295, 4294967295, 100, 101, False),
+        ):
+            data = native_home_observation()
+            native = data["quota"]["native_user"]
+            native["stdout"] = native["stdout"].replace("4294967295 4294967295", f"{soft} {hard}")
+            native["stdout_sha256"] = hashlib.sha256(native["stdout"].encode()).hexdigest()
+            native["retained_bytes"] = len(native["stdout"].encode())
+            fs = data["home"]["statvfs"]
+            fs["f_favail"] = fs["available_inodes"] = free
+            if expected:
+                self.assertEqual(
+                    home_quota.interpret(data, required_bytes=1, required_entries=needed).available_entries,
+                    2093,
+                )
+            else:
+                with self.assertRaises(ValueError):
+                    home_quota.interpret(data, required_bytes=1, required_entries=needed)
+        with self.assertRaises(ValueError):
+            home_quota.from_text(InstallerControllerTests().quota(), required_bytes=1, required_entries=1)
+
+    def test_fixed_home_root_does_not_rewrite_historical_scratch_metadata(self):
+        self.assertEqual(provision.COURSE, Path("/home/hice1/fbrunner3/python-test-anchoring"))
+        self.assertEqual(remote.COURSE, Path("/storage/ice1/6/2/fbrunner3/python-test-anchoring"))
+        self.assertEqual(provision.CHECKOUT, provision.COURSE / "checkouts/pilot")
+        self.assertIn("scripts/slurm/pace_home_quota.py", provision.FILES)
+        with (
+            patch.object(home_quota.metadata, "trusted_executable", return_value=True),
+            patch.object(
+                home_quota.runtime,
+                "run_command",
+                return_value=runtime.CommandResult("timeout", None, b"", True, True, 12),
+            ),
+            self.assertRaisesRegex(ValueError, "did not complete cleanly"),
+        ):
+            home_quota.observe(time.monotonic() + 60)
+
+    def test_supervised_observation_is_bounded_and_duplicate_json_is_refused(self):
+        text = native_quota_text()
+        output = ("\n" + home_remote.BEGIN + "\n" + text + "\n" + home_remote.END + "\n").encode()
+        with (
+            patch.object(home_quota.metadata, "trusted_executable", return_value=True),
+            patch.object(
+                home_quota.runtime,
+                "run_command",
+                return_value=runtime.CommandResult("ok", 0, output, True, True, 12),
+            ) as command,
+        ):
+            deadline = time.monotonic() + 60
+            self.assertEqual(home_quota.observe(deadline), text)
+        self.assertLessEqual(command.call_args.kwargs["deadline"], deadline)
+        self.assertEqual(command.call_args.kwargs["cwd"], home_quota.PARENT)
+        self.assertIn("pace_home.main()", command.call_args.args[0][-1])
+        self.assertEqual(command.call_args.args[0][1:4], ["-I", "-S", "-B"])
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            home_quota.from_text('{"home": {}, "home": {}}', required_bytes=1, required_entries=1)
+
+    def test_native_source_tracks_fresh_mount_and_irrelevant_banner_changes_are_allowed(self):
+        data = native_home_observation()
+        native = data["quota"]["native_user"]["stdout"]
+        version = home_quota.VERSION.replace("USE_LDAP_MAIL_LOOKUP ", "").replace(
+            "jack@suse.cz", "maintainer@example.org"
+        )
+        source = "new-server:/ice/ice_home/6/2/fbrunner3"
+        self.assertEqual(
+            home_quota.native_headroom(
+                native.replace(home_quota.SOURCE, source), version=version, source=source, uid=home_quota.UID
+            )[0],
+            24_553_701_376,
+        )
+        with self.assertRaises(ValueError):
+            home_quota.native_headroom(native, version=version, source=source, uid=home_quota.UID)
 
 
 if __name__ == "__main__":

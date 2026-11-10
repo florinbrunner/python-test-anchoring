@@ -171,7 +171,7 @@ def validate_intent(intent: dict[str, Any]) -> None:
         or not valid_attempt
         or not re.fullmatch(r"[0-9a-f]{40}", intent["source_commit"])
         or not isinstance(intent["filesystem"], str)
-        or not Path(intent["filesystem"]).is_absolute()
+        or intent["filesystem"] != str(provision.home_quota.PARENT)
         or intent["course_root"] != str(provision.COURSE)
         or intent["job"] != JOB_PROFILE
         or JOB_NAME.fullmatch(intent["job_name"]) is None
@@ -276,7 +276,7 @@ def validate_fresh_admission(
 
 def create_course_root(parent: Path) -> Path:
     """Exclusively create the fixed course root and empty checkout parents."""
-    if not parent.is_absolute() or parent.resolve() != parent:
+    if parent != provision.COURSE.parent or not parent.is_absolute() or parent.resolve() != parent:
         raise ValueError("Course parent must be an absolute canonical path")
     parent_fd = wheels._directory(parent, private=True)
     try:
@@ -528,7 +528,8 @@ def render_cpu_batch(intent: dict[str, Any], *, course_root: Path = provision.CO
     validate_intent(intent)
     if (
         not course_root.is_absolute()
-        or course_root.resolve() != course_root
+        or course_root != provision.COURSE
+        or str(course_root) != intent["course_root"]
         or JOB_NAME.fullmatch(intent.get("job_name", "")) is None
         or intent.get("job") != JOB_PROFILE
         or intent.get("task") != "T030"
@@ -919,6 +920,7 @@ def verify_cpu_job(
     environ: Mapping[str, str],
 ) -> CPUAdmission:
     """Require live CPU job, this process's pidinfo membership, fresh quota and bound tree."""
+    validate_intent(intent)
     if (
         intent.get("job") != JOB_PROFILE
         or intent.get("task") != "T030"
@@ -947,9 +949,10 @@ def verify_cpu_job(
     remaining = provision.job_admission(job_text, receipt["id"], node)
     pid_remaining = pidinfo_job(pidinfo_text, receipt["id"])
     cgroup_job(cgroup_text, receipt["id"])
-    free, entries = provision.quota_headroom(quota_text)
-    if free < provision.CEILING or entries < 200_000:
-        raise ValueError("Fresh user quota does not admit the reviewed course ceiling")
+    capacity = provision.home_quota.from_text(
+        quota_text, required_bytes=provision.CEILING, required_entries=provision.ENTRY_CEILING
+    )
+    free, entries = capacity.nominal_user_bytes, capacity.available_entries
     unit = intent["allocation_unit_upper_bound"]
     if allocation.allocation_unit > unit or provision._charged(allocation, unit) > provision.RESERVE:
         raise ValueError("Fresh course allocation exceeds reviewed preparation bound")
@@ -1038,7 +1041,7 @@ def run_job(payload: str) -> Path:
     pidinfo_text = provision._command(
         [str(provision.SCONTROL), "pidinfo", str(os.getpid())], deadline, limit=4096
     ).output.decode("utf-8")
-    quota_text = provision._command([str(provision.QUOTA)], deadline, limit=32_768).output.decode("utf-8")
+    quota_text = provision.home_quota.observe(deadline)
     cgroup_text = Path("/proc/self/cgroup").read_text(encoding="utf-8")
     allocation = runtime.course_allocation(provision.COURSE, deadline=deadline)
     receipt = {
