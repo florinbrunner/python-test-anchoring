@@ -1,7 +1,7 @@
 """Offline CPU-launch bindings; no SSH client, job submission or automatic retry.
 
-The caller must provide a reviewed export/plan and an independently supported
-allocation-unit bound. Submission callbacks are injected for fixtures or a
+The caller must provide a reviewed export/plan and a documented rounding
+estimate. This is not a universal server charging guarantee. Submission callbacks are injected for fixtures or a
 separately reviewed transport. An ambiguous submit is reconciled by unique name;
 it is never resubmitted. The CPU entry point validates live job and process
 membership before calling the existing installer controller.
@@ -236,6 +236,7 @@ def validate_intent(intent: dict[str, Any]) -> None:
         "inputs_sha256",
         "allocation_evidence_sha256",
         "allocation_unit_upper_bound",
+        "initial_requirements",
         "filesystem",
         "course_root",
         "input_files",
@@ -255,7 +256,18 @@ def validate_intent(intent: dict[str, Any]) -> None:
         raise ValueError("Unbound historical T030 authority")
     unit = intent["allocation_unit_upper_bound"]
     if type(unit) is not int or not 4096 <= unit <= 65536 or unit & (unit - 1):
-        raise ValueError("Invalid launch allocation-unit bound")
+        raise ValueError("Invalid launch allocation estimate")
+    initial = intent["initial_requirements"]
+    if (
+        type(initial) is not dict
+        or set(initial) != {"staging_bytes", "staging_entries", "required_bytes", "required_entries"}
+        or any(type(value) is not int or value <= 0 for value in initial.values())
+        or initial["required_bytes"] > provision.CEILING
+        or initial["required_entries"] > provision.ENTRY_CEILING
+        or initial["required_bytes"] < initial["staging_bytes"] + provision.RESERVE
+        or initial["required_entries"] <= initial["staging_entries"]
+    ):
+        raise ValueError("Invalid initial staging requirements")
     files = intent["input_files"]
     if type(files) is not dict or set(files) != provision.FILES:
         raise ValueError("Launch intent input set differs from fixed controller files")
@@ -340,7 +352,16 @@ def validate_fresh_admission(
     version = admission["version"]
     if (
         (version == 1 and set(admission) != keys | legacy_keys)
-        or (version == 2 and set(admission) != keys | {"review_authority"})
+        or (
+            version == 2
+            and set(admission)
+            != keys
+            | {
+                "review_authority",
+                "filesystem_free_bytes",
+                "filesystem_free_entries",
+            }
+        )
         or version not in (1, 2)
     ):
         raise ValueError("Fresh CPU admission fields are incomplete")
@@ -409,6 +430,13 @@ def validate_fresh_admission(
         "reviewed_plan_sha256",
     ):
         sha(admission[name])
+    if version == 2 and (
+        type(admission["filesystem_free_bytes"]) is not int
+        or admission["filesystem_free_bytes"] < intent["initial_requirements"]["required_bytes"]
+        or type(admission["filesystem_free_entries"]) is not int
+        or admission["filesystem_free_entries"] < intent["initial_requirements"]["required_entries"]
+    ):
+        raise ValueError("Fresh shared-filesystem capacity does not fit initial staging")
     if (
         admission["course_root"] != intent["course_root"]
         or admission["course_root_absent"] is not True
@@ -418,9 +446,9 @@ def validate_fresh_admission(
         or not Path(admission["filesystem"]).is_absolute()
         or admission["filesystem"] != intent["filesystem"]
         or type(admission["quota_free_bytes"]) is not int
-        or admission["quota_free_bytes"] < provision.CEILING
+        or admission["quota_free_bytes"] < intent["initial_requirements"]["required_bytes"]
         or type(admission["quota_free_entries"]) is not int
-        or admission["quota_free_entries"] < 200_000
+        or admission["quota_free_entries"] < intent["initial_requirements"]["required_entries"]
         or admission["allocation_unit_upper_bound"] != intent["allocation_unit_upper_bound"]
         or admission["allocation_evidence_sha256"] != intent["allocation_evidence_sha256"]
         or admission["reviewed_plan_sha256"] != intent["reviewed_plan_sha256"]
@@ -465,6 +493,8 @@ def pack_transport(bundle: Path, *, manifest_sha256: str, intent: dict[str, Any]
         intent["bundle_manifest_sha256"] != manifest_sha256
         or intent["inputs_sha256"] != inputs.digest()
         or intent["source_commit"] != manifest["source_commit"]
+        or intent["initial_requirements"]
+        != provision.initial_requirements(inputs, bundle / "course/checkouts/pilot")
     ):
         raise ValueError("Transport intent differs from the reviewed export")
     evidence = wheels._read(bundle / "allocation-evidence", export.MAX_EVIDENCE_BYTES)
@@ -792,6 +822,7 @@ def make_intent(
         "inputs_sha256": inputs.digest(),
         "allocation_evidence_sha256": evidence_sha,
         "allocation_unit_upper_bound": inputs.allocation_unit_upper_bound,
+        "initial_requirements": provision.initial_requirements(inputs, bundle / "course/checkouts/pilot"),
         "course_root": str(course_root or provision.COURSE),
         "filesystem": evidence["filesystem"],
         "input_files": inputs.files,
@@ -1159,13 +1190,30 @@ def verify_cpu_job(
     remaining = provision.job_admission(job_text, receipt["id"], node)
     pid_remaining = pidinfo_job(pidinfo_text, receipt["id"])
     cgroup_job(cgroup_text, receipt["id"])
-    capacity = provision.home_quota.from_text(
-        quota_text, required_bytes=provision.CEILING, required_entries=provision.ENTRY_CEILING
-    )
-    free, entries = capacity.nominal_user_bytes, capacity.available_entries
     unit = intent["allocation_unit_upper_bound"]
     if allocation.allocation_unit > unit or provision._charged(allocation, unit) > provision.RESERVE:
-        raise ValueError("Fresh course allocation exceeds reviewed preparation bound")
+        raise ValueError("Fresh course allocation exceeds reviewed preparation estimate")
+    startup_bytes, startup_entries = provision._startup_growth(unit)
+    initial = intent["initial_requirements"]
+    requirements = provision._phase_requirements(
+        initial["staging_bytes"] + startup_bytes,
+        initial["staging_entries"] + startup_entries,
+        unit,
+        time.monotonic() + 15,
+        attempt=None,
+    )
+    if (
+        requirements["existing_charged_bytes"] != provision._charged(allocation, unit)
+        or requirements["existing"]["entries"] != allocation.entries
+        or not requirements["course_budget_fits"]
+    ):
+        raise ValueError("Course preparation changed or exceeds phase budget")
+    capacity = provision.home_quota.from_text(
+        quota_text,
+        required_bytes=requirements["required_bytes"],
+        required_entries=requirements["required_entries"],
+    )
+    free, entries = capacity.nominal_user_bytes, capacity.available_entries
     return CPUAdmission(
         receipt["id"],
         min(remaining, pid_remaining),

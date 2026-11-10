@@ -14,8 +14,9 @@ hard-guarantee question is superseded; the owner question grants no write author
 The controller now checks the remaining installation growth before pip, using the
 verified layout receipt and fresh course/reserve measurements. The provisioning
 code now binds the proposed home root and reads native home quota; the historical
-scratch collectors remain unchanged. Local REVIEW source bindings and checks before effects are implemented; initial
-phase accounting and the authenticated manual command are unfinished. The lead owns those corrections
+scratch collectors remain unchanged. Local REVIEW source bindings, checks before effects and finite phase admission
+are implemented. Post-creation path admission and the authenticated manual
+command remain unfinished. The lead owns those corrections
 and independent review; the progress chat owns the later owner scope decision
 and manual authentication handoff. No repeat home collection
 is needed. November 19 readiness and November 26 recovery remain the targets.
@@ -1130,14 +1131,14 @@ inventory.
 
 The simplified storage policy retains the **20 GB total course budget** and
 **2 GB checkout/log/result reserve**. At each material phase, let `U` be current
-course usage, `A` the maximum **additional concurrent usage** of the remaining
-phases, and `R` the unconsumed reserve. Require `U + A + R <= 20 GB` for the course
+course usage, `A` the estimated maximum **additional concurrent usage** of the
+next admitted phase, and `R` the unconsumed reserve. Require `U + A + R <= 20 GB` for the course
 budget and `A + R` to fit both fresh native-user and shared-filesystem headroom.
 Staged files already belong to `U` and already reduce reported free quota; count
 them once. Reserve already used is likewise included in `U`. Apply the same
 total-versus-additional distinction to entry accounting.
 
-Derive `A` directly from the remaining phase layout, including extraction,
+Derive `A` directly from that phase layout, including extraction,
 metadata, wrappers and temporary overlap. Do not subtract estimated current usage
 from an unrelated full-peak estimate. Before pip, use every fully verified wheel,
 the actual empty-venv scheme and observed course usage. The observed 32 KiB
@@ -1159,7 +1160,7 @@ accounting and verify current scheduler policy when preparing the command.
 The 6 GB runtime-cache allowance stays disabled; later runtime use needs its own
 reviewed phase budget and any verified staging disposal.
 
-The lead must finish initial phase accounting and the authenticated owner-manual
+The lead must finish post-creation path admission and the authenticated owner-manual
 submission/termination adapter, with independent review, meaningful checks,
 audit and technical CI, before the progress chat presents the consequential
 home-root/write decision and manual handoff. The earlier binary question is no
@@ -1186,10 +1187,10 @@ byte/entry capacity stop before pip and retain failure evidence.
 
 The remaining growth is checked against fresh native-user and filesystem headroom,
 while current usage plus that growth must fit the total course ceiling. Finite
-remaining controller receipts are included. Initial admission still requests the
-full course budget; its phase accounting and the manual command remain required
-work. This correction is local engineering, not remote provisioning or permission
-to run a command.
+remaining controller receipts are included. Initial, staging, bootstrap and venv
+admission now use their finite phase requirements as described below. The manual
+command remains required work. These corrections are local engineering, not
+remote provisioning or permission to run a command.
 
 ### Native home admission adapter
 
@@ -1215,11 +1216,11 @@ does not establish whole-job containment or termination. Those checks remain par
 of the unfinished submission path. No remote observation was executed for this
 local change.
 
-The remaining command work is initial phase accounting and allocation estimates,
-and one authenticated owner-manual transfer/submission/reconciliation path. The
+The remaining command work is post-creation path admission and one authenticated
+owner-manual transfer/submission/reconciliation path. The
 local REVIEW binding below supports that path; it does not authenticate sources
-or implement the remote transport. Recheck fresh authority before each new effect. Historical lease expiry is not
-extended or reinterpreted, and a REVIEW reservation grants no home-write or job
+or implement the remote transport. Recheck fresh authority before each new effect.
+Historical lease expiry is not extended or reinterpreted, and a REVIEW reservation grants no home-write or job
 authority. Exact-command review and the owner scope decision remain necessary.
 
 ### REVIEW reservation and owner scope
@@ -1246,8 +1247,40 @@ reconciliation only, with no new submission or release. Expiry after a durable
 submission/release marker leaves an uncertain attempt for reconciliation rather
 than an automatic retry.
 
-Initial phase accounting, post-creation path admission and the production manual
-caller remain unfinished. The caller must refresh evidence after authentication
+Post-creation path admission and the production manual caller remain unfinished. The caller must refresh evidence after authentication
 delays, carry the admitted authority into job entry and refuse a stale queued
 start, and verify the exact owned job and termination outcome. No command is ready
 for owner execution, and no home-write, download or CPU approval has been inferred.
+
+### Admission for each material phase
+
+The November 10 implementation uses a staged decision: admit the next bounded
+phase, measure its result, then admit dependent work. It does not pretend that the
+archived aggregate ZIP counts reveal every future installation path. Exact
+verified-wheel layout remains the gate before pip, including its temporary overlap.
+
+The initial intent binds staging requirements from the 198 pinned inference
+wheels and one pip bootstrap wheel. Their 4,266,890,387 compressed bytes require
+an estimated 4,276,813,824 staging bytes at 32 KiB rounding, before explicit
+startup-directory growth and unconsumed reserve. Checkout/export bytes already
+belong to the 2 GB reserve and are not added twice. Entry demand enumerates the
+export, startup directories, wheels and controller records instead of demanding
+another 200,000 free entries.
+
+At job/controller entry and before staging, bootstrap extraction and empty-venv
+creation, the shared accountant measures whole-course usage and stable disjoint
+checkout/log/attempt usage. It subtracts consumed record reserve once, checks the
+whole-course ceiling separately, and compares only additional growth plus
+unconsumed reserve with fresh native/shared headroom. Primitive subtree allowances
+include existing subtree usage once. Bootstrap extraction uses its verified wheel
+layout. The existing 256,000,000-byte empty-venv allowance is an explicit estimate
+with a finite entry count and a measurement afterward. A shortfall or inconsistent
+measurement stops before the dependent effect and retains the partial outcome.
+
+The legacy `allocation_unit_upper_bound` identifier now denotes the reviewed
+rounding estimate and its recorded provenance, rather than a universal server
+charging guarantee. Measurements are never reduced below observed allocation.
+An unsupported observation or growth beyond the phase estimate requires reviewed
+recalibration before dependent work; it does not silently increase a budget or
+trigger a new probe. The 20 GB total course ceiling is unchanged, and neither the
+complete installed peak nor a successful remote attempt has been established.

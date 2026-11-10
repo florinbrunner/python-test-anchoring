@@ -1,8 +1,8 @@
 """Read-only, conservative pip 26.3 wheel installation admission.
 
 No wheel code or installed imports run. The caller binds the Linux Python 3.11
-venv scheme, exclusively owns an empty target and supplies a freshly justified
-allocation unit. Add this estimate to measured whole-course usage and reserved
+venv scheme, exclusively owns an empty target and supplies a reviewed
+allocation rounding estimate. Add this estimate to measured whole-course usage and reserved
 logs/results before pip; this is not a filesystem quota or a future runtime-cache
 allowance. Blocking I/O still needs the outer process supervisor.
 """

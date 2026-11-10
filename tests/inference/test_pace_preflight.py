@@ -7,6 +7,7 @@ import base64
 import copy
 import csv
 import hashlib
+import inspect
 import io
 import json
 import os
@@ -1630,6 +1631,100 @@ class InstallerRuntimeTests(unittest.TestCase):
 
 
 class InstallerControllerTests(unittest.TestCase):
+    def test_initial_staging_uses_pinned_sizes_and_reserves_checkout_bytes_once(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            checkout, inputs = self.prepared(Path(temporary).resolve())
+            inputs = replace(inputs, allocation_unit_upper_bound=32768)
+            required = provision.initial_requirements(inputs, checkout)
+            self.assertEqual(required["staging_bytes"], 4_276_813_824)
+            self.assertEqual(required["staging_entries"], 199)
+            startup_bytes, _ = provision._startup_growth(32768)
+            self.assertEqual(
+                required["required_bytes"], 4_276_813_824 + startup_bytes + 65536 + provision.RESERVE
+            )
+            self.assertLess(required["required_bytes"], 6_300_000_000)
+            self.assertLess(required["required_entries"], 400)
+
+    def test_staging_requirement_credits_only_record_usage_and_existing_subtree_once(self):
+        with self.pre_pip_fixture() as (root, inputs, attempt, *_):
+            usage = {
+                root: runtime.AllocationSnapshot(6_000_000_000, 100, 4096, False),
+                root / "checkouts": runtime.AllocationSnapshot(1_000_000_000, 10, 4096, False),
+                root / "logs": runtime.AllocationSnapshot(100_000_000, 2, 4096, False),
+                attempt: runtime.AllocationSnapshot(100_000_000, 4, 4096, False),
+            }
+            with patch.object(runtime, "course_allocation", side_effect=lambda path, **kwargs: usage[path]):
+                required = provision._phase_requirements(
+                    3_000_000_000,
+                    50,
+                    4096,
+                    time.monotonic() + 5,
+                    attempt=attempt,
+                )
+            self.assertEqual(required["required_bytes"], 3_800_000_000)
+            self.assertEqual(required["remaining_reserve_bytes"], 800_000_000)
+            self.assertEqual(
+                required["remaining_reserve_entries"],
+                len(provision.ATTEMPT_RECORDS - set(os.listdir(attempt))),
+            )
+            admission = replace(
+                self.admission(),
+                quota_free_bytes_lower_bound=3_800_000_000,
+                filesystem_free_bytes=3_800_000_000,
+            )
+            with patch.object(wheels, "allocated_bytes", return_value=4_000_000_000):
+                self.assertEqual(provision._subtree_budget(required, admission, root), 7_000_000_000)
+            after = required | {"existing_charged_bytes": 9_000_000_001}
+            with self.assertRaisesRegex(ValueError, "recalibration"):
+                provision._reconcile_growth(required, after, 50)
+
+    def test_initial_refusal_precedes_attempt_and_material_writes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            checkout, inputs = self.prepared(root)
+            with (
+                patch.object(provision, "COURSE", root),
+                patch.object(provision, "CHECKOUT", checkout),
+                patch.object(provision, "_target"),
+                patch.object(
+                    provision, "fresh_admission", side_effect=ValueError("phase shortfall")
+                ) as fresh,
+                patch.object(provision, "_command") as command,
+                self.assertRaisesRegex(ValueError, "shortfall"),
+            ):
+                provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
+            self.assertLess(fresh.call_args.kwargs["required_bytes"], provision.CEILING)
+            self.assertLess(fresh.call_args.kwargs["required_entries"], provision.ENTRY_CEILING)
+            self.assertFalse(list(root.glob("attempt-*")))
+            self.assertFalse((root / "staging").exists())
+            command.assert_not_called()
+
+    def test_staging_and_bootstrap_refresh_capacity_before_material_effects(self):
+        for phase in ("stage", "extract"):
+            with self.subTest(phase=phase), self.pre_pip_fixture() as (root, inputs, attempt, *_):
+                _, bootstrap = InstallerPrimitiveTests().bootstrap(root / "staging/wheels")
+                spec_path = attempt / "inputs.json"
+                spec_path.chmod(0o600)
+                spec_path.write_bytes(
+                    launch.canonical(json.loads(spec_path.read_bytes()) | {"job_id": "123"})
+                )
+                spec_hash = hashlib.sha256(spec_path.read_bytes()).hexdigest()
+                with (
+                    patch.object(install, "load_bootstrap", return_value=bootstrap),
+                    patch.object(
+                        provision, "fresh_admission", side_effect=ValueError("phase shortfall")
+                    ) as fresh,
+                    patch.object(wheels, "stage_wheel") as stage,
+                    patch.object(install, "extract_bootstrap") as extract,
+                    self.assertRaisesRegex(ValueError, "shortfall"),
+                ):
+                    provision._worker([str(spec_path), spec_hash, phase, attempt.name])
+                self.assertLess(fresh.call_args.kwargs["required_bytes"], provision.CEILING)
+                self.assertLess(fresh.call_args.kwargs["required_entries"], provision.ENTRY_CEILING)
+                stage.assert_not_called()
+                extract.assert_not_called()
+                self.assertFalse((root / "staging/pip").exists())
+
     def quota(self):
         path = (
             Path(__file__).resolve().parents[2]
@@ -1953,7 +2048,11 @@ class InstallerControllerTests(unittest.TestCase):
                     patch.object(
                         provision,
                         "fresh_admission",
-                        side_effect=[self.admission(), ValueError(f"Insufficient {defect}")],
+                        side_effect=[
+                            self.admission(),
+                            self.admission(),
+                            ValueError(f"Insufficient {defect}"),
+                        ],
                     ),
                     patch.object(provision.wheels, "load_inventory", return_value=(fixture[1],)),
                     patch.object(
@@ -1975,7 +2074,7 @@ class InstallerControllerTests(unittest.TestCase):
                 if defect != "layout":
                     self.assertTrue((attempt / "pre-pip-requirements.json").is_file())
 
-    def test_fresh_admission_uses_remaining_capacity_and_preserves_initial_floor(self):
+    def test_fresh_admission_requires_explicit_remaining_capacity(self):
         invalid: list[tuple[Any, Any]] = [(-1, 1), (True, 1), (1.5, 1), (1, -1), (1, False), (1, 1.5)]
         for byte_need, entry_need in invalid:
             with (
@@ -2043,8 +2142,8 @@ class InstallerControllerTests(unittest.TestCase):
                             provision.fresh_admission(
                                 "123", time.monotonic() + 5, required_bytes=required, required_entries=100
                             )
-                    with self.assertRaisesRegex(ValueError, "filesystem capacity"):
-                        provision.fresh_admission("123", time.monotonic() + 5)
+                    with self.assertRaises(TypeError):
+                        inspect.signature(provision.fresh_admission).bind("123", time.monotonic() + 5)
 
     def test_changed_export_and_extra_content_refused_before_attempt(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -2093,6 +2192,7 @@ class InstallerControllerTests(unittest.TestCase):
                     "fresh_admission",
                     side_effect=[
                         self.admission(),
+                        self.admission(),
                         replace(
                             self.admission(),
                             quota_free_bytes_lower_bound=3_000_000_000,
@@ -2110,7 +2210,7 @@ class InstallerControllerTests(unittest.TestCase):
                 attempt = provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
                 with self.assertRaisesRegex(ValueError, "preparation"):
                     provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id="123")
-                self.assertEqual(capacity.call_count, 2)
+                self.assertEqual(capacity.call_count, 3)
                 requirements = json.loads((attempt / "pre-pip-requirements.json").read_bytes())
                 self.assertLess(capacity.call_args.kwargs["required_bytes"], provision.RESERVE + 1_000_000)
                 self.assertEqual(capacity.call_args.kwargs["required_bytes"], requirements["required_bytes"])
@@ -2339,6 +2439,41 @@ class PreparedExportTests(unittest.TestCase):
 
 
 class CPULaunchTests(unittest.TestCase):
+    def test_transport_recomputes_initial_requirements_from_verified_inputs(self):
+        for key in self.intent["initial_requirements"]:
+            altered = copy.deepcopy(self.intent)
+            altered["initial_requirements"][key] += 1
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "reviewed export"):
+                launch.pack_transport(
+                    self.bundle.bundle,
+                    manifest_sha256=self.bundle.manifest_sha256,
+                    intent=altered,
+                )
+
+    def test_initial_native_and_shared_capacity_shortfalls_refuse_before_effects(self):
+        initial = self.intent["initial_requirements"]
+        admitted = self.fresh_admission()
+        self.assertLess(initial["required_bytes"], provision.CEILING)
+        launch.validate_fresh_admission(self.intent, admitted, review_authority=self.review_authority)
+        for field, required in (
+            ("quota_free_bytes", initial["required_bytes"]),
+            ("quota_free_entries", initial["required_entries"]),
+            ("filesystem_free_bytes", initial["required_bytes"]),
+            ("filesystem_free_entries", initial["required_entries"]),
+        ):
+            state = self.root / field
+            state.mkdir(mode=0o700)
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                launch.submit_once(
+                    state,
+                    self.intent,
+                    fresh_admission=admitted | {field: required - 1},
+                    review_authority=self.review_authority,
+                    submit=lambda _: self.fail("shortfall must prevent submit"),
+                    lookup=lambda *_: self.fail("shortfall must prevent lookup"),
+                )
+            self.assertEqual(list(state.iterdir()), [])
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
@@ -2423,8 +2558,10 @@ class CPULaunchTests(unittest.TestCase):
             "course_root": bound["course_root"],
             "course_root_absent": True,
             "parent_uid": provision.UID,
-            "quota_free_bytes": provision.CEILING,
-            "quota_free_entries": 200_000,
+            "quota_free_bytes": bound["initial_requirements"]["required_bytes"],
+            "quota_free_entries": bound["initial_requirements"]["required_entries"],
+            "filesystem_free_bytes": bound["initial_requirements"]["required_bytes"],
+            "filesystem_free_entries": bound["initial_requirements"]["required_entries"],
             "quota_evidence_sha256": "b" * 64,
             "filesystem": str(home_quota.PARENT),
             "allocation_unit_upper_bound": bound["allocation_unit_upper_bound"],
@@ -2897,7 +3034,9 @@ class CPULaunchTests(unittest.TestCase):
         state.mkdir(mode=0o700)
         stale = self.fresh_admission()
         stale["observed_at"] = (datetime.now(UTC) - timedelta(minutes=16)).isoformat()
-        low_quota = self.fresh_admission() | {"quota_free_bytes": provision.CEILING - 1}
+        low_quota = self.fresh_admission() | {
+            "quota_free_bytes": self.intent["initial_requirements"]["required_bytes"] - 1
+        }
         existing_root = self.fresh_admission() | {"course_root_absent": False}
         for admission in (stale, low_quota, existing_root):
             with self.subTest(admission=admission), self.assertRaises(ValueError):
@@ -3197,7 +3336,11 @@ class CPULaunchTests(unittest.TestCase):
                 submit=lambda _: "123",
                 lookup=lambda *_: [],
             )
-        legacy = {key: value for key, value in admission.items() if key != "review_authority"}
+        legacy = {
+            key: value
+            for key, value in admission.items()
+            if key not in {"review_authority", "filesystem_free_bytes", "filesystem_free_entries"}
+        }
         legacy.update(
             version=1,
             authority_task="T030",
@@ -3505,9 +3648,7 @@ class CPULaunchTests(unittest.TestCase):
                 return_value="0::/system.slice/slurmstepd.scope/job_123/step_batch\n",
             ),
             patch.object(launch.socket, "gethostname", return_value="ice-node.example"),
-            patch.object(
-                runtime, "course_allocation", return_value=runtime.AllocationSnapshot(100, 10, 4096, False)
-            ),
+            patch.object(runtime, "course_allocation", side_effect=self.preparation_usage),
             patch.object(provision, "run_prepared", return_value=Path("/inert/attempt")) as installer,
             patch.dict(os.environ, environment, clear=True),
         ):
@@ -3568,7 +3709,7 @@ class CPULaunchTests(unittest.TestCase):
                 patch.object(
                     runtime,
                     "course_allocation",
-                    return_value=runtime.AllocationSnapshot(100, 10, 4096, False),
+                    side_effect=self.preparation_usage,
                 ),
                 patch.object(provision, "run_prepared") as installer,
                 patch.dict(os.environ, environment, clear=True),
@@ -3600,7 +3741,18 @@ class CPULaunchTests(unittest.TestCase):
         command.assert_called_once()
         installer.assert_not_called()
 
+    @staticmethod
+    def preparation_usage(path, **kwargs):
+        return (
+            runtime.AllocationSnapshot(100, 10, 4096, False)
+            if path == provision.COURSE
+            else runtime.AllocationSnapshot(30, 3, 4096, False)
+        )
+
     def test_membership_job_restarts_quota_and_allocation_fail_closed_before_installer(self):
+        observation = patch.object(runtime, "course_allocation", side_effect=self.preparation_usage)
+        observation.start()
+        self.addCleanup(observation.stop)
         job_text = (
             f"JobId=123 JobName={self.intent['job_name']} UserId=fbrunner3(3030262) "
             "JobState=RUNNING Partition=coc-cpu Account=coc QOS=coc-ice NumNodes=1 NumCPUs=2 "

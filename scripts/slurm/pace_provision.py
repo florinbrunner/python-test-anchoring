@@ -45,6 +45,44 @@ MAX_RECEIPT = 10_000_000
 # and the bounded launch log must still fit after crediting consumed reserve.
 FINAL_RECEIPT_BYTES = 5 * MAX_RECEIPT + 26_000_000 + MAX_LOG_BYTES + 16 * 65536
 FINAL_RECEIPT_ENTRIES = 16
+STARTUP_DIRECTORIES = (
+    "home",
+    "tmp",
+    "cache",
+    "cache/huggingface",
+    "cache/torch",
+    "cache/triton",
+    "cache/vllm",
+    "staging",
+    "staging/wheels",
+    "venvs",
+)
+ATTEMPT_RECORDS = frozenset(
+    {
+        "admission.json",
+        "inputs.json",
+        "stage.json",
+        "stage-command.json",
+        "extract.json",
+        "extract-command.json",
+        "venv-command.json",
+        "venv-scheme.json",
+        "layout.json",
+        "layout-command.json",
+        "pre-pip-requirements.json",
+        "pre-pip-admission.json",
+        "pip-command.json",
+        "inventory.json",
+        "inventory-command.json",
+        "outcome.json",
+        "failure.json",
+    }
+)
+# Existing provisional Python 3.11 --without-pip --copies allowance. The finite
+# entry set covers its directories, three interpreter copies, four activation
+# scripts, pyvenv.cfg and the expected lib64 link; reconcile before proceeding.
+VENV_BYTES = 256_000_000
+VENV_ENTRIES = 16
 FILES = frozenset(
     {
         "scripts/slurm/__init__.py",
@@ -84,7 +122,11 @@ FILES = frozenset(
 
 @dataclass(frozen=True)
 class ReviewedInputs:
-    """Exact exported files; its canonical digest must be reviewed separately."""
+    """Exact files and rounding estimate; the historical field name is retained.
+
+    allocation_unit_upper_bound is a reviewed layout model, not a universal
+    server-allocation guarantee. Observed disagreement requires recalibration.
+    """
 
     files: dict[str, str]
     allocation_unit_upper_bound: int
@@ -274,8 +316,8 @@ def fresh_admission(
     job_id: str,
     deadline: float,
     *,
-    required_bytes: int = CEILING,
-    required_entries: int = ENTRY_CEILING,
+    required_bytes: int,
+    required_entries: int,
 ) -> Admission:
     """Verify live job metadata; the launcher separately proves process membership."""
     if any(type(value) is not int or value < 0 for value in (required_bytes, required_entries)):
@@ -324,26 +366,186 @@ def fresh_admission(
 
 
 def _charged(snapshot: runtime.AllocationSnapshot, unit: int) -> int:
-    """Upper-bound per-entry rounding when the reviewed unit is larger.
+    """Conservatively round measured usage under the reviewed layout estimate.
 
     Both units are powers of two; each entry can need at most their difference
     beyond its measured allocation/rounded-size maximum. This also charges dirs
     and the expected link. It never subtracts observed allocated blocks.
     """
     if unit < snapshot.allocation_unit or unit % snapshot.allocation_unit:
-        raise ValueError("Observed allocation unit exceeds reviewed bound")
+        raise ValueError("Observed allocation unit exceeds reviewed estimate; recalibration required")
     return snapshot.bytes + (unit - snapshot.allocation_unit) * snapshot.entries
 
 
-def _bootstrap_reservation(path: Path, bootstrap: wheels.Wheel, unit: int, deadline: float) -> int:
+def _staging_inputs(inputs: ReviewedInputs, checkout: Path) -> tuple[wheels.Wheel, ...]:
+    admitted = wheels.load_inventory(
+        checkout / "records/compute/2026-11-07-wheel-admission",
+        checkout / "requirements/inference.txt",
+        manifest_sha256=inputs.files["records/compute/2026-11-07-wheel-admission/SHA256SUMS"],
+    )
+    bootstrap = install.load_bootstrap(
+        checkout / "records/compute/2026-11-07-installer-bootstrap",
+        checkout / "requirements/dev.txt",
+        manifest_sha256=inputs.files["records/compute/2026-11-07-installer-bootstrap/SHA256SUMS"],
+    )
+    return (*admitted, bootstrap)
+
+
+def _staging_growth(staged: tuple[wheels.Wheel, ...], unit: int) -> tuple[int, int]:
+    # One file and one unit of parent-directory growth per exact pinned wheel.
+    return sum(((wheel.size + unit - 1) // unit + 1) * unit for wheel in staged), len(staged)
+
+
+def _startup_growth(unit: int) -> tuple[int, int]:
+    children: dict[str, list[str]] = {}
+    for name in STARTUP_DIRECTORIES:
+        path = Path(name)
+        children.setdefault(str(path.parent), []).append(path.name)
+    growth = len(STARTUP_DIRECTORIES) * unit
+    growth += sum(
+        ((sum(len(name.encode()) + 256 for name in names) + unit - 1) // unit) * unit
+        for names in children.values()
+    )
+    return growth, len(STARTUP_DIRECTORIES)
+
+
+def initial_requirements(inputs: ReviewedInputs, checkout: Path) -> dict[str, int]:
+    """Bind absent-root admission through staging, not an unknown installed peak.
+
+    The 2 GB reserve already includes future checkout/log/attempt bytes. Only
+    their finite entries are added separately. Bootstrap, venv and pip each get
+    their own later measured admission before effects.
+    """
+    unit = inputs.allocation_unit_upper_bound
+    stage_bytes, stage_entries = _staging_growth(_staging_inputs(inputs, checkout), unit)
+    startup_bytes, startup_entries = _startup_growth(unit)
+    exported = {Path("checkouts/pilot") / name for name in FILES}
+    exported_dirs = {parent for name in exported for parent in name.parents} - {Path(".")}
+    return {
+        "staging_bytes": stage_bytes,
+        "staging_entries": stage_entries,
+        # Course root and its entry in the home parent; startup includes later
+        # growth of the root itself. No checkout bytes are counted twice.
+        "required_bytes": stage_bytes + startup_bytes + 2 * unit + RESERVE,
+        "required_entries": stage_entries
+        + startup_entries
+        + 1
+        + len(exported)
+        + len(exported_dirs)
+        + 2
+        + 1
+        + len(ATTEMPT_RECORDS),
+    }
+
+
+def _phase_requirements(
+    additional_bytes: int,
+    additional_entries: int,
+    unit: int,
+    deadline: float,
+    *,
+    attempt: Path | None,
+    remaining_record_entries: int | None = None,
+) -> dict[str, Any]:
+    """Measure current U and disjoint record usage C; remaining reserve R = 2 GB - C."""
+    if any(type(value) is not int or value < 0 for value in (additional_bytes, additional_entries)):
+        raise ValueError("Invalid phase growth")
+    reserve_paths = [COURSE / "checkouts", COURSE / "logs"]
+    if attempt is not None:
+        reserve_paths.append(attempt)
+
+    def reserve_usage() -> dict[str, runtime.AllocationSnapshot]:
+        return {path.name: runtime.course_allocation(path, deadline=deadline) for path in reserve_paths}
+
+    consumed = reserve_usage()
+    snapshot = runtime.course_allocation(COURSE, deadline=deadline)
+    if consumed != reserve_usage():
+        raise ValueError("Reserve allocation changed during admission")
+    existing_bytes = _charged(snapshot, unit)
+    consumed_bytes = sum(_charged(item, unit) for item in consumed.values())
+    if (
+        consumed_bytes > existing_bytes
+        or sum(item.entries for item in consumed.values()) > snapshot.entries
+        or consumed_bytes + FINAL_RECEIPT_BYTES > RESERVE
+    ):
+        raise ValueError("Inconsistent or exhausted checkout/log/result reserve")
+    if remaining_record_entries is None:
+        remaining_record_entries = (
+            len(ATTEMPT_RECORDS) + 1 if attempt is None else len(ATTEMPT_RECORDS - set(os.listdir(attempt)))
+        )
+    remaining_bytes = RESERVE - consumed_bytes
+    required_bytes = additional_bytes + remaining_bytes
+    required_entries = additional_entries + remaining_record_entries
+    return {
+        "existing": asdict(snapshot),
+        "existing_charged_bytes": existing_bytes,
+        "reserve_consumed": {name: asdict(item) for name, item in consumed.items()},
+        "remaining_reserve_bytes": remaining_bytes,
+        "remaining_reserve_entries": remaining_record_entries,
+        "required_bytes": required_bytes,
+        "required_entries": required_entries,
+        "course_budget_fits": existing_bytes + required_bytes <= CEILING
+        and snapshot.entries + required_entries <= ENTRY_CEILING,
+    }
+
+
+def _admit_phase(job_id: str, requirements: dict[str, Any], unit: int, deadline: float) -> Admission:
+    if not requirements["course_budget_fits"]:
+        raise ValueError("Phase peak exceeds course budget")
+    admission = fresh_admission(
+        job_id,
+        deadline,
+        required_bytes=requirements["required_bytes"],
+        required_entries=requirements["required_entries"],
+    )
+    if admission.allocation_unit > unit:
+        raise ValueError("Observed allocation unit exceeds reviewed estimate; recalibration required")
+    return admission
+
+
+def _subtree_budget(requirements: dict[str, Any], admission: Admission, subtree: Path) -> int:
+    """A primitive's total subtree allowance includes its existing usage once."""
+    growth = (
+        min(
+            CEILING - requirements["existing_charged_bytes"],
+            admission.quota_free_bytes_lower_bound,
+            admission.filesystem_free_bytes,
+        )
+        - requirements["remaining_reserve_bytes"]
+    )
+    growth = min(growth, requirements["required_bytes"] - requirements["remaining_reserve_bytes"])
+    return wheels.allocated_bytes(subtree) + growth
+
+
+def _reconcile_growth(before: dict[str, Any], after: dict[str, Any], entries: int) -> None:
+    """Compare the completed phase with its estimate, excluding record growth."""
+    consumed_growth = before["remaining_reserve_bytes"] - after["remaining_reserve_bytes"]
+    record_entries_before = sum(item["entries"] for item in before["reserve_consumed"].values())
+    record_entries_after = sum(item["entries"] for item in after["reserve_consumed"].values())
+    if (
+        after["existing_charged_bytes"] - before["existing_charged_bytes"] - consumed_growth
+        > before["required_bytes"] - before["remaining_reserve_bytes"]
+        or after["existing"]["entries"]
+        - before["existing"]["entries"]
+        - (record_entries_after - record_entries_before)
+        > entries
+        or not after["course_budget_fits"]
+    ):
+        raise ValueError("Observed phase growth exceeds reviewed estimate; recalibration required")
+
+
+def _bootstrap_reservation(
+    path: Path, bootstrap: wheels.Wheel, unit: int, deadline: float
+) -> tuple[int, int]:
     parent = wheels._directory(path.parent, private=True)
     try:
         fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
         with os.fdopen(fd, "rb") as source:
             wheels._verify(source, bootstrap, deadline)
             with zipfile.ZipFile(source) as archive:
-                _, reserved = install._extraction_layout(archive.infolist(), unit)
-                return reserved + unit
+                members = archive.infolist()
+                directories, reserved = install._extraction_layout(members, unit)
+                return reserved + unit, len(directories) + sum(not item.is_dir() for item in members)
     finally:
         os.close(parent)
 
@@ -558,44 +760,14 @@ def _pre_pip_requirements(
     ):
         raise ValueError("Invalid remaining installation layout")
     estimate = layout.InstallationLayout(**values)
-    reserve_paths = (COURSE / "checkouts", COURSE / "logs", attempt)
-
-    def reserve_usage() -> dict[str, runtime.AllocationSnapshot]:
-        return {path.name: runtime.course_allocation(path, deadline=deadline) for path in reserve_paths}
-
-    consumed = reserve_usage()
-    snapshot = runtime.course_allocation(COURSE, deadline=deadline)
-    if consumed != reserve_usage():
-        raise ValueError("Reserve allocation changed during admission")
-    unit = inputs.allocation_unit_upper_bound
-    existing_bytes = _charged(snapshot, unit)
-    consumed_bytes = sum(_charged(item, unit) for item in consumed.values())
-    consumed_entries = sum(item.entries for item in consumed.values())
-    if (
-        consumed_bytes > existing_bytes
-        or consumed_entries > snapshot.entries
-        or consumed_bytes + FINAL_RECEIPT_BYTES > RESERVE
-    ):
-        raise ValueError("Inconsistent or exhausted checkout/log/result reserve")
-    remaining_bytes = RESERVE - consumed_bytes
-    remaining_entries = FINAL_RECEIPT_ENTRIES
-    required_bytes = estimate.additional_bytes + remaining_bytes
-    required_entries = estimate.additional_entries + remaining_entries
-    result = {
-        "layout_sha256": expected_output["receipt_sha256"],
-        "existing": asdict(snapshot),
-        "existing_charged_bytes": existing_bytes,
-        "layout": values,
-        "reserve_consumed": {name: asdict(item) for name, item in consumed.items()},
-        "remaining_reserve_bytes": remaining_bytes,
-        "remaining_reserve_entries": remaining_entries,
-        "required_bytes": required_bytes,
-        "required_entries": required_entries,
-        "course_budget_fits": (
-            existing_bytes + required_bytes <= CEILING
-            and snapshot.entries + required_entries <= ENTRY_CEILING
-        ),
-    }
+    result = _phase_requirements(
+        estimate.additional_bytes,
+        estimate.additional_entries,
+        inputs.allocation_unit_upper_bound,
+        deadline,
+        attempt=attempt,
+        remaining_record_entries=FINAL_RECEIPT_ENTRIES,
+    ) | {"layout_sha256": expected_output["receipt_sha256"], "layout": values}
     if not result["course_budget_fits"]:
         _write(attempt / "pre-pip-requirements.json", result)
         raise ValueError("Installed peak exceeds course budget")
@@ -634,23 +806,39 @@ def _worker(arguments: list[str]) -> None:
     )
     wheelhouse = COURSE / "staging/wheels"
     venv = COURSE / "venvs/inference"
+    unit = inputs.allocation_unit_upper_bound
+    attempt = COURSE / attempt_name
     if phase == "stage":
-        for wheel in (*admitted, bootstrap):
-            snapshot = runtime.course_allocation(COURSE, deadline=deadline)
-            unit = inputs.allocation_unit_upper_bound
-            reserved = ((wheel.size + unit - 1) // unit + 1) * unit
-            if _charged(snapshot, unit) + reserved + RESERVE > CEILING:
-                raise ValueError("Staged wheel exceeds reviewed allocation bound")
-            available = CEILING - RESERVE - snapshot.bytes + wheels.allocated_bytes(wheelhouse)
+        pending = (*admitted, bootstrap)
+        requirements = _phase_requirements(
+            *_staging_growth(pending, unit),
+            unit,
+            deadline,
+            attempt=attempt,
+        )
+        admission = _admit_phase(spec["job_id"], requirements, unit, deadline)
+        available = _subtree_budget(requirements, admission, wheelhouse)
+        for index, wheel in enumerate(pending):
+            current = _phase_requirements(
+                *_staging_growth(pending[index:], unit),
+                unit,
+                deadline,
+                attempt=attempt,
+            )
+            if not current["course_budget_fits"]:
+                raise ValueError("Staged wheel exceeds reviewed phase budget")
             wheels.stage_wheel(wheel, wheelhouse, deadline=deadline, max_allocated_bytes=available)
-        result: Any = {"staged_wheels": len(admitted) + 1}
+        _reconcile_growth(
+            requirements,
+            _phase_requirements(0, 0, unit, deadline, attempt=attempt),
+            len(pending),
+        )
+        result: Any = {"staged_wheels": len(pending), "requirements": requirements}
     elif phase == "extract":
-        snapshot = runtime.course_allocation(COURSE, deadline=deadline)
-        unit = inputs.allocation_unit_upper_bound
-        reserved = _bootstrap_reservation(wheelhouse / bootstrap.filename, bootstrap, unit, deadline)
-        if _charged(snapshot, unit) + reserved + RESERVE > CEILING:
-            raise ValueError("Bootstrap exceeds reviewed allocation bound")
-        available = CEILING - RESERVE - snapshot.bytes + wheels.allocated_bytes(COURSE / "staging")
+        growth = _bootstrap_reservation(wheelhouse / bootstrap.filename, bootstrap, unit, deadline)
+        requirements = _phase_requirements(*growth, unit, deadline, attempt=attempt)
+        admission = _admit_phase(spec["job_id"], requirements, unit, deadline)
+        available = _subtree_budget(requirements, admission, COURSE / "staging")
         install.extract_bootstrap(
             wheelhouse / bootstrap.filename,
             bootstrap,
@@ -658,7 +846,12 @@ def _worker(arguments: list[str]) -> None:
             deadline=deadline,
             max_allocated_bytes=available,
         )
-        result = {"bootstrap": "pip26.3"}
+        _reconcile_growth(
+            requirements,
+            _phase_requirements(0, 0, unit, deadline, attempt=attempt),
+            growth[1],
+        )
+        result = {"bootstrap": "pip26.3", "requirements": requirements}
     elif phase == "layout":
         bindings = _wheel_bindings(admitted)
         estimate = layout.estimate_installation(
@@ -722,34 +915,32 @@ def _run_prepared(inputs: ReviewedInputs, *, reviewed_sha256: str, job_id: str) 
         raise ValueError("Invalid job ID")
     deadline = time.monotonic() + 1770
     _verify_inputs(inputs, reviewed_sha256, prepared_only=True, job_id=job_id)
-    admission = fresh_admission(job_id, deadline)
-    if admission.allocation_unit > inputs.allocation_unit_upper_bound:
-        raise ValueError("Observed allocation unit exceeds reviewed bound")
+    unit = inputs.allocation_unit_upper_bound
+    stage_bytes, stage_entries = _staging_growth(_staging_inputs(inputs, CHECKOUT), unit)
+    startup_bytes, startup_entries = _startup_growth(unit)
+    initial = _phase_requirements(
+        stage_bytes + startup_bytes,
+        stage_entries + startup_entries,
+        unit,
+        deadline,
+        attempt=None,
+    )
+    admission = _admit_phase(job_id, initial, unit, deadline)
     deadline = min(deadline, time.monotonic() + admission.remaining_seconds - 20)
     attempt = COURSE / f"attempt-{uuid.uuid4()}"
     os.mkdir(attempt, 0o700)
-    _write(attempt / "admission.json", asdict(admission))
+    _write(attempt / "admission.json", asdict(admission) | {"requirements": initial})
     spec = {
         "files": inputs.files,
         "allocation_unit_upper_bound": inputs.allocation_unit_upper_bound,
         "reviewed_sha256": reviewed_sha256,
         "phase_seconds": max(1, deadline - time.monotonic()),
+        "job_id": job_id,
     }
     _write(attempt / "inputs.json", spec)
     spec_hash = hashlib.sha256(wheels._read(attempt / "inputs.json")).hexdigest()
     try:
-        for relative in (
-            "home",
-            "tmp",
-            "cache",
-            "cache/huggingface",
-            "cache/torch",
-            "cache/triton",
-            "cache/vllm",
-            "staging",
-            "staging/wheels",
-            "venvs",
-        ):
+        for relative in STARTUP_DIRECTORIES:
             os.mkdir(COURSE / relative, 0o700)
         code = "import sys; sys.path.insert(0,sys.argv[1]); from scripts.slurm.pace_provision import _worker; _worker(sys.argv[2:])"
 
@@ -776,12 +967,10 @@ def _run_prepared(inputs: ReviewedInputs, *, reviewed_sha256: str, job_id: str) 
 
         phase("stage")
         phase("extract")
-        snapshot = runtime.course_allocation(COURSE, deadline=deadline)
-        if (
-            _charged(snapshot, inputs.allocation_unit_upper_bound) + 256_000_000 + RESERVE > CEILING
-            or metadata.KNOWN_PYTHON.stat().st_size > 20_000_000
-        ):
-            raise ValueError("Insufficient empty-venv allowance")
+        requirements = _phase_requirements(VENV_BYTES, VENV_ENTRIES, unit, deadline, attempt=attempt)
+        _admit_phase(job_id, requirements, unit, deadline)
+        if metadata.KNOWN_PYTHON.stat().st_size > 20_000_000:
+            raise ValueError("Base interpreter exceeds provisional empty-venv estimate")
         _command(
             [
                 str(metadata.KNOWN_PYTHON),
@@ -797,6 +986,8 @@ def _run_prepared(inputs: ReviewedInputs, *, reviewed_sha256: str, job_id: str) 
             deadline,
             receipt=attempt / "venv-command.json",
         )
+        after_venv = _phase_requirements(0, 0, unit, deadline, attempt=attempt)
+        _reconcile_growth(requirements, after_venv, VENV_ENTRIES)
         _venv_admission(deadline, attempt / "venv-scheme.json")
         output = phase("layout")
         requirements = _pre_pip_requirements(inputs, reviewed_sha256, attempt, spec_hash, output, deadline)
@@ -810,7 +1001,7 @@ def _run_prepared(inputs: ReviewedInputs, *, reviewed_sha256: str, job_id: str) 
         finally:
             _write(attempt / "pre-pip-requirements.json", requirements)
         if refreshed.allocation_unit > inputs.allocation_unit_upper_bound:
-            raise ValueError("Observed allocation unit exceeds reviewed bound")
+            raise ValueError("Observed allocation unit exceeds reviewed estimate; recalibration required")
         deadline = min(deadline, time.monotonic() + refreshed.remaining_seconds - 20)
         _write(attempt / "pre-pip-admission.json", asdict(refreshed))
         _command(
@@ -867,8 +1058,10 @@ def run_prepared(inputs: ReviewedInputs, *, reviewed_sha256: str, job_id: str) -
     membership and whole-job time/resource enforcement. Matching scontrol job
     metadata on the same node does not establish that membership. This callable
     neither submits a job nor grants authority from a digest or environment var.
-    The reviewed allocation-unit upper bound requires independent filesystem
-    policy evidence; statvfs fragment size alone does not supply that proof.
+    The historical allocation-unit field binds a reviewed rounding estimate,
+    initially based on the observed fragment size. Measured disagreement stops
+    dependent work for reviewed recalibration; no universal charging proof or
+    separate allocation probe is required.
     """
     previous = os.umask(0o077)
     try:

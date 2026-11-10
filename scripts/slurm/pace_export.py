@@ -3,7 +3,7 @@
 This creates a reviewable artifact, not a remote deployment or launcher. The
 allocation record and its justification are bound as supplied evidence; their
 truth and applicability require independent review. Transfer, current task
-authority, filesystem policy and actual CPU-job/cgroup membership remain lead
+authority, current capacity and actual CPU-job/cgroup membership remain lead
 launch obligations. No environment variable or digest establishes those facts.
 Filesystem deadline checks are cooperative; a stalled filesystem needs external
 process supervision. Only the local Git subprocesses have enforced timeouts.
@@ -36,7 +36,7 @@ def _canonical(value: Any) -> bytes:
 
 def _unit(value: int) -> None:
     if type(value) is not int or not 4096 <= value <= 65536 or value & (value - 1):
-        raise ValueError("Unsupported allocation upper bound")
+        raise ValueError("Unsupported allocation rounding estimate")
 
 
 def _git(source: Path, args: list[str], deadline: float) -> bytes:
@@ -172,7 +172,7 @@ def export_prepared(
         or len(allocation_justification.encode()) > 2048
         or any(ord(char) < 32 and char != "\n" for char in allocation_justification)
     ):
-        raise ValueError("Explicit bounded allocation justification required")
+        raise ValueError("Explicit allocation estimate provenance required")
     if not destination.is_absolute() or ".." in destination.parts or not destination.name:
         raise ValueError("Expected a new absolute bundle path")
     if destination.is_relative_to(source) or source.is_relative_to(destination):
