@@ -9152,6 +9152,31 @@ class IndependentAttemptStatusTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.api.validate(changed, self.name, self.bounds)
 
+    def test_accounting_timestamps_are_sanitized_for_nonterminal_jobs(self):
+        valid = self.collect({"squeue": ("ok", 0, self.queue), "sacct": ("ok", 0, self.account)})
+        for field, bad in (
+            ("end", "PRIVATE-DIAGNOSTIC"),
+            ("end", "unknown"),
+            ("end", "2026-11-10T1:00:00"),
+            ("end", "2026-13-10T17:00:00"),
+            ("submit", "Unknown"),
+            ("submit", "2026-11-10T1:00:00"),
+        ):
+            with self.subTest(field=field, bad=bad):
+                original = b"Unknown" if field == "end" else b"2026-11-10T17:00:00"
+                raw = self.account.replace(original, bad.encode())
+                result = self.collect({"squeue": ("ok", 0, self.queue), "sacct": ("ok", 0, raw)})
+                self.assertEqual(result["queries"][1]["state"], "invalid")
+                self.assertEqual(result["queries"][1]["candidates"], [])
+                self.assertNotIn("PRIVATE-DIAGNOSTIC", json.dumps(result))
+                changed = copy.deepcopy(valid)
+                changed["queries"][1]["candidates"][0][field] = bad
+                with self.assertRaises(ValueError):
+                    self.api.validate(changed, self.name, self.bounds)
+        raw = self.account.replace(b"Unknown", b"2026-11-10T18:00:00")
+        result = self.collect({"squeue": ("ok", 0, self.queue), "sacct": ("ok", 0, raw)})
+        self.assertEqual(result["queries"][1]["state"], "matched")
+
 
 class AttemptObserverRunnerTests(unittest.TestCase):
     """Trusted local fixtures only: no remote transport or research code execution."""
@@ -9664,6 +9689,36 @@ class AttemptObserverRunnerTests(unittest.TestCase):
             self.runner.decode(self.receipt.read_bytes())["local_transport"]["error_category"], "timeout"
         )
         self.assertNotIn(b"private error", self.receipt.read_bytes())
+
+    def test_short_post_frame_tail_is_hashed_on_timeout_and_interruption(self):
+        from scripts.slurm import pace_manual_transport as transport
+
+        tail = b"partial-tail"
+        for error in (TimeoutError, KeyboardInterrupt):
+
+            def relay(argv, frame, spec, terminal, display, seconds, application, failure=error, **options):
+                application(self.frame() + tail)
+                raise failure("private transport detail")
+
+            receipt = self.root / (error.__name__ + ".json")
+            with (
+                patch.object(self.api.sys, "stdin", SimpleNamespace(fileno=lambda: 0)),
+                patch.object(self.api.sys, "stdout", SimpleNamespace(buffer=io.BytesIO())),
+                patch.object(transport, "_relay", side_effect=relay),
+            ):
+                with self.assertRaises(error):
+                    self.api._run_session(self.request, self.raw, [], receipt, time.monotonic() + 5)
+            value = self.runner.decode(receipt.read_bytes())
+            self.assertIn("validated_application_result", value)
+            self.assertEqual(value["local_transport"]["status"], "failed")
+            self.assertIsNone(value["local_transport"]["exit_code"])
+            self.assertEqual(value["local_transport"]["incomplete_output_bytes"], 0)
+            self.assertEqual(
+                value["local_transport"]["unexpected_tail"],
+                {"state": "unexpected", "bytes": len(tail), "sha256": self.runner.digest(tail)},
+            )
+            self.assertNotIn(tail, receipt.read_bytes())
+            self.assertNotIn(b"private transport detail", receipt.read_bytes())
 
 
 if __name__ == "__main__":

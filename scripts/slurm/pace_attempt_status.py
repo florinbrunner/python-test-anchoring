@@ -24,6 +24,12 @@ FORMAT = "%Y-%m-%dT%H:%M:%S"
 COVERAGE = "snapshots_only;empty_history_is_not_absence;held_jobs_may_lack_eligible_time"
 
 
+def _utc_time(text: str) -> datetime:
+    if re.fullmatch(r"[0-9]{4}(-[0-9]{2}){2}T[0-9]{2}(:[0-9]{2}){2}", text) is None:
+        raise ValueError("Accounting timestamp must use exact UTC seconds")
+    return datetime.strptime(text, FORMAT).replace(tzinfo=UTC)
+
+
 def window(value: Any) -> dict[str, str]:
     if type(value) is not dict or set(value) != {"start", "end"}:
         raise ValueError("An explicit accounting window is required")
@@ -82,7 +88,9 @@ def candidates(tool: str, raw: bytes, name: str, bounds: dict[str, str]) -> list
     job_id = rows[0].split("|", 1)[0].strip()
     row = scheduler.accounting_row(text, job_id, name)
     assert row is not None
-    submitted = datetime.strptime(row["submit"], FORMAT).replace(tzinfo=UTC)
+    submitted = _utc_time(row["submit"])
+    if row["end"] != "Unknown":
+        _utc_time(row["end"])
     start, end = (datetime.strptime(bounds[k], FORMAT).replace(tzinfo=UTC) for k in ("start", "end"))
     if not start <= submitted <= end:
         raise ValueError("Allocation submission falls outside reviewed window")

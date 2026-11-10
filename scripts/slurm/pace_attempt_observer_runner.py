@@ -852,6 +852,9 @@ def _run_session(
         )
         raise
     finally:
+        if replies.result is not None and replies.pending:
+            replies._tail(bytes(replies.pending))
+            replies.pending.clear()
         result["local_transport"] = {
             "status": "complete" if completed else "failed",
             "exit_code": exit_code,
