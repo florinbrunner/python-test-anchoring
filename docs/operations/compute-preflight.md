@@ -1371,8 +1371,36 @@ scheduler evidence; missing rows, disagreement, accounting lag, successful
 containment is not inferred from scheduler state.
 
 A separate operation-bound application result follows upload completion and is
-saved to an exclusive local receipt. Partial failures remain available for
-reconciliation. No automatic retry, cleanup, GPU/model work or other-project
-mutation is added. The package must be prepared again from the reviewed plan
-amendment after a real owner scope decision; the original decision need not be
-asked again merely because those bound bytes change.
+saved to an exclusive local receipt. It must match the operation, attempt, mode
+and fixed result schema. A failed session retains an overall unknown outcome and
+unverified termination; a previously validated result is retained separately as
+`validated_application_result`. `local_transport` records upload verification,
+authority replies prepared (not proof of their delivery or remote action), fixed
+diagnostic categories and incomplete byte counts. Unframed output and exception
+messages are never saved. Only the exact outer SSH connection-close diagnostic
+is accepted after a validated result; other output, duplicate results and foreign
+protocol frames remain fatal. The corrected loader emits a fixed framed refusal
+for import or validation errors instead of an unframed traceback.
+
+An already consumed launch with an original unknown receipt must not be prepared
+or launched again. `prepare-reconciliation --package ORIGINAL --destination NEW
+--launch-receipt ORIGINAL_RECEIPT --receipt ABSOLUTE_NEW_RECEIPT --author-session UUID`
+creates only a separate review-requirements record. It binds the original launch
+marker and receipt, original manifest and reconciliation bytes, the clean current
+controller commit and client file hashes, and the fresh output path. It does not
+change the original package or create another attempt. The original launch and
+reconciliation requests must have identical intent, plan, modules and transport.
+
+After a distinct engineering reviewer records that exact requirement set on
+PR110, the owner-manual `reconcile-existing --package ORIGINAL --recovery NEW
+--launch-receipt ORIGINAL_RECEIPT --main MAIN --review ORIGINAL_REVIEW
+--recovery-review NEW_REVIEW --receipt ABSOLUTE_NEW_RECEIPT` verifies both reviews
+and executes the original stored reconciliation command with the original request
+bytes. The new reviewer must differ from the correction author. This path cannot
+submit, release or request launch authority; historical reconciliation may retain
+an exact recovered job receipt. Launch's original exact-source gate is unchanged.
+
+The old remote loader and its original input hashes remain in force. If that
+loader still fails, or the retained export/journals are missing, reconciliation
+can remain inconclusive. Neither result implies that no remote job exists. No
+automatic retry, cleanup, GPU/model work or other-project mutation is added.

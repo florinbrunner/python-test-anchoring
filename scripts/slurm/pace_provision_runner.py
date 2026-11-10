@@ -176,7 +176,7 @@ def _request(package: Path, mode: str) -> tuple[dict[str, Any], bytes]:
 def _loader_source() -> str:
     # All sources arrive through the independently length/hash-bound upload. The
     # loader then checks every fixed source against the independently bound intent.
-    return """
+    body = """
 import base64,hashlib,importlib.abc,importlib.util,json,sys,types
 request=json.loads(verified_payload)
 intent=request['intent']
@@ -201,6 +201,19 @@ sys.meta_path.insert(0,FixedLoader())
 from scripts.slurm.pace_provision_runner import remote_main
 remote_main(request,sources)
 """
+    # Import/validation failures must not print an unframed traceback through the
+    # merged SSH PTY. Only fixed fields are emitted; no exception text is retained.
+    return (
+        "\ntry:\n"
+        + "\n".join(" " + line for line in body.splitlines())
+        + """
+except Exception:
+ result={'version':1,'operation':request['operation'],'attempt_id':request['intent']['attempt_id'],'mode':request['mode'],'status':'needs_reconciliation','termination':'unverified','error_type':'LoaderError'}
+ raw=(json.dumps(result,sort_keys=True,separators=(',',':'))+'\\n').encode()
+ sys.stdout.buffer.write(('TEAM18-RESULT '+request['operation']+' '+hashlib.sha256(raw).hexdigest()+' ').encode()+base64.b64encode(raw)+b'\\n')
+ sys.stdout.buffer.flush()
+"""
+    )
 
 
 def prepared_command(raw: bytes, operation: str) -> tuple[str, list[str]]:
@@ -321,9 +334,21 @@ def prepare(
     return destination
 
 
-def _verify_review(package: Path, review_path: Path, main: Path, *, deadline: float) -> dict[str, Any]:
+def _verify_review(
+    package: Path,
+    review_path: Path,
+    main: Path,
+    *,
+    deadline: float,
+    excluded_sessions: tuple[str, ...] = (),
+    requirements: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     review = decode(wheels._read(review_path, MAX_RESULT))
-    required = decode(wheels._read(package / "review-requirements.json", MAX_RESULT))
+    required = (
+        requirements
+        if requirements is not None
+        else decode(wheels._read(package / "review-requirements.json", MAX_RESULT))
+    )
     if set(review) != set(required) | {"reviewer_session", "review_source"} or any(
         review.get(k) != v for k, v in required.items()
     ):
@@ -332,6 +357,7 @@ def _verify_review(package: Path, review_path: Path, main: Path, *, deadline: fl
     if str(uuid.UUID(reviewer)) != reviewer or reviewer in {
         launch.REVIEW_RESERVATION[1],
         "f792b533-74a2-4568-b332-e54c7ca96368",
+        *excluded_sessions,
     }:
         raise ValueError("Engineering review requires a distinct reviewer session")
     match = re.fullmatch(
@@ -374,8 +400,12 @@ class AuthorityReplies:
         self.pending = bytearray()
         self.phase = 0
         self.result: dict[str, Any] | None = None
+        self.upload_verified = False
+        self.diagnostics: list[str] = []
 
     def feed(self, raw: bytes) -> bytes:
+        # The relay invokes this callback only after exact upload completion.
+        self.upload_verified = True
         self.pending.extend(raw)
         if len(self.pending) > MAX_RESULT * 2:
             raise ValueError("Runner application output exceeds bound")
@@ -387,7 +417,7 @@ class AuthorityReplies:
             if not line:
                 continue
             if line.startswith(b"TEAM18-AUTH "):
-                if self.request["mode"] != "launch" or self.phase >= len(PHASES):
+                if self.result is not None or self.request["mode"] != "launch" or self.phase >= len(PHASES):
                     raise ValueError("Unexpected authority request")
                 phase = PHASES[self.phase]
                 expected = f"TEAM18-AUTH {self.request['operation']} {phase}".encode()
@@ -407,17 +437,162 @@ class AuthorityReplies:
                 if len(fields) != 4 or fields[1].decode() != self.request["operation"]:
                     raise ValueError("Runner result operation differs")
                 body = base64.b64decode(fields[3], validate=True)
-                if len(body) > MAX_RESULT or digest(body) != fields[2].decode():
-                    raise ValueError("Runner result digest differs")
-                self.result = decode(body)
                 if (
-                    self.result.get("operation") != self.request["operation"]
-                    or self.result.get("attempt_id") != self.request["intent"]["attempt_id"]
+                    len(body) > MAX_RESULT
+                    or digest(body) != fields[2].decode()
+                    or base64.b64encode(body) != fields[3]
                 ):
-                    raise ValueError("Runner result attempt differs")
+                    raise ValueError("Runner result digest differs")
+                result = decode(body)
+                if (
+                    result.get("operation") != self.request["operation"]
+                    or result.get("attempt_id") != self.request["intent"]["attempt_id"]
+                    or type(result.get("version")) is not int
+                    or result["version"] != 1
+                    or result.get("mode") != self.request["mode"]
+                ):
+                    raise ValueError("Runner result binding differs")
+                _validate_result(result, self.request)
+                if result["status"] == "released" and self.phase != len(PHASES):
+                    raise ValueError("Release result preceded launch authority phases")
+                self.result = result
+            elif line == b"Connection to factcheck-hetzner closed." and self.result is not None:
+                if self.diagnostics:
+                    raise ValueError("Duplicate SSH close diagnostic")
+                self.diagnostics.append("ssh_connection_closed")
             else:
                 raise ValueError("Unexpected runner application output")
         return bytes(replies)
+
+
+def _validate_result(result: dict[str, Any], request: dict[str, Any]) -> None:
+    """Validate the fixed application schema before retaining independent evidence."""
+    from scripts.slurm import pace_cpu_scheduler as scheduler
+
+    common = {"version", "operation", "attempt_id", "mode", "status"}
+    status = result.get("status")
+    if status == "needs_reconciliation":
+        if set(result) != common | {"termination", "error_type"} or result["termination"] != "unverified":
+            raise ValueError("Invalid refusal result")
+        if result["error_type"] not in {
+            "ValueError",
+            "OSError",
+            "TimeoutError",
+            "FileNotFoundError",
+            "PermissionError",
+            "RuntimeError",
+            "KeyError",
+            "TypeError",
+            "AssertionError",
+            "LoaderError",
+            "Exception",
+        }:
+            raise ValueError("Invalid refusal category")
+        return
+    if status == "released":
+        if (
+            request["mode"] != "launch"
+            or set(result) != common | {"job", "termination"}
+            or result["termination"] != "unverified"
+        ):
+            raise ValueError("Invalid release result")
+    elif status in {"unknown", "active", "terminal"} and request["mode"] in {"reconcile", "cancel"}:
+        allowed = common | {"job", "scheduler_stopped", "evidence"}
+        allowed.add({"unknown": "reason", "active": "state", "terminal": "allocation"}[status])
+        if request["mode"] == "cancel":
+            allowed.add("cancel_request")
+            if result.get("cancel_request") not in {"requested", "uncertain"}:
+                raise ValueError("Invalid cancellation result")
+        if set(result) != allowed:
+            raise ValueError("Invalid scheduler result fields")
+        if result["scheduler_stopped"] is not (status == "terminal"):
+            raise ValueError("Invalid scheduler termination result")
+        if "reason" in result and result["reason"] not in {
+            "controller_accounting_disagree",
+            "no_terminal_allocation_evidence",
+            "unavailable_or_mismatched_scheduler_evidence",
+        }:
+            raise ValueError("Invalid scheduler reason")
+        if status == "active" and (
+            not isinstance(result.get("state"), str) or re.fullmatch(r"[A-Z_]+", result["state"]) is None
+        ):
+            raise ValueError("Invalid active scheduler state")
+        if status == "terminal":
+            allocation = result.get("allocation")
+            fields = ("id", "name", "principal", "cluster", "state", "exit_code", "end", "submit")
+            if (
+                type(allocation) is not dict
+                or set(allocation) != set(fields)
+                or any(not isinstance(allocation[k], str) for k in fields)
+            ):
+                raise ValueError("Invalid terminal allocation")
+            row = "|".join(
+                (
+                    allocation["id"],
+                    allocation["id"],
+                    allocation["name"],
+                    allocation["principal"],
+                    str(provision.UID),
+                    allocation["cluster"],
+                    allocation["state"],
+                    allocation["exit_code"],
+                    allocation["end"],
+                    allocation["submit"],
+                )
+            )
+            if (
+                scheduler.accounting_row(row, result["job"].get("id", ""), request["intent"]["job_name"])
+                != allocation
+                or allocation["state"] not in scheduler.TERMINAL
+            ):
+                raise ValueError("Terminal allocation differs from intent")
+        evidence = result["evidence"]
+        if not isinstance(evidence, list) or len(evidence) > 16:
+            raise ValueError("Invalid scheduler evidence")
+        for item in evidence:
+            if (
+                type(item) is not dict
+                or set(item) != {"tool", "args", "status", "exit", "stdout"}
+                or item["tool"] not in scheduler.TOOLS
+                or item["status"]
+                not in {"ok", "timeout", "nonzero", "error", "cleanup_incomplete", "output_limit"}
+                or (type(item["exit"]) is not int and not (item["exit"] is None and item["status"] != "ok"))
+                or (item["status"] == "ok" and item["exit"] != 0)
+            ):
+                raise ValueError("Invalid scheduler evidence fields")
+            if (
+                not isinstance(item["args"], list)
+                or len(item["args"]) > 16
+                or any(
+                    not isinstance(arg, str)
+                    or len(arg) > 512
+                    or (
+                        re.fullmatch(r"[A-Za-z0-9_=.,:/-]+", arg) is None
+                        and arg != f"--format={scheduler.ACCOUNT_FORMAT}"
+                    )
+                    for arg in item["args"]
+                )
+            ):
+                raise ValueError("Invalid scheduler evidence arguments")
+            if (
+                not isinstance(item["stdout"], str)
+                or len(item["stdout"]) > 16_384
+                or any(not (32 <= ord(char) < 127 or char in "\n\r\t") for char in item["stdout"])
+            ):
+                raise ValueError("Invalid scheduler evidence output")
+    else:
+        raise ValueError("Invalid runner result status")
+    job = result.get("job")
+    if type(job) is not dict or set(job) != {
+        "id",
+        "name",
+        "principal",
+        "cluster",
+        "intent_sha256",
+        "script_sha256",
+    }:
+        raise ValueError("Invalid result job receipt")
+    scheduler.Scheduler(request["intent"], deadline=time.monotonic() + 1)._receipt(job)
 
 
 def _read_authority(
@@ -622,6 +797,82 @@ def remote_main(request: dict[str, Any], sources: dict[str, bytes]) -> None:
     sys.stdout.buffer.flush()
 
 
+def _receipt_destination(receipt: Path) -> None:
+    destination = wheels._directory(receipt.parent, private=True)
+    try:
+        try:
+            os.stat(receipt.name, dir_fd=destination, follow_symlinks=False)
+        except FileNotFoundError:
+            pass
+        else:
+            raise ValueError("Local receipt already exists")
+    finally:
+        os.close(destination)
+
+
+def _run_session(
+    request: dict[str, Any],
+    raw: bytes,
+    argv: list[str],
+    receipt: Path,
+    acquire: Callable[[], bytes],
+    deadline: float,
+) -> dict[str, Any]:
+    from scripts.slurm import pace_manual_transport as transport
+
+    replies = AuthorityReplies(request, acquire)
+    result: dict[str, Any] = {
+        "version": 1,
+        "operation": request["operation"],
+        "attempt_id": request["intent"]["attempt_id"],
+        "mode": request["mode"],
+        "status": "unknown",
+        "termination": "unverified",
+    }
+    completed = False
+    exit_code = None
+    error_category = None
+    try:
+        spec = transport.TransferSpec(request["operation"], len(raw), digest(raw))
+        outcome = transport._relay(
+            argv,
+            transport.encode_frame(raw, spec),
+            spec,
+            sys.stdin.fileno(),
+            sys.stdout.buffer,
+            deadline - time.monotonic(),
+            replies.feed,
+        )
+        exit_code = outcome.exit_code
+        if outcome.exit_code != 0 or replies.result is None or replies.pending:
+            raise ValueError("Runner session lacks a complete application result")
+        result = dict(replies.result)
+        completed = True
+    except BaseException as error:
+        error_category = (
+            "interrupted"
+            if isinstance(error, KeyboardInterrupt)
+            else "timeout"
+            if isinstance(error, TimeoutError)
+            else "protocol_or_transport_failure"
+        )
+        raise
+    finally:
+        result["local_transport"] = {
+            "status": "complete" if completed else "failed",
+            "exit_code": exit_code,
+            "error_category": error_category,
+            "upload_verified": replies.upload_verified,
+            "authority_replies_prepared": list(PHASES[: replies.phase]),
+            "diagnostics": replies.diagnostics,
+            "incomplete_output_bytes": len(replies.pending),
+        }
+        if not completed and replies.result is not None:
+            result["validated_application_result"] = replies.result
+        _write(receipt, canonical(result))
+    return result
+
+
 def operate(package: Path, mode: str, *, main: Path, review: Path, receipt: Path) -> dict[str, Any]:
     from scripts.slurm import pace_manual_transport as transport
 
@@ -666,48 +917,163 @@ def operate(package: Path, mode: str, *, main: Path, review: Path, receipt: Path
     def acquire() -> bytes:
         return actual_status(main, deadline=deadline)
 
-    destination = wheels._directory(receipt.parent, private=True)
-    try:
-        try:
-            os.stat(receipt.name, dir_fd=destination, follow_symlinks=False)
-        except FileNotFoundError:
-            pass
-        else:
-            raise ValueError("Local receipt already exists")
-    finally:
-        os.close(destination)
+    _receipt_destination(receipt)
     if mode == "launch":
         launch.ReviewAuthority(acquire(), plan, _plan_source(plan, approved=True)).binding(request["intent"])
         _write(
             package / "launch-started.json",
             canonical({"version": 1, "operation": request["operation"], "request_sha256": digest(raw)}),
         )
-    replies = AuthorityReplies(request, acquire)
-    result: dict[str, Any] = {
+    return _run_session(request, raw, argv, receipt, acquire, deadline)
+
+
+def _reconciliation_inputs(
+    package: Path,
+    launch_receipt: Path,
+    receipt: Path,
+    author_session: str,
+) -> tuple[dict[str, Any], bytes, list[str], dict[str, Any], dict[str, Any]]:
+    """Freeze existing bytes; this path never prepares a new attempt or command."""
+    if str(uuid.UUID(author_session)) != author_session:
+        raise ValueError("Invalid correction author session")
+    if not receipt.is_absolute():
+        raise ValueError("Reconciliation receipt must be an absolute path")
+    _receipt_destination(receipt)
+    launched, launch_raw = _request(package, "launch")
+    request, raw = _request(package, "reconcile")
+    if any(request[key] != launched[key] for key in ("intent", "plan", "modules", "transport")):
+        raise ValueError("Reconciliation differs from the original attempt")
+    _plan_source(base64.b64decode(request["plan"], validate=True), approved=True)
+    retained = {
+        "manifest": wheels._read(package / "manifest.json", MAX_RESULT),
+        "requirements": wheels._read(package / "review-requirements.json", MAX_RESULT),
+        "launch_started": wheels._read(package / "launch-started.json", MAX_RESULT),
+        "launch_receipt": wheels._read(launch_receipt, MAX_RESULT),
+        "reconcile_command": wheels._read(package / "command-reconcile.json", 300_000),
+        "launch_request": launch_raw,
+        "reconcile_request": raw,
+    }
+    manifest = decode(retained["manifest"])
+    required = decode(retained["requirements"])
+    command = decode(retained["reconcile_command"])
+    argv = command.get("argv")
+    if not isinstance(argv, list) or not argv or any(not isinstance(arg, str) for arg in argv):
+        raise ValueError("Invalid retained reconciliation command")
+    if (
+        manifest.get("version") != 1
+        or manifest.get("task") != "T030"
+        or manifest.get("source_commit") != request["intent"]["source_commit"]
+        or manifest.get("intent_sha256") != digest(canonical(request["intent"]))
+        or manifest.get("plan_sha256") != request["intent"]["reviewed_plan_sha256"]
+        or manifest.get("requests", {}).get("launch") != digest(launch_raw)
+        or manifest.get("requests", {}).get("reconcile") != digest(raw)
+        or manifest.get("commands", {}).get("reconcile") != digest(canonical(argv))
+        or required
+        != {
+            "version": 1,
+            "task": "T030",
+            "manifest_sha256": digest(retained["manifest"]),
+            "source_commit": request["intent"]["source_commit"],
+            "verdict": "accept",
+        }
+    ):
+        raise ValueError("Original reviewed reconciliation package changed")
+    if decode(retained["launch_started"]) != {
         "version": 1,
-        "operation": request["operation"],
-        "attempt_id": request["intent"]["attempt_id"],
-        "mode": mode,
+        "operation": launched["operation"],
+        "request_sha256": digest(launch_raw),
+    }:
+        raise ValueError("Original launch marker differs")
+    if decode(retained["launch_receipt"]) != {
+        "version": 1,
+        "operation": launched["operation"],
+        "attempt_id": launched["intent"]["attempt_id"],
+        "mode": "launch",
         "status": "unknown",
         "termination": "unverified",
+    }:
+        raise ValueError("Recovery requires the original unknown launch receipt")
+    local_source = Path(__file__).resolve().parents[2]
+    deadline = time.monotonic() + 30
+    if export._git(local_source, ["status", "--porcelain"], deadline).strip():
+        raise ValueError("Reconciliation controller source checkout is not clean")
+    head, files = export._source(local_source, deadline)
+    for name in ("scripts/slurm/pace_manual_transport.py", "scripts/slurm/pace_preflight.py"):
+        raw_file = wheels._read(local_source / name)
+        committed = export._git(local_source, ["show", f"{head}:{name}"], deadline)
+        if raw_file != committed:
+            raise ValueError("Reconciliation client differs from committed source")
+        files[name] = raw_file
+    recovery = {
+        "version": 1,
+        "task": "T030",
+        "purpose": "same-attempt-reconciliation",
+        "verdict": "accept",
+        "source_commit": head,
+        "controller_files": {name: digest(data) for name, data in files.items()},
+        "originals": {name: digest(data) for name, data in retained.items()},
+        "attempt_id": request["intent"]["attempt_id"],
+        "operation": request["operation"],
+        "author_session": author_session,
+        "receipt": str(receipt),
     }
+    return request, raw, argv, required, recovery
+
+
+def prepare_reconciliation(
+    package: Path,
+    destination: Path,
+    *,
+    launch_receipt: Path,
+    receipt: Path,
+    author_session: str,
+) -> Path:
+    """Prepare only a review binding for recovery of an already consumed launch."""
+    *_, required = _reconciliation_inputs(package, launch_receipt, receipt, author_session)
+    parent = wheels._directory(destination.parent, private=True)
     try:
-        spec = transport.TransferSpec(request["operation"], len(raw), digest(raw))
-        outcome = transport._relay(
-            argv,
-            transport.encode_frame(raw, spec),
-            spec,
-            sys.stdin.fileno(),
-            sys.stdout.buffer,
-            deadline - time.monotonic(),
-            replies.feed,
-        )
-        if outcome.exit_code != 0 or replies.result is None or replies.pending:
-            raise ValueError("Runner session lacks a complete application result")
-        result = replies.result
-        return result
+        os.mkdir(destination.name, 0o700, dir_fd=parent)
     finally:
-        _write(receipt, canonical(result))
+        os.close(parent)
+    _write(destination / "review-requirements.json", canonical(required))
+    return destination
+
+
+def reconcile_existing(
+    package: Path,
+    *,
+    recovery: Path,
+    launch_receipt: Path,
+    main: Path,
+    review: Path,
+    recovery_review: Path,
+    receipt: Path,
+) -> dict[str, Any]:
+    from scripts.slurm import pace_manual_transport as transport
+
+    if not sys.stdin.isatty():
+        raise ValueError("Run manually in the owner terminal")
+    prepared = decode(wheels._read(recovery / "review-requirements.json", MAX_RESULT))
+    request, raw, argv, original_required, expected = _reconciliation_inputs(
+        package, launch_receipt, receipt, prepared["author_session"]
+    )
+    if prepared != expected:
+        raise ValueError("Reviewed reconciliation bindings changed")
+    deadline = time.monotonic() + transport.preflight.SESSION_SECONDS
+    _verify_review(package, review, main, deadline=deadline, requirements=original_required)
+    _verify_review(
+        recovery,
+        recovery_review,
+        main,
+        deadline=deadline,
+        requirements=prepared,
+        excluded_sessions=(prepared["author_session"],),
+    )
+
+    def no_authority() -> bytes:
+        raise ValueError("Historical reconciliation cannot request launch authority")
+
+    return _run_session(request, raw, argv, receipt, no_authority, deadline)
 
 
 def main() -> None:
@@ -719,6 +1085,15 @@ def main() -> None:
     prep.add_argument("--allocation-evidence", type=Path, required=True)
     prep.add_argument("--allocation-evidence-sha256", required=True)
     prep.add_argument("--allocation-justification", required=True)
+    recovery_prep = sub.add_parser("prepare-reconciliation")
+    recovery_prep.add_argument("--package", type=Path, required=True)
+    recovery_prep.add_argument("--destination", type=Path, required=True)
+    recovery_prep.add_argument("--launch-receipt", type=Path, required=True)
+    recovery_prep.add_argument("--receipt", type=Path, required=True)
+    recovery_prep.add_argument("--author-session", required=True)
+    recovery = sub.add_parser("reconcile-existing")
+    for option in ("package", "recovery", "launch-receipt", "main", "review", "recovery-review", "receipt"):
+        recovery.add_argument("--" + option, type=Path, required=True)
     for mode in MODES:
         command = sub.add_parser(mode)
         command.add_argument("--package", type=Path, required=True)
@@ -727,12 +1102,16 @@ def main() -> None:
         command.add_argument("--receipt", type=Path, required=True)
     args = vars(parser.parse_args())
     mode = args.pop("mode")
-    if mode == "prepare":
-        path = prepare(**args)
+    if mode in {"prepare", "prepare-reconciliation"}:
+        path = prepare(**args) if mode == "prepare" else prepare_reconciliation(**args)
         print(path)
     else:
         package = args.pop("package")
-        result = operate(package, mode, **args)
+        result = (
+            reconcile_existing(package, **args)
+            if mode == "reconcile-existing"
+            else operate(package, mode, **args)
+        )
         print(
             json.dumps(
                 {key: result.get(key) for key in ("status", "termination", "attempt_id")}, sort_keys=True

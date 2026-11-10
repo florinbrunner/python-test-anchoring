@@ -7019,16 +7019,19 @@ class HomeAssessmentTests(unittest.TestCase):
 
     def test_fixed_read_only_collector_preserves_exact_mount_and_raw_capacity(self):
         with self.fixture() as (parent, fd, commands):
+            # Compare one capacity snapshot: unrelated disk activity can change a later read.
+            raw = os.fstatvfs(fd)
             # These functions would expose content, enumerate children or mutate the fixture.
             with (
+                patch.object(home_remote.os, "fstatvfs", return_value=raw) as capacity,
                 patch.object(home_remote.os, "scandir", side_effect=AssertionError("No walks")),
                 patch.object(Path, "read_bytes", side_effect=AssertionError("No content reads")),
                 patch.object(home_remote.os, "mkdir", side_effect=AssertionError("No writes")),
                 patch.object(home_remote.os, "unlink", side_effect=AssertionError("No writes")),
             ):
                 result = home_remote.collect()
+            capacity.assert_called_once_with(fd)
             self.assertEqual(list(parent.iterdir()), [])
-            raw = os.fstatvfs(fd)
         home_validation.validate_metadata(result)
         self.assertEqual(result["home"]["status"], "ok")
         self.assertEqual(result["home"]["statvfs"]["available_bytes"], raw.f_bavail * raw.f_frsize)
@@ -7735,6 +7738,359 @@ class ProvisionRunnerTests(unittest.TestCase):
             "modules": {},
         }
 
+    @staticmethod
+    def result_frame(request, **changes):
+        from scripts.slurm import pace_provision_runner as runner
+
+        result = {
+            "version": 1,
+            "operation": request["operation"],
+            "attempt_id": request["intent"]["attempt_id"],
+            "mode": request["mode"],
+            "status": "needs_reconciliation",
+            "termination": "unverified",
+            "error_type": "ValueError",
+        } | changes
+        raw = runner.canonical(result)
+        return (
+            f"TEAM18-RESULT {request['operation']} {runner.digest(raw)} ".encode()
+            + base64.b64encode(raw)
+            + b"\n"
+        )
+
+    def test_parser_rejects_invalid_results_before_retaining_them(self):
+        from scripts.slurm import pace_provision_runner as runner
+
+        request = self.request(self.intent, self.authority(self.intent), "reconcile")
+        for changes in (
+            {"mode": "launch"},
+            {"attempt_id": "foreign"},
+            {"version": 2},
+            {"status": "arbitrary"},
+            {"unexpected": "secret must not persist"},
+        ):
+            with self.subTest(changes=changes):
+                replies = runner.AuthorityReplies(request, lambda: self.fail("no authority"))
+                with self.assertRaises(ValueError):
+                    replies.feed(self.result_frame(request, **changes))
+                self.assertIsNone(replies.result)
+        for tail in (
+            self.result_frame(request),
+            b"TEAM18-RESULT foreign invalid bad\n",
+            f"TEAM18-AUTH {request['operation']} root\n".encode(),
+            b"Connection to another-host closed.\n",
+            b"private unexpected output\n",
+        ):
+            replies = runner.AuthorityReplies(request, lambda: self.fail("no authority"))
+            replies.feed(self.result_frame(request))
+            with self.assertRaises(ValueError):
+                replies.feed(tail)
+            assert replies.result is not None
+            self.assertEqual(replies.result["mode"], "reconcile")
+
+    def test_real_pty_tail_and_failure_preserve_only_validated_evidence(self):
+        import pty
+
+        from scripts.slurm import pace_manual_transport as transport
+        from scripts.slurm import pace_provision_runner as runner
+
+        request = self.request(self.intent, self.authority(self.intent), "reconcile")
+        raw = runner.canonical(request)
+        spec = transport.TransferSpec(request["operation"], len(raw), runner.digest(raw))
+        cases = (
+            ("close", self.result_frame(request) + b"Connection to factcheck-hetzner closed.\n", 0, False),
+            ("unexpected", self.result_frame(request) + b"PRIVATE-UNFRAMED-TEXT\n", 0, True),
+            ("nonzero", self.result_frame(request), 7, True),
+            ("loader", b"Traceback: PRIVATE-UNFRAMED-TEXT\n", 1, True),
+            ("partial", self.result_frame(request) + b"PRIVATE-PARTIAL", 0, True),
+        )
+        for name, output, code, fails in cases:
+            with self.subTest(name=name):
+                program = (
+                    transport.bootstrap_source(spec)
+                    + f"\nimport os\nos.write(1,{output!r})\nos._exit({code})\n"
+                )
+                master, terminal = pty.openpty()
+                receipt = self.root / f"pty-{name}.json"
+                try:
+                    with (
+                        patch.object(runner.sys, "stdin", SimpleNamespace(fileno=lambda fd=terminal: fd)),
+                        patch.object(runner.sys, "stdout", SimpleNamespace(buffer=io.BytesIO())),
+                    ):
+                        if fails:
+                            with self.assertRaises(ValueError):
+                                runner._run_session(
+                                    request,
+                                    raw,
+                                    [sys.executable, "-I", "-S", "-B", "-c", program],
+                                    receipt,
+                                    lambda: self.fail("no authority"),
+                                    time.monotonic() + 5,
+                                )
+                        else:
+                            runner._run_session(
+                                request,
+                                raw,
+                                [sys.executable, "-I", "-S", "-B", "-c", program],
+                                receipt,
+                                lambda: self.fail("no authority"),
+                                time.monotonic() + 5,
+                            )
+                finally:
+                    os.close(master)
+                    os.close(terminal)
+                stored = runner.decode(receipt.read_bytes())
+                self.assertTrue(stored["local_transport"]["upload_verified"])
+                self.assertNotIn(b"PRIVATE", receipt.read_bytes())
+                if fails:
+                    self.assertEqual((stored["status"], stored["termination"]), ("unknown", "unverified"))
+                    self.assertEqual(stored["local_transport"]["status"], "failed")
+                    self.assertEqual("validated_application_result" in stored, name != "loader")
+                else:
+                    self.assertEqual(stored["local_transport"]["diagnostics"], ["ssh_connection_closed"])
+
+    def historical_package(self):
+        from scripts.slurm import pace_provision_runner as runner
+
+        package = self.root / "historical-package"
+        package.mkdir(mode=0o700)
+        launched = self.request(self.intent, self.authority(self.intent))
+        request = launched | {"mode": "reconcile", "operation": "cc94ce30-2990-479d-a168-ad0ad90aea0b"}
+        _, argv = runner.prepared_command(runner.canonical(request), request["operation"])
+        for mode, value in (("launch", launched), ("reconcile", request)):
+            (package / f"request-{mode}.json").write_bytes(runner.canonical(value))
+        (package / "command-reconcile.json").write_bytes(runner.canonical({"argv": argv}))
+        manifest = {
+            "version": 1,
+            "task": "T030",
+            "source_commit": self.intent["source_commit"],
+            "intent_sha256": runner.digest(runner.canonical(self.intent)),
+            "plan_sha256": self.intent["reviewed_plan_sha256"],
+            "requests": {
+                mode: runner.digest((package / f"request-{mode}.json").read_bytes())
+                for mode in ("launch", "reconcile")
+            },
+            "commands": {"reconcile": runner.digest(runner.canonical(argv))},
+        }
+        (package / "manifest.json").write_bytes(runner.canonical(manifest))
+        (package / "review-requirements.json").write_bytes(
+            runner.canonical(
+                {
+                    "version": 1,
+                    "task": "T030",
+                    "source_commit": self.intent["source_commit"],
+                    "verdict": "accept",
+                    "manifest_sha256": runner.digest(runner.canonical(manifest)),
+                }
+            )
+        )
+        (package / "launch-started.json").write_bytes(
+            runner.canonical(
+                {
+                    "version": 1,
+                    "operation": launched["operation"],
+                    "request_sha256": manifest["requests"]["launch"],
+                }
+            )
+        )
+        receipt = self.root / "original-launch-receipt.json"
+        receipt.write_bytes(
+            runner.canonical(
+                {
+                    "version": 1,
+                    "operation": launched["operation"],
+                    "attempt_id": self.intent["attempt_id"],
+                    "mode": "launch",
+                    "status": "unknown",
+                    "termination": "unverified",
+                }
+            )
+        )
+        # A later committed client preserves the historical remote source binding.
+        for name in ("pace_manual_transport.py", "pace_preflight.py"):
+            source = Path(__file__).resolve().parents[2] / "scripts/slurm" / name
+            shutil.copyfile(source, self.source / "scripts/slurm" / name)
+        with (self.source / runner.RUNNER_PATH).open("ab") as stream:
+            stream.write(b"\n# inert later controller revision\n")
+        for args in (
+            ["add", "."],
+            [
+                "-c",
+                "user.name=Inert Fixture",
+                "-c",
+                "user.email=fixture@example.invalid",
+                "commit",
+                "--quiet",
+                "-m",
+                "inert client correction",
+            ],
+        ):
+            subprocess.run(
+                ["/usr/bin/git", "-C", str(self.source), *args], check=True, timeout=5, capture_output=True
+            )
+        return package, receipt, request, argv
+
+    def test_reviewed_reconciliation_keeps_original_attempt_command_and_evidence(self):
+        from scripts.slurm import pace_manual_transport as transport
+        from scripts.slurm import pace_provision_runner as runner
+
+        package, original_receipt, request, argv = self.historical_package()
+        before = {path: path.read_bytes() for path in [*package.iterdir(), original_receipt]}
+        recovery = self.root / "recovery-review"
+        receipt = self.root / "new-reconciliation-receipt.json"
+        author = "568dab03-b3d7-4726-9748-228621939a0b"
+        with patch.object(runner, "__file__", str(self.source / runner.RUNNER_PATH)):
+            runner.prepare_reconciliation(
+                package, recovery, launch_receipt=original_receipt, receipt=receipt, author_session=author
+            )
+            required = runner.decode((recovery / "review-requirements.json").read_bytes())
+            self.assertNotEqual(required["source_commit"], self.intent["source_commit"])
+            self.assertIn("scripts/slurm/pace_manual_transport.py", required["controller_files"])
+
+            def relay(actual_argv, frame, spec, terminal, display, seconds, application):
+                self.assertEqual(actual_argv, argv)
+                self.assertEqual(spec.operation, request["operation"])
+                self.assertEqual(
+                    frame, transport.encode_frame(before[package / "request-reconcile.json"], spec)
+                )
+                application(self.result_frame(request))
+                return transport.UploadResult(0, b"")
+
+            with (
+                patch.object(runner.sys.stdin, "isatty", return_value=True),
+                patch.object(runner, "_verify_review") as review,
+                patch.object(transport, "_relay", side_effect=relay),
+            ):
+                result = runner.reconcile_existing(
+                    package,
+                    recovery=recovery,
+                    launch_receipt=original_receipt,
+                    main=self.source,
+                    review=self.root / "old-review",
+                    recovery_review=self.root / "new-review",
+                    receipt=receipt,
+                )
+            self.assertEqual(result["attempt_id"], self.intent["attempt_id"])
+            self.assertEqual(review.call_count, 2)
+            self.assertEqual(review.call_args.kwargs["excluded_sessions"], (author,))
+        self.assertEqual(before, {path: path.read_bytes() for path in before})
+
+    def test_reconciliation_rejects_changed_retained_bindings_before_network(self):
+        from scripts.slurm import pace_manual_transport as transport
+        from scripts.slurm import pace_provision_runner as runner
+
+        package, original_receipt, _, _ = self.historical_package()
+        recovery = self.root / "recovery-review"
+        receipt = self.root / "new-reconciliation-receipt.json"
+        with patch.object(runner, "__file__", str(self.source / runner.RUNNER_PATH)):
+            runner.prepare_reconciliation(
+                package,
+                recovery,
+                launch_receipt=original_receipt,
+                receipt=receipt,
+                author_session="568dab03-b3d7-4726-9748-228621939a0b",
+            )
+            for path, key, value in (
+                (package / "request-reconcile.json", "mode", "launch"),
+                (package / "request-reconcile.json", "transport", "changed"),
+                (package / "launch-started.json", "operation", "foreign"),
+                (original_receipt, "attempt_id", "foreign"),
+                (package / "command-reconcile.json", "argv", ["forbidden"]),
+                (recovery / "review-requirements.json", "source_commit", "0" * 40),
+                (recovery / "review-requirements.json", "receipt", str(self.root / "different.json")),
+            ):
+                original = path.read_bytes()
+                path.chmod(0o600)
+                path.write_bytes(runner.canonical(runner.decode(original) | {key: value}))
+                try:
+                    with (
+                        self.subTest(path=path, key=key),
+                        patch.object(runner.sys.stdin, "isatty", return_value=True),
+                        patch.object(
+                            runner, "_verify_review", side_effect=AssertionError("network forbidden")
+                        ),
+                        patch.object(transport, "_relay", side_effect=AssertionError("remote forbidden")),
+                        self.assertRaises(ValueError),
+                    ):
+                        runner.reconcile_existing(
+                            package,
+                            recovery=recovery,
+                            launch_receipt=original_receipt,
+                            main=self.source,
+                            review=self.root / "old-review",
+                            recovery_review=self.root / "new-review",
+                            receipt=receipt,
+                        )
+                finally:
+                    path.write_bytes(original)
+            with (
+                patch.object(runner.sys.stdin, "isatty", return_value=True),
+                self.assertRaisesRegex(ValueError, "exact reviewed source"),
+            ):
+                runner.operate(
+                    package, "launch", main=self.source, review=self.root / "old-review", receipt=receipt
+                )
+        self.assertFalse(receipt.exists())
+
+    def test_recovery_review_requires_distinct_session_and_exact_original_comment(self):
+        from scripts.slurm import pace_provision_runner as runner
+
+        package = self.root / "review-fixture"
+        package.mkdir(mode=0o700)
+        required = {"version": 1, "purpose": "same-attempt-reconciliation", "verdict": "accept"}
+        review_path = self.root / "recovery-review.json"
+        author = "568dab03-b3d7-4726-9748-228621939a0b"
+        reviewer = "313a2f92-5a3c-4570-a2c6-3c7820a599f4"
+        review = required | {
+            "reviewer_session": author,
+            "review_source": "https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-123",
+        }
+        review_path.write_bytes(runner.canonical(review))
+        with (
+            patch.object(runner, "_bounded", side_effect=AssertionError("network forbidden")),
+            self.assertRaisesRegex(ValueError, "distinct reviewer"),
+        ):
+            runner._verify_review(
+                package,
+                review_path,
+                self.source,
+                deadline=time.monotonic() + 5,
+                requirements=required,
+                excluded_sessions=(author,),
+            )
+        review["reviewer_session"] = reviewer
+        review_path.write_bytes(runner.canonical(review))
+        marker = "T030 command review SHA256: " + runner.digest(
+            runner.canonical({key: value for key, value in review.items() if key != "review_source"})
+        )
+        comment = {"user": {"login": "florinbrunner"}, "body": marker}
+        with patch.object(runner, "_bounded", return_value=runner.canonical(comment)):
+            self.assertEqual(
+                runner._verify_review(
+                    package,
+                    review_path,
+                    self.source,
+                    deadline=time.monotonic() + 5,
+                    requirements=required,
+                    excluded_sessions=(author,),
+                ),
+                review,
+            )
+        with (
+            patch.object(
+                runner, "_bounded", return_value=runner.canonical(comment | {"body": "stale review"})
+            ),
+            self.assertRaisesRegex(ValueError, "no longer matches"),
+        ):
+            runner._verify_review(
+                package,
+                review_path,
+                self.source,
+                deadline=time.monotonic() + 5,
+                requirements=required,
+                excluded_sessions=(author,),
+            )
+
     def test_false_plan_refuses_before_network_or_launch_marker(self):
         from scripts.slurm import pace_provision_runner as runner
 
@@ -7805,11 +8161,17 @@ class ProvisionRunnerTests(unittest.TestCase):
         refused = subprocess.run(
             [sys.executable, "-I", "-S", "-B", "-c", source],
             input=transport.encode_frame(tampered, spec),
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
             timeout=10,
         )
-        self.assertNotEqual(refused.returncode, 0)
-        self.assertNotIn(b"unverified", refused.stderr)
+        self.assertEqual(refused.returncode, 0)
+        lines = refused.stdout.splitlines()
+        rejected = runner.AuthorityReplies(request, lambda: self.fail("no authority after loader failure"))
+        rejected.feed(b"\n".join(lines[lines.index(spec.marker("COMPLETE")) + 1 :]) + b"\n")
+        assert rejected.result is not None
+        self.assertEqual(rejected.result["error_type"], "LoaderError")
+        self.assertNotIn(b"Traceback", refused.stdout)
 
     def test_real_pty_authority_phases_are_fresh_ordered_and_result_is_separate(self):
         import pty
@@ -7829,7 +8191,7 @@ class ProvisionRunnerTests(unittest.TestCase):
             + ")\n"
             "from scripts.slurm import pace_provision_runner as r\nq=json.loads(verified_payload)\n"
             "for phase in r.PHASES:\n a=r._read_authority(sys.stdin.buffer,sys.stdout.buffer,q,phase)\n"
-            "result=r.canonical({'version':1,'operation':q['operation'],'attempt_id':q['intent']['attempt_id'],'status':'inert-complete'})\n"
+            "result=r.canonical({'version':1,'operation':q['operation'],'attempt_id':q['intent']['attempt_id'],'mode':q['mode'],'status':'needs_reconciliation','termination':'unverified','error_type':'ValueError'})\n"
             "print('TEAM18-RESULT '+q['operation']+' '+r.digest(result)+' '+base64.b64encode(result).decode(),flush=True)\n"
         )
         calls = []
@@ -7863,7 +8225,7 @@ class ProvisionRunnerTests(unittest.TestCase):
         self.assertEqual(outcome.exit_code, 0)
         self.assertEqual(len(calls), 3)
         assert replies.result is not None
-        self.assertEqual(replies.result["status"], "inert-complete")
+        self.assertEqual(replies.result["status"], "needs_reconciliation")
         self.assertNotIn(authority.status_snapshot, display.getvalue())
         bad = runner.AuthorityReplies(request, acquire)
         with self.assertRaisesRegex(ValueError, "out of order"):
@@ -8265,6 +8627,127 @@ class CPUSchedulerTests(unittest.TestCase):
         self.responses = {"squeue": [self.queue(), self.queue("COMPLETED")], "sacct": ["", ""]}
         self.assertEqual(self.scheduler.reconcile(self.receipt)["status"], "active")
         self.assertEqual(self.scheduler.reconcile(self.receipt)["status"], "unknown")
+
+    def test_reconcile_results_pass_protocol_and_survive_failed_pty_sessions(self):
+        import pty
+
+        from scripts.slurm import pace_manual_transport as transport
+        from scripts.slurm import pace_provision_runner as runner
+
+        request: dict[str, Any] = {
+            "version": 1,
+            "mode": "reconcile",
+            "operation": "cc94ce30-2990-479d-a168-ad0ad90aea0b",
+            "intent": self.intent,
+        }
+        raw = runner.canonical(request)
+        spec = transport.TransferSpec(request["operation"], len(raw), runner.digest(raw))
+        cases: tuple[tuple[str, dict[str, list[str | runtime.CommandResult]], str], ...] = (
+            ("terminal", {"squeue": [""], "sacct": [self.accounting()]}, "terminal"),
+            ("active", {"squeue": [self.queue()], "sacct": [""]}, "active"),
+            ("unknown", {"squeue": [""], "sacct": [""]}, "unknown"),
+            (
+                "timeout",
+                {"squeue": [runtime.CommandResult("timeout", None, b"", True, True, 12345)]},
+                "unknown",
+            ),
+        )
+        for name, responses, status in cases:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as temporary:
+                self.responses = responses
+                self.scheduler.evidence.clear()
+                result = self.scheduler.reconcile(self.receipt) | {
+                    "version": 1,
+                    "operation": request["operation"],
+                    "attempt_id": self.intent["attempt_id"],
+                    "mode": request["mode"],
+                }
+                self.assertEqual(result["status"], status)
+                if name == "timeout":
+                    self.assertIsNone(result["evidence"][0]["exit"])
+                    self.assertEqual(result["reason"], "unavailable_or_mismatched_scheduler_evidence")
+                else:
+                    accounting = next(item for item in result["evidence"] if item["tool"] == "sacct")
+                    self.assertIn("--format=" + self.api.ACCOUNT_FORMAT, accounting["args"])
+                body = runner.canonical(result)
+                frame = (
+                    f"TEAM18-RESULT {request['operation']} {runner.digest(body)} ".encode()
+                    + base64.b64encode(body)
+                    + b"\n"
+                )
+                replies = runner.AuthorityReplies(request, lambda: self.fail("no launch authority"))
+                for offset in range(0, len(frame), 37):
+                    self.assertEqual(replies.feed(frame[offset : offset + 37]), b"")
+                self.assertEqual(replies.result, result)
+
+                output = frame + b"PRIVATE-UNFRAMED-DIAGNOSTIC\n"
+                program = (
+                    transport.bootstrap_source(spec) + f"\nimport os\nos.write(1,{output!r})\nos._exit(1)\n"
+                )
+                master, terminal = pty.openpty()
+                receipt = Path(temporary).resolve() / "failed-session.json"
+                try:
+                    with (
+                        patch.object(runner.sys, "stdin", SimpleNamespace(fileno=lambda fd=terminal: fd)),
+                        patch.object(runner.sys, "stdout", SimpleNamespace(buffer=io.BytesIO())),
+                        self.assertRaisesRegex(ValueError, "Unexpected runner application output"),
+                    ):
+                        runner._run_session(
+                            request,
+                            raw,
+                            [sys.executable, "-I", "-S", "-B", "-c", program],
+                            receipt,
+                            lambda: self.fail("no launch authority"),
+                            time.monotonic() + 5,
+                        )
+                finally:
+                    os.close(master)
+                    os.close(terminal)
+                stored = runner.decode(receipt.read_bytes())
+                self.assertEqual((stored["status"], stored["termination"]), ("unknown", "unverified"))
+                self.assertNotIn("scheduler_stopped", stored)
+                self.assertEqual(stored["validated_application_result"], result)
+                self.assertEqual(stored["local_transport"]["status"], "failed")
+                self.assertTrue(stored["local_transport"]["upload_verified"])
+                self.assertEqual(stored["local_transport"]["authority_replies_prepared"], [])
+                self.assertNotIn(b"PRIVATE", receipt.read_bytes())
+
+    def test_reconcile_protocol_rejects_invalid_exit_statuses_and_percent_arguments(self):
+        from scripts.slurm import pace_provision_runner as runner
+
+        request = {
+            "mode": "reconcile",
+            "operation": "cc94ce30-2990-479d-a168-ad0ad90aea0b",
+            "intent": self.intent,
+        }
+        self.responses = {"squeue": [""], "sacct": [""]}
+        original = self.scheduler.reconcile(self.receipt) | {
+            "version": 1,
+            "operation": request["operation"],
+            "attempt_id": self.intent["attempt_id"],
+            "mode": request["mode"],
+        }
+        for changes in (
+            {"exit": None},
+            {"exit": True},
+            {"exit": 1},
+            {"status": "timeout", "exit": False},
+            {"args": ["--format=" + self.api.ACCOUNT_FORMAT + "%"]},
+            {"args": ["--unreviewed=%20"]},
+        ):
+            with self.subTest(changes=changes):
+                result = copy.deepcopy(original)
+                result["evidence"][1].update(changes)
+                body = runner.canonical(result)
+                frame = (
+                    f"TEAM18-RESULT {request['operation']} {runner.digest(body)} ".encode()
+                    + base64.b64encode(body)
+                    + b"\n"
+                )
+                replies = runner.AuthorityReplies(request, lambda: self.fail("no launch authority"))
+                with self.assertRaisesRegex(ValueError, "Invalid scheduler evidence"):
+                    replies.feed(frame)
+                self.assertIsNone(replies.result)
 
     def test_reconcile_aged_out_job_uses_name_and_keeps_queue_failures_unknown(self):
         observed_run = self.scheduler.run
