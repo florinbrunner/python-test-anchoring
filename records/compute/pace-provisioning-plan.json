@@ -2,7 +2,7 @@
   "version": 1,
   "task": "T030",
   "owner": "Florin lead; Christopher accountable for inference",
-  "status": "Partial preparation; cleanup and read-only home assessment completed and reconciled. Home has 24.55 GB nominal user-quota headroom; concrete home adoption/provisioning proposal in review, no root approval or provisioning.",
+  "status": "Partial preparation; cleanup and read-only home assessment completed and reconciled. Home has 24.55 GB nominal user-quota headroom. November 10 proposal revision removes unnecessary repeated full-budget headroom gates; no root approval or provisioning.",
   "recorded_date": "2026-11-07",
   "launch_authorized": false,
   "provisioning_authorized": false,
@@ -20,7 +20,7 @@
       "metadata_bytes": 131072,
       "session_output_bytes": 262144
     },
-    "remaining_action": "Lead archives the validated home report and prepares an independently reviewed home-root adaptation with concrete allocation/layout and CPU-admission constraints; progress chat presents the resulting owner decision. Home is a plausible capacity route with 24.55 GB nominal user-quota headroom, but the candidate root and provisioning attempt are not yet approved. Do not repeat the consumed collection. Preserve all cleanup receipts, private recovery and original source reports. November 19 readiness and November 26 recovery remain the targets.",
+    "remaining_action": "The home report is archived. Lead prepares and independently reviews the concrete home-root adapter and manual command using phase-aware remaining-space admission. The prior approve-one-attempt versus hard-guarantee question is superseded by the November 10 bounds reassessment. Progress chat owns the later home-root/write decision and manual handoff; no execution approval is inferred from the owner question. Do not repeat consumed collection or cleanup. Preserve all evidence; November 19 readiness and November 26 recovery remain the targets.",
     "latest_attempt": {
       "reported_date": "2026-11-07",
       "observed_at": "2026-11-07T18:58:53.674112+00:00",
@@ -410,7 +410,7 @@
     "scope": "Read-only current native quota/inode and exact parent filesystem/allocation evidence; no remote writes or installation-root approval.",
     "partial_work": "Original 188-line sketch retained unchanged in private ignored .agent-state/T030-home-assessment-paused/pace_home.py; continuation adds a separate collector, strict validator and existing manual transport mode.",
     "owner": "Florin lead; implementation session 5ea3b9a0-99dc-412c-bcc2-1df5bc985911",
-    "next_action": "Lead archives the validated home report and prepares an independently reviewed home-root adaptation with concrete allocation/layout and CPU-admission constraints; progress chat presents the resulting owner decision. Home is a plausible capacity route with 24.55 GB nominal user-quota headroom, but the candidate root and provisioning attempt are not yet approved. Do not repeat the consumed collection. Preserve all cleanup receipts, private recovery and original source reports. November 19 readiness and November 26 recovery remain the targets.",
+    "next_action": "The home report is archived. Lead prepares and independently reviews the concrete home-root adapter and manual command using phase-aware remaining-space admission. The prior approve-one-attempt versus hard-guarantee question is superseded by the November 10 bounds reassessment. Progress chat owns the later home-root/write decision and manual handoff; no execution approval is inferred from the owner question. Do not repeat consumed collection or cleanup. Preserve all evidence; November 19 readiness and November 26 recovery remain the targets.",
     "payload": "scripts/slurm/pace_home.py",
     "validator": "scripts/slurm/pace_home_validation.py",
     "mode": "home-assessment-v1",
@@ -423,9 +423,9 @@
     "result": "Stable expected-UID mode-0700 home parent, candidate child absent and stable NFS4 mount with rw/nosuid/noatime and no observed noexec. Native quota-tools 4.09 reports 7479056 blocks used with equal 31457280 soft/hard limits. A separate version-specific 1024-byte derivation gives 24553701376 nominal bytes remaining, 4553701376 above the unchanged 20 GB floor. Shared statvfs availability is not user quota; the reported 4294967295 file limit may reflect an RPC maximum, not reserved usable entries. No root adoption, installation, runtime or universal allocation bound is established."
   },
   "home_adoption_proposal": {
-    "status": "Proposed scope for owner decision; not approved, not executable, no remote action",
+    "status": "Revised November 10 after owner questioned unnecessary bounds; proposal only, no root/write/job approval or executable command",
     "root": "/home/hice1/fbrunner3/python-test-anchoring",
-    "owner_decision": "Adopt this private course namespace and authorize one bounded CPU provisioning attempt after independent review and technical CI of the exact local adapter and manual command, under the explicit empirical storage policy below.",
+    "owner_decision": "After a concrete adapter and manual command pass independent review and technical CI, present the consequential home-root and CPU provisioning scope through the progress chat. The previous binary question is superseded; the question about bounds is not approval. Engineering defaults do not each require a separate owner decision.",
     "authorized": false,
     "paths": [
       "checkouts/pilot",
@@ -462,41 +462,49 @@
       "gpus": 0,
       "requeue": false,
       "submissions": 1,
-      "admission": "Unique durable intent; held submission and exact job identity before release; current ledger authority, scheduler policy and observed process/job membership, resource limits and cancellation behavior must match. Reconcile an ambiguous submission without a second submission. No installation on the login node."
+      "admission": "Unique durable intent; held submission and exact job identity before release; current ledger authority, scheduler policy and observed process/job membership, resource limits and cancellation behavior must match. Reconcile an ambiguous submission without a second submission. No installation on the login node.",
+      "profile_kind": "Initial bounded engineering request, not a PACE maximum; verify current scheduler constraints. Adjustments need a reviewed concrete plan within actual authorization, not blind retries."
     },
     "storage_policy": {
       "course_ceiling_bytes": 20000000000,
-      "fresh_native_user_byte_headroom_floor": 20000000000,
       "course_entry_cap": 200000,
       "logs_checkout_results_reserve_bytes": 2000000000,
       "runtime_cache_allowance_bytes": 6000000000,
       "runtime_cache_enabled_by_attempt": false,
-      "allocation_model_bytes": 65536,
-      "allocation_model_kind": "Proposed fixed conservative 64 KiB engineering planning assumption, checked for consistency with observed usage; never lower it after favourable measurements. Not a verified server charging upper bound or enforced project quota.",
-      "checks": "Retain exact current-user native quota before root creation, at job entry and immediately before pip. Require at least 20 GB reported byte headroom at each gate and sufficient observed shared-filesystem capacity. Treat the native file-limit value and its gap as reported observations, not reserved capacity or proof of no other limits; retain the 200000 course-entry cap and observed filesystem entry headroom. Non-atomic measurements and concurrent home usage remain explicit; a discrepancy stops the next stage.",
-      "before_pip": "Inspect every fully verified wheel and actual empty-venv scheme; recompute all rounded files, implicit directories, wrappers, generated metadata and temporary entries at the 64 KiB model. Add existing measured/model-charged course usage and the 2 GB reserve; require the complete installation estimate at or below 20 GB and 200000 entries. Refuse if it does not fit; do not substitute the provisional 17.94 GB estimate or lower the quota floor.",
-      "limits": "Observed byte headroom is nominal and can change. The 20 GB ceiling remains the planning/admission limit, but this empirical policy does not create a server-enforced course quota or guarantee against unforeseen server charging. Other applicable quota/permission errors may cause refusal or partial failure. Accepting this explicit assurance change requires the owner decision; it must not be represented by changing allocation_bound_verified in historical reports.",
-      "consistency_check": {
-        "stage": "Inside the same CPU job before wheel downloads",
-        "max_entries": 128,
-        "logical_byte_cap": 4194304,
-        "model_charge_cap": 16777216,
-        "seconds": 60,
-        "scope": "Only exclusive attempt-owned files/directories under the approved course child; fixed small boundary-size writes, flush/close, observed allocation and native quota reconciliation. Stop on unexpected identity, observed charges above the model, failed commands or inconclusive evidence. Retain results/partial files. The experiment can contradict the model but cannot establish a universal bound."
+      "allocation_model_bytes": 32768,
+      "allocation_model_kind": "Initial layout rounding uses the observed 32768-byte filesystem fragment size as an engineering estimate, not a server charging bound. Compare with actual course allocation and native quota during ordinary staging; document and review necessary recalibration before dependent installation. Do not change research outputs or historical report flags.",
+      "checks": "At root creation, job entry, before material staging increases and before pip, obtain fresh exact-current-user quota and shared-filesystem availability. Require remaining additional peak plus unconsumed reserve to fit each observed byte headroom. Separately require current course usage plus remaining additional peak plus unconsumed reserve within 20 GB. Apply total-versus-additional accounting to entries; never demand the full course budget again after staging. Preserve explicit non-atomic/concurrent-usage and reported-file-limit caveats; stop on failed, inconsistent or unusable accounting.",
+      "before_pip": "Inspect every fully verified wheel and actual empty-venv scheme. Derive the maximum additional concurrent bytes and entries for the remaining installation phases, including extraction, metadata, wrappers and temporary overlap. Add current course usage and unconsumed reserve for the course-total check, but only additional usage and unconsumed reserve for native/shared headroom. Do not subtract estimated current usage from an unrelated full-peak estimate or count staging/reserve twice. Refuse if the realistic estimate does not fit.",
+      "limits": "The 20 GB ceiling is the current reviewed task planning/admission limit, not a server-enforced project quota. Native headroom is nominal and changes with other home usage; measured allocation and reserve reduce risk but cannot guarantee all server charges or temporary peaks. Preserve quota/permission failures and partial outcomes. A universal charging guarantee or separate empirical probe is not a prerequisite.",
+      "phase_accounting": {
+        "U": "Current course usage, using observed allocated bytes with documented conservative accounting; includes all staged inputs already present.",
+        "A": "Maximum ADDITIONAL concurrent usage from remaining phases, derived directly from their layout and overlap; includes temporary files and entries, not just final installed size.",
+        "R": "Unconsumed part of the explicit 2 GB checkout/log/result reserve; bytes already charged to this reserve are in U and cannot be reserved again.",
+        "B": "Current 20 GB course working ceiling.",
+        "course_total": "U + A + R <= B",
+        "fresh_headroom": "A + R <= each fresh native-user and shared-filesystem byte headroom",
+        "entries": "Apply the same distinction to course entry totals and remaining required entries. The 200000 entry cap is a bounded accounting default; the native RPC-maximum file-limit value is not proof of reserved entry capacity."
       }
     },
     "execution": "After all admissions pass, run venv --without-pip --copies and one offline, --require-hashes --only-binary=:all: --no-deps --no-compile --no-cache-dir pip invocation. Stage only pinned public wheels over the reviewed route; pip installation itself is offline. Inventory installed metadata with trusted base Python without target imports or .pth processing. Do not enable runtime caches, load models, execute generated suites or claim runtime/scientific validation.",
-    "failure": "Stop on the first failed, mismatched or uncertain admission, accounting, job or installation result; cancel only the exact recorded owned CPU job when needed and confirm termination before any retry decision. Preserve bounded logs, raw status and partial course artifacts with owner/next action. No automatic resubmission, retry, cleanup, root reuse or budget increase. No other-project cleanup or new request to PACE support.",
+    "failure": "Stop progression on a failed, mismatched or uncertain result; cancel only the exact recorded owned CPU job when needed and confirm termination. Preserve bounded logs and partial artifacts. Never repeat an ambiguous submission. A known stopped failure may support a separately reviewed controlled retry within explicitly authorized aggregate resources after reconciliation; the initial command has one submission and no automatic retry, cleanup, reuse or budget increase. No other-project cleanup or correspondence.",
     "implementation_required_before_command": [
       "Bind the approved home root consistently through export, intent, receiver, batch, trampoline and installer; preserve all historical scratch collectors and evidence.",
       "Add the narrow native 4.09 quota route with exact UID/mount-source/version/output binding, fresh path checks and explicit reported-limit semantics.",
-      "Represent the empirical allocation model and consistency-check policy explicitly, without passing it off as independently verified upper-bound evidence.",
+      "Implement phase-aware total-versus-additional byte and entry admission with explicit estimates and unconsumed reserve. Replace the executable repeated-full-budget checks only after focused engineering review; no universal charging proof or mandatory separate probe.",
       "Bind current T030 review authority using its actual epoch/actor/session/submission; do not fabricate an unexpired implementation lease.",
       "Finish one concrete owner-manual transfer/submission/reconciliation path and scoped job-termination checks; independent exact-head review, meaningful tests, make check and make audit plus required technical CI precede any handoff."
     ],
     "targets": [
       "2026-11-19 readiness",
       "2026-11-26 recovery"
-    ]
+    ],
+    "revision_basis": {
+      "date": "2026-11-10",
+      "owner_question": "Progress chat 01a1b51d-4859-7783-9bc7-5c9a02469e3c, turn 01a1c3f7-f3f7-7882-b7eb-b017cf07ed86, direct user item 01a1c3f7-f422-71e2-89d0-a440b38df80c questions whether the strict self-imposed bounds are necessary; no approval inferred.",
+      "course_budget_provenance": "T029 PR88 proposed 20 GB (12 GB environment, 6 GB caches, 2 GB records); agent lead Issue89 and catalog PR90 made it a reviewed T030 acceptance criterion. No direct owner numerical instruction was found in the inspected original Issues/PRs. Retain the current task ceiling; any increase needs an explicit reviewed task/plan amendment.",
+      "engineering_defaults": "Repeated 20 GB free-space gates, 200000 entries, 2 CPUs/8 GiB/30 minutes, fixed 64 KiB model/probe and one-attempt wording were agent-selected, not established site maxima or direct owner numerical requirements. Keep useful defaults adjustable through engineering review within authorized scope.",
+      "supersedes": "The policy proposal at 90d9e45, including its repeated 20 GB free floor, mandatory fixed-model probe and no-recalibration rule. Historical reports, code and observations remain unchanged."
+    }
   }
 }

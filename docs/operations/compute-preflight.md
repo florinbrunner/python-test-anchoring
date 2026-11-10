@@ -1,6 +1,23 @@
 # Course compute preflight
 
-## Current decision — November 9, 2026, cleanup complete; capacity insufficient
+## Current decision — November 10, 2026, home proposal simplified
+
+**Provisioning remains pending a concrete reviewed home command and owner scope
+decision.** The completed home assessment supports 24.55 GB nominal user-quota
+headroom. Florin questioned the accumulated self-imposed bounds; the revised
+[home proposal](#revised-home-provisioning-scope) removes the unnecessary requirement
+to retain another 20 GB free after staging. It compares the additional peak of the
+remaining phases, plus unconsumed reserve, with fresh headroom. The current task's
+20 GB total course ceiling remains in place. The former approve-one-attempt versus
+hard-guarantee question is superseded; the owner question grants no write authority.
+
+The installer still implements the older scratch policy. This documentation
+revision does not change executable admission or enable a command. The lead owns
+the local adaptation and independent review; the progress chat owns the later
+owner scope decision and manual authentication handoff. No repeat home collection
+is needed. November 19 readiness and November 26 recovery remain the targets.
+
+## Historical cleanup outcome — November 9, 2026
 
 **No-go for provisioning or a model pilot.** The single owner-attested soccer
 cleanup completed at 2026-11-10 00:09:12 UTC (November 9, 7:09 p.m. Eastern).
@@ -22,13 +39,10 @@ from 128,209 to 117,053, leaving a nominal 882,947 below the user file limit.
 Group limits report zero; applicable project/pool limits remain unknown. These
 quota observations do not certify usable filesystem capacity or admission.
 
-The [provisioning plan](../../records/compute/pace-provisioning-plan.json) preserves
-the 20 GB ceiling, conservative headroom requirement and existing phase budgets.
-The lead is completing the already-authorized read-only home assessment. It is
-limited to current quota and metadata for `/home/hice1/fbrunner3` and its candidate
-`python-test-anchoring` child, followed by fresh exact-head review before one
-manual collection through the progress chat. Home is not an approved installation
-root; its native limits, ACL suitability and allocation charging remain unverified.
+At this stage, the plan retained the 20 GB ceiling and conservative full-budget
+headroom requirement. The subsequent authorized home assessment is now complete
+and archived below. Its raw observations remain unchanged; the revised proposal
+separates the total course budget from the headroom needed by each remaining phase.
 
 The [private recovery copy](https://github.com/florinbrunner/python-test-anchoring/pull/110#issuecomment-6745473423)
 retains code and inputs supporting fresh reruns of the preserved recipes. It does
@@ -1083,12 +1097,24 @@ justified server charging bound. The provisional installation estimate remains
 provisional until complete staged-wheel layout, actual venv paths and course usage
 are admitted. Lead review of a concrete home adaptation is the next action;
 the existing installer and launcher still bind scratch and cannot be pointed at
-home by changing this document alone. The proposal must retain the 20 GB course
-ceiling, 200,000-entry cap, exact wheel locks and bounded CPU profile, and state
-its allocation assumptions and failure behavior before the owner decides.
+home by changing this document alone. The current task retains a 20 GB course
+ceiling and exact wheel locks. Entry accounting and the CPU request remain bounded,
+with their particular values identified as engineering defaults below. The concrete
+adapter must state its estimates and failure behavior before execution.
 No new metadata-only collection is needed to recommend the home candidate.
 
-### Proposed home provisioning scope
+### Revised home provisioning scope
+
+The November 10 revision distinguishes actual quota and scheduler constraints
+from project choices. [PR88](https://github.com/florinbrunner/python-test-anchoring/pull/88)
+proposed the 20 GB budget; the agent lead in
+[Issue89](https://github.com/florinbrunner/python-test-anchoring/issues/89) and
+[catalog PR90](https://github.com/florinbrunner/python-test-anchoring/pull/90)
+made it a reviewed T030 acceptance criterion. No direct owner instruction choosing
+that number was found in the inspected original Issues/PRs. It remains the current
+task ceiling; increasing it would require an explicit reviewed task/plan amendment.
+The repeated 20 GB free-space floor was a separate conservative implementation
+choice, not a necessary consequence of that ceiling.
 
 The [concrete proposal](../../records/compute/pace-provisioning-plan.json) keeps
 all writes below `/home/hice1/fbrunner3/python-test-anchoring`, created privately
@@ -1099,36 +1125,47 @@ bytes) and staging-only pip 26.3 (1,950,951 compressed bytes). It permits no
 additional packages, model downloads or installed-code execution after metadata
 inventory.
 
-The proposed storage policy retains the **20 GB course budget**, **20 GB fresh
-native byte-headroom floor**, **200,000 course entries** and **2 GB
-checkout/log/result reserve**. Before downloads, a consistency check inside that same
-job would write only fixed small, attempt-owned files: at most 128 entries,
-4 MiB logical data, 16 MiB model-charged space and 60 seconds. A conservative
-64 KiB per-allocation planning model must cover observed charges and then the
-complete verified wheel layout, actual venv scheme, existing course usage and
-reserve before pip may start. Any mismatch or inconclusive observation refuses
-the next stage. This check can disprove the assumption; it cannot prove a
-universal server charging bound. Keep the 64 KiB assumption fixed throughout the
-attempt; do not lower it after favourable observations. The proposed 20 GB
-admission budget is **not a
-server-enforced project quota**. This is an explicit policy choice for the owner,
-not a retroactive verification flag in the saved report.
+The simplified storage policy retains the **20 GB total course budget** and
+**2 GB checkout/log/result reserve**. At each material phase, let `U` be current
+course usage, `A` the maximum **additional concurrent usage** of the remaining
+phases, and `R` the unconsumed reserve. Require `U + A + R <= 20 GB` for the course
+budget and `A + R` to fit both fresh native-user and shared-filesystem headroom.
+Staged files already belong to `U` and already reduce reported free quota; count
+them once. Reserve already used is likewise included in `U`. Apply the same
+total-versus-additional distinction to entry accounting.
 
-Staging the compressed wheels leaves only about 0.289 GB above the unchanged
-20 GB pre-pip quota floor, before bootstrap, venv and other preparation charges.
-A legitimate result is therefore refusal before pip, even if the final installed
-layout would otherwise fit. The attempt must retain that result and partial
-artifacts; it must not lower the floor, retry, delete files or reuse the root
-automatically. The 6 GB runtime-cache allowance stays disabled; a later verified
-staging-disposal decision is needed before runtime use.
+Derive `A` directly from the remaining phase layout, including extraction,
+metadata, wrappers and temporary overlap. Do not subtract estimated current usage
+from an unrelated full-peak estimate. Before pip, use every fully verified wheel,
+the actual empty-venv scheme and observed course usage. The observed 32 KiB
+filesystem fragment size is an initial rounding estimate, checked against actual
+course allocation and native quota during ordinary staging. Document and review
+necessary recalibration before dependent installation. No separate mandatory probe
+or universal server charging guarantee is required. The explicit reserve provides
+margin; neither estimates nor polling impose a server-enforced course quota.
+Non-atomic measurements, other home activity and unexpected temporary charges can
+still cause a partial failure. Historical report flags remain unchanged.
 
-The requested consequential decision is to **adopt home and permit this one
-bounded attempt under the stated empirical storage policy**, conditional on
-independent review and technical CI of the exact local adaptation and manual
-command. Neither this proposal nor the read-only report is approval. The lead
-must first implement consistent home-root binding, native quota admission,
-explicit allocation-policy semantics, current review-authority binding and the
-owned submission/termination path. The progress chat owns the owner decision and
-manual authentication handoff. Failure preserves evidence and requires
-reconciliation; it does not authorize another attempt. November 19 readiness and
-November 26 recovery remain the targets.
+The former roughly 0.29 GB margin above a repeated 20 GB free-space floor was an
+artifact of that extra requirement, not evidence that only 0.29 GB remained for
+installation. The new proposal removes that requirement. It does not establish
+the actual installed peak or promise that the complete layout fits. The 200,000
+entry cap and 2 CPU / 8 GiB / 30-minute request are adjustable engineering defaults,
+not established PACE maxima or direct owner numerical requirements. Keep bounded
+accounting and verify current scheduler policy when preparing the command.
+The 6 GB runtime-cache allowance stays disabled; later runtime use needs its own
+reviewed phase budget and any verified staging disposal.
+
+The lead must finish the concrete home-root, native-quota, phase-accounting and
+owned submission/termination adapter, with independent review, meaningful checks,
+audit and technical CI, before the progress chat presents the consequential
+home-root/write decision and manual handoff. The earlier binary question is no
+longer pending. Defaults do not each require another owner decision, and the
+question about bounds supplies no execution approval.
+
+The initial command has one recorded submission and no automatic retry or cleanup.
+Never repeat an ambiguous submission. Once a failed job is known stopped and its
+partial artifacts are reconciled, a controlled retry can be reviewed within
+explicitly authorized aggregate resources; one attempt is not a permanent ban.
+Preserve evidence, exact wheel locks, course-path confinement and other-project
+boundaries. November 19 readiness and November 26 recovery remain the targets.
