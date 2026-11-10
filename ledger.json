@@ -66092,6 +66092,50 @@
         },
         "task": "T030"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794349430,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
+          "base": "main",
+          "epoch": 8,
+          "head": "e95af857b3bbc11b36a0b6dcdc22b9458989fea9",
+          "merge_commit": "b0c0a66011a4a48c543271a46c6dd5b8918793c3",
+          "merged": false,
+          "pr": 127,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "head": "e95af857b3bbc11b36a0b6dcdc22b9458989fea9",
+        "note": "Final Linux CI exposed one consolidated test-portability blocker: large-tail fixture embeds a 144075-byte Python -c argument, exceeding Linux normal per-argument bound before the validated frame. Independent reviewer and original author agree to construct the same 140KB output inside the child, assert a short command and labelled frame/exit evidence. Production transport remains unchanged; lead retains exclusive branch ownership for this small correction. Package e95 remains unconsumed and no live command-review marker was published.",
+        "op": "99a7cc73-0aaa-4792-9cf0-deae6a1777c3",
+        "pr": 127,
+        "session": "d0f8b943-bf4e-45e1-b2c1-97bba6534736",
+        "task": "_review",
+        "verdict": "changes"
+      },
+      "result": {
+        "action": "review",
+        "op": "99a7cc73-0aaa-4792-9cf0-deae6a1777c3",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794349430,
+          "fix_rounds": 2,
+          "head": "e95af857b3bbc11b36a0b6dcdc22b9458989fea9",
+          "note": "Final Linux CI exposed one consolidated test-portability blocker: large-tail fixture embeds a 144075-byte Python -c argument, exceeding Linux normal per-argument bound before the validated frame. Independent reviewer and original author agree to construct the same 140KB output inside the child, assert a short command and labelled frame/exit evidence. Production transport remains unchanged; lead retains exclusive branch ownership for this small correction. Package e95 remains unconsumed and no live command-review marker was published.",
+          "pr": 127,
+          "recoveries": 0,
+          "session": "d0f8b943-bf4e-45e1-b2c1-97bba6534736",
+          "task": "T030",
+          "verdict": "changes"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -82371,6 +82415,26 @@
         "task": "T003"
       }
     },
+    "99a7cc73-0aaa-4792-9cf0-deae6a1777c3": {
+      "fingerprint": "4d977c2ca1fb0f5d92b001b7cd4c75165935ad47c6d8d9d1b92cec8b5cc418a8",
+      "result": {
+        "action": "review",
+        "op": "99a7cc73-0aaa-4792-9cf0-deae6a1777c3",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794349430,
+          "fix_rounds": 2,
+          "head": "e95af857b3bbc11b36a0b6dcdc22b9458989fea9",
+          "note": "Final Linux CI exposed one consolidated test-portability blocker: large-tail fixture embeds a 144075-byte Python -c argument, exceeding Linux normal per-argument bound before the validated frame. Independent reviewer and original author agree to construct the same 140KB output inside the child, assert a short command and labelled frame/exit evidence. Production transport remains unchanged; lead retains exclusive branch ownership for this small correction. Package e95 remains unconsumed and no live command-review marker was published.",
+          "pr": 127,
+          "recoveries": 0,
+          "session": "d0f8b943-bf4e-45e1-b2c1-97bba6534736",
+          "task": "T030",
+          "verdict": "changes"
+        },
+        "task": "_review"
+      }
+    },
     "9a2adedc-026a-4017-b0b0-f7c6fc3e4c0b": {
       "fingerprint": "fe76d5f7aaea7abbfe1390c3854bac4ee6aec1fc27be869720a1f391ba7cb8ef",
       "result": {
@@ -92458,10 +92522,10 @@
     },
     "127": {
       "actor": "florinbrunner",
-      "at": 1794348691,
-      "fix_rounds": 1,
-      "head": "b0d6b21d5e6db4c49597dc190456503dcc633ee9",
-      "note": "Fresh reviewer reproduced two consolidated blockers: reject free-form/noncanonical nonterminal accounting End/Submit fields; finalize short pending post-frame tail count/hash on relay timeout or interruption. Lead takes branch ownership for these two small fixes and regressions; original worker stopped. No PACE execution or full-task acceptance. Original provisioning remains unknown.",
+      "at": 1794349430,
+      "fix_rounds": 2,
+      "head": "e95af857b3bbc11b36a0b6dcdc22b9458989fea9",
+      "note": "Final Linux CI exposed one consolidated test-portability blocker: large-tail fixture embeds a 144075-byte Python -c argument, exceeding Linux normal per-argument bound before the validated frame. Independent reviewer and original author agree to construct the same 140KB output inside the child, assert a short command and labelled frame/exit evidence. Production transport remains unchanged; lead retains exclusive branch ownership for this small correction. Package e95 remains unconsumed and no live command-review marker was published.",
       "pr": 127,
       "recoveries": 0,
       "session": "d0f8b943-bf4e-45e1-b2c1-97bba6534736",
