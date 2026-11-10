@@ -2439,6 +2439,260 @@ class PreparedExportTests(unittest.TestCase):
 
 
 class CPULaunchTests(unittest.TestCase):
+    @contextmanager
+    def prepared_course(self):
+        """Real private export/journals; only native PACE observations are fixtures."""
+        course = self.root / "prepared-course"
+        shutil.copytree(self.bundle.bundle / "course", course)
+        (course / "logs").mkdir(mode=0o700)
+        course.chmod(0o700)
+        intent = copy.deepcopy(self.intent)
+        intent["course_root"] = str(course)
+        intent["filesystem"] = str(course.parent)
+        authority = self.authority(intent)
+        mount = {
+            "status": "ok",
+            "record": {
+                "mount_id": "17",
+                "mountpoint": str(course.parent),
+                "root": "/",
+                "filesystem_type": "nfs4",
+                "source": home_quota.SOURCE,
+            },
+        }
+        quota = json.dumps(
+            {
+                "home": {
+                    "finished_utc": datetime.now(UTC).isoformat(),
+                    "candidate_before": home_remote.base.identity(course.stat()),
+                    "candidate_mount_before": 17,
+                    "mount_before": mount,
+                }
+            }
+        )
+
+        def native_capacity(text, *, required_bytes, required_entries):
+            self.assertEqual(text, quota)
+            if required_bytes > 10_000_000_000 or required_entries > 10000:
+                raise ValueError("Insufficient inert capacity")
+            return home_quota.Capacity(
+                10_000_000_000, 10000, 10, 10010, 10010, "finite_reported_limit", 10_000_000_000, 10000
+            )
+
+        with (
+            patch.object(provision, "COURSE", course),
+            patch.object(provision, "CHECKOUT", course / "checkouts/pilot"),
+            patch.object(provision, "UID", os.getuid()),
+            patch.object(home_quota, "PARENT", course.parent),
+            patch.object(home_remote, "mount_for_fd", return_value=mount),
+            patch.object(home_quota, "from_text", side_effect=native_capacity),
+        ):
+            admission = launch.make_prepared_admission(intent, quota_text=quota, review_authority=authority)
+            yield course, intent, authority, admission
+
+    def held_job(self, intent):
+        return (
+            f"JobId=123 JobName={intent['job_name']} UserId=fbrunner3({os.getuid()}) "
+            "JobState=PENDING Reason=JobHeldUser Partition=coc-cpu Account=coc QOS=coc-ice "
+            "NumNodes=1 NumCPUs=2 Requeue=0 Restarts=0 TimeLimit=00:30:00 MinMemoryNode=8G "
+            "ReqTRES=cpu=2,mem=8G,node=1,billing=2"
+        )
+
+    def submit_and_release(self, course, intent, authority, admission):
+        state = course / "logs"
+        receipt = launch.submit_once(
+            state,
+            intent,
+            fresh_admission=admission,
+            review_authority=authority,
+            submit=lambda _: "123",
+            lookup=lambda *_: [self.candidate(intent)],
+        )
+        launch.release_once(
+            state,
+            intent,
+            receipt,
+            job_text=self.held_job(intent),
+            review_authority=authority,
+            release=lambda _: None,
+        )
+        (state / "cpu-123.log").write_bytes(b"inert bounded CPU log")
+        return receipt
+
+    def test_prepared_root_submission_binds_real_export_mount_and_remaining_records(self):
+        with self.prepared_course() as (course, intent, authority, admission):
+            self.assertFalse(admission["course_root_absent"])
+            self.assertLess(
+                admission["phase_requirements"]["required_bytes"],
+                intent["initial_requirements"]["required_bytes"],
+            )
+            self.assertLess(
+                admission["phase_requirements"]["required_entries"],
+                intent["initial_requirements"]["required_entries"],
+            )
+            altered = copy.deepcopy(admission)
+            altered["prepared_root"]["inode"] += 1
+            with self.assertRaisesRegex(ValueError, "identity changed"):
+                launch.submit_once(
+                    course / "logs",
+                    intent,
+                    fresh_admission=altered,
+                    review_authority=authority,
+                    submit=lambda _: self.fail("changed root"),
+                    lookup=lambda *_: self.fail("changed root"),
+                )
+            self.assertEqual(list((course / "logs").iterdir()), [])
+            extra = course / "checkouts/pilot/unreviewed.py"
+            extra.write_text("inert")
+            with self.assertRaisesRegex(ValueError, "Unexplained export"):
+                launch.validate_fresh_admission(intent, admission, review_authority=authority)
+            extra.unlink()
+            receipt = self.submit_and_release(course, intent, authority, admission)
+            self.assertEqual(launch.read_job_authority(course / "logs", intent, "123"), receipt)
+            provision._verify_inputs(
+                self.bundle.inputs,
+                self.bundle.inputs.digest(),
+                prepared_only=True,
+                job_id="123",
+                launch_intent=intent,
+            )
+            extra = course / "logs/other.log"
+            extra.write_text("inert")
+            with self.assertRaisesRegex(ValueError, "unexpected entries"):
+                launch.read_job_authority(course / "logs", intent, "123")
+
+    def test_retained_sources_receipt_and_stale_queue_refuse_job_entry(self):
+        with self.prepared_course() as (course, intent, authority, admission):
+            self.submit_and_release(course, intent, authority, admission)
+            state = course / "logs"
+            attempt = state / f"launch-{intent['attempt_id']}"
+            for filename in (
+                "authority-status.json",
+                "authority-plan.json",
+                "authority-source.txt",
+                "job.json",
+            ):
+                path = attempt / filename
+                original = path.read_bytes()
+                path.chmod(0o600)
+                path.write_bytes(original + b" ")
+                with self.subTest(filename=filename), self.assertRaises(ValueError):
+                    launch.read_job_authority(state, intent, "123")
+                path.write_bytes(original)
+                path.chmod(0o444)
+            with self.assertRaises(ValueError):
+                launch.read_job_authority(state, intent, "124")
+            later = datetime.now(UTC) + timedelta(seconds=901)
+
+            class Later(datetime):
+                @classmethod
+                def now(cls, tz=None):
+                    return later
+
+            with patch.object(launch, "datetime", Later), self.assertRaisesRegex(ValueError, "stale/future"):
+                launch.read_job_authority(state, intent, "123")
+            (attempt / "release-authority.json").unlink()
+            with self.assertRaisesRegex(ValueError, "incomplete records"):
+                launch.read_job_authority(state, intent, "123")
+
+    def test_planted_authority_source_cannot_reach_first_submit(self):
+        with self.prepared_course() as (course, intent, authority, admission):
+            state = course / "logs"
+            launch.write_intent(state, intent)
+            attempt = state / f"launch-{intent['attempt_id']}"
+            attempt.mkdir(mode=0o700)
+            (attempt / "launcher.lock").write_bytes(b"")
+            (attempt / "authority-status.json").write_bytes(authority.status_snapshot)
+            with self.assertRaisesRegex(ValueError, "lack a bound job"):
+                launch.submit_once(
+                    state,
+                    intent,
+                    fresh_admission=admission,
+                    review_authority=authority,
+                    submit=lambda _: self.fail("planted source must not submit"),
+                    lookup=lambda *_: self.fail("planted source must not lookup"),
+                )
+            self.assertFalse((attempt / "submission-started.json").exists())
+
+    def test_partial_release_sources_are_preserved_and_not_retried(self):
+        with self.prepared_course() as (course, intent, authority, admission):
+            state = course / "logs"
+            receipt = launch.submit_once(
+                state,
+                intent,
+                fresh_admission=admission,
+                review_authority=authority,
+                submit=lambda _: "123",
+                lookup=lambda *_: [self.candidate(intent)],
+            )
+            original = launch._write_source_once
+
+            def interrupted(path, raw):
+                original(path, raw)
+                raise OSError("inert source retention interruption")
+
+            with (
+                patch.object(launch, "_write_source_once", side_effect=interrupted),
+                self.assertRaises(OSError),
+            ):
+                launch.release_once(
+                    state,
+                    intent,
+                    receipt,
+                    job_text=self.held_job(intent),
+                    review_authority=authority,
+                    release=lambda _: self.fail("interrupted before release"),
+                )
+            attempt = state / f"launch-{intent['attempt_id']}"
+            retained = (attempt / "authority-status.json").read_bytes()
+            with self.assertRaisesRegex(ValueError, "reconciliation"):
+                launch.release_once(
+                    state,
+                    intent,
+                    receipt,
+                    job_text=self.held_job(intent),
+                    review_authority=authority,
+                    release=lambda _: self.fail("must not retry release"),
+                )
+            self.assertEqual((attempt / "authority-status.json").read_bytes(), retained)
+            self.assertFalse((attempt / "release-started.json").exists())
+
+    def test_job_entry_rechecks_actual_retained_authority_after_observation(self):
+        with self.prepared_course() as (course, intent, authority, admission):
+            self.submit_and_release(course, intent, authority, admission)
+            payload = base64.urlsafe_b64encode(launch.canonical(intent)).decode("ascii")
+            now = [datetime.now(UTC)]
+
+            class Clock(datetime):
+                @classmethod
+                def now(cls, tz=None):
+                    return now[0]
+
+            def observe(*args, **kwargs):
+                now[0] += timedelta(seconds=901)
+                return runtime.CommandResult("ok", 0, b"inert", True, True, 10)
+
+            with (
+                patch.object(launch, "datetime", Clock),
+                patch.object(provision, "_target"),
+                patch.object(provision, "_command", side_effect=observe),
+                patch.object(home_quota, "observe", return_value="inert"),
+                patch.object(launch.Path, "read_text", return_value="inert"),
+                patch.object(launch, "verify_cpu_job"),
+                patch.object(provision, "run_prepared") as installer,
+                patch.dict(
+                    os.environ,
+                    {
+                        "SLURM_JOB_ID": "123",
+                        "SLURM_JOB_NAME": intent["job_name"],
+                        "SLURM_CLUSTER_NAME": "ice-slurm",
+                    },
+                ),
+                self.assertRaisesRegex(ValueError, "stale/future"),
+            ):
+                launch.run_job(payload)
+            installer.assert_not_called()
+
     def test_transport_recomputes_initial_requirements_from_verified_inputs(self):
         for key in self.intent["initial_requirements"]:
             altered = copy.deepcopy(self.intent)
@@ -3640,6 +3894,8 @@ class CPULaunchTests(unittest.TestCase):
         payload = base64.urlsafe_b64encode(launch.canonical(self.intent)).decode("ascii")
         with (
             patch.object(provision, "_target"),
+            patch.object(launch, "read_job_authority", return_value=self.candidate(self.intent)),
+            patch.object(provision, "_verify_inputs"),
             patch.object(provision, "_command", side_effect=lambda *args, **kwargs: next(outputs)),
             patch.object(home_quota, "observe", return_value=quota),
             patch.object(
@@ -3696,6 +3952,8 @@ class CPULaunchTests(unittest.TestCase):
                 )
             with (
                 patch.object(provision, "_target"),
+                patch.object(launch, "read_job_authority", return_value=self.candidate(self.intent)),
+                patch.object(provision, "_verify_inputs"),
                 patch.object(
                     provision, "_command", side_effect=lambda *args, results=outputs, **kwargs: next(results)
                 ),
@@ -3722,6 +3980,8 @@ class CPULaunchTests(unittest.TestCase):
         payload = base64.urlsafe_b64encode(launch.canonical(self.intent)).decode("ascii")
         with (
             patch.object(provision, "_target"),
+            patch.object(launch, "read_job_authority", return_value=self.candidate(self.intent)),
+            patch.object(provision, "_verify_inputs"),
             patch.object(
                 provision, "_command", side_effect=ValueError("supervisor cleanup incomplete")
             ) as command,
@@ -7263,6 +7523,183 @@ class NativeHomeQuotaTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             home_quota.native_headroom(native, version=version, source=source, uid=home_quota.UID)
+
+
+class ManualUploadTransportTests(unittest.TestCase):
+    """Local inert PTYs exercise transfer only; no SSH or uploaded-code execution."""
+
+    @staticmethod
+    def upload_fixture(payload=b"inert transfer bytes\x00\xff"):
+        from scripts.slurm import pace_manual_transport as transport
+
+        spec = transport.TransferSpec(
+            "b7fc8bd8-c47c-4dd0-b180-274fb3f62c27", len(payload), hashlib.sha256(payload).hexdigest()
+        )
+        return transport, spec, payload, transport.encode_frame(payload, spec)
+
+    def test_frame_exact_bytes_crlf_and_fixed_bootstrap(self):
+        transport, spec, payload, frame = self.upload_fixture(bytes(range(256)) * 7)
+        output = io.BytesIO()
+        self.assertEqual(
+            transport.receive_frame(io.BytesIO(frame.replace(b"\n", b"\r\n")), output, spec), payload
+        )
+        self.assertEqual(
+            output.getvalue(), b"\n" + spec.marker("READY") + b"\n" + spec.marker("COMPLETE") + b"\n"
+        )
+        source = transport.bootstrap_source(spec)
+        self.assertLess(len(source.encode()), transport.MAX_SOURCE)
+        completed = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", "-c", source],
+            input=frame,
+            capture_output=True,
+            timeout=5,
+            check=True,
+        )
+        self.assertEqual(completed.stdout, output.getvalue())
+        self.assertNotIn("exec(", source)
+        self.assertNotIn("open(", source)
+
+    def test_frame_refuses_mismatch_bounds_and_truncation(self):
+        transport, spec, _, frame = self.upload_fixture()
+        bad_frames = [
+            frame.replace(spec.marker("BEGIN"), spec.marker("BEGIN").replace(b"b7fc8", b"a7fc8"), 1),
+            frame.replace(spec.marker("END"), spec.marker("END") + b" trailing", 1),
+            frame[: frame.index(b"\n") + 1] + b"!invalid!\n" + spec.marker("END") + b"\n",
+            frame[: frame.index(b"\n") + 1] + b"A" * (transport.MAX_LINE + 1) + b"\n",
+            frame[:-1],
+            frame[: frame.index(b"\n") + 1],
+        ]
+        for bad in bad_frames:
+            with self.subTest(frame=bad[:40]):
+                with self.assertRaises(transport.TransferError):
+                    transport.receive_frame(io.BytesIO(bad), io.BytesIO(), spec)
+        corrupt = frame.replace(
+            base64.b64encode(b"inert transfer bytes\x00\xff"),
+            base64.b64encode(b"other transfer bytes\x00\xff"),
+        )
+        with self.assertRaises(transport.TransferError):
+            transport.receive_frame(io.BytesIO(corrupt), io.BytesIO(), spec)
+        for length in (0, True, transport.MAX_PAYLOAD + 1):
+            with self.assertRaises(transport.TransferError):
+                transport.TransferSpec(spec.operation, length, spec.sha256).validate()
+
+    def test_gateway_adaptation_preserves_confined_route(self):
+        import shlex
+
+        transport, spec, _, _ = self.upload_fixture()
+        source = transport.bootstrap_source(spec)
+        original = local.command(source)
+        adapted = transport.upload_command(source)
+        self.assertEqual(adapted[:-1], original[:-1])
+        original_gateway = shlex.split(original[-1])[3]
+        gateway = shlex.split(adapted[-1])[3]
+        self.assertEqual(gateway.replace("\ntest -t 0\nstty -echo -echonl", ""), original_gateway)
+        with patch.object(local, "command", return_value=[*original[:-1], "sudo changed-command"]):
+            with self.assertRaises(transport.TransferError):
+                transport.upload_command(source)
+
+    @staticmethod
+    def relay_local(transport, spec, frame, source, seconds=10):
+        import pty
+        import termios
+
+        owner_master, owner_terminal = pty.openpty()
+        before = termios.tcgetattr(owner_terminal)
+        display = io.BytesIO()
+        try:
+            result = transport._relay(
+                [sys.executable, "-I", "-S", "-B", "-c", source],
+                frame,
+                spec,
+                owner_terminal,
+                display,
+                seconds,
+            )
+            return result, display.getvalue()
+        finally:
+            after = termios.tcgetattr(owner_terminal)
+            os.close(owner_terminal)
+            os.close(owner_master)
+            # macOS sets transient PENDIN when canonical input is restored.
+            transient = getattr(termios, "PENDIN", 0)
+            before[3] &= ~transient
+            after[3] &= ~transient
+            if after != before:
+                raise AssertionError("Owner terminal attributes were not restored")
+
+    def test_real_pty_large_transfer_waits_for_exact_ready_and_hides_payload(self):
+        transport, spec, payload, frame = self.upload_fixture(bytes(range(256)) * 1024)
+        # A marker embedded in a banner and a delayed prompt do not allow upload.
+        source = (
+            "import select,sys,time\n"
+            "print('fixture authentication prompt: ',end='',flush=True)\n"
+            "assert not select.select([sys.stdin],[],[],0.1)[0]\n"
+            + "print("
+            + repr("\nbanner contains " + spec.marker("READY").decode() + " in prose")
+            + ",flush=True)\n"
+            "assert not select.select([sys.stdin],[],[],0.1)[0]\n" + "class SplitWriter:\n"
+            " def write(self,data):\n"
+            "  sys.stdout.buffer.write(data[:17]);sys.stdout.buffer.flush();time.sleep(0.03)\n"
+            "  return sys.stdout.buffer.write(data[17:])\n"
+            " def flush(self):sys.stdout.buffer.flush()\n"
+            "split_writer=SplitWriter()\n"
+            + transport.bootstrap_source(spec)
+            .replace("from __future__ import annotations\n", "")
+            .replace(
+                "receive_frame(sys.stdin.buffer,sys.stdout.buffer,TransferSpec",
+                "receive_frame(sys.stdin.buffer,split_writer,TransferSpec",
+            )
+            + "print('FIXTURE-RESULT',flush=True)\n"
+        )
+        result, display = self.relay_local(transport, spec, frame, source)
+        self.assertEqual(result.exit_code, 0)
+        self.assertEqual(result.output.replace(b"\r\n", b"\n"), b"FIXTURE-RESULT\n")
+        self.assertIn(b"fixture authentication prompt:", display)
+        self.assertNotIn(b"FIXTURE-RESULT", display)
+        self.assertNotIn(base64.b64encode(payload[:384]), display)
+
+    def test_real_pty_wrong_ready_and_early_complete_refuse(self):
+        transport, spec, _, frame = self.upload_fixture()
+        wrong = spec.marker("READY").replace(b"b7fc8", b"a7fc8").decode()
+        with self.assertRaisesRegex(transport.TransferError, "another transfer"):
+            self.relay_local(
+                transport, spec, frame, "import time;print(" + repr(wrong) + ",flush=True);time.sleep(3)"
+            )
+        early = b"\n" + spec.marker("READY") + b"\n" + spec.marker("COMPLETE") + b"\n"
+        with self.assertRaisesRegex(transport.TransferError, "preceded"):
+            self.relay_local(
+                transport, spec, frame, "import os,time;os.write(1," + repr(early) + ");time.sleep(3)"
+            )
+        capture = transport._Capture(spec)
+        capture.feed(spec.marker("READY") + b"\n")
+        with self.assertRaisesRegex(transport.TransferError, "Unexpected output"):
+            capture.feed(spec.marker("COMPLETE").replace(b"b7fc8", b"a7fc8") + b"\n")
+
+    def test_post_transfer_output_is_bounded_and_not_authentication(self):
+        transport, spec, _, _ = self.upload_fixture()
+        capture = transport._Capture(spec)
+        capture.feed(b"fixture authentication output\n" + spec.marker("READY") + b"\n")
+        capture.feed(spec.marker("COMPLETE") + b"\n")
+        self.assertEqual(capture.result, b"")
+        with self.assertRaisesRegex(transport.TransferError, "result exceeds"):
+            capture.feed(b"x" * (transport.MAX_RESULT + 1))
+
+    def test_timeout_restores_terminal_and_does_not_imply_remote_stop(self):
+        transport, spec, _, frame = self.upload_fixture()
+        with self.assertRaisesRegex(TimeoutError, "reconcile"):
+            self.relay_local(transport, spec, frame, "import time;time.sleep(5)", seconds=0.15)
+
+    def test_operational_entry_rejects_changed_source_payload_and_nonterminal(self):
+        transport, spec, payload, frame = self.upload_fixture()
+        with patch.object(transport, "_relay") as relay:
+            with self.assertRaises(transport.TransferError):
+                transport.run_manual("unreviewed source", payload, spec)
+            with self.assertRaises(transport.TransferError):
+                transport.run_manual(transport.bootstrap_source(spec), payload + b"x", spec)
+            relay.assert_not_called()
+        with tempfile.TemporaryFile() as pipe:
+            with self.assertRaisesRegex(transport.TransferError, "interactive owner terminal"):
+                transport._relay(["not-executed"], frame, spec, pipe.fileno(), io.BytesIO(), 1)
 
 
 if __name__ == "__main__":

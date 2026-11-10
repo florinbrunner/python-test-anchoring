@@ -17,6 +17,7 @@ import os
 import re
 import shlex
 import socket
+import stat
 import struct
 import time
 import uuid
@@ -205,6 +206,9 @@ def _read_record(path: Path) -> dict[str, Any]:
 
 
 def _write_once(path: Path, value: dict[str, Any]) -> None:
+    raw = canonical(value)
+    if len(raw) > MAX_RECORD:
+        raise ValueError("Launch record exceeds bound")
     parent = wheels._directory(path.parent, private=True)
     try:
         fd = os.open(
@@ -214,7 +218,7 @@ def _write_once(path: Path, value: dict[str, Any]) -> None:
             dir_fd=parent,
         )
         with os.fdopen(fd, "wb") as stream:
-            stream.write(canonical(value))
+            stream.write(raw)
             stream.flush()
             os.fsync(stream.fileno())
             os.fchmod(stream.fileno(), 0o444)
@@ -353,7 +357,7 @@ def validate_fresh_admission(
     if (
         (version == 1 and set(admission) != keys | legacy_keys)
         or (
-            version == 2
+            version in (2, 3)
             and set(admission)
             != keys
             | {
@@ -361,8 +365,9 @@ def validate_fresh_admission(
                 "filesystem_free_bytes",
                 "filesystem_free_entries",
             }
+            | ({"prepared_root", "phase_requirements"} if version == 3 else set())
         )
-        or version not in (1, 2)
+        or version not in (1, 2, 3)
     ):
         raise ValueError("Fresh CPU admission fields are incomplete")
     try:
@@ -430,25 +435,28 @@ def validate_fresh_admission(
         "reviewed_plan_sha256",
     ):
         sha(admission[name])
-    if version == 2 and (
+    requirements = intent["initial_requirements"]
+    if version == 3:
+        requirements = _validate_prepared_admission(intent, admission, require_fresh=require_fresh)
+    if version in (2, 3) and (
         type(admission["filesystem_free_bytes"]) is not int
-        or admission["filesystem_free_bytes"] < intent["initial_requirements"]["required_bytes"]
+        or admission["filesystem_free_bytes"] < requirements["required_bytes"]
         or type(admission["filesystem_free_entries"]) is not int
-        or admission["filesystem_free_entries"] < intent["initial_requirements"]["required_entries"]
+        or admission["filesystem_free_entries"] < requirements["required_entries"]
     ):
         raise ValueError("Fresh shared-filesystem capacity does not fit initial staging")
     if (
         admission["course_root"] != intent["course_root"]
-        or admission["course_root_absent"] is not True
+        or admission["course_root_absent"] is not (version != 3)
         or type(admission["parent_uid"]) is not int
         or admission["parent_uid"] != provision.UID
         or not isinstance(admission["filesystem"], str)
         or not Path(admission["filesystem"]).is_absolute()
         or admission["filesystem"] != intent["filesystem"]
         or type(admission["quota_free_bytes"]) is not int
-        or admission["quota_free_bytes"] < intent["initial_requirements"]["required_bytes"]
+        or admission["quota_free_bytes"] < requirements["required_bytes"]
         or type(admission["quota_free_entries"]) is not int
-        or admission["quota_free_entries"] < intent["initial_requirements"]["required_entries"]
+        or admission["quota_free_entries"] < requirements["required_entries"]
         or admission["allocation_unit_upper_bound"] != intent["allocation_unit_upper_bound"]
         or admission["allocation_evidence_sha256"] != intent["allocation_evidence_sha256"]
         or admission["reviewed_plan_sha256"] != intent["reviewed_plan_sha256"]
@@ -458,6 +466,348 @@ def validate_fresh_admission(
         )
     ):
         raise ValueError("Fresh CPU quota, path, allocation bound, or resource profile is not admitted")
+
+
+def _prepared_identity() -> dict[str, Any]:
+    root = wheels._directory(provision.COURSE, private=True)
+    parent = -1
+    try:
+        parent = wheels._directory(provision.COURSE.parent, private=True)
+        info, parent_info = os.fstat(root), os.fstat(parent)
+        mount = provision.home_quota.home.mount_for_fd(root)
+        parent_mount = provision.home_quota.home.mount_for_fd(parent)
+        record = mount.get("record")
+        if (
+            info.st_uid != provision.UID
+            or parent_info.st_uid != provision.UID
+            or info.st_dev != parent_info.st_dev
+            or mount.get("status") != "ok"
+            or parent_mount.get("status") != "ok"
+            or record != parent_mount.get("record")
+            or not isinstance(record, dict)
+            or record.get("mountpoint") != str(provision.home_quota.PARENT)
+            or record.get("filesystem_type") != "nfs4"
+            or record.get("root") != "/"
+            or record.get("source") != provision.home_quota.SOURCE
+        ):
+            raise ValueError("Prepared course ownership, device or mount changed")
+        return {
+            "device": info.st_dev,
+            "inode": info.st_ino,
+            "uid": info.st_uid,
+            "mount_id": int(record["mount_id"]),
+            "source": record["source"],
+        }
+    finally:
+        os.close(root)
+        if parent >= 0:
+            os.close(parent)
+
+
+def _prepared_requirements(intent: dict[str, Any]) -> dict[str, int]:
+    inputs = provision.ReviewedInputs(intent["input_files"], intent["allocation_unit_upper_bound"])
+    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, launch_intent=intent)
+    if provision.initial_requirements(inputs, provision.CHECKOUT) != intent["initial_requirements"]:
+        raise ValueError("Prepared requirements differ from verified export")
+    state = provision.COURSE / "logs"
+    attempt = state / f"launch-{intent['attempt_id']}"
+    present = len(list(state.iterdir())) + (len(list(attempt.iterdir())) if attempt.exists() else 0)
+    remaining_records = provision.LAUNCH_RECORD_ENTRIES - present
+    if remaining_records < 0:
+        raise ValueError("Unexpected prepared launch entries")
+    startup_bytes, startup_entries = provision._startup_growth(inputs.allocation_unit_upper_bound)
+    initial = intent["initial_requirements"]
+    measured = provision._phase_requirements(
+        initial["staging_bytes"] + startup_bytes,
+        initial["staging_entries"] + startup_entries,
+        inputs.allocation_unit_upper_bound,
+        time.monotonic() + 15,
+        attempt=None,
+        remaining_record_entries=len(provision.ATTEMPT_RECORDS) + 2 + remaining_records,
+    )
+    if not measured["course_budget_fits"]:
+        raise ValueError("Prepared phase exceeds course budget")
+    return {key: measured[key] for key in ("required_bytes", "required_entries")}
+
+
+def make_prepared_admission(
+    intent: dict[str, Any], *, quota_text: str, review_authority: ReviewAuthority
+) -> dict[str, Any]:
+    """Admit the actual exported root and remaining launch/staging demand, without writes."""
+    validate_intent(intent)
+    binding = review_authority.binding(intent)
+    identity = _prepared_identity()
+    requirements = _prepared_requirements(intent)
+    capacity = provision.home_quota.from_text(quota_text, **requirements)
+    observation = json.loads(quota_text, object_pairs_hook=_unique_object)
+    home = observation["home"]
+    candidate = home["candidate_before"]
+    if (
+        not isinstance(candidate, dict)
+        or any(candidate[key] != identity[key] for key in ("device", "inode", "uid"))
+        or home["candidate_mount_before"] != identity["mount_id"]
+        or home["mount_before"]["record"]["source"] != identity["source"]
+    ):
+        raise ValueError("Fresh native observation does not bind the prepared root")
+    admission = {
+        "version": 3,
+        "observed_at": home["finished_utc"],
+        "course_root": intent["course_root"],
+        "course_root_absent": False,
+        "parent_uid": provision.UID,
+        "quota_free_bytes": capacity.nominal_user_bytes,
+        "quota_free_entries": capacity.available_entries,
+        "filesystem_free_bytes": capacity.filesystem_free_bytes,
+        "filesystem_free_entries": capacity.filesystem_free_entries,
+        "quota_evidence_sha256": hashlib.sha256(quota_text.encode()).hexdigest(),
+        "filesystem": intent["filesystem"],
+        "allocation_unit_upper_bound": intent["allocation_unit_upper_bound"],
+        "allocation_evidence_sha256": intent["allocation_evidence_sha256"],
+        "reviewed_plan_sha256": intent["reviewed_plan_sha256"],
+        "review_authority": binding,
+        "prepared_root": identity,
+        "phase_requirements": requirements,
+        **{
+            key: JOB_PROFILE[key]
+            for key in ("partition", "account", "qos", "cpus", "memory_mb", "seconds", "gpu_count", "requeue")
+        },
+    }
+    validate_fresh_admission(intent, admission, review_authority=review_authority)
+    return admission
+
+
+def _validate_prepared_admission(
+    intent: dict[str, Any], admission: dict[str, Any], *, require_fresh: bool
+) -> dict[str, int]:
+    identity, requirements = admission["prepared_root"], admission["phase_requirements"]
+    if (
+        type(identity) is not dict
+        or set(identity) != {"device", "inode", "uid", "mount_id", "source"}
+        or any(
+            type(identity[key]) is not int or identity[key] < 0
+            for key in ("device", "inode", "uid", "mount_id")
+        )
+        or identity["uid"] != provision.UID
+        or identity["source"] != provision.home_quota.SOURCE
+        or type(requirements) is not dict
+        or set(requirements) != {"required_bytes", "required_entries"}
+        or any(type(value) is not int or value <= 0 for value in requirements.values())
+        or requirements["required_bytes"] > provision.CEILING
+        or requirements["required_entries"] > provision.ENTRY_CEILING
+    ):
+        raise ValueError("Invalid prepared-root admission")
+    if require_fresh:
+        if identity != _prepared_identity():
+            raise ValueError("Prepared root identity changed")
+        current = _prepared_requirements(intent)
+        if any(current[key] > requirements[key] for key in current):
+            raise ValueError("Prepared phase demand grew beyond its admission")
+        return current
+    return requirements
+
+
+def _read_private(path: Path, limit: int = MAX_RECORD) -> bytes:
+    before = path.lstat()
+    if (
+        not stat.S_ISREG(before.st_mode)
+        or before.st_uid != os.getuid()
+        or before.st_nlink != 1
+        or before.st_mode & 0o022
+        or before.st_size > limit
+    ):
+        raise ValueError("Unsafe launch journal file")
+    raw = wheels._read(path, limit)
+    after = path.lstat()
+    if (before.st_dev, before.st_ino, before.st_mtime_ns, before.st_ctime_ns) != (
+        after.st_dev,
+        after.st_ino,
+        after.st_mtime_ns,
+        after.st_ctime_ns,
+    ):
+        raise ValueError("Launch journal changed while reading")
+    return raw
+
+
+def _write_source_once(path: Path, raw: bytes) -> None:
+    if not 0 < len(raw) <= MAX_AUTHORITY_SOURCE:
+        raise ValueError("Release source exceeds its bound")
+    parent = wheels._directory(path.parent, private=True)
+    try:
+        fd = os.open(path.name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=parent)
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+            os.fchmod(stream.fileno(), 0o444)
+        os.fsync(parent)
+    finally:
+        os.close(parent)
+
+
+def _check_cpu_log(state: Path, job_id: str) -> None:
+    if not re.fullmatch(r"[1-9][0-9]*", job_id):
+        raise ValueError("Invalid launch log job ID")
+    _read_private(state / f"cpu-{job_id}.log", provision.MAX_LOG_BYTES)
+
+
+def validate_launch_journals(
+    state: Path, intent: dict[str, Any], *, job_id: str | None = None, complete: bool = False
+) -> dict[str, Any]:
+    """Admit only the one attempt's known records and their dependency/hash chain."""
+    validate_intent(intent)
+    state_fd = wheels._directory(state, private=True)
+    os.close(state_fd)
+    intent_name = f"launch-intent-{intent['attempt_id']}.json"
+    attempt_name = f"launch-{intent['attempt_id']}"
+    allowed = {intent_name, attempt_name}
+    if job_id is not None:
+        allowed.add(f"cpu-{job_id}.log")
+    names = {path.name for path in state.iterdir()}
+    if not names <= allowed or (complete and names != allowed):
+        raise ValueError("Course log directory contains unexpected entries")
+    if job_id is not None and f"cpu-{job_id}.log" in names:
+        _check_cpu_log(state, job_id)
+    if intent_name in names and _read_private(state / intent_name) != canonical(intent):
+        raise ValueError("Stored launch intent changed")
+    if attempt_name not in names:
+        if complete:
+            raise ValueError("Launch attempt is incomplete")
+        return {}
+    if intent_name not in names:
+        raise ValueError("Launch attempt has no durable intent")
+    attempt = state / attempt_name
+    attempt_fd = wheels._directory(attempt, private=True)
+    os.close(attempt_fd)
+    sources = {"authority-status.json", "authority-plan.json", "authority-source.txt"}
+    records = {
+        "pre-submit-admission.json",
+        "submission-started.json",
+        "sbatch-response.json",
+        "job.json",
+        "release-authority.json",
+        "release-started.json",
+    }
+    found = {path.name for path in attempt.iterdir()}
+    if not found <= records | sources | {"launcher.lock"} or (
+        complete and not ((records - {"sbatch-response.json"}) | sources | {"launcher.lock"}) <= found
+    ):
+        raise ValueError("Launch attempt contains unexpected or incomplete records")
+    if (records | sources) & found and "launcher.lock" not in found:
+        raise ValueError("Launch records lack their original lock")
+    parsed: dict[str, Any] = {}
+    hashes = {}
+    for name in found:
+        raw = _read_private(attempt / name, MAX_AUTHORITY_SOURCE if name in sources else MAX_RECORD)
+        hashes[name] = hashlib.sha256(raw).hexdigest()
+        if name == "launcher.lock":
+            if raw:
+                raise ValueError("Unexpected launch lock content")
+        elif name in records:
+            value = json.loads(raw, object_pairs_hook=_unique_object)
+            if type(value) is not dict or canonical(value) != raw:
+                raise ValueError("Noncanonical launch journal")
+            parsed[name] = value
+    intent_sha = hashlib.sha256(canonical(intent)).hexdigest()
+    script_sha = hashlib.sha256(render_cpu_batch(intent).encode()).hexdigest()
+    schemas = {
+        "pre-submit-admission.json": {"version", "intent_sha256", "admission"},
+        "submission-started.json": {"version", "intent_sha256", "script_sha256", "admission_sha256"},
+        "sbatch-response.json": {"version", "intent_sha256", "script_sha256", "id"},
+        "job.json": {"version", "intent_sha256", "script_sha256", "id", "name", "principal", "cluster"},
+        "release-authority.json": {"version", "intent_sha256", "job_sha256", "binding", "sources"},
+        "release-started.json": {"version", "intent_sha256", "id", "authority_sha256"},
+    }
+    for name, value in parsed.items():
+        if set(value) != schemas[name]:
+            raise ValueError("Unexpected launch record fields")
+        if (
+            type(value.get("version")) is not int
+            or value["version"] != 1
+            or value.get("intent_sha256") != intent_sha
+        ):
+            raise ValueError("Launch record belongs to another intent")
+        if (
+            name in {"submission-started.json", "sbatch-response.json", "job.json"}
+            and value.get("script_sha256") != script_sha
+        ):
+            raise ValueError("Launch record script changed")
+    admitted = parsed.get("pre-submit-admission.json")
+    if admitted is not None:
+        validate_fresh_admission(intent, admitted.get("admission"), require_fresh=False)
+    started = parsed.get("submission-started.json")
+    if started is not None and (
+        admitted is None or started.get("admission_sha256") != hashes["pre-submit-admission.json"]
+    ):
+        raise ValueError("Submission admission chain changed")
+    response, job = parsed.get("sbatch-response.json"), parsed.get("job.json")
+    for value in (response, job):
+        if value is not None and (
+            started is None
+            or not isinstance(value.get("id"), str)
+            or re.fullmatch(r"[1-9][0-9]*", value["id"]) is None
+        ):
+            raise ValueError("Job record lacks a bound submission")
+    if job is not None and (
+        job.get("name") != intent["job_name"]
+        or job.get("principal") != CPU_PRINCIPAL
+        or job.get("cluster") != CPU_CLUSTER
+        or (job_id is not None and job.get("id") != job_id)
+        or (response is not None and response.get("id") != job.get("id"))
+    ):
+        raise ValueError("Durable job identity differs")
+    if sources & found and job is None:
+        raise ValueError("Release sources lack a bound job")
+    authority = parsed.get("release-authority.json")
+    if authority is not None:
+        expected_sources = {
+            "status": "authority-status.json",
+            "plan": "authority-plan.json",
+            "owner_source": "authority-source.txt",
+        }
+        if (
+            job is None
+            or not sources <= found
+            or authority.get("job_sha256") != hashes["job.json"]
+            or authority.get("sources") != {key: hashes.get(name) for key, name in expected_sources.items()}
+        ):
+            raise ValueError("Release authority source chain changed")
+    released = parsed.get("release-started.json")
+    if released is not None and (
+        authority is None
+        or job is None
+        or released.get("id") != job["id"]
+        or released.get("authority_sha256") != hashes["release-authority.json"]
+    ):
+        raise ValueError("Release marker authority changed")
+    return parsed
+
+
+def read_job_authority(state: Path, intent: dict[str, Any], job_id: str) -> dict[str, str]:
+    """Check retained exact sources at actual job entry; stale queued work refuses."""
+    if state != provision.COURSE / "logs":
+        raise ValueError("Job authority must be inside the bound course logs")
+    records = validate_launch_journals(state, intent, job_id=job_id, complete=True)
+    admitted = records["pre-submit-admission.json"]["admission"]
+    if admitted.get("version") != 3:
+        raise ValueError("Job entry requires prepared-root submission authority")
+    if admitted["prepared_root"] != _prepared_identity():
+        raise ValueError("Prepared root changed before job entry")
+    attempt = state / f"launch-{intent['attempt_id']}"
+    authority = ReviewAuthority(
+        _read_private(attempt / "authority-status.json", MAX_AUTHORITY_SOURCE),
+        _read_private(attempt / "authority-plan.json", MAX_AUTHORITY_SOURCE),
+        _read_private(attempt / "authority-source.txt", MAX_AUTHORITY_SOURCE).decode("utf-8"),
+    )
+    binding = authority.binding(intent)
+    if records["release-authority.json"]["binding"] != binding:
+        raise ValueError("Release authority differs from retained sources")
+    refreshed = {"ledger_head", "server_time", "snapshot_sha256"}
+    if any(
+        binding[key] != value for key, value in admitted["review_authority"].items() if key not in refreshed
+    ):
+        raise ValueError("Job entry authority differs from submission")
+    job = records["job.json"]
+    return {key: job[key] for key in ("id", "name", "principal", "cluster", "intent_sha256", "script_sha256")}
 
 
 def create_course_root(parent: Path) -> Path:
@@ -573,6 +923,8 @@ def receive_transport(
     """Check independent export/plan, authority, destination and quota before root creation."""
     validate_intent(intent)
     validate_fresh_admission(intent, fresh_admission, review_authority=review_authority)
+    if fresh_admission["version"] != 2 or fresh_admission["course_root_absent"] is not True:
+        raise ValueError("Root creation requires absent-root admission")
     expected_root = Path(intent["course_root"])
     if (
         expected_manifest_sha256 != intent["bundle_manifest_sha256"]
@@ -718,8 +1070,9 @@ def receive_transport(
     return root, header
 
 
-def render_cpu_batch(intent: dict[str, Any], *, course_root: Path = provision.COURSE) -> str:
+def render_cpu_batch(intent: dict[str, Any], *, course_root: Path | None = None) -> str:
     """Render a fixed held, non-GPU CPU job; return bytes for independent review."""
+    course_root = provision.COURSE if course_root is None else course_root
     validate_intent(intent)
     if (
         not course_root.is_absolute()
@@ -902,6 +1255,8 @@ def submit_once(
     else:
         if fresh_admission is None:
             raise ValueError("Fresh REVIEW authority and quota admission required before first write")
+        if (state == provision.COURSE / "logs") != (fresh_admission.get("version") == 3):
+            raise ValueError("Course submission requires prepared-root admission and fixed logs")
         validate_fresh_admission(intent, fresh_admission, review_authority=review_authority)
         intent_path = write_intent(state, intent)
     intent_sha = hashlib.sha256(wheels._read(intent_path, MAX_RECORD)).hexdigest()
@@ -1105,12 +1460,17 @@ def release_once(
     if _read_record(intent_path) != intent:
         raise ValueError("Release intent differs from the durable launch intent")
     admitted = _read_record(attempt / "pre-submit-admission.json").get("admission")
-    if type(admitted) is not dict or admitted.get("version") != 2:
+    if type(admitted) is not dict or admitted.get("version") not in (2, 3):
         raise ValueError("Historical lease authority cannot release a job")
     validate_fresh_admission(intent, admitted, require_fresh=False)
 
     def authorize_release() -> None:
         current = review_authority.binding(intent)
+        if admitted["version"] == 3:
+            if state != provision.COURSE / "logs" or admitted["prepared_root"] != _prepared_identity():
+                raise ValueError("Prepared root changed before release")
+            inputs = provision.ReviewedInputs(intent["input_files"], intent["allocation_unit_upper_bound"])
+            provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, launch_intent=intent)
         retained = admitted["review_authority"]
         refreshed = {"ledger_head", "server_time", "snapshot_sha256"}
         if any(current[key] != value for key, value in retained.items() if key not in refreshed):
@@ -1143,7 +1503,38 @@ def release_once(
     if release_marker.exists():
         raise ValueError("Release outcome requires scheduler reconciliation; do not repeat")
     authorize_release()
-    _write_once(release_marker, {"version": 1, "id": receipt["id"], "intent_sha256": stored["intent_sha256"]})
+    authority_path = attempt / "release-authority.json"
+    source_paths = {
+        "status": (attempt / "authority-status.json", review_authority.status_snapshot),
+        "plan": (attempt / "authority-plan.json", review_authority.reviewed_plan),
+        "owner_source": (
+            attempt / "authority-source.txt",
+            review_authority.owner_decision_source.encode("utf-8"),
+        ),
+    }
+    if authority_path.exists() or any(path.exists() for path, _ in source_paths.values()):
+        raise ValueError("Partial release authority requires reconciliation; do not repeat")
+    for path, raw in source_paths.values():
+        _write_source_once(path, raw)
+    _write_once(
+        authority_path,
+        {
+            "version": 1,
+            "intent_sha256": stored["intent_sha256"],
+            "job_sha256": hashlib.sha256(wheels._read(attempt / "job.json", MAX_RECORD)).hexdigest(),
+            "binding": review_authority.binding(intent),
+            "sources": {name: hashlib.sha256(raw).hexdigest() for name, (_, raw) in source_paths.items()},
+        },
+    )
+    _write_once(
+        release_marker,
+        {
+            "version": 1,
+            "id": receipt["id"],
+            "intent_sha256": stored["intent_sha256"],
+            "authority_sha256": hashlib.sha256(wheels._read(authority_path, MAX_RECORD)).hexdigest(),
+        },
+    )
     authorize_release()
     release(receipt["id"])
 
@@ -1292,6 +1683,7 @@ def run_job(payload: str) -> Path:
         raise ValueError("Current Slurm job identity is unavailable")
     if os.environ.get("SLURM_JOB_NAME") != intent["job_name"]:
         raise ValueError("Current Slurm job name differs from launch intent")
+    durable_receipt = read_job_authority(provision.COURSE / "logs", intent, job_id)
     deadline = time.monotonic() + 90
     job_text = provision._command(
         [str(provision.SCONTROL), "show", "job", "-o", job_id], deadline, limit=32_768
@@ -1302,12 +1694,7 @@ def run_job(payload: str) -> Path:
     quota_text = provision.home_quota.observe(deadline)
     cgroup_text = Path("/proc/self/cgroup").read_text(encoding="utf-8")
     allocation = runtime.course_allocation(provision.COURSE, deadline=deadline)
-    receipt = {
-        "id": job_id,
-        "name": intent["job_name"],
-        "principal": JOB_PROFILE["principal"],
-        "cluster": JOB_PROFILE["cluster"],
-    }
+    receipt = {key: durable_receipt[key] for key in ("id", "name", "principal", "cluster")}
     verify_cpu_job(
         intent,
         receipt,
@@ -1319,4 +1706,7 @@ def run_job(payload: str) -> Path:
         allocation=allocation,
         environ=os.environ,
     )
+    provision._verify_inputs(inputs, inputs.digest(), prepared_only=True, job_id=job_id, launch_intent=intent)
+    if read_job_authority(provision.COURSE / "logs", intent, job_id) != durable_receipt:
+        raise ValueError("Job authority changed during entry admission")
     return provision.run_prepared(inputs, reviewed_sha256=inputs.digest(), job_id=job_id)

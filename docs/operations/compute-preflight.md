@@ -14,11 +14,12 @@ hard-guarantee question is superseded; the owner question grants no write author
 The controller now checks the remaining installation growth before pip, using the
 verified layout receipt and fresh course/reserve measurements. The provisioning
 code now binds the proposed home root and reads native home quota; the historical
-scratch collectors remain unchanged. Local REVIEW source bindings, checks before effects and finite phase admission
-are implemented. Post-creation path admission and the authenticated manual
-command remain unfinished. The lead owns those corrections
-and independent review; the progress chat owns the later owner scope decision
-and manual authentication handoff. No repeat home collection
+scratch collectors remain unchanged. Local REVIEW source bindings, finite phase
+admission, prepared-root checks and retained authority at delayed job entry are
+implemented. A separate upload transport supports owner authentication and bounded
+framing; the connected manual submission/reconciliation command remains unfinished.
+The lead owns that integration and independent review; the progress chat owns the
+later owner scope decision and manual authentication handoff. No repeat home collection
 is needed. November 19 readiness and November 26 recovery remain the targets.
 
 ## Historical cleanup outcome — November 9, 2026
@@ -1160,8 +1161,8 @@ accounting and verify current scheduler policy when preparing the command.
 The 6 GB runtime-cache allowance stays disabled; later runtime use needs its own
 reviewed phase budget and any verified staging disposal.
 
-The lead must finish post-creation path admission and the authenticated owner-manual
-submission/termination adapter, with independent review, meaningful checks,
+The lead must finish the authenticated owner-manual submission/termination command
+using the prepared-root and transport adapters, with independent review, meaningful checks,
 audit and technical CI, before the progress chat presents the consequential
 home-root/write decision and manual handoff. The earlier binary question is no
 longer pending. Defaults do not each require another owner decision, and the
@@ -1216,10 +1217,10 @@ does not establish whole-job containment or termination. Those checks remain par
 of the unfinished submission path. No remote observation was executed for this
 local change.
 
-The remaining command work is post-creation path admission and one authenticated
-owner-manual transfer/submission/reconciliation path. The
-local REVIEW binding below supports that path; it does not authenticate sources
-or implement the remote transport. Recheck fresh authority before each new effect.
+The remaining command work connects the prepared-root, upload and REVIEW adapters
+into one authenticated owner-manual transfer/submission/reconciliation path. Local
+source bindings and upload framing do not authenticate an owner decision or
+establish scheduler termination. Recheck fresh authority before each new effect.
 Historical lease expiry is not extended or reinterpreted, and a REVIEW reservation grants no home-write or job
 authority. Exact-command review and the owner scope decision remain necessary.
 
@@ -1247,10 +1248,14 @@ reconciliation only, with no new submission or release. Expiry after a durable
 submission/release marker leaves an uncertain attempt for reconciliation rather
 than an automatic retry.
 
-Post-creation path admission and the production manual caller remain unfinished. The caller must refresh evidence after authentication
-delays, carry the admitted authority into job entry and refuse a stale queued
-start, and verify the exact owned job and termination outcome. No command is ready
-for owner execution, and no home-write, download or CPU approval has been inferred.
+The prepared-root path admits the actual existing private export and launch
+journals instead of reusing an absent-root observation. Release retains the exact
+status and reviewed plan sources with their same-attempt binding; job entry checks
+the durable intent, job, admission and release chain and refuses stale authority
+before provisioning. The production manual caller must still obtain authentic
+sources after authentication delays and verify the exact owned job and termination
+outcome. No command is ready for owner execution, and no home-write, download or
+CPU approval has been inferred.
 
 ### Admission for each material phase
 
@@ -1284,3 +1289,21 @@ An unsupported observation or growth beyond the phase estimate requires reviewed
 recalibration before dependent work; it does not silently increase a budget or
 trigger a new probe. The 20 GB total course ceiling is unchanged, and neither the
 complete installed peak nor a successful remote attempt has been established.
+
+### Owner-manual upload transport
+
+The separate `pace_manual_transport.py` module provides a bounded text upload for
+the existing gateway route. It preserves the policy/VPN checks, fixed namespace
+and principal, strict host keys, and disabled forwarding/control sharing. Only
+this command's gateway terminal echo is disabled; shared configuration is unchanged.
+The owner authenticates interactively. Payload bytes wait for the exact operation's
+post-authentication READY marker, then use bounded base64 lines with independently
+supplied length and SHA-256. The remote stdlib bootstrap verifies the complete
+frame in memory before exposing its bytes to a later reviewed caller.
+
+The transfer completion marker means only that the upload was verified. It does
+not mean that provisioning was authorized, a job was submitted or a job stopped.
+Authentication is displayed to the owner and is not saved. Local timeout cleanup
+is limited to the owned SSH child and cannot establish remote job termination.
+This module has no provisioning CLI or generic uploaded-code execution endpoint;
+the integrated caller and exact scheduler reconciliation remain required work.

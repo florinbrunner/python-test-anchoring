@@ -83,6 +83,8 @@ ATTEMPT_RECORDS = frozenset(
 # scripts, pyvenv.cfg and the expected lib64 link; reconcile before proceeding.
 VENV_BYTES = 256_000_000
 VENV_ENTRIES = 16
+# Ten bounded launch/source records, one intent and one attempt directory.
+LAUNCH_RECORD_ENTRIES = 12
 FILES = frozenset(
     {
         "scripts/slurm/__init__.py",
@@ -434,7 +436,8 @@ def initial_requirements(inputs: ReviewedInputs, checkout: Path) -> dict[str, in
         + len(exported_dirs)
         + 2
         + 1
-        + len(ATTEMPT_RECORDS),
+        + len(ATTEMPT_RECORDS)
+        + LAUNCH_RECORD_ENTRIES,
     }
 
 
@@ -556,6 +559,7 @@ def _verify_inputs(
     *,
     prepared_only: bool = False,
     job_id: str | None = None,
+    launch_intent: dict[str, Any] | None = None,
 ) -> None:
     unit = inputs.allocation_unit_upper_bound
     if type(unit) is not int or not 4096 <= unit <= 65536 or unit & (unit - 1):
@@ -590,27 +594,32 @@ def _verify_inputs(
     if _charged(snapshot, inputs.allocation_unit_upper_bound) > (RESERVE if prepared_only else CEILING):
         raise ValueError("Course allocation exceeds reviewed phase bound")
     if prepared_only:
-        expected_root = {"checkouts"} if job_id is None else {"checkouts", "logs"}
+        expected_root = {"checkouts", "logs"} if (COURSE / "logs").exists() else {"checkouts"}
         if {p.name for p in COURSE.iterdir()} != expected_root or {
             p.name for p in (COURSE / "checkouts").iterdir()
         } != {"pilot"}:
             raise ValueError("Course root is not the exact reviewed preparation")
-        if job_id is not None:
-            if not re.fullmatch(r"[1-9][0-9]*", job_id):
-                raise ValueError("Invalid launch log job ID")
+        if "logs" in expected_root:
+            from scripts.slurm import pace_launch as launch
+
             log_dir = COURSE / "logs"
-            entries = list(log_dir.iterdir())
-            if len(entries) != 1 or entries[0].name != f"cpu-{job_id}.log":
-                raise ValueError("Course log directory contains unexpected entries")
-            log = entries[0].lstat()
-            if (
-                not stat.S_ISREG(log.st_mode)
-                or log.st_uid != os.getuid()
-                or log.st_nlink != 1
-                or log.st_mode & 0o022
-                or log.st_size > MAX_LOG_BYTES
-            ):
-                raise ValueError("Launch log is unsafe or exceeds its bound")
+            intents = list(log_dir.glob("launch-intent-*.json"))
+            if launch_intent is None and intents:
+                if len(intents) != 1:
+                    raise ValueError("Course log directory contains unexpected entries")
+                launch_intent = launch._read_record(intents[0])
+            if launch_intent is not None:
+                if launch_intent["inputs_sha256"] != expected_sha256:
+                    raise ValueError("Launch journal belongs to another export")
+                launch.validate_launch_journals(log_dir, launch_intent, job_id=job_id)
+            else:
+                expected = {f"cpu-{job_id}.log"} if job_id is not None else set()
+                if {p.name for p in log_dir.iterdir()} != expected:
+                    raise ValueError("Course log directory contains unexpected entries")
+                if job_id is not None:
+                    launch._check_cpu_log(log_dir, job_id)
+        elif job_id is not None or launch_intent is not None:
+            raise ValueError("Course launch logs are unavailable")
 
 
 def _write(path: Path, value: Any, *, limit: int = MAX_RECEIPT) -> None:
