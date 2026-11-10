@@ -8016,6 +8016,7 @@ class ProvisionRunnerTests(unittest.TestCase):
         from scripts.slurm import pace_attempt_observer as observer
         from scripts.slurm import pace_attempt_observer_runner as observer_runner
         from scripts.slurm import pace_cpu_scheduler as cpu
+        from scripts.slurm import pace_provision_runner as runner
 
         with self.prepared_course() as (course, intent, authority, admission):
             receipt = launch.submit_once(
@@ -8104,6 +8105,48 @@ class ProvisionRunnerTests(unittest.TestCase):
             observer_runner.validate_result(
                 observer_runner._base_result(observed_request) | {"observation": result}, observed_request
             )
+
+            terminal = result["scheduler_observation"]
+            scheduler_common = {key: terminal[key] for key in ("job", "evidence")}
+            scheduler_results = (
+                terminal,
+                scheduler_common | {"status": "active", "scheduler_stopped": False, "state": "RUNNING"},
+                scheduler_common
+                | {
+                    "status": "unknown",
+                    "scheduler_stopped": False,
+                    "reason": "no_terminal_allocation_evidence",
+                },
+            )
+            prohibited = {
+                "version": 1,
+                "mode": "reconcile",
+                "operation": runner.decode(raw)["operation"],
+                "attempt_id": intent["attempt_id"],
+            }
+            for scheduler_result in scheduler_results:
+                baseline = observer_runner._base_result(observed_request) | {
+                    "observation": result | {"scheduler_observation": scheduler_result}
+                }
+                observer_runner.validate_result(baseline, observed_request)
+                for key, matching_value in prohibited.items():
+                    for value in (matching_value, {"unexpected": "inert\x1bpayload"}):
+                        changed = copy.deepcopy(baseline)
+                        changed["observation"]["scheduler_observation"][key] = value
+                        with self.subTest(status=scheduler_result["status"], key=key, value=value):
+                            with self.assertRaisesRegex(ValueError, "Invalid scheduler observation"):
+                                observer_runner.validate_result(changed, observed_request)
+                            body = runner.canonical(changed)
+                            frame = (
+                                f"TEAM18-OBSERVATION {observed_request['operation']} {runner.digest(body)} ".encode()
+                                + base64.b64encode(body)
+                                + b"\n"
+                            )
+                            parser = observer_runner.ObservationReplies(observed_request)
+                            with self.assertRaisesRegex(ValueError, "Invalid scheduler observation"):
+                                for start in range(0, len(frame), 17):
+                                    parser.feed(frame[start : start + 17])
+                            self.assertIsNone(parser.result)
 
             attempt = course / "logs" / f"launch-{intent['attempt_id']}"
             (attempt / "job.json").unlink()
@@ -9243,17 +9286,49 @@ class AttemptObserverRunnerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "clean"):
             self.inputs()
 
-    def test_result_parser_handles_fragmented_crcrlf_and_refuses_authority(self):
+    def test_result_parser_handles_fragmented_frames_and_exact_ssh_close(self):
+        for frame_ending in (b"\n", b"\r\n"):
+            for close_ending in (b"\n", b"\r\n", b"\r\r\n"):
+                with self.subTest(frame_ending=frame_ending, close_ending=close_ending):
+                    parser = self.api.ObservationReplies(self.request)
+                    data = (
+                        self.frame()[:-1]
+                        + frame_ending
+                        + b"Connection to factcheck-hetzner closed."
+                        + close_ending
+                    )
+                    for i in range(0, len(data), 17):
+                        self.assertEqual(parser.feed(data[i : i + 17]), b"")
+                    self.assertEqual(parser.result, self.result())
+                    self.assertEqual(parser.diagnostics, ["ssh_connection_closed"])
+
+    def test_result_parser_refuses_extra_crs_authority_and_unexpected_diagnostics(self):
+        for ending in (b"\r\r\n", b"\r\r\r\n"):
+            parser = self.api.ObservationReplies(self.request)
+            with self.subTest(frame_ending=ending), self.assertRaises(ValueError):
+                parser.feed(self.frame()[:-1] + ending)
+            self.assertIsNone(parser.result)
+        close = b"Connection to factcheck-hetzner closed.\r\r\n"
+        for bad in (
+            self.frame(),
+            b"TEAM18-AUTH x root\n",
+            b"sbatch --hold\n",
+            b"private stdout\n",
+            b"Connection to factcheck-hetzner closed.\r\r\r\n",
+            b"Connection to another-host closed.\r\r\n",
+            b"Connection to factcheck-hetzner closed. trailing\n",
+            close + close,
+        ):
+            parser = self.api.ObservationReplies(self.request)
+            parser.feed(self.frame())
+            with self.subTest(output=bad), self.assertRaises(ValueError):
+                for i in range(0, len(bad), 17):
+                    parser.feed(bad[i : i + 17])
+            self.assertEqual(parser.result, self.result())
         parser = self.api.ObservationReplies(self.request)
-        data = self.frame().replace(b"\n", b"\r\r\n") + b"Connection to factcheck-hetzner closed.\r\r\n"
-        for i in range(0, len(data), 17):
-            self.assertEqual(parser.feed(data[i : i + 17]), b"")
-        self.assertEqual(parser.result, self.result())
-        self.assertEqual(parser.diagnostics, ["ssh_connection_closed"])
-        for bad in (self.frame(), b"TEAM18-AUTH x root\n", b"sbatch --hold\n", b"private stdout\n"):
-            with self.assertRaises(ValueError):
-                parser.feed(bad)
-            parser.pending.clear()
+        with self.assertRaises(ValueError):
+            parser.feed(close)
+        self.assertIsNone(parser.result)
 
     def test_result_schema_refuses_raw_facts_foreign_identity_and_job_control(self):
         for changes in ({"extra": "secret"}, {"status": "success"}, {"operation": "foreign"}):

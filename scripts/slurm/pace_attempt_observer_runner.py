@@ -462,11 +462,12 @@ def validate_result(result: dict[str, Any], request: dict[str, Any]) -> None:
         _scheduler_evidence(data["scheduler_evidence"])
     if "scheduler_observation" in data:
         observed = data["scheduler_observation"]
-        if type(observed) is not dict:
+        if type(observed) is not dict or set(observed) & {"version", "mode", "operation", "attempt_id"}:
             raise ValueError("Invalid scheduler observation")
         _scheduler_evidence(observed.get("evidence"))
         # Reuse the existing strict allocation/receipt schema with sanitized
-        # evidence adapted in memory; raw scheduler output is never retained.
+        # evidence adapted in memory. Framing fields above must be absent from
+        # the source, so adaptation cannot mask unvalidated retained values.
         adapted = observed | {
             "evidence": [
                 {k: v for k, v in e.items() if k not in {"stdout_bytes", "stdout_sha256"}} | {"stdout": ""}
@@ -495,8 +496,9 @@ class ObservationReplies:
         while b"\n" in self.pending:
             line, _, rest = self.pending.partition(b"\n")
             self.pending = bytearray(rest)
-            # A PTY may translate an existing CRLF into CRCRLF.
-            line = line.removesuffix(b"\r").removesuffix(b"\r")
+            # Application frames permit LF/CRLF. An additional PTY-generated
+            # CR is accepted only for the exact SSH close diagnostic below.
+            line = line.removesuffix(b"\r")
             if not line:
                 continue
             if line.startswith(b"TEAM18-OBSERVATION "):
