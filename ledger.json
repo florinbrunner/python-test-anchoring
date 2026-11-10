@@ -63443,6 +63443,60 @@
         "op": "afbdff92-d3c1-43ed-b673-18fb8b444a10",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794343594,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 123,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "0c9ddacb3fe194ac5694295cf14a593158615c9ed3e4741df71940beb0548a95",
+              "id": "issue:123",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/123"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/123",
+          "version": "31366c5f7c132bb7c7c05abd4ebd29f57729515d29c9db0af594a46d5ba4389c"
+        },
+        "issue": 123,
+        "note": "Agent-authored Issue123 closure reconciled against merged PR125, accepted head 5e688bcc0acfd617e73521d79e2311330a631495 and authoritative T039 done receipt; all five required CI checks passed. Local app remains live with retained human data. Next owner/action: lead verifies human attestations separately and migrates the retained app worktree at an idle restart; no scientific approval inferred.",
+        "op": "be3b6b56-f71d-4ee9-a2c5-6ab6138e9209",
+        "session": "82f546f3-a6ba-47f3-ae7d-619f21f6101f",
+        "task": "_intake",
+        "version": "31366c5f7c132bb7c7c05abd4ebd29f57729515d29c9db0af594a46d5ba4389c"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794343594,
+            "disposition": "handled",
+            "issue": 123,
+            "note": "Agent-authored Issue123 closure reconciled against merged PR125, accepted head 5e688bcc0acfd617e73521d79e2311330a631495 and authoritative T039 done receipt; all five required CI checks passed. Local app remains live with retained human data. Next owner/action: lead verifies human attestations separately and migrates the retained app worktree at an idle restart; no scientific approval inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "0c9ddacb3fe194ac5694295cf14a593158615c9ed3e4741df71940beb0548a95",
+                "id": "issue:123",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/123"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/123",
+            "version": "31366c5f7c132bb7c7c05abd4ebd29f57729515d29c9db0af594a46d5ba4389c"
+          }
+        },
+        "op": "be3b6b56-f71d-4ee9-a2c5-6ab6138e9209",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -63735,28 +63789,23 @@
     },
     "123": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794344485,
-        "session": "82f546f3-a6ba-47f3-ae7d-619f21f6101f",
-        "version": "31366c5f7c132bb7c7c05abd4ebd29f57729515d29c9db0af594a46d5ba4389c"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794341391,
+        "at": 1794343594,
         "disposition": "handled",
         "issue": 123,
-        "note": "Direct user-request scope registered through merged PR124; T039 atomically claimed and implemented in PR125 head5e688bcc0acfd617e73521d79e2311330a631495, exact-head fresh review accepted. Local app delivered with nine reference packets plus separate429 oracle; drafts, inspection provenance and exports tested, 383 checks/all audits passed. Next owner/action: lead preserves app worktree/human data and integrates after Issue40 billing/headroom resolution and required CI. T039 remains review, scientific approvals remain human-owned. No duplicate worker needed.",
+        "note": "Agent-authored Issue123 closure reconciled against merged PR125, accepted head 5e688bcc0acfd617e73521d79e2311330a631495 and authoritative T039 done receipt; all five required CI checks passed. Local app remains live with retained human data. Next owner/action: lead verifies human attestations separately and migrates the retained app worktree at an idle restart; no scientific approval inferred.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "ab9116a2b9379656fc1a7fa6b7936ab72a620ac51610fb1e685a42900e2865b7",
+            "hash": "0c9ddacb3fe194ac5694295cf14a593158615c9ed3e4741df71940beb0548a95",
             "id": "issue:123",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/123"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/123",
-        "version": "a75a3944983c572a26e4cbac547d4576e67b26c770c7c8d230bd57d2c505f116"
+        "version": "31366c5f7c132bb7c7c05abd4ebd29f57729515d29c9db0af594a46d5ba4389c"
       }
     },
     "13": {
@@ -82209,6 +82258,35 @@
           }
         },
         "op": "bdab7e10-1340-44ad-8416-9a7ad0c90d63",
+        "task": "_intake"
+      }
+    },
+    "be3b6b56-f71d-4ee9-a2c5-6ab6138e9209": {
+      "fingerprint": "372bf6dfaae25f03c046a71e86e7e400dd02f81674c9c6bc8a47be95303f8fab",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794343594,
+            "disposition": "handled",
+            "issue": 123,
+            "note": "Agent-authored Issue123 closure reconciled against merged PR125, accepted head 5e688bcc0acfd617e73521d79e2311330a631495 and authoritative T039 done receipt; all five required CI checks passed. Local app remains live with retained human data. Next owner/action: lead verifies human attestations separately and migrates the retained app worktree at an idle restart; no scientific approval inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "0c9ddacb3fe194ac5694295cf14a593158615c9ed3e4741df71940beb0548a95",
+                "id": "issue:123",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/123"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/123",
+            "version": "31366c5f7c132bb7c7c05abd4ebd29f57729515d29c9db0af594a46d5ba4389c"
+          }
+        },
+        "op": "be3b6b56-f71d-4ee9-a2c5-6ab6138e9209",
         "task": "_intake"
       }
     },
