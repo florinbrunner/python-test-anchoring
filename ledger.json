@@ -64882,6 +64882,50 @@
         "op": "577509c9-5fc8-45d2-86cc-5f2a7d0e7a14",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794347641,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "62078662-bb97-46a3-b741-de7d9ae5ee1c",
+          "base": "main",
+          "epoch": 6,
+          "head": "2030fa6edae2c7e1b92feb0f257679795fbacc9d",
+          "merge_commit": "66cd235b62654ee635fe9838d8e4990b09c77964",
+          "merged": false,
+          "pr": 110,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "head": "2030fa6edae2c7e1b92feb0f257679795fbacc9d",
+        "note": "Terminal recovery disposition after actual owner-run observer: validated platform/export/journal/submission chain retained, squeue timed out at12s without output and no accounting lookup ran; later unknown tail caused parser failure. Actual discarded tail is unavailable, so no guessed allowlist change. Two fix rounds plus one recovery exhausted. Close PR110 unmerged and retain2030fa6 and all consumed artifacts; replace with fresh T030 context using independent bounded queue/accounting observations and separate strict application-result versus transport lifecycle evidence. No new launch/release/cancel or command retry, no full-task acceptance.",
+        "op": "5c552175-f541-423b-b4da-9b5528dec15a",
+        "pr": 110,
+        "session": "47c0eaf0-a745-478b-bc3c-acece9d8227f",
+        "task": "_review",
+        "verdict": "recovery"
+      },
+      "result": {
+        "action": "review",
+        "op": "5c552175-f541-423b-b4da-9b5528dec15a",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794347641,
+          "fix_rounds": 2,
+          "head": "2030fa6edae2c7e1b92feb0f257679795fbacc9d",
+          "note": "Terminal recovery disposition after actual owner-run observer: validated platform/export/journal/submission chain retained, squeue timed out at12s without output and no accounting lookup ran; later unknown tail caused parser failure. Actual discarded tail is unavailable, so no guessed allowlist change. Two fix rounds plus one recovery exhausted. Close PR110 unmerged and retain2030fa6 and all consumed artifacts; replace with fresh T030 context using independent bounded queue/accounting observations and separate strict application-result versus transport lifecycle evidence. No new launch/release/cancel or command retry, no full-task acceptance.",
+          "pr": 110,
+          "recoveries": 1,
+          "session": "47c0eaf0-a745-478b-bc3c-acece9d8227f",
+          "task": "T030",
+          "verdict": "recovery"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -75596,6 +75640,26 @@
         },
         "op": "5b768337-5752-4143-bc4c-6e7cccc85e17",
         "task": "_intake"
+      }
+    },
+    "5c552175-f541-423b-b4da-9b5528dec15a": {
+      "fingerprint": "0bce2eedd81976d43be4eccefb294dc13347ad0737c1b3e85be9c9a7fd96163d",
+      "result": {
+        "action": "review",
+        "op": "5c552175-f541-423b-b4da-9b5528dec15a",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794347641,
+          "fix_rounds": 2,
+          "head": "2030fa6edae2c7e1b92feb0f257679795fbacc9d",
+          "note": "Terminal recovery disposition after actual owner-run observer: validated platform/export/journal/submission chain retained, squeue timed out at12s without output and no accounting lookup ran; later unknown tail caused parser failure. Actual discarded tail is unavailable, so no guessed allowlist change. Two fix rounds plus one recovery exhausted. Close PR110 unmerged and retain2030fa6 and all consumed artifacts; replace with fresh T030 context using independent bounded queue/accounting observations and separate strict application-result versus transport lifecycle evidence. No new launch/release/cancel or command retry, no full-task acceptance.",
+          "pr": 110,
+          "recoveries": 1,
+          "session": "47c0eaf0-a745-478b-bc3c-acece9d8227f",
+          "task": "T030",
+          "verdict": "recovery"
+        },
+        "task": "_review"
       }
     },
     "5c8de95d-bd6c-4a91-95a5-9ef7dd565ef3": {
@@ -90489,15 +90553,15 @@
     },
     "110": {
       "actor": "florinbrunner",
-      "at": 1794345569,
+      "at": 1794347641,
       "fix_rounds": 2,
-      "head": "0eb4967c474954d7e65113b406d9b0fe288ab2f2",
-      "note": "Fresh-context diagnosis independently reproduced all four masked scheduler fields and malformed CR framing on exact 0eb4967 using a real-journal inert baseline and fragmented frames. Choose a narrow correction: reject incoming version/mode/operation/attempt_id before scheduler adaptation; normalize one CR generally with extra CR permitted only on the exact post-result SSH close diagnostic. Correct the old overbroad fixture and cover valid unknown/active/terminal scheduler shapes plus malformed variants. One bounded repair, make check/audit and different exact-head reviewer. No remote execution, original artifact mutation, command handoff or full-task acceptance; another stall requires split/rethink/replace.",
+      "head": "2030fa6edae2c7e1b92feb0f257679795fbacc9d",
+      "note": "Terminal recovery disposition after actual owner-run observer: validated platform/export/journal/submission chain retained, squeue timed out at12s without output and no accounting lookup ran; later unknown tail caused parser failure. Actual discarded tail is unavailable, so no guessed allowlist change. Two fix rounds plus one recovery exhausted. Close PR110 unmerged and retain2030fa6 and all consumed artifacts; replace with fresh T030 context using independent bounded queue/accounting observations and separate strict application-result versus transport lifecycle evidence. No new launch/release/cancel or command retry, no full-task acceptance.",
       "pr": 110,
       "recoveries": 1,
-      "session": "ee202c58-1fa7-42b1-beae-c7364bdb6988",
+      "session": "47c0eaf0-a745-478b-bc3c-acece9d8227f",
       "task": "T030",
-      "verdict": "resume"
+      "verdict": "recovery"
     },
     "112": {
       "actor": "florinbrunner",
