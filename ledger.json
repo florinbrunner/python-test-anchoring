@@ -62536,6 +62536,50 @@
         "submission": null,
         "task": "T039"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794340979,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "5a07dafa-3e24-499d-a510-99f5d30a308d",
+          "base": "main",
+          "epoch": 1,
+          "head": "5e688bcc0acfd617e73521d79e2311330a631495",
+          "merge_commit": "c6b5c6de5fe50b46084b8563bb023f5f5fa00285",
+          "merged": false,
+          "pr": 125,
+          "same_repository": true,
+          "state": "open",
+          "task": "T039"
+        },
+        "op": "6982DE40-AD37-457B-8D3A-E428E23F2E1D",
+        "pr": 125,
+        "session": "5a07dafa-3e24-499d-a510-99f5d30a308d",
+        "task": "T039"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794344385,
+          "progress": "Implemented pinned packet catalog, local HTTP persistence and guided interface; all 383 make check tests pass. Browser QA and independent full-app review in progress.",
+          "session": "5a07dafa-3e24-499d-a510-99f5d30a308d",
+          "started_at": 1794339935
+        },
+        "op": "6982DE40-AD37-457B-8D3A-E428E23F2E1D",
+        "state": "review",
+        "submission": {
+          "head": "5e688bcc0acfd617e73521d79e2311330a631495",
+          "pr": 125,
+          "submitted_at": 1794340979
+        },
+        "task": "T039"
+      }
     }
   ],
   "intake": {
@@ -74058,6 +74102,28 @@
         "state": "leased",
         "submission": null,
         "task": "T009"
+      }
+    },
+    "6982DE40-AD37-457B-8D3A-E428E23F2E1D": {
+      "fingerprint": "fa3a15c8b6a99ab209298b484374f4e311375082470dbbf8197987b594b6329b",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794344385,
+          "progress": "Implemented pinned packet catalog, local HTTP persistence and guided interface; all 383 make check tests pass. Browser QA and independent full-app review in progress.",
+          "session": "5a07dafa-3e24-499d-a510-99f5d30a308d",
+          "started_at": 1794339935
+        },
+        "op": "6982DE40-AD37-457B-8D3A-E428E23F2E1D",
+        "state": "review",
+        "submission": {
+          "head": "5e688bcc0acfd617e73521d79e2311330a631495",
+          "pr": 125,
+          "submitted_at": 1794340979
+        },
+        "task": "T039"
       }
     },
     "6a8be229-9e90-4d9e-8676-bfe071c4417b": {
@@ -89248,8 +89314,12 @@
       "resources": [
         "human-review-app"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "5e688bcc0acfd617e73521d79e2311330a631495",
+        "pr": 125,
+        "submitted_at": 1794340979
+      },
       "title": "Build a local interactive human review app"
     }
   }
