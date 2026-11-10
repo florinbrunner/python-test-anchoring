@@ -66048,6 +66048,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794348970,
+      "command": {
+        "action": "submit",
+        "epoch": 8,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
+          "base": "main",
+          "epoch": 8,
+          "head": "e95af857b3bbc11b36a0b6dcdc22b9458989fea9",
+          "merge_commit": "b0c0a66011a4a48c543271a46c6dd5b8918793c3",
+          "merged": false,
+          "pr": 127,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "op": "86e12318-ea56-49df-9d39-548946d921ab",
+        "pr": 127,
+        "session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
+        "task": "T030"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 8,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794352049,
+          "progress": "Replacement adds independent 30-second queue/accounting observations, fixed UTC window, separate current reservation and preserved transport failure evidence. 669 tests passed (17 skips), additional review-binding regression passed, dependency audit passed. Preparing stable source for fresh review; no PACE action.",
+          "session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
+          "started_at": 1794347686
+        },
+        "op": "86e12318-ea56-49df-9d39-548946d921ab",
+        "state": "review",
+        "submission": {
+          "head": "e95af857b3bbc11b36a0b6dcdc22b9458989fea9",
+          "pr": 127,
+          "submitted_at": 1794348970
+        },
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -80599,6 +80643,28 @@
         "task": "_review"
       }
     },
+    "86e12318-ea56-49df-9d39-548946d921ab": {
+      "fingerprint": "a845d0257bdd5d8d0b7604fb7fb3e508923d9a2976ad73f12b1f5af8e1a6218b",
+      "result": {
+        "action": "submit",
+        "epoch": 8,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794352049,
+          "progress": "Replacement adds independent 30-second queue/accounting observations, fixed UTC window, separate current reservation and preserved transport failure evidence. 669 tests passed (17 skips), additional review-binding regression passed, dependency audit passed. Preparing stable source for fresh review; no PACE action.",
+          "session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
+          "started_at": 1794347686
+        },
+        "op": "86e12318-ea56-49df-9d39-548946d921ab",
+        "state": "review",
+        "submission": {
+          "head": "e95af857b3bbc11b36a0b6dcdc22b9458989fea9",
+          "pr": 127,
+          "submitted_at": 1794348970
+        },
+        "task": "T030"
+      }
+    },
     "87695338-1e78-4ea6-ab34-2ab5c84db990": {
       "fingerprint": "0502c4f104842484e87239a75dd99629a92ed094bcf4fae17b4b633576c9e16d",
       "result": {
@@ -94180,9 +94246,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "b0d6b21d5e6db4c49597dc190456503dcc633ee9",
+        "head": "e95af857b3bbc11b36a0b6dcdc22b9458989fea9",
         "pr": 127,
-        "submitted_at": 1794348533
+        "submitted_at": 1794348970
       },
       "title": "Verify PACE compatibility and prepare the course-owned environment"
     },
