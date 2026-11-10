@@ -8014,6 +8014,7 @@ class ProvisionRunnerTests(unittest.TestCase):
 
     def test_observer_reads_real_journals_without_mutation_and_queries_only_read_tools(self):
         from scripts.slurm import pace_attempt_observer as observer
+        from scripts.slurm import pace_attempt_observer_runner as observer_runner
         from scripts.slurm import pace_cpu_scheduler as cpu
 
         with self.prepared_course() as (course, intent, authority, admission):
@@ -8091,6 +8092,18 @@ class ProvisionRunnerTests(unittest.TestCase):
             self.assertEqual((result["status"], result["termination"]), ("unknown", "unverified"))
             self.assertEqual(len(commands), 4)
             self.assertTrue(all("stdout" not in row for row in result["scheduler_observation"]["evidence"]))
+            observed_request = {
+                "version": 1,
+                "purpose": observer_runner.PURPOSE,
+                "operation": "c8951b59-a349-47e3-bf75-2b7e86ba8ae7",
+                "source_commit": intent["source_commit"],
+                "attempt_id": intent["attempt_id"],
+                "originals": {"launch_request": base64.b64encode(raw).decode()},
+                "original_hashes": {"manifest": sha, "launch_request": hashlib.sha256(raw).hexdigest()},
+            }
+            observer_runner.validate_result(
+                observer_runner._base_result(observed_request) | {"observation": result}, observed_request
+            )
 
             attempt = course / "logs" / f"launch-{intent['attempt_id']}"
             (attempt / "job.json").unlink()
@@ -8103,6 +8116,9 @@ class ProvisionRunnerTests(unittest.TestCase):
             self.assertEqual(missing["journals"]["job.json"], {"state": "absent"})
             self.assertEqual(missing["stages"][-1], {"stage": "scheduler_lookup", "state": "invalid"})
             self.assertNotIn("scheduler_observation", missing)
+            observer_runner.validate_result(
+                observer_runner._base_result(observed_request) | {"observation": missing}, observed_request
+            )
 
     def test_observer_rejects_symlinks_and_malformed_partial_journals_without_repairs(self):
         from scripts.slurm import pace_attempt_observer as observer
@@ -9032,6 +9048,380 @@ class CPUSchedulerTests(unittest.TestCase):
                 self.assertEqual(capped.status, "output_limit")
                 self.assertEqual(len(capped.output), 32)
                 self.assertTrue(capped.group_cleanup_signalled and capped.direct_child_reaped)
+
+
+class AttemptObserverRunnerTests(unittest.TestCase):
+    """Trusted local fixtures only: no remote transport or research code execution."""
+
+    def setUp(self):
+        from scripts.slurm import pace_attempt_observer_runner as api
+        from scripts.slurm import pace_provision_runner as runner
+
+        self.api, self.runner = api, runner
+        self.fixture = ProvisionRunnerTests()
+        self.addCleanup(self.fixture.doCleanups)
+        self.fixture.setUp()
+        self.root, self.source = self.fixture.root, self.fixture.source
+        self.original = self.root / "original"
+        self.original.mkdir(mode=0o700)
+        raw, manifest_raw, _ = self.fixture.observation_input(
+            self.fixture.intent, self.fixture.authority(self.fixture.intent)
+        )
+        old = runner.decode(raw)
+        recovery = old | {"mode": "reconcile", "operation": "30c146f6-c8f5-48d2-a22a-458c69074cb0"}
+        manifest = runner.decode(manifest_raw)
+        manifest["requests"]["reconcile"] = runner.digest(runner.canonical(recovery))
+        manifest_raw = runner.canonical(manifest)
+        records = {
+            "request-launch.json": raw,
+            "request-reconcile.json": runner.canonical(recovery),
+            "manifest.json": manifest_raw,
+            "review-requirements.json": runner.canonical(
+                {
+                    "version": 1,
+                    "task": "T030",
+                    "verdict": "accept",
+                    "source_commit": old["intent"]["source_commit"],
+                    "manifest_sha256": runner.digest(manifest_raw),
+                }
+            ),
+            "launch-started.json": runner.canonical(
+                {
+                    "version": 1,
+                    "operation": old["operation"],
+                    "request_sha256": runner.digest(raw),
+                }
+            ),
+        }
+        for name, data in records.items():
+            runner._write(self.original / name, data)
+        self.launch_receipt, self.reconciliation_receipt = (
+            self.root / "launch.json",
+            self.root / "reconcile.json",
+        )
+        for path, request in ((self.launch_receipt, old), (self.reconciliation_receipt, recovery)):
+            runner._write(
+                path,
+                runner.canonical(
+                    {
+                        "version": 1,
+                        "operation": request["operation"],
+                        "mode": request["mode"],
+                        "attempt_id": old["intent"]["attempt_id"],
+                        "status": "unknown",
+                        "termination": "unverified",
+                    }
+                ),
+            )
+        self.original_bytes = {
+            p: p.read_bytes()
+            for p in (*self.original.iterdir(), self.launch_receipt, self.reconciliation_receipt)
+        }
+        repository = Path(__file__).resolve().parents[2]
+        for name in api.MODULE_FILES | api.CLIENT_FILES:
+            shutil.copyfile(repository / name, self.source / name)
+        for args in (
+            ["add", "."],
+            [
+                "-c",
+                "user.name=Inert Fixture",
+                "-c",
+                "user.email=fixture@example.invalid",
+                "commit",
+                "--quiet",
+                "-m",
+                "observer fixture",
+            ],
+        ):
+            subprocess.run(
+                ["/usr/bin/git", "-C", str(self.source), *args], check=True, capture_output=True, timeout=5
+            )
+        self.receipt, self.package = self.root / "observed.json", self.root / "observation"
+        api.prepare_observation(
+            self.source,
+            self.original,
+            self.package,
+            launch_receipt=self.launch_receipt,
+            reconciliation_receipt=self.reconciliation_receipt,
+            receipt=self.receipt,
+            author_session="8f4116b6-c693-45cd-957d-8c73bde8b7c2",
+        )
+        self.raw = (self.package / "request.json").read_bytes()
+        self.request = runner.decode(self.raw)
+        self.status = runner.decode(self.fixture.authority(self.fixture.intent).status_snapshot)
+        self.status["tasks"][0]["submission"]["head"] = self.request["source_commit"]
+
+    def inputs(self):
+        with patch.object(
+            self.api, "__file__", str(self.source / "scripts/slurm/pace_attempt_observer_runner.py")
+        ):
+            return self.api._inputs(
+                self.package, self.original, self.launch_receipt, self.reconciliation_receipt, self.receipt
+            )
+
+    def result(self):
+        return self.api._base_result(self.request) | {
+            "observation": {
+                "version": 1,
+                "purpose": "original-attempt-observation",
+                "status": "unknown",
+                "termination": "unverified",
+                "stages": [{"stage": "original_binding", "state": "invalid"}],
+            }
+        }
+
+    def frame(self, result=None):
+        raw = self.runner.canonical(self.result() if result is None else result)
+        return (
+            f"TEAM18-OBSERVATION {self.request['operation']} {self.runner.digest(raw)} ".encode()
+            + base64.b64encode(raw)
+            + b"\n"
+        )
+
+    def observe(self):
+        return self.api.observe_existing(
+            self.package,
+            self.original,
+            launch_receipt=self.launch_receipt,
+            reconciliation_receipt=self.reconciliation_receipt,
+            main=self.source,
+            original_review=self.root / "original-review.json",
+            review=self.root / "observer-review.json",
+            receipt=self.receipt,
+        )
+
+    def test_preparation_pins_current_code_and_preserves_consumed_artifacts(self):
+        request, _, _, required = self.inputs()
+        self.assertEqual(set(request["modules"]), self.api.MODULE_FILES)
+        self.assertEqual(set(required["controller_files"]), self.api.MODULE_FILES | self.api.CLIENT_FILES)
+        self.assertEqual(required["receipt"], str(self.receipt))
+        self.assertNotEqual(request["source_commit"], self.fixture.intent["source_commit"])
+        self.assertNotEqual(
+            request["operation"],
+            self.runner.decode(self.original_bytes[self.original / "request-launch.json"])["operation"],
+        )
+        self.assertEqual({p: p.read_bytes() for p in self.original_bytes}, self.original_bytes)
+        self.assertNotIn("scripts/slurm/pace_attempt_observer_runner.py", provision.FILES)
+        self.assertFalse((self.package / "observation-started.json").exists())
+        self.assertFalse(self.receipt.exists())
+
+    def test_current_authority_is_separate_from_original_launch_and_refuses_changes(self):
+        authority = self.api.current_authority(self.runner.canonical(self.status), self.request)
+        self.assertEqual(authority["ledger_head"], self.status["ledger_head"])
+        for field, value in (("state", "done"), ("epoch", 7), ("epoch", True)):
+            changed = copy.deepcopy(self.status)
+            changed["tasks"][0][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.api.current_authority(self.runner.canonical(changed), self.request)
+        for section, field, value in (
+            ("lease", "actor", "other"),
+            ("lease", "session", "other"),
+            ("submission", "pr", 111),
+            ("submission", "head", self.fixture.intent["source_commit"]),
+        ):
+            changed = copy.deepcopy(self.status)
+            changed["tasks"][0][section][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.api.current_authority(self.runner.canonical(changed), self.request)
+        for server_time in (1, int(time.time()) + 120):
+            with self.assertRaises(ValueError):
+                self.api.current_authority(
+                    self.runner.canonical(self.status | {"server_time": server_time}), self.request
+                )
+
+    def test_changed_original_or_current_source_is_refused_before_transport(self):
+        self.launch_receipt.chmod(0o600)
+        self.launch_receipt.write_bytes(
+            self.original_bytes[self.launch_receipt].replace(b'"unknown"', b'"success"')
+        )
+        with self.assertRaises(ValueError):
+            self.inputs()
+        self.launch_receipt.write_bytes(self.original_bytes[self.launch_receipt])
+        (self.source / "scripts/slurm/pace_attempt_observer.py").write_text(
+            "raise AssertionError('changed')\n"
+        )
+        with self.assertRaisesRegex(ValueError, "clean"):
+            self.inputs()
+
+    def test_result_parser_handles_fragmented_crcrlf_and_refuses_authority(self):
+        parser = self.api.ObservationReplies(self.request)
+        data = self.frame().replace(b"\n", b"\r\r\n") + b"Connection to factcheck-hetzner closed.\r\r\n"
+        for i in range(0, len(data), 17):
+            self.assertEqual(parser.feed(data[i : i + 17]), b"")
+        self.assertEqual(parser.result, self.result())
+        self.assertEqual(parser.diagnostics, ["ssh_connection_closed"])
+        for bad in (self.frame(), b"TEAM18-AUTH x root\n", b"sbatch --hold\n", b"private stdout\n"):
+            with self.assertRaises(ValueError):
+                parser.feed(bad)
+            parser.pending.clear()
+
+    def test_result_schema_refuses_raw_facts_foreign_identity_and_job_control(self):
+        for changes in ({"extra": "secret"}, {"status": "success"}, {"operation": "foreign"}):
+            with self.assertRaises(ValueError):
+                self.api.validate_result(self.result() | changes, self.request)
+        for observation_changes in (
+            {"raw_stdout": "secret"},
+            {"stages": [{"stage": "release", "state": "ok"}]},
+            {"stages": [{"stage": "original_binding", "state": "ok"}] * 2},
+            {"exports": {"foreign": {"state": "absent"}}},
+            {
+                "scheduler_evidence": [
+                    {
+                        "tool": "scancel",
+                        "args": [],
+                        "status": "ok",
+                        "exit": 0,
+                        "stdout_bytes": 0,
+                        "stdout_sha256": "a" * 64,
+                    }
+                ]
+            },
+        ):
+            value = self.result()
+            value["observation"].update(observation_changes)
+            with self.subTest(changes=observation_changes), self.assertRaises(ValueError):
+                self.api.validate_result(value, self.request)
+
+    def test_fixed_loader_uses_only_reviewed_current_modules_and_old_modules_are_data(self):
+        from scripts.slurm import pace_manual_transport as transport
+
+        request = copy.deepcopy(self.request)
+        old = self.runner.decode(base64.b64decode(request["originals"]["launch_request"]))
+        for name in old["modules"]:
+            data = b"raise AssertionError('original modules must not execute')\n"
+            old["modules"][name] = base64.b64encode(data).decode()
+            old["intent"]["input_files"][name] = self.runner.digest(data)
+        old["intent"]["inputs_sha256"] = provision.ReviewedInputs(
+            old["intent"]["input_files"], old["intent"]["allocation_unit_upper_bound"]
+        ).digest()
+        old["intent"]["transport_files"] = {
+            f"checkouts/pilot/{name}": digest for name, digest in old["intent"]["input_files"].items()
+        }
+        old_raw = self.runner.canonical(old)
+        manifest = self.runner.decode(base64.b64decode(request["originals"]["manifest"]))
+        manifest["intent_sha256"] = self.runner.digest(self.runner.canonical(old["intent"]))
+        manifest["requests"]["launch"] = self.runner.digest(old_raw)
+        for key, raw in (("launch_request", old_raw), ("manifest", self.runner.canonical(manifest))):
+            request["originals"][key] = base64.b64encode(raw).decode()
+            request["original_hashes"][key] = self.runner.digest(raw)
+        name = "scripts/slurm/pace_attempt_observer.py"
+        # The reviewed current fixture stops before any target/filesystem access.
+        code = (
+            base64.b64decode(request["modules"][name])
+            + b"\ndef observe_original_attempt(*args, **kwargs):\n return {'version':1,'purpose':'original-attempt-observation','status':'unknown','termination':'unverified','stages':[{'stage':'original_binding','state':'invalid'}]}\n"
+        )
+        request["modules"][name] = base64.b64encode(code).decode()
+        request["module_hashes"][name] = self.runner.digest(code)
+        raw = self.runner.canonical(request)
+        self.api._request(raw)
+        program, _ = self.api.prepared_command(raw, request)
+        spec = transport.TransferSpec(request["operation"], len(raw), self.runner.digest(raw))
+        result = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", "-c", program],
+            input=transport.encode_frame(raw, spec),
+            capture_output=True,
+            timeout=5,
+            cwd=self.root,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        parser = self.api.ObservationReplies(request)
+        # Bootstrap upload markers are consumed by the relay in production.
+        frame = next(
+            line
+            for line in result.stdout.splitlines(keepends=True)
+            if line.startswith(b"TEAM18-OBSERVATION ")
+        )
+        parser.feed(frame)
+        self.assertIsNotNone(parser.result)
+        self.assertNotIn("error", parser.result)
+
+    def test_one_shot_marker_survives_failure_including_missing_receipt(self):
+        prepared = self.inputs()
+        with (
+            patch.object(self.api.sys, "stdin", SimpleNamespace(isatty=lambda: True)),
+            patch.object(self.api, "_inputs", return_value=prepared),
+            patch.object(self.runner, "_verify_review") as reviews,
+            patch.object(self.runner, "actual_status", return_value=self.runner.canonical(self.status)),
+            patch.object(self.api, "_run_session", side_effect=TimeoutError("inert")) as run,
+        ):
+            with self.assertRaises(TimeoutError):
+                self.observe()
+            marker = self.package / "observation-started.json"
+            before = marker.read_bytes()
+            self.assertFalse(self.receipt.exists())
+            with self.assertRaises(FileExistsError):
+                self.observe()
+            self.assertEqual(marker.read_bytes(), before)
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(reviews.call_args.kwargs["excluded_sessions"], (prepared[3]["author_session"],))
+        self.assertEqual({p: p.read_bytes() for p in self.original_bytes}, self.original_bytes)
+
+    def test_stale_authority_does_not_consume_operation_or_start_transport(self):
+        prepared = self.inputs()
+        with (
+            patch.object(self.api.sys, "stdin", SimpleNamespace(isatty=lambda: True)),
+            patch.object(self.api, "_inputs", return_value=prepared),
+            patch.object(self.runner, "_verify_review"),
+            patch.object(
+                self.runner,
+                "actual_status",
+                return_value=self.runner.canonical(self.status | {"server_time": 1}),
+            ),
+            patch.object(self.api, "_run_session") as run,
+        ):
+            with self.assertRaises(ValueError):
+                self.observe()
+        run.assert_not_called()
+        self.assertFalse((self.package / "observation-started.json").exists())
+
+    def test_real_pty_success_nonzero_partial_and_timeout_receipts(self):
+        import pty
+
+        from scripts.slurm import pace_manual_transport as transport
+
+        spec = transport.TransferSpec(self.request["operation"], len(self.raw), self.runner.digest(self.raw))
+        cases = (
+            ("complete", self.frame() + b"Connection to factcheck-hetzner closed.\r\n", 0, False),
+            ("nonzero", self.frame(), 7, True),
+            ("partial", self.frame()[:-10], 0, True),
+            ("authority", b"TEAM18-AUTH x root\n", 0, True),
+        )
+        for label, output, exit_code, fails in cases:
+            receipt = self.root / f"{label}.json"
+            program = (
+                transport.bootstrap_source(spec)
+                + f"\nimport sys\nsys.stdout.buffer.write({output!r});sys.stdout.buffer.flush();sys.exit({exit_code})\n"
+            )
+            master, terminal = pty.openpty()
+            try:
+                with (
+                    patch.object(self.api.sys, "stdin", SimpleNamespace(fileno=lambda fd=terminal: fd)),
+                    patch.object(self.api.sys, "stdout", SimpleNamespace(buffer=io.BytesIO())),
+                ):
+                    argv = [sys.executable, "-I", "-S", "-B", "-c", program]
+                    if fails:
+                        with self.assertRaises(ValueError):
+                            self.api._run_session(self.request, self.raw, argv, receipt, time.monotonic() + 5)
+                    else:
+                        self.api._run_session(self.request, self.raw, argv, receipt, time.monotonic() + 5)
+            finally:
+                os.close(master)
+                os.close(terminal)
+            value = self.runner.decode(receipt.read_bytes())
+            self.assertEqual((value["status"], value["termination"]), ("unknown", "unverified"))
+            self.assertEqual(value["local_transport"]["status"], "failed" if fails else "complete")
+            self.assertEqual("validated_application_result" in value, label == "nonzero")
+        with (
+            patch.object(self.api.sys, "stdin", SimpleNamespace(fileno=lambda: 0)),
+            patch.object(self.api.sys, "stdout", SimpleNamespace(buffer=io.BytesIO())),
+            patch.object(transport, "_relay", side_effect=TimeoutError("private error")),
+        ):
+            with self.assertRaises(TimeoutError):
+                self.api._run_session(self.request, self.raw, [], self.receipt, time.monotonic() + 5)
+        self.assertEqual(
+            self.runner.decode(self.receipt.read_bytes())["local_transport"]["error_category"], "timeout"
+        )
+        self.assertNotIn(b"private error", self.receipt.read_bytes())
 
 
 if __name__ == "__main__":

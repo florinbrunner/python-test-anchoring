@@ -1427,8 +1427,38 @@ or empty observations remain unknown; scheduler termination evidence is reported
 separately from the overall unverified outcome. Scheduler stdout is retained only
 as byte counts and hashes alongside fixed command/status fields.
 
-This module is local review material, not a prepared or approved owner command.
-It has no CLI, transport, remote loader or receipt writer. It cannot resolve the
-remote outcome until a separately packaged operation with fresh IDs, exact-source
-engineering review and owner authority is provided. Both consumed commands and
-their original receipts remain immutable and must not be retried.
+The separate `pace_attempt_observer_runner` packages that core without changing
+either consumed operation. Local preparation uses:
+
+```text
+python -m scripts.slurm.pace_attempt_observer_runner prepare-observation \
+  --source CLEAN_CURRENT_CHECKOUT --original ORIGINAL_PACKAGE --destination NEW_PACKAGE \
+  --launch-receipt ORIGINAL_LAUNCH_RECEIPT --reconciliation-receipt CONSUMED_RECONCILIATION_RECEIPT \
+  --receipt ABSOLUTE_NEW_RECEIPT --author-session UUID
+```
+
+This generates a fresh operation for the original attempt and binds the original
+requests, manifest, review requirements, launch marker and both receipts. It also
+binds the clean current commit, explicitly enumerated observer and client module
+hashes, fixed loader, complete SSH argv and absolute output path. A distinct
+engineering reviewer must review those exact requirements and record their digest
+on PR110 before a prepared command is handed to the owner. Preparation itself
+does not contact PACE or establish the remote outcome.
+
+The owner-terminal `observe-existing` mode takes `--package NEW_PACKAGE`,
+`--original ORIGINAL_PACKAGE`, the same two receipt inputs, `--main CLEAN_MAIN`,
+`--original-review ORIGINAL_REVIEW`, `--review NEW_REVIEW` and the bound `--receipt`.
+Immediately before transport it verifies the current T030 review actor, session,
+epoch, PR and current head; this is separate from the original launch binding.
+An exclusive local started marker consumes the operation before SSH. A failed or
+interrupted attempt retains that marker and writes a bounded receipt when possible;
+even a missing receipt does not permit replay. A subsequent observation needs a
+fresh preparation and review.
+
+The remote loader imports only the reviewed current module closure. Original
+module bytes remain data. Its protocol accepts observation frames only, with
+bounded sanitized platform, file and scheduler facts; it has no authority-reply
+phase. Overall status remains `unknown` and termination remains `unverified`,
+including when scheduler evidence reports a terminal allocation. Neither runner
+adds remote writes, job control, automatic retry or journal repair. Both consumed
+commands and their original receipts remain immutable and must not be retried.
