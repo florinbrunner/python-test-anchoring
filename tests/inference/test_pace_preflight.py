@@ -9650,10 +9650,16 @@ class AttemptObserverRunnerTests(unittest.TestCase):
         )
         for label, output, exit_code, fails in cases:
             receipt = self.root / f"{label}.json"
+            # Linux bounds each argv string separately. Emit the large tail
+            # inside the child so this exercises transport, not exec failure.
+            output_expression = (
+                f"{self.frame()!r} + b'x' * 140_000" if label == "large_tail" else repr(output)
+            )
             program = (
                 transport.bootstrap_source(spec)
-                + f"\nimport sys\nsys.stdout.buffer.write({output!r});sys.stdout.buffer.flush();sys.exit({exit_code})\n"
+                + f"\nimport sys\nsys.stdout.buffer.write({output_expression});sys.stdout.buffer.flush();sys.exit({exit_code})\n"
             )
+            self.assertLess(len(program.encode()), 64 * 1024, msg=label)
             master, terminal = pty.openpty()
             try:
                 with (
@@ -9673,10 +9679,21 @@ class AttemptObserverRunnerTests(unittest.TestCase):
             self.assertEqual((value["status"], value["termination"]), ("unknown", "unverified"))
             self.assertEqual(value["local_transport"]["status"], "failed" if fails else "complete")
             self.assertEqual(
-                "validated_application_result" in value, label in {"nonzero", "unknown_tail", "large_tail"}
+                "validated_application_result" in value,
+                label in {"nonzero", "unknown_tail", "large_tail"},
+                msg=label,
             )
             if label in {"nonzero", "unknown_tail", "large_tail"}:
-                self.assertEqual(value["local_transport"]["exit_code"], exit_code)
+                self.assertEqual(value["local_transport"]["exit_code"], exit_code, msg=label)
+            if label == "large_tail":
+                self.assertEqual(
+                    value["local_transport"]["unexpected_tail"],
+                    {
+                        "state": "unexpected",
+                        "bytes": 140_000,
+                        "sha256": self.runner.digest(b"x" * 140_000),
+                    },
+                )
             self.assertNotIn(b"unrecognized private tail", receipt.read_bytes())
         with (
             patch.object(self.api.sys, "stdin", SimpleNamespace(fileno=lambda: 0)),
