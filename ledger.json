@@ -62484,6 +62484,31 @@
         "task": "_catalog",
         "task_count": 39
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794339935,
+      "command": {
+        "action": "claim",
+        "op": "1b9b711f-5d09-4ec7-9d71-e1262766f58c",
+        "session": "5a07dafa-3e24-499d-a510-99f5d30a308d",
+        "task": "T039"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794343535,
+          "progress": "claimed",
+          "session": "5a07dafa-3e24-499d-a510-99f5d30a308d",
+          "started_at": 1794339935
+        },
+        "op": "1b9b711f-5d09-4ec7-9d71-e1262766f58c",
+        "state": "leased",
+        "submission": null,
+        "task": "T039"
+      }
     }
   ],
   "intake": {
@@ -65863,6 +65888,24 @@
           "submitted_at": 1794087553
         },
         "task": "T001"
+      }
+    },
+    "1b9b711f-5d09-4ec7-9d71-e1262766f58c": {
+      "fingerprint": "12016d9a3bd22da16db21ff9f5445c34d942e111c1f26d45a5fa5e05e43a59f6",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794343535,
+          "progress": "claimed",
+          "session": "5a07dafa-3e24-499d-a510-99f5d30a308d",
+          "started_at": 1794339935
+        },
+        "op": "1b9b711f-5d09-4ec7-9d71-e1262766f58c",
+        "state": "leased",
+        "submission": null,
+        "task": "T039"
       }
     },
     "1bcfc1a2-6188-4d88-9be1-3dbff3fca31c": {
@@ -89142,19 +89185,25 @@
         "docs/operations/human-review-app.md"
       ],
       "depends_on": [],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T039",
       "issue": 123,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794343535,
+        "progress": "claimed",
+        "session": "5a07dafa-3e24-499d-a510-99f5d30a308d",
+        "started_at": 1794339935
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "human-review-app"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Build a local interactive human review app"
     }
