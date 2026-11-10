@@ -14,8 +14,8 @@ hard-guarantee question is superseded; the owner question grants no write author
 The controller now checks the remaining installation growth before pip, using the
 verified layout receipt and fresh course/reserve measurements. The provisioning
 code now binds the proposed home root and reads native home quota; the historical
-scratch collectors remain unchanged. Initial phase accounting, current review
-authority and the manual command are unfinished. The lead owns those corrections
+scratch collectors remain unchanged. Local REVIEW source bindings and checks before effects are implemented; initial
+phase accounting and the authenticated manual command are unfinished. The lead owns those corrections
 and independent review; the progress chat owns the later owner scope decision
 and manual authentication handoff. No repeat home collection
 is needed. November 19 readiness and November 26 recovery remain the targets.
@@ -1159,8 +1159,8 @@ accounting and verify current scheduler policy when preparing the command.
 The 6 GB runtime-cache allowance stays disabled; later runtime use needs its own
 reviewed phase budget and any verified staging disposal.
 
-The lead must finish initial phase accounting, current review authority and the
-owned submission/termination adapter, with independent review, meaningful checks,
+The lead must finish initial phase accounting and the authenticated owner-manual
+submission/termination adapter, with independent review, meaningful checks,
 audit and technical CI, before the progress chat presents the consequential
 home-root/write decision and manual handoff. The earlier binary question is no
 longer pending. Defaults do not each require another owner decision, and the
@@ -1216,8 +1216,38 @@ of the unfinished submission path. No remote observation was executed for this
 local change.
 
 The remaining command work is initial phase accounting and allocation estimates,
-a versioned admission binding the actual T030 REVIEW reservation and submitted
-head, and one owner-manual transfer/submission/reconciliation path. Recheck fresh
-authority immediately before each new effect. Historical lease expiry is not
+and one authenticated owner-manual transfer/submission/reconciliation path. The
+local REVIEW binding below supports that path; it does not authenticate sources
+or implement the remote transport. Recheck fresh authority before each new effect. Historical lease expiry is not
 extended or reinterpreted, and a REVIEW reservation grants no home-write or job
 authority. Exact-command review and the owner scope decision remain necessary.
+
+### REVIEW reservation and owner scope
+
+The launch adapter accepts a versioned REVIEW admission backed by retained CLI
+status and exact reviewed plan bytes. It checks the actual T030 state, epoch,
+actor, author session, PR and submitted head against the exported intent. The
+compact record binds the full status hash, ledger head, real server observation
+time and attempt. The old implementation lease remains historical identity; its
+expired deadline is neither extended nor converted into a REVIEW deadline.
+
+New effects also require an explicitly authorized home proposal in the exact
+reviewed plan and its matching owner decision source. The current proposal is
+still unauthorized. Parsing a snapshot, a hash or a source URL cannot establish
+authenticity or human approval: the future manual caller must obtain actual ledger
+status and verify the original owner decision. Inert fixtures supply no authority.
+
+The receiver rechecks after validating the complete frame and immediately before
+root creation. First-attempt submission checks precede its first write and its
+single submit callback. Release rechecks current authority for the same approved
+attempt; the earlier pre-submit quota/path record remains historical. A held job
+will obtain fresh quota at entry. Historical lease admissions permit lookup and
+reconciliation only, with no new submission or release. Expiry after a durable
+submission/release marker leaves an uncertain attempt for reconciliation rather
+than an automatic retry.
+
+Initial phase accounting, post-creation path admission and the production manual
+caller remain unfinished. The caller must refresh evidence after authentication
+delays, carry the admitted authority into job entry and refuse a stale queued
+start, and verify the exact owned job and termination outcome. No command is ready
+for owner execution, and no home-write, download or CPU approval has been inferred.

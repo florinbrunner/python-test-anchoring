@@ -38,6 +38,9 @@ CPU_JOB_SECONDS = 1800
 CPU_CLUSTER: str = "ice-slurm"
 CPU_PRINCIPAL: str = "fbrunner3"
 LEGACY_AUTHORITY = ("clinder2", "23fad868-9971-4741-bb1c-68301ddf876d", 4)
+REVIEW_RESERVATION = ("florinbrunner", "62078662-bb97-46a3-b741-de7d9ae5ee1c", 6, 110)
+AUTHORITY_MAX_AGE = 900
+MAX_AUTHORITY_SOURCE = 2_000_000
 JOB_PROFILE = {
     "cluster": CPU_CLUSTER,
     "principal": CPU_PRINCIPAL,
@@ -78,6 +81,119 @@ class CPUAdmission:
 
 def canonical(value: Any) -> bytes:
     return (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode()
+
+
+def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate field in REVIEW authority source")
+        result[key] = value
+    return result
+
+
+@dataclass(frozen=True)
+class ReviewAuthority:
+    """Retained sources supplied by the future authenticated owner-manual caller.
+
+    Parsing and hashes bind evidence; they cannot authenticate supplied bytes or
+    the human decision. The caller must obtain actual CLI status (including its
+    HTTP Date server_time), retain it unchanged, and verify the referenced owner
+    decision. Fixture bytes are never operational authority.
+    """
+
+    status_snapshot: bytes
+    reviewed_plan: bytes
+    owner_decision_source: str
+
+    def binding(self, intent: dict[str, Any], *, now: datetime | None = None) -> dict[str, Any]:
+        validate_intent(intent)
+        for raw in (self.status_snapshot, self.reviewed_plan):
+            if not isinstance(raw, bytes) or not 0 < len(raw) <= MAX_AUTHORITY_SOURCE:
+                raise ValueError("REVIEW authority source exceeds its bound")
+        status = json.loads(self.status_snapshot, object_pairs_hook=_unique_object)
+        plan = json.loads(self.reviewed_plan, object_pairs_hook=_unique_object)
+        if type(status) is not dict or type(plan) is not dict:
+            raise ValueError("REVIEW authority sources must be objects")
+        server_time = status.get("server_time")
+        ledger_head = status.get("ledger_head")
+        current = now or datetime.now(UTC)
+        if (
+            type(server_time) is not int
+            or server_time > current.timestamp() + 60
+            or current.timestamp() - server_time > AUTHORITY_MAX_AGE
+            or not isinstance(ledger_head, str)
+            or re.fullmatch(r"[0-9a-f]{40}", ledger_head) is None
+        ):
+            raise ValueError("REVIEW authority server time is stale/future or ledger head is invalid")
+        tasks = status.get("tasks")
+        if type(tasks) is not list or any(type(row) is not dict for row in tasks):
+            raise ValueError("REVIEW authority status task snapshot is invalid")
+        matches = [row for row in tasks if row.get("id") == "T030"]
+        if len(matches) != 1:
+            raise ValueError("REVIEW authority requires exactly one T030 snapshot")
+        task = matches[0]
+        lease, submission = task.get("lease"), task.get("submission")
+        actor, session, epoch, pr = REVIEW_RESERVATION
+        if (
+            task.get("state") != "review"
+            or type(task.get("epoch")) is not int
+            or task["epoch"] != epoch
+            or type(lease) is not dict
+            or lease.get("actor") != actor
+            or lease.get("session") != session
+            or intent.get("authority_actor") != actor
+            or intent["session"] != session
+            or intent["epoch"] != epoch
+            or type(submission) is not dict
+            or type(submission.get("pr")) is not int
+            or submission["pr"] != pr
+            or submission.get("head") != intent["source_commit"]
+            or type(submission.get("submitted_at")) is not int
+            or submission["submitted_at"] > server_time
+        ):
+            raise ValueError("T030 REVIEW authority differs from the reserved task/submission")
+        # The retained lease is author identity only. Its expired deadline is
+        # neither renewed nor interpreted as a REVIEW reservation deadline.
+        proposal = plan.get("home_adoption_proposal")
+        if (
+            hashlib.sha256(self.reviewed_plan).hexdigest() != intent["reviewed_plan_sha256"]
+            or plan.get("version") != 1
+            or plan.get("task") != "T030"
+            or plan.get("course_root") != intent["course_root"]
+            or type(proposal) is not dict
+            or proposal.get("root") != intent["course_root"]
+            or proposal.get("authorized") is not True
+            or not isinstance(self.owner_decision_source, str)
+            or re.fullmatch(r"(?:https://|codex://)[^\s]+", self.owner_decision_source) is None
+            or proposal.get("owner_decision") != self.owner_decision_source
+        ):
+            raise ValueError("Owner authorization is absent or differs from the reviewed plan/decision")
+        return {
+            "version": 1,
+            "state": "review",
+            "task": "T030",
+            "actor": actor,
+            "session": session,
+            "epoch": epoch,
+            "pr": pr,
+            "source_commit": intent["source_commit"],
+            "attempt_id": intent["attempt_id"],
+            "ledger_head": ledger_head,
+            "server_time": server_time,
+            "snapshot_sha256": hashlib.sha256(self.status_snapshot).hexdigest(),
+            "reviewed_plan_sha256": intent["reviewed_plan_sha256"],
+            "owner_decision_source": self.owner_decision_source,
+        }
+
+
+def make_review_admission(
+    intent: dict[str, Any], quota: dict[str, Any], authority: ReviewAuthority
+) -> dict[str, Any]:
+    """Bind fresh quota fields to actual REVIEW sources; does not perform effects."""
+    admission = dict(quota, version=2, review_authority=authority.binding(intent))
+    validate_fresh_admission(intent, admission, review_authority=authority)
+    return admission
 
 
 def _read_record(path: Path) -> dict[str, Any]:
@@ -186,6 +302,7 @@ def validate_fresh_admission(
     *,
     now: datetime | None = None,
     require_fresh: bool = True,
+    review_authority: ReviewAuthority | None = None,
 ) -> None:
     """Require fresh, hash-bound quota/path/allocation evidence before submit."""
     keys = {
@@ -209,6 +326,8 @@ def validate_fresh_admission(
         "seconds",
         "gpu_count",
         "requeue",
+    }
+    legacy_keys = {
         "authority_task",
         "authority_actor",
         "authority_session",
@@ -216,7 +335,14 @@ def validate_fresh_admission(
         "authority_expires_at",
         "authority_ledger_sha256",
     }
-    if type(admission) is not dict or set(admission) != keys:
+    if type(admission) is not dict or type(admission.get("version")) is not int:
+        raise ValueError("Fresh CPU admission fields are incomplete")
+    version = admission["version"]
+    if (
+        (version == 1 and set(admission) != keys | legacy_keys)
+        or (version == 2 and set(admission) != keys | {"review_authority"})
+        or version not in (1, 2)
+    ):
         raise ValueError("Fresh CPU admission fields are incomplete")
     try:
         observed = datetime.fromisoformat(admission["observed_at"].replace("Z", "+00:00"))
@@ -229,30 +355,62 @@ def validate_fresh_admission(
         or (require_fresh and (current - observed).total_seconds() > 900)
     ):
         raise ValueError("CPU admission evidence is stale or future-dated")
-    authority_expires = admission["authority_expires_at"]
-    if (
-        admission["authority_task"] != "T030"
-        or admission["authority_actor"] != intent.get("authority_actor", LEGACY_AUTHORITY[0])
-        or (require_fresh and "authority_actor" not in intent)
-        or admission["authority_session"] != intent["session"]
-        or type(admission["authority_epoch"]) is not int
-        or admission["authority_epoch"] != intent["epoch"]
-        or type(authority_expires) is not int
-        or observed.timestamp() >= authority_expires
-        or (require_fresh and current.timestamp() >= authority_expires)
-    ):
-        raise ValueError("T030 authority is stale or differs from launch intent")
+    if version == 1:
+        authority_expires = admission["authority_expires_at"]
+        if require_fresh or (
+            admission["authority_task"] != "T030"
+            or admission["authority_actor"] != intent.get("authority_actor", LEGACY_AUTHORITY[0])
+            or admission["authority_session"] != intent["session"]
+            or type(admission["authority_epoch"]) is not int
+            or admission["authority_epoch"] != intent["epoch"]
+            or type(authority_expires) is not int
+            or observed.timestamp() >= authority_expires
+        ):
+            raise ValueError("Historical lease authority is lookup-only or differs from launch intent")
+        sha(admission["authority_ledger_sha256"])
+    else:
+        binding = admission["review_authority"]
+        actor, session, epoch, pr = REVIEW_RESERVATION
+        expected = {
+            "version": 1,
+            "state": "review",
+            "task": "T030",
+            "actor": actor,
+            "session": session,
+            "epoch": epoch,
+            "pr": pr,
+            "source_commit": intent["source_commit"],
+            "attempt_id": intent["attempt_id"],
+            "reviewed_plan_sha256": intent["reviewed_plan_sha256"],
+        }
+        if (
+            type(binding) is not dict
+            or set(binding)
+            != set(expected) | {"ledger_head", "server_time", "snapshot_sha256", "owner_decision_source"}
+            or any(binding[key] != value for key, value in expected.items())
+            or intent.get("authority_actor") != actor
+            or intent["session"] != session
+            or intent["epoch"] != epoch
+            or type(binding["server_time"]) is not int
+            or not isinstance(binding["ledger_head"], str)
+            or re.fullmatch(r"[0-9a-f]{40}", binding["ledger_head"]) is None
+            or not isinstance(binding["owner_decision_source"], str)
+            or re.fullmatch(r"(?:https://|codex://)[^\s]+", binding["owner_decision_source"]) is None
+        ):
+            raise ValueError("REVIEW authority binding differs from launch intent")
+        sha(binding["snapshot_sha256"])
+        if require_fresh and (
+            review_authority is None or binding != review_authority.binding(intent, now=current)
+        ):
+            raise ValueError("Fresh REVIEW authority sources are required and must match admission")
     for name in (
         "quota_evidence_sha256",
         "allocation_evidence_sha256",
         "reviewed_plan_sha256",
-        "authority_ledger_sha256",
     ):
         sha(admission[name])
     if (
-        type(admission["version"]) is not int
-        or admission["version"] != 1
-        or admission["course_root"] != intent["course_root"]
+        admission["course_root"] != intent["course_root"]
         or admission["course_root_absent"] is not True
         or type(admission["parent_uid"]) is not int
         or admission["parent_uid"] != provision.UID
@@ -302,7 +460,12 @@ def pack_transport(bundle: Path, *, manifest_sha256: str, intent: dict[str, Any]
     """Frame only the exporter's exact fixed controller files for transport."""
     validate_intent(intent)
     inputs = export.load_binding(bundle, manifest_sha256=manifest_sha256)
-    if intent["bundle_manifest_sha256"] != manifest_sha256 or intent["inputs_sha256"] != inputs.digest():
+    manifest = json.loads(wheels._read(bundle / "manifest.json", export.MAX_MANIFEST_BYTES))
+    if (
+        intent["bundle_manifest_sha256"] != manifest_sha256
+        or intent["inputs_sha256"] != inputs.digest()
+        or intent["source_commit"] != manifest["source_commit"]
+    ):
         raise ValueError("Transport intent differs from the reviewed export")
     evidence = wheels._read(bundle / "allocation-evidence", export.MAX_EVIDENCE_BYTES)
     if hashlib.sha256(evidence).hexdigest() != intent["allocation_evidence_sha256"]:
@@ -375,10 +538,11 @@ def receive_transport(
     expected_manifest_sha256: str,
     expected_plan_sha256: str,
     fresh_admission: dict[str, Any],
+    review_authority: ReviewAuthority | None = None,
 ) -> tuple[Path, dict[str, Any]]:
     """Check independent export/plan, authority, destination and quota before root creation."""
     validate_intent(intent)
-    validate_fresh_admission(intent, fresh_admission)
+    validate_fresh_admission(intent, fresh_admission, review_authority=review_authority)
     expected_root = Path(intent["course_root"])
     if (
         expected_manifest_sha256 != intent["bundle_manifest_sha256"]
@@ -501,6 +665,7 @@ def receive_transport(
         raise ValueError("Allocation evidence does not match launch intent")
     if offset != len(payload):
         raise ValueError("Trailing transport bytes")
+    validate_fresh_admission(intent, fresh_admission, review_authority=review_authority)
     root = create_course_root(parent)
     root_fd = wheels._directory(root, private=True)
     try:
@@ -693,19 +858,32 @@ def submit_once(
     fresh_admission: dict[str, Any] | None,
     submit: Callable[[str], str],
     lookup: Callable[[str, str, str], list[dict[str, str]]],
+    review_authority: ReviewAuthority | None = None,
 ) -> dict[str, str]:
     """Submit once after durable intent; a restart can only reconcile by identity."""
-    intent_path = write_intent(state, intent)
+    validate_intent(intent)
+    attempt = state / f"launch-{intent['attempt_id']}"
+    historical = (attempt / "submission-started.json").exists() or (attempt / "job.json").exists()
+    intent_path = state / f"launch-intent-{intent['attempt_id']}.json"
+    if historical:
+        if _read_record(intent_path) != intent:
+            raise ValueError("Existing launch intent requires reconciliation")
+    else:
+        if fresh_admission is None:
+            raise ValueError("Fresh REVIEW authority and quota admission required before first write")
+        validate_fresh_admission(intent, fresh_admission, review_authority=review_authority)
+        intent_path = write_intent(state, intent)
     intent_sha = hashlib.sha256(wheels._read(intent_path, MAX_RECORD)).hexdigest()
     script = render_cpu_batch(intent)
     script_sha = hashlib.sha256(script.encode()).hexdigest()
-    attempt = state / f"launch-{intent['attempt_id']}"
     state_fd = wheels._directory(state, private=True)
     try:
-        try:
-            os.mkdir(attempt.name, 0o700, dir_fd=state_fd)
-        except FileExistsError:
-            pass
+        if not historical:
+            try:
+                os.mkdir(attempt.name, 0o700, dir_fd=state_fd)
+            except FileExistsError:
+                pass
+        # Lookup-only recovery requires the original namespace; never recreate it.
         attempt_fd = wheels._directory(attempt, private=True)
         try:
             # Retry may see mkdir from an interrupted invocation. Re-establish
@@ -716,7 +894,9 @@ def submit_once(
             os.close(attempt_fd)
     finally:
         os.close(state_fd)
-    lock_fd = os.open(attempt / "launcher.lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    lock_fd = os.open(
+        attempt / "launcher.lock", os.O_RDWR | (0 if historical else os.O_CREAT) | os.O_NOFOLLOW, 0o600
+    )
     try:
         fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         receipt_path = attempt / "job.json"
@@ -765,7 +945,7 @@ def submit_once(
         else:
             if admission_path.exists() or fresh_admission is None:
                 raise ValueError("Pre-submit admission is incomplete; reconcile without submitting")
-            validate_fresh_admission(intent, fresh_admission)
+            validate_fresh_admission(intent, fresh_admission, review_authority=review_authority)
             admission_record = {"version": 1, "intent_sha256": intent_sha, "admission": fresh_admission}
             _write_once(admission_path, admission_record)
             admission_sha = hashlib.sha256(wheels._read(admission_path, MAX_RECORD)).hexdigest()
@@ -778,6 +958,8 @@ def submit_once(
                     "admission_sha256": admission_sha,
                 },
             )
+            # Marker is already durable: expiry here makes this attempt lookup-only.
+            validate_fresh_admission(intent, fresh_admission, review_authority=review_authority)
             try:
                 submitted_id = _job_id(submit(script))
             except Exception:
@@ -881,9 +1063,31 @@ def release_once(
     *,
     job_text: str,
     release: Callable[[str], None],
+    review_authority: ReviewAuthority | None = None,
 ) -> None:
     """Release only the single bound user-held job; uncertain release requires reconciliation."""
+    validate_intent(intent)
+    if review_authority is None:
+        raise ValueError("Fresh REVIEW authority required before release")
     attempt = state / f"launch-{intent['attempt_id']}"
+    intent_path = state / f"launch-intent-{intent['attempt_id']}.json"
+    if _read_record(intent_path) != intent:
+        raise ValueError("Release intent differs from the durable launch intent")
+    admitted = _read_record(attempt / "pre-submit-admission.json").get("admission")
+    if type(admitted) is not dict or admitted.get("version") != 2:
+        raise ValueError("Historical lease authority cannot release a job")
+    validate_fresh_admission(intent, admitted, require_fresh=False)
+
+    def authorize_release() -> None:
+        current = review_authority.binding(intent)
+        retained = admitted["review_authority"]
+        refreshed = {"ledger_head", "server_time", "snapshot_sha256"}
+        if any(current[key] != value for key, value in retained.items() if key not in refreshed):
+            raise ValueError("Release authority differs from the approved submission attempt")
+
+    # The root now exists. Revalidate reservation and owner scope, never fabricate
+    # a fresh absent-root observation; job entry separately obtains fresh quota.
+    authorize_release()
     stored = _read_record(attempt / "job.json")
     marker = attempt / "submission-started.json"
     started = _read_record(marker)
@@ -897,13 +1101,19 @@ def release_once(
             wheels._read(state / f"launch-intent-{intent['attempt_id']}.json", MAX_RECORD)
         ).hexdigest()
         or stored.get("script_sha256") != started.get("script_sha256")
+        or started.get("intent_sha256") != stored.get("intent_sha256")
+        or started.get("admission_sha256")
+        != hashlib.sha256(wheels._read(attempt / "pre-submit-admission.json", MAX_RECORD)).hexdigest()
+        or stored.get("script_sha256") != hashlib.sha256(render_cpu_batch(intent).encode()).hexdigest()
     ):
         raise ValueError("Job receipt does not match the durable launch intent")
     pending_cpu_job(job_text, receipt["id"], intent)
     release_marker = attempt / "release-started.json"
     if release_marker.exists():
         raise ValueError("Release outcome requires scheduler reconciliation; do not repeat")
+    authorize_release()
     _write_once(release_marker, {"version": 1, "id": receipt["id"], "intent_sha256": stored["intent_sha256"]})
+    authorize_release()
     release(receipt["id"])
 
 

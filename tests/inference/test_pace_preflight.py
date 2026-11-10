@@ -2367,9 +2367,9 @@ class CPULaunchTests(unittest.TestCase):
         self.intent = launch.make_intent(
             self.bundle.bundle,
             manifest_sha256=self.bundle.manifest_sha256,
-            authority_actor="clinder2",
-            session="23fad868-9971-4741-bb1c-68301ddf876d",
-            epoch=4,
+            authority_actor="florinbrunner",
+            session="62078662-bb97-46a3-b741-de7d9ae5ee1c",
+            epoch=6,
             attempt_id="12345678-1234-4234-8234-123456789abc",
             reviewed_plan_sha256="a" * 64,
         )
@@ -2383,10 +2383,42 @@ class CPULaunchTests(unittest.TestCase):
             "cluster": "ice-slurm",
         }
 
+    def authority(self, intent):
+        source = "https://example.invalid/owner-decision-fixture"
+        plan = launch.canonical(
+            {
+                "version": 1,
+                "task": "T030",
+                "course_root": intent["course_root"],
+                "home_adoption_proposal": {
+                    "root": intent["course_root"],
+                    "authorized": True,
+                    "owner_decision": source,
+                },
+            }
+        )
+        intent["reviewed_plan_sha256"] = hashlib.sha256(plan).hexdigest()
+        status = launch.canonical(
+            {
+                "ledger_head": "d" * 40,
+                "server_time": int(datetime.now(UTC).timestamp()),
+                "tasks": [
+                    {
+                        "id": "T030",
+                        "state": "review",
+                        "epoch": 6,
+                        "lease": {"actor": "florinbrunner", "session": intent["session"], "expires_at": 1},
+                        "submission": {"pr": 110, "head": intent["source_commit"], "submitted_at": 1},
+                    }
+                ],
+            }
+        )
+        return launch.ReviewAuthority(status, plan, source)
+
     def fresh_admission(self, intent=None):
         bound = intent or self.intent
-        return {
-            "version": 1,
+        self.review_authority = self.authority(bound)
+        quota = {
             "observed_at": datetime.now(UTC).isoformat(),
             "course_root": bound["course_root"],
             "course_root_absent": True,
@@ -2406,27 +2438,23 @@ class CPULaunchTests(unittest.TestCase):
             "seconds": launch.JOB_PROFILE["seconds"],
             "gpu_count": 0,
             "requeue": False,
-            "authority_task": "T030",
-            "authority_actor": "clinder2",
-            "authority_session": bound["session"],
-            "authority_epoch": bound["epoch"],
-            "authority_expires_at": int(datetime.now(UTC).timestamp()) + 3600,
-            "authority_ledger_sha256": "c" * 64,
         }
+        return launch.make_review_admission(bound, quota, self.review_authority)
 
     def transfer(self, parent):
         destination = parent / "python-test-anchoring"
         intent = launch.make_intent(
             self.bundle.bundle,
             manifest_sha256=self.bundle.manifest_sha256,
-            authority_actor="clinder2",
-            session="23fad868-9971-4741-bb1c-68301ddf876d",
-            epoch=4,
+            authority_actor="florinbrunner",
+            session="62078662-bb97-46a3-b741-de7d9ae5ee1c",
+            epoch=6,
             attempt_id="12345678-1234-4234-8234-123456789abc",
             reviewed_plan_sha256="a" * 64,
             course_root=destination,
         )
-        admission = self.fresh_admission(intent)
+        with patch.object(provision, "COURSE", destination):
+            admission = self.fresh_admission(intent)
         admission["parent_uid"] = os.getuid()
         return intent, admission
 
@@ -2439,9 +2467,9 @@ class CPULaunchTests(unittest.TestCase):
             intent = launch.make_intent(
                 self.bundle.bundle,
                 manifest_sha256=self.bundle.manifest_sha256,
-                authority_actor="clinder2",
-                session="23fad868-9971-4741-bb1c-68301ddf876d",
-                epoch=4,
+                authority_actor="florinbrunner",
+                session="62078662-bb97-46a3-b741-de7d9ae5ee1c",
+                epoch=6,
                 attempt_id="12345678-1234-4234-8234-123456789abc",
                 reviewed_plan_sha256="a" * 64,
                 course_root=course,
@@ -2594,9 +2622,9 @@ class CPULaunchTests(unittest.TestCase):
             intent = launch.make_intent(
                 self.bundle.bundle,
                 manifest_sha256=self.bundle.manifest_sha256,
-                authority_actor="clinder2",
-                session="23fad868-9971-4741-bb1c-68301ddf876d",
-                epoch=4,
+                authority_actor="florinbrunner",
+                session="62078662-bb97-46a3-b741-de7d9ae5ee1c",
+                epoch=6,
                 attempt_id="87654321-4321-4321-8321-cba987654321",
                 reviewed_plan_sha256="a" * 64,
                 course_root=course,
@@ -2641,8 +2669,9 @@ class CPULaunchTests(unittest.TestCase):
                 parent,
                 intent=intent,
                 expected_manifest_sha256=self.bundle.manifest_sha256,
-                expected_plan_sha256="a" * 64,
+                expected_plan_sha256=intent["reviewed_plan_sha256"],
                 fresh_admission=admission,
+                review_authority=self.review_authority,
             )
         self.assertEqual(header["inputs_sha256"], self.bundle.inputs.digest())
         self.assertEqual(set(p.name for p in destination.iterdir()), {"checkouts", "logs"})
@@ -2704,8 +2733,9 @@ class CPULaunchTests(unittest.TestCase):
                         parent,
                         intent=intent,
                         expected_manifest_sha256=self.bundle.manifest_sha256,
-                        expected_plan_sha256="a" * 64,
+                        expected_plan_sha256=intent["reviewed_plan_sha256"],
                         fresh_admission=admission,
+                        review_authority=self.review_authority,
                     )
             self.assertFalse((parent / "python-test-anchoring").exists())
         with (
@@ -2718,8 +2748,9 @@ class CPULaunchTests(unittest.TestCase):
                 parent,
                 intent=intent,
                 expected_manifest_sha256="0" * 64,
-                expected_plan_sha256="a" * 64,
+                expected_plan_sha256=intent["reviewed_plan_sha256"],
                 fresh_admission=admission,
+                review_authority=self.review_authority,
             )
         self.assertFalse((parent / "python-test-anchoring").exists())
         existing_parent = self.root / "existing-parent"
@@ -2739,8 +2770,9 @@ class CPULaunchTests(unittest.TestCase):
                 existing_parent,
                 intent=intent,
                 expected_manifest_sha256=self.bundle.manifest_sha256,
-                expected_plan_sha256="a" * 64,
+                expected_plan_sha256=intent["reviewed_plan_sha256"],
                 fresh_admission=admission,
+                review_authority=self.review_authority,
             )
         self.assertEqual(marker.read_text(), "owned")
 
@@ -2748,7 +2780,13 @@ class CPULaunchTests(unittest.TestCase):
         parent = self.root / "expired-parent"
         parent.mkdir(mode=0o700)
         intent, admission = self.transfer(parent)
-        admission["authority_expires_at"] = int(datetime.now(UTC).timestamp()) - 1
+        self.review_authority = replace(
+            self.review_authority,
+            status_snapshot=launch.canonical(
+                json.loads(self.review_authority.status_snapshot)
+                | {"server_time": int(datetime.now(UTC).timestamp()) - 901}
+            ),
+        )
         with (
             patch.object(provision, "COURSE", Path(intent["course_root"])),
             patch.object(provision, "UID", os.getuid()),
@@ -2762,8 +2800,9 @@ class CPULaunchTests(unittest.TestCase):
                     parent,
                     intent=intent,
                     expected_manifest_sha256=self.bundle.manifest_sha256,
-                    expected_plan_sha256="a" * 64,
+                    expected_plan_sha256=intent["reviewed_plan_sha256"],
                     fresh_admission=admission,
+                    review_authority=self.review_authority,
                 )
         self.assertFalse((parent / "python-test-anchoring").exists())
 
@@ -2779,9 +2818,9 @@ class CPULaunchTests(unittest.TestCase):
             launch.make_intent(
                 malformed.bundle,
                 manifest_sha256=malformed.manifest_sha256,
-                authority_actor="clinder2",
-                session="23fad868-9971-4741-bb1c-68301ddf876d",
-                epoch=4,
+                authority_actor="florinbrunner",
+                session="62078662-bb97-46a3-b741-de7d9ae5ee1c",
+                epoch=6,
                 attempt_id="12345678-1234-4234-8234-123456789abc",
                 reviewed_plan_sha256="a" * 64,
             )
@@ -2834,7 +2873,12 @@ class CPULaunchTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "unresolved"):
             launch.submit_once(
-                state, self.intent, fresh_admission=self.fresh_admission(), submit=lost, lookup=lambda *_: []
+                state,
+                self.intent,
+                fresh_admission=self.fresh_admission(),
+                review_authority=self.review_authority,
+                submit=lost,
+                lookup=lambda *_: [],
             )
         self.assertEqual(calls, ["submit"])
         self.assertEqual(scripts, [launch.render_cpu_batch(self.intent)])
@@ -2861,12 +2905,14 @@ class CPULaunchTests(unittest.TestCase):
                     state,
                     self.intent,
                     fresh_admission=admission,
+                    review_authority=self.review_authority,
                     submit=lambda _: self.fail("invalid admission must not submit"),
                     lookup=lambda *_: self.fail("invalid admission must not query or submit"),
                 )
             attempt = state / f"launch-{self.intent['attempt_id']}"
             self.assertFalse((attempt / "submission-started.json").exists())
             self.assertFalse((attempt / "pre-submit-admission.json").exists())
+            self.assertEqual(list(state.iterdir()), [])
 
     def test_expired_historical_admission_allows_lookup_but_no_new_submission(self):
         state = self.root / "state"
@@ -2874,7 +2920,12 @@ class CPULaunchTests(unittest.TestCase):
         admission = self.fresh_admission()
         with self.assertRaisesRegex(ValueError, "unresolved"):
             launch.submit_once(
-                state, self.intent, fresh_admission=admission, submit=lambda _: "123", lookup=lambda *_: []
+                state,
+                self.intent,
+                fresh_admission=admission,
+                review_authority=self.review_authority,
+                submit=lambda _: "123",
+                lookup=lambda *_: [],
             )
         future = datetime.now(UTC) + timedelta(hours=2)
 
@@ -2895,33 +2946,309 @@ class CPULaunchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 launch.validate_fresh_admission(self.intent, admission)
 
-    def test_authority_binds_actor_and_observed_time_and_limits_legacy_to_recovery(self):
-        current = self.intent | {
-            "authority_actor": "florinbrunner",
-            "session": "62078662-bb97-46a3-b741-de7d9ae5ee1c",
-            "epoch": 6,
+    def test_historical_recovery_does_not_recreate_disappeared_namespace(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        launch.submit_once(
+            state,
+            self.intent,
+            fresh_admission=self.fresh_admission(),
+            review_authority=self.review_authority,
+            submit=lambda _: "123",
+            lookup=lambda *_: [self.candidate(self.intent)],
+        )
+        attempt = state / f"launch-{self.intent['attempt_id']}"
+        retained = state / "retained-attempt"
+        original = launch.render_cpu_batch
+
+        def move_attempt(intent):
+            attempt.rename(retained)
+            return original(intent)
+
+        with patch.object(launch, "render_cpu_batch", side_effect=move_attempt):
+            with self.assertRaises((OSError, ValueError)):
+                launch.submit_once(
+                    state,
+                    self.intent,
+                    fresh_admission=None,
+                    submit=lambda _: self.fail("historical recovery cannot submit"),
+                    lookup=lambda *_: self.fail("missing namespace must refuse before lookup"),
+                )
+        self.assertFalse(attempt.exists())
+        self.assertTrue((retained / "job.json").is_file())
+
+    def test_review_authority_requires_actual_snapshot_and_owner_plan(self):
+        admission = self.fresh_admission()
+        launch.validate_fresh_admission(self.intent, admission, review_authority=self.review_authority)
+        for key, value in (("state", "leased"), ("epoch", 7), ("id", "T031")):
+            snapshot = json.loads(self.review_authority.status_snapshot)
+            snapshot["tasks"][0][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                replace(self.review_authority, status_snapshot=launch.canonical(snapshot)).binding(
+                    self.intent
+                )
+        for key, value in (("actor", "clinder2"), ("session", "other-session-identifier")):
+            snapshot = json.loads(self.review_authority.status_snapshot)
+            snapshot["tasks"][0]["lease"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                replace(self.review_authority, status_snapshot=launch.canonical(snapshot)).binding(
+                    self.intent
+                )
+        for key, value in (("pr", 111), ("head", "0" * 40)):
+            snapshot = json.loads(self.review_authority.status_snapshot)
+            snapshot["tasks"][0]["submission"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                replace(self.review_authority, status_snapshot=launch.canonical(snapshot)).binding(
+                    self.intent
+                )
+        for delta in (-901, 61):
+            snapshot = json.loads(self.review_authority.status_snapshot)
+            snapshot["server_time"] = int(datetime.now(UTC).timestamp()) + delta
+            with self.subTest(delta=delta), self.assertRaises(ValueError):
+                replace(self.review_authority, status_snapshot=launch.canonical(snapshot)).binding(
+                    self.intent
+                )
+        for authorized, source in (
+            (False, self.review_authority.owner_decision_source),
+            (True, "proposal only"),
+        ):
+            plan = json.loads(self.review_authority.reviewed_plan)
+            plan["home_adoption_proposal"].update(authorized=authorized, owner_decision=source)
+            raw = launch.canonical(plan)
+            intent = self.intent | {"reviewed_plan_sha256": hashlib.sha256(raw).hexdigest()}
+            with self.subTest(authorized=authorized, source=source), self.assertRaises(ValueError):
+                replace(self.review_authority, reviewed_plan=raw, owner_decision_source=source).binding(
+                    intent
+                )
+        with self.assertRaises(ValueError):
+            launch.validate_fresh_admission(self.intent, admission)
+
+    def test_authority_sources_reject_duplicate_fields_and_bind_retained_bytes(self):
+        admission = self.fresh_admission()
+        for field in ("status_snapshot", "reviewed_plan"):
+            raw = getattr(self.review_authority, field)
+            duplicate = b'{"task":"bad",' + raw[1:]
+            if field == "status_snapshot":
+                duplicate = b'{"server_time":0,' + raw[1:]
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Duplicate"):
+                replace(self.review_authority, **{field: duplicate}).binding(self.intent)
+        changed = replace(self.review_authority, status_snapshot=self.review_authority.status_snapshot + b" ")
+        with self.assertRaisesRegex(ValueError, "must match"):
+            launch.validate_fresh_admission(self.intent, admission, review_authority=changed)
+        with self.assertRaisesRegex(ValueError, "reviewed export"):
+            launch.pack_transport(
+                self.bundle.bundle,
+                manifest_sha256=self.bundle.manifest_sha256,
+                intent=self.intent | {"source_commit": "0" * 40},
+            )
+
+    def test_submit_expiry_after_marker_is_lookup_only_and_never_submits(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        admission = self.fresh_admission()
+        clock = [datetime.now(UTC)]
+        original = launch._write_once
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return clock[0]
+
+        def write(path, value):
+            original(path, value)
+            if path.name == "submission-started.json":
+                clock[0] += timedelta(seconds=901)
+
+        with patch.object(launch, "datetime", Clock), patch.object(launch, "_write_once", side_effect=write):
+            with self.assertRaises(ValueError):
+                launch.submit_once(
+                    state,
+                    self.intent,
+                    fresh_admission=admission,
+                    review_authority=self.review_authority,
+                    submit=lambda _: self.fail("expired authority must not submit"),
+                    lookup=lambda *_: self.fail("refusal precedes lookup"),
+                )
+        recovered = launch.submit_once(
+            state,
+            self.intent,
+            fresh_admission=None,
+            submit=lambda _: self.fail("marker prevents any resubmission"),
+            lookup=lambda *_: [self.candidate(self.intent)],
+        )
+        self.assertEqual(recovered["id"], "123")
+
+    def test_receiver_rechecks_authority_after_frame_validation(self):
+        parent = self.root / "delayed-parent"
+        parent.mkdir(mode=0o700)
+        intent, admission = self.transfer(parent)
+        clock = [datetime.now(UTC)]
+        original = launch.json.loads
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return clock[0]
+
+        def parse(raw, *args, **kwargs):
+            result = original(raw, *args, **kwargs)
+            if type(result) is dict and "source" in result and "allocation_unit_upper_bound" in result:
+                clock[0] += timedelta(seconds=901)
+            return result
+
+        with (
+            patch.object(provision, "COURSE", Path(intent["course_root"])),
+            patch.object(provision, "UID", os.getuid()),
+        ):
+            payload = launch.pack_transport(
+                self.bundle.bundle, manifest_sha256=self.bundle.manifest_sha256, intent=intent
+            )
+            with (
+                patch.object(launch, "datetime", Clock),
+                patch.object(launch.json, "loads", side_effect=parse),
+            ):
+                with self.assertRaises(ValueError):
+                    launch.receive_transport(
+                        payload,
+                        parent,
+                        intent=intent,
+                        expected_manifest_sha256=self.bundle.manifest_sha256,
+                        expected_plan_sha256=intent["reviewed_plan_sha256"],
+                        fresh_admission=admission,
+                        review_authority=self.review_authority,
+                    )
+        self.assertFalse(Path(intent["course_root"]).exists())
+
+    def test_release_requires_current_authority_and_rechecks_after_marker(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        admission = self.fresh_admission()
+        receipt = launch.submit_once(
+            state,
+            self.intent,
+            fresh_admission=admission,
+            review_authority=self.review_authority,
+            submit=lambda _: "123",
+            lookup=lambda *_: [self.candidate(self.intent)],
+        )
+        job_text = (
+            f"JobId=123 JobName={self.intent['job_name']} UserId=fbrunner3(3030262) "
+            "JobState=PENDING Reason=JobHeldUser Partition=coc-cpu Account=coc QOS=coc-ice "
+            "NumNodes=1 NumCPUs=2 Requeue=0 Restarts=0 TimeLimit=00:30:00 MinMemoryNode=8G "
+            "ReqTRES=cpu=2,mem=8G,node=1,billing=2"
+        )
+        marker = state / f"launch-{self.intent['attempt_id']}" / "release-started.json"
+        with self.assertRaises(ValueError):
+            launch.release_once(
+                state,
+                self.intent,
+                receipt,
+                job_text=job_text,
+                release=lambda _: self.fail("missing authority"),
+            )
+        self.assertFalse(marker.exists())
+        clock = [datetime.now(UTC) + timedelta(hours=2)]
+        snapshot = json.loads(self.review_authority.status_snapshot)
+        snapshot.update(server_time=int(clock[0].timestamp()), ledger_head="e" * 40)
+        refreshed = replace(self.review_authority, status_snapshot=launch.canonical(snapshot))
+        original = launch._write_once
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return clock[0]
+
+        def write(path, value):
+            original(path, value)
+            if path == marker:
+                clock[0] += timedelta(seconds=901)
+
+        with patch.object(launch, "datetime", Clock), patch.object(launch, "_write_once", side_effect=write):
+            with self.assertRaises(ValueError):
+                launch.release_once(
+                    state,
+                    self.intent,
+                    receipt,
+                    job_text=job_text,
+                    review_authority=refreshed,
+                    release=lambda _: self.fail("expired authority must not release"),
+                )
+        self.assertTrue(marker.exists())  # Historical quota did not require fictitious new root absence.
+        with self.assertRaisesRegex(ValueError, "reconciliation"):
+            launch.release_once(
+                state,
+                self.intent,
+                receipt,
+                job_text=job_text,
+                review_authority=self.review_authority,
+                release=lambda _: self.fail("never repeat an uncertain release"),
+            )
+
+    def test_v1_admission_is_historical_lookup_only(self):
+        state = self.root / "state"
+        state.mkdir(mode=0o700)
+        admission = self.fresh_admission()
+        with self.assertRaisesRegex(ValueError, "unresolved"):
+            launch.submit_once(
+                state,
+                self.intent,
+                fresh_admission=admission,
+                review_authority=self.review_authority,
+                submit=lambda _: "123",
+                lookup=lambda *_: [],
+            )
+        legacy = {key: value for key, value in admission.items() if key != "review_authority"}
+        legacy.update(
+            version=1,
+            authority_task="T030",
+            authority_actor="florinbrunner",
+            authority_session=self.intent["session"],
+            authority_epoch=6,
+            authority_expires_at=int(datetime.now(UTC).timestamp()) - 60,
+            authority_ledger_sha256="c" * 64,
+            observed_at=(datetime.now(UTC) - timedelta(hours=2)).isoformat(),
+        )
+        attempt = state / f"launch-{self.intent['attempt_id']}"
+        path = attempt / "pre-submit-admission.json"
+        record = json.loads(path.read_bytes()) | {"admission": legacy}
+        path.chmod(0o600)
+        path.write_bytes(launch.canonical(record))
+        marker = attempt / "submission-started.json"
+        record = json.loads(marker.read_bytes()) | {
+            "admission_sha256": hashlib.sha256(path.read_bytes()).hexdigest()
         }
-        admission = self.fresh_admission(current) | {"authority_actor": "florinbrunner"}
-        launch.validate_intent(current)
-        launch.validate_fresh_admission(current, admission)
-        for actor in (None, "other", ["florinbrunner"]):
-            with self.subTest(actor=actor), self.assertRaises(ValueError):
-                launch.validate_intent(current | {"authority_actor": actor})
-        with self.assertRaisesRegex(ValueError, "authority"):
-            launch.validate_fresh_admission(current, admission | {"authority_actor": "clinder2"})
-        unbound = {key: value for key, value in current.items() if key != "authority_actor"}
-        with self.assertRaisesRegex(ValueError, "Unbound"):
-            launch.validate_intent(unbound)
-        legacy = {key: value for key, value in self.intent.items() if key != "authority_actor"}
-        launch.validate_intent(legacy)
-        launch.validate_fresh_admission(legacy, self.fresh_admission(), require_fresh=False)
-        with self.assertRaisesRegex(ValueError, "authority"):
-            launch.validate_fresh_admission(legacy, self.fresh_admission())
-        historical = self.fresh_admission()
-        historical["observed_at"] = (datetime.now(UTC) - timedelta(hours=3)).isoformat()
-        historical["authority_expires_at"] = int(datetime.now(UTC).timestamp()) - 4 * 3600
-        with self.assertRaisesRegex(ValueError, "authority"):
-            launch.validate_fresh_admission(self.intent, historical, require_fresh=False)
+        marker.chmod(0o600)
+        marker.write_bytes(launch.canonical(record))
+        receipt = launch.submit_once(
+            state,
+            self.intent,
+            fresh_admission=None,
+            submit=lambda _: self.fail("historical attempt cannot submit"),
+            lookup=lambda *_: [self.candidate(self.intent)],
+        )
+        self.assertEqual(receipt["id"], "123")
+        with self.assertRaises(ValueError):
+            launch.validate_fresh_admission(self.intent, legacy)
+        with self.assertRaisesRegex(ValueError, "Historical"):
+            launch.release_once(
+                state,
+                self.intent,
+                receipt,
+                job_text="",
+                review_authority=self.review_authority,
+                release=lambda _: self.fail("historical authority cannot release"),
+            )
+        fresh = self.root / "fresh-refusal"
+        fresh.mkdir(mode=0o700)
+        with self.assertRaises(ValueError):
+            launch.submit_once(
+                fresh,
+                self.intent,
+                fresh_admission=legacy,
+                submit=lambda _: self.fail("no new effect from old lease"),
+                lookup=lambda *_: [],
+            )
+        self.assertEqual(list(fresh.iterdir()), [])
 
     def test_attempt_parent_is_synced_after_creation_before_submit_callback(self):
         state = self.root / "state"
@@ -2956,6 +3283,7 @@ class CPULaunchTests(unittest.TestCase):
                 state,
                 self.intent,
                 fresh_admission=self.fresh_admission(),
+                review_authority=self.review_authority,
                 submit=submit,
                 lookup=lambda *_: [self.candidate(self.intent)],
             )
@@ -2979,6 +3307,7 @@ class CPULaunchTests(unittest.TestCase):
                     state,
                     self.intent,
                     fresh_admission=self.fresh_admission(),
+                    review_authority=self.review_authority,
                     submit=lambda _: self.fail("sync failure must prevent submission"),
                     lookup=lambda *_: self.fail("no external effect before durable intent"),
                 )
@@ -3000,6 +3329,7 @@ class CPULaunchTests(unittest.TestCase):
                 state,
                 self.intent,
                 fresh_admission=self.fresh_admission(),
+                review_authority=self.review_authority,
                 submit=submit,
                 lookup=lambda *_: [self.candidate(self.intent)],
             )
@@ -3021,6 +3351,7 @@ class CPULaunchTests(unittest.TestCase):
                 state,
                 self.intent,
                 fresh_admission=self.fresh_admission(),
+                review_authority=self.review_authority,
                 submit=submit,
                 lookup=lookup,
             )
@@ -3051,6 +3382,7 @@ class CPULaunchTests(unittest.TestCase):
                     state,
                     self.intent,
                     fresh_admission=self.fresh_admission(),
+                    review_authority=self.review_authority,
                     submit=submit,
                     lookup=lambda *args, matches=candidates: matches,
                 )
@@ -3060,6 +3392,7 @@ class CPULaunchTests(unittest.TestCase):
                 state,
                 self.intent,
                 fresh_admission=self.fresh_admission(),
+                review_authority=self.review_authority,
                 submit=lambda script: self.fail("ambiguous attempt must remain lookup-only"),
                 lookup=lambda *_: [],
             )
@@ -3071,6 +3404,7 @@ class CPULaunchTests(unittest.TestCase):
             state,
             self.intent,
             fresh_admission=self.fresh_admission(),
+            review_authority=self.review_authority,
             submit=lambda script: "123",
             lookup=lambda *_: [self.candidate(self.intent)],
         )
@@ -3081,20 +3415,38 @@ class CPULaunchTests(unittest.TestCase):
             "ReqTRES=cpu=2,mem=8G,node=1,billing=2"
         )
         released: list[str] = []
-        launch.release_once(state, self.intent, receipt, job_text=job_text, release=released.append)
+        launch.release_once(
+            state,
+            self.intent,
+            receipt,
+            job_text=job_text,
+            release=released.append,
+            review_authority=self.review_authority,
+        )
         self.assertEqual(released, ["123"])
         with self.assertRaisesRegex(ValueError, "reconciliation"):
-            launch.release_once(state, self.intent, receipt, job_text=job_text, release=released.append)
+            launch.release_once(
+                state,
+                self.intent,
+                receipt,
+                job_text=job_text,
+                release=released.append,
+                review_authority=self.review_authority,
+            )
         self.assertEqual(released, ["123"])
 
         bad = job_text.replace("Reason=JobHeldUser", "Reason=Resources")
         other_state = self.root / "other-state"
         other_state.mkdir(mode=0o700)
+        other_intent = self.intent | {
+            "attempt_id": "12345678-9abd-4234-8234-123456789abd",
+            "job_name": "team18-cpu-123456789abd",
+        }
         other_receipt = launch.submit_once(
             other_state,
-            self.intent
-            | {"attempt_id": "12345678-9abd-4234-8234-123456789abd", "job_name": "team18-cpu-123456789abd"},
-            fresh_admission=self.fresh_admission(),
+            other_intent,
+            fresh_admission=self.fresh_admission(other_intent),
+            review_authority=self.review_authority,
             submit=lambda script: "124",
             lookup=lambda *_: [
                 {
@@ -3115,6 +3467,7 @@ class CPULaunchTests(unittest.TestCase):
                 },
                 other_receipt,
                 job_text=bad,
+                review_authority=self.review_authority,
                 release=lambda _: self.fail("invalid held job must not be released"),
             )
 
