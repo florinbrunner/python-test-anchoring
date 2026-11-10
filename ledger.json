@@ -66004,6 +66004,50 @@
         },
         "task": "T030"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794348691,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
+          "base": "main",
+          "epoch": 8,
+          "head": "b0d6b21d5e6db4c49597dc190456503dcc633ee9",
+          "merge_commit": "e69ae705438a915d8f0a53a584e75e62ded33f96",
+          "merged": false,
+          "pr": 127,
+          "same_repository": true,
+          "state": "open",
+          "task": "T030"
+        },
+        "head": "b0d6b21d5e6db4c49597dc190456503dcc633ee9",
+        "note": "Fresh reviewer reproduced two consolidated blockers: reject free-form/noncanonical nonterminal accounting End/Submit fields; finalize short pending post-frame tail count/hash on relay timeout or interruption. Lead takes branch ownership for these two small fixes and regressions; original worker stopped. No PACE execution or full-task acceptance. Original provisioning remains unknown.",
+        "op": "4fca07b4-25df-45d3-b6b0-f36d45cec408",
+        "pr": 127,
+        "session": "d0f8b943-bf4e-45e1-b2c1-97bba6534736",
+        "task": "_review",
+        "verdict": "changes"
+      },
+      "result": {
+        "action": "review",
+        "op": "4fca07b4-25df-45d3-b6b0-f36d45cec408",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794348691,
+          "fix_rounds": 1,
+          "head": "b0d6b21d5e6db4c49597dc190456503dcc633ee9",
+          "note": "Fresh reviewer reproduced two consolidated blockers: reject free-form/noncanonical nonterminal accounting End/Submit fields; finalize short pending post-frame tail count/hash on relay timeout or interruption. Lead takes branch ownership for these two small fixes and regressions; original worker stopped. No PACE execution or full-task acceptance. Original provisioning remains unknown.",
+          "pr": 127,
+          "recoveries": 0,
+          "session": "d0f8b943-bf4e-45e1-b2c1-97bba6534736",
+          "task": "T030",
+          "verdict": "changes"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -75336,6 +75380,26 @@
         "state": "leased",
         "submission": null,
         "task": "T009"
+      }
+    },
+    "4fca07b4-25df-45d3-b6b0-f36d45cec408": {
+      "fingerprint": "f5d576385a91ba4f3401c59828c210da0134c7768a730251a0fe0534899756a6",
+      "result": {
+        "action": "review",
+        "op": "4fca07b4-25df-45d3-b6b0-f36d45cec408",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794348691,
+          "fix_rounds": 1,
+          "head": "b0d6b21d5e6db4c49597dc190456503dcc633ee9",
+          "note": "Fresh reviewer reproduced two consolidated blockers: reject free-form/noncanonical nonterminal accounting End/Submit fields; finalize short pending post-frame tail count/hash on relay timeout or interruption. Lead takes branch ownership for these two small fixes and regressions; original worker stopped. No PACE execution or full-task acceptance. Original provisioning remains unknown.",
+          "pr": 127,
+          "recoveries": 0,
+          "session": "d0f8b943-bf4e-45e1-b2c1-97bba6534736",
+          "task": "T030",
+          "verdict": "changes"
+        },
+        "task": "_review"
       }
     },
     "50256aa8-c9ca-4c86-9854-0eaca153af7e": {
@@ -92325,6 +92389,18 @@
       "session": "baa992f8-c150-48bc-821f-991ad4bf5c88",
       "task": "ADMIN",
       "verdict": "accept"
+    },
+    "127": {
+      "actor": "florinbrunner",
+      "at": 1794348691,
+      "fix_rounds": 1,
+      "head": "b0d6b21d5e6db4c49597dc190456503dcc633ee9",
+      "note": "Fresh reviewer reproduced two consolidated blockers: reject free-form/noncanonical nonterminal accounting End/Submit fields; finalize short pending post-frame tail count/hash on relay timeout or interruption. Lead takes branch ownership for these two small fixes and regressions; original worker stopped. No PACE execution or full-task acceptance. Original provisioning remains unknown.",
+      "pr": 127,
+      "recoveries": 0,
+      "session": "d0f8b943-bf4e-45e1-b2c1-97bba6534736",
+      "task": "T030",
+      "verdict": "changes"
     },
     "32": {
       "actor": "florinbrunner",
