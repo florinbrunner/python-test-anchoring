@@ -57568,6 +57568,111 @@
         "op": "62e095eb-bce6-4e6c-9960-bc09d6b65487",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794330905,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 11,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "74a1e4fe97894b388a33d4076d86616e196606869681a259406bfa7c1dfc8232",
+              "id": "issue:11",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11"
+            },
+            {
+              "author": "AarnavSawant",
+              "hash": "1e23bcb98f7cc700fc2355f311fd0f3d02271c62ac54d7a4f18f028684571189",
+              "id": 6716552583,
+              "updated_at": "2026-11-08T03:11:05Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11#issuecomment-6716552583"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ef7084eb99b999876c1019ed160dc6064deaa0f13e9d43a710274559efff535c",
+              "id": 6719750479,
+              "updated_at": "2026-11-08T09:21:10Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11#issuecomment-6719750479"
+            },
+            {
+              "author": "AarnavSawant",
+              "hash": "f9eb0a6bf3873ec1ff7ca272fe6e31aa4098576b544ef5469bce698e0d397d96",
+              "id": 6725654170,
+              "updated_at": "2026-11-08T18:55:42Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11#issuecomment-6725654170"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "67328c33b68d067421e36e1fb0c9420d1a0ff7b176d044be7a83992a51e5cd09",
+              "id": 6774010351,
+              "updated_at": "2026-11-10T17:13:55Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11#issuecomment-6774010351"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11",
+          "version": "7e8ea4f9a8e0ee0950378089f082210e64d7015a1863aeaaeb1970b1589db711"
+        },
+        "issue": 11,
+        "op": "61652bf2-ae2d-4d8a-a839-cc5c3ad082d0",
+        "session": "b64cf561-5024-403d-a936-18934fac25c8",
+        "task": "_intake",
+        "version": "7e8ea4f9a8e0ee0950378089f082210e64d7015a1863aeaaeb1970b1589db711"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 5,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794331805,
+            "session": "b64cf561-5024-403d-a936-18934fac25c8",
+            "version": "7e8ea4f9a8e0ee0950378089f082210e64d7015a1863aeaaeb1970b1589db711"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794167763,
+            "disposition": "waiting",
+            "issue": 11,
+            "note": "Agent request 6725654170 adds pinned Mbpp/57,226,308 reference packets at 88410065b75f5a89703b6a9e9841646299bf21d6 with completed T036 evidence. Aarnav and Florin own separate personal specification/reference verdicts before defects; no human reply is present. Existing first-four reviews and Florin-specific429 oracle decision remain pending. Lead owns bounded engineering review of the new PR98 evidence-only head and separately registered T038; no agent request grants approval.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "74a1e4fe97894b388a33d4076d86616e196606869681a259406bfa7c1dfc8232",
+                "id": "issue:11",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "1e23bcb98f7cc700fc2355f311fd0f3d02271c62ac54d7a4f18f028684571189",
+                "id": 6716552583,
+                "updated_at": "2026-11-08T03:11:05Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11#issuecomment-6716552583"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ef7084eb99b999876c1019ed160dc6064deaa0f13e9d43a710274559efff535c",
+                "id": 6719750479,
+                "updated_at": "2026-11-08T09:21:10Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11#issuecomment-6719750479"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "f9eb0a6bf3873ec1ff7ca272fe6e31aa4098576b544ef5469bce698e0d397d96",
+                "id": 6725654170,
+                "updated_at": "2026-11-08T18:55:42Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11#issuecomment-6725654170"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11",
+            "version": "4b660adbe93b29816bf32f754c752e082aaf82779dcd88518788095b39670d61"
+          }
+        },
+        "op": "61652bf2-ae2d-4d8a-a839-cc5c3ad082d0",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -57698,8 +57803,13 @@
       }
     },
     "11": {
-      "epoch": 4,
-      "lease": null,
+      "epoch": 5,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794331805,
+        "session": "b64cf561-5024-403d-a936-18934fac25c8",
+        "version": "7e8ea4f9a8e0ee0950378089f082210e64d7015a1863aeaaeb1970b1589db711"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794167763,
@@ -67003,6 +67113,61 @@
           "submitted_at": 1794205352
         },
         "task": "T030"
+      }
+    },
+    "61652bf2-ae2d-4d8a-a839-cc5c3ad082d0": {
+      "fingerprint": "abf3505557977a1c36631036e7e07ad869cca23b7a4701e4787a99dac92163ae",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 5,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794331805,
+            "session": "b64cf561-5024-403d-a936-18934fac25c8",
+            "version": "7e8ea4f9a8e0ee0950378089f082210e64d7015a1863aeaaeb1970b1589db711"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794167763,
+            "disposition": "waiting",
+            "issue": 11,
+            "note": "Agent request 6725654170 adds pinned Mbpp/57,226,308 reference packets at 88410065b75f5a89703b6a9e9841646299bf21d6 with completed T036 evidence. Aarnav and Florin own separate personal specification/reference verdicts before defects; no human reply is present. Existing first-four reviews and Florin-specific429 oracle decision remain pending. Lead owns bounded engineering review of the new PR98 evidence-only head and separately registered T038; no agent request grants approval.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "74a1e4fe97894b388a33d4076d86616e196606869681a259406bfa7c1dfc8232",
+                "id": "issue:11",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "1e23bcb98f7cc700fc2355f311fd0f3d02271c62ac54d7a4f18f028684571189",
+                "id": 6716552583,
+                "updated_at": "2026-11-08T03:11:05Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11#issuecomment-6716552583"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ef7084eb99b999876c1019ed160dc6064deaa0f13e9d43a710274559efff535c",
+                "id": 6719750479,
+                "updated_at": "2026-11-08T09:21:10Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11#issuecomment-6719750479"
+              },
+              {
+                "author": "AarnavSawant",
+                "hash": "f9eb0a6bf3873ec1ff7ca272fe6e31aa4098576b544ef5469bce698e0d397d96",
+                "id": 6725654170,
+                "updated_at": "2026-11-08T18:55:42Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11#issuecomment-6725654170"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/11",
+            "version": "4b660adbe93b29816bf32f754c752e082aaf82779dcd88518788095b39670d61"
+          }
+        },
+        "op": "61652bf2-ae2d-4d8a-a839-cc5c3ad082d0",
+        "task": "_intake"
       }
     },
     "62afc0ba-4c66-4cef-ad01-20393bcc41d3": {
