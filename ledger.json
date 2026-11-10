@@ -64926,6 +64926,38 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794347678,
+      "command": {
+        "action": "reopen",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "62078662-bb97-46a3-b741-de7d9ae5ee1c",
+          "base": "main",
+          "epoch": 6,
+          "head": "2030fa6edae2c7e1b92feb0f257679795fbacc9d",
+          "merge_commit": "66cd235b62654ee635fe9838d8e4990b09c77964",
+          "merged": false,
+          "pr": 110,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T030"
+        },
+        "note": "PR110 closed unmerged after exhausted recovery; retain exact2030fa6 and all immutable consumed artifacts. Fresh replacement will isolate read-only queue/accounting status collection and transport lifecycle; task acceptance, actual provisioning proof and the original single-attempt limit remain unchanged.",
+        "op": "a6296d21-a71d-4bc4-bbbe-752226b676ac",
+        "task": "T030"
+      },
+      "result": {
+        "action": "reopen",
+        "epoch": 7,
+        "lease": null,
+        "op": "a6296d21-a71d-4bc4-bbbe-752226b676ac",
+        "state": "ready",
+        "submission": null,
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -82116,6 +82148,18 @@
         "task": "_intake"
       }
     },
+    "a6296d21-a71d-4bc4-bbbe-752226b676ac": {
+      "fingerprint": "7ee4a3c1f42634c0eab797841e7955c32208473c4c83d09fa03c104a243e6a3d",
+      "result": {
+        "action": "reopen",
+        "epoch": 7,
+        "lease": null,
+        "op": "a6296d21-a71d-4bc4-bbbe-752226b676ac",
+        "state": "ready",
+        "submission": null,
+        "task": "T030"
+      }
+    },
     "a6a97374-bbf4-4423-9e2b-aed2bcbab192": {
       "fingerprint": "1bff5db023752f91a7777ecaa0da6e4bc404041d966722b09b8aea8a1fdf8cbb",
       "result": {
@@ -92452,31 +92496,21 @@
       "depends_on": [
         "T029"
       ],
-      "epoch": 6,
+      "epoch": 7,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T030",
       "issue": 89,
       "lane": "inference",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794111935,
-        "progress": "claimed",
-        "session": "62078662-bb97-46a3-b741-de7d9ae5ee1c",
-        "started_at": 1794108335
-      },
+      "lease": null,
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "review",
-      "submission": {
-        "head": "2030fa6edae2c7e1b92feb0f257679795fbacc9d",
-        "pr": 110,
-        "submitted_at": 1794345905
-      },
+      "state": "ready",
+      "submission": null,
       "title": "Verify PACE compatibility and prepare the course-owned environment"
     },
     "T031": {
