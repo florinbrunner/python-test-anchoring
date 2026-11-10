@@ -65933,6 +65933,33 @@
         "op": "e38ac9fc-1359-41b6-b713-922a969d75bc",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794348449,
+      "command": {
+        "action": "renew",
+        "epoch": 8,
+        "note": "Replacement adds independent 30-second queue/accounting observations, fixed UTC window, separate current reservation and preserved transport failure evidence. 669 tests passed (17 skips), additional review-binding regression passed, dependency audit passed. Preparing stable source for fresh review; no PACE action.",
+        "op": "7c05a9d1-8b85-4716-a457-d9ac863e87d2",
+        "session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
+        "task": "T030"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 8,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794352049,
+          "progress": "Replacement adds independent 30-second queue/accounting observations, fixed UTC window, separate current reservation and preserved transport failure evidence. 669 tests passed (17 skips), additional review-binding regression passed, dependency audit passed. Preparing stable source for fresh review; no PACE action.",
+          "session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
+          "started_at": 1794347686
+        },
+        "op": "7c05a9d1-8b85-4716-a457-d9ac863e87d2",
+        "state": "leased",
+        "submission": null,
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -79602,6 +79629,24 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "7c05a9d1-8b85-4716-a457-d9ac863e87d2": {
+      "fingerprint": "b078ba149f926493fb3ba72852d1013f6273d37268ed2ab43c1a9581fd20e7fb",
+      "result": {
+        "action": "renew",
+        "epoch": 8,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794352049,
+          "progress": "Replacement adds independent 30-second queue/accounting observations, fixed UTC window, separate current reservation and preserved transport failure evidence. 669 tests passed (17 skips), additional review-binding regression passed, dependency audit passed. Preparing stable source for fresh review; no PACE action.",
+          "session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
+          "started_at": 1794347686
+        },
+        "op": "7c05a9d1-8b85-4716-a457-d9ac863e87d2",
+        "state": "leased",
+        "submission": null,
+        "task": "T030"
       }
     },
     "7cc4893c-9b20-427c-9fdd-cd9fe6cf1bac": {
@@ -93980,8 +94025,8 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794351286,
-        "progress": "claimed",
+        "expires_at": 1794352049,
+        "progress": "Replacement adds independent 30-second queue/accounting observations, fixed UTC window, separate current reservation and preserved transport failure evidence. 669 tests passed (17 skips), additional review-binding regression passed, dependency audit passed. Preparing stable source for fresh review; no PACE action.",
         "session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
         "started_at": 1794347686
       },
