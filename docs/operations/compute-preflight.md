@@ -16,10 +16,11 @@ verified layout receipt and fresh course/reserve measurements. The provisioning
 code now binds the proposed home root and reads native home quota; the historical
 scratch collectors remain unchanged. Local REVIEW source bindings, finite phase
 admission, prepared-root checks and retained authority at delayed job entry are
-implemented. A separate upload transport supports owner authentication and bounded
-framing; the connected manual submission/reconciliation command remains unfinished.
-The lead owns that integration and independent review; the progress chat owns the
-later owner scope decision and manual authentication handoff. No repeat home collection
+implemented. The connected owner-manual runner prepares exact local command
+artifacts and connects authenticated upload, held submission and scheduler
+reconciliation. The checked-in proposal remains disabled. The lead owns exact
+prepared-command review and technical CI; the progress chat owns the subsequent
+owner scope decision and manual authentication handoff. No repeat home collection
 is needed. November 19 readiness and November 26 recovery remain the targets.
 
 ## Historical cleanup outcome — November 9, 2026
@@ -1161,9 +1162,8 @@ accounting and verify current scheduler policy when preparing the command.
 The 6 GB runtime-cache allowance stays disabled; later runtime use needs its own
 reviewed phase budget and any verified staging disposal.
 
-The lead must finish the authenticated owner-manual submission/termination command
-using the prepared-root and transport adapters, with independent review, meaningful checks,
-audit and technical CI, before the progress chat presents the consequential
+The lead must finish independent review of the exact prepared command artifacts,
+meaningful checks, audit and technical CI before the progress chat presents the consequential
 home-root/write decision and manual handoff. The earlier binary question is no
 longer pending. Defaults do not each require another owner decision, and the
 question about bounds supplies no execution approval.
@@ -1214,13 +1214,12 @@ Runtime observations use the unchanged collector's real alarm inside an isolated
 Python child, with bounded output and the caller's deadline. The supervisor
 signals the child's process group and confirms the direct child was reaped; it
 does not establish whole-job containment or termination. Those checks remain part
-of the unfinished submission path. No remote observation was executed for this
+of the connected scheduler path and remain unverified at runtime. No remote observation was executed for this
 local change.
 
-The remaining command work connects the prepared-root, upload and REVIEW adapters
-into one authenticated owner-manual transfer/submission/reconciliation path. Local
-source bindings and upload framing do not authenticate an owner decision or
-establish scheduler termination. Recheck fresh authority before each new effect.
+The owner-manual runner below connects the prepared-root, upload and REVIEW
+adapters. Local source bindings and upload framing do not authenticate an owner
+decision or establish scheduler termination; those obligations remain explicit. Recheck fresh authority before each new effect.
 Historical lease expiry is not extended or reinterpreted, and a REVIEW reservation grants no home-write or job
 authority. Exact-command review and the owner scope decision remain necessary.
 
@@ -1236,7 +1235,7 @@ expired deadline is neither extended nor converted into a REVIEW deadline.
 New effects also require an explicitly authorized home proposal in the exact
 reviewed plan and its matching owner decision source. The current proposal is
 still unauthorized. Parsing a snapshot, a hash or a source URL cannot establish
-authenticity or human approval: the future manual caller must obtain actual ledger
+authenticity or human approval: the manual caller must obtain actual ledger
 status and verify the original owner decision. Inert fixtures supply no authority.
 
 The receiver rechecks after validating the complete frame and immediately before
@@ -1252,10 +1251,11 @@ The prepared-root path admits the actual existing private export and launch
 journals instead of reusing an absent-root observation. Release retains the exact
 status and reviewed plan sources with their same-attempt binding; job entry checks
 the durable intent, job, admission and release chain and refuses stale authority
-before provisioning. The production manual caller must still obtain authentic
-sources after authentication delays and verify the exact owned job and termination
-outcome. No command is ready for owner execution, and no home-write, download or
-CPU approval has been inferred.
+before provisioning. The manual caller obtains actual CLI status at the fixed
+post-authentication root, submission and release boundaries. Its scheduler adapter
+checks the exact owned job and preserves uncertain termination outcomes. No command
+is ready for owner execution until its prepared artifacts are reviewed and the
+owner approves the home-write/download/CPU scope; no such approval is inferred.
 
 ### Admission for each material phase
 
@@ -1305,5 +1305,50 @@ The transfer completion marker means only that the upload was verified. It does
 not mean that provisioning was authorized, a job was submitted or a job stopped.
 Authentication is displayed to the owner and is not saved. Local timeout cleanup
 is limited to the owned SSH child and cannot establish remote job termination.
-This module has no provisioning CLI or generic uploaded-code execution endpoint;
-the integrated caller and exact scheduler reconciliation remain required work.
+The transport module has no generic uploaded-code execution endpoint. The separate
+runner below supplies the fixed reviewed program and scheduler reconciliation.
+
+### Connected manual runner and exact-job reconciliation
+
+`pace_provision_runner prepare` creates an exclusive local package from committed
+fixed controller files, the reviewed plan and supplied allocation evidence. It
+emits the export, immutable attempt/operation bindings, three requests, exact
+command hashes and engineering-review requirements. Preparation also works while
+the proposal is unauthorized, so the concrete action can be reviewed before an
+owner decision. It does not connect to PACE or enable execution.
+
+The `launch`, `reconcile` and `cancel` modes require an interactive owner terminal,
+the approved source-bound plan and a separate engineering review of the exact
+prepared command set. The review record binds the manifest and source commit to
+a distinct reviewer session and an exact marker fetched from the existing PR110
+comment. It is an engineering review, not human approval or full T030 acceptance.
+The original human decision must first be verified through the progress chat and
+recorded in the reviewed plan amendment. The current false authorization refuses
+operational modes before GitHub review/status acquisition or SSH.
+
+The remote bootstrap verifies the bounded upload and every fixed module hash in
+memory before loading reviewed code. A trusted fixed Python 3.11 handoff precedes
+controller execution. Before creating the course root, an isolated child runs
+the unchanged, bound home observer without depending on a nonexistent checkout.
+After creation, the runner obtains prepared-root admission and makes one durable
+held submission. Its three operation-bound authority exchanges obtain actual
+`coordination.cli status` bytes from a clean, current main checkout after
+authentication and immediately before root creation, submission and release.
+Only those fixed phases are accepted; remote text cannot select local commands.
+
+The scheduler adapter uses fixed trusted Slurm tools, checks the observed version,
+limits command input/output and deadlines, and binds the unique job name, numeric
+ID, UID/principal and cluster. Reconciliation uses the same retained intent and
+receipt; it never resubmits or releases an uncertain attempt. Cancellation checks
+fresh exact-job identity and restricts the server request by name, user, cluster
+and ID. A terminal allocation row with matching identity and termination time is
+scheduler evidence; missing rows, disagreement, accounting lag, successful
+`scancel` or local SSH termination alone remain unknown. Escaped-process
+containment is not inferred from scheduler state.
+
+A separate operation-bound application result follows upload completion and is
+saved to an exclusive local receipt. Partial failures remain available for
+reconciliation. No automatic retry, cleanup, GPU/model work or other-project
+mutation is added. The package must be prepared again from the reviewed plan
+amendment after a real owner scope decision; the original decision need not be
+asked again merely because those bound bytes change.

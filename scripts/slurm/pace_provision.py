@@ -91,6 +91,8 @@ FILES = frozenset(
         "scripts/slurm/pace_export.py",
         "scripts/slurm/pace_launch.py",
         "scripts/slurm/pace_trampoline.py",
+        "scripts/slurm/pace_provision_runner.py",
+        "scripts/slurm/pace_cpu_scheduler.py",
         *{
             f"scripts/slurm/pace_{name}.py"
             for name in (

@@ -26,7 +26,7 @@ from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
-from typing import Any
+from typing import Any, ClassVar
 from unittest.mock import patch
 
 from scripts.slurm import pace_admission as admission_remote
@@ -7700,6 +7700,642 @@ class ManualUploadTransportTests(unittest.TestCase):
         with tempfile.TemporaryFile() as pipe:
             with self.assertRaisesRegex(transport.TransferError, "interactive owner terminal"):
                 transport._relay(["not-executed"], frame, spec, pipe.fileno(), io.BytesIO(), 1)
+
+
+class ProvisionRunnerTests(unittest.TestCase):
+    """Inert local integration; real export/journal/PTY boundaries, no PACE calls."""
+
+    def setUp(self):
+        self.fixture = CPULaunchTests()
+        self.addCleanup(self.fixture.doCleanups)
+        self.fixture.setUp()
+        self.root = self.fixture.root
+        self.source = self.fixture.source
+        self.intent = self.fixture.intent
+
+    def authority(self, intent):
+        return self.fixture.authority(intent)
+
+    def prepared_course(self):
+        return self.fixture.prepared_course()
+
+    candidate = staticmethod(CPULaunchTests.candidate)
+
+    def held_job(self, intent):
+        return self.fixture.held_job(intent)
+
+    def request(self, intent, authority, mode="launch"):
+        return {
+            "version": 1,
+            "mode": mode,
+            "operation": "52c8194c-276c-470c-a7dd-ab8f0e02e2c1",
+            "intent": intent,
+            "plan": base64.b64encode(authority.reviewed_plan).decode(),
+            "transport": "",
+            "modules": {},
+        }
+
+    def test_false_plan_refuses_before_network_or_launch_marker(self):
+        from scripts.slurm import pace_provision_runner as runner
+
+        authority = self.authority(self.intent)
+        plan = json.loads(authority.reviewed_plan)
+        plan["home_adoption_proposal"]["authorized"] = False
+        raw_plan = launch.canonical(plan)
+        self.intent["reviewed_plan_sha256"] = hashlib.sha256(raw_plan).hexdigest()
+        request = self.request(self.intent, authority)
+        request["plan"] = base64.b64encode(raw_plan).decode()
+        package = self.root / "request"
+        package.mkdir(mode=0o700)
+        (package / "request-launch.json").write_bytes(launch.canonical(request))
+        with (
+            patch.object(runner.sys.stdin, "isatty", return_value=True),
+            patch.object(runner, "_bounded", side_effect=AssertionError("network forbidden")),
+            patch.object(runner, "actual_status", side_effect=AssertionError("status forbidden")),
+            self.assertRaisesRegex(ValueError, "no original-source-bound"),
+        ):
+            runner.operate(
+                package,
+                "launch",
+                main=self.source,
+                review=self.root / "review",
+                receipt=self.root / "receipt",
+            )
+        self.assertFalse((package / "launch-started.json").exists())
+        self.assertFalse((self.root / "receipt").exists())
+
+    def test_inmemory_loader_verifies_real_modules_without_remote_checkout(self):
+        from scripts.slurm import pace_manual_transport as transport
+        from scripts.slurm import pace_provision_runner as runner
+
+        authority = self.authority(self.intent)
+        request = self.request(self.intent, authority)
+        request["modules"] = {
+            name: base64.b64encode((self.source / name).read_bytes()).decode()
+            for name in provision.FILES
+            if name.endswith(".py")
+        }
+        raw = launch.canonical(request)
+        source, argv = runner.prepared_command(raw, request["operation"])
+        self.assertIn("factcheck-hetzner", argv)
+        spec = transport.TransferSpec(request["operation"], len(raw), hashlib.sha256(raw).hexdigest())
+        completed = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", "-c", source],
+            input=transport.encode_frame(raw, spec),
+            capture_output=True,
+            timeout=10,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        lines = completed.stdout.splitlines()
+        self.assertIn(spec.marker("COMPLETE"), lines)
+        replies = runner.AuthorityReplies(request, lambda: self.fail("local target refuses before status"))
+        replies.feed(b"\n".join(lines[lines.index(spec.marker("COMPLETE")) + 1 :]) + b"\n")
+        assert replies.result is not None
+        self.assertEqual(replies.result["status"], "needs_reconciliation")
+        self.assertEqual(replies.result["error_type"], "ValueError")
+        self.assertFalse(provision.COURSE.exists())
+        request["modules"][runner.RUNNER_PATH] = base64.b64encode(
+            b"raise RuntimeError('unverified')"
+        ).decode()
+        tampered = launch.canonical(request)
+        spec = transport.TransferSpec(
+            request["operation"], len(tampered), hashlib.sha256(tampered).hexdigest()
+        )
+        source = transport.bootstrap_source(spec) + runner._loader_source()
+        refused = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", "-c", source],
+            input=transport.encode_frame(tampered, spec),
+            capture_output=True,
+            timeout=10,
+        )
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertNotIn(b"unverified", refused.stderr)
+
+    def test_real_pty_authority_phases_are_fresh_ordered_and_result_is_separate(self):
+        import pty
+        import termios
+
+        from scripts.slurm import pace_manual_transport as transport
+        from scripts.slurm import pace_provision_runner as runner
+
+        authority = self.authority(self.intent)
+        request = self.request(self.intent, authority)
+        raw = launch.canonical(request)
+        spec = transport.TransferSpec(request["operation"], len(raw), hashlib.sha256(raw).hexdigest())
+        # The peer is fixed inert test code; it only asks for actual-parser fixture sources.
+        program = transport.bootstrap_source(spec) + (
+            "\nimport sys,json,base64\nsys.path.insert(0,"
+            + repr(str(Path(__file__).resolve().parents[2]))
+            + ")\n"
+            "from scripts.slurm import pace_provision_runner as r\nq=json.loads(verified_payload)\n"
+            "for phase in r.PHASES:\n a=r._read_authority(sys.stdin.buffer,sys.stdout.buffer,q,phase)\n"
+            "result=r.canonical({'version':1,'operation':q['operation'],'attempt_id':q['intent']['attempt_id'],'status':'inert-complete'})\n"
+            "print('TEAM18-RESULT '+q['operation']+' '+r.digest(result)+' '+base64.b64encode(result).decode(),flush=True)\n"
+        )
+        calls = []
+
+        def acquire():
+            calls.append(time.monotonic())
+            return authority.status_snapshot
+
+        replies = runner.AuthorityReplies(request, acquire)
+        master, terminal = pty.openpty()
+        saved = termios.tcgetattr(terminal)
+        display = io.BytesIO()
+        try:
+            outcome = transport._relay(
+                [sys.executable, "-I", "-S", "-B", "-c", program],
+                transport.encode_frame(raw, spec),
+                spec,
+                terminal,
+                display,
+                8,
+                replies.feed,
+            )
+            restored = termios.tcgetattr(terminal)
+            pendin = getattr(termios, "PENDIN", 0)
+            saved[3] &= ~pendin
+            restored[3] &= ~pendin
+            self.assertEqual(saved, restored)
+        finally:
+            os.close(master)
+            os.close(terminal)
+        self.assertEqual(outcome.exit_code, 0)
+        self.assertEqual(len(calls), 3)
+        assert replies.result is not None
+        self.assertEqual(replies.result["status"], "inert-complete")
+        self.assertNotIn(authority.status_snapshot, display.getvalue())
+        bad = runner.AuthorityReplies(request, acquire)
+        with self.assertRaisesRegex(ValueError, "out of order"):
+            bad.feed(f"TEAM18-AUTH {request['operation']} release\n".encode())
+        revoked = json.loads(authority.status_snapshot)
+        revoked["tasks"][0]["state"] = "cancelled"
+        bad = runner.AuthorityReplies(request, lambda: launch.canonical(revoked))
+        with self.assertRaisesRegex(ValueError, "differs"):
+            bad.feed(f"TEAM18-AUTH {request['operation']} root\n".encode())
+
+    def test_connected_prepared_submit_release_and_historical_modes(self):
+        from scripts.slurm import pace_provision_runner as runner
+
+        with self.prepared_course() as (course, intent, authority, admission):
+            request = self.request(intent, authority)
+            calls = []
+            test = self
+
+            class Scheduler:
+                def submit(self, script):
+                    calls.append("submit")
+                    return "123"
+
+                def lookup(self, *args):
+                    calls.append("lookup")
+                    return [test.candidate(intent)]
+
+                def job_text(self, job_id):
+                    return test.held_job(intent)
+
+                def release(self, job_id):
+                    calls.append("release")
+
+                def reconcile(self, receipt):
+                    return {"status": "pending", "termination": "unverified", "job": receipt}
+
+                def cancel(self, receipt):
+                    return {"status": "cancellation_requested", "termination": "unverified", "job": receipt}
+
+            phases = []
+
+            def authorize(phase):
+                phases.append(phase)
+                return authority
+
+            # Root creation is already exercised by the real transport tests;
+            # this seam uses its actual prepared tree and actual durable journals.
+            with (
+                patch.object(runner, "absent_admission", return_value={}),
+                patch.object(launch, "receive_transport", return_value=(course, {})),
+                patch.object(launch, "make_prepared_admission", return_value=admission),
+            ):
+                result = runner.execute_remote(
+                    request,
+                    {},
+                    authorize=authorize,
+                    observe=lambda: "inert observation",
+                    scheduler=Scheduler(),
+                )
+            self.assertEqual(phases, ["root", "submit", "release"])
+            self.assertEqual(result["status"], "released")
+            self.assertEqual(calls.count("submit"), 1)
+            (course / "logs/cpu-123.log").write_bytes(b"inert log")
+            for mode in ("reconcile", "cancel"):
+                historical = runner.execute_remote(
+                    request | {"mode": mode},
+                    {},
+                    authorize=lambda _: self.fail("historical lookup cannot release"),
+                    observe=lambda: self.fail("historical lookup needs no new quota"),
+                    scheduler=Scheduler(),
+                )
+                self.assertEqual(historical["termination"], "unverified")
+            self.assertEqual(calls.count("submit"), 1)
+            self.assertEqual(calls.count("release"), 1)
+
+    def test_local_prepare_is_reviewable_while_disabled_and_uses_committed_plan(self):
+        from scripts.slurm import pace_provision_runner as runner
+
+        plan_path = self.source / "records/compute/pace-provisioning-plan.json"
+        plan_path.parent.mkdir(parents=True, exist_ok=True)
+        original = Path(__file__).resolve().parents[2] / "records/compute/pace-provisioning-plan.json"
+        plan_path.write_bytes(original.read_bytes())
+        self.assertFalse(json.loads(plan_path.read_bytes())["home_adoption_proposal"]["authorized"])
+        for args in (
+            ["add", "records/compute/pace-provisioning-plan.json"],
+            [
+                "-c",
+                "user.name=Inert Fixture",
+                "-c",
+                "user.email=fixture@example.invalid",
+                "commit",
+                "--quiet",
+                "-m",
+                "inert plan",
+            ],
+        ):
+            subprocess.run(
+                ["/usr/bin/git", "-C", str(self.source), *args],
+                check=True,
+                timeout=5,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        evidence = self.root / "runner-allocation.json"
+        evidence.write_bytes(
+            launch.canonical(
+                {
+                    "version": 1,
+                    "filesystem": str(provision.COURSE.parent),
+                    "observed_at": datetime.now(UTC).isoformat(),
+                    "allocation_unit_upper_bound": 65536,
+                    "source": "inert allocation fixture",
+                }
+            )
+        )
+        with patch.object(runner, "_bounded", side_effect=AssertionError("no network during prepare")):
+            package = runner.prepare(
+                self.source,
+                self.root / "manual-package",
+                allocation_evidence=evidence,
+                allocation_evidence_sha256=runner.digest(evidence.read_bytes()),
+                allocation_justification="Inert fixture; not real filesystem evidence.",
+            )
+        manifest = runner.decode((package / "manifest.json").read_bytes())
+        for mode in runner.MODES:
+            request, raw = runner._request(package, mode)
+            self.assertEqual(manifest["requests"][mode], runner.digest(raw))
+            self.assertFalse(
+                json.loads(base64.b64decode(request["plan"]))["home_adoption_proposal"]["authorized"]
+            )
+            source, argv = runner.prepared_command(raw, request["operation"])
+            self.assertEqual(manifest["commands"][mode], runner.digest(runner.canonical(argv)))
+            compile(source, "inert prepared source", "exec")
+        self.assertFalse((package / "launch-started.json").exists())
+
+    def test_delayed_status_acquisition_shares_deadline_and_refuses_before_authority_response(self):
+        from scripts.slurm import pace_provision_runner as runner
+
+        authority = self.authority(self.intent)
+        request = self.request(self.intent, authority)
+        deadline = time.monotonic() + 0.15
+        real_bounded = runner._bounded
+        calls = []
+
+        def acquire_command(argv, cwd, *, limit, deadline):
+            calls.append((argv, deadline))
+            # Actual owned subprocess blocks like a delayed CLI/GitHub child.
+            return real_bounded(
+                [sys.executable, "-I", "-S", "-c", "import time; time.sleep(10)"],
+                cwd,
+                limit=limit,
+                deadline=deadline,
+            )
+
+        replies = runner.AuthorityReplies(
+            request, lambda: runner.actual_status(self.source, deadline=deadline)
+        )
+        started = time.monotonic()
+        with patch.object(runner, "_bounded", side_effect=acquire_command), self.assertRaises(TimeoutError):
+            replies.feed(f"TEAM18-AUTH {request['operation']} root\n".encode())
+        self.assertLess(time.monotonic() - started, 3)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][1], deadline)
+        self.assertEqual(replies.phase, 0)
+        self.assertIsNone(replies.result)
+        with patch.object(runner.subprocess, "Popen") as spawn, self.assertRaises(TimeoutError):
+            real_bounded(["unused"], self.source, limit=10, deadline=deadline)
+        spawn.assert_not_called()
+
+    def test_local_authority_command_success_timeout_and_overflow(self):
+        from scripts.slurm import pace_provision_runner as runner
+
+        for _ in range(3):
+            self.assertEqual(
+                runner._bounded(
+                    [sys.executable, "-I", "-S", "-c", "print('ok')"],
+                    self.source,
+                    limit=128,
+                    deadline=time.monotonic() + 3,
+                ),
+                b"ok\n",
+            )
+        for program, limit, seconds, error in (
+            ("import time; print('partial',flush=True); time.sleep(10)", 128, 0.1, TimeoutError),
+            ("import time; print('x'*1024,flush=True); time.sleep(10)", 128, 3, ValueError),
+            # EOF alone must not extend the deadline or count as successful exit.
+            ("import os,time; os.close(1); time.sleep(10)", 128, 0.1, TimeoutError),
+        ):
+            with self.subTest(program=program), self.assertRaises(error):
+                runner._bounded(
+                    [sys.executable, "-I", "-S", "-c", program],
+                    self.source,
+                    limit=limit,
+                    deadline=time.monotonic() + seconds,
+                )
+
+    def test_existing_local_receipt_does_not_consume_launch(self):
+        from scripts.slurm import pace_provision_runner as runner
+
+        authority = self.authority(self.intent)
+        request = self.request(self.intent, authority)
+        raw = runner.canonical(request)
+        package = self.root / "receipt-preflight-package"
+        package.mkdir(mode=0o700)
+        (package / "request-launch.json").write_bytes(raw)
+        _, argv = runner.prepared_command(raw, request["operation"])
+        manifest = {
+            "requests": {"launch": runner.digest(raw)},
+            "commands": {"launch": runner.digest(runner.canonical(argv))},
+            "source_commit": self.intent["source_commit"],
+        }
+        manifest_raw = runner.canonical(manifest)
+        (package / "manifest.json").write_bytes(manifest_raw)
+        (package / "review-requirements.json").write_bytes(
+            runner.canonical(
+                {
+                    "version": 1,
+                    "task": "T030",
+                    "manifest_sha256": runner.digest(manifest_raw),
+                    "source_commit": self.intent["source_commit"],
+                    "verdict": "accept",
+                }
+            )
+        )
+        receipt = self.root / "existing-receipt"
+        receipt.write_bytes(b"retained evidence")
+        with (
+            patch.object(runner.sys.stdin, "isatty", return_value=True),
+            patch.object(runner, "__file__", str(self.source / runner.RUNNER_PATH)),
+            patch.object(runner, "_verify_review"),
+            patch.object(runner, "actual_status", side_effect=AssertionError("untouched attempt")),
+            self.assertRaisesRegex(ValueError, "receipt already exists"),
+        ):
+            runner.operate(package, "launch", main=self.source, review=self.root / "review", receipt=receipt)
+        self.assertEqual(receipt.read_bytes(), b"retained evidence")
+        self.assertFalse((package / "launch-started.json").exists())
+
+
+class CPUSchedulerTests(unittest.TestCase):
+    """Version-matched scheduler grammar with wholly inert command observations."""
+
+    fixture: ClassVar[CPULaunchTests]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fixture = CPULaunchTests()
+        cls.fixture.setUp()
+        cls.addClassCleanup(cls.fixture.doCleanups)
+
+    def setUp(self):
+        from scripts.slurm import pace_cpu_scheduler
+
+        self.api = pace_cpu_scheduler
+        self.intent = copy.deepcopy(self.fixture.intent)
+        self.name = self.intent["job_name"]
+        self.receipt = {
+            **CPULaunchTests.candidate(self.intent),
+            "intent_sha256": hashlib.sha256(launch.canonical(self.intent)).hexdigest(),
+            "script_sha256": hashlib.sha256(launch.render_cpu_batch(self.intent).encode()).hexdigest(),
+        }
+        self.commands: list[tuple[list[str], bytes | None]] = []
+        self.responses: dict[str, list[str | runtime.CommandResult]] = {}
+
+        def inert_run(argv, data, deadline, limit):
+            self.commands.append((argv, data))
+            self.assertLessEqual(deadline, time.monotonic() + 12)
+            self.assertLessEqual(limit, 65_536)
+            self.assertEqual(Path(argv[0]).parent, self.api.BIN)
+            if argv[1:] == ["--version"]:
+                value = self.api.VERSION + "\n"
+            else:
+                value = self.responses[Path(argv[0]).name].pop(0)
+            if isinstance(value, runtime.CommandResult):
+                return value
+            return runtime.CommandResult("ok", 0, value.encode(), True, True, 12345)
+
+        self.scheduler = self.api.Scheduler(self.intent, deadline=time.monotonic() + 120, run=inert_run)
+
+    def queue(self, state="PENDING"):
+        return f"123 {self.name} fbrunner3 3030262 ice-slurm {state}\n"
+
+    def accounting(self, state="COMPLETED"):
+        return (
+            f"123|123|{self.name}|fbrunner3|3030262|ice-slurm|{state}|0:0|"
+            "2026-11-01T10:01:00|2026-11-01T10:00:00\n"
+        )
+
+    def job_text(self):
+        return f"JobId=123 JobName={self.name} UserId=fbrunner3(3030262) Requeue=0 Restarts=0\n"
+
+    def effects(self):
+        return [(argv, data) for argv, data in self.commands if argv[1:] != ["--version"]]
+
+    def test_queue_requires_full_name_whole_id_uid_and_cluster(self):
+        self.assertEqual(self.api.queue_rows(self.queue(), self.name)[0]["id"], "123")
+        self.assertEqual(self.api.queue_rows("", self.name), [])
+        for raw in (
+            self.queue() * 2,
+            self.queue().replace("123 ", "123.batch "),
+            self.queue().replace("123 ", "123_7 "),
+            self.queue().replace(self.name, self.name[:10] + "+"),
+            self.queue().replace("3030262", "3030263"),
+            self.queue().replace("ice-slurm", "different-cluster"),
+        ):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                self.api.queue_rows(raw, self.name)
+
+    def test_accounting_accepts_only_one_exact_allocation_with_termination_time(self):
+        row = self.api.accounting_row(self.accounting("CANCELLED by 3030262"), "123", self.name)
+        self.assertEqual(row["state"], "CANCELLED")
+        self.assertEqual(self.api.accounting_row("", "123", self.name), None)
+        for raw in (
+            self.accounting() * 2,
+            self.accounting().replace("123|123|", "123.batch|123.batch|"),
+            self.accounting().replace("123|123|", "123|123_7|"),
+            self.accounting().replace("123|123|", "123|123+1|"),
+            self.accounting().replace(self.name, self.name[:8]),
+            self.accounting().replace("COMPLETED", "COMPLE+"),
+            self.accounting().replace("2026-11-01T10:01:00", "Unknown"),
+            self.accounting().replace("3030262", "3030263"),
+        ):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                self.api.accounting_row(raw, "123", self.name)
+
+    def test_interrupted_submit_is_one_invocation_followed_by_exact_lookup(self):
+        self.responses = {
+            "sbatch": [runtime.CommandResult("timeout", None, b"", True, True, 12345)],
+            "squeue": [self.queue()],
+        }
+        script = launch.render_cpu_batch(self.intent)
+        with self.assertRaises(ValueError):
+            self.scheduler.submit(script)
+        found = self.scheduler.lookup(self.name, "fbrunner3", "ice-slurm")
+        self.assertEqual(found, [CPULaunchTests.candidate(self.intent)])
+        effects = self.effects()
+        self.assertEqual([Path(argv[0]).name for argv, _ in effects], ["sbatch", "squeue"])
+        self.assertEqual(effects[0][1], script.encode())
+        self.assertIn("--user=fbrunner3", effects[1][0])
+        self.assertIn(f"--name={self.name}", effects[1][0])
+        self.assertIn("--clusters=ice-slurm", effects[1][0])
+
+    def test_empty_or_ambiguous_submission_lookup_stays_uncertain(self):
+        for raw in ("", self.queue() * 2):
+            self.responses = {"squeue": [raw]}
+            with self.assertRaises(ValueError):
+                self.scheduler.lookup(self.name, "fbrunner3", "ice-slurm")
+        self.assertTrue(all(Path(argv[0]).name == "squeue" for argv, _ in self.effects()))
+
+    def test_cancel_mismatch_or_stale_receipt_never_sends_scancel(self):
+        self.responses = {"squeue": [self.queue().replace("123 ", "124 ")]}
+        with self.assertRaises(ValueError):
+            self.scheduler.cancel(self.receipt)
+        self.assertEqual([Path(argv[0]).name for argv, _ in self.effects()], ["squeue"])
+        self.commands.clear()
+        with self.assertRaises(ValueError):
+            self.scheduler.cancel({**self.receipt, "script_sha256": "0" * 64})
+        self.assertEqual(self.commands, [])
+
+    def test_successful_scancel_and_missing_accounting_remain_unknown(self):
+        self.responses = {
+            "squeue": [self.queue(), ""],
+            "scontrol": [self.job_text()],
+            "scancel": [""],
+            "sacct": [""],
+        }
+        before = copy.deepcopy(self.receipt)
+        result = self.scheduler.cancel(self.receipt)
+        self.assertEqual(self.receipt, before)
+        self.assertEqual(result["cancel_request"], "requested")
+        self.assertEqual(result["status"], "unknown")
+        self.assertFalse(result["scheduler_stopped"])
+        cancel = next(argv for argv, _ in self.effects() if Path(argv[0]).name == "scancel")
+        self.assertEqual(
+            cancel[1:],
+            ["--clusters=ice-slurm", "--user=fbrunner3", f"--name={self.name}", "123"],
+        )
+        self.assertEqual(
+            [e["tool"] for e in result["evidence"]], ["squeue", "scontrol", "scancel", "squeue", "sacct"]
+        )
+
+    def test_terminal_parent_proof_and_conflicting_controller_observation(self):
+        self.responses = {"squeue": ["", self.queue("RUNNING")], "sacct": [self.accounting()] * 2}
+        terminal = self.scheduler.reconcile(self.receipt)
+        self.assertEqual(terminal["status"], "terminal")
+        self.assertTrue(terminal["scheduler_stopped"])
+        self.assertEqual(terminal["allocation"]["end"], "2026-11-01T10:01:00")
+        conflict = self.scheduler.reconcile(self.receipt)
+        self.assertEqual(conflict["status"], "unknown")
+        self.assertFalse(conflict["scheduler_stopped"])
+        self.assertEqual(conflict["reason"], "controller_accounting_disagree")
+        accounting = next(argv for argv, _ in self.effects() if Path(argv[0]).name == "sacct")
+        for flag in ("--allocations", "--duplicates", "--uid=3030262", "--jobs=123"):
+            self.assertIn(flag, accounting)
+
+    def test_pending_is_active_but_terminal_queue_without_accounting_is_unknown(self):
+        self.responses = {"squeue": [self.queue(), self.queue("COMPLETED")], "sacct": ["", ""]}
+        self.assertEqual(self.scheduler.reconcile(self.receipt)["status"], "active")
+        self.assertEqual(self.scheduler.reconcile(self.receipt)["status"], "unknown")
+
+    def test_reconcile_aged_out_job_uses_name_and_keeps_queue_failures_unknown(self):
+        observed_run = self.scheduler.run
+
+        def aged_out_run(argv, data, deadline, limit):
+            if Path(argv[0]).name == "squeue" and "--jobs=123" in argv:
+                self.commands.append((argv, data))
+                return runtime.CommandResult(
+                    "nonzero", 1, b"slurm_load_jobs error: Invalid job id specified\n", True, True, 12345
+                )
+            return observed_run(argv, data, deadline, limit)
+
+        self.scheduler.run = aged_out_run
+        self.responses = {"squeue": [""], "sacct": [self.accounting()]}
+        result = self.scheduler.reconcile(self.receipt)
+        self.assertEqual(result["status"], "terminal")
+        self.assertTrue(result["scheduler_stopped"])
+        queue = self.effects()[0][0]
+        for flag in (f"--name={self.name}", "--user=fbrunner3", "--clusters=ice-slurm"):
+            self.assertIn(flag, queue)
+        self.assertNotIn("--jobs=123", queue)
+        for observation in (
+            self.queue().replace("123 ", "124 "),
+            runtime.CommandResult("nonzero", 1, b"controller unavailable\n", True, True, 12345),
+        ):
+            with self.subTest(observation=observation):
+                self.commands.clear()
+                self.responses = {"squeue": [observation], "sacct": [self.accounting()]}
+                result = self.scheduler.reconcile(self.receipt)
+                self.assertEqual(result["status"], "unknown")
+                self.assertFalse(result["scheduler_stopped"])
+                self.assertEqual([Path(argv[0]).name for argv, _ in self.effects()], ["squeue"])
+
+    def test_unapproved_script_or_elapsed_deadline_prevents_commands(self):
+        with self.assertRaises(ValueError):
+            self.scheduler.submit("#!/bin/sh\ntrue\n")
+        self.scheduler.deadline = time.monotonic() - 1
+        with self.assertRaises(ValueError):
+            self.scheduler.submit(launch.render_cpu_batch(self.intent))
+        self.assertEqual(self.commands, [])
+
+    def test_retained_error_evidence_fits_transport_after_json_escaping(self):
+        self.responses = {"squeue": ["\t" * 16_384]}
+        result = self.scheduler.reconcile(self.receipt)
+        self.assertEqual(result["status"], "unknown")
+        self.assertFalse(result["scheduler_stopped"])
+        self.assertLess(len(json.dumps(result).encode()), 60_000)
+        self.assertEqual(result["evidence"][0]["stdout"], "\t" * 16_384)
+
+    @unittest.skipUnless(sys.platform == "linux", "Linux non-reaping waitid supervision")
+    def test_native_stdin_runner_is_bounded_and_reaps_its_owned_inert_child(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            tool = root / "sbatch"
+            tool.write_text(
+                f"#!{sys.executable}\nimport sys\n"
+                "data = sys.stdin.buffer.read()\n"
+                "sys.stdout.buffer.write(data)\n"
+            )
+            tool.chmod(0o700)
+            with (
+                patch.object(self.api, "BIN", root),
+                patch.object(provision, "COURSE", root),
+                patch.object(provision, "_target"),
+                patch.object(provision.metadata, "trusted_executable", return_value=True),
+            ):
+                result = self.api._native_run([str(tool)], b"inert stdin", time.monotonic() + 3, 64)
+                self.assertEqual(result.status, "ok")
+                self.assertEqual(result.output, b"inert stdin")
+                self.assertTrue(result.group_cleanup_signalled and result.direct_child_reaped)
+                capped = self.api._native_run([str(tool)], b"x" * 128, time.monotonic() + 3, 32)
+                self.assertEqual(capped.status, "output_limit")
+                self.assertEqual(len(capped.output), 32)
+                self.assertTrue(capped.group_cleanup_signalled and capped.direct_child_reaped)
 
 
 if __name__ == "__main__":

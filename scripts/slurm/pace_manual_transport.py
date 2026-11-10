@@ -23,6 +23,7 @@ import termios
 import time
 import tty
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import BinaryIO
 
@@ -223,7 +224,13 @@ class UploadResult:
 
 
 def _relay(
-    argv: list[str], frame: bytes, spec: TransferSpec, terminal: int, display: BinaryIO, seconds: float
+    argv: list[str],
+    frame: bytes,
+    spec: TransferSpec,
+    terminal: int,
+    display: BinaryIO,
+    seconds: float,
+    application: Callable[[bytes], bytes] | None = None,
 ) -> UploadResult:
     if not os.isatty(terminal):
         raise TransferError("Run manually in an interactive owner terminal")
@@ -246,6 +253,8 @@ def _relay(
     total = 0
     sent = 0
     auth_input = bytearray()
+    application_input = bytearray()
+    application_offset = 0
     eof = False
     try:
         os.set_blocking(master, False)
@@ -283,26 +292,48 @@ def _relay(
                                     raise TransferError("Manual session output exceeds byte bound")
                                 was_ready = capture.ready
                                 capture.feed(raw)
+                                if capture.complete and application is not None:
+                                    part = bytes(capture.result[application_offset:])
+                                    application_offset = len(capture.result)
+                                    response = application(part)
+                                    if time.monotonic() >= deadline:
+                                        raise TransferError(
+                                            "Manual session timed out during authority acquisition"
+                                        )
+                                    application_input.extend(response)
+                                    if len(application_input) > 3_000_000:
+                                        raise TransferError("Authority reply exceeds pending bound")
                                 if not was_ready:
                                     marker_at = raw.find(spec.marker("READY"))
                                     visible = raw if not capture.ready else raw[: max(0, marker_at)]
                                     display.write(visible)
                                     display.flush()
                         if not eof and mask & selectors.EVENT_WRITE:
-                            outgoing = auth_input if not capture.ready else frame[sent : sent + 4096]
+                            if not capture.ready:
+                                outgoing: bytes | bytearray = auth_input
+                            elif sent < len(frame):
+                                outgoing = frame[sent : sent + 4096]
+                            else:
+                                outgoing = application_input[:4096]
                             if outgoing:
                                 try:
                                     written = os.write(master, outgoing)
                                 except BlockingIOError:
                                     written = 0
-                                if capture.ready:
+                                if not capture.ready:
+                                    del auth_input[:written]
+                                elif sent < len(frame):
                                     sent += written
                                 else:
-                                    del auth_input[:written]
+                                    del application_input[:written]
                 if capture.complete and sent != len(frame):
                     raise TransferError("Upload completion preceded the complete transfer")
                 if not eof:
-                    write = bool(auth_input) if not capture.ready else sent < len(frame)
+                    write = (
+                        bool(auth_input)
+                        if not capture.ready
+                        else sent < len(frame) or bool(application_input)
+                    )
                     selector.modify(master, selectors.EVENT_READ | (selectors.EVENT_WRITE if write else 0))
                 if not reaped:
                     child, status = os.waitpid(pid, os.WNOHANG)
@@ -312,6 +343,7 @@ def _relay(
             return UploadResult(os.waitstatus_to_exitcode(status), bytes(capture.result))
     finally:
         auth_input.clear()
+        application_input.clear()
         try:
             termios.tcsetattr(terminal, termios.TCSANOW, saved)
         finally:
@@ -322,7 +354,12 @@ def _relay(
 
 
 def run_manual(
-    source: str, payload: bytes, spec: TransferSpec, *, seconds: float = preflight.SESSION_SECONDS
+    source: str,
+    payload: bytes,
+    spec: TransferSpec,
+    *,
+    seconds: float = preflight.SESSION_SECONDS,
+    application: Callable[[bytes], bytes] | None = None,
 ) -> UploadResult:
     """Owner-only entry; importing or composing commands never connects.
 
@@ -334,4 +371,4 @@ def run_manual(
     if not source.startswith(bootstrap_source(spec)):
         raise TransferError("Command differs from this transfer's reviewed bootstrap")
     argv = upload_command(source)
-    return _relay(argv, frame, spec, sys.stdin.fileno(), sys.stdout.buffer, seconds)
+    return _relay(argv, frame, spec, sys.stdin.fileno(), sys.stdout.buffer, seconds, application)
