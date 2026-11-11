@@ -69201,6 +69201,60 @@
         "op": "de481a4d-f38c-4f6a-bef9-fccc41bdeb94",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794376427,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 130,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "4f4c322e0416764bfc8f555fdea4c5ab11c9e9b1477844a707ab0d3cd16c5448",
+              "id": "issue:130",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130",
+          "version": "c37cf42ed5c77adc03e06b0cb935f9ec7cff86b0006b3b06eda830f3d13425c7"
+        },
+        "issue": 130,
+        "note": "Closure reconciled to PR132 squash merge 420e191bb6f3a361759fa69c879ca0dd9eba8139 and authoritative T042 done at epoch 1. Fresh exact-head acceptance, all required CI and main CI passed; 391 tests, three audits and inert clean-clone replay recorded in PR132. Owned worktree/caches removed. Next owners/actions: Florin uses this prerequisite during separately authorized T018 scoring; Christopher completes actual T021 headline reproduction after its data/run dependencies. No scientific validation inferred from this agent-authored Issue.",
+        "op": "bc43158e-5911-491d-93be-f282aa8c828e",
+        "session": "6c63ed84-56e0-4435-b579-bf8171fe6aa3",
+        "task": "_intake",
+        "version": "c37cf42ed5c77adc03e06b0cb935f9ec7cff86b0006b3b06eda830f3d13425c7"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794376427,
+            "disposition": "handled",
+            "issue": 130,
+            "note": "Closure reconciled to PR132 squash merge 420e191bb6f3a361759fa69c879ca0dd9eba8139 and authoritative T042 done at epoch 1. Fresh exact-head acceptance, all required CI and main CI passed; 391 tests, three audits and inert clean-clone replay recorded in PR132. Owned worktree/caches removed. Next owners/actions: Florin uses this prerequisite during separately authorized T018 scoring; Christopher completes actual T021 headline reproduction after its data/run dependencies. No scientific validation inferred from this agent-authored Issue.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "4f4c322e0416764bfc8f555fdea4c5ab11c9e9b1477844a707ab0d3cd16c5448",
+                "id": "issue:130",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130",
+            "version": "c37cf42ed5c77adc03e06b0cb935f9ec7cff86b0006b3b06eda830f3d13425c7"
+          }
+        },
+        "op": "bc43158e-5911-491d-93be-f282aa8c828e",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -69584,28 +69638,23 @@
     },
     "130": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794377271,
-        "session": "6c63ed84-56e0-4435-b579-bf8171fe6aa3",
-        "version": "c37cf42ed5c77adc03e06b0cb935f9ec7cff86b0006b3b06eda830f3d13425c7"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794375221,
+        "at": 1794376427,
         "disposition": "handled",
         "issue": 130,
-        "note": "Agent-authored engineering scope proposed here is integrated in PR131 at main f75cde0 and synchronized to the authoritative catalog. No human scientific or compute approval inferred. Next owner: Florin lead supervises the dispatched T042 worker through claim, bounded implementation, review and integration.",
+        "note": "Closure reconciled to PR132 squash merge 420e191bb6f3a361759fa69c879ca0dd9eba8139 and authoritative T042 done at epoch 1. Fresh exact-head acceptance, all required CI and main CI passed; 391 tests, three audits and inert clean-clone replay recorded in PR132. Owned worktree/caches removed. Next owners/actions: Florin uses this prerequisite during separately authorized T018 scoring; Christopher completes actual T021 headline reproduction after its data/run dependencies. No scientific validation inferred from this agent-authored Issue.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "f23b35dd0a24d7ecd11ab072eea11370c98e6f82bc658a957f4a848cd39c9425",
+            "hash": "4f4c322e0416764bfc8f555fdea4c5ab11c9e9b1477844a707ab0d3cd16c5448",
             "id": "issue:130",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130",
-        "version": "3e889f50c907296ae1f7ba482e86f125ef3b8c38225c3c09ff8ea0180f7a465f"
+        "version": "c37cf42ed5c77adc03e06b0cb935f9ec7cff86b0006b3b06eda830f3d13425c7"
       }
     },
     "14": {
@@ -89270,6 +89319,35 @@
           }
         },
         "op": "bb363404-984c-43cf-8197-cc989c6e88f0",
+        "task": "_intake"
+      }
+    },
+    "bc43158e-5911-491d-93be-f282aa8c828e": {
+      "fingerprint": "c38f88e5eb4bb896df52c5b8b2205a17c5c4eba8d9a0511f71ea640c347c2d41",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794376427,
+            "disposition": "handled",
+            "issue": 130,
+            "note": "Closure reconciled to PR132 squash merge 420e191bb6f3a361759fa69c879ca0dd9eba8139 and authoritative T042 done at epoch 1. Fresh exact-head acceptance, all required CI and main CI passed; 391 tests, three audits and inert clean-clone replay recorded in PR132. Owned worktree/caches removed. Next owners/actions: Florin uses this prerequisite during separately authorized T018 scoring; Christopher completes actual T021 headline reproduction after its data/run dependencies. No scientific validation inferred from this agent-authored Issue.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "4f4c322e0416764bfc8f555fdea4c5ab11c9e9b1477844a707ab0d3cd16c5448",
+                "id": "issue:130",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130",
+            "version": "c37cf42ed5c77adc03e06b0cb935f9ec7cff86b0006b3b06eda830f3d13425c7"
+          }
+        },
+        "op": "bc43158e-5911-491d-93be-f282aa8c828e",
         "task": "_intake"
       }
     },
