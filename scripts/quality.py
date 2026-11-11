@@ -77,7 +77,7 @@ def verified_manual_status_finding(name: str, entry: dict[str, Any], root: Path 
     line = entry.get("line_number")
     if type(line) is not int or not 1 <= line <= len(lines):
         return False
-    values = re.findall(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", lines[line - 1])
+    values = re.findall(r"(?<![0-9a-f])(?:[0-9a-f]{40}|[0-9a-f]{64})(?![0-9a-f])", lines[line - 1])
     return entry.get("hashed_secret") in {hashlib.sha1(v.encode()).hexdigest() for v in values}
 
 

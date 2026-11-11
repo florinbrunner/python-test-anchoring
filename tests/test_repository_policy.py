@@ -52,7 +52,7 @@ class QualityInventoryTests(unittest.TestCase):
             line, value = next(
                 (i, m.group())
                 for i, text in enumerate(lines, 1)
-                if (m := re.search(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", text))
+                if (m := re.search(r"(?<![0-9a-f])(?:[0-9a-f]{40}|[0-9a-f]{64})(?![0-9a-f])", text))
             )
             entry = {
                 "type": "Hex High Entropy String",
