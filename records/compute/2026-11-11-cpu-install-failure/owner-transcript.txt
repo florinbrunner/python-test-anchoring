@@ -1,0 +1,67 @@
+[fbrunner3@login-ice-gnr-1 ~]$ bash <<'CHECK_CPU_SETUP'
+course=/home/hice1/fbrunner3/python-test-anchoring
+attempt=e137eeb0-6d51-4c4e-85ba-e01711f12ac0
+logs="$course/logs/install-$attempt"
+records="$course/attempt-$attempt"
+
+printf '\nSubmission response:\n'
+cat "$logs/sbatch-response.txt" || exit 1
+CHECK_CPU_SETUPe" ]; then tail -n 60 "$file"; else echo 'Not present yet.'; fi
+
+Submission response:
+6968124;ice-slurm
+
+Current queue:
+CLUSTER: ice-slurm
+slurm_load_jobs error: Invalid job id specified
+
+Accounting:
+JobID                                 JobName                    State ExitCode    Elapsed 
+------------ -------------------------------- ------------------------ -------- ---------- 
+6968124           team18-install-e137eeb0-6d5                   FAILED      1:0   00:00:02 
+6968124.bat+                            batch                   FAILED      1:0   00:00:02 
+6968124.ext+                           extern                COMPLETED      0:0   00:00:02 
+
+/home/hice1/fbrunner3/python-test-anchoring/attempt-e137eeb0-6d51-4c4e-85ba-e01711f12ac0/outcome.json
+Not present yet.
+
+/home/hice1/fbrunner3/python-test-anchoring/attempt-e137eeb0-6d51-4c4e-85ba-e01711f12ac0/failure.json
+Not present yet.
+
+Last 60 lines: /home/hice1/fbrunner3/python-test-anchoring/logs/install-e137eeb0-6d51-4c4e-85ba-e01711f12ac0/6968124.out
+---------------------------------------
+Begin Slurm Prolog: Nov-11-2026 17:49:38
+Job ID:    6968124
+User ID:   fbrunner3
+Account:   coc
+Job name:  team18-install-e137eeb0-6d5
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+---------------------------------------
+Begin Slurm Epilog: Nov-11-2026 17:49:39
+Job ID:        6968124
+User ID:       fbrunner3
+Account:       coc
+Job name:      team18-install-e137eeb0-6d5
+Resources:     cpu=2,mem=8G,node=1
+Rsrc Used:     cput=00:00:04,vmem=0,walltime=00:00:02,mem=33512K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-3-1
+---------------------------------------
+
+Last 60 lines: /home/hice1/fbrunner3/python-test-anchoring/logs/install-e137eeb0-6d51-4c4e-85ba-e01711f12ac0/6968124.err
+Traceback (most recent call last):
+  File "<stdin>", line 53, in <module>
+  File "/home/hice1/fbrunner3/python-test-anchoring/checkouts/install-e137eeb0-6d51-4c4e-85ba-e01711f12ac0/scripts/slurm/install_course_cpu.py", line 439, in main
+    Installer(root, json.loads(raw)).run()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/fbrunner3/python-test-anchoring/checkouts/install-e137eeb0-6d51-4c4e-85ba-e01711f12ac0/scripts/slurm/install_course_cpu.py", line 157, in __init__
+    self.validate_job()
+  File "/home/hice1/fbrunner3/python-test-anchoring/checkouts/install-e137eeb0-6d51-4c4e-85ba-e01711f12ac0/scripts/slurm/install_course_cpu.py", line 210, in validate_job
+    raise ValueError("Installer is outside the expected Slurm cgroup")
+ValueError: Installer is outside the expected Slurm cgroup
+
+Last 60 lines: /home/hice1/fbrunner3/python-test-anchoring/logs/install-e137eeb0-6d51-4c4e-85ba-e01711f12ac0/sbatch.stderr
+[fbrunner3@login-ice-gnr-1 ~]$ 

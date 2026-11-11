@@ -56,6 +56,7 @@ HOME_HELPER_COMMIT = "33aae170771a18d79a648eeb94855b5d8364c55c"  # pragma: allow
 
 
 MANUAL_STATUS_ARCHIVE = {
+    "records/compute/2026-11-11-cpu-install-failure/observation.json": "ec1e9242ad93bbda8a61f153160b8b98260de23a66cde04bdcf7d4401d074e52",  # pragma: allowlist secret
     "records/compute/2026-11-11-manual-status/owner-transcript.txt": "a47fde63c25500a4728eeafed528af61b133f21c050e33fc68e4994b241305dc",  # pragma: allowlist secret
     "records/compute/2026-11-11-manual-status/observation.json": "8401123bcf5b2a1b36f681e1a74650c918ff0fe081379791db7127904c3898eb",  # pragma: allowlist secret
 }

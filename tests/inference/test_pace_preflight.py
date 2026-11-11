@@ -9742,6 +9742,76 @@ class AttemptObserverRunnerTests(unittest.TestCase):
 class OrdinaryCpuInstallationTests(unittest.TestCase):
     """Exercise refusal, retained failures and remaining-space arithmetic without installing."""
 
+    def test_actual_slurm_admission_does_not_depend_on_cgroup_path_format(self) -> None:
+        installer = ordinary_install.Installer.__new__(ordinary_install.Installer)
+        installer.job = "123"
+        installer.attempt_id = "11111111-1111-4111-8111-111111111111"
+        installer.deadline = time.monotonic() + 1800
+        text = (
+            "JobId=123 JobName=team18-install-11111111-111 UserId=fbrunner3(3030262) "
+            "JobState=RUNNING Partition=coc-cpu Account=coc QOS=coc-ice NumNodes=1 "
+            "NumCPUs=2 Requeue=0 Restarts=0 NodeList=ice-node TimeLimit=00:30:00 "
+            "RunTime=00:01:00 MinMemoryNode=8G AllocTRES=cpu=2,mem=8G,node=1,billing=2"
+        )
+        with (
+            patch.object(ordinary_install.socket, "gethostname", return_value="ice-node"),
+            patch.dict(os.environ, SLURM_CLUSTER_NAME="ice-slurm"),
+            patch.object(Path, "read_text", side_effect=AssertionError("Unexpected cgroup probe")),
+        ):
+            installer.command = lambda argv, **kw: (  # type: ignore[method-assign]
+                "slurm 26.05.4" if "--version" in argv else text
+            )
+            installer.validate_job()
+            for before, after in (
+                ("fbrunner3(3030262)", "other(3030263)"),
+                ("NodeList=ice-node", "NodeList=other"),
+                ("NumCPUs=2", "NumCPUs=4"),
+                ("Restarts=0", "Restarts=1"),
+                ("JobName=team18-install-11111111-111", "JobName=other"),
+                ("AllocTRES=cpu=2", "AllocTRES=gres/gpu=1,cpu=2"),
+            ):
+                changed = text.replace(before, after)
+                installer.command = lambda argv, value=changed, **kw: (  # type: ignore[method-assign]
+                    "slurm 26.05.4" if "--version" in argv else value
+                )
+                with self.subTest(change=after), self.assertRaises(ValueError):
+                    installer.validate_job()
+
+    def test_known_failed_setup_is_preserved_but_unknown_targets_are_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            course = Path(temp).resolve()
+            root = course / "checkouts/install-new"
+            for path in (
+                root,
+                course / "checkouts/pilot",
+                course / "checkouts" / f"install-{ordinary_install.FAILED_SETUP}",
+            ):
+                path.mkdir(parents=True)
+            logs = course / "logs"
+            (logs / f"launch-{ordinary_install.ORIGINAL}").mkdir(parents=True)
+            (logs / f"launch-intent-{ordinary_install.ORIGINAL}.json").write_text("{}")
+            (logs / "install-new").mkdir()
+            previous = logs / f"install-{ordinary_install.FAILED_SETUP}"
+            previous.mkdir()
+            for name in ("6968124.out", "6968124.err", "sbatch.stderr"):
+                (previous / name).write_text("retained evidence")
+            response = previous / "sbatch-response.txt"
+            response.write_text("6968124;ice-slurm\n")
+            snapshot = ordinary_install.runtime.AllocationSnapshot(4096, 1, 4096, False)
+            with (
+                patch.object(ordinary_install, "COURSE", course),
+                patch.object(ordinary_install.runtime, "course_allocation", return_value=snapshot),
+            ):
+                self.assertEqual(ordinary_install.admit_tree(root, "new", "456"), course / "attempt-new")
+                self.assertEqual(response.read_text(), "6968124;ice-slurm\n")
+                response.write_text("999;ice-slurm\n")
+                with self.assertRaisesRegex(ValueError, "Retained failed setup"):
+                    ordinary_install.admit_tree(root, "new", "456")
+                response.write_text("6968124;ice-slurm\n")
+                (course / "checkouts/unexplained").mkdir()
+                with self.assertRaisesRegex(ValueError, "checkout content"):
+                    ordinary_install.admit_tree(root, "new", "456")
+
     def test_batch_verifies_source_before_importing_exported_python(self) -> None:
         script = Path("scripts/slurm/install_course_cpu.sbatch").read_text()
         verifier = script.split("<<'TEAM18_VERIFY_SOURCE'\n", 1)[1].rsplit("TEAM18_VERIFY_SOURCE", 1)[0]

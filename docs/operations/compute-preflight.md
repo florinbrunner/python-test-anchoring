@@ -1,5 +1,27 @@
 # Course compute preflight
 
+## Current correction — November 11, 2026, trusted CPU setup
+
+The [owner completion output](../../records/compute/2026-11-11-cpu-install-failure/owner-transcript.txt)
+shows job `6968124;ice-slurm` failed with exit `1:0` after 2 seconds, before
+installation began. Its [recorded interpretation](../../records/compute/2026-11-11-cpu-install-failure/observation.json)
+preserves the failed source and log directories. The actual cgroup text was not
+retained, so its precise format remains unknown. Do not repeat the consumed command.
+
+Florin explicitly requested a simpler check and continuation. The direct installer
+now relies on the existing actual Slurm job, UID, name, cluster, node, state,
+resources, time, no-GPU and no-requeue checks, together with its reviewed batch and
+source verification. It no longer assumes one Linux cgroup path spelling. This is
+trusted package setup; required isolation for generated research Python is unchanged.
+No new probe, callback, controller or shared configuration is introduced.
+
+One fresh reviewed setup may preserve only the known failed immutable checkout
+and job-log directory alongside the original history. Their bytes still count
+against the course ceiling. Existing installation, staging or unexplained course
+content remains a refusal. Retain job `6968124` and its logs; no deletion or overwrite
+is required to continue. The exact new package and expiry belong in the existing
+PR and owner handoff after checks and fresh review.
+
 ## Current disposition — November 11, 2026, original attempt retired
 
 The [owner-supplied manual status display](../../records/compute/2026-11-11-manual-status/owner-transcript.txt)
@@ -59,7 +81,7 @@ without another submission. The fixed batch requests 2 CPUs, 8 GiB RAM and
 30 minutes on `coc-cpu`, with `NIL` export and no requeue. It requests no GPU.
 
 At job entry and phase boundaries, the installer checks the actual Slurm allocation,
-process cgroup, remaining time and authorization expiry. It measures native quota,
+job identity, owner, node, resources, remaining time and authorization expiry. It measures native quota,
 filesystem capacity, existing course usage, additional phase growth and remaining
 reserve under the existing 20 GB course ceiling. Unexplained targets stop the run.
 It stages the existing exact pins, installs once offline with hashes into the
