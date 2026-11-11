@@ -1,0 +1,325 @@
+"""Read-only joins of reviewed artifact snapshots; never executes stored Python.
+
+The operator must obtain the plan/snapshot hashes from an independently reviewed
+index. Hashes and JSON flags bind that review; they do not authenticate a runner,
+human, or scientific approval. This module cannot establish those external facts.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import asdict
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+from ..analysis.paired import AnalysisManifest, IncompleteAnalysis, analyze_primary
+from ..execution.contract import ExecutionEvidence as RunnerEvidence
+from ..inference.adapter import MANIFEST_LIMIT, completed, unique_object
+from ..inference.manifest import digest, keys, sha, validate_manifest
+from ..inference.secondary import _primary_reuse, validate_secondary_manifest
+from .records import EvaluationRecord, ExecutionEvidence, score_suite
+
+LIMIT = 4 * 1024 * 1024
+
+
+def ordinary(root: Path, name: str, *, directory: bool = False) -> Path:
+    """Refuse escaping paths and every symlink component, even internal links."""
+    if type(name) is not str:
+        raise ValueError("artifact path must be text")
+    relative = PurePosixPath(name)
+    if relative.is_absolute() or not relative.parts or any(p in {"", ".", ".."} for p in name.split("/")):
+        raise ValueError("artifact path must be a normalized relative path")
+    path = root.resolve()
+    for part in relative.parts:
+        path = path / part
+        if path.is_symlink():
+            raise ValueError("symlinked artifact")
+    if not (path.is_dir() if directory else path.is_file()):
+        raise ValueError("artifact is missing or not an ordinary file/directory")
+    return path
+
+
+def pinned(root: Path, reference: Any, *, limit: int = LIMIT) -> tuple[Any, str]:
+    keys(reference, {"path", "sha256"}, "artifact reference")
+    sha(reference["sha256"])
+    path = ordinary(root, reference["path"])
+    with path.open("rb") as stream:
+        raw = stream.read(limit + 1)
+    identity = hashlib.sha256(raw).hexdigest()
+    if len(raw) > limit or identity != reference["sha256"]:
+        raise ValueError("artifact size/hash mismatch")
+    value = json.loads(raw, object_pairs_hook=unique_object, parse_constant=_nonfinite)
+    return value, identity
+
+
+def _nonfinite(value: str) -> None:
+    raise ValueError(f"nonfinite JSON number: {value}")
+
+
+def _index(rows: Any, field: str, expected: set[str]) -> dict[str, dict[str, Any]]:
+    if type(rows) is not list:
+        raise ValueError("artifact index must be a list")
+    result = {}
+    for row in rows:
+        if type(row) is not dict or type(row.get(field)) is not str:
+            raise ValueError("artifact index row identity")
+        identity = row[field]
+        if identity not in expected or identity in result:
+            raise ValueError("foreign or duplicate artifact index row")
+        result[identity] = row
+    return result
+
+
+def _execution(root: Path, reference: Any, suite: str, implementation: str) -> ExecutionEvidence | None:
+    if reference is None:
+        return None
+    receipt, identity = pinned(root, reference)
+    if type(receipt) is not dict or type(receipt.get("outcome")) is not dict:
+        raise ValueError("retained outer receipt required")
+    outcome = RunnerEvidence(**receipt["outcome"])
+    if outcome.suite_sha256 != suite or outcome.implementation_sha256 != implementation:
+        raise ValueError("execution belongs to another suite/implementation")
+    if outcome.status != "infrastructure_error":
+        request, probe = receipt.get("request", {}), receipt.get("probe", {})
+        if (
+            type(request) is not dict
+            or type(probe) is not dict
+            or receipt.get("complete") is not True
+            or receipt.get("execution_authorized") is not True
+            or request.get("outcome") != receipt["outcome"]
+            or any(
+                item.get(flag) is not True
+                for item in (request, probe)
+                for flag in ("boundary_verified", "cleanup_confirmed")
+            )
+        ):
+            raise ValueError("outer verification/cleanup evidence missing")
+    value = outcome.to_dict()
+    value["runtime_provenance"] = dict(outcome.runtime_provenance) | {
+        "retained_receipt": reference["path"],
+        "retained_receipt_sha256": identity,
+    }
+    return ExecutionEvidence.from_dict(value)
+
+
+def collect(
+    root: Path, plan_path: str, plan_sha256: str, snapshot_path: str, snapshot_sha256: str
+) -> dict[str, Any]:
+    """Inspect an externally reviewed snapshot, including absent expected cells.
+
+    Review must establish receipt provenance and any scientific attribution. The
+    snapshot selects evidence under the frozen retry policy; this reader never
+    searches for a preferred attempt or treats a partial snapshot as a final run.
+    """
+    plan, _ = pinned(root, {"path": plan_path, "sha256": plan_sha256})
+    keys(plan, {"version", "evidence_kind", "manifest", "implementations"}, "scoring plan")
+    if type(plan["version"]) is not int or plan["version"] != 1:
+        raise ValueError("unsupported scoring plan version")
+    if plan["evidence_kind"] not in {"fixture", "development", "heldout"}:
+        raise ValueError("unrecognized evidence kind")
+    manifest, _ = pinned(root, plan["manifest"], limit=MANIFEST_LIMIT)
+    secondary = "method_id" in manifest
+    if secondary:
+        validate_secondary_manifest(manifest)
+        primary, _ = pinned(
+            root, {k: manifest["primary_manifest"][k] for k in ("path", "sha256")}, limit=MANIFEST_LIMIT
+        )
+        _primary_reuse(manifest, primary)
+        originals = {r["request_id"]: r for r in primary["requests"]}
+    else:
+        validate_manifest(manifest)
+        primary, originals = {}, {}
+    if plan["evidence_kind"] != "fixture" and (
+        (plan["evidence_kind"] == "development") != (manifest["purpose"] == "pilot")
+    ):
+        raise ValueError("evidence label differs from manifest purpose")
+    manifest_sha = digest(manifest)
+    requests = {r["request_id"]: r for r in manifest["requests"]}
+    tasks = {r["task_id"] for r in requests.values()}
+    implementations = _index(plan["implementations"], "task_id", tasks)
+    if set(implementations) != tasks:
+        raise ValueError("every expected task needs pinned implementations")
+    for item in implementations.values():
+        keys(item, {"task_id", "material_sha256", "reference_sha256", "defect_sha256"}, "implementations")
+        for field in ("material_sha256", "reference_sha256", "defect_sha256"):
+            sha(item[field])
+        if item["reference_sha256"] == item["defect_sha256"]:
+            raise ValueError("reference and designated defect must differ")
+    snapshot, _ = pinned(root, {"path": snapshot_path, "sha256": snapshot_sha256})
+    keys(snapshot, {"version", "plan_sha256", "generations", "assessments"}, "reviewed snapshot")
+    if (
+        type(snapshot["version"]) is not int
+        or snapshot["version"] != 1
+        or snapshot["plan_sha256"] != plan_sha256
+    ):
+        raise ValueError("snapshot is not bound to this plan")
+    generations = _index(snapshot["generations"], "request_id", set(requests))
+    assessments = _index(snapshot["assessments"], "request_id", set(requests))
+    if not set(assessments) <= set(generations):
+        raise ValueError("assessment has no retained generation")
+    cells, records = [], []
+    for request_id, request in requests.items():
+        impl = implementations[request["task_id"]]
+        if impl["material_sha256"] != request["material_sha256"]:
+            raise ValueError("implementation plan differs from generation material")
+        cell: dict[str, Any] = {
+            "request_id": request_id,
+            "task_id": request["task_id"],
+            "condition": request["condition"],
+            "seed": request["seed"],
+            "status": "generation_missing",
+            "score": None,
+        }
+        cells.append(cell)
+        if request_id not in generations:
+            continue
+        row = generations[request_id]
+        keys(row, {"request_id", "directory", "receipt_sha256"}, "generation artifact")
+        source_request, source_manifest_sha = request, manifest_sha
+        if secondary and request["reuse"] is not None:
+            source_request = originals[request["reuse"]["request_id"]]
+            source_manifest_sha = digest(primary)
+        directory = ordinary(root, row["directory"], directory=True)
+        # Bound and reject symlinks before the existing exact completion reader.
+        for name in ("attempt.json", "receipt.json", "backend-output.json"):
+            file = ordinary(root, f"{row['directory']}/{name}")
+            if file.stat().st_size > MANIFEST_LIMIT:
+                raise ValueError("generation artifact size bound")
+        sha(row["receipt_sha256"])
+        saved, _ = pinned(root, {"path": f"{row['directory']}/receipt.json", "sha256": row["receipt_sha256"]})
+        if saved.get("status") == "completed":
+            suite_file = ordinary(root, f"{row['directory']}/suite.py")
+            if suite_file.stat().st_size > LIMIT:
+                raise ValueError("raw suite size bound")
+        receipt = completed(
+            directory, source_request, source_manifest_sha, receipt_sha256=row["receipt_sha256"]
+        )
+        cell.update(
+            generation_request_id=source_request["request_id"],
+            generation_receipt=row,
+            status="generation_infrastructure_error"
+            if receipt["status"] != "completed"
+            else "assessment_missing",
+        )
+        if receipt["status"] != "completed":
+            if request_id in assessments:
+                raise ValueError("infrastructure generation cannot have a model assessment")
+            continue
+        suite = receipt["suite_sha256"]
+        record = EvaluationRecord(
+            manifest["run_id"],
+            request["task_id"],
+            request["condition"],
+            request["seed"],
+            suite,
+            f"{row['directory']}/receipt.json",
+        )
+        if request_id in assessments:
+            assessment_ref = assessments[request_id]
+            keys(assessment_ref, {"request_id", "artifact"}, "assessment reference")
+            assessment, _ = pinned(root, assessment_ref["artifact"])
+            keys(
+                assessment,
+                {
+                    "version",
+                    "request_id",
+                    "manifest_sha256",
+                    "suite_sha256",
+                    "permitted",
+                    "invalid_reason",
+                    "reference",
+                    "defect",
+                    "attribution",
+                },
+                "assessment",
+            )
+            if (
+                type(assessment["version"]) is not int
+                or assessment["version"] != 1
+                or assessment["request_id"] != request_id
+                or assessment["manifest_sha256"] != manifest_sha
+                or assessment["suite_sha256"] != suite
+            ):
+                raise ValueError("assessment identity mismatch")
+            attribution, attribution_path = None, None
+            if assessment["attribution"] is not None:
+                value, _ = pinned(root, assessment["attribution"])
+                keys(
+                    value,
+                    {"request_id", "suite_sha256", "implementation_sha256", "verdict", "reason"},
+                    "attribution",
+                )
+                if (
+                    value["request_id"] != request_id
+                    or value["suite_sha256"] != suite
+                    or value["implementation_sha256"] != impl["defect_sha256"]
+                    or type(value["reason"]) is not str
+                    or not value["reason"].strip()
+                ):
+                    raise ValueError("attribution identity/reason mismatch")
+                attribution, attribution_path = value["verdict"], assessment["attribution"]["path"]
+            record = EvaluationRecord(
+                record.run_id,
+                record.task_id,
+                record.condition,
+                record.seed,
+                suite,
+                record.generation_record,
+                permitted=assessment["permitted"],
+                invalid_reason=assessment["invalid_reason"],
+                reference=_execution(root, assessment["reference"], suite, impl["reference_sha256"]),
+                defect=_execution(root, assessment["defect"], suite, impl["defect_sha256"]),
+                attribution=attribution,
+                attribution_evidence=attribution_path,
+            )
+            score = score_suite(record)
+            cell.update(
+                status="scored" if score.value is not None else "assessment_unresolved",
+                score=score.value,
+                reason=score.reason,
+                assessment=assessment_ref["artifact"],
+            )
+        records.append(asdict(record))
+    return {
+        "version": 1,
+        "evidence_kind": plan["evidence_kind"],
+        "run_id": manifest["run_id"],
+        "manifest_sha256": manifest_sha,
+        "plan_sha256": plan_sha256,
+        "reviewed_snapshot_sha256": snapshot_sha256,
+        "expected_cells": len(cells),
+        "scored_cells": sum(c["status"] == "scored" for c in cells),
+        "complete": all(c["status"] == "scored" for c in cells),
+        "cells": cells,
+        "records": records,
+    }
+
+
+def primary_estimate(
+    root: Path, plan_path: str, plan_sha256: str, snapshot_path: str, snapshot_sha256: str
+) -> dict[str, Any]:
+    """No estimate from a partial manifest, and never pool secondary/model runs."""
+    result = collect(root, plan_path, plan_sha256, snapshot_path, snapshot_sha256)
+    missing = [(c["task_id"], c["condition"], c["seed"]) for c in result["cells"] if c["status"] != "scored"]
+    if missing:
+        raise IncompleteAnalysis(missing, {})
+    plan, _ = pinned(root, {"path": plan_path, "sha256": plan_sha256})
+    manifest, _ = pinned(root, plan["manifest"], limit=MANIFEST_LIMIT)
+    if "method_id" in manifest:
+        raise ValueError("secondary panel is not a primary estimate")
+    evidence_kind = "heldout_primary" if result["evidence_kind"] == "heldout" else result["evidence_kind"]
+    analysis = AnalysisManifest(
+        manifest["run_id"],
+        evidence_kind,
+        manifest["model"]["id"],
+        tuple(sorted({r["task_id"] for r in manifest["requests"]})),
+        tuple(sorted({r["seed"] for r in manifest["requests"]})),
+        plan_path,
+    )
+    records = [EvaluationRecord.from_dict(r) for r in result["records"] if r["condition"] in {"A", "B"}]
+    return {
+        "plan_sha256": plan_sha256,
+        "reviewed_snapshot_sha256": snapshot_sha256,
+        "estimate": asdict(analyze_primary(analysis, records)),
+    }
