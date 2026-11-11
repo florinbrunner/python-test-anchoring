@@ -69145,6 +69145,62 @@
         },
         "task": "T042"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794376371,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 130,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "4f4c322e0416764bfc8f555fdea4c5ab11c9e9b1477844a707ab0d3cd16c5448",
+              "id": "issue:130",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130",
+          "version": "c37cf42ed5c77adc03e06b0cb935f9ec7cff86b0006b3b06eda830f3d13425c7"
+        },
+        "issue": 130,
+        "op": "de481a4d-f38c-4f6a-bef9-fccc41bdeb94",
+        "session": "6c63ed84-56e0-4435-b579-bf8171fe6aa3",
+        "task": "_intake",
+        "version": "c37cf42ed5c77adc03e06b0cb935f9ec7cff86b0006b3b06eda830f3d13425c7"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794377271,
+            "session": "6c63ed84-56e0-4435-b579-bf8171fe6aa3",
+            "version": "c37cf42ed5c77adc03e06b0cb935f9ec7cff86b0006b3b06eda830f3d13425c7"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794375221,
+            "disposition": "handled",
+            "issue": 130,
+            "note": "Agent-authored engineering scope proposed here is integrated in PR131 at main f75cde0 and synchronized to the authoritative catalog. No human scientific or compute approval inferred. Next owner: Florin lead supervises the dispatched T042 worker through claim, bounded implementation, review and integration.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "f23b35dd0a24d7ecd11ab072eea11370c98e6f82bc658a957f4a848cd39c9425",
+                "id": "issue:130",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130",
+            "version": "3e889f50c907296ae1f7ba482e86f125ef3b8c38225c3c09ff8ea0180f7a465f"
+          }
+        },
+        "op": "de481a4d-f38c-4f6a-bef9-fccc41bdeb94",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -69527,8 +69583,13 @@
       }
     },
     "130": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794377271,
+        "session": "6c63ed84-56e0-4435-b579-bf8171fe6aa3",
+        "version": "c37cf42ed5c77adc03e06b0cb935f9ec7cff86b0006b3b06eda830f3d13425c7"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794375221,
@@ -92329,6 +92390,40 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "de481a4d-f38c-4f6a-bef9-fccc41bdeb94": {
+      "fingerprint": "932ae196e015524f1ee8d993f58f46455fd7a10883216dd20d4a4bce07c01de5",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794377271,
+            "session": "6c63ed84-56e0-4435-b579-bf8171fe6aa3",
+            "version": "c37cf42ed5c77adc03e06b0cb935f9ec7cff86b0006b3b06eda830f3d13425c7"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794375221,
+            "disposition": "handled",
+            "issue": 130,
+            "note": "Agent-authored engineering scope proposed here is integrated in PR131 at main f75cde0 and synchronized to the authoritative catalog. No human scientific or compute approval inferred. Next owner: Florin lead supervises the dispatched T042 worker through claim, bounded implementation, review and integration.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "f23b35dd0a24d7ecd11ab072eea11370c98e6f82bc658a957f4a848cd39c9425",
+                "id": "issue:130",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/130",
+            "version": "3e889f50c907296ae1f7ba482e86f125ef3b8c38225c3c09ff8ea0180f7a465f"
+          }
+        },
+        "op": "de481a4d-f38c-4f6a-bef9-fccc41bdeb94",
+        "task": "_intake"
       }
     },
     "de547d06-cf91-450d-b9bf-e6972e210a1e": {
