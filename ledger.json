@@ -70402,6 +70402,48 @@
         "op": "f5e24fd6-e30e-469e-a2c0-cf6792ce25a7",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794421241,
+      "command": {
+        "action": "cancel",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "d8661c7a-cafc-452f-b73d-ca869b596d49",
+          "base": "main",
+          "epoch": 1,
+          "head": "4bbf5349671ef5f914a6c1cbefec55690ed1e356",
+          "merge_commit": "b9f01bb8548b6593318f9a9c4c87c81a65164b24",
+          "merged": false,
+          "pr": 52,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T007"
+        },
+        "note": "Superseded agent milestone draft; human deliverable externally fulfilled. Florin confirmed team-revised milestone submitted Saturday Nov7 before extended deadline. Actual PDF SHA256 8495ec473f201432744313d96e1a091b513bcd88cafea155c8df352877ba994d inspected. PR52 closed unmerged, history retained; Issue7 comment6803817092 records provenance and disposition. No milestone owner action remains; cancellation applies to obsolete agent attempt, not human deliverable.",
+        "op": "b55dc3ad-94ac-468f-a7a4-b3c6d223538f",
+        "task": "T007"
+      },
+      "result": {
+        "action": "cancel",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794012687,
+          "progress": "claimed",
+          "session": "d8661c7a-cafc-452f-b73d-ca869b596d49",
+          "started_at": 1794009087
+        },
+        "op": "b55dc3ad-94ac-468f-a7a4-b3c6d223538f",
+        "state": "cancelled",
+        "submission": {
+          "head": "4bbf5349671ef5f914a6c1cbefec55690ed1e356",
+          "pr": 52,
+          "submitted_at": 1794117161
+        },
+        "task": "T007"
+      }
     }
   ],
   "intake": {
@@ -89933,6 +89975,28 @@
         "task": "_intake"
       }
     },
+    "b55dc3ad-94ac-468f-a7a4-b3c6d223538f": {
+      "fingerprint": "3309d1107f1fbe53bf7ead4f97ad7f6a01cabdf620e82d2888f2c230bd50ece9",
+      "result": {
+        "action": "cancel",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794012687,
+          "progress": "claimed",
+          "session": "d8661c7a-cafc-452f-b73d-ca869b596d49",
+          "started_at": 1794009087
+        },
+        "op": "b55dc3ad-94ac-468f-a7a4-b3c6d223538f",
+        "state": "cancelled",
+        "submission": {
+          "head": "4bbf5349671ef5f914a6c1cbefec55690ed1e356",
+          "pr": 52,
+          "submitted_at": 1794117161
+        },
+        "task": "T007"
+      }
+    },
     "b5673588-5298-42b9-9427-105b0a7626e3": {
       "fingerprint": "8c4d0c76228b2b5db9d8684b1037b21366bd29a372a124573ace5c47f8e909c1",
       "result": {
@@ -99285,7 +99349,7 @@
         "records/submissions/**"
       ],
       "depends_on": [],
-      "epoch": 1,
+      "epoch": 2,
       "gate": null,
       "human_owner": "Florin",
       "id": "T007",
@@ -99303,7 +99367,7 @@
       "resources": [
         "milestone-document"
       ],
-      "state": "review",
+      "state": "cancelled",
       "submission": {
         "head": "4bbf5349671ef5f914a6c1cbefec55690ed1e356",
         "pr": 52,
