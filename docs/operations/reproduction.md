@@ -1,0 +1,71 @@
+# Reproduction from retained artifacts
+
+The inexpensive path reads retained JSON and raw suite bytes; it never executes
+research code or calls a model. Follow the external review prerequisite in
+[artifact scoring](artifact-scoring.md). For one fully resolved primary manifest:
+
+```sh
+python -m scripts.reproduce --root "$ARTIFACT_ROOT" \
+  --plan plan.json --reviewed-plan-sha256 "$PLAN_SHA" \
+  --snapshot snapshot.json --reviewed-snapshot-sha256 "$SNAPSHOT_SHA" \
+  > primary-estimate.json
+```
+
+The command delegates to the existing paired task-cluster bootstrap and registered
+A minus B decision rule. It refuses all missing/unresolved cells in the selected
+manifest, including C/D cells when present. It refuses secondary-panel manifests;
+their eventual analyses belong to T019. Held-out primary estimates require the
+registered primary model, 100 tasks and all three seeds. A separate Mistral run
+is not relabelled the primary estimate. Repeating the command on the same reviewed
+bytes produces the same output and does not modify artifacts.
+
+## Inert fixture rehearsal
+
+Use the pinned development environment described in
+[repository standards](repository-standards.md). These commands create a **new**
+directory with synthetic receipts and deliberately non-executable suite text.
+The helper reuses regression fixtures; it does not simulate a real PACE run, human
+review or trusted execution. Only for this labelled fixture may the helper's hashes
+stand in for the reviewed index:
+
+```sh
+REHEARSAL=$(mktemp -d)
+python -m scripts.reproduce.fixture --directory "$REHEARSAL/artifacts" \
+  > "$REHEARSAL/identities.json"
+PLAN_SHA=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["plan_sha256"])' "$REHEARSAL/identities.json")
+SNAPSHOT_SHA=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["snapshot_sha256"])' "$REHEARSAL/identities.json")
+python -m scripts.scoring --root "$REHEARSAL/artifacts" \
+  --plan plan.json --reviewed-plan-sha256 "$PLAN_SHA" \
+  --snapshot snapshot.json --reviewed-snapshot-sha256 "$SNAPSHOT_SHA" \
+  > "$REHEARSAL/cells.json"
+python -m scripts.reproduce --root "$REHEARSAL/artifacts" \
+  --plan plan.json --reviewed-plan-sha256 "$PLAN_SHA" \
+  --snapshot snapshot.json --reviewed-snapshot-sha256 "$SNAPSHOT_SHA" \
+  > "$REHEARSAL/estimate.json"
+python -m unittest tests.scoring.test_artifacts tests.reproduction.test_cli -v
+```
+
+Expect six scored fixture cells, one completed invalid zero and three observations
+per condition. The estimate remains explicitly labelled fixture evidence. The
+regressions also cover partial sets, attribution gaps, changed inputs, foreign and
+duplicate IDs, execution identity, secondary reuse and repeatable output.
+
+For a clean temporary checkout, clone the exact reviewed implementation commit into
+another new temporary directory, check out that commit detached, and repeat these
+commands there using the existing pinned environment. Record the actual commit,
+commands and outcome in the task PR. Do not describe this engineering rehearsal as
+the T021 headline reproduction or independent human verification.
+
+## Research handoff still required
+
+T021 later requires a fresh checkout, retained real evidence and checksummed private
+artifact access for graders, verified by a human other than the original implementer.
+Keep actual reproduction receipts under that task's ownership. T018/T019 must first
+resolve the full planned workload and analyses; passing this fixture does not complete
+those tasks or replace the November 19 readiness / November 26 recovery decisions.
+
+Generation reproduction is a separate, expensive path through the frozen generation
+manifest, exact model/tokenizer/environment revisions, approved licenses and compute
+budget, with authorized isolated evaluation. Neither command above grants permission
+for downloads, GPUs, retries, new execution, review waivers or source repair. Preserve
+raw artifacts, failed attempts and the original denominators throughout.
