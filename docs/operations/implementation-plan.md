@@ -67,12 +67,22 @@ every inspected or rejected candidate, not just the final 20. Do not inspect
 evaluation bodies until that exposure boundary is frozen. No task split changes
 the 20/100 population, selection order, human review timing or source material.
 
-The ready same-attempt observer is the first compute action. Reconcile its receipt
-before any retry of the unknown installation attempt. After reconciliation, adapt
-the pilot's old scratch-path bindings to the approved home namespace and verify
-the actual environment and checkpoint. Prefer an ordinary Slurm batch script,
-explicit owned job ID and retained output/accounting around the existing admission
-and receipt code; do not extend a generic recovery framework.
+Florin's [November 11 provisioning simplification](https://github.com/florinbrunner/python-test-anchoring/pull/127#issuecomment-6789156311)
+moves bespoke SSH framing, repeated live exchanges and setup-recovery machinery off
+the critical path. T030's first action is a reviewed, bounded observation of the
+original attempt through the existing confined gateway: ordinary independent
+`squeue` and `sacct` checks, fixed journal reads, and retained stdout, stderr and
+exit codes. Preserve all historical receipts and packages; the unused framed
+observer is superseded. Unknown or empty observations do not authorize another
+submission, job control or installation.
+
+After explicit disposition of that attempt, use a versioned installation script,
+ordinary `sbatch --parsable`, a retained job ID and standard output/accounting files.
+Keep the dedicated course namespace, pinned dependencies, resource limits,
+installation verification, protection of other projects and scientific isolation.
+This workflow change grants no extra installation attempt, compute budget or shared
+infrastructure change. Adapt the pilot's old scratch-path bindings to the approved
+home namespace and verify the actual environment and checkpoint after reconciliation.
 
 T006 needs one genuine development task and independent replay: six A/B cells,
 preferably twelve A-D cells. The optional full two-model development sweep is not
