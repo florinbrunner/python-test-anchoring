@@ -68505,6 +68505,31 @@
         "task": "_catalog",
         "task_count": 42
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794375023,
+      "command": {
+        "action": "claim",
+        "op": "d366a9bc-64c1-4164-8956-9883b662ac65",
+        "session": "a445c14c-6eb3-408d-ba1e-3464eee4e72f",
+        "task": "T042"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794378623,
+          "progress": "claimed",
+          "session": "a445c14c-6eb3-408d-ba1e-3464eee4e72f",
+          "started_at": 1794375023
+        },
+        "op": "d366a9bc-64c1-4164-8956-9883b662ac65",
+        "state": "leased",
+        "submission": null,
+        "task": "T042"
+      }
     }
   ],
   "intake": {
@@ -90434,6 +90459,24 @@
         "task": "_intake"
       }
     },
+    "d366a9bc-64c1-4164-8956-9883b662ac65": {
+      "fingerprint": "4fc93befd3c3d2077d1701c376a9fdf70b793da94355063f07e78d2ee6371680",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794378623,
+          "progress": "claimed",
+          "session": "a445c14c-6eb3-408d-ba1e-3464eee4e72f",
+          "started_at": 1794375023
+        },
+        "op": "d366a9bc-64c1-4164-8956-9883b662ac65",
+        "state": "leased",
+        "submission": null,
+        "task": "T042"
+      }
+    },
     "d51cb53d-ff98-43f3-a728-7563dadc39e4": {
       "fingerprint": "6e15e6be7898f0305092d75eb706c9175b092374643ce5ab01dbca5e9a10536d",
       "result": {
@@ -97805,19 +97848,25 @@
         "T010",
         "T027"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T042",
       "issue": 130,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794378623,
+        "progress": "claimed",
+        "session": "a445c14c-6eb3-408d-ba1e-3464eee4e72f",
+        "started_at": 1794375023
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "artifact-scoring-preparation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare rolling artifact scoring and clean reproduction from retained evidence"
     }
