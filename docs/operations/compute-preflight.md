@@ -1,5 +1,132 @@
 # Course compute preflight
 
+## Current action — November 11, 2026, ordinary status checks
+
+**The original CPU installation outcome is unknown. Do not submit another job.**
+Florin agreed to simplify provisioning around standard tools in his November 11
+chat reply, “Sounds good, let the lead know”. The lead verified the source reply
+and recorded its provenance and branch ownership in
+[PR127](https://github.com/florinbrunner/python-test-anchoring/pull/127#issuecomment-6789156311).
+The active path below replaces the unused custom observer handoff. Stop expanding
+SSH framing, live authority callbacks and setup-recovery controllers. The older
+sections below are retained historical descriptions, not current launch instructions.
+
+The consumed launch belongs to attempt
+`c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0`, job name
+`team18-cpu-c79f0912ff96`, principal `fbrunner3` / UID `3030262`, cluster
+`ice-slurm`, beneath `/home/hice1/fbrunner3/python-test-anchoring`.
+The [retained observation](../../records/compute/2026-11-10-attempt-observation/observation-receipt.json)
+found `submission-started.json`, but no `sbatch-response.json` or `job.json`.
+Its queue command timed out; accounting was not reached. These facts do not prove
+that no job exists or that installation failed or succeeded. Preserve the original
+plan JSON, packages, receipts, exported source and any remote partial artifacts.
+
+### One manual observation
+
+The lead reviews the exact [plain status script](../../scripts/slurm/pace_status_manual.sh)
+before handoff. It contains no SSH, installation, submission, release, cancellation
+or imported project code. It reads fixed original journals and independently runs
+bounded `squeue` and `sacct` commands. It writes only a new private directory under
+`/tmp`, preserving each command, stdout, stderr and exit code. A failed query does
+not suppress the other query. No automatic parser promotes its observations to
+an authoritative outcome.
+
+1. On the Mac, inspect the reviewed script above. Keep the Mac-to-Hetzner route
+   outside GT VPN. Open this separate manual course session using the existing
+   confined gateway; enter passwords only at its terminal prompts:
+
+   ```sh
+   ssh -t -o ControlMaster=no -o ControlPath=none -o ForwardAgent=no \
+     -o StrictHostKeyChecking=yes -o ConnectTimeout=10 factcheck-hetzner
+   ```
+
+   At the gateway prompt, enter this fixed command:
+
+   ```sh
+   sudo bash -c 'set -euo pipefail
+   /usr/local/sbin/tid-pace-policy-check
+   test -f /run/tid-pace-vpn.pid
+   kill -0 "$(cat /run/tid-pace-vpn.pid)"
+   for endpoint in 128.61.254.151 128.61.254.154; do
+     ip netns exec tid-pace ip -4 route get "$endpoint" | grep -q "dev tid-pace-tun"
+   done
+   exec ip netns exec tid-pace ssh -t -F /dev/null \
+     -o ControlMaster=no -o ControlPath=none -o ForwardAgent=no \
+     -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/root/tid-pace/known-hosts \
+     -o ConnectTimeout=15 fbrunner3@login-ice.pace.gatech.edu'
+   ```
+
+   This is the existing policy/PID/route check and standard SSH entry, without an
+   uploaded Python loader. If a check fails, stop. Do not restart the VPN, alter
+   gateway rules, substitute direct Mac access or reuse T+ID's SSH session.
+
+2. **After the PACE prompt appears**, run a child Bash with the reviewed script:
+   type `bash <<'TEAM18_STATUS'`, paste the complete script contents, and finish
+   with `TEAM18_STATUS` alone on its own line. No script is installed remotely.
+   Do not record the authentication session. The script prints its private
+   evidence directory; keep that exact path. It exits before any observation on
+   the wrong OS/account. Missing or symlinked original directories suppress file
+   reads; the independent scheduler observations still run.
+
+3. Display the resulting files from the printed directory. Replace the example
+   path with the actual path printed by this run:
+
+   ```sh
+   status_evidence=/tmp/team18-status-c79f0912ff96.ACTUAL_SUFFIX
+   for observation in "$status_evidence"/*; do
+     printf '\nFILE %s\n' "$observation"
+     cat -- "$observation"
+   done
+   ```
+
+   Save only this post-authentication display to a new local text file through
+   ordinary terminal copying. Give the lead its path, or initially paste the
+   `context.txt`, `squeue` and `sacct` command/stdout/stderr/exit records. Do not
+   include passwords, prompts from authentication or unrelated terminal history.
+   Retain the complete private evidence directory until the lead has archived
+   and checked the needed files; do not delete original course artifacts. This
+   owner-supplied transcript is identified honestly as such, not as a custom
+   collector's validated receipt. Copying evidence does not execute it.
+
+The accounting window is explicitly frozen to November 10, 18:00 UTC through
+November 12, 00:00 UTC (November 11, 7 p.m. Eastern). Do not silently extend it.
+Queue output is a current snapshot. File reads stop at 65,536 bytes, stdout/stderr
+have a shell file-size cap, and commands have individual timeouts. Compare each
+journal's `stat` size with the retained read; a truncated, changing or failed read
+remains unresolved. The script's final exit or checksum list is not proof of a
+successful query or installation. Empty name-filtered history can omit held jobs;
+missing, conflicting or failed observations do not establish job absence. The
+[Slurm accounting manual](https://slurm.schedmd.com/sacct.html) documents that
+`--jobs` can include jobs without an Eligible time. Once an ID is independently
+matched, an exact-ID lookup may therefore add evidence omitted by a name-only query.
+
+The lead matches any recovered ID to the original name, UID, cluster and submission
+window before requesting an ordinary exact-ID `scontrol show job` / `sacct` check
+or inspecting its existing CPU log and installation records. A held job is not
+released by this workflow. Successful accounting must still be reconciled with
+installation/inventory evidence. Unresolved identity remains a stop on another
+submission; a confirmed terminal failure retains its partial evidence and needs a
+separately reviewed next action.
+
+### Provisioning after reconciliation
+
+Use a versioned installation script and ordinary bounded `sbatch --parsable`,
+retain its raw response and returned job ID once, and save separate stdout/stderr.
+[Slurm documents](https://slurm.schedmd.com/sbatch.html) that `--parsable` may return
+`job_id;cluster`; retain both fields rather than assuming a bare number. Keep the approved
+course namespace, exact wheel/dependency locks, resource and storage budgets,
+installation verification and protection of other projects. Check authority in
+normal lead review before the concrete operation; do not add remote callbacks or
+another setup protocol. The original approved plan remains historical input and
+is not rewritten to authorize a new attempt.
+
+No future submission command is prepared here. A new installation or job action
+requires reconciliation of the original attempt and its separately applicable
+approval. GPU/model/download/license permissions are unchanged. Scientific freezes,
+raw outputs, complete denominators, two-human validation and verified isolation
+for generated Python remain mandatory. November 19 readiness and November 26
+recovery remain the targets.
+
 ## Current decision — November 10, 2026, home setup approved
 
 **Florin approved the reviewed home setup; provisioning has not run.** His direct
