@@ -331,7 +331,9 @@
       "T010",
       "T012",
       "T017",
-      "T027"
+      "T027",
+      "T040",
+      "T041"
     ],
     "allowed_paths": [
       "config/research.json",
@@ -470,7 +472,8 @@
       "T015",
       "T010",
       "T016",
-      "T017"
+      "T017",
+      "T042"
     ],
     "allowed_paths": [
       "records/scores/**",
@@ -547,7 +550,8 @@
     "human_owner": "Christopher",
     "priority": "P1",
     "depends_on": [
-      "T019"
+      "T019",
+      "T042"
     ],
     "allowed_paths": [
       "docs/operations/reproduction.md",
@@ -1168,5 +1172,103 @@
     "gate": null,
     "milestone": "M1",
     "issue": 123
+  },
+  {
+    "id": "T040",
+    "title": "Extend finite data domains for the reviewed development families",
+    "lane": "data",
+    "human_owner": "Aarnav",
+    "priority": "P0",
+    "depends_on": [
+      "T001",
+      "T033"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/data/contracts.py",
+      "src/test_anchoring/data/domains.py",
+      "tests/data/test_contracts.py",
+      "tests/data/test_domains.py",
+      "docs/research/data-contract.md"
+    ],
+    "resources": [
+      "data-domain-contract"
+    ],
+    "acceptance": [
+      "Extend the existing DataTask boundary with an explicit finite domain/output registry for the already exposed development families required by T011; use their pinned proposed contracts as engineering input, never inspect evaluation bodies or choose candidates by model outcomes",
+      "Preserve integer_list_top_n_v1 bytes/meaning and historical material identities; distinguish bool from int and preserve exact primitive/container types and bounded witness encodings; unknown domains, malformed inputs and unsupported outputs fail closed",
+      "Retain the generation-field allowlist, content-bound two-distinct-human approvals and independent in-domain witness requirement; preparation does not approve a proposed domain, reference, defect, candidate or research run",
+      "Coordinate exclusive writes to contracts.py and its tests with retained T011 PR98 before implementation; T011 keeps candidate/source/exposure/review custody and consumes this prerequisite without rewriting its existing records",
+      "Use meaningful inert boundary/type/roundtrip regressions, make check and make audit; do not execute stored reference/generated Python, build images, alter scientific source, accept new data or change launch authority"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 128
+  },
+  {
+    "id": "T041",
+    "title": "Prepare frozen evaluation runtime admission for both model families",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P0",
+    "depends_on": [
+      "T003",
+      "T009",
+      "T027",
+      "T029"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/evaluation_runtime.py",
+      "scripts/evaluation/**",
+      "tests/inference/test_evaluation_runtime.py",
+      "docs/operations/evaluation-runtime.md"
+    ],
+    "resources": [
+      "evaluation-runtime-preparation"
+    ],
+    "acceptance": [
+      "Prepare a small offline command around existing primary/secondary adapters for frozen Llama and Mistral manifests; use ordinary bounded Slurm batch execution and retained job identity, stdout/stderr and accounting rather than a new transport, service or recovery framework",
+      "Use inert manifests/backend fixtures to validate exact primary, secondary and second-family routes, 72 exact A/B reuses and 180 explicit panel calls; preserve model/revision/settings, immutable raw receipts, request identity, full denominators and no outcome-based regeneration",
+      "Require the existing affirmative compute evidence, T013 generation authorization and separately approved inclusive evaluation budget before any heavyweight import or generation; preparation supplies no activation records, licenses, downloads or GPU permission",
+      "Keep course namespace/checkpoint format and hardware explicit in the reviewed runtime manifest; refuse unsupported or unverified combinations instead of borrowing T+ID environments or claiming Mistral native cache compatibility without evidence; retain one GPU at a time and charge startup/failures",
+      "Keep T030's active observer/provisioning/pilot files and original attempt unchanged; no SSH, remote provisioning, job submission/control, model load/download, generated Python execution or shared infrastructure mutation in this task; make check and make audit plus fresh exact-head review"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 129
+  },
+  {
+    "id": "T042",
+    "title": "Prepare rolling artifact scoring and clean reproduction from retained evidence",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T002",
+      "T005",
+      "T010",
+      "T027"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/scoring/artifacts.py",
+      "scripts/scoring/**",
+      "scripts/reproduce/**",
+      "tests/scoring/test_artifacts.py",
+      "tests/reproduction/**",
+      "docs/operations/artifact-scoring.md",
+      "docs/operations/reproduction.md"
+    ],
+    "resources": [
+      "artifact-scoring-preparation"
+    ],
+    "acceptance": [
+      "Connect immutable generation/request manifests and trusted retained execution evidence to the existing scoring records and analysis commands; support a growing completed subset with exact per-cell provenance while explicitly retaining every expected, missing, invalid and infrastructure-unresolved cell",
+      "Reject stale hashes, duplicate/foreign cells and mismatched raw suites or implementation evidence; never repair/re-execute stored code, infer designated-defect attribution, choose favorable retries or expose evaluator feedback to generation",
+      "Keep rolling per-cell evidence separate from final estimates: existing complete-denominator analysis must refuse missing/unresolved expected cells; T018 still owns actual isolated execution, all promised run families, human assertion audits and full-task completion",
+      "Prepare reproducible local commands and a fresh temporary checkout rehearsal using inert fixtures and retained JSON evidence only; distinguish fixture verification from T021's later actual headline reproduction and independent human verification; no synthetic artifact is labelled research",
+      "Preserve T010's frozen audit frame, all screen positives, two independent humans and blinding; no new audit UI or review-policy change; make check and make audit with meaningful integrity, partial/completed-set and replay regressions"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 130
   }
 ]

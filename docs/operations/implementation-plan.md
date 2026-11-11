@@ -43,6 +43,82 @@ invoke recovery immediately. Changing research commitments needs an explicit dat
 amendment; deadline pressure does not justify weaker evidence. Start the report outline now, filling verified results later. Record the video
 after the other deliverables are finished, as Florin requested. No extra status meeting or report.
 
+## November 11 recovery sequence
+
+Florin requested simplification and parallel work on November 11 to recover the
+November 19 target without weakening the research. November 19 is a conditional
+recovery target, not a new likely finish forecast; November 26 remains the latest
+internal recovery target. Freeze new review-app, coordination, dashboard and
+nonblocking polish features. Fix observed blockers in the existing tools.
+
+Three engineering prerequisites can proceed using inert fixtures while humans
+review the already exposed development material:
+
+| Task / accountable lane | Concrete gap / completion boundary |
+| --- | --- |
+| [T040](https://github.com/florinbrunner/python-test-anchoring/issues/128), Aarnav / data | Extend the finite data-domain and witness encodings beyond the first integer-list task. Coordinate the narrow source files with PR98; candidate custody and human verdicts stay in T011. |
+| [T041](https://github.com/florinbrunner/python-test-anchoring/issues/129), Christopher / inference | Prepare primary, secondary and Mistral runtime admission around the existing manifest adapters. The current Slurm driver supports only the Llama pilot. No launch or compatibility claim follows from preparation. |
+| [T042](https://github.com/florinbrunner/python-test-anchoring/issues/130), Florin / execution and integration | Connect retained generation/execution records to scoring and rehearse inexpensive reproduction with inert fixtures. T018 and T021 still require actual complete research evidence and human checks. |
+
+T013 gains T040/T041 prerequisites; T018 and T021 gain T042. All their existing
+dependencies and acceptance requirements remain. T012 still waits for T011, and
+T017 still waits for T012: the sequential development selection rule excludes
+every inspected or rejected candidate, not just the final 20. Do not inspect
+evaluation bodies until that exposure boundary is frozen. No task split changes
+the 20/100 population, selection order, human review timing or source material.
+
+The ready same-attempt observer is the first compute action. Reconcile its receipt
+before any retry of the unknown installation attempt. After reconciliation, adapt
+the pilot's old scratch-path bindings to the approved home namespace and verify
+the actual environment and checkpoint. Prefer an ordinary Slurm batch script,
+explicit owned job ID and retained output/accounting around the existing admission
+and receipt code; do not extend a generic recovery framework.
+
+T006 needs one genuine development task and independent replay: six A/B cells,
+preferably twelve A-D cells. The optional full two-model development sweep is not
+on the recovery critical path; all 20 development tasks remain required. Preserve
+1,200 primary calls, 1,200 Mistral calls, 180 additional matched-panel calls and up
+to 120 separately frozen BugsInPy calls. Reuse the 72 exact A/B panel cells. Preserve
+hidden-mutant eligibility work, both matched controls at both doses, B2 validation,
+the fixed 60-suite random audit and all screen-positive suites, each with the
+required independent human annotations. Only the later length-dose/excerpt
+extension and nonblocking engineering polish are deferred.
+
+Measure representative review times including corrections on November 11. One
+fully approved task leaves at least 238 final person-task checks; staged reference
+reviews and defect/witness revisions add work. Three-way allocation does not
+replace two distinct humans per required check. Human availability and measured
+throughput determine feasibility, not an assumed minutes-per-task cap.
+
+The first pilot retains its approved inclusive one-GPU-hour cap. The 40-hour target
+and 60-hour maximum are planning bounds until the full manifest budget is approved.
+Use actual startup, per-request receipts and Slurm submit/start/end times to forecast
+the frozen workload and queue allowance; historical T+ID timings are not current
+course measurements. One GPU at a time remains the rule. A 60-hour serial run
+cannot fit a 48-hour window even with no queue delay.
+
+| Checkpoint (ET) | Evidence needed to retain November 19 as achievable |
+| --- | --- |
+| Nov 11 | Same-attempt observation, representative review timings and named human availability; start the three bounded engineering prerequisites as lane capacity permits. |
+| Nov 12 | Working compute, genuine pilot and independent replay; development exposure prefix closed so held-out selection can begin. |
+| Nov 14 | Complete data/panel/mutant/real-defect validation and protocol freeze; measured inclusive generation forecast fits the remaining window with queue and failure allowance. |
+| Nov 16 | Frozen generation completed or within the measured reserve; retained shards scored as available through reviewed, authorized isolated execution. |
+| Nov 17 | Complete assertion audit, denominators, analysis and first actual reproduction pass. |
+| Nov 18 | Human-revised report, clean-clone reproduction and artifact/grader access verified. |
+| Nov 19 | Record the video after the other deliverables, verify the final package and leave submission to the designated human. |
+
+Preparation does not itself authorize rolling research execution. Before frozen
+outputs arrive, the lead must assign its bounded execution scope through the queue;
+completed shards may then be evaluated while later frozen shards generate, without
+feeding results back to generation or changing the schedule. Keep the audit frame,
+screen, rubric and blinding fixed; complete-denominator estimates remain blocked
+until all expected cells and unresolved infrastructure are accounted for.
+
+If the pilot or exposure prefix misses November 12, the full freeze misses November
+14, or measured human/compute capacity cannot meet this chain, reforecast immediately
+against November 26. Do not cut promised research, force human approvals, substitute
+fixtures or treat silence as permission to hold November 19 on paper.
+
 Critical bottlenecks are human domain review, safe test execution, GPU queue delays,
 protocol freeze and integration. The two-reviewer commitment for 120 tasks requires
 240 review passes before additional mutants. Agents prepare packets to reduce review
