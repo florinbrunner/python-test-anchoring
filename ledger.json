@@ -68624,6 +68624,60 @@
         "op": "f9ccb224-ee49-4600-8169-e824fae25540",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794375154,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 129,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "54b9d68f8712f78bdf7c979cb7fd9cf859149cafb90d9aadd34bd88425de7415",
+              "id": "issue:129",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129",
+          "version": "fe2208bfc97faf6ac772f7741355a16645efa9e0e7d3dacf70329d0158eeeac8"
+        },
+        "issue": 129,
+        "note": "Agent-authored engineering scope proposed here is integrated in PR131 at main f75cde0 and synchronized to the authoritative catalog. No human scientific or compute approval inferred. Next owner: Christopher lane for T041, verified claim and inert runtime preparation only.",
+        "op": "2f234dc7-0a02-49f6-8f80-3fa5a6b506d5",
+        "session": "7e96c48a-9763-4e8b-bc61-d85302558763",
+        "task": "_intake",
+        "version": "fe2208bfc97faf6ac772f7741355a16645efa9e0e7d3dacf70329d0158eeeac8"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794375154,
+            "disposition": "handled",
+            "issue": 129,
+            "note": "Agent-authored engineering scope proposed here is integrated in PR131 at main f75cde0 and synchronized to the authoritative catalog. No human scientific or compute approval inferred. Next owner: Christopher lane for T041, verified claim and inert runtime preparation only.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "54b9d68f8712f78bdf7c979cb7fd9cf859149cafb90d9aadd34bd88425de7415",
+                "id": "issue:129",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129",
+            "version": "fe2208bfc97faf6ac772f7741355a16645efa9e0e7d3dacf70329d0158eeeac8"
+          }
+        },
+        "op": "2f234dc7-0a02-49f6-8f80-3fa5a6b506d5",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -68958,13 +69012,24 @@
     },
     "129": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794376013,
-        "session": "7e96c48a-9763-4e8b-bc61-d85302558763",
+        "at": 1794375154,
+        "disposition": "handled",
+        "issue": 129,
+        "note": "Agent-authored engineering scope proposed here is integrated in PR131 at main f75cde0 and synchronized to the authoritative catalog. No human scientific or compute approval inferred. Next owner: Christopher lane for T041, verified claim and inert runtime preparation only.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "54b9d68f8712f78bdf7c979cb7fd9cf859149cafb90d9aadd34bd88425de7415",
+            "id": "issue:129",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129",
         "version": "fe2208bfc97faf6ac772f7741355a16645efa9e0e7d3dacf70329d0158eeeac8"
-      },
-      "receipt": null
+      }
     },
     "13": {
       "epoch": 1,
@@ -74717,6 +74782,35 @@
           }
         },
         "op": "2e50e09d-d9c0-4501-86f5-ca85db04ee63",
+        "task": "_intake"
+      }
+    },
+    "2f234dc7-0a02-49f6-8f80-3fa5a6b506d5": {
+      "fingerprint": "ef6a89cada357d444028eaa4534c53e9bfd2ab1fb672505a585ad6489a0fdea4",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794375154,
+            "disposition": "handled",
+            "issue": 129,
+            "note": "Agent-authored engineering scope proposed here is integrated in PR131 at main f75cde0 and synchronized to the authoritative catalog. No human scientific or compute approval inferred. Next owner: Christopher lane for T041, verified claim and inert runtime preparation only.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "54b9d68f8712f78bdf7c979cb7fd9cf859149cafb90d9aadd34bd88425de7415",
+                "id": "issue:129",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129",
+            "version": "fe2208bfc97faf6ac772f7741355a16645efa9e0e7d3dacf70329d0158eeeac8"
+          }
+        },
+        "op": "2f234dc7-0a02-49f6-8f80-3fa5a6b506d5",
         "task": "_intake"
       }
     },
