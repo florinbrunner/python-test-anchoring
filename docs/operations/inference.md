@@ -207,6 +207,18 @@ map and lock hash. The driver compares that map against every target lock pin an
 the live metadata. The exact environment-record file hash is the manifest's
 `environment_sha256`.
 
+The active driver and Slurm template use the approved home namespace
+`/home/hice1/fbrunner3/python-test-anchoring`, matching T030's course layout:
+`checkouts/pilot-home-v1` for a new versioned checkout and `venvs/inference` for the separate
+interpreter. Preserve the original `checkouts/pilot` export; do not overwrite it.
+The earlier scratch paths in the retained runtime and environment
+plans are historical. They must not be copied into an active authorization. Before
+launch, bind the actual home checkout, interpreter prefix, environment record and
+script bytes in the reviewed runtime authorization. The home-path adaptation is
+engineering preparation; it establishes neither installation success nor permission
+to submit or release a GPU job. Existing data, model, compute and inclusive
+one-GPU-hour gates still apply.
+
 The concrete [runtime plan](../../records/compute/pilot-runtime-plan.json) proposes
 one A100, eight CPUs, 32 GiB host RAM and at most one hour. A100 product memory is
 at least 40 GB, but that does not establish current availability or the allocated
@@ -267,7 +279,7 @@ integration steps under the existing budget, not extra human approval rounds.
 Run the driver from the approved checkout with the course interpreter:
 
 ```sh
-python -s -m scripts.slurm.pilot run --root /storage/ice1/6/2/fbrunner3/python-test-anchoring/checkouts/pilot
+python -s -m scripts.slurm.pilot run --root /home/hice1/fbrunner3/python-test-anchoring/checkouts/pilot-home-v1
 ```
 
 The driver checks actual `scontrol` job metadata, not just Slurm environment
@@ -291,7 +303,7 @@ fresh scheduler identity check. Expired/revoked generation permission and change
 resource limits do not prevent cancellation of the retained, exactly owned job:
 
 ```sh
-python -s -m scripts.slurm.pilot cancel --root /storage/ice1/6/2/fbrunner3/python-test-anchoring/checkouts/pilot
+python -s -m scripts.slurm.pilot cancel --root /home/hice1/fbrunner3/python-test-anchoring/checkouts/pilot-home-v1
 ```
 
 The preparation tests use inert byte strings and synthetic scheduler/approval records.

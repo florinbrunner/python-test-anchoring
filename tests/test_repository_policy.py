@@ -19,6 +19,7 @@ from scripts.quality import (
     FOLLOWUP_ARCHIVE,
     HISTORICAL_SANDBOX_SOURCES,
     HOME_ARCHIVE,
+    MANUAL_STATUS_ARCHIVE,
     MBPP226_SOURCE,
     MBPP_ASSET_SHA256,
     MBPP_ASSET_URL,
@@ -32,6 +33,7 @@ from scripts.quality import (
     verified_directory_archive_finding,
     verified_followup_archive_finding,
     verified_home_archive_finding,
+    verified_manual_status_finding,
     verified_source_input_finding,
     verified_storage_archive_finding,
 )
@@ -40,6 +42,43 @@ from scripts.repository_policy import check_branch, owner_for
 
 
 class QualityInventoryTests(unittest.TestCase):
+    def test_manual_status_digest_exemption_refuses_changed_bytes_and_misbindings(self):
+        repo = Path(__file__).resolve().parents[1]
+        for name in MANUAL_STATUS_ARCHIVE:
+            raw = (repo / name).read_bytes()
+            import re
+
+            lines = raw.decode().splitlines()
+            line, value = next(
+                (i, m.group())
+                for i, text in enumerate(lines, 1)
+                if (m := re.search(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", text))
+            )
+            entry = {
+                "type": "Hex High Entropy String",
+                "line_number": line,
+                "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+            }
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                path = root / name
+                path.parent.mkdir(parents=True)
+                path.write_bytes(raw)
+                self.assertTrue(verified_manual_status_finding(name, entry, root))
+                for field, changed in (
+                    ("line_number", True),
+                    ("line_number", len(lines) + 1),
+                    ("type", "Secret Keyword"),
+                    ("hashed_secret", "wrong"),
+                ):
+                    self.assertFalse(verified_manual_status_finding(name, {**entry, field: changed}, root))
+                self.assertFalse(verified_manual_status_finding("other.txt", entry, root))
+                path.write_bytes(raw + b"\n")
+                self.assertFalse(verified_manual_status_finding(name, entry, root))
+                path.unlink()
+                path.symlink_to(repo / name)
+                self.assertFalse(verified_manual_status_finding(name, entry, root))
+
     def test_home_archive_findings_bind_exact_artifacts_fields_and_types(self):
         repository = Path(__file__).resolve().parents[1]
         original = {

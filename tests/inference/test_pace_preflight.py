@@ -29,6 +29,7 @@ from types import ModuleType, SimpleNamespace
 from typing import Any, ClassVar
 from unittest.mock import patch
 
+from scripts.slurm import install_course_cpu as ordinary_install
 from scripts.slurm import pace_admission as admission_remote
 from scripts.slurm import pace_directory_review as directory_remote
 from scripts.slurm import pace_directory_review_validation as directory_validation
@@ -9736,6 +9737,206 @@ class AttemptObserverRunnerTests(unittest.TestCase):
             )
             self.assertNotIn(tail, receipt.read_bytes())
             self.assertNotIn(b"private transport detail", receipt.read_bytes())
+
+
+class OrdinaryCpuInstallationTests(unittest.TestCase):
+    """Exercise refusal, retained failures and remaining-space arithmetic without installing."""
+
+    def test_batch_verifies_source_before_importing_exported_python(self) -> None:
+        script = Path("scripts/slurm/install_course_cpu.sbatch").read_text()
+        verifier = script.split("<<'TEAM18_VERIFY_SOURCE'\n", 1)[1].rsplit("TEAM18_VERIFY_SOURCE", 1)[0]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            source = root / "scripts/slurm/install_course_cpu.py"
+            source.parent.mkdir(parents=True)
+            sentinel = root / "imported"
+            source.write_text(
+                f"from pathlib import Path\nPath({str(sentinel)!r}).touch()\ndef main(): pass\n"
+            )
+            manifest_path = root / "records/compute/install-manifest.json"
+            manifest_path.parent.mkdir(parents=True)
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "files": {
+                            "scripts/slurm/install_course_cpu.py": hashlib.sha256(
+                                source.read_bytes()
+                            ).hexdigest()
+                        }
+                    }
+                )
+            )
+            expected = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+            result = subprocess.run(
+                [sys.executable, "-I", "-S", "-B", "-", str(root), expected],
+                input=verifier,
+                text=True,
+                capture_output=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(sentinel.exists())
+            sentinel.unlink()
+            source.write_text(source.read_text() + "# changed\n")
+            result = subprocess.run(
+                [sys.executable, "-I", "-S", "-B", "-", str(root), expected],
+                input=verifier,
+                text=True,
+                capture_output=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("source changed before import", result.stderr)
+            self.assertFalse(sentinel.exists())
+            source.write_text(source.read_text().removesuffix("# changed\n"))
+            injection = root / "scripts/__init__.py"
+            injection.write_text(f"from pathlib import Path\nPath({str(sentinel)!r}).touch()\n")
+            result = subprocess.run(
+                [sys.executable, "-I", "-S", "-B", "-", str(root), expected],
+                input=verifier,
+                text=True,
+                capture_output=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Unexplained source content before import", result.stderr)
+            self.assertFalse(sentinel.exists())
+
+    def test_template_is_disabled_and_exact_inputs_load(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        manifest = ordinary_install.template(root, "11111111-1111-4111-8111-111111111111")
+        self.assertIs(manifest["execution_authorized"], False)
+        self.assertNotIn("scripts/slurm/pace_launch.py", manifest["files"])
+        self.assertNotIn("scripts/slurm/pace_manual_transport.py", manifest["files"])
+        self.assertIn("scripts/slurm/install_course_cpu.sbatch", manifest["files"])
+        with self.assertRaisesRegex(ValueError, "not authorized"):
+            ordinary_install.admit_manifest(root, manifest)
+
+    def test_manifest_refuses_changed_sources_unknown_files_and_links(self) -> None:
+        attempt = "11111111-1111-4111-8111-111111111111"
+        with tempfile.TemporaryDirectory() as temp:
+            course = Path(temp).resolve() / "course"
+            root = course / "checkouts" / f"install-{attempt}"
+            (root / "records/compute").mkdir(parents=True)
+            (root / "records/compute/install-manifest.json").write_text("{}")
+            (root / "source.py").write_text("# inert\n")
+            files = {"source.py": hashlib.sha256((root / "source.py").read_bytes()).hexdigest()}
+            manifest = {
+                "version": 1,
+                "attempt": attempt,
+                "execution_authorized": True,
+                "expires_at": int(time.time()) + 3600,
+                "files": files,
+            }
+            with (
+                patch.object(ordinary_install, "COURSE", course),
+                patch.object(ordinary_install, "source_files", return_value=files),
+            ):
+                self.assertEqual(ordinary_install.admit_manifest(root, manifest), attempt)
+                for expires in (int(time.time()) - 1, True, "later", time.time() + 3600, 2**64):
+                    with (
+                        self.subTest(expires=expires),
+                        self.assertRaisesRegex(ValueError, "expired or malformed"),
+                    ):
+                        ordinary_install.admit_manifest(root, manifest | {"expires_at": expires})
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    ordinary_install.admit_manifest(root, manifest | {"files": {}})
+                (root / "hidden.pyc").write_bytes(b"inert")
+                with self.assertRaisesRegex(ValueError, "Unexplained"):
+                    ordinary_install.admit_manifest(root, manifest)
+                (root / "hidden.pyc").unlink()
+                (root / "source.py").unlink()
+                (root / "source.py").symlink_to(root / "records/compute/install-manifest.json")
+                with self.assertRaisesRegex(ValueError, "Unexplained"):
+                    ordinary_install.admit_manifest(root, manifest)
+                with self.assertRaisesRegex(ValueError, "checkout"):
+                    ordinary_install.admit_manifest(course / "checkouts/pilot", manifest)
+
+    def test_prior_installation_targets_stop_before_commands(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            course = Path(temp)
+            (course / "venvs").mkdir()
+            with patch.object(ordinary_install, "COURSE", course):
+                with self.assertRaisesRegex(ValueError, "prior installation"):
+                    ordinary_install.admit_tree(course / "checkouts/install-test", "test", "123")
+
+    def test_remaining_space_credits_used_reserve_and_refuses_overflow(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            course = Path(temp).resolve() / "course"
+            (course / "checkouts").mkdir(parents=True)
+            (course / "logs").mkdir()
+            installer = ordinary_install.Installer.__new__(ordinary_install.Installer)
+            installer.attempt = course / "attempt-not-created"
+            installer.deadline = time.monotonic() + 60
+            installer.manifest = {"expires_at": int(time.time()) + 3600}
+            installer.validate_job = lambda: None  # type: ignore[method-assign]
+            installer.command = lambda argv, **kwargs: "native observation"  # type: ignore[method-assign]
+            snapshots = {
+                course: ordinary_install.runtime.AllocationSnapshot(10_000_000_000, 500, 4096, False),
+                course / "checkouts": ordinary_install.runtime.AllocationSnapshot(
+                    1_000_000_000, 50, 4096, False
+                ),
+                course / "logs": ordinary_install.runtime.AllocationSnapshot(100_000_000, 20, 4096, False),
+            }
+            mount = {
+                "status": "ok",
+                "record": {
+                    "filesystem_type": "nfs4",
+                    "source": home_quota.SOURCE,
+                    "mountpoint": str(course.parent),
+                },
+                "mount_options": ["rw"],
+            }
+            with (
+                patch.object(ordinary_install, "COURSE", course),
+                patch.object(
+                    ordinary_install.runtime, "course_allocation", side_effect=lambda p, **kw: snapshots[p]
+                ),
+                patch.object(
+                    ordinary_install.wheels,
+                    "_directory",
+                    side_effect=lambda p, **kw: os.open(p, os.O_RDONLY | os.O_DIRECTORY),
+                ),
+                patch.object(ordinary_install.quota.home, "mount_for_fd", return_value=mount),
+                patch.object(ordinary_install.metadata, "trusted_executable", return_value=True),
+                patch.object(
+                    ordinary_install.quota,
+                    "native_headroom",
+                    return_value=(10_000_000_000, 500, 10000, 10000),
+                ) as headroom,
+                patch.object(
+                    ordinary_install.os,
+                    "statvfs",
+                    return_value=SimpleNamespace(f_bavail=10_000_000_000, f_frsize=1, f_favail=10000),
+                ),
+            ):
+                # U=10GB, A=9GB, R=0.9GB: fits, despite less than 20GB remaining quota.
+                self.assertEqual(installer.capacity(9_000_000_000, 100), (4096, 9_100_000_000))
+                self.assertEqual(headroom.call_count, 1)
+                with self.assertRaisesRegex(ValueError, "course budget"):
+                    installer.capacity(9_200_000_000, 100)
+                headroom.return_value = (9_800_000_000, 500, 10000, 10000)
+                with self.assertRaisesRegex(ValueError, "headroom"):
+                    installer.capacity(9_000_000_000, 100)
+                mount["mount_options"] = ["rw", "noexec"]
+                with self.assertRaisesRegex(ValueError, "mount changed"):
+                    installer.capacity(1, 1)
+
+    def test_failed_command_retains_output_and_never_retries(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            installer = ordinary_install.Installer.__new__(ordinary_install.Installer)
+            installer.attempt = Path(temp)
+            installer.deadline = time.monotonic() + 5
+            installer.environment = {"PATH": "/usr/bin:/bin"}
+            installer.command_index = 0
+            failed = ordinary_install.runtime.CommandResult(
+                "timeout", None, b"partial output", True, True, 123
+            )
+            with patch.object(ordinary_install.runtime, "run_command", return_value=failed) as run:
+                with self.assertRaisesRegex(ValueError, "failed"):
+                    installer.command(["/inert/not-executed"])
+            self.assertEqual(run.call_count, 1)
+            saved = json.loads((Path(temp) / "command-001.json").read_text())
+            self.assertEqual(saved["output"], "partial output")
+            with self.assertRaises(FileExistsError):
+                installer.write("command-001.json", {})
 
 
 if __name__ == "__main__":

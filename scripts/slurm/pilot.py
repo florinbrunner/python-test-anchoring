@@ -34,7 +34,7 @@ from src.test_anchoring.inference.manifest import canonical, keys, sha
 from src.test_anchoring.inference.vllm_backend import ChatTokenizer, VllmBackend
 
 RUNTIME = "records/pilot/runtime-authorization.json"
-COURSE = Path("/storage/ice1/6/2/fbrunner3/python-test-anchoring")
+COURSE = Path("/home/hice1/fbrunner3/python-test-anchoring")
 PRIMARY = "meta-llama/Llama-3.1-8B-Instruct"
 FILES = {
     "config.json",

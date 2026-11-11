@@ -51,6 +51,18 @@ def held_scheduler(reason="JobHeldUser"):
     )
 
 
+class PilotHomeNamespaceTests(unittest.TestCase):
+    def test_driver_and_batch_template_use_approved_home_layout(self):
+        course = Path("/home/hice1/fbrunner3/python-test-anchoring")
+        self.assertEqual(pilot.COURSE, course)
+        script = Path("scripts/slurm/pilot.sbatch").read_text()
+        self.assertIn(f"#SBATCH --output={course}/logs/pilot-%j.out", script)
+        self.assertIn(f"#SBATCH --error={course}/logs/pilot-%j.err", script)
+        self.assertIn(f"cd {course}/checkouts/pilot-home-v1", script)
+        self.assertIn(f"exec {course}/venvs/inference/bin/python -s", script)
+        self.assertIn(f"--root {course}/checkouts/pilot-home-v1", script)
+
+
 class PilotDriverTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -85,6 +97,24 @@ class PilotDriverTests(unittest.TestCase):
         value = json.loads(path.read_text())
         value["evidence"].append(ref)
         path.write_bytes(canonical(value))
+
+    def test_obsolete_and_unapproved_namespaces_refused_before_scheduler(self):
+        for course in (
+            "/storage/ice1/6/2/fbrunner3/python-test-anchoring",
+            "/home/hice1/fbrunner3/other-project",
+        ):
+            with self.subTest(course=course):
+                self.runtime["course_root"] = course
+                self.activate()
+                with (
+                    patch.object(pilot, "observe_job") as observe,
+                    patch.object(pilot, "construct_backend") as build,
+                ):
+                    with self.assertRaisesRegex(ValueError, "course namespace"):
+                        pilot.execute(self.root, builder=build)
+                observe.assert_not_called()
+                build.assert_not_called()
+                self.assertFalse((self.course / "state/pilot-allocation.json").exists())
 
     def test_authorization_precedes_scheduler_and_factory(self):
         (self.root / "records/pilot/generation-authorization.json").unlink()

@@ -12,8 +12,8 @@
 #SBATCH --no-requeue
 #SBATCH --hold
 #SBATCH --export=NIL
-#SBATCH --output=/storage/ice1/6/2/fbrunner3/python-test-anchoring/logs/pilot-%j.out
-#SBATCH --error=/storage/ice1/6/2/fbrunner3/python-test-anchoring/logs/pilot-%j.err
+#SBATCH --output=/home/hice1/fbrunner3/python-test-anchoring/logs/pilot-%j.out
+#SBATCH --error=/home/hice1/fbrunner3/python-test-anchoring/logs/pilot-%j.err
 
 # Preparation only. Submission/release require the reviewed run manifest.
 # A held submission creates no GPU allocation until the lead releases that exact job.
@@ -21,7 +21,7 @@ set -euo pipefail
 umask 077
 unset PYTHONPATH PYTHONHOME
 export PATH=/usr/bin:/bin
-cd /storage/ice1/6/2/fbrunner3/python-test-anchoring/checkouts/pilot
-exec /storage/ice1/6/2/fbrunner3/python-test-anchoring/venvs/inference/bin/python -s \
+cd /home/hice1/fbrunner3/python-test-anchoring/checkouts/pilot-home-v1
+exec /home/hice1/fbrunner3/python-test-anchoring/venvs/inference/bin/python -s \
   -m scripts.slurm.pilot run \
-  --root /storage/ice1/6/2/fbrunner3/python-test-anchoring/checkouts/pilot
+  --root /home/hice1/fbrunner3/python-test-anchoring/checkouts/pilot-home-v1

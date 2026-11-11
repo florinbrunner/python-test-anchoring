@@ -1,5 +1,77 @@
 # Course compute preflight
 
+## Current disposition — November 11, 2026, original attempt retired
+
+The [owner-supplied manual status display](../../records/compute/2026-11-11-manual-status/owner-transcript.txt)
+was observed at 18:20 UTC (1:20 p.m. Eastern) and is archived unchanged with
+[provenance and interpretation](../../records/compute/2026-11-11-manual-status/observation.json).
+Both standard scheduler queries exited 0 with empty output: no matching current
+queued job was observed and no accounting record was returned in the fixed window.
+The top-level installation-attempt directory search also exited 0 with empty output.
+These observations establish neither a successful installation nor that submission
+never occurred. Unavailable journal paths combine missing, nonregular and symlinked
+cases; they are not individually proven absent.
+
+The lead retires attempt `c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0` as abandoned and
+superseded. Retain its unknown historical submission outcome and all evidence;
+do not resume or release it. The original packaged batch was held, its release
+sequence persisted authority and a release marker before release, and installation
+created an attempt directory before staging wheels. Together with the successful
+current queue check, this supports moving preparation forward without another
+generic observer. No scheduler cancellation or terminal status is claimed.
+
+Prepare the ordinary versioned CPU installation and standard job-ID/output handoff
+next. Immediately before writes, inspect the actual approved course namespace and
+current quota, refuse unexplained installation/staging content and preserve the
+old journals. Current owner steering continues setup, independent engineering and
+the approved single-task pilot; remaining development-task reviews do not gate
+those prerequisites. The one already approved task can supply the pilot after
+actual environment, checkpoint, sandbox and concrete run-manifest gates pass.
+No additional installation attempt or GPU launch is established by this record.
+
+### Prepared ordinary CPU installation
+
+The [direct installer](../../scripts/slurm/install_course_cpu.py) and
+[ordinary batch script](../../scripts/slurm/install_course_cpu.sbatch) replace
+launcher/release callbacks for the next course installation. They reuse the
+existing verified wheel, bootstrap, layout, quota and metadata-inventory primitives.
+They contain no SSH, job submission, release or retry loop. The shipped manifest
+template is disabled and has no authorization expiry.
+
+The lead prepares a fresh attempt UUID and the exact 30 source/input files selected
+by `source_files`, plus `records/compute/install-manifest.json`, in an otherwise
+empty source tree. Its destination is the new immutable
+`checkouts/install-UUID` beneath the approved home root. Preserve the original
+`checkouts/pilot` export and old launch journals. The operational manifest needs
+reviewed exact file hashes, affirmative CPU setup authority and an integer expiry;
+its SHA256 is passed separately to the batch script. A changed, expired, incomplete
+or unexplained source tree is refused before installation writes.
+
+The owner transfers that SHA-checked source archive through the existing normally
+authenticated session. Create the fresh private checkout and `logs/install-UUID`
+only once. Use standard `sbatch --parsable --clusters=ice-slurm`, the reviewed
+batch script, the exact checkout and manifest hash. Set the matching job name
+`team18-install-UUIDPREFIX` (first 12 characters of the UUID), and retain separate
+`%j.out` and `%j.err` files in that attempt's log directory. Save the raw submission
+response and stderr once as `sbatch-response.txt` and `sbatch.stderr`; a response
+may contain `job_id;cluster`. An ambiguous response stops for reconciliation,
+without another submission. The fixed batch requests 2 CPUs, 8 GiB RAM and
+30 minutes on `coc-cpu`, with `NIL` export and no requeue. It requests no GPU.
+
+At job entry and phase boundaries, the installer checks the actual Slurm allocation,
+process cgroup, remaining time and authorization expiry. It measures native quota,
+filesystem capacity, existing course usage, additional phase growth and remaining
+reserve under the existing 20 GB course ceiling. Unexplained targets stop the run.
+It stages the existing exact pins, installs once offline with hashes into the
+separate pip-free course environment and records package metadata with the trusted
+base interpreter. Installed metadata does not establish CUDA imports or model
+runtime compatibility. Retain the attempt's capacity, command, inventory and outcome
+records, plus normal accounting, before preparing the approved single-task pilot.
+No generated or stored research Python is executed by this setup workflow.
+
+The manual-observation instructions below are retained history. That owner action
+is complete; do not repeat the observation or its superseded helpers.
+
 ## Current action — November 11, 2026, ordinary status checks
 
 **The original CPU installation outcome is unknown. Do not submit another job.**

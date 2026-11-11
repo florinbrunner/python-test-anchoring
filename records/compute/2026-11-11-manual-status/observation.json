@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "evidence_type": "owner-supplied post-authentication terminal transcript",
+  "observed_utc": "2026-11-11T18:20:00Z",
+  "source_chat": "01a1b51d-4859-7783-9bc7-5c9a02469e3c",
+  "source_user_item": "01a1cbd8-b363-7390-a592-2a3277f18341",
+  "transcript": {
+    "path": "owner-transcript.txt",
+    "bytes": 25398,
+    "sha256": "a47fde63c25500a4728eeafed528af61b133f21c050e33fc68e4994b241305dc"
+  },
+  "attempt_id": "c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0",
+  "evidence_directory": "/tmp/team18-status-c79f0912ff96.kdtbFf",
+  "scheduler": {
+    "squeue": {
+      "command": "/opt/slurm/current/bin/squeue --noheader --clusters=ice-slurm --user=fbrunner3 --states=all --Format=JobID:32\\,Name:64\\,UserName:32\\,UserID:16\\,Cluster:32\\,State:32 --name=team18-cpu-c79f0912ff96",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "sacct": {
+      "command": "/opt/slurm/current/bin/sacct --noheader --parsable2 --allocations --duplicates --clusters=ice-slurm --uid=3030262 --name=team18-cpu-c79f0912ff96 --starttime=2026-11-10T18:00:00 --endtime=2026-11-12T00:00:00 --format=JobIDRaw%32\\,JobID%32\\,JobName%100\\,User%32\\,UID\\,Cluster%32\\,State%64\\,ExitCode\\,End\\,Submit",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "attempt-directories": {
+      "command": "find /home/hice1/fbrunner3/python-test-anchoring -mindepth 1 -maxdepth 1 -type d -name attempt-\\* -print",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "journals": {
+    "intent": {
+      "stat": "type=regular file uid=3030262 mode=444 bytes=8743 mtime=2026-11-10 18:46:54.854071141 +0000",
+      "canonical_bytes": 8743,
+      "canonical_sha256": "4d8f2c1fea91aaf77abddbef7fd522def3b3130df4f2f048ba838e16b054a8af"
+    },
+    "pre-submit-admission": {
+      "stat": "type=regular file uid=3030262 mode=444 bytes=1785 mtime=2026-11-10 18:46:55.072094711 +0000",
+      "canonical_bytes": 1785,
+      "canonical_sha256": "65e93397b146428253f0b8fc8985048ae971579ed0e9f8f4212b3cae8fcf6b8b"
+    },
+    "submission-started": {
+      "stat": "type=regular file uid=3030262 mode=444 bytes=266 mtime=2026-11-10 18:46:55.076070456 +0000",
+      "canonical_bytes": 266,
+      "canonical_sha256": "c0cba53274981c6688bf3dfec40e92b14a6cfe1f5435c4f960cf15516103f1f5"
+    },
+    "job": {
+      "observation": "unavailable: missing, nonregular or symlinked; exact cause not distinguished"
+    },
+    "sbatch-response": {
+      "observation": "unavailable: missing, nonregular or symlinked; exact cause not distinguished"
+    },
+    "release-authority": {
+      "observation": "unavailable: missing, nonregular or symlinked; exact cause not distinguished"
+    },
+    "release-started": {
+      "observation": "unavailable: missing, nonregular or symlinked; exact cause not distinguished"
+    }
+  },
+  "disposition": {
+    "attempt": "abandoned and superseded; do not continue or release",
+    "historical_submission": "unknown",
+    "current_matching_queued_job": "none observed",
+    "accounting": "no record returned in frozen window",
+    "installation": "not established",
+    "next_action": "Prepare a reviewed standard CPU installation with fresh target/quota admission and a new ordinary job record. No new remote operation is authorized by this evidence."
+  }
+}

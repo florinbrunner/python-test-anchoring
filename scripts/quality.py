@@ -55,6 +55,31 @@ HOME_REPORT_IDENTITY = "sha256:0393ff00f162c156ab225ccc80fccfffc92a0d0bd54605b00
 HOME_HELPER_COMMIT = "33aae170771a18d79a648eeb94855b5d8364c55c"  # pragma: allowlist secret
 
 
+MANUAL_STATUS_ARCHIVE = {
+    "records/compute/2026-11-11-manual-status/owner-transcript.txt": "a47fde63c25500a4728eeafed528af61b133f21c050e33fc68e4994b241305dc",  # pragma: allowlist secret
+    "records/compute/2026-11-11-manual-status/observation.json": "8401123bcf5b2a1b36f681e1a74650c918ff0fe081379791db7127904c3898eb",  # pragma: allowlist secret
+}
+
+
+def verified_manual_status_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Recognize reviewed public digests only in the exact immutable status archive."""
+    expected = MANUAL_STATUS_ARCHIVE.get(name)
+    if expected is None or entry.get("type") != "Hex High Entropy String":
+        return False
+    path = root / name
+    if path.is_symlink() or not path.is_file():
+        return False
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        return False
+    lines = raw.decode("utf-8").splitlines()
+    line = entry.get("line_number")
+    if type(line) is not int or not 1 <= line <= len(lines):
+        return False
+    values = re.findall(r"(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])", lines[line - 1])
+    return entry.get("hashed_secret") in {hashlib.sha1(v.encode()).hexdigest() for v in values}
+
+
 def historical_sandbox_digests(root: Path = ROOT) -> set[str]:
     """Recompute only independently verified historical source bytes, never manifest hashes."""
     path = root / HISTORICAL_SANDBOX_SOURCES
@@ -1756,6 +1781,7 @@ def main() -> None:
             and not verified_storage_archive_finding(name, entry, ROOT)
             and not verified_directory_archive_finding(name, entry, ROOT)
             and not verified_home_archive_finding(name, entry, ROOT)
+            and not verified_manual_status_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)
             and not verified_curation_output_finding(name, entry, ROOT)
             and not verified_batch02_finding(name, entry, ROOT, batch02_expected)

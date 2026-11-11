@@ -1,0 +1,226 @@
+[fbrunner3@login-ice-gnr-1 ~]$ status_evidence=/tmp/team18-status-c79f0912ff96.kdtbFf
+for observation in "$status_evidence"/*; do
+  printf '\nFILE %s\n' "$observation"
+  cat -- "$observation"
+done
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/attempt-directories.command
+find /home/hice1/fbrunner3/python-test-anchoring -mindepth 1 -maxdepth 1 -type d -name attempt-\* -print 
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/attempt-directories.exit
+0
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/attempt-directories.stderr
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/attempt-directories.stdout
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/context.txt
+observed_utc=2026-11-11T18:20:00Z
+original_journal_directories_readable=true
+attempt=c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0
+job_name=team18-cpu-c79f0912ff96
+cluster=ice-slurm
+principal=fbrunner3 uid=3030262
+accounting_start_utc=2026-11-10T18:00:00
+accounting_end_utc=2026-11-12T00:00:00
+Evidence only: no job-state or installation-success conclusion.
+Each stdout/stderr is file-size bounded; journal reads stop at 65536 bytes.
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/intent.path
+/home/hice1/fbrunner3/python-test-anchoring/logs/launch-intent-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0.json
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/intent-read.command
+head -c 65536 -- /home/hice1/fbrunner3/python-test-anchoring/logs/launch-intent-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0.json 
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/intent-read.exit
+0
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/intent-read.stderr
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/intent-read.stdout
+{"allocation_evidence_sha256":"f78a68f4840cf7734ca554fa997ce8486dd218662504bd7eac28a6273a57f76d","allocation_unit_upper_bound":32768,"attempt_id":"c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0","authority_actor":"florinbrunner","bundle_manifest_sha256":"0e42aa737a25af43733957669054af2ce5dc6556974b930d93cfaa9ede1a91ef","course_root":"/home/hice1/fbrunner3/python-test-anchoring","epoch":6,"filesystem":"/home/hice1/fbrunner3","initial_requirements":{"required_bytes":6277305344,"required_entries":283,"staging_bytes":4276813824,"staging_entries":199},"input_files":{"records/compute/2026-11-07-installer-bootstrap/EXPECTED_SHA256SUMS":"ade14b357474f1f4f6ef35b47242c6de195d14652f960dda66d0694576706e05","records/compute/2026-11-07-installer-bootstrap/SHA256SUMS":"81d2347563568330ffe12c50905e89d925a9b584834d4d2783d2d887fdacd617","records/compute/2026-11-07-installer-bootstrap/observation.json":"acf609defccd28178ae7d6f4eb92a5d06799e30a64e6d154891aa505381fc03e","records/compute/2026-11-07-wheel-admission/INPUT_SHA256SUMS":"8c7c6406b50c7d8b0ef800b3db433606517213337c86750adc70cee771768ea3","records/compute/2026-11-07-wheel-admission/METADATA_SHA256SUMS":"4b1c18d14835652631b75cd21233e93e72930ec1e4d98fd170dae0e7da8bbd0f","records/compute/2026-11-07-wheel-admission/RANGE_SHA256SUMS":"46d1ae3a655c037da95bb19ac7f88dfcb4f96232c5c2f806b82bd9e5b0e1e480","records/compute/2026-11-07-wheel-admission/SHA256SUMS":"dc5fae8ceca9e20df26fa3034a13b599f9f9434d9d4e352e52317502f1228047","records/compute/2026-11-07-wheel-admission/WHEEL_SHA256SUMS":"9d7c233dcb37ee1e4d150fc8ed26bb3ad3ade562d2a97a0e5221bf1eda4c27da","records/compute/2026-11-07-wheel-admission/index-sizes.json":"d6d37a2828c9454fe9c03fba1c2ec1985de51c4c9a3628f3acf8fa92ea6df1ea","records/compute/2026-11-07-wheel-admission/observation.json":"0bd0497a3274522dc845374778185558053c7eb4afd6787a26ad104d0d258cc5","records/compute/2026-11-07-wheel-admission/selection.json":"998826f49a9465341def7a16cf4d7d989f7115e22664afc5388f95fd3b62113c","records/compute/2026-11-07-wheel-admission/size-probe.py.txt":"8e9088a825c65c4901c5171f794362d5d405b327af6f0989c2bc5cdc688c3b7f","requirements/dev.txt":"00ec605533e303d361321b7c400e4025c0bad34d4e49fa495fb74218ad4a3905","requirements/inference.txt":"070d99017cdd6a47317d663a034844bc5660ca3a49d5435301ca97731ae017f2","scripts/slurm/__init__.py":"6a7ca03136846c29b51dd1c7edb78a969ec787aba150725005b7b5b5135d007f","scripts/slurm/pace_cpu_scheduler.py":"95e63fe318c83182f97324276ffbfc3ed2efc4a59e81374dc9bf35098adc5701","scripts/slurm/pace_export.py":"326fffe905e8394896046ced7f4ab7ff9f13a99bd097a1cfc9de2f39e941b73e","scripts/slurm/pace_followup.py":"e3a7bebbbfae5da7816ed3bb0a4b45445cf4b21edaf97a690adbb774b05de02e","scripts/slurm/pace_home.py":"f7d498e5e7e5b0c222aa1408059bff808b1e1f1604967145cbd24578ea50cd91","scripts/slurm/pace_home_quota.py":"0531b434035b69d6311645ce177ea192da71790060cee044f9f03fab7a23761f","scripts/slurm/pace_home_validation.py":"4cd1ad0938e9a140f16036dc8fef9d62c35d9705fdfefaa0f5b11e14d3eb61e3","scripts/slurm/pace_install.py":"8de4ab6ab6e1db3e4fb69e7dfbb08f62ac6ff3ed45e785a81ae00f71553dfd6c","scripts/slurm/pace_launch.py":"f1a2b94969bd4c5d5bb3b89aac077b72d84fa3eca7a7bedc0ebf0d186d268abd","scripts/slurm/pace_layout.py":"f424f28a8d4704b4c453cd049b54051a076f2be4a236a9e893a9024f51f595dc","scripts/slurm/pace_metadata.py":"1bd86c2ada1d316fc48a30534c3c55bad5c3b6e71554ef03786cd1e51ab48f88","scripts/slurm/pace_provision.py":"ba2e869d675ee16067c53cc9214c298c0b2731670482f962743bdf1c17bd8a3c","scripts/slurm/pace_provision_runner.py":"6fdbb5987d817c4ba67691248cccd5a6556247b9e0a7852a410ad5afdf942f59","scripts/slurm/pace_runtime.py":"a8da78e685970bba7b475b8a3b1a11e17503100ef31b9575cbc65ea0acaac7ea","scripts/slurm/pace_storage.py":"fd41933292a4fd37dd4818691977ae24dac052deed7e09eb8d14f692cab2d811","scripts/slurm/pace_storage_validation.py":"299a8976cdd24dd40bceb360658f19c10db3e4259198f5e6e7aa7684df5cdf71","scripts/slurm/pace_trampoline.py":"ada13818b0740843a604ec596a84350a8536ff0341477943ebdbb5d0a452b8ef","scripts/slurm/pace_wheels.py":"eac02bc9e26d27b52e3442e3608dc92e897ad99327b526a345323526c034ad4e"},"inputs_sha256":"0e7cb4b8d2bab77a2bdfa61b011e0d69eea5261e9f02a0b5bd8291d2df3292fc","job":{"account":"coc","cluster":"ice-slurm","cpus":2,"gpu_count":0,"memory_mb":8192,"nodes":1,"partition":"coc-cpu","principal":"fbrunner3","qos":"coc-ice","requeue":false,"seconds":1800,"tasks":1},"job_name":"team18-cpu-c79f0912ff96","reviewed_plan_sha256":"10c0112da87f8bcf59dc616f1348310d520f380b7dccd714cbb2bcedf2d6025f","session":"62078662-bb97-46a3-b741-de7d9ae5ee1c","source_commit":"dd329a6c9ef481f27e7a63159fdeb3b9250d22d9","task":"T030","transport_files":{"checkouts/pilot/records/compute/2026-11-07-installer-bootstrap/EXPECTED_SHA256SUMS":"ade14b357474f1f4f6ef35b47242c6de195d14652f960dda66d0694576706e05","checkouts/pilot/records/compute/2026-11-07-installer-bootstrap/SHA256SUMS":"81d2347563568330ffe12c50905e89d925a9b584834d4d2783d2d887fdacd617","checkouts/pilot/records/compute/2026-11-07-installer-bootstrap/observation.json":"acf609defccd28178ae7d6f4eb92a5d06799e30a64e6d154891aa505381fc03e","checkouts/pilot/records/compute/2026-11-07-wheel-admission/INPUT_SHA256SUMS":"8c7c6406b50c7d8b0ef800b3db433606517213337c86750adc70cee771768ea3","checkouts/pilot/records/compute/2026-11-07-wheel-admission/METADATA_SHA256SUMS":"4b1c18d14835652631b75cd21233e93e72930ec1e4d98fd170dae0e7da8bbd0f","checkouts/pilot/records/compute/2026-11-07-wheel-admission/RANGE_SHA256SUMS":"46d1ae3a655c037da95bb19ac7f88dfcb4f96232c5c2f806b82bd9e5b0e1e480","checkouts/pilot/records/compute/2026-11-07-wheel-admission/SHA256SUMS":"dc5fae8ceca9e20df26fa3034a13b599f9f9434d9d4e352e52317502f1228047","checkouts/pilot/records/compute/2026-11-07-wheel-admission/WHEEL_SHA256SUMS":"9d7c233dcb37ee1e4d150fc8ed26bb3ad3ade562d2a97a0e5221bf1eda4c27da","checkouts/pilot/records/compute/2026-11-07-wheel-admission/index-sizes.json":"d6d37a2828c9454fe9c03fba1c2ec1985de51c4c9a3628f3acf8fa92ea6df1ea","checkouts/pilot/records/compute/2026-11-07-wheel-admission/observation.json":"0bd0497a3274522dc845374778185558053c7eb4afd6787a26ad104d0d258cc5","checkouts/pilot/records/compute/2026-11-07-wheel-admission/selection.json":"998826f49a9465341def7a16cf4d7d989f7115e22664afc5388f95fd3b62113c","checkouts/pilot/records/compute/2026-11-07-wheel-admission/size-probe.py.txt":"8e9088a825c65c4901c5171f794362d5d405b327af6f0989c2bc5cdc688c3b7f","checkouts/pilot/requirements/dev.txt":"00ec605533e303d361321b7c400e4025c0bad34d4e49fa495fb74218ad4a3905","checkouts/pilot/requirements/inference.txt":"070d99017cdd6a47317d663a034844bc5660ca3a49d5435301ca97731ae017f2","checkouts/pilot/scripts/slurm/__init__.py":"6a7ca03136846c29b51dd1c7edb78a969ec787aba150725005b7b5b5135d007f","checkouts/pilot/scripts/slurm/pace_cpu_scheduler.py":"95e63fe318c83182f97324276ffbfc3ed2efc4a59e81374dc9bf35098adc5701","checkouts/pilot/scripts/slurm/pace_export.py":"326fffe905e8394896046ced7f4ab7ff9f13a99bd097a1cfc9de2f39e941b73e","checkouts/pilot/scripts/slurm/pace_followup.py":"e3a7bebbbfae5da7816ed3bb0a4b45445cf4b21edaf97a690adbb774b05de02e","checkouts/pilot/scripts/slurm/pace_home.py":"f7d498e5e7e5b0c222aa1408059bff808b1e1f1604967145cbd24578ea50cd91","checkouts/pilot/scripts/slurm/pace_home_quota.py":"0531b434035b69d6311645ce177ea192da71790060cee044f9f03fab7a23761f","checkouts/pilot/scripts/slurm/pace_home_validation.py":"4cd1ad0938e9a140f16036dc8fef9d62c35d9705fdfefaa0f5b11e14d3eb61e3","checkouts/pilot/scripts/slurm/pace_install.py":"8de4ab6ab6e1db3e4fb69e7dfbb08f62ac6ff3ed45e785a81ae00f71553dfd6c","checkouts/pilot/scripts/slurm/pace_launch.py":"f1a2b94969bd4c5d5bb3b89aac077b72d84fa3eca7a7bedc0ebf0d186d268abd","checkouts/pilot/scripts/slurm/pace_layout.py":"f424f28a8d4704b4c453cd049b54051a076f2be4a236a9e893a9024f51f595dc","checkouts/pilot/scripts/slurm/pace_metadata.py":"1bd86c2ada1d316fc48a30534c3c55bad5c3b6e71554ef03786cd1e51ab48f88","checkouts/pilot/scripts/slurm/pace_provision.py":"ba2e869d675ee16067c53cc9214c298c0b2731670482f962743bdf1c17bd8a3c","checkouts/pilot/scripts/slurm/pace_provision_runner.py":"6fdbb5987d817c4ba67691248cccd5a6556247b9e0a7852a410ad5afdf942f59","checkouts/pilot/scripts/slurm/pace_runtime.py":"a8da78e685970bba7b475b8a3b1a11e17503100ef31b9575cbc65ea0acaac7ea","checkouts/pilot/scripts/slurm/pace_storage.py":"fd41933292a4fd37dd4818691977ae24dac052deed7e09eb8d14f692cab2d811","checkouts/pilot/scripts/slurm/pace_storage_validation.py":"299a8976cdd24dd40bceb360658f19c10db3e4259198f5e6e7aa7684df5cdf71","checkouts/pilot/scripts/slurm/pace_trampoline.py":"ada13818b0740843a604ec596a84350a8536ff0341477943ebdbb5d0a452b8ef","checkouts/pilot/scripts/slurm/pace_wheels.py":"eac02bc9e26d27b52e3442e3608dc92e897ad99327b526a345323526c034ad4e"},"version":1}
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/intent-stat.command
+stat --printf=type=%F\ uid=%u\ mode=%a\ bytes=%s\ mtime=%y\\n -- /home/hice1/fbrunner3/python-test-anchoring/logs/launch-intent-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0.json 
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/intent-stat.exit
+0
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/intent-stat.stderr
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/intent-stat.stdout
+type=regular file uid=3030262 mode=444 bytes=8743 mtime=2026-11-10 18:46:54.854071141 +0000
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/job.path
+/home/hice1/fbrunner3/python-test-anchoring/logs/launch-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0/job.json
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/job.unavailable
+Missing, nonregular or symlinked; no content read.
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission.path
+/home/hice1/fbrunner3/python-test-anchoring/logs/launch-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0/pre-submit-admission.json
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-read.command
+head -c 65536 -- /home/hice1/fbrunner3/python-test-anchoring/logs/launch-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0/pre-submit-admission.json 
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-read.exit
+0
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-read.stderr
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-read.stdout
+{"admission":{"account":"coc","allocation_evidence_sha256":"f78a68f4840cf7734ca554fa997ce8486dd218662504bd7eac28a6273a57f76d","allocation_unit_upper_bound":32768,"course_root":"/home/hice1/fbrunner3/python-test-anchoring","course_root_absent":false,"cpus":2,"filesystem":"/home/hice1/fbrunner3","filesystem_free_bytes":48637229105152,"filesystem_free_entries":1468220774,"gpu_count":0,"memory_mb":8192,"observed_at":"2026-11-10T18:46:51.958592+00:00","parent_uid":3030262,"partition":"coc-cpu","phase_requirements":{"required_bytes":6275105792,"required_entries":240},"prepared_root":{"device":48,"inode":166305736,"mount_id":10178,"source":"172.27.5.33:/ice/ice_home/6/2/fbrunner3","uid":3030262},"qos":"coc-ice","quota_evidence_sha256":"0c0291f131dc4cc52f9ed7d7a0e04e6b43787039eed5042b1e9359a1725c1501","quota_free_bytes":24552427520,"quota_free_entries":1468220774,"requeue":false,"review_authority":{"actor":"florinbrunner","attempt_id":"c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0","epoch":6,"ledger_head":"f49b8a48663542361fd074b264d327388bf57846","owner_decision_source":"codex://threads/01a1b29a-e88e-7ff3-8f9d-8b5e8125347f?turn=01a1c670-fc34-7ec2-9543-c7cdb979d760&item=01a1c670-fc57-7cf0-83f0-0dba1a3741b8","pr":110,"reviewed_plan_sha256":"10c0112da87f8bcf59dc616f1348310d520f380b7dccd714cbb2bcedf2d6025f","server_time":1794336412,"session":"62078662-bb97-46a3-b741-de7d9ae5ee1c","snapshot_sha256":"d73af73a2ea3dc8892bd8e35a8b8e8663423b9fd62a62ef9fc1e8a9b0b3f1337","source_commit":"dd329a6c9ef481f27e7a63159fdeb3b9250d22d9","state":"review","task":"T030","version":1},"reviewed_plan_sha256":"10c0112da87f8bcf59dc616f1348310d520f380b7dccd714cbb2bcedf2d6025f","seconds":1800,"version":3},"intent_sha256":"4d8f2c1fea91aaf77abddbef7fd522def3b3130df4f2f048ba838e16b054a8af","version":1}
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-stat.command
+stat --printf=type=%F\ uid=%u\ mode=%a\ bytes=%s\ mtime=%y\\n -- /home/hice1/fbrunner3/python-test-anchoring/logs/launch-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0/pre-submit-admission.json 
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-stat.exit
+0
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-stat.stderr
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-stat.stdout
+type=regular file uid=3030262 mode=444 bytes=1785 mtime=2026-11-10 18:46:55.072094711 +0000
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/release-authority.path
+/home/hice1/fbrunner3/python-test-anchoring/logs/launch-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0/release-authority.json
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/release-authority.unavailable
+Missing, nonregular or symlinked; no content read.
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/release-started.path
+/home/hice1/fbrunner3/python-test-anchoring/logs/launch-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0/release-started.json
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/release-started.unavailable
+Missing, nonregular or symlinked; no content read.
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/sacct.command
+/opt/slurm/current/bin/sacct --noheader --parsable2 --allocations --duplicates --clusters=ice-slurm --uid=3030262 --name=team18-cpu-c79f0912ff96 --starttime=2026-11-10T18:00:00 --endtime=2026-11-12T00:00:00 --format=JobIDRaw%32\,JobID%32\,JobName%100\,User%32\,UID\,Cluster%32\,State%64\,ExitCode\,End\,Submit 
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/sacct.exit
+0
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/sacct.stderr
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/sacct.stdout
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/sacct-version.command
+/opt/slurm/current/bin/sacct --version 
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/sacct-version.exit
+0
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/sacct-version.stderr
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/sacct-version.stdout
+slurm 26.05.4
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/sbatch-response.path
+/home/hice1/fbrunner3/python-test-anchoring/logs/launch-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0/sbatch-response.json
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/sbatch-response.unavailable
+Missing, nonregular or symlinked; no content read.
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/SHA256SUMS
+584a6a71e20ea15b7ea172dc351b97af90f1af3603d5dc7f5dd45fcd9a2e31d9  /tmp/team18-status-c79f0912ff96.kdtbFf/attempt-directories.command
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /tmp/team18-status-c79f0912ff96.kdtbFf/attempt-directories.exit
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/attempt-directories.stderr
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/attempt-directories.stdout
+530afb4e8dd2f18246c49549b5ab628c39593e248b70a9c2375440f3279fd125  /tmp/team18-status-c79f0912ff96.kdtbFf/context.txt
+fff27089947ba8e156ccd899a8fa4a9135a5d2fdcafd18a88c1d3a30a85904e7  /tmp/team18-status-c79f0912ff96.kdtbFf/intent-read.command
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /tmp/team18-status-c79f0912ff96.kdtbFf/intent-read.exit
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/intent-read.stderr
+4d8f2c1fea91aaf77abddbef7fd522def3b3130df4f2f048ba838e16b054a8af  /tmp/team18-status-c79f0912ff96.kdtbFf/intent-read.stdout
+094f2815669a24b2e5d9c12a3472168d933a61891f14649467aa75ee1bb593a7  /tmp/team18-status-c79f0912ff96.kdtbFf/intent-stat.command
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /tmp/team18-status-c79f0912ff96.kdtbFf/intent-stat.exit
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/intent-stat.stderr
+41ede75b25ca93f019904c59a0b687143f0fd26d623defcdc6c9ebb8dcbb31f1  /tmp/team18-status-c79f0912ff96.kdtbFf/intent-stat.stdout
+987db2f18c1a6d77450661216a4482d087a3ad35b340ce35a533f3a6a1236a78  /tmp/team18-status-c79f0912ff96.kdtbFf/intent.path
+44122b237c776bc71ab96b49d755674cce90740d82f14a76401229fca6e351b1  /tmp/team18-status-c79f0912ff96.kdtbFf/job.path
+05f8109f4cb99b376485431e3f7d4ca55bfc43a17c7f4c64a890a03e6f2db039  /tmp/team18-status-c79f0912ff96.kdtbFf/job.unavailable
+2eac692100ee155896c75add326b562a5a1d734b645660877c86b258ddfc850e  /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-read.command
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-read.exit
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-read.stderr
+65e93397b146428253f0b8fc8985048ae971579ed0e9f8f4212b3cae8fcf6b8b  /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-read.stdout
+21aa2fe080725bd43c504d014995c4f9938ecb8be8044a6acee06e4df39a7433  /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-stat.command
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-stat.exit
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-stat.stderr
+3ff088154fad51246b746a1b8a54c9751a392bf181b5350c7c9bec72934fdbd4  /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission-stat.stdout
+9ec48a1c051e04c24a37d6641e3cef2f5ae28d3c41feb86de0626461a1f1c781  /tmp/team18-status-c79f0912ff96.kdtbFf/pre-submit-admission.path
+fbfc4896e6bca978a23d0484fbd2d874e4a7e8ae612822bcdf5cd193b924d87c  /tmp/team18-status-c79f0912ff96.kdtbFf/release-authority.path
+05f8109f4cb99b376485431e3f7d4ca55bfc43a17c7f4c64a890a03e6f2db039  /tmp/team18-status-c79f0912ff96.kdtbFf/release-authority.unavailable
+5e45bcdd4ec254333b90309d79a8ad9ca51c13e24dec2eaec43a864f4409dfc4  /tmp/team18-status-c79f0912ff96.kdtbFf/release-started.path
+05f8109f4cb99b376485431e3f7d4ca55bfc43a17c7f4c64a890a03e6f2db039  /tmp/team18-status-c79f0912ff96.kdtbFf/release-started.unavailable
+5b22b63df2fc429e3519295b17b1a983b7d3ef660d6a553f62ddd60b1c64bb3a  /tmp/team18-status-c79f0912ff96.kdtbFf/sacct-version.command
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /tmp/team18-status-c79f0912ff96.kdtbFf/sacct-version.exit
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/sacct-version.stderr
+8a800ebea3b1bfe14503073c6f06ddc9b359fab07b3578d7608e4b73d11b7d2e  /tmp/team18-status-c79f0912ff96.kdtbFf/sacct-version.stdout
+d369df83fa1e95188e3baf735988d7a41a1fb70f154238aa07edf73ee1360e69  /tmp/team18-status-c79f0912ff96.kdtbFf/sacct.command
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /tmp/team18-status-c79f0912ff96.kdtbFf/sacct.exit
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/sacct.stderr
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/sacct.stdout
+aaf6f226e8d4867544436c4214c7d5da740ee7770a3ffebd8a6745563bfb7ea9  /tmp/team18-status-c79f0912ff96.kdtbFf/sbatch-response.path
+05f8109f4cb99b376485431e3f7d4ca55bfc43a17c7f4c64a890a03e6f2db039  /tmp/team18-status-c79f0912ff96.kdtbFf/sbatch-response.unavailable
+60253888ac34e91b34a965b79d1ebba78a3bdf8446573d0a2440ca562a21dd2a  /tmp/team18-status-c79f0912ff96.kdtbFf/squeue-version.command
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /tmp/team18-status-c79f0912ff96.kdtbFf/squeue-version.exit
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/squeue-version.stderr
+8a800ebea3b1bfe14503073c6f06ddc9b359fab07b3578d7608e4b73d11b7d2e  /tmp/team18-status-c79f0912ff96.kdtbFf/squeue-version.stdout
+6ab3b1e283be08748aece72933d008c21d6b035bce8db3dcab172282c2958463  /tmp/team18-status-c79f0912ff96.kdtbFf/squeue.command
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /tmp/team18-status-c79f0912ff96.kdtbFf/squeue.exit
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/squeue.stderr
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/squeue.stdout
+32c2636e2a96957c422767d2da279176ddb58a494c90e622121af6a0e48cb8c0  /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-read.command
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-read.exit
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-read.stderr
+c0cba53274981c6688bf3dfec40e92b14a6cfe1f5435c4f960cf15516103f1f5  /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-read.stdout
+76f5c7cd27e3cc1a34911e3e3b52693c7af47fb5c6f883f1cf0c63e2b02e216f  /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-stat.command
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-stat.exit
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-stat.stderr
+2f2ef468bb7e9b827de34faad3f607008baaa83c4a2a040bb96daae48fc44100  /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-stat.stdout
+dc92b82ea96c4dcc0ef9d3fd62c6b08f1fdd50f735e80e05f43bd70421b59803  /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started.path
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/squeue.command
+/opt/slurm/current/bin/squeue --noheader --clusters=ice-slurm --user=fbrunner3 --states=all --Format=JobID:32\,Name:64\,UserName:32\,UserID:16\,Cluster:32\,State:32 --name=team18-cpu-c79f0912ff96 
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/squeue.exit
+0
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/squeue.stderr
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/squeue.stdout
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/squeue-version.command
+/opt/slurm/current/bin/squeue --version 
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/squeue-version.exit
+0
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/squeue-version.stderr
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/squeue-version.stdout
+slurm 26.05.4
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started.path
+/home/hice1/fbrunner3/python-test-anchoring/logs/launch-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0/submission-started.json
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-read.command
+head -c 65536 -- /home/hice1/fbrunner3/python-test-anchoring/logs/launch-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0/submission-started.json 
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-read.exit
+0
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-read.stderr
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-read.stdout
+{"admission_sha256":"65e93397b146428253f0b8fc8985048ae971579ed0e9f8f4212b3cae8fcf6b8b","intent_sha256":"4d8f2c1fea91aaf77abddbef7fd522def3b3130df4f2f048ba838e16b054a8af","script_sha256":"b256a4a711e014009272fd7b50594e29f50eb353648a9aa178708a6a41a49063","version":1}
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-stat.command
+stat --printf=type=%F\ uid=%u\ mode=%a\ bytes=%s\ mtime=%y\\n -- /home/hice1/fbrunner3/python-test-anchoring/logs/launch-c79f0912-ff96-48b9-9d9d-8b9bd02ae9e0/submission-started.json 
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-stat.exit
+0
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-stat.stderr
+
+FILE /tmp/team18-status-c79f0912ff96.kdtbFf/submission-started-stat.stdout
+type=regular file uid=3030262 mode=444 bytes=266 mtime=2026-11-10 18:46:55.076070456 +0000
