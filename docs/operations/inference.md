@@ -213,8 +213,18 @@ inference inventory.
 The pilot batch template accepts the actual frozen interpreter path as its first
 argument, rather than assuming `venvs/inference`. Both the driver and launcher
 use the approved `/home/hice1/fbrunner3/python-test-anchoring` course root. Keep
-all failed setup prefixes untouched. No actual successful PACE installation or
-GPU/model execution is established by the offline fixture tests.
+all failed setup prefixes untouched. Owner-supplied output now records successful
+CPU job `6973085;ice-slurm` in 4 minutes 3 seconds, with all 198 normalized lock
+pins matching exactly. The [retained installation observation](../../records/compute/2026-11-12-standard-cpu-install/observation.json)
+separates this actual owner-reported result from offline fixture tests.
+
+The installed inference interpreter is
+`/home/hice1/fbrunner3/python-test-anchoring/setup-43838b0c-e985-46aa-a423-e0c4e4b83b94/inference/bin/python`.
+Its displayed freeze reports Python 3.11.9, Linux x86-64 and glibc 2.34, without
+pip extras. Use that actual prefix in the later reviewed runtime record and
+launcher argument. Full pip reports and native quota/filesystem contents remain
+remotely retained; their printed hashes do not establish storage headroom. No
+GPU/model imports, loading or scientific generation are established by CPU setup.
 
 ## Prepared PACE pilot runtime
 
@@ -231,12 +241,13 @@ The inference lock has already resolved every target marker. Its advisory audit
 checks every pinned distribution even on this Mac, after refusing markers and
 index/include options that could hide packages. This is package-advisory coverage,
 not Linux ABI, CUDA linking or GPU proof. The required dependencies CI check also
-runs the target audit with Linux Python 3.11. Actual PACE glibc, CUDA driver and
-runtime imports remain unverified. Install later with hashes, binary wheels and
-`--no-deps` into a separate course environment without pip or user-site extras;
-freeze the actual Python version, glibc version, prefix, complete installed package
-map and lock hash. The driver compares that map against every target lock pin and
-the live metadata. The exact environment-record file hash is the manifest's
+runs the target audit with Linux Python 3.11. CPU installation now reports glibc
+2.34 and the complete pinned distribution map. CUDA driver compatibility and
+runtime imports remain unverified. Installation used hashes, binary wheels and
+`--no-deps` in a separate course environment without pip or user-site extras;
+the freeze retains Python version, glibc version, prefix, complete installed
+package map and lock hash. The driver compares that map against every target lock
+pin and the live metadata. The exact environment-record file hash is the manifest's
 `environment_sha256`.
 
 The concrete [runtime plan](../../records/compute/pilot-runtime-plan.json) proposes
@@ -274,10 +285,13 @@ its returned job ID, bind that ID in the reviewed runtime record, then release o
 that held job. A lost submission response requires looking up the unique name and
 principal; it does not authorize a second submission. The script's `#SBATCH` values
 are literal, and `--no-requeue` prevents hidden restart allocations. `--export=NIL` avoids
-Slurm's implicit login-environment import; the script sets `/usr/bin:/bin` as PATH
+Slurm's implicit login-environment import; the script sets PATH explicitly
 and uses an absolute course interpreter. The prepared driver uses
-`/usr/bin/scontrol` and `/usr/bin/scancel`; verify these exact scheduler binaries
-in the actual PACE preflight before launch. No T+ID environment is inherited. These are lead
+`/opt/slurm/current/bin/scontrol` and `/opt/slurm/current/bin/scancel`, the paths
+reported in the retained November 7 compatibility metadata. The batch launcher
+prepends the actual inference interpreter directory to its own and its children's
+PATH so installed tools such as `ninja` are available; it does not activate or
+modify another environment. No T+ID environment is inherited. These are lead
 integration steps under the existing budget, not extra human approval rounds.
 
 Run the driver from the approved checkout with the course interpreter:

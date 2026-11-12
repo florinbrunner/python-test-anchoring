@@ -23,6 +23,8 @@ unset PYTHONPATH PYTHONHOME
 export PATH=/usr/bin:/bin
 inference_python=${1:?Pass the actual frozen inference environment interpreter}
 [[ $inference_python == /home/hice1/fbrunner3/python-test-anchoring/setup-*/inference/bin/python ]]
+# Scope inference tools (including ninja) to this process and its children.
+export PATH="${inference_python%/*}:/opt/slurm/current/bin:/usr/bin:/bin"
 cd /home/hice1/fbrunner3/python-test-anchoring/checkouts/pilot-home-v1
 exec "$inference_python" -s \
   -m scripts.slurm.pilot run \

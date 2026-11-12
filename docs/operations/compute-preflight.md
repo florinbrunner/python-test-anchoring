@@ -8,6 +8,22 @@ check. This is not evidence of a native PACE quota rejection. PR127 and T030 are
 retained and replaced by T043; every previous source checkout, partial staging
 file, attempt, environment and observation remains unchanged.
 
+**CPU installation completed.** Florin supplied the actual terminal output for
+`6973085;ice-slurm`: parent, batch and extern all report `COMPLETED` / `0:0`.
+It queued for 27 seconds and ran for 4 minutes 3 seconds, ending
+**November 11 at 22:21:07 EST** (`2026-11-12T03:21:07Z`). The job reports two
+CPUs, 8 GiB, Python 3.11.9, Linux x86-64 and glibc 2.34; its outcome is
+`installed_inventory_recorded`. The displayed inference inventory matches all
+198 current lock pins exactly and contains no pip bootstrap extras.
+
+The [installation observation](../../records/compute/2026-11-12-standard-cpu-install/observation.json)
+links the unchanged owner-supplied transcript and extracted environment metadata.
+This is owner-reported PACE evidence checked against repository pins, not an
+independent remote attestation. Pip reports, quota and filesystem files remain
+on PACE; only their hashes were printed, so no measured storage headroom is
+claimed here. CUDA imports, checkpoint integrity, allocated GPU compatibility,
+model loading and the scientific pilot remain separate next work.
+
 The active setup is [`install.sbatch`](../../scripts/slurm/install.sbatch): one
 ordinary **2 CPU / 8 GiB / 30-minute CPU job** in a fresh `setup-<UUID>` directory
 under `/home/hice1/fbrunner3/python-test-anchoring`. It uses the observed system
@@ -32,11 +48,15 @@ The source bundle contains the batch script, the
 concrete handoff supplies its source directory, a fresh prefix and course log paths:
 
 ```sh
-sbatch --parsable --output="$log/stdout" --error="$log/stderr" \
+/opt/slurm/current/bin/sbatch --parsable --output="$log/stdout" --error="$log/stderr" \
   "$source/scripts/slurm/install.sbatch" "$source" "$fresh_prefix"
 ```
 
-Keep the returned job ID/cluster and all output. Successful setup requires actual
+The working PACE scheduler paths are `/opt/slurm/current/bin/sbatch` and
+`/opt/slurm/current/bin/sacct`. The first wrapper used an unavailable
+`/usr/bin/sbatch` and failed before submission; its local failure is retained.
+The completed prefix must not be resubmitted. Keep the returned job ID/cluster
+and all output. Successful setup requires actual
 accounting `COMPLETED`, exit `0:0`, `outcome.json` status
 `installed_inventory_recorded` and `environment.json` matching every inference
 lock pin. The prefix also retains both pip reports, raw quota/filesystem readings,
@@ -44,9 +64,10 @@ interpreter identity and failure status. On failure, preserve that prefix and it
 logs; do not silently retry. Missing installation evidence remains incomplete
 setup, and installed metadata is not GPU or model-runtime proof.
 
-The current code has an offline real-pip fixture rehearsal, not a successful PACE
-installation. Remaining human reviews do not block setup or the already approved
-single-task pilot. The pilot still needs the actual environment, checkpoint and
+The offline real-pip fixture rehearsal remains engineering test evidence; the
+actual installation evidence is now retained separately above. Remaining human
+reviews do not block independent engineering or the already approved single-task
+pilot. Its installed environment is available; the pilot still needs checkpoint and
 allocated GPU compatibility, its reviewed run manifest, verified generated-code
 isolation and the existing inclusive one-GPU-hour budget. November 19 readiness
 and November 26 recovery remain the targets.
