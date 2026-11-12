@@ -76731,6 +76731,50 @@
         "submission": null,
         "task": "T006"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794457607,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "cca5f47a-638a-4f18-b906-55edfac44c47",
+          "base": "main",
+          "epoch": 1,
+          "head": "495f0ad66a9b466b5d4824b0d1e6b0a0223eb422",
+          "merge_commit": "2abf48c1b1fd2791b7e1b74b50738a088e200ff0",
+          "merged": false,
+          "pr": 135,
+          "same_repository": true,
+          "state": "open",
+          "task": "T043"
+        },
+        "op": "75a33007-a671-479d-b29f-cbbbdad979ab",
+        "pr": 135,
+        "session": "cca5f47a-638a-4f18-b906-55edfac44c47",
+        "task": "T043"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794446736,
+          "progress": "claimed",
+          "session": "cca5f47a-638a-4f18-b906-55edfac44c47",
+          "started_at": 1794443136
+        },
+        "op": "75a33007-a671-479d-b29f-cbbbdad979ab",
+        "state": "review",
+        "submission": {
+          "head": "495f0ad66a9b466b5d4824b0d1e6b0a0223eb422",
+          "pr": 135,
+          "submitted_at": 1794457607
+        },
+        "task": "T043"
+      }
     }
   ],
   "intake": {
@@ -92168,6 +92212,28 @@
         },
         "op": "7558be31-0cde-4d84-a1f8-ad6ead131dba",
         "task": "_intake"
+      }
+    },
+    "75a33007-a671-479d-b29f-cbbbdad979ab": {
+      "fingerprint": "80669893d23a5749e3ccbddf90a35f543c56fa713e395fd269063faa64d8b9ad",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794446736,
+          "progress": "claimed",
+          "session": "cca5f47a-638a-4f18-b906-55edfac44c47",
+          "started_at": 1794443136
+        },
+        "op": "75a33007-a671-479d-b29f-cbbbdad979ab",
+        "state": "review",
+        "submission": {
+          "head": "495f0ad66a9b466b5d4824b0d1e6b0a0223eb422",
+          "pr": 135,
+          "submitted_at": 1794457607
+        },
+        "task": "T043"
       }
     },
     "76595d82-6437-427f-9a50-a05d3db0a376": {
@@ -109776,9 +109842,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "3b3cae165982a55658f335decef08cff6dae55c1",
+        "head": "495f0ad66a9b466b5d4824b0d1e6b0a0223eb422",
         "pr": 135,
-        "submitted_at": 1794443616
+        "submitted_at": 1794457607
       },
       "title": "Replace custom PACE provisioning with standard pinned CPU setup"
     }
