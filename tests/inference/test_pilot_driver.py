@@ -243,7 +243,9 @@ class PilotDriverTests(unittest.TestCase):
             patch.object(pilot.subprocess, "run") as cancel,
         ):
             pilot.cancel_recorded()
-        self.assertEqual(cancel.call_args.args[0], ["/usr/bin/scancel", "--clusters", "ice-slurm", "12345"])
+        self.assertEqual(
+            cancel.call_args.args[0], ["/opt/slurm/current/bin/scancel", "--clusters", "ice-slurm", "12345"]
+        )
         for output in [
             scheduler().replace("JobId=12345", "JobId=12346"),
             scheduler().replace("UserId=fbrunner3", "UserId=other"),

@@ -12,8 +12,8 @@
 #SBATCH --no-requeue
 #SBATCH --hold
 #SBATCH --export=NIL
-#SBATCH --output=/storage/ice1/6/2/fbrunner3/python-test-anchoring/logs/pilot-%j.out
-#SBATCH --error=/storage/ice1/6/2/fbrunner3/python-test-anchoring/logs/pilot-%j.err
+#SBATCH --output=/home/hice1/fbrunner3/python-test-anchoring/logs/pilot-%j.out
+#SBATCH --error=/home/hice1/fbrunner3/python-test-anchoring/logs/pilot-%j.err
 
 # Preparation only. Submission/release require the reviewed run manifest.
 # A held submission creates no GPU allocation until the lead releases that exact job.
@@ -21,7 +21,11 @@ set -euo pipefail
 umask 077
 unset PYTHONPATH PYTHONHOME
 export PATH=/usr/bin:/bin
-cd /storage/ice1/6/2/fbrunner3/python-test-anchoring/checkouts/pilot
-exec /storage/ice1/6/2/fbrunner3/python-test-anchoring/venvs/inference/bin/python -s \
+inference_python=${1:?Pass the actual frozen inference environment interpreter}
+[[ $inference_python == /home/hice1/fbrunner3/python-test-anchoring/setup-*/inference/bin/python ]]
+# Scope inference tools (including ninja) to this process and its children.
+export PATH="${inference_python%/*}:/opt/slurm/current/bin:/usr/bin:/bin"
+cd /home/hice1/fbrunner3/python-test-anchoring/checkouts/pilot-home-v1
+exec "$inference_python" -s \
   -m scripts.slurm.pilot run \
-  --root /storage/ice1/6/2/fbrunner3/python-test-anchoring/checkouts/pilot
+  --root /home/hice1/fbrunner3/python-test-anchoring/checkouts/pilot-home-v1
