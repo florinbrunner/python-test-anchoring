@@ -74130,6 +74130,31 @@
         "task": "_catalog",
         "task_count": 43
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794443136,
+      "command": {
+        "action": "claim",
+        "op": "c8a21af4-29e1-46bc-b6d6-8962a7b5b46f",
+        "session": "cca5f47a-638a-4f18-b906-55edfac44c47",
+        "task": "T043"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794446736,
+          "progress": "claimed",
+          "session": "cca5f47a-638a-4f18-b906-55edfac44c47",
+          "started_at": 1794443136
+        },
+        "op": "c8a21af4-29e1-46bc-b6d6-8962a7b5b46f",
+        "state": "leased",
+        "submission": null,
+        "task": "T043"
+      }
     }
   ],
   "intake": {
@@ -96871,6 +96896,24 @@
         "task": "T007"
       }
     },
+    "c8a21af4-29e1-46bc-b6d6-8962a7b5b46f": {
+      "fingerprint": "07d1a49b71e7d06139c61e7585ccfdcbc8222a6166075575d4e35b67a3acfb04",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794446736,
+          "progress": "claimed",
+          "session": "cca5f47a-638a-4f18-b906-55edfac44c47",
+          "started_at": 1794443136
+        },
+        "op": "c8a21af4-29e1-46bc-b6d6-8962a7b5b46f",
+        "state": "leased",
+        "submission": null,
+        "task": "T043"
+      }
+    },
     "ca14066c-46cd-45b6-b006-d9983d265e93": {
       "fingerprint": "3e2f2c4d0973714aea3f75396485077925302151c364b25f76e651d87242f525",
       "result": {
@@ -105794,19 +105837,25 @@
       "depends_on": [
         "T029"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T043",
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794446736,
+        "progress": "claimed",
+        "session": "cca5f47a-638a-4f18-b906-55edfac44c47",
+        "started_at": 1794443136
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Replace custom PACE provisioning with standard pinned CPU setup"
     }
