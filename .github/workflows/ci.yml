@@ -69,6 +69,7 @@ jobs:
           python3 -c 'import platform, sys; assert platform.system() == "Linux" and platform.machine() == "x86_64" and sys.version_info[:2] == (3, 11)'
           python3 -m pip install --require-hashes -r requirements/dev.txt
           python3 -m pip_audit --require-hashes --disable-pip --strict --cache-dir .cache/pip-audit -r requirements/inference.txt
+          python3 -m pip_audit --require-hashes --disable-pip --strict --cache-dir .cache/pip-audit -r requirements/installer.txt
   governance:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04

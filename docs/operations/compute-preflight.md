@@ -1,6 +1,64 @@
 # Course compute preflight
 
-## Current decision — November 7, 2026, after authenticated inventory
+## Current CPU setup — November 11, 2026
+
+Florin directed “Undo all of the self-imposed bottlenecks” after CPU job
+`6969528;ice-slurm` failed at our downloader's artificial per-wheel allocation
+check. This is not evidence of a native PACE quota rejection. PR127 and T030 are
+retained and replaced by T043; every previous source checkout, partial staging
+file, attempt, environment and observation remains unchanged.
+
+The active setup is [`install.sbatch`](../../scripts/slurm/install.sbatch): one
+ordinary **2 CPU / 8 GiB / 30-minute CPU job** in a fresh `setup-<UUID>` directory
+under `/home/hice1/fbrunner3/python-test-anchoring`. It uses the observed system
+Python 3.11.9, standard `venv`, a separately pinned pip tools environment, and
+standard pip `--python` installation into a pip-free inference environment.
+The existing inference lock and package selections are unchanged. Installation
+requires hashes and binary wheels, disables dependency resolution, cache and
+bytecode compilation, and has no model download or import.
+
+The T029 plan's **20 GB ceiling, internal reserves and fixed directory layout are
+superseded for setup**. There is no replacement artificial byte ceiling, entry
+limit, per-wheel allocation prediction, expiry token, authority callback or custom
+transport. The job saves native quota output and its exit status plus filesystem
+availability; actual PACE quotas and allocation policy still apply. A failed quota
+query is visible evidence, not a guessed capacity result. No unknown files are
+removed or reused and no T+ID environment or cache is modified.
+
+The source bundle contains the batch script, the
+[metadata freeze helper](../../scripts/slurm/freeze_environment.py), the
+[pinned installer lock](../../requirements/installer.txt), the unchanged
+[inference lock](../../requirements/inference.txt) and `SHA256SUMS`. The lead's
+concrete handoff supplies its source directory, a fresh prefix and course log paths:
+
+```sh
+sbatch --parsable --output="$log/stdout" --error="$log/stderr" \
+  "$source/scripts/slurm/install.sbatch" "$source" "$fresh_prefix"
+```
+
+Keep the returned job ID/cluster and all output. Successful setup requires actual
+accounting `COMPLETED`, exit `0:0`, `outcome.json` status
+`installed_inventory_recorded` and `environment.json` matching every inference
+lock pin. The prefix also retains both pip reports, raw quota/filesystem readings,
+interpreter identity and failure status. On failure, preserve that prefix and its
+logs; do not silently retry. Missing installation evidence remains incomplete
+setup, and installed metadata is not GPU or model-runtime proof.
+
+The current code has an offline real-pip fixture rehearsal, not a successful PACE
+installation. Remaining human reviews do not block setup or the already approved
+single-task pilot. The pilot still needs the actual environment, checkpoint and
+allocated GPU compatibility, its reviewed run manifest, verified generated-code
+isolation and the existing inclusive one-GPU-hour budget. November 19 readiness
+and November 26 recovery remain the targets.
+
+The standard pip-free-target mechanism follows
+[pip's documented `--python` option](https://pip.pypa.io/en/stable/topics/python-option/).
+The working local T+ID record documents CPU preparation in 6 minutes 19 seconds;
+it does not establish this course environment or authorize reuse of T+ID assets.
+Official PACE documentation was consulted, but direct fetches failed during this
+revision; no undocumented platform behavior is claimed.
+
+## Historical decision — November 7, 2026, after authenticated inventory
 
 **No-go for a model pilot.** Florin completed the manually authenticated PACE
 inventory at **08:52:28 UTC**. Authentication and metadata collection are now
@@ -47,7 +105,7 @@ record a new acceptance or establish another teammate's entitlement. Existing
 course model-use approval supports read-only cache use. No cache or environment
 modification, download or new license acceptance occurred in this follow-up.
 
-## Remaining owners and actions
+## Historical owners and actions — November 7
 
 | Owner | Required action before launch |
 | --- | --- |
@@ -107,13 +165,14 @@ observation is therefore not itself a scoring blocker. The exact reviewed regist
 and run gates still apply to candidate or generated Python. T006 remains gated
 until all required evidence and the run manifest are positively reviewed.
 
-## Prepared course runtime and next action
+## Historical T029 provisioning plan
 
 [T029's concrete plan](../../records/compute/pilot-runtime-plan.json) and
-[environment record](../../records/compute/inference-environment-plan.json) now
-specify the separate course namespace, a 20 GB provisioning ceiling, the fully
+[environment record](../../records/compute/inference-environment-plan.json)
+specified the separate course namespace, a 20 GB provisioning ceiling, the fully
 pinned Python 3.11 inference environment, primary Llama driver and one held A100
-job. These are preparation artifacts, not evidence of installation or a model run.
+job. These remain historical preparation artifacts, not evidence of installation or a model run.
+The current CPU setup above supersedes their storage ceiling and directory layout.
 The ceiling includes 12 GB for the environment, 6 GB for writable caches and 2 GB
 for checkout/logs/results; copying model weights is excluded. Refresh user quota
 and check actual package sizes before provisioning; abort rather than spill into

@@ -184,6 +184,38 @@ The integration tests use synthetic tokenizers, authored inert text and temporar
 review records. They establish engineering behavior only; actual tokenizer
 feasibility, human validation, approved compute and the T013 freeze remain required.
 
+## Standard course environment setup
+
+The active CPU setup is [T043's standard pip/venv job](compute-preflight.md#current-cpu-setup--november-11-2026),
+replacing the unmerged T030 installer. Florin removed its artificial storage caps,
+reserves, entry limits, per-wheel allocation predictions, custom transport and
+command-expiry/authority callbacks on November 11. Native PACE quotas and the
+approved CPU allocation still apply; the historical T029 storage layout is not
+an active setup requirement.
+
+[`install.sbatch`](../../scripts/slurm/install.sbatch) takes the SHA-verified
+source directory and one fresh course-owned `setup-<UUID>` prefix. Standard
+`venv` bootstraps a separate tools environment, then the registered
+[`installer.txt`](../../requirements/installer.txt) fixes pip at the already
+reviewed version. Pip's documented `--python` option installs the existing
+inference lock into a separate `--without-pip` target, with required wheel hashes,
+`--only-binary=:all:`, `--no-deps`, `--no-cache-dir` and `--no-compile`.
+
+The [freeze helper](../../scripts/slurm/freeze_environment.py) runs with `-I -S`
+and reads distribution metadata at that explicit target prefix. Python 3.11
+leaves `sys.prefix` at the base interpreter under `-S`, so the helper records the
+supplied venv prefix after checking its layout. This avoids executing installed
+`.pth` startup files or importing model packages. The pilot subsequently compares
+its ordinary live `sys.prefix`, interpreter/platform, complete distribution map
+and lock hash against that record. The tools venv's pip is excluded from the
+inference inventory.
+
+The pilot batch template accepts the actual frozen interpreter path as its first
+argument, rather than assuming `venvs/inference`. Both the driver and launcher
+use the approved `/home/hice1/fbrunner3/python-test-anchoring` course root. Keep
+all failed setup prefixes untouched. No actual successful PACE installation or
+GPU/model execution is established by the offline fixture tests.
+
 ## Prepared PACE pilot runtime
 
 T029 supplies [`scripts/slurm/pilot.py`](../../scripts/slurm/pilot.py), an inertly
@@ -251,7 +283,7 @@ integration steps under the existing budget, not extra human approval rounds.
 Run the driver from the approved checkout with the course interpreter:
 
 ```sh
-python -s -m scripts.slurm.pilot run --root /storage/ice1/6/2/fbrunner3/python-test-anchoring/checkouts/pilot
+python -s -m scripts.slurm.pilot run --root /home/hice1/fbrunner3/python-test-anchoring/checkouts/pilot-home-v1
 ```
 
 The driver checks actual `scontrol` job metadata, not just Slurm environment
@@ -275,7 +307,7 @@ fresh scheduler identity check. Expired/revoked generation permission and change
 resource limits do not prevent cancellation of the retained, exactly owned job:
 
 ```sh
-python -s -m scripts.slurm.pilot cancel --root /storage/ice1/6/2/fbrunner3/python-test-anchoring/checkouts/pilot
+python -s -m scripts.slurm.pilot cancel --root /home/hice1/fbrunner3/python-test-anchoring/checkouts/pilot-home-v1
 ```
 
 The preparation tests use inert byte strings and synthetic scheduler/approval records.

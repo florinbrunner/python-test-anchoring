@@ -23,6 +23,15 @@
       "target": "x86_64-manylinux_2_31 / CPython 3.11",
       "audit": "all-resolved-pins",
       "purpose": "Separate NVIDIA PACE inference candidate; marker-free target lock audited on every host, Linux CI authoritative; no installation or runtime proof"
+    },
+    {
+      "input": "requirements/installer.in",
+      "lock": "requirements/installer.txt",
+      "owner": "florinbrunner",
+      "python": "3.11",
+      "target": "CPython 3.11 and 3.12; platform-independent setup tools",
+      "audit": "all-resolved-pins",
+      "purpose": "Pinned standard pip bootstrap in separate setup tools venv; never part of inference inventory"
     }
   ]
 }
