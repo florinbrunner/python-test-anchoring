@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "task": "T043",
+  "owner": "Florin lead; standard setup worker session cca5f47a-638a-4f18-b906-55edfac44c47",
+  "recorded_date_utc": "2026-11-12",
+  "local_completion_date": "2026-11-11 America/New_York",
+  "status": "Owner-reported CPU installation completed; exact displayed metadata matches all 198 inference lock pins",
+  "provenance": {
+    "kind": "Owner-supplied terminal transcript; no independent remote attestation",
+    "source_user_item": "01a1cde9-df97-7323-b96b-bb5deb98df6a",
+    "original_attachment_name": "Pasted text.txt",
+    "raw_archive": "owner-output.txt",
+    "raw_bytes": 18870,
+    "raw_sha256": "sha256:6048d3cfefc40088b981970e6f2cdcd763c586b7a1599618785b0e80dc18af10",
+    "source_commit": "git:3b3cae165982a55658f335decef08cff6dae55c1"
+  },
+  "job": {
+    "id": "6973085",
+    "cluster": "ice-slurm",
+    "name": "team18-setup-43838b0c",
+    "account": "coc",
+    "partition": "coc-cpu",
+    "qos": "coc-ice",
+    "node": "atl1-1-01-005-1-1.pace.gatech.edu",
+    "cpus": 2,
+    "memory_mb": 8192,
+    "requested_wall_seconds": 1800,
+    "submit_utc": "2026-11-12T03:16:37Z",
+    "start_utc": "2026-11-12T03:17:04Z",
+    "end_utc": "2026-11-12T03:21:07Z",
+    "queue_seconds": 27,
+    "elapsed_seconds": 243,
+    "parent_state": "COMPLETED",
+    "parent_exit_code": "0:0",
+    "batch_state": "COMPLETED",
+    "batch_exit_code": "0:0",
+    "extern_state": "COMPLETED",
+    "extern_exit_code": "0:0",
+    "submission_wait_pipeline_exit": 0
+  },
+  "installation": {
+    "source_directory": "/home/hice1/fbrunner3/python-test-anchoring/cpu-source-43838b0c-e985-46aa-a423-e0c4e4b83b94",
+    "prefix": "/home/hice1/fbrunner3/python-test-anchoring/setup-43838b0c-e985-46aa-a423-e0c4e4b83b94",
+    "inference_prefix": "/home/hice1/fbrunner3/python-test-anchoring/setup-43838b0c-e985-46aa-a423-e0c4e4b83b94/inference",
+    "submission_logs": "/home/hice1/fbrunner3/python-test-anchoring/cpu-source-43838b0c-e985-46aa-a423-e0c4e4b83b94/submission-b14dca20-2f2c-4141-a091-35a49a909ff3",
+    "outcome": {
+      "status": "installed_inventory_recorded",
+      "exit_code": 0,
+      "automatic_retry": false
+    },
+    "environment_excerpt": "environment.json",
+    "environment_excerpt_sha256": "sha256:91a3f0018cd061107711bf5a1e96d3a5af31554e0c78ab5e91c140cc044dafd0",
+    "python": "3.11.9",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "glibc": "2.34",
+    "installed_pin_count": 198,
+    "exact_lock_map_match": true,
+    "inference_lock_sha256": "sha256:070d99017cdd6a47317d663a034844bc5660ca3a49d5435301ca97731ae017f2",
+    "pip_present_in_inference_inventory": false,
+    "base_interpreter": "/storage/pace-apps/spack/packages/linux-rhel9-x86_64_v3/gcc-11.3.1/python-3.11.9-3hh2x6apwv7ofr5ymaux56q7df3a6e22/bin/python3.11"
+  },
+  "retained_remote_files": {
+    "/home/hice1/fbrunner3/python-test-anchoring/setup-43838b0c-e985-46aa-a423-e0c4e4b83b94/installer-report.json": {
+      "owner_reported_sha256": "sha256:a0817acfbef14faf1255888f0b9f1b7dca2824b1918ae31e299bd9d05ed0dfec",
+      "contents_imported": false
+    },
+    "/home/hice1/fbrunner3/python-test-anchoring/setup-43838b0c-e985-46aa-a423-e0c4e4b83b94/inference-report.json": {
+      "owner_reported_sha256": "sha256:83c1acdbdfad3478b8f097e6df6e2cc1ca5f28c08794c1f3512b51eff36eb9fd",
+      "contents_imported": false
+    },
+    "/home/hice1/fbrunner3/python-test-anchoring/setup-43838b0c-e985-46aa-a423-e0c4e4b83b94/quota-before.txt": {
+      "owner_reported_sha256": "sha256:596e7d8d235920c607cdcce414d84f4e2f2be018017eef13f9f11b980d71ec3b",
+      "contents_imported": false
+    },
+    "/home/hice1/fbrunner3/python-test-anchoring/setup-43838b0c-e985-46aa-a423-e0c4e4b83b94/filesystem-before.txt": {
+      "owner_reported_sha256": "sha256:dd7f7ee985d0256e876ec0b3a9b67364359fda0f7343fac92f5d68bf203cdeb1",
+      "contents_imported": false
+    },
+    "/home/hice1/fbrunner3/python-test-anchoring/setup-43838b0c-e985-46aa-a423-e0c4e4b83b94/filesystem-after.txt": {
+      "owner_reported_sha256": "sha256:468643f65fb109fdbb0657c92fd5866471c505840a514d58249afebf3f74907e",
+      "contents_imported": false
+    }
+  },
+  "limitations": [
+    "The original transcript is archived unchanged; extracted environment JSON is displayed metadata, not an independently retrieved remote file.",
+    "Pip reports, native quota output and filesystem observations remain remotely retained. Only their reported hashes were printed; their contents and storage headroom were not inspected here.",
+    "The successful CPU install and package metadata do not verify imports, CUDA/driver/GPU compatibility, checkpoint integrity, model loading or a scientific pilot.",
+    "The initial wrapper used an unavailable /usr/bin/sbatch and failed before submission. The working continuation used /opt/slurm/current/bin/sbatch and /opt/slurm/current/bin/sacct; the initial local failure and prior attempts remain retained by the lead."
+  ],
+  "next_action": "Lead integrates the reviewed setup evidence, then completes the independently scoped actual runtime/checkpoint/pilot path under existing approved scientific and inclusive one-GPU-hour gates; remaining unrelated human reviews do not block independent engineering.",
+  "retention": {
+    "owner": "Florin lead",
+    "purpose": "CPU installation provenance and exact installed metadata",
+    "consumer": "T043 integration and later pilot environment binding",
+    "disposition": "Retain source transcript, extracted metadata and observations through project grading; remote reports/logs remain owned setup evidence."
+  },
+  "attribution": "Codex archived and compared owner-supplied evidence. This is engineering verification, not independent human scientific validation."
+}

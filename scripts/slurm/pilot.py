@@ -34,7 +34,7 @@ from src.test_anchoring.inference.manifest import canonical, keys, sha
 from src.test_anchoring.inference.vllm_backend import ChatTokenizer, VllmBackend
 
 RUNTIME = "records/pilot/runtime-authorization.json"
-COURSE = Path("/storage/ice1/6/2/fbrunner3/python-test-anchoring")
+COURSE = Path("/home/hice1/fbrunner3/python-test-anchoring")
 PRIMARY = "meta-llama/Llama-3.1-8B-Instruct"
 FILES = {
     "config.json",
@@ -193,7 +193,15 @@ def observe_job(job: dict[str, Any]) -> str:
     if pwd.getpwuid(os.getuid()).pw_name != job["principal"]:
         raise ValueError("runtime principal mismatch")
     result = subprocess.run(
-        ["/usr/bin/scontrol", "--clusters", job["cluster"], "--oneliner", "show", "job", job["id"]],
+        [
+            "/opt/slurm/current/bin/scontrol",
+            "--clusters",
+            job["cluster"],
+            "--oneliner",
+            "show",
+            "job",
+            job["id"],
+        ],
         check=True,
         capture_output=True,
         text=True,
@@ -436,7 +444,9 @@ def cancel_recorded() -> None:
         or not re.fullmatch(re.escape(job["principal"]) + r"\([0-9]+\)", fields.get("UserId", ""))
     ):
         raise ValueError("cancellation target is not the recorded owned job")
-    subprocess.run(["/usr/bin/scancel", "--clusters", job["cluster"], job["id"]], check=True, timeout=15)
+    subprocess.run(
+        ["/opt/slurm/current/bin/scancel", "--clusters", job["cluster"], job["id"]], check=True, timeout=15
+    )
 
 
 def timeout_handler(signum: int, frame: Any) -> None:
