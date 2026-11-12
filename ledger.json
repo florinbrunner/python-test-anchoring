@@ -72717,6 +72717,48 @@
         "op": "1c190168-4848-4da9-9c0a-066cdc8fcdd5",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794442712,
+      "command": {
+        "action": "cancel",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
+          "base": "main",
+          "epoch": 8,
+          "head": "108ce2700bfc34addbacbbdd3fe3ffa16b45084d",
+          "merge_commit": "23354e61d8e4f70f8372c379c0b2dfa8deba1f67",
+          "merged": false,
+          "pr": 127,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T030"
+        },
+        "note": "Retain-and-replace PR127 closed unmerged after second ordinary CPU failure and exhausted recovery. Florin explicitly removed self-imposed setup bottlenecks (verified original progress-chat user item 01a1cd14-4da6-7fa3-85cb-dc6d4526401c). Standard pip/venv replacement T043 registration underway; retain old branch, all attempts and partial files unchanged. Lead owns next implementation; actual PACE quotas and scientific/credential boundaries remain.",
+        "op": "b93999ad-b75b-434a-a1d8-1ed3390f557c",
+        "task": "T030"
+      },
+      "result": {
+        "action": "cancel",
+        "epoch": 9,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794352049,
+          "progress": "Replacement adds independent 30-second queue/accounting observations, fixed UTC window, separate current reservation and preserved transport failure evidence. 669 tests passed (17 skips), additional review-binding regression passed, dependency audit passed. Preparing stable source for fresh review; no PACE action.",
+          "session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
+          "started_at": 1794347686
+        },
+        "op": "b93999ad-b75b-434a-a1d8-1ed3390f557c",
+        "state": "cancelled",
+        "submission": {
+          "head": "108ce2700bfc34addbacbbdd3fe3ffa16b45084d",
+          "pr": 127,
+          "submitted_at": 1794438719
+        },
+        "task": "T030"
+      }
     }
   ],
   "intake": {
@@ -93869,6 +93911,28 @@
         "task": "_intake"
       }
     },
+    "b93999ad-b75b-434a-a1d8-1ed3390f557c": {
+      "fingerprint": "ca87e8daaec2b16ad482e4bddf1557d5df1cc942726c7ff56a895bee1ea767fd",
+      "result": {
+        "action": "cancel",
+        "epoch": 9,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794352049,
+          "progress": "Replacement adds independent 30-second queue/accounting observations, fixed UTC window, separate current reservation and preserved transport failure evidence. 669 tests passed (17 skips), additional review-binding regression passed, dependency audit passed. Preparing stable source for fresh review; no PACE action.",
+          "session": "44d819f5-7af8-4e01-8d59-0b9c6ce1ce4b",
+          "started_at": 1794347686
+        },
+        "op": "b93999ad-b75b-434a-a1d8-1ed3390f557c",
+        "state": "cancelled",
+        "submission": {
+          "head": "108ce2700bfc34addbacbbdd3fe3ffa16b45084d",
+          "pr": 127,
+          "submitted_at": 1794438719
+        },
+        "task": "T030"
+      }
+    },
     "b94edcb0-eb34-411d-9cba-7991c35b8e27": {
       "fingerprint": "2fefda6c35d35ffffada8fd7b6e48ee4d5e197e7a8f87717c953cd0dec7c8626",
       "result": {
@@ -103698,7 +103762,7 @@
       "depends_on": [
         "T029"
       ],
-      "epoch": 8,
+      "epoch": 9,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T030",
@@ -103717,7 +103781,7 @@
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "review",
+      "state": "cancelled",
       "submission": {
         "head": "108ce2700bfc34addbacbbdd3fe3ffa16b45084d",
         "pr": 127,
