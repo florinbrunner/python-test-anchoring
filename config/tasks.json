@@ -1270,5 +1270,41 @@
     "gate": null,
     "milestone": "M2",
     "issue": 130
+  },
+  {
+    "id": "T043",
+    "title": "Replace custom PACE provisioning with standard pinned CPU setup",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T029"
+    ],
+    "allowed_paths": [
+      "scripts/slurm/**",
+      "tests/inference/test_standard_install.py",
+      "tests/inference/test_pilot_driver.py",
+      "docs/operations/compute-preflight.md",
+      "docs/operations/inference.md",
+      "records/compute/**",
+      "requirements/installer.in",
+      "requirements/installer.txt",
+      "config/dependencies.json",
+      ".github/workflows/ci.yml"
+    ],
+    "resources": [
+      "inference-runtime",
+      "compute-preflight"
+    ],
+    "acceptance": [
+      "Replace the active T030 custom installer after its explicit retain-and-replace disposition with an ordinary Bash Slurm CPU job using 2 CPUs, 8 GiB and at most 30 minutes; use a fresh exclusive prefix under the approved /home/hice1/fbrunner3/python-test-anchoring course root and preserve every previous attempt, staged file and historical record without altering T+ID assets",
+      "Use standard venv and pinned hash-verified pip with a separate tools environment and pip-free inference target; install the existing registered inference lock using only binary wheels, required hashes, no dependency resolution and no cache; register and audit the installer bootstrap lock without changing model or inference package selections",
+      "Remove self-imposed storage ceilings, reserves, entry limits, per-wheel allocation predictions, bespoke transport and command-expiry or authority callbacks, brittle cgroup or Slurm-format probes and repeated manual approval stages from the active setup path; retain actual PACE quotas and allocation policy, dependency integrity, file protection and sanitized credential-free setup",
+      "Retain actual native quota and filesystem availability, exact submitted job and resource settings, stdout/stderr and failure status, pip installation report and final interpreter, glibc, prefix, lock hash and complete installed distribution map matching every current inference lock pin; bind the pilot launcher and frozen environment to the actual new prefix",
+      "Use a meaningful network-free inert wheel regression through standard pip, including hash refusal and preservation of previous files, plus make check, make audit and fresh exact-head review; distinguish local fixture verification and prepared commands from actual successful PACE installation and later GPU/runtime or pilot evidence; leave the existing Issue29 with one concrete next owner action when authentication is needed",
+      "No GPU reservation or launch, model download or load, generated Python execution, new license, paid API, service, credential forwarding or shared infrastructure mutation; preserve approved compute and download scope, research settings, human scientific validation, generated-code isolation and separately reviewed run-manifest and inclusive one-GPU-hour gates"
+    ],
+    "gate": null,
+    "milestone": "M1"
   }
 ]
