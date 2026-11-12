@@ -76846,6 +76846,48 @@
         "submission": null,
         "task": "T006"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794458447,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "cca5f47a-638a-4f18-b906-55edfac44c47",
+          "base": "main",
+          "epoch": 1,
+          "head": "495f0ad66a9b466b5d4824b0d1e6b0a0223eb422",
+          "merge_commit": "3acde4a507edd30bcafb639e04115037cbdd070e",
+          "merged": true,
+          "pr": 135,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T043"
+        },
+        "op": "5edf276b-fc98-42c9-aa2a-41df52a988f8",
+        "pr": 135,
+        "task": "T043"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794446736,
+          "progress": "claimed",
+          "session": "cca5f47a-638a-4f18-b906-55edfac44c47",
+          "started_at": 1794443136
+        },
+        "op": "5edf276b-fc98-42c9-aa2a-41df52a988f8",
+        "state": "done",
+        "submission": {
+          "head": "495f0ad66a9b466b5d4824b0d1e6b0a0223eb422",
+          "pr": 135,
+          "submitted_at": 1794457607
+        },
+        "task": "T043"
+      }
     }
   ],
   "intake": {
@@ -89619,6 +89661,28 @@
         },
         "op": "5e0e603d-b74f-4a56-98b6-a7a6f5187099",
         "task": "_intake"
+      }
+    },
+    "5edf276b-fc98-42c9-aa2a-41df52a988f8": {
+      "fingerprint": "4e7106fbb90f8fc4934a80cf6103ffbd2f21c0bdbc47f4cd707cba2fe0e1c213",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794446736,
+          "progress": "claimed",
+          "session": "cca5f47a-638a-4f18-b906-55edfac44c47",
+          "started_at": 1794443136
+        },
+        "op": "5edf276b-fc98-42c9-aa2a-41df52a988f8",
+        "state": "done",
+        "submission": {
+          "head": "495f0ad66a9b466b5d4824b0d1e6b0a0223eb422",
+          "pr": 135,
+          "submitted_at": 1794457607
+        },
+        "task": "T043"
       }
     },
     "60321c13-deed-486d-a0eb-126e1dc5c50d": {
@@ -109955,13 +110019,14 @@
         "session": "cca5f47a-638a-4f18-b906-55edfac44c47",
         "started_at": 1794443136
       },
+      "merge_commit": "3acde4a507edd30bcafb639e04115037cbdd070e",
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "495f0ad66a9b466b5d4824b0d1e6b0a0223eb422",
         "pr": 135,
