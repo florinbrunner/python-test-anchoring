@@ -934,6 +934,7 @@ def main() -> None:
         "config/sandbox/seccomp.json",
         "config/sandbox/toy_runner.py",
         "requirements/sandbox.txt",
+        "requirements/inference.txt",
         "src/test_anchoring/execution/__init__.py",
         "src/test_anchoring/execution/contract.py",
         "src/test_anchoring/execution/curation_diagnostics.py",
