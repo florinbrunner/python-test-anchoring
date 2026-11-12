@@ -76687,6 +76687,25 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794456978,
+      "command": {
+        "action": "enable",
+        "note": "Florin explicitly requests next runtime verification and approved single-task pilot command in verified original progress-chat user item 01a1cded-1b5b-7e02-af13-3b4f4c5dec86. Existing one-GPU-hour budget and Mbpp4 two-human approval remain. CPU job6973085 installed exact198pins successfully. Enable bounded T006 preparation and execution under lead coverage: deterministic manifest/checkpoint/tokenizer/runtime bindings and real GPU checks occur before generation in one reviewed job; no launch until exact source/package review, no unrelated review wait, no extra human approval, no model download or scientific scope change. Lead coordinates integration lane; T041 opening remains Christopher-owned.",
+        "op": "73788647-84ec-40a5-82de-e56179b3aaae",
+        "task": "T006"
+      },
+      "result": {
+        "action": "enable",
+        "epoch": 0,
+        "lease": null,
+        "op": "73788647-84ec-40a5-82de-e56179b3aaae",
+        "state": "ready",
+        "submission": null,
+        "task": "T006"
+      }
     }
   ],
   "intake": {
@@ -91640,6 +91659,18 @@
         },
         "op": "734d3b17-e5b9-4883-8870-6bc54eedbaed",
         "task": "_intake"
+      }
+    },
+    "73788647-84ec-40a5-82de-e56179b3aaae": {
+      "fingerprint": "84e4d65932ff4abb3f3d8d6571c8c22ff8f9060520929fb81cc790c1d5fea019",
+      "result": {
+        "action": "enable",
+        "epoch": 0,
+        "lease": null,
+        "op": "73788647-84ec-40a5-82de-e56179b3aaae",
+        "state": "ready",
+        "submission": null,
+        "task": "T006"
       }
     },
     "73957d07-7d87-4720-a54e-89f563d9b65d": {
@@ -108123,7 +108154,7 @@
         "T005"
       ],
       "epoch": 0,
-      "gate": "Lane owners approve bounded run after preflight",
+      "gate": null,
       "human_owner": "Christopher",
       "id": "T006",
       "issue": 6,
