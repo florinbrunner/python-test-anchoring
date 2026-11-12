@@ -76706,6 +76706,31 @@
         "submission": null,
         "task": "T006"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794457168,
+      "command": {
+        "action": "claim",
+        "op": "eb08a838-b528-4aa3-a5c3-300c019317fa",
+        "session": "776b3204-64ab-4146-93b1-d218d915e2f6",
+        "task": "T006"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794460768,
+          "progress": "claimed",
+          "session": "776b3204-64ab-4146-93b1-d218d915e2f6",
+          "started_at": 1794457168
+        },
+        "op": "eb08a838-b528-4aa3-a5c3-300c019317fa",
+        "state": "leased",
+        "submission": null,
+        "task": "T006"
+      }
     }
   ],
   "intake": {
@@ -104872,6 +104897,24 @@
         "task": "_intake"
       }
     },
+    "eb08a838-b528-4aa3-a5c3-300c019317fa": {
+      "fingerprint": "d871eb7430f0b47a47ee0f788c4713f60c05b63fbe19a6ab2fb68465d8df8720",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794460768,
+          "progress": "claimed",
+          "session": "776b3204-64ab-4146-93b1-d218d915e2f6",
+          "started_at": 1794457168
+        },
+        "op": "eb08a838-b528-4aa3-a5c3-300c019317fa",
+        "state": "leased",
+        "submission": null,
+        "task": "T006"
+      }
+    },
     "ebc07619-38e5-4bba-8d7e-cac2bff32a48": {
       "fingerprint": "f940fa7991527ee88c86b9599beabbaca95df0b2292eecd04c394ab3d5fe5c2f",
       "result": {
@@ -108153,19 +108196,25 @@
         "T004",
         "T005"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T006",
       "issue": 6,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794460768,
+        "progress": "claimed",
+        "session": "776b3204-64ab-4146-93b1-d218d915e2f6",
+        "started_at": 1794457168
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "pilot-run"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Run and independently reproduce one honest development path"
     },
