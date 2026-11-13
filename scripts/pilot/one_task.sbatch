@@ -17,6 +17,13 @@ umask 077
 source_root=${1:?Verified source checkout required}
 input_dir=${2:?Prepared public inputs required}
 inference_python=${3:?Installed inference interpreter required}
+mode=${4:-initial}
+args=()
+case "$mode" in
+    initial) ;;
+    continuation) args+=(--continuation) ;;
+    *) printf 'Unknown pilot mode\n' >&2; exit 1 ;;
+esac
 [[ -d "$source_root" && -O "$source_root" && ! -L "$source_root" ]]
 [[ $source_root == /home/hice1/fbrunner3/python-test-anchoring/* && $source_root == "$(cd -- "$source_root" && pwd -P)" ]]
 [[ $inference_python == /home/hice1/fbrunner3/python-test-anchoring/setup-*/inference/bin/python ]]
@@ -26,4 +33,4 @@ unset PYTHONPATH PYTHONHOME
 mkdir -- "$source_root/runtime-home"
 export HOME="$source_root/runtime-home"
 cd -- "$source_root"
-exec "$inference_python" -s -m scripts.pilot.one_task run --root "$source_root" --inputs "$input_dir"
+exec "$inference_python" -s -m scripts.pilot.one_task run --root "$source_root" --inputs "$input_dir" "${args[@]}"

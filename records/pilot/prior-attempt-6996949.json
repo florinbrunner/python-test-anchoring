@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "evidence_type": "pilot_prior_attempt",
+  "job_id": "6996949",
+  "cluster": "ice-slurm",
+  "state": "FAILED",
+  "exit_code": "1:0",
+  "prior_gpu_seconds": 2,
+  "expected_requests": 6,
+  "attempted_requests": 0,
+  "reserved_gpu_seconds": 3540,
+  "original_launch_intent_identity": "sha256:7b1d7230ad3b6484db2c76ce9559f0c74dfb39f3ca797c8bea92c94f8cb33ec0",
+  "accounting": {
+    "path": "pilot-source-a44bdbd330e0/logs/accounting.txt",
+    "identity": "sha256:151e171db899af1c2268b404eaa3f1b288e6a76a347118bd925fa8dbe80f194c"
+  },
+  "outcome": {
+    "automatic_retry": false,
+    "error": "Checkpoint link differs from independent upstream identity",
+    "error_type": "ValueError",
+    "expected_requests": 6,
+    "status": "incomplete"
+  },
+  "owner_output_identity": "sha256:3e00f820ee34a83f7bac659b637134a5bc9128d4d61196e2821a3a76eca86b66",
+  "returned_archive_identity": "sha256:52f08c44f40f3aeab81662363f89d90f12834d2ac9f88c1fce4c4a6d733828b5",
+  "cpu_checkpoint_report": null,
+  "status": "Prior failure reconciled; actual CPU shard-content proof is pending. No continuation is launchable.",
+  "original_source": {
+    "checkout": "/home/hice1/fbrunner3/python-test-anchoring/pilot-source-a44bdbd330e0",
+    "run_id": "team18-pilot-a44bdbd330e0",
+    "commit_identity": "git:6d9e1b1033e9d118e70bedc893cb7d4b158e9bd6",
+    "inputs_identity": "sha256:2143f109eb10022c3d452a0c1bc1ef7a22664b2fe7460df0caf9d47fa114f5fb",
+    "environment_identity": "sha256:91a3f0018cd061107711bf5a1e96d3a5af31554e0c78ab5e91c140cc044dafd0"
+  },
+  "submit_utc": "2026-11-13T00:09:58Z",
+  "start_utc": "2026-11-13T01:59:52Z",
+  "end_utc": "2026-11-13T01:59:54Z",
+  "queue_seconds": 6594,
+  "source_user_item": "01a1d2ef-d3db-72a3-98be-1a6904b3b683"
+}

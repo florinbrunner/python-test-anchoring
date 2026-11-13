@@ -161,6 +161,7 @@ class OneTaskTests(unittest.TestCase):
         source.mkdir()
         (source / "config").mkdir()
         (source / "config/models.json").write_bytes((ROOT / "config/models.json").read_bytes())
+        (source / "SOURCE_COMMIT").write_text("a" * 40 + "\n")
         observed = (
             f"JobId=123 JobName={inputs['run_id']} UserId=fbrunner3(3030262) "
             "Account=coc QOS=coc-ice Partition=coc-gpu NumNodes=1 NumCPUs=4 "
@@ -174,6 +175,7 @@ class OneTaskTests(unittest.TestCase):
             patch.object(one_task, "device_check") as device,
             patch.object(one_task.pilot, "execute") as execute,
         ):
+            one_task.reserve_launch(source, self.root / "inputs")
             with self.assertRaisesRegex(ValueError, "resources"):
                 one_task.run(source, self.root / "inputs")
         device.assert_not_called()
@@ -249,6 +251,195 @@ class OneTaskTests(unittest.TestCase):
             authority = json.loads((source / "records/pilot/generation-authorization.json").read_text())
             self.assertEqual(len(authority["evidence"]), 3)
             self.assertTrue((self.root / "state/pilot-launch-intent.json").exists())
+
+    def continuation_fixture(self) -> tuple[Path, dict[str, Any], dict[str, Any]]:
+        """Small explicitly inert reports exercise admission, never real checkpoint proof."""
+        inputs = self.prepare()
+        source = self.root / "continuation-source"
+        source.mkdir()
+        (source / "config").mkdir()
+        for name in ("models.json", "research.json"):
+            (source / "config" / name).write_bytes((ROOT / "config" / name).read_bytes())
+        (source / "SOURCE_COMMIT").write_text("a" * 40 + "\n")
+        installed = self.root / "installed"
+        installed.mkdir()
+        env = json.loads(self.environment.read_text())
+        env["prefix"] = str(installed / "inference")
+        raw = canonical(env)
+        (installed / "environment.json").write_bytes(raw)
+        (self.root / "inputs/environment.json").write_bytes(raw)
+        inputs["environment_sha256"] = hashlib.sha256(raw).hexdigest()
+        inputs["environment_source"] = str(installed / "environment.json")
+        (self.root / "inputs/inputs.json").write_bytes(canonical(inputs))
+        old_root = self.root / "old-source"
+        (old_root / "logs").mkdir(parents=True)
+        (old_root / "records/pilot").mkdir(parents=True)
+        (old_root / "SOURCE_COMMIT").write_text("b" * 40 + "\n")
+        (old_root / "logs/accounting.txt").write_text("inert final failed-job accounting\n")
+        old = one_task.launch_intent(old_root, self.root / "inputs", inputs)
+        state = self.root / "state"
+        state.mkdir()
+        (state / "pilot-launch-intent.json").write_bytes(canonical(old))
+        report = {
+            "evidence_type": "read_only_cpu_checkpoint_content_verification",
+            "failed_job": "6996949;ice-slurm",
+            "run_id": inputs["run_id"],
+            "snapshot": inputs["snapshot"],
+            "inputs_sha256": one_task.sha_file(self.root / "inputs/inputs.json"),
+            "upstream_metadata_sha256": inputs["upstream_metadata_sha256"],
+            "snapshot_entries": {"names": sorted(inputs["upstream_files"])},
+            "prior_gpu_seconds": 2,
+            "total_gpu_budget_seconds": 3600,
+            "unallocated_gpu_budget_seconds": 3598,
+            "pilot_retry_submitted": False,
+            "files": [
+                dict(
+                    name=name,
+                    expected=expected,
+                    hash_status="complete",
+                    is_symlink=True,
+                    regular_file=True,
+                    size_matches=True,
+                    stable=True,
+                    content_oid_matches=True,
+                    bytes_hashed=expected["bytes"],
+                    **{"sha256" if expected["kind"] == "lfs" else "git_blob_sha1": expected["upstream_oid"]},
+                )
+                for name, expected in inputs["upstream_files"].items()
+            ],
+        }
+        (self.root / "inert-report.json").write_bytes(canonical(report))
+        prior = json.loads((ROOT / one_task.PRIOR_ATTEMPT).read_text())
+        prior.update(
+            original_source={
+                "checkout": old["checkout"],
+                "run_id": old["run_id"],
+                "commit_identity": "git:" + old["source_commit"],
+                "inputs_identity": "sha256:" + old["inputs_sha256"],
+                "environment_identity": "sha256:" + old["environment_sha256"],
+            },
+            original_launch_intent_identity="sha256:" + one_task.sha_file(state / "pilot-launch-intent.json"),
+            accounting={
+                "path": "old-source/logs/accounting.txt",
+                "identity": "sha256:" + one_task.sha_file(old_root / "logs/accounting.txt"),
+            },
+            cpu_checkpoint_report={
+                "path": "inert-report.json",
+                "identity": "sha256:" + one_task.sha_file(self.root / "inert-report.json"),
+            },
+            status="Inert regression fixture, not PACE evidence",
+        )
+        (old_root / "records/pilot/pilot-outcome.json").write_bytes(canonical(prior["outcome"]))
+        (source / "records/pilot").mkdir(parents=True)
+        (source / one_task.PRIOR_ATTEMPT).write_bytes(canonical(prior))
+        return source, inputs, prior
+
+    def test_one_continuation_preserves_old_intent_and_rejects_missing_or_changed_proof(self) -> None:
+        source, inputs, prior = self.continuation_fixture()
+        old_raw = (self.root / "state/pilot-launch-intent.json").read_bytes()
+        with patch.object(one_task.pilot, "COURSE", self.root):
+            prior["cpu_checkpoint_report"] = None
+            (source / one_task.PRIOR_ATTEMPT).write_bytes(canonical(prior))
+            with self.assertRaisesRegex(ValueError, "Actual successful CPU"):
+                one_task.reserve_launch(source, self.root / "inputs", continuation=True)
+            self.assertFalse((self.root / "state/pilot-continuation-intent.json").exists())
+            prior["cpu_checkpoint_report"] = {
+                "path": "inert-report.json",
+                "identity": "sha256:" + one_task.sha_file(self.root / "inert-report.json"),
+            }
+            (source / one_task.PRIOR_ATTEMPT).write_bytes(canonical(prior))
+            intent = one_task.reserve_launch(source, self.root / "inputs", continuation=True)
+            self.assertEqual((intent["prior_gpu_seconds"], intent["reserved_gpu_seconds"]), (2, 3540))
+            with self.assertRaises(FileExistsError):
+                one_task.reserve_launch(source, self.root / "inputs", continuation=True)
+            self.assertEqual((self.root / "state/pilot-launch-intent.json").read_bytes(), old_raw)
+            inputs["bundles"][0]["condition"] = "D"
+            (self.root / "inputs/inputs.json").write_bytes(canonical(inputs))
+            with patch.object(one_task, "device_check") as device:
+                with self.assertRaisesRegex(ValueError, "unchanged public inputs"):
+                    one_task.run(source, self.root / "inputs", continuation=True)
+            device.assert_not_called()
+
+    def test_continuation_rejects_incomplete_content_and_changed_prior_accounting(self) -> None:
+        source, inputs, prior = self.continuation_fixture()
+        report = json.loads((self.root / "inert-report.json").read_text())
+        report["files"][0]["content_oid_matches"] = False
+        (self.root / "inert-report.json").write_bytes(canonical(report))
+        prior["cpu_checkpoint_report"]["identity"] = "sha256:" + one_task.sha_file(
+            self.root / "inert-report.json"
+        )
+        (source / one_task.PRIOR_ATTEMPT).write_bytes(canonical(prior))
+        with patch.object(one_task.pilot, "COURSE", self.root):
+            with self.assertRaisesRegex(ValueError, "content verification failed"):
+                one_task.reserve_launch(source, self.root / "inputs", continuation=True)
+            (self.root / "old-source/logs/accounting.txt").write_text("changed accounting\n")
+            with self.assertRaisesRegex(ValueError, "accounting changed"):
+                one_task.reserve_launch(source, self.root / "inputs", continuation=True)
+
+    def test_changed_prior_after_reservation_fails_before_cuda(self) -> None:
+        source, inputs, prior = self.continuation_fixture()
+        with patch.object(one_task.pilot, "COURSE", self.root):
+            one_task.reserve_launch(source, self.root / "inputs", continuation=True)
+            prior["attempted_requests"] = 1
+            (source / one_task.PRIOR_ATTEMPT).write_bytes(canonical(prior))
+            with patch.object(one_task, "device_check") as device:
+                with self.assertRaisesRegex(ValueError, "zero-request failure"):
+                    one_task.run(source, self.root / "inputs", continuation=True)
+            device.assert_not_called()
+            self.assertFalse((self.root / "state/pilot-allocation.json").exists())
+
+    def test_continuation_carries_prior_usage_and_retains_all_six_requests(self) -> None:
+        source, inputs, prior = self.continuation_fixture()
+        observed = (
+            f"JobId=456 JobName={inputs['run_id']} UserId=fbrunner3(3030262) "
+            "Account=coc QOS=coc-ice Partition=coc-gpu NumNodes=1 NumCPUs=8 "
+            "NumTasks=1 Requeue=0 Restarts=0 JobState=RUNNING TimeLimit=00:59:00 "
+            "RunTime=00:00:01 AllocTRES=cpu=8,mem=32G,node=1,gres/gpu=1,gres/gpu:a100=1"
+        )
+        frozen = one_task.freeze_requests(inputs, InertTokenizer())
+
+        def execute(path: Path) -> list[dict[str, Any]]:
+            runtime = json.loads((source / "records/pilot/runtime-authorization.json").read_text())
+            self.assertEqual(
+                runtime["budget"],
+                {"total_gpu_seconds": 3600, "prior_gpu_seconds": 2, "reserved_gpu_seconds": 3540},
+            )
+            self.assertEqual(runtime["job"]["seconds"], 3540)
+            self.assertEqual(
+                json.loads((source / "records/pilot/generation-manifest.json").read_text()), frozen
+            )
+            return [{"status": "completed"} for _ in range(6)]
+
+        with (
+            patch.object(one_task.pilot, "COURSE", self.root),
+            patch.dict("os.environ", {"SLURM_JOB_ID": "456", "SLURM_CLUSTER_NAME": "ice-slurm"}),
+            patch.object(
+                one_task.sys,
+                "prefix",
+                json.loads((self.root / "installed/environment.json").read_text())["prefix"],
+            ),
+            patch.object(one_task.pilot, "observe_job", return_value=observed),
+            patch.object(one_task.pilot, "verify_environment"),
+            patch.object(one_task, "checkpoint", return_value={"fixture": True}),
+            patch.object(one_task, "device_check", return_value={"fixture": True}),
+            patch.object(
+                one_task.importlib,
+                "import_module",
+                return_value=SimpleNamespace(
+                    AutoTokenizer=SimpleNamespace(from_pretrained=lambda *a, **k: InertTokenizer())
+                ),
+            ),
+            patch.object(one_task.pilot, "execute", side_effect=execute),
+        ):
+            one_task.reserve_launch(source, self.root / "inputs", continuation=True)
+            self.assertEqual(
+                one_task.run(source, self.root / "inputs", continuation=True)["completed_requests"], 6
+            )
+        authority = json.loads((source / "records/pilot/generation-authorization.json").read_text())
+        self.assertIn(
+            {"path": one_task.PRIOR_ATTEMPT, "sha256": one_task.sha_file(source / one_task.PRIOR_ATTEMPT)},
+            authority["evidence"],
+        )
 
 
 if __name__ == "__main__":

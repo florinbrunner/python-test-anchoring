@@ -9,10 +9,12 @@ at most 24,576 output tokens. Settings and prompt text come from the existing
 [prompt contract](../../config/inference/prompt-contract.json). This pilot cannot
 establish hypothesis support or substitute for held-out evaluation.
 
-The course environment was installed by CPU job 6973085. Its exact package
-inventory is setup evidence; GPU/model compatibility and genuine pilot generation
-remain unverified until the actual run returns evidence. November 19 readiness
-and November 26 recovery remain the project targets.
+The course environment was installed by CPU job 6973085. Pilot job 6996949 failed
+on November 13 UTC after two allocated GPU seconds, before checkpoint content
+verification, CUDA/BF16 checks, tokenizer freeze or generation. Zero of six requests
+were attempted. This is an infrastructure failure, not a scientific result.
+GPU/model compatibility and genuine pilot generation remain unverified.
+November 19 readiness and November 26 recovery remain the project targets.
 
 ## One local preparation, one GPU job
 
@@ -56,6 +58,40 @@ allocation and preserves every raw output and receipt. All startup, checks, mode
 load and failures consume the same one-GPU-hour budget. An infrastructure failure
 stops the run; missing or failed cells remain in the denominator. No automatic
 retry, resampling, output repair or generated-Python execution occurs on PACE.
+
+## Prepared continuation after the checkpoint failure
+
+The [prior-attempt record](../../records/pilot/prior-attempt-6996949.json) retains
+the failed job, final accounting identity, original source/input/environment
+identities, outcome and returned-evidence identities. The original course
+`state/pilot-launch-intent.json`, source directory and artifacts remain unchanged.
+Two seconds remain charged against the original 3,600-second total, leaving
+3,598 seconds unallocated.
+
+The assembler supports one explicit `--continuation` mode for this failure.
+It requires the original intent's exact digest, unchanged public inputs and run ID,
+unchanged terminal accounting and outcome, no prior generation evidence, and an
+actual CPU report verifying all ten checkpoint files against upstream identities.
+The first CPU diagnostic verified six Git files; it did not hash the four weight
+shards because their observed links use the same hub's shared blob store. The
+follow-up content report is still pending. Its reference remains `null` in the
+tracked prior-attempt record, so continuation admission currently fails. Inert
+test reports are fixtures and never substitute for that evidence.
+
+After actual proof and exact source review, continuation intent uses the separate
+write-once `state/pilot-continuation-intent.json`. It carries two prior GPU seconds
+and reserves 3,540 seconds, within the remaining budget. The runtime and allocation
+retain the same accounting. A repeated or uncertain submission consumes this intent;
+it does not permit another submission. An unexpected existing allocation still
+requires reconciliation and must never be deleted to make a continuation work.
+
+Continuation uses a fresh source/output directory and the original `inputs.json`
+bytes, preserving all six request IDs, seeds, prompts and settings. The batch script
+accepts `continuation` as its fourth argument. Its initial one-hour Slurm header
+remains unchanged: any future reviewed continuation submission must explicitly set
+`--time=00:59:00`, matching the 3,540-second reservation. No executable continuation
+submission block has been prepared or launched. Prepared source and fixture checks
+are not actual pilot completion or T006 acceptance.
 
 ## Completion and independent replay
 
