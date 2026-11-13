@@ -348,6 +348,130 @@ class PilotDriverTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing snapshot"):
             pilot.verify_checkpoint(checkpoint, self.manifest["model"])
 
+    def shared_checkpoint(self):
+        root = self.course / "hub/models--meta-llama--Llama-3.1-8B-Instruct"
+        blobs = root / "blobs"
+        blobs.mkdir(parents=True)
+        revision = self.manifest["model"]["revision"]
+        snap = root / "snapshots" / revision
+        snap.mkdir(parents=True)
+        shard_names = [f"model-{n:05d}-of-00004.safetensors" for n in range(1, 5)]
+        contents = {name: b"{}" for name in pilot.FILES}
+        contents["model.safetensors.index.json"] = canonical({"weight_map": dict(enumerate(shard_names))})
+        contents.update({name: f"inert shard {name}".encode() for name in shard_names})
+        files, profile = {}, {}
+        for name, raw in contents.items():
+            kind = "lfs" if name in shard_names else "git"
+            oid = (
+                hashlib.sha256(raw).hexdigest()
+                if kind == "lfs"
+                else hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+            )
+            if kind == "lfs":
+                local_name = hashlib.sha256(b"local object name" + raw).hexdigest()
+                relative = f"{local_name[:2]}/{local_name}"
+                target = root.parent / "blobs" / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(raw)
+                (blobs / oid).symlink_to(target)
+                profile[name] = ("sha256:" + oid, relative)
+            else:
+                (blobs / oid).write_bytes(raw)
+            (snap / name).symlink_to(f"../../blobs/{oid}")
+            files[name] = {
+                "sha256": hashlib.sha256(raw).hexdigest(),
+                "bytes": len(raw),
+                "kind": kind,
+                "upstream_oid": oid,
+            }
+        return {
+            "snapshot": str(snap),
+            "blob_root": str(blobs),
+            "files": files,
+            "upstream_revision_url": f"https://huggingface.co/{pilot.PRIMARY}/tree/{revision}",
+        }, profile
+
+    def test_shared_checkpoint_streams_all_four_shards_and_refuses_corruption(self):
+        checkpoint, profile = self.shared_checkpoint()
+        snapshot = Path(checkpoint["snapshot"])
+        with (
+            patch.object(pilot, "SHARED_REVISION", self.manifest["model"]["revision"]),
+            patch.object(pilot, "SHARED_SHARDS", profile),
+        ):
+            self.assertEqual(pilot.verify_checkpoint(checkpoint, self.manifest["model"]), snapshot)
+            for name in profile:
+                target = (snapshot / name).resolve()
+                original = target.read_bytes()
+                target.write_bytes(b"x" * len(original))
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, name + ":.*hash mismatch"):
+                    pilot.verify_checkpoint(checkpoint, self.manifest["model"])
+                target.write_bytes(original)
+
+    def test_shared_checkpoint_refuses_wrong_target_raw_link_and_identity(self):
+        checkpoint, profile = self.shared_checkpoint()
+        snapshot, blobs = Path(checkpoint["snapshot"]), Path(checkpoint["blob_root"])
+        name = next(iter(profile))
+        entry = checkpoint["files"][name]
+        link = snapshot / name
+        with (
+            patch.object(pilot, "SHARED_REVISION", self.manifest["model"]["revision"]),
+            patch.object(pilot, "SHARED_SHARDS", profile),
+        ):
+            original = os.readlink(link)
+            target = link.resolve()
+            link.unlink()
+            link.symlink_to(target)
+            with self.assertRaisesRegex(ValueError, name + ":.*target/size"):
+                pilot.verify_checkpoint(checkpoint, self.manifest["model"])
+            link.unlink()
+            link.symlink_to(original)
+            blob_link = blobs / entry["upstream_oid"]
+            blob_link.unlink()
+            foreign = self.course / target.name
+            foreign.write_bytes(target.read_bytes())
+            blob_link.symlink_to(foreign)
+            with self.assertRaisesRegex(ValueError, name + ":.*target/size"):
+                pilot.verify_checkpoint(checkpoint, self.manifest["model"])
+            blob_link.unlink()
+            blob_link.symlink_to(target)
+            for field, value in [("kind", "git"), ("upstream_oid", "0" * 64)]:
+                saved = entry[field]
+                entry[field] = value
+                with self.subTest(field=field), self.assertRaisesRegex(ValueError, name + ":"):
+                    pilot.verify_checkpoint(checkpoint, self.manifest["model"])
+                entry[field] = saved
+            with patch.object(pilot, "SHARED_REVISION", "0" * 40):
+                with self.assertRaisesRegex(ValueError, name + ":.*target/size"):
+                    pilot.verify_checkpoint(checkpoint, self.manifest["model"])
+
+    def test_checkpoint_refuses_link_changed_during_streaming_even_to_same_target(self):
+        checkpoint = self.checkpoint()
+        name = next(iter(checkpoint["files"]))
+        link = Path(checkpoint["snapshot"]) / name
+        original_fdopen = os.fdopen
+
+        def changing_fdopen(*args, **kwargs):
+            stream = original_fdopen(*args, **kwargs)
+            original_read = stream.read
+            changed = False
+
+            def read(size):
+                nonlocal changed
+                result = original_read(size)
+                if not changed:
+                    old = os.readlink(link)
+                    link.unlink()
+                    link.symlink_to(old)
+                    changed = True
+                return result
+
+            stream.read = read
+            return stream
+
+        with patch.object(pilot.os, "fdopen", side_effect=changing_fdopen):
+            with self.assertRaisesRegex(ValueError, name + ":.*changed while hashing"):
+                pilot.verify_checkpoint(checkpoint, self.manifest["model"])
+
 
 if __name__ == "__main__":
     unittest.main()

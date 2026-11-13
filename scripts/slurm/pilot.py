@@ -14,6 +14,7 @@ import pwd
 import re
 import shlex
 import signal
+import stat
 import subprocess
 import sys
 import time
@@ -43,6 +44,27 @@ FILES = {
     "tokenizer_config.json",
     "special_tokens_map.json",
     "model.safetensors.index.json",
+}
+
+# Exact paths observed in CPU job 7001290; object names are not content hashes.
+SHARED_REVISION = "0e9e39f249a16976918f6564b8830bc894c89659"
+SHARED_SHARDS = {
+    "model-00001-of-00004.safetensors": (
+        "sha256:2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+        "37/37e46c41d055c1b298309131cad034dba275c05a3215d27d33af8034753c8087",
+    ),
+    "model-00002-of-00004.safetensors": (
+        "sha256:09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+        "34/34a702f221ae1d749c3b638c6e59e1590c44b7044bfffdcfd3f709633ce53be4",
+    ),
+    "model-00003-of-00004.safetensors": (
+        "sha256:fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+        "b8/b85fa10bd12d4ea01487c18eae95c3261e97514648772d0b2883b67cb164c9d2",
+    ),
+    "model-00004-of-00004.safetensors": (
+        "sha256:92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+        "41/41dde9eee68695933ec2df79ba83ba26d296aa922d096f3d6cba7103fab06563",
+    ),
 }
 
 
@@ -233,6 +255,72 @@ def reserve_allocation(runtime: dict[str, Any], runtime_sha: str) -> None:
             write_once(path, canonical(value))
 
 
+def checkpoint_target(
+    snapshot: Path, blobs: Path, name: str, entry: dict[str, Any], model: dict[str, Any]
+) -> Path:
+    """Admit model-local blobs or the four observed pinned shared-store targets."""
+    path = snapshot / name
+    if Path(name).name != name or name in {".", ".."}:
+        raise ValueError(f"{name}: checkpoint filename escapes snapshot")
+    target = path.resolve(strict=True)
+    if not path.is_symlink() or snapshot.resolve() != snapshot or blobs.resolve() != blobs:
+        raise ValueError(f"{name}: checkpoint target/size provenance differs (symlink namespace)")
+    direct = target.parent == blobs and target.name == entry["upstream_oid"]
+    if not direct:
+        profile = SHARED_SHARDS.get(name)
+        shared = blobs.parent.parent / "blobs"
+        expected = shared / profile[1] if profile else None
+        if (
+            model["id"] != PRIMARY
+            or model["revision"] != SHARED_REVISION
+            or model["tokenizer_revision"] != SHARED_REVISION
+            or snapshot.parent.parent.name != "models--meta-llama--Llama-3.1-8B-Instruct"
+            or profile is None
+            or entry["kind"] != "lfs"
+            or "sha256:" + entry["upstream_oid"] != profile[0]
+            or os.readlink(path) != f"../../blobs/{entry['upstream_oid']}"
+            or target != expected
+            or shared.resolve() != shared
+            or target.parent.resolve() != target.parent
+        ):
+            raise ValueError(f"{name}: checkpoint target/size differs from reviewed upstream provenance")
+    observed = target.stat()
+    if not stat.S_ISREG(observed.st_mode) or observed.st_size != entry["bytes"]:
+        raise ValueError(f"{name}: checkpoint target/size differs from reviewed upstream provenance")
+    return target
+
+
+def checkpoint_identity(path: Path) -> tuple[Any, ...]:
+    value = path.lstat()
+    return (
+        value.st_dev,
+        value.st_ino,
+        value.st_mode,
+        value.st_size,
+        value.st_mtime_ns,
+        value.st_ctime_ns,
+        os.readlink(path) if stat.S_ISLNK(value.st_mode) else None,
+    )
+
+
+def checkpoint_state(
+    snapshot: Path, blobs: Path, name: str, entry: dict[str, Any], model: dict[str, Any]
+) -> tuple[Path, dict[Path, tuple[Any, ...]]]:
+    target = checkpoint_target(snapshot, blobs, name, entry, model)
+    paths = {
+        snapshot,
+        snapshot.parent,
+        blobs,
+        blobs.parent,
+        blobs.parent.parent,
+        snapshot / name,
+        blobs / entry["upstream_oid"],
+        target,
+        target.parent,
+    }
+    return target, {path: checkpoint_identity(path) for path in paths}
+
+
 def verify_checkpoint(checkpoint: dict[str, Any], model: dict[str, Any]) -> Path:
     keys(checkpoint, {"snapshot", "blob_root", "upstream_revision_url", "files"}, "checkpoint")
     snapshot = Path(checkpoint["snapshot"])
@@ -256,39 +344,83 @@ def verify_checkpoint(checkpoint: dict[str, Any], model: dict[str, Any]) -> Path
         raise ValueError("incomplete checkpoint manifest")
     if {p.name for p in snapshot.iterdir()} != set(files):
         raise ValueError("unexpected or missing snapshot files")
+    index: dict[str, Any] = {}
+    verified: dict[str, tuple[Path, dict[Path, tuple[Any, ...]]]] = {}
     for name, entry in files.items():
         if Path(name).name != name or name in {".", ".."}:
-            raise ValueError("checkpoint filename escapes snapshot")
-        keys(entry, {"sha256", "bytes", "upstream_oid", "kind"}, "checkpoint file")
+            raise ValueError(f"{name}: checkpoint filename escapes snapshot")
+        keys(entry, {"sha256", "bytes", "upstream_oid", "kind"}, f"checkpoint file {name}")
         sha(entry["sha256"])
         if type(entry["bytes"]) is not int or entry["bytes"] <= 0:
-            raise ValueError("checkpoint file size invalid")
-        path = snapshot / name
-        target = path.resolve(strict=True)
-        if (
-            not path.is_symlink()
-            or target.parent != blobs.resolve()
-            or not target.is_file()
-            or target.name != entry["upstream_oid"]
-            or target.stat().st_size != entry["bytes"]
-        ):
-            raise ValueError("cache symlink target/size differs from reviewed upstream provenance")
-        digest = hashlib.sha256()
-        git_digest = hashlib.sha1(f"blob {entry['bytes']}\0".encode())
-        with path.open("rb") as stream:
-            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-                digest.update(chunk)
-                git_digest.update(chunk)
-        if digest.hexdigest() != entry["sha256"]:
-            raise ValueError("checkpoint content hash mismatch")
-        upstream = digest.hexdigest() if entry["kind"] == "lfs" else git_digest.hexdigest()
-        if entry["kind"] not in {"lfs", "git"} or upstream != entry["upstream_oid"]:
-            raise ValueError("checkpoint upstream object identity mismatch")
-    index = json.loads((snapshot / "model.safetensors.index.json").read_text())
+            raise ValueError(f"{name}: checkpoint file size invalid")
+        try:
+            target, before = checkpoint_state(snapshot, blobs, name, entry, model)
+            digest = hashlib.sha256()
+            git_digest = hashlib.sha1(f"blob {entry['bytes']}\0".encode())
+            index_bytes = bytearray()
+            with os.fdopen(os.open(target, os.O_RDONLY | os.O_NOFOLLOW), "rb") as stream:
+                opened = os.fstat(stream.fileno())
+                if (
+                    not stat.S_ISREG(opened.st_mode)
+                    or opened.st_size != entry["bytes"]
+                    or checkpoint_identity(target)[:6]
+                    != (
+                        opened.st_dev,
+                        opened.st_ino,
+                        opened.st_mode,
+                        opened.st_size,
+                        opened.st_mtime_ns,
+                        opened.st_ctime_ns,
+                    )
+                ):
+                    raise ValueError(f"{name}: checkpoint opened target changed")
+                read_bytes = 0
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    read_bytes += len(chunk)
+                    if read_bytes > entry["bytes"]:
+                        raise ValueError(f"{name}: checkpoint grew while hashing")
+                    digest.update(chunk)
+                    git_digest.update(chunk)
+                    if name == "model.safetensors.index.json":
+                        index_bytes.extend(chunk)
+                after_open = os.fstat(stream.fileno())
+                if (
+                    opened.st_dev,
+                    opened.st_ino,
+                    opened.st_mode,
+                    opened.st_size,
+                    opened.st_mtime_ns,
+                    opened.st_ctime_ns,
+                ) != (
+                    after_open.st_dev,
+                    after_open.st_ino,
+                    after_open.st_mode,
+                    after_open.st_size,
+                    after_open.st_mtime_ns,
+                    after_open.st_ctime_ns,
+                ) or read_bytes != entry["bytes"]:
+                    raise ValueError(f"{name}: checkpoint opened file changed while hashing")
+            if checkpoint_state(snapshot, blobs, name, entry, model) != (target, before):
+                raise ValueError(f"{name}: checkpoint link or target changed while hashing")
+            verified[name] = (target, before)
+            if digest.hexdigest() != entry["sha256"]:
+                raise ValueError(f"{name}: checkpoint content hash mismatch")
+            upstream = digest.hexdigest() if entry["kind"] == "lfs" else git_digest.hexdigest()
+            if entry["kind"] not in {"lfs", "git"} or upstream != entry["upstream_oid"]:
+                raise ValueError(f"{name}: checkpoint upstream object identity mismatch")
+            if name == "model.safetensors.index.json":
+                index = json.loads(index_bytes)
+        except OSError as exc:
+            raise ValueError(f"{name}: checkpoint file/link unavailable: {exc.strerror}") from exc
     shards = set(index["weight_map"].values())
     actual_shards = {n for n in files if n.endswith(".safetensors")}
     if not shards or shards != actual_shards or set(files) != FILES | shards:
         raise ValueError("index shard manifest incomplete or unexpected")
+    if {p.name for p in snapshot.iterdir()} != set(files):
+        raise ValueError("snapshot membership changed while hashing")
+    for name, expected in verified.items():
+        if checkpoint_state(snapshot, blobs, name, files[name], model) != expected:
+            raise ValueError(f"{name}: checkpoint link or target changed before completion")
     return snapshot
 
 
