@@ -26,10 +26,14 @@ the Mac launcher.
 
 1. Choose your own name and open a packet from your queue. The team view shows the
    allocation of work, not other people's verdicts or explanations.
-2. Read the proposed specification and domain beside the upstream contract. Trace
-   the reference before optionally revealing AI-prepared reasoning. The app's
-   navigation prompts are also AI-prepared assistance.
-3. Inspect selected original cases and separate controls. Original values, runtime
+2. Read the public specification and proposed domain first. Privately write your
+   own interpretation, initial judgment and uncertainty before opening reference
+   code, evaluator cases, raw proposals or AI reasoning. Preserve those initial notes in your
+   existing rationale, and disclose any earlier exposure. This is an inspection
+   order, not another approval stage.
+3. Then trace the reference and inspect selected original cases and separate
+   controls before optionally revealing AI-prepared reasoning. The app's navigation
+   prompts are also AI-prepared assistance. Original values, runtime
    encodings, expected values and types are displayed as exact strings; browser
    number conversion cannot round large integers. Upstream-only cases stay distinct.
 4. Inspect the retained execution evidence and its limitations. Batch summaries
@@ -40,11 +44,65 @@ the Mac launcher.
    prior exposure and assistance, then affirm and save the review record. Approval
    is never preselected. Reject and unresolved are valid outcomes.
 
+Keep each reviewer's rationale and verdict private until both assigned humans have
+submitted their independent records. On separate computers, use personal workspaces
+and export each person's own records for the lead. On a shared computer, select only
+your own identity; the lead withholds the other person's export until both submit.
+An immutable submission locks that individual's attestation. The app does not
+authenticate identity, prevent another identity from being selected, enforce the
+public-first viewing order or provide a paired-review reveal lock. Record actual
+exposure and chronology; never infer blinding from navigation or a timestamp.
+
 The nine reference packets have six assigned reviews per person. The existing seven
 pairs remain as agreed: Florin/Aarnav for 555 and 100; Florin/Christopher for 77 and
 308; Aarnav/Christopher for 567, 57 and 226. New pairings are explicitly proposed:
 Florin/Aarnav for 554 and Florin/Christopher for 11. Florin's separate 429 oracle
 review is additional. These assignments do not transfer T011 candidate custody.
+
+## Shared preparation and batching
+
+Florin retained two independent human semantic reviews for all 120 tasks on November
+13. Simplification concerns preparation and mechanical duplication; the separate
+two-human assertion audit and every scientific eligibility gate remain unchanged.
+
+For each material version, prepare one committed, digest-bound packet and a single
+set of technical evidence for both reviewers. Reuse its source/material hashes,
+preparation plan, isolated execution receipts, command/environment/profile records
+and retained output links. The lead links the matching complete evidence from the
+existing [validation records](curation-validation.md) in the batch's existing
+Issue/PR. The app displays a bound batch summary, not all raw request or isolation
+evidence; follow those existing records when inspecting the technical claim.
+For the current reference batches, the complete accounts and retained evidence
+links are under [four reference packets](curation-validation.md#four-development-reference-packets),
+[three-reference subset](curation-validation.md#three-reference-subset-isolated-validation-t036)
+and [completed third batch](curation-validation.md#third-batch-completed-isolated-reference-validation).
+Neither reviewer needs a duplicate mechanical run merely because two humans review
+the material. Disputed evidence or changed execution inputs require reconciliation
+and appropriate reruns in verified isolation under existing task and execution
+authority, preserving every earlier attempt.
+
+Both humans still independently judge the specification, domain, reference and,
+at the appropriate existing stage, designated defect and witness. Shared execution
+evidence supplies neither human verdict. These nine app packets are specification/
+reference reviews; the separate 429 packet is oracle-only. Neither approves defects
+or witnesses, and this catalog is not an all-120 review queue. Continue later stages
+through the existing T011 records/Issue workflow and required reviews before defect
+preparation. Preserve original sources, exposure history and completed reviews;
+changed material requires the existing version-bound re-review rather than reuse of
+an old approval for different bytes.
+
+Batch packet preparation and reviewer assignments within the existing lanes and
+selection/exposure order. Use the agreed pairs above; keep the two explicitly
+proposed pairings labelled as proposed. Reviewers can work independently on the same
+prepared batch. T011 retains candidate custody, and the development exposure boundary
+still precedes held-out inspection. No new service, packet system or approval stage
+is needed for this procedural reuse.
+
+Record self-reported active review minutes and correction minutes separately in the
+existing rationale or batch Issue/PR, excluding idle time and noting prior exposure.
+The app's save/submission timestamps are not an active-time measurement. Measure
+actual review and correction effort across representative packets before forecasting
+savings; the required number of independent human semantic judgments is unchanged.
 
 ## Evidence, identity and reconciliation
 
