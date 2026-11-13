@@ -81819,6 +81819,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794543787,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+          "base": "main",
+          "epoch": 1,
+          "head": "436ac525255fadbf00b59767ef1ad5d2e94e2763",
+          "merge_commit": "e1ad9b551f88ca0d7d7d7cd3ba5e1e42601e9445",
+          "merged": true,
+          "pr": 139,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T044"
+        },
+        "op": "e7ed04b1-f8cc-4e38-bf7f-46cca5a0ddc7",
+        "pr": 139,
+        "task": "T044"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794546929,
+          "progress": "Implemented exact four shared checkpoint path mappings, full streaming and stable opened/link identity checks, verified-byte index parsing, and inert corruption/wrong-target/changed-link regressions. Sixteen focused tests pass; final make check and dependency audits in progress. No actual weight integrity or GPU authorization claimed.",
+          "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+          "started_at": 1794543057
+        },
+        "op": "e7ed04b1-f8cc-4e38-bf7f-46cca5a0ddc7",
+        "state": "done",
+        "submission": {
+          "head": "436ac525255fadbf00b59767ef1ad5d2e94e2763",
+          "pr": 139,
+          "submitted_at": 1794543565
+        },
+        "task": "T044"
+      }
     }
   ],
   "intake": {
@@ -111079,6 +111121,28 @@
         "task_count": 44
       }
     },
+    "e7ed04b1-f8cc-4e38-bf7f-46cca5a0ddc7": {
+      "fingerprint": "6972374323e660e877abd151afa01a85fc7b28a1c21c5479c26f5ea208ac5977",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794546929,
+          "progress": "Implemented exact four shared checkpoint path mappings, full streaming and stable opened/link identity checks, verified-byte index parsing, and inert corruption/wrong-target/changed-link regressions. Sixteen focused tests pass; final make check and dependency audits in progress. No actual weight integrity or GPU authorization claimed.",
+          "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+          "started_at": 1794543057
+        },
+        "op": "e7ed04b1-f8cc-4e38-bf7f-46cca5a0ddc7",
+        "state": "done",
+        "submission": {
+          "head": "436ac525255fadbf00b59767ef1ad5d2e94e2763",
+          "pr": 139,
+          "submitted_at": 1794543565
+        },
+        "task": "T044"
+      }
+    },
     "e80f41a1-a4a2-41ef-8d6e-f855c146183e": {
       "fingerprint": "c32d0038dc17f2a7f5fe9e5f0fcda3ae37113bb18f5438f28a526392340d52d5",
       "result": {
@@ -116852,13 +116916,14 @@
         "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
         "started_at": 1794543057
       },
+      "merge_commit": "e1ad9b551f88ca0d7d7d7cd3ba5e1e42601e9445",
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "436ac525255fadbf00b59767ef1ad5d2e94e2763",
         "pr": 139,
