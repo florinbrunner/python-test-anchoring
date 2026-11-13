@@ -1,115 +1,96 @@
 # One-task development pilot
 
-## Scope and current evidence
+## Actual result and limits
 
-T006 prepares one approved development task, Mbpp/4, using the primary pinned
-Llama model. Conditions A and B each retain seeds 11, 22 and 33: **six requests**,
-at most 24,576 output tokens. Settings and prompt text come from the existing
-[research configuration](../../config/research.json) and
-[prompt contract](../../config/inference/prompt-contract.json). This pilot cannot
-establish hypothesis support or substitute for held-out evaluation.
+The genuine Mbpp/4 development pilot completed all six frozen requests: conditions
+A and B, each with seeds 11, 22 and 33, using the pinned primary Llama model.
+Continuation job `7003345;ice-slurm` completed with exit `0:0` on November 13 UTC.
+Its actual allocation was 410 seconds; the earlier failed job consumed 2 seconds.
+**Total actual GPU use was 412 seconds of the original 3,600-second budget.**
+The 3,540-second continuation reservation was a limit, not consumed GPU time.
+The unused budget does not authorize another launch or regeneration.
 
-The course environment was installed by CPU job 6973085. Pilot job 6996949 failed
-on November 13 UTC after two allocated GPU seconds, before checkpoint content
-verification, CUDA/BF16 checks, tokenizer freeze or generation. Zero of six requests
-were attempted. This is an infrastructure failure, not a scientific result.
-GPU/model compatibility and genuine pilot generation remain unverified.
-November 19 readiness and November 26 recovery remain the project targets.
+All six unchanged model outputs contain Markdown code fences. In the verified Mac
+sandbox, the frozen grammar rejected every raw suite as `invalid / forbidden`
+before pytest collection. No test cases were collected or executed. All six cells
+remain in the denominator and score zero: **A: 0/3 valid; B: 0/3 valid**.
+There is no observed valid-suite defect sensitivity or evidence of anchoring.
+This is a completed development path with an unsuccessful suite-validity outcome,
+not a held-out result, successful generated test suite or hypothesis test.
 
-## One local preparation, one GPU job
+The lead did not remove fences, repair assertions, omit failures, select new seeds
+or regenerate any output. Apparent out-of-domain cases in inert output text were
+not separately executed. The grammar and scoring rules remain unchanged.
 
-The trusted [assembler](../../scripts/pilot/one_task.py) validates Mbpp/4 with the
-default two-human approval gate locally, then exports only its A/B generation
-bundles and approval/material identities. References, witness values, hidden tests
-and evaluator payloads are not transferred to the model-generation checkout.
+## Preserved evidence and accounting
 
-```sh
-python -m scripts.pilot.one_task prepare --root "$root" \
-  --upstream "$upstream_metadata" --environment "$installed_environment" \
-  --output "$fresh_inputs"
-```
+The [inventory](../../records/pilot/retained-evidence-7003345.json) describes the
+125,982-byte [evidence bundle](../../records/pilot/retained-evidence-7003345.tar.gz):
+99 regular files, totaling 547,676 expanded bytes. It preserves exact raw suites,
+attempts, backend outputs, generation receipts, manifests, authorization records,
+original owner output and archive, scheduler logs, Mac outer receipts, review
+reports and operational commands. Generated Python remains inert archived data;
+repository checks do not parse or format it as maintained source.
 
-The lead reviews the exact source and prepared input package. Immediately before
-`sbatch`, the same block runs the stdlib-only `intent --root "$source" --inputs
-"$inputs"` action with the known base Python. This writes one immutable course
-launch/budget intent containing the source commit, input digest, run ID and full
-3,600-second reservation. A failed or uncertain submission keeps this intent for
-accounting reconciliation; it does not permit another automatic submission.
+The archive identity is
+`sha256:67b3fbcc3cdb08b77c504202bdcd4d8872d44d34544c857e030d3d5351214a44`.
+Its original returned PACE archive is also retained byte-for-byte inside the bundle.
+The independent generation audit passed 43 checks, including original public-input
+and environment identities, all ten checkpoint objects, both human material
+approvals, request settings and all six attempt/output/receipt chains.
 
-The source package includes its exact `SOURCE_COMMIT` identity. This is routine
-approval of the deterministic development freeze, not a new human scope question.
-Independent upstream file identities are obtained from the pinned repository
-metadata, then compared with complete bytes in the existing read-only cache.
-No model download or T+ID environment/cache write is permitted.
-
-The [batch job](../../scripts/pilot/one_task.sbatch) requests one A100, eight CPUs,
-32 GiB RAM and at most one hour. Submit once using the prepared `run_id` as the
-job name, clean Slurm option environment, the known `/opt/slurm/current/bin/sbatch`,
-`--clusters=ice-slurm --parsable --wait`, and separate retained stdout/stderr. The
-lead supplies one concrete source/input transfer and submission block; no held-job
-release, callback or extra approval stage is needed.
-
-Inside the allocation, the assembler verifies actual scheduler resources, current
-installed inventory, full checkpoint/Git-LFS object hashes and one BF16 CUDA kernel.
-It freezes the actual tokenizer/template, all six prompts/token IDs, environment,
-job identity, human/data evidence and inclusive budget before the first model output.
-It then calls the existing reviewed pilot driver, which reserves the immutable
-allocation and preserves every raw output and receipt. All startup, checks, model
-load and failures consume the same one-GPU-hour budget. An infrastructure failure
-stops the run; missing or failed cells remain in the denominator. No automatic
-retry, resampling, output repair or generated-Python execution occurs on PACE.
-
-## Prepared continuation after the checkpoint failure
+| Observation | Actual retained evidence |
+| --- | --- |
+| First GPU attempt | Job 6996949 failed after 2 allocated seconds, before checkpoint verification or generation; 0/6 attempted |
+| Checkpoint content | CPU job 7002048 verified all six Git/config/tokenizer files and four LFS shards; see the [positive report](../../records/pilot/checkpoint-content-7002048.json) |
+| Continuation source | Exact reviewed source `d2777b3bbdefd888c7789f26985594e63d7e7e49`; original run ID and public-input bytes unchanged |
+| Queue | Submitted 05:04:51 UTC; started 07:04:46 UTC: 7,195 seconds waiting |
+| Allocation | Started 07:04:46 UTC; ended 07:11:36 UTC: 410 seconds, one A100 80 GB PCIe, eight CPUs and 32 GiB |
+| Runtime | Full checkpoint verification, installed inventory, tokenizer/template freeze and actual BF16 CUDA kernel passed |
+| Generation | 6/6 completed, all finish reasons `stop`; 2,423 output tokens retained |
+| Disconnect | SSH disconnected after the submission response; the same job was reconciled without resubmission |
+| Final lookup | Completed accounting exited 0; the later live `scontrol` lookup reported an unavailable job ID, which does not contradict final accounting |
 
 The [prior-attempt record](../../records/pilot/prior-attempt-6996949.json) retains
-the failed job, final accounting identity, original source/input/environment
-identities, outcome and returned-evidence identities. The original course
-`state/pilot-launch-intent.json`, source directory and artifacts remain unchanged.
-Two seconds remain charged against the original 3,600-second total, leaving
-3,598 seconds unallocated.
+the initial failure and its original identities. The separate continuation intent
+reserved 3,540 seconds plus the prior 2 within the same 3,600-second cap. Original
+intents and allocation records were preserved; no automatic retry or budget reset
+occurred. No reference, witness, hidden test or execution feedback entered generation.
 
-The assembler supports one explicit `--continuation` mode for this failure.
-It requires the original intent's exact digest, unchanged public inputs and run ID,
-unchanged terminal accounting and outcome, no prior generation evidence, and an
-actual CPU report verifying all ten checkpoint files against upstream identities.
-The first CPU diagnostic verified six Git files; it did not hash the four weight
-shards because their observed links use the same hub's shared blob store.
-[CPU content check 7002048](../../records/pilot/checkpoint-content-7002048.json)
-then verified all six Git files and four LFS shards, including complete byte counts,
-upstream content identities and stable opened files. It used two CPUs, 8 GiB and no
-GPU. The original returned output was partial: the full report was reconstructed
-from its ten complete rows and the reviewed inspector's deterministic fields, then
-matched exactly to the report checksum printed on PACE. The inspector completion
-marker and epilog were retained; final Slurm state and exit code were not observed.
-The prior-attempt record now binds this exact positive report. Inert test reports
-remain fixtures and never substitute for that actual evidence.
+## Verified isolated assessment and independent replay
 
-After exact source and operational-package review, continuation intent uses the separate
-write-once `state/pilot-continuation-intent.json`. It carries two prior GPU seconds
-and reserves 3,540 seconds, within the remaining budget. The runtime and allocation
-retain the same accounting. A repeated or uncertain submission consumes this intent;
-it does not permit another submission. An unexpected existing allocation still
-requires reconciliation and must never be deleted to make a continuation work.
+The exact existing registry-bound sandbox image and source/profile identities were
+verified against the live patched Mac runtime before execution. Each of the six
+raw suites was paired with its approved reference and designated defect: 12
+invocations, each preceded by a successful fresh boundary probe. All 24 probe/request
+containers had distinct IDs and confirmed removal. Eight pre-existing shared
+container identities were unchanged. No image build, download, shared-service
+change or host execution fallback was used.
 
-Continuation uses a fresh source/output directory and the original `inputs.json`
-bytes, preserving all six request IDs, seeds, prompts and settings. The batch script
-accepts `continuation` as its fourth argument. Its initial one-hour Slurm header
-remains unchanged: any future reviewed continuation submission must explicitly set
-`--time=00:59:00`, matching the 3,540-second reservation. No executable continuation
-submission block has been prepared or launched. Prepared source and fixture checks
-are not actual pilot completion or T006 acceptance.
+Both implementations received the same trusted forbidden outcome for each suite.
+The full outer receipts retain raw reports, input delivery, configuration, boundary,
+completion and cleanup evidence. The assessment index references these receipts;
+suite stdout or claimed test success does not supply a score.
 
-## Completion and independent replay
+Fresh reviewer `58e0d629-9c69-4a4c-9284-5db804f6a891` independently checked the exact
+plan and snapshot, all six cells, the 12 outer receipts and raw report classifications.
+Two retained-artifact scoring replays agreed exactly; the lead's separate scoring
+and bundle replay also matched. This engineering review is not another human's
+scientific approval and does not complete the later human reproduction obligation.
 
-Return the actual scheduler accounting, `pilot-outcome.json`, manifests and raw
-artifact inventory. Preserve the job logs and every request artifact, including
-partial or failed attempts. A successful generation is not a valid or passing test
-suite. The lead later performs collection and scoring only in verified Mac Docker
-isolation, then independently replays the retained evidence without model calls.
-T006 remains incomplete until those genuine outcomes and limitations are reconciled.
-
-The offline checks are trusted fixtures only:
+The [read-only replay command](../../scripts/pilot/replay_retained.py) verifies the
+externally reviewed archive identity and inventory, materializes exact bytes in a
+fresh temporary directory, then calls the existing retained-evidence scoring API.
+It does not import, parse, compile, collect or execute archived Python or call a model.
+Use the archive hash from the exact reviewed evidence above as `BUNDLE_SHA`:
 
 ```sh
-python -m unittest scripts.pilot.test_one_task -v
+python -m scripts.pilot.replay_retained --root . \
+  --reviewed-bundle-sha256 "$BUNDLE_SHA" > pilot-scores.json
 ```
+
+Expect `evidence_kind: development`, six expected and scored cells, `complete: true`
+and six forbidden zeros. The result does not activate held-out evaluation. Human
+dataset/defect validation, full-study freezes, audit requirements and any future
+compute authorization remain separate. November 19 readiness is off track;
+November 26 remains an unconfirmed recovery target before December 3.
