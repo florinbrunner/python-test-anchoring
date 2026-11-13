@@ -1306,5 +1306,34 @@
     ],
     "gate": null,
     "milestone": "M1"
+  },
+  {
+    "id": "T044",
+    "title": "Admit the observed pinned checkpoint indirection with full byte integrity",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T043"
+    ],
+    "allowed_paths": [
+      "scripts/slurm/pilot.py",
+      "tests/inference/test_pilot_driver.py",
+      "docs/operations/inference.md",
+      "records/compute/2026-11-13-checkpoint/**"
+    ],
+    "resources": [
+      "inference-runtime",
+      "compute-preflight"
+    ],
+    "acceptance": [
+      "Correct the shared pilot checkpoint helper for the four observed Llama 3.1 8B pinned shard links that resolve from model-specific blobs into the same approved Hugging Face hub shared store; retain existing model-local links and limit the new route to the exact reviewed revision, names, upstream identities and observed shared targets, without a generic cache framework",
+      "Preserve exact snapshot file membership, path confinement, regular-file and size checks, full streaming SHA256 and upstream Git/LFS identity validation before any model or generated-code execution; use stable opened-file and link identity checks and refuse unknown, escaping, substituted or changed targets",
+      "Report the failing checkpoint filename and condition; add meaningful inert direct/shared-indirection, wrong-byte, wrong-target and changed-link regressions without loading models or executing stored reference/generated Python",
+      "Retain failure job 6996949 and CPU diagnostic provenance as distinct actual evidence: six expected requests, zero attempted and two allocated GPU seconds charged against the original 3600-second total; actual CPU byte verification must precede another GPU queue, and T006 separately owns its caller adaptation and any reviewed continuation carrying prior usage",
+      "Run make check and make audit with fresh exact-head review. This engineering correction grants no GPU launch, download, license, shared-cache writes, authentication/network changes, scientific approval or budget reset; preserve all prior source, artifacts, settings and human validation gates"
+    ],
+    "gate": null,
+    "milestone": "M1"
   }
 ]
