@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "task": "T006",
+  "status": "prepared engineering path; no GPU allocation or model generation performed",
+  "task_id": "Mbpp/4",
+  "conditions": ["A", "B"],
+  "seeds": [11, 22, 33],
+  "expected_requests": 6,
+  "maximum_output_tokens": 24576,
+  "gpu_budget_seconds": 3600,
+  "resources": "one A100 with at least 40 GB, 8 CPUs, 32 GiB, no requeue",
+  "freeze": "Lead reviews the exact deterministic preparation code and public input package before execution; actual tokenizer/template/prompts/job/environment byte bindings are written before any model output",
+  "evidence_status": "CPU installation and two-human Mbpp/4 approval exist; GPU/model compatibility, actual six outputs, isolated scoring and independent replay remain unverified",
+  "boundaries": "Existing model snapshot read-only; no download, license acceptance, paid API, shared-project write or generated Python execution on PACE",
+  "owner": "Florin lead operating within the approved bounded pilot; Christopher accountable for integration/compute",
+  "next_action": "Review source and input package, submit one ordinary Slurm job, then reconcile actual accounting and retained outputs before isolated scoring"
+}
