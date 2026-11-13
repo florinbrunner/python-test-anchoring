@@ -81731,6 +81731,50 @@
         "submission": null,
         "task": "T044"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794543565,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+          "base": "main",
+          "epoch": 1,
+          "head": "436ac525255fadbf00b59767ef1ad5d2e94e2763",
+          "merge_commit": "a7b2c366c9d691e4fa670a720d8e90f362a39993",
+          "merged": false,
+          "pr": 139,
+          "same_repository": true,
+          "state": "open",
+          "task": "T044"
+        },
+        "op": "67cd1d4b-ae03-41fc-9e22-1f2031e50e72",
+        "pr": 139,
+        "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+        "task": "T044"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794546929,
+          "progress": "Implemented exact four shared checkpoint path mappings, full streaming and stable opened/link identity checks, verified-byte index parsing, and inert corruption/wrong-target/changed-link regressions. Sixteen focused tests pass; final make check and dependency audits in progress. No actual weight integrity or GPU authorization claimed.",
+          "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+          "started_at": 1794543057
+        },
+        "op": "67cd1d4b-ae03-41fc-9e22-1f2031e50e72",
+        "state": "review",
+        "submission": {
+          "head": "436ac525255fadbf00b59767ef1ad5d2e94e2763",
+          "pr": 139,
+          "submitted_at": 1794543565
+        },
+        "task": "T044"
+      }
     }
   ],
   "intake": {
@@ -96654,6 +96698,28 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "67cd1d4b-ae03-41fc-9e22-1f2031e50e72": {
+      "fingerprint": "e999388e353ca7234447ef28cfbfb68c3c2e69ed2f592541b4a67d3a16d5eb5d",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794546929,
+          "progress": "Implemented exact four shared checkpoint path mappings, full streaming and stable opened/link identity checks, verified-byte index parsing, and inert corruption/wrong-target/changed-link regressions. Sixteen focused tests pass; final make check and dependency audits in progress. No actual weight integrity or GPU authorization claimed.",
+          "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+          "started_at": 1794543057
+        },
+        "op": "67cd1d4b-ae03-41fc-9e22-1f2031e50e72",
+        "state": "review",
+        "submission": {
+          "head": "436ac525255fadbf00b59767ef1ad5d2e94e2763",
+          "pr": 139,
+          "submitted_at": 1794543565
+        },
+        "task": "T044"
       }
     },
     "67cdd5e5-31d9-4600-a5bb-2f8406c62853": {
@@ -116716,8 +116782,12 @@
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "436ac525255fadbf00b59767ef1ad5d2e94e2763",
+        "pr": 139,
+        "submitted_at": 1794543565
+      },
       "title": "Admit the observed pinned checkpoint indirection with full byte integrity"
     }
   }
