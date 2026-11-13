@@ -1,0 +1,59 @@
+{
+  "evidence_type": "actual failed GPU allocation and actual read-only CPU layout diagnostic; weight content verification pending",
+  "failed_pilot": {
+    "job": "6996949;ice-slurm",
+    "source_commit_url": "https://github.com/florinbrunner/python-test-anchoring/commit/6d9e1b1033e9d118e70bedc893cb7d4b158e9bd6",
+    "expected_requests": 6,
+    "attempted_requests": 0,
+    "allocated_gpu_seconds": 2,
+    "total_gpu_budget_seconds": 3600,
+    "unallocated_gpu_budget_seconds": 3598,
+    "failure": "Checkpoint link differs from independent upstream identity, before device checks or generation"
+  },
+  "cpu_diagnostic": {
+    "job": "7001290;ice-slurm",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "gpu_seconds": 0,
+    "cpus": 2,
+    "memory_gib": 8,
+    "elapsed_seconds": 2,
+    "report_sha256": "sha256:37b75b189079849466ed778f5509f0d65c01af3d6a71fd3b7cba2b0668d166d5",
+    "verified_git_files": 6,
+    "weight_files_hashed": 0,
+    "finding": "Four snapshot links resolve into the same hub shared blob store; actual size matches. First diagnostic deliberately refused reads outside model-local blobs."
+  },
+  "upstream": {
+    "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/tree/0e9e39f249a16976918f6564b8830bc894c89659",
+    "metadata_sha256": "sha256:6c733111c9bd4d656fbe6fad990bd3d128381de13362b4543748ea03438022cf"
+  },
+  "shared_targets": [
+    {
+      "filename": "model-00001-of-00004.safetensors",
+      "expected_upstream_sha256": "sha256:2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+      "bytes": 4976698672,
+      "observed_shared_relative_path": "37/37e46c41d055c1b298309131cad034dba275c05a3215d27d33af8034753c8087"
+    },
+    {
+      "filename": "model-00002-of-00004.safetensors",
+      "expected_upstream_sha256": "sha256:09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+      "bytes": 4999802720,
+      "observed_shared_relative_path": "34/34a702f221ae1d749c3b638c6e59e1590c44b7044bfffdcfd3f709633ce53be4"
+    },
+    {
+      "filename": "model-00003-of-00004.safetensors",
+      "expected_upstream_sha256": "sha256:fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+      "bytes": 4915916176,
+      "observed_shared_relative_path": "b8/b85fa10bd12d4ea01487c18eae95c3261e97514648772d0b2883b67cb164c9d2"
+    },
+    {
+      "filename": "model-00004-of-00004.safetensors",
+      "expected_upstream_sha256": "sha256:92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+      "bytes": 1168138808,
+      "observed_shared_relative_path": "41/41dde9eee68695933ec2df79ba83ba26d296aa922d096f3d6cba7103fab06563"
+    }
+  ],
+  "limits": "This repair changes path admission only, retains full streaming byte and upstream identity validation and stable opened-file/link checks, and grants no GPU launch or cache mutation. T006 owns its initial caller adaptation and any separately reviewed continuation. Actual CPU content verification must precede another GPU queue. November 19 readiness and November 26 recovery targets remain unchanged.",
+  "retention": "Original returned output and archive are retained in the lead local .agent-state/T006-one-task-6d9e1b1/job6996949; CPU output and report are retained in cpu7001290. No source, raw artifact or consumed launch intent was replaced.",
+  "attribution": "Codex implemented this engineering repair and inert regression fixtures; no scientific result or human validation is claimed."
+}

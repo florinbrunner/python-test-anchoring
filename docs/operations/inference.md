@@ -270,8 +270,15 @@ its fields are `version`, `python`, `platform`, `machine`, `prefix`, `glibc`,
 `checkpoint` contains `snapshot`, `blob_root`, `upstream_revision_url` and a `files`
 map. Each file carries its expected byte count, SHA256, independently verified
 upstream object ID and `kind` (`git` or `lfs`). The driver checks Git blob identity
-for small files and LFS SHA256 for weights, resolves only links directly into the
-approved model blob directory, and verifies the index names every weight shard.
+for small files and LFS SHA256 for weights and verifies the index names every
+weight shard. Model-local blob links remain supported. The four pinned Llama
+shards may also follow their observed model-local links into the same Hugging Face
+hub shared store, only at the exact reviewed revision, filenames, upstream identities
+and shared target paths. This is a layout exception, not a content-identity exception.
+The helper opens the resolved regular file without following another final symlink,
+streams every byte, and checks file and link identities before and after hashing.
+Errors identify the filename and failed condition. The index is parsed from the
+verified opened bytes rather than reopening its link.
 The complete observed ten-file Llama snapshot is required; missing or additional
 files stop loading. Expected upstream identities must come from the pinned entitled
 repository revision before activation; filling them from local bytes alone would
