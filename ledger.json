@@ -85479,6 +85479,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794595342,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "776b3204-64ab-4146-93b1-d218d915e2f6",
+          "base": "main",
+          "epoch": 1,
+          "head": "6526fe620774a0dc0f795d72d9c7ef3915f7206e",
+          "merge_commit": "ee2c38ef71f7ca5e01f1d959c7bfa63e600dbbf8",
+          "merged": true,
+          "pr": 137,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T006"
+        },
+        "op": "ef77af03-3558-427f-aeb6-3a979570d2ca",
+        "pr": 137,
+        "task": "T006"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794461640,
+          "progress": "Implemented approved public-only local preparation, independent upstream object checks, same-job six-request runtime assembly, immutable pre-sbatch full-hour intent, and early ABI/resource guards. Six inert boundary tests and typecheck pass; first make check391tests and all3currentbase audits passed. Final main integration and updated full checks pending; no remote execution.",
+          "session": "776b3204-64ab-4146-93b1-d218d915e2f6",
+          "started_at": 1794457168
+        },
+        "op": "ef77af03-3558-427f-aeb6-3a979570d2ca",
+        "state": "done",
+        "submission": {
+          "head": "6526fe620774a0dc0f795d72d9c7ef3915f7206e",
+          "pr": 137,
+          "submitted_at": 1794594904
+        },
+        "task": "T006"
+      }
     }
   ],
   "intake": {
@@ -117310,6 +117352,28 @@
         "task": "_intake"
       }
     },
+    "ef77af03-3558-427f-aeb6-3a979570d2ca": {
+      "fingerprint": "08a3ce43efced9ee20764ff5510591929d4c520b6e2419fa7937da88125e3bb0",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794461640,
+          "progress": "Implemented approved public-only local preparation, independent upstream object checks, same-job six-request runtime assembly, immutable pre-sbatch full-hour intent, and early ABI/resource guards. Six inert boundary tests and typecheck pass; first make check391tests and all3currentbase audits passed. Final main integration and updated full checks pending; no remote execution.",
+          "session": "776b3204-64ab-4146-93b1-d218d915e2f6",
+          "started_at": 1794457168
+        },
+        "op": "ef77af03-3558-427f-aeb6-3a979570d2ca",
+        "state": "done",
+        "submission": {
+          "head": "6526fe620774a0dc0f795d72d9c7ef3915f7206e",
+          "pr": 137,
+          "submitted_at": 1794594904
+        },
+        "task": "T006"
+      }
+    },
     "efd52bb0-97f8-4841-b21a-0dfb48a6873c": {
       "fingerprint": "d909729785945f6b3b21e9ddda56fa0942676cbf6f08f6bf34105375b7c00870",
       "result": {
@@ -120790,12 +120854,13 @@
         "session": "776b3204-64ab-4146-93b1-d218d915e2f6",
         "started_at": 1794457168
       },
+      "merge_commit": "ee2c38ef71f7ca5e01f1d959c7bfa63e600dbbf8",
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "pilot-run"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "6526fe620774a0dc0f795d72d9c7ef3915f7206e",
         "pr": 137,
