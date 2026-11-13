@@ -73,12 +73,18 @@ It requires the original intent's exact digest, unchanged public inputs and run 
 unchanged terminal accounting and outcome, no prior generation evidence, and an
 actual CPU report verifying all ten checkpoint files against upstream identities.
 The first CPU diagnostic verified six Git files; it did not hash the four weight
-shards because their observed links use the same hub's shared blob store. The
-follow-up content report is still pending. Its reference remains `null` in the
-tracked prior-attempt record, so continuation admission currently fails. Inert
-test reports are fixtures and never substitute for that evidence.
+shards because their observed links use the same hub's shared blob store.
+[CPU content check 7002048](../../records/pilot/checkpoint-content-7002048.json)
+then verified all six Git files and four LFS shards, including complete byte counts,
+upstream content identities and stable opened files. It used two CPUs, 8 GiB and no
+GPU. The original returned output was partial: the full report was reconstructed
+from its ten complete rows and the reviewed inspector's deterministic fields, then
+matched exactly to the report checksum printed on PACE. The inspector completion
+marker and epilog were retained; final Slurm state and exit code were not observed.
+The prior-attempt record now binds this exact positive report. Inert test reports
+remain fixtures and never substitute for that actual evidence.
 
-After actual proof and exact source review, continuation intent uses the separate
+After exact source and operational-package review, continuation intent uses the separate
 write-once `state/pilot-continuation-intent.json`. It carries two prior GPU seconds
 and reserves 3,540 seconds, within the remaining budget. The runtime and allocation
 retain the same accounting. A repeated or uncertain submission consumes this intent;

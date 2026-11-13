@@ -23,8 +23,11 @@
   },
   "owner_output_identity": "sha256:3e00f820ee34a83f7bac659b637134a5bc9128d4d61196e2821a3a76eca86b66",
   "returned_archive_identity": "sha256:52f08c44f40f3aeab81662363f89d90f12834d2ac9f88c1fce4c4a6d733828b5",
-  "cpu_checkpoint_report": null,
-  "status": "Prior failure reconciled; actual CPU shard-content proof is pending. No continuation is launchable.",
+  "cpu_checkpoint_report": {
+    "path": "checkpoint-content-37894d602f42/checkpoint-report.json",
+    "identity": "sha256:7fda5048bad70d79f46ac2f601767de3b46c70cdc121444a08dddc332b9115dc"
+  },
+  "status": "Prior failure and actual CPU checkpoint content proof reconciled. One continuation is prepared; no continuation submitted.",
   "original_source": {
     "checkout": "/home/hice1/fbrunner3/python-test-anchoring/pilot-source-a44bdbd330e0",
     "run_id": "team18-pilot-a44bdbd330e0",

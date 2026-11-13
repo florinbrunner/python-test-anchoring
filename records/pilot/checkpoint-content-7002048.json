@@ -1,0 +1,31 @@
+{
+  "evidence_type": "owner_supplied_cpu_checkpoint_content_verification",
+  "source_user_item": "01a1d33e-923c-7ef0-9c37-786fa43a39c3",
+  "source_thread": "01a1b51d-4859-7783-9bc7-5c9a02469e3c",
+  "job": "7002048;ice-slurm",
+  "cpus": 2,
+  "memory_gib": 8,
+  "gpu_seconds": 0,
+  "reported_walltime_seconds": 76,
+  "owner_output_bytes": 15860,
+  "owner_output_identity": "sha256:a6f189cdbc647fca06b20d073196fbacd67e4bd4805998d9aba8618e22d3c459",
+  "report_identity": "sha256:7fda5048bad70d79f46ac2f601767de3b46c70cdc121444a08dddc332b9115dc",
+  "verified_files": 10,
+  "verified_git_files": 6,
+  "verified_lfs_shards": 4,
+  "inspector_completed": true,
+  "scheduler_accounting": "Header truncated in owner output; final Slurm state and exit code were not observed.",
+  "reconstruction": "All ten complete stdout rows in original order plus deterministic top-level fields from the exact reviewed inspector and retained same-input diagnostic; canonical sorted two-space JSON plus newline reproduces the printed report checksum exactly. Original partial output retained unchanged.",
+  "original_inputs_identity": "sha256:2143f109eb10022c3d452a0c1bc1ef7a22664b2fe7460df0caf9d47fa114f5fb",
+  "prior_gpu_seconds": 2,
+  "total_gpu_budget_seconds": 3600,
+  "pilot_retry_submitted": false,
+  "status": "Actual file-content evidence; no GPU compatibility, generation, scoring, independent replay or T006 completion established.",
+  "local_admission_check": {
+    "result": "pass",
+    "materials": "Exact actual report and original intent, inputs, accounting and outcome bytes in temporary owned storage.",
+    "path_translation": "Only the preserved original absolute checkout identity was translated into canonical Mac temporary course storage; content admission was unpatched.",
+    "changed_report_refused": true,
+    "remote_admission": "Actual PACE path and state admission still required before submission."
+  }
+}
