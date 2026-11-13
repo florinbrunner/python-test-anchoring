@@ -81704,6 +81704,33 @@
         "submission": null,
         "task": "T044"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794543329,
+      "command": {
+        "action": "renew",
+        "epoch": 1,
+        "note": "Implemented exact four shared checkpoint path mappings, full streaming and stable opened/link identity checks, verified-byte index parsing, and inert corruption/wrong-target/changed-link regressions. Sixteen focused tests pass; final make check and dependency audits in progress. No actual weight integrity or GPU authorization claimed.",
+        "op": "648886f0-e78d-4162-9eca-7b789cf35c32",
+        "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+        "task": "T044"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794546929,
+          "progress": "Implemented exact four shared checkpoint path mappings, full streaming and stable opened/link identity checks, verified-byte index parsing, and inert corruption/wrong-target/changed-link regressions. Sixteen focused tests pass; final make check and dependency audits in progress. No actual weight integrity or GPU authorization claimed.",
+          "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+          "started_at": 1794543057
+        },
+        "op": "648886f0-e78d-4162-9eca-7b789cf35c32",
+        "state": "leased",
+        "submission": null,
+        "task": "T044"
+      }
     }
   ],
   "intake": {
@@ -96021,6 +96048,24 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "648886f0-e78d-4162-9eca-7b789cf35c32": {
+      "fingerprint": "3533d1f53a33877b8db7cc16cb50d7563ae5ddc933354da6572c9f9b440b8059",
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794546929,
+          "progress": "Implemented exact four shared checkpoint path mappings, full streaming and stable opened/link identity checks, verified-byte index parsing, and inert corruption/wrong-target/changed-link regressions. Sixteen focused tests pass; final make check and dependency audits in progress. No actual weight integrity or GPU authorization claimed.",
+          "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+          "started_at": 1794543057
+        },
+        "op": "648886f0-e78d-4162-9eca-7b789cf35c32",
+        "state": "leased",
+        "submission": null,
+        "task": "T044"
       }
     },
     "648ab9f1-ceb7-4cab-814b-ffead6174a23": {
@@ -116660,8 +116705,8 @@
       "lane": "integration",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794546657,
-        "progress": "claimed",
+        "expires_at": 1794546929,
+        "progress": "Implemented exact four shared checkpoint path mappings, full streaming and stable opened/link identity checks, verified-byte index parsing, and inert corruption/wrong-target/changed-link regressions. Sixteen focused tests pass; final make check and dependency audits in progress. No actual weight integrity or GPU authorization claimed.",
         "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
         "started_at": 1794543057
       },
