@@ -81679,6 +81679,31 @@
         "task": "_catalog",
         "task_count": 44
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794543057,
+      "command": {
+        "action": "claim",
+        "op": "d5623bd3-e0af-4b2f-bfa5-008d770e79e7",
+        "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+        "task": "T044"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794546657,
+          "progress": "claimed",
+          "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+          "started_at": 1794543057
+        },
+        "op": "d5623bd3-e0af-4b2f-bfa5-008d770e79e7",
+        "state": "leased",
+        "submission": null,
+        "task": "T044"
+      }
     }
   ],
   "intake": {
@@ -108084,6 +108109,24 @@
         "task_count": 25
       }
     },
+    "d5623bd3-e0af-4b2f-bfa5-008d770e79e7": {
+      "fingerprint": "bb17f3f1944b404642060d8ed258588da08591d4fb3b2ddef1c0969b866482c1",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794546657,
+          "progress": "claimed",
+          "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+          "started_at": 1794543057
+        },
+        "op": "d5623bd3-e0af-4b2f-bfa5-008d770e79e7",
+        "state": "leased",
+        "submission": null,
+        "task": "T044"
+      }
+    },
     "d5acdcae-91de-42e5-8148-04a5eb77a9f8": {
       "fingerprint": "06d9563e53198284f6fee3bc0e0103d08b3453e68d512b40cda66fce51cc8ff0",
       "result": {
@@ -116610,19 +116653,25 @@
       "depends_on": [
         "T043"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T044",
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794546657,
+        "progress": "claimed",
+        "session": "a8b04c3d-a7f8-422f-b427-1eb55601d0b3",
+        "started_at": 1794543057
+      },
       "milestone": "M1",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Admit the observed pinned checkpoint indirection with full byte integrity"
     }
