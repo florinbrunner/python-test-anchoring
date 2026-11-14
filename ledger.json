@@ -92346,6 +92346,60 @@
         "op": "38e027ef-8c9e-4a86-8f02-2b4af4bbde52",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794627866,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 129,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "92bab0c1a56759cb30b1ced7edbafde50d2b9060285d2a1a43537c53b97f0752",
+              "id": "issue:129",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129",
+          "version": "86632cccade30aa575e91b4778274761c51fe10363dadfeb64660a0d6a000d71"
+        },
+        "issue": 129,
+        "note": "Agent-authored task view https://github.com/florinbrunner/python-test-anchoring/issues/129 closed after verified T041 ledger completion and PR146 exact-head merge e314763. Runtime preparation only; no actual model, scientific freeze or budget approval inferred. Next owner/action: lead monitors T011 human reviews and remaining data/compatibility/budget gates before T013; T040 and T041 engineering work complete.",
+        "op": "dbf1d790-6ad2-465b-9cf5-0a094c561d71",
+        "session": "57edf72e-762c-4201-9292-d5161b657f04",
+        "task": "_intake",
+        "version": "86632cccade30aa575e91b4778274761c51fe10363dadfeb64660a0d6a000d71"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794627866,
+            "disposition": "handled",
+            "issue": 129,
+            "note": "Agent-authored task view https://github.com/florinbrunner/python-test-anchoring/issues/129 closed after verified T041 ledger completion and PR146 exact-head merge e314763. Runtime preparation only; no actual model, scientific freeze or budget approval inferred. Next owner/action: lead monitors T011 human reviews and remaining data/compatibility/budget gates before T013; T040 and T041 engineering work complete.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "92bab0c1a56759cb30b1ced7edbafde50d2b9060285d2a1a43537c53b97f0752",
+                "id": "issue:129",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129",
+            "version": "86632cccade30aa575e91b4778274761c51fe10363dadfeb64660a0d6a000d71"
+          }
+        },
+        "op": "dbf1d790-6ad2-465b-9cf5-0a094c561d71",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -92687,28 +92741,23 @@
     },
     "129": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794628710,
-        "session": "57edf72e-762c-4201-9292-d5161b657f04",
-        "version": "86632cccade30aa575e91b4778274761c51fe10363dadfeb64660a0d6a000d71"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794375154,
+        "at": 1794627866,
         "disposition": "handled",
         "issue": 129,
-        "note": "Agent-authored engineering scope proposed here is integrated in PR131 at main f75cde0 and synchronized to the authoritative catalog. No human scientific or compute approval inferred. Next owner: Christopher lane for T041, verified claim and inert runtime preparation only.",
+        "note": "Agent-authored task view https://github.com/florinbrunner/python-test-anchoring/issues/129 closed after verified T041 ledger completion and PR146 exact-head merge e314763. Runtime preparation only; no actual model, scientific freeze or budget approval inferred. Next owner/action: lead monitors T011 human reviews and remaining data/compatibility/budget gates before T013; T040 and T041 engineering work complete.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "54b9d68f8712f78bdf7c979cb7fd9cf859149cafb90d9aadd34bd88425de7415",
+            "hash": "92bab0c1a56759cb30b1ced7edbafde50d2b9060285d2a1a43537c53b97f0752",
             "id": "issue:129",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129",
-        "version": "fe2208bfc97faf6ac772f7741355a16645efa9e0e7d3dacf70329d0158eeeac8"
+        "version": "86632cccade30aa575e91b4778274761c51fe10363dadfeb64660a0d6a000d71"
       }
     },
     "13": {
@@ -123302,6 +123351,35 @@
           }
         },
         "op": "da6b2dee-f6da-4c50-adcb-401ae5550cb9",
+        "task": "_intake"
+      }
+    },
+    "dbf1d790-6ad2-465b-9cf5-0a094c561d71": {
+      "fingerprint": "7dc7cc3536b6d2726b74539e4a9da45ccd9cf96abbc1d0741181272dd59dd5de",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794627866,
+            "disposition": "handled",
+            "issue": 129,
+            "note": "Agent-authored task view https://github.com/florinbrunner/python-test-anchoring/issues/129 closed after verified T041 ledger completion and PR146 exact-head merge e314763. Runtime preparation only; no actual model, scientific freeze or budget approval inferred. Next owner/action: lead monitors T011 human reviews and remaining data/compatibility/budget gates before T013; T040 and T041 engineering work complete.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "92bab0c1a56759cb30b1ced7edbafde50d2b9060285d2a1a43537c53b97f0752",
+                "id": "issue:129",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/129",
+            "version": "86632cccade30aa575e91b4778274761c51fe10363dadfeb64660a0d6a000d71"
+          }
+        },
+        "op": "dbf1d790-6ad2-465b-9cf5-0a094c561d71",
         "task": "_intake"
       }
     },
