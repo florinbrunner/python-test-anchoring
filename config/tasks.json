@@ -1335,5 +1335,36 @@
     ],
     "gate": null,
     "milestone": "M1"
+  },
+  {
+    "id": "T045",
+    "title": "Apply the approved shared prompt to future preparation",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T006",
+      "T009"
+    ],
+    "allowed_paths": [
+      "prompts/standard-v1.json",
+      "scripts/pilot/one_task.py",
+      "scripts/pilot/test_one_task.py",
+      "docs/research/amendments.md",
+      "docs/operations/inference.md"
+    ],
+    "resources": [
+      "prompt-contract",
+      "inference-runtime"
+    ],
+    "acceptance": [
+      "Apply only the exact human-approved candidate SHA256 d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d: preserve the complete shared base and append two LF characters plus Output raw Python only; no opening or closing Markdown fence.; retain schema version 1 and identical critical instructions across conditions and models",
+      "Make future development preparation select the shared instruction record already used by secondary preparation, without divergent authoritative copies; identify required future source-package membership and retire historical package builders from future use",
+      "Record the dated human application approval and pre-output amendment with observed six pilot outputs, their original engineering-prompt provenance and unchanged six strict forbidden zeros; preserve all historical inputs, sources, artifacts and replay identities",
+      "Verify future selection and frozen-input rendering with inert fixtures; keep strict grammar, parser, scoring, primary decision rule, request settings and human validation gates unchanged; run make check and make audit and obtain fresh exact-head review",
+      "No decoder, generated-source execution, historical rescoring or regeneration, model call, GPU launch, download, license acceptance, budget expansion or coursework submission is authorized"
+    ],
+    "gate": null,
+    "milestone": "M2"
   }
 ]
