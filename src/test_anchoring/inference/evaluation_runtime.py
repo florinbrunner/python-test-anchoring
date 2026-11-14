@@ -1,0 +1,421 @@
+"""Offline evaluation admission around the existing immutable generation adapters."""
+
+from __future__ import annotations
+
+import fcntl
+import hashlib
+import importlib
+import json
+import os
+import re
+import stat
+import time
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+from scripts.slurm.pilot import COURSE, check_job, observe_job, ordinary, verify_environment
+
+from .adapter import Backend, BackendOutput, GenerationInput, authorize, read_record, run_shard, write_once
+from .manifest import canonical, keys, sha
+from .secondary import authorize_secondary, run_secondary_shard
+from .vllm_backend import ChatTokenizer, VllmBackend
+
+RUNTIME = "config/freeze/evaluation-runtime.json"
+LLAMA = "meta-llama/Llama-3.1-8B-Instruct"
+MISTRAL = "mistralai/Mistral-7B-Instruct-v0.3"
+HARDWARE = {"gpu_type": "a100", "gpus": 1, "cpus": 8, "memory_mb": 32768}
+
+
+def validate_job(job: Any) -> None:
+    keys(
+        job,
+        {"id", "cluster", "principal", "name", "seconds", "partition", "account", "qos", *HARDWARE},
+        "job",
+    )
+    if (
+        type(job["id"]) is not str
+        or not re.fullmatch(r"[1-9][0-9]*", job["id"])
+        or job["cluster"] != "ice-slurm"
+        or job["principal"] != "fbrunner3"
+        or job["name"] != "team18-evaluation"
+        or job["partition"] != "coc-gpu"
+        or job["account"] != "coc"
+        or job["qos"] != "coc-ice"
+        or type(job["seconds"]) is not int
+        or not 60 <= job["seconds"] <= 3600
+        or any(type(job[k]) is not type(v) or job[k] != v for k, v in HARDWARE.items())
+    ):
+        raise ValueError("job differs from the bounded one-GPU evaluation profile")
+
+
+def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
+    """All records are lead-published evidence, never approval inferred from hashes."""
+    runtime, runtime_sha = read_record(root, RUNTIME)
+    keys(
+        runtime,
+        {
+            "version",
+            "approved",
+            "route",
+            "course_root",
+            "checkout",
+            "environment",
+            "checkpoint",
+            "compatibility",
+            "budget",
+            "job",
+            "shards",
+            "expires_at",
+        },
+        "evaluation runtime",
+    )
+    route = runtime["route"]
+    if route not in {"primary", "secondary", "second-model"}:
+        raise ValueError("unsupported evaluation route")
+    manifest, authority = authorize_secondary(root) if route == "secondary" else authorize(root, "evaluation")
+    if {"path": RUNTIME, "sha256": runtime_sha} not in authority["evidence"]:
+        raise ValueError("T013 generation authorization must bind this runtime")
+    if (
+        type(runtime["version"]) is not int
+        or runtime["version"] != 1
+        or runtime["approved"] is not True
+        or runtime["course_root"] != str(COURSE)
+        or runtime["checkout"] != str(root)
+        or type(runtime["expires_at"]) is not int
+        or time.time() >= runtime["expires_at"]
+    ):
+        raise ValueError("unapproved, expired or mismatched evaluation runtime")
+    ordinary(root, COURSE)
+    shards = runtime["shards"]
+    available = {row["shard"] for row in manifest["requests"]}
+    if (
+        type(shards) is not list
+        or not shards
+        or any(type(shard) is not int or shard not in available for shard in shards)
+        or shards != sorted(set(shards))
+    ):
+        raise ValueError("reviewed shard subset must be nonempty, unique and in the frozen schedule")
+    research, _ = read_record(root, "config/research.json")
+    model = manifest["model"]
+    expected = research["secondary_model"] if route == "second-model" else research["primary"]["model"]
+    if model["id"] != expected or model["id"] != (MISTRAL if route == "second-model" else LLAMA):
+        raise ValueError("model family differs from the explicit evaluation route")
+    if route != "secondary":
+        tasks = {r["task_id"] for r in manifest["requests"]}
+        conditions = research["primary"]["conditions"]
+        cells = {(r["task_id"], r["condition"]) for r in manifest["requests"]}
+        if len(tasks) != research["primary"]["evaluation_tasks"] or cells != {
+            (task, condition) for task in tasks for condition in conditions
+        }:
+            raise ValueError("runtime requires the entire frozen evaluation population")
+    checkpoint = runtime["checkpoint"]
+    keys(checkpoint, {"format", "snapshot", "upstream_revision_url", "files"}, "checkpoint")
+    if checkpoint["format"] != "huggingface-safetensors-export-v1":
+        raise ValueError("unsupported checkpoint format; native caches are not admitted")
+    ordinary(Path(checkpoint["snapshot"]), COURSE)
+    job = runtime["job"]
+    validate_job(job)
+    # Both records must be separate, explicitly reviewed and bound at the T013 gate.
+    for name in ("budget", "compatibility"):
+        ref = runtime[name]
+        keys(ref, {"path", "sha256"}, f"{name} reference")
+        if ref not in authority["evidence"]:
+            raise ValueError(f"T013 authorization must bind separate {name} evidence")
+        value, file_sha = read_record(root, ref["path"])
+        if file_sha != ref["sha256"]:
+            raise ValueError(f"reviewed {name} changed")
+        if name == "budget":
+            keys(
+                value,
+                {
+                    "version",
+                    "evidence_type",
+                    "approved",
+                    "inclusive",
+                    "total_gpu_seconds",
+                    "prior_gpu_seconds",
+                },
+                "evaluation budget",
+            )
+            if (
+                type(value["version"]) is not int
+                or value["version"] != 1
+                or value["evidence_type"] != "evaluation_budget"
+                or value["approved"] is not True
+                or value["inclusive"] is not True
+                or type(value["total_gpu_seconds"]) is not int
+                or value["total_gpu_seconds"] <= 0
+                or type(value["prior_gpu_seconds"]) is not int
+                or value["prior_gpu_seconds"] < 0
+                or value["prior_gpu_seconds"] + job["seconds"] > value["total_gpu_seconds"]
+            ):
+                raise ValueError("separately approved inclusive evaluation budget required")
+        elif (
+            type(value) is not dict
+            or type(value.get("version")) is not int
+            or value.get("verified") is not True
+            or value
+            != {
+                "version": 1,
+                "evidence_type": "evaluation_runtime_compatibility",
+                "verified": True,
+                "model": model,
+                "checkpoint": checkpoint,
+                "environment": runtime["environment"],
+                "hardware": HARDWARE,
+            }
+        ):
+            raise ValueError("exact model/layout/environment/hardware compatibility evidence required")
+    if runtime["budget"]["path"] == runtime["compatibility"]["path"]:
+        raise ValueError("budget and compatibility evidence must be separate")
+    return runtime, manifest, runtime_sha
+
+
+def file_identity(value: os.stat_result) -> tuple[int, ...]:
+    """Reads may update atime; only stable content/path identity participates."""
+    return (value.st_dev, value.st_ino, value.st_mode, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+
+
+def verify_checkpoint(checkpoint: dict[str, Any], model: dict[str, Any]) -> Path:
+    """A prepared flat HF export, with every byte bound to reviewed upstream identity.
+
+    Native Mistral caches and Hugging Face cache indirections are deliberately not
+    interpreted here. An approved export and compatibility evidence are required.
+    """
+    snapshot = ordinary(Path(checkpoint["snapshot"]), COURSE)
+    if (
+        checkpoint["format"] != "huggingface-safetensors-export-v1"
+        or model["id"] not in {LLAMA, MISTRAL}
+        or model["revision"] != model["tokenizer_revision"]
+        or snapshot.name != model["revision"]
+        or checkpoint["upstream_revision_url"]
+        != f"https://huggingface.co/{model['id']}/tree/{model['revision']}"
+    ):
+        raise ValueError("checkpoint format/revision provenance differs")
+    files = checkpoint["files"]
+    required = {"config.json", "tokenizer.json", "tokenizer_config.json", "model.safetensors.index.json"}
+    if (
+        type(files) is not dict
+        or not required <= files.keys()
+        or set(files) != {p.name for p in snapshot.iterdir()}
+    ):
+        raise ValueError("incomplete or unexpected checkpoint membership")
+    identities = {}
+    index = {}
+    for name, entry in files.items():
+        if (
+            Path(name).name != name
+            or name in {".", ".."}
+            or not (name.endswith((".json", ".safetensors")) or name == "tokenizer.model")
+        ):
+            raise ValueError("unsupported checkpoint file")
+        keys(entry, {"sha256", "bytes", "upstream_oid", "kind"}, f"checkpoint {name}")
+        sha(entry["sha256"])
+        if type(entry["bytes"]) is not int or entry["bytes"] <= 0 or entry["kind"] not in {"git", "lfs"}:
+            raise ValueError("invalid checkpoint file provenance")
+        path = ordinary(snapshot / name, COURSE)
+        before = file_identity(path.stat())
+        if not stat.S_ISREG(before[2]) or before[3] != entry["bytes"]:
+            raise ValueError(f"{name}: checkpoint size/type differs")
+        content = hashlib.sha256()
+        upstream = hashlib.sha1(f"blob {entry['bytes']}\0".encode())
+        metadata = bytearray()
+        with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as stream:
+            if file_identity(os.fstat(stream.fileno())) != before:
+                raise ValueError(f"{name}: checkpoint changed before hashing")
+            count = 0
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                count += len(chunk)
+                if count > entry["bytes"]:
+                    raise ValueError(f"{name}: checkpoint grew while hashing")
+                content.update(chunk)
+                upstream.update(chunk)
+                if name in {"model.safetensors.index.json", "config.json"}:
+                    if count > 4 * 1024 * 1024:
+                        raise ValueError("checkpoint metadata size bound")
+                    metadata.extend(chunk)
+            if (
+                count != entry["bytes"]
+                or file_identity(os.fstat(stream.fileno())) != before
+                or file_identity(path.stat()) != before
+            ):
+                raise ValueError(f"{name}: checkpoint changed while hashing")
+        oid = content.hexdigest() if entry["kind"] == "lfs" else upstream.hexdigest()
+        if content.hexdigest() != entry["sha256"] or oid != entry["upstream_oid"]:
+            raise ValueError(f"{name}: checkpoint content/upstream identity differs")
+        identities[path] = before
+        if name == "model.safetensors.index.json":
+            index = json.loads(metadata)
+        if name == "config.json" and json.loads(metadata).get("model_type") != (
+            "mistral" if model["id"] == MISTRAL else "llama"
+        ):
+            raise ValueError("checkpoint architecture differs from model family")
+    shards = {name for name in files if name.endswith(".safetensors")}
+    if not shards or set(index.get("weight_map", {}).values()) != shards:
+        raise ValueError("checkpoint index differs from exact shard membership")
+    if set(files) != {p.name for p in snapshot.iterdir()} or any(
+        path.is_symlink() or file_identity(path.stat()) != before for path, before in identities.items()
+    ):
+        raise ValueError("checkpoint changed before completion")
+    return snapshot
+
+
+def construct_backend(snapshot: Path, model: dict[str, Any]) -> Backend:
+    """Heavy imports happen only after admission, reservation and byte verification."""
+    torch = importlib.import_module("torch")
+    if (
+        not torch.cuda.is_available()
+        or torch.cuda.device_count() != 1
+        or "A100" not in torch.cuda.get_device_name(0)
+        or torch.cuda.get_device_properties(0).total_memory < 40_000_000_000
+        or not torch.cuda.is_bf16_supported()
+    ):
+        raise ValueError("actual hardware differs from the reviewed A100/BF16 profile")
+    transformers = importlib.import_module("transformers")
+    vllm = importlib.import_module("vllm")
+    tokenizer = transformers.AutoTokenizer.from_pretrained(
+        str(snapshot), local_files_only=True, trust_remote_code=False
+    )
+    chat = ChatTokenizer(tokenizer, model["chat_template_sha256"])
+    engine = vllm.LLM(
+        model=str(snapshot),
+        tokenizer=str(snapshot),
+        trust_remote_code=False,
+        dtype="bfloat16",
+        quantization=None,
+        max_model_len=8192,
+        generation_config="vllm",
+        tensor_parallel_size=1,
+        download_dir=str(COURSE / "cache/hf"),
+    )
+    return VllmBackend(engine, chat, vllm.SamplingParams)
+
+
+class GuardedBackend:
+    def __init__(self, backend: Backend, check: Callable[[], None]) -> None:
+        self.backend, self.check = backend, check
+
+    def generate(self, request: GenerationInput) -> BackendOutput:
+        self.check()
+        return self.backend.generate(request)
+
+
+def execute(
+    root: Path,
+    *,
+    builder: Callable[[Path, dict[str, Any]], Backend] = construct_backend,
+) -> dict[str, Any]:
+    """One bounded allocation; a failed job is charged and never silently relaunched."""
+    runtime, manifest, runtime_sha = admitted_runtime(root)
+    job = runtime["job"]
+    if (
+        os.environ.get("SLURM_JOB_ID") != job["id"]
+        or os.environ.get("SLURM_CLUSTER_NAME") != job["cluster"]
+        or os.environ.get("SLURM_JOB_USER") != job["principal"]
+        or os.environ.get("SLURM_JOB_NAME") != job["name"]
+    ):
+        raise ValueError("not in the bound one-GPU course batch job")
+    state = ordinary(COURSE / "state", COURSE)
+    if not state.is_dir():
+        raise ValueError("course state directory must already exist")
+    lock_path = ordinary(state / "evaluation.lock", COURSE)
+    with lock_path.open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        budget, _ = read_record(root, runtime["budget"]["path"])
+        reservations = []
+        for path in state.glob("evaluation-job-*.json"):
+            ordinary(path, COURSE)
+            saved, _ = read_record(state, path.name)
+            keys(saved, {"version", "runtime_sha256", "budget_sha256", "job"}, "reservation")
+            validate_job(saved["job"])
+            sha(saved["runtime_sha256"])
+            sha(saved["budget_sha256"])
+            if (
+                type(saved["version"]) is not int
+                or saved["version"] != 1
+                or path.name != f"evaluation-job-{saved['job']['id']}.json"
+            ):
+                raise ValueError("invalid retained allocation identity")
+            if saved["budget_sha256"] != runtime["budget"]["sha256"]:
+                raise ValueError("previous evaluation budget requires lead reconciliation")
+            seconds = saved["job"].get("seconds")
+            if type(seconds) is not int or seconds <= 0:
+                raise ValueError("invalid retained allocation charge")
+            reservations.append(seconds)
+        if budget["prior_gpu_seconds"] + sum(reservations) + job["seconds"] > budget["total_gpu_seconds"]:
+            raise ValueError("inclusive evaluation budget exhausted")
+        # Exclusive publication forbids a second invocation of this allocation,
+        # including startup failure. Full reserved time includes every failure.
+        reservation = ordinary(state / f"evaluation-job-{job['id']}.json", COURSE)
+        write_once(
+            reservation,
+            canonical(
+                {
+                    "version": 1,
+                    "runtime_sha256": runtime_sha,
+                    "budget_sha256": runtime["budget"]["sha256"],
+                    "job": job,
+                }
+            ),
+        )
+        # Use the existing ordinary read-only Slurm identity/resource check. Any
+        # observation or startup failure leaves the full allocation charge intact.
+        remaining = check_job(job, observe_job(job))
+        deadline = time.monotonic() + min(remaining, runtime["expires_at"] - time.time())
+        backend: Backend | None = None
+
+        def check() -> None:
+            current, current_manifest, current_sha = admitted_runtime(root)
+            if (current, current_manifest, current_sha) != (runtime, manifest, runtime_sha):
+                raise ValueError("evaluation authority changed during execution")
+
+        def before_call() -> None:
+            check()
+            if time.monotonic() >= deadline:
+                raise TimeoutError("allocation deadline reached; retain partial output without retry")
+
+        def factory(model: dict[str, Any]) -> Backend:
+            nonlocal backend
+            before_call()
+            if backend is None:
+                verify_environment(root, runtime["environment"], model)
+                snapshot = verify_checkpoint(runtime["checkpoint"], model)
+                # Keep every library/cache write inside the course namespace.
+                from scripts.slurm.pilot import cache_environment
+
+                cache_environment()
+                before_call()
+                backend = GuardedBackend(builder(snapshot, model), before_call)
+            return backend
+
+        receipts = []
+        runner = run_secondary_shard if runtime["route"] == "secondary" else None
+        for shard in runtime["shards"]:
+            check()
+            result = (
+                runner(root, shard=shard, backend_factory=factory)
+                if runner is not None
+                else run_shard(root, purpose="evaluation", shard=shard, backend_factory=factory)
+            )
+            receipts.extend(result)
+            if any(row["status"] == "infrastructure_error" for row in result):
+                break
+        report = {
+            "version": 1,
+            "runtime_sha256": runtime_sha,
+            "route": runtime["route"],
+            "job": job,
+            "charged_gpu_seconds": job["seconds"],
+            "expected_cells": len(manifest["requests"]),
+            "selected_cells": sum(row["shard"] in runtime["shards"] for row in manifest["requests"]),
+            "returned_cells": len(receipts),
+            "missing_cells": len(manifest["requests"]) - len(receipts),
+            "reused_cells": sum(row["status"] == "reused" for row in receipts),
+            "completed_cells": sum(row["status"] == "completed" for row in receipts),
+            "infrastructure_errors": sum(row["status"] == "infrastructure_error" for row in receipts),
+            "receipts": receipts,
+        }
+        report["missing_selected_cells"] = report["selected_cells"] - report["returned_cells"]
+        write_once(state / f"evaluation-result-{job['id']}.json", canonical(report))
+        return report
