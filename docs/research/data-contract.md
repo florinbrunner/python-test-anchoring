@@ -42,8 +42,83 @@ The evaluator bundle retains the reference, designated defect and explanation,
 independent witness, provenance, rejected ambiguities, exposure IDs and reviews.
 The loader checks syntax by parsing/compilation only; **compilation is not execution,
 reference correctness, a sandbox proof or a human scientific validation**. This
-first contract implements just the named `integer_list_top_n_v1` domain predicate;
-additional task families need explicit predicates and corresponding tests.
+first contract's `integer_list_top_n_v1` predicate retains its original behavior.
+The finite registry below extends the boundary for already exposed development
+proposals; each additional family still needs its own complete, reviewed record.
+
+## Finite development domains and witness transport
+
+[domains.py](../../src/test_anchoring/data/domains.py) registers only the following
+families. Input predicates inspect values, arity and exact types; they do not check
+whether a result is scientifically correct. Output predicates enforce result types,
+not ordering, non-mutation or reference correctness. Unknown or malformed domain
+IDs fail closed. Except for the preserved legacy predicate's container acceptance,
+listed containers and primitive values require exact Python types.
+
+The engineering inputs are the already exposed public proposals at retained T011
+head `88410065b75f5a89703b6a9e9841646299bf21d6`, in
+[`development-v1/candidates`](https://github.com/florinbrunner/python-test-anchoring/tree/88410065b75f5a89703b6a9e9841646299bf21d6/records/curation/development-v1/candidates).
+The table identifies each `mbpp-N-reference-review.json` public proposal. Membership
+was bounded by the retained proposed implementation registries for the first
+reference batch, batch 02 and batch 03. No evaluation bodies, new candidates or
+reference outcomes supplied predicate semantics. The first four added IDs retain
+T011's proposed names; the remaining six name the corresponding exposed proposals.
+
+| Predicate ID | Proposal | Accepted runtime arguments | Output type |
+| --- | --- | --- | --- |
+| `integer_list_top_n_v1` | Existing Mbpp/4 record | Integer list and integer `n`, with `0 < n < len(nums)`; excludes Boolean values | Integer list |
+| `natural_cubes_difference_v1` | Mbpp/555 | One integer `n >= 0`, without a mathematical upper bound | Integer |
+| `integer_divisible_by_11_v1` | Mbpp/77 | One integer, including zero and negatives | Boolean |
+| `next_palindrome_v1` | Mbpp/100 | One integer `0 <= n < 10**100` | Integer |
+| `sorted_comparable_list_v1` | Mbpp/567 | One list of strings, or one list of integers and finite floats; includes empty, unsorted and mixed numeric lists | Boolean |
+| `digit_list_maximum_v1` | Mbpp/57 | One list of 1–100 integer digits from 0 through 9 | Integer |
+| `odd_values_string_v1` | Mbpp/226 | One string, including empty and Unicode strings | String |
+| `bounded_pair_products_v1` | Mbpp/308 | Two lists of at most 100 Boolean, integer or finite float values with absolute value at most 1,000,000; integer or Boolean `N` with `0 <= N <= len(left)*len(right)` | List of integers or finite floats |
+| `integer_tuple_and_v1` | Mbpp/429 | Two equal-length tuples of integers, including empty tuples and negative integers | Integer tuple |
+| `odd_integer_list_v1` | Mbpp/554 | One integer list, including empty lists and duplicates | Integer list |
+| `remove_first_last_character_v1` | Mbpp/11 | Nonempty string and a string containing exactly one Unicode code point | String |
+
+Boolean values never substitute for integers except in the explicitly proposed
+Mbpp/308 input semantics. Multiplication of those inputs produces integer or float
+results, so Boolean result elements are rejected. Unicode positions and character
+length count Python code points, including the distinction between one code point
+and a combining sequence. Mathematical input domains and witness transport bounds
+are separate: registering a nonnegative integer domain does not promise executable
+resource bounds for every integer in it.
+
+New witnesses use a JSON array of at most three arguments. Each list or tuple has
+at most 10,000 elements, strings have at most 10,000 code points, integers have at
+most 4,096 magnitude bits and floats must be finite. Plain JSON witnesses permit
+at most two list nesting levels; domain and output checks then reject unsupported
+structure, primitives and containers. Nulls, dictionaries and implicit coercions
+are rejected. These limits apply to new witness transport, not to the unchanged
+legacy Mbpp/4 witness validation or its material identity.
+
+Only `integer_tuple_and_v1` selects tuple reconstruction. Its stored witness arguments
+are exactly two objects such as `[{"tuple": [1, -2]}, {"tuple": [3, 1]}]`, and each
+stored output is an object such as `{"tuple": [1, 0]}`. The only key is `tuple`, and
+its value must be a bounded array of exact integers. Untagged arrays cannot stand in
+for runtime tuples; tags in other domains, unknown tags, extra keys, nested tags
+and Boolean tuple elements are refused. The argument vector itself remains a JSON
+array. No arbitrary recursive tuple conversion or stored-record normalization occurs.
+
+`encode_witness(domain_id, value, arguments=True)` and
+`decode_witness(domain_id, value, arguments=True)` prepare or recover the argument
+vector; omit `arguments=True` for each output. `DataTask.in_domain` checks actual
+runtime types, while its constructor decodes the evaluator-only witness before
+checking the input domain and registered result types. Evaluator bundles preserve
+the original encoding and digest; consumers must explicitly select the decoder
+before using a tuple witness in separately authorized isolation. Generation bundles
+never contain witness values, tags or reconstruction metadata.
+
+New witness distinction compares primitive and container types as well as values, so
+Python's `True == 1` and `1 == 1.0` do not erase a declared type distinction. Every
+record still requires independent witness reasoning and two distinct, content-bound
+human attestations before the generation gate opens. Inert regression fixtures
+exercise all families, boundaries, type refusals and transport roundtrips. They do
+not validate a reference or introduce an approved scientific defect. T011 retains
+all candidate, source, exposure and human-review custody. This preparation changes
+no retained proposal, legacy record, approval, scientific acceptance or run authority.
 
 ## Candidate and independent witness
 

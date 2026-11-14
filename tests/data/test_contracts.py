@@ -6,6 +6,8 @@ from copy import deepcopy
 from pathlib import Path
 
 from src.test_anchoring.data import DataTask, validate_disjoint
+from src.test_anchoring.data.domains import encode_witness
+from tests.data.test_domains import CASES
 
 RECORD = Path(__file__).resolve().parents[2] / "records/curation/mbpp-4-development.json"
 
@@ -130,6 +132,69 @@ class DataContractTests(unittest.TestCase):
         evaluation["public"].update(task_id="Mbpp/2", split="evaluation")
         with self.assertRaisesRegex(ValueError, "exposed"):
             validate_disjoint([self.task], [DataTask(evaluation)])
+
+    def family_record(self, domain, args, expected, buggy):
+        record = deepcopy(self.record)
+        record["public"]["domain"] = {"id": domain, "description": "Inert boundary fixture only."}
+        # Trusted authored syntax fixtures; never executed and never scientific defects.
+        inert = 'def heap_queue_largest(*args):\n    raise RuntimeError("inert fixture")\n'
+        record["evaluator"]["reference"] = inert
+        record["evaluator"]["designated_bug"]["source"] = inert
+        record["evaluator"]["witness"] = {
+            "args": encode_witness(domain, args, arguments=True),
+            "expected": encode_witness(domain, expected),
+            "buggy_expected": encode_witness(domain, buggy),
+            "independent_reason": "Authored boundary values only, not reference or defect validation.",
+        }
+        return record
+
+    def test_every_registered_family_keeps_generation_gate_and_allowlist(self):
+        for domain, args, expected, buggy in CASES:
+            with self.subTest(domain=domain):
+                record = self.family_record(domain, args, expected, buggy)
+                task = DataTask(record)
+                self.assertTrue(task.in_domain(args))
+                self.assertEqual(task.evaluator_bundle(), record)
+                with self.assertRaisesRegex(ValueError, "Two human"):
+                    task.generation_bundle("B")
+                self.assertEqual(set(task.generation_bundle("A", preparation=True)), set(record["public"]))
+                record["evaluator"]["witness"]["buggy_expected"] = deepcopy(
+                    record["evaluator"]["witness"]["expected"]
+                )
+                with self.assertRaisesRegex(ValueError, "distinguish"):
+                    DataTask(record)
+
+    def test_new_family_output_types_and_independent_reason_are_required(self):
+        for domain, args, expected, buggy in CASES[1:]:
+            record = self.family_record(domain, args, expected, buggy)
+            record["evaluator"]["witness"]["expected"] = []
+            # An empty list is a supported result only for these list families.
+            if domain in {"bounded_pair_products_v1", "odd_integer_list_v1"}:
+                record["evaluator"]["witness"]["expected"] = True
+            with self.subTest(domain=domain), self.assertRaises(ValueError):
+                DataTask(record)
+            record = self.family_record(domain, args, expected, buggy)
+            record["evaluator"]["witness"]["independent_reason"] = ""
+            with self.assertRaisesRegex(ValueError, "reasoning"):
+                DataTask(record)
+
+    def test_typed_numeric_witness_distinction_and_legacy_material_identity(self):
+        record = self.family_record("bounded_pair_products_v1", [[1], [1], 1], [1], [1.0])
+        DataTask(record)
+        historical = json.loads(RECORD.read_text())
+        task = DataTask(historical)
+        self.assertEqual(task.evaluator_bundle(), historical)
+        for review in historical["reviews"]:
+            self.assertEqual(task.material_sha256, review["material_sha256"])
+
+    def test_legacy_list_subclasses_keep_historical_witness_equality(self):
+        class ListSubclass(list):
+            pass
+
+        witness = self.record["evaluator"]["witness"]
+        witness["buggy_expected"] = ListSubclass(witness["expected"])
+        with self.assertRaisesRegex(ValueError, "distinguish"):
+            DataTask(self.record)
 
 
 if __name__ == "__main__":
