@@ -19,13 +19,16 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class InertTokenizer:
+    """Synthetic four-byte tokens; no evidence about actual tokenizer feasibility."""
+
     chat_template = "inert tokenizer; no model assets"
 
     def apply_chat_template(self, messages: list[dict[str, str]], **kwargs: Any) -> str:
         return canonical(messages).decode()
 
     def encode(self, value: str, **kwargs: Any) -> list[int]:
-        return list(value.encode())
+        raw = value.encode()
+        return [int.from_bytes(raw[i : i + 4], "big") for i in range(0, len(raw), 4)]
 
 
 class OneTaskTests(unittest.TestCase):
@@ -100,6 +103,36 @@ class OneTaskTests(unittest.TestCase):
         inputs["bundles"][1]["condition"] = "D"
         with self.assertRaises(ValueError):
             one_task.freeze_requests(inputs, InertTokenizer())
+
+    def test_future_preparation_selects_approved_shared_record(self) -> None:
+        inputs = self.prepare()
+        shared = ROOT / "prompts/standard-v1.json"
+        self.assertEqual(
+            "sha256:" + one_task.sha_file(shared),
+            "sha256:d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d",
+        )
+        self.assertEqual(inputs["instructions"], json.loads(shared.read_bytes()))
+        stored = json.loads((self.root / "inputs/inputs.json").read_bytes())
+        self.assertEqual(stored, inputs)
+        manifest = one_task.freeze_requests(stored, InertTokenizer())
+        self.assertTrue(
+            all(r["messages"][0]["content"] == inputs["instructions"]["base"] for r in manifest["requests"])
+        )
+        self.assertIn("no new run or evaluation authorization", stored["approval"])
+
+    def test_historical_frozen_instructions_do_not_read_current_prompt(self) -> None:
+        inputs = self.prepare()
+        historical = json.loads((ROOT / "config/inference/prompt-contract.json").read_bytes())
+        inputs["instructions"] = historical
+        retained = canonical(inputs)
+        with (
+            patch.object(Path, "read_text", side_effect=AssertionError("Do not reload active prompts")),
+            patch.object(Path, "read_bytes", side_effect=AssertionError("Do not reload active prompts")),
+        ):
+            manifest = one_task.freeze_requests(inputs, InertTokenizer())
+            self.assertEqual(one_task.freeze_requests(inputs, InertTokenizer()), manifest)
+        self.assertEqual(canonical(inputs), retained)
+        self.assertTrue(all(r["messages"][0]["content"] == historical["base"] for r in manifest["requests"]))
 
     def test_upstream_identity_size_and_completeness_are_not_guessed(self) -> None:
         self.assertEqual(len(one_task.upstream_files(self.upstream, self.revision)), 10)

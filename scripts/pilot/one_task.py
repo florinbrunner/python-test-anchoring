@@ -95,10 +95,10 @@ def prepare(root: Path, upstream: Path, environment: Path, output: Path) -> dict
                 for r in task.evaluator_bundle()["reviews"]
             ],
         },
-        "instructions": json.loads((root / "config/inference/prompt-contract.json").read_text()),
+        "instructions": json.loads((root / "prompts/standard-v1.json").read_text()),
         "expected_requests": 6,
         "gpu_budget_seconds": 3600,
-        "approval": "Lead-authorized deterministic development freeze before the first model output; no evaluation activation",
+        "approval": "Future preparation under the November 14, 2026 shared-prompt amendment after observed development outputs; no new run or evaluation authorization",
     }
     output.mkdir()
     write_once(output / "inputs.json", canonical(inputs))

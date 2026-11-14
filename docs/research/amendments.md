@@ -29,3 +29,63 @@ clarified in [O001](https://github.com/florinbrunner/python-test-anchoring/issue
 that his stated one-week extension and approximate 32-hour window are sufficient.
 No further deadline confirmation or evidence is requested. The historical entry is
 retained; this clarification changes no experimental setting or scientific commitment.
+
+## Shared prompt application — November 14, 2026 UTC
+
+Author: Florin-authorized Codex lead, implementation task T045. Florin explicitly
+approved applying the exact reviewed candidate in the existing progress chat on
+November 14 UTC (November 13 Eastern): chat
+`01a1b51d-4859-7783-9bc7-5c9a02469e3c`, direct human reply
+`01a1d783-0743-7fb0-b97e-154c363bfb4b`, MCQ
+`call_d4d0528193364c5987fae323030e776e`, item 0,
+“Approve applying this exact prompt candidate (Recommended).” The question limited
+approval to future manifest preparation and excluded a GPU run or past-score changes.
+The preceding approach choice alone approved preparation of a candidate; this later
+reply supplies application authority. Agent engineering review is not human
+scientific validation.
+
+The exact shared record identity changes from
+`sha256:5ace9b70f0529d96afca487b1a91ce2688b4b27d96c6c84bdcaf388701e8c740`
+(6,318 bytes, preserved at Git commit `ee2c38ef71f7ca5e01f1d959c7bfa63e600dbbf8`)
+to
+`sha256:d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d`
+(6,383 bytes). The sole JSON-value edit appends two LF characters and exactly:
+
+> Output raw Python only; no opening or closing Markdown fence.
+
+The complete original base, including its literal backslash-n sequences, is
+preserved. Schema version 1 and the critical string are unchanged. The reminder
+is final in the common base; C/D still append their critical text afterwards.
+Future primary A/B/C/D, all-feedback conditions and approved models use this same
+shared base. Selecting this complete planned T009 prompt for future development
+also replaces the shorter engineering prompt selected by the historical pilot
+preparer; these are distinct prompt exposures, not equivalent frozen runs.
+
+The reason is the already observed formatting failure in the
+[completed development pilot](pilot.md). Before this amendment, reviewers and Florin
+had seen all six raw A/B outputs for Mbpp/4 (seeds 11, 22 and 33): every output had
+an enclosing Python Markdown fence. Inert inspection also exposed apparent
+domain/assertion problems; those contents were not separately executed or repaired.
+The strict grammar rejected all six as forbidden before pytest collection. All
+six zeros and denominators remain unchanged, with no valid-suite sensitivity or
+anchoring conclusion. This is an output-informed development amendment, not a
+pre-exposure decision or held-out result. No prospective amended-prompt output
+has been generated or observed as part of this application.
+
+The original run `team18-pilot-a44bdbd330e0`, continuation job `7003345;ice-slurm`
+and exact source `d2777b3bbdefd888c7789f26985594e63d7e7e49` used the retained
+`config/inference/prompt-contract.json` engineering record:
+`sha256:ebbce3374eefdd93fb3d0857373ce0a2b6e5e80e4a42c4358c112b61f0d83c44`.
+Original public-input bytes remain
+`sha256:2143f109eb10022c3d452a0c1bc1ef7a22664b2fe7460df0caf9d47fa114f5fb`;
+the [retained bundle and inventory](../../records/pilot/retained-evidence-7003345.json)
+preserve those bytes, raw outputs, requests, approvals and sources. Historical
+request IDs and scoring replay identities are unaffected. Future preparation
+creates fresh input/run identities and still requires the normal exact
+model/tokenizer, budget, schedule, environment and scoring freezes before any run.
+
+The original primary A–B decision rule, strict grammar/parser/scoring, model and
+request settings, task split and required two-human validation remain unchanged.
+There is no decoder, repair, historical rescoring, regeneration or new compute
+permission. Unused pilot budget grants no launch authority. November 19 readiness
+remains off track; November 26 is an unconfirmed recovery target before December 3.

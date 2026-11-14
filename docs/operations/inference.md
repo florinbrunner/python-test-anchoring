@@ -31,10 +31,30 @@ fresh system/user exchange, rendered prompt bytes and SHA256, exact token IDs an
 their count. Prompt plus output must fit 8,192 tokens; excess input is rejected,
 never truncated. Settings remain temperature 0.7, top-p 0.95 and 4,096 output tokens.
 
-`config/inference/prompt-contract.json` is a proposed engineering prompt contract
-for the approved restricted pytest language. It is not a frozen research prompt.
-The lead must review and record the exact prompt wording before affected runs;
-T009 freezes the evaluation prompt. No examples or execution feedback are inserted.
+Future preparation uses the single shared [`prompts/standard-v1.json`](../../prompts/standard-v1.json)
+record, including the complete grammar and the human-approved common no-fences
+reminder. Both `scripts/pilot/one_task.py prepare` and secondary preparation read
+that record. Its schema remains version 1; its content identity is the SHA256 in the
+[November 14 amendment](../research/amendments.md#shared-prompt-application--november-14-2026-utc).
+C/D still append the unchanged critical instruction after the common base.
+`make_manifest` callers must pass this same record for future primary preparation;
+the low-level API continues to accept explicit frozen instructions for replay.
+The old `config/inference/prompt-contract.json` is retained as the historical
+engineering prompt used by the six-request pilot, not an alternative future default.
+
+Preparation embeds the selected instruction values in write-once `inputs.json`;
+runtime freezing reads those saved values, never substitutes the current prompt.
+Retained historical inputs, requests, source packages and scores remain unchanged.
+The historical T006 continuation package builder and its inherited 18-source-file
+inventory are retired for future preparation: that list omits the shared record.
+Any future reviewed source package must include `prompts/standard-v1.json`, pin its
+exact bytes/hash and source commit in its inventory, and bind the newly prepared
+input/manifest identities. Do not amend or reuse a historical package identity.
+
+This application permits future preparation only. Actual tokenizer feasibility,
+matched-context token checks, reviewed run authorization and the T013 evaluation
+freeze remain required before affected runs. No new output or run is produced by
+this change, and no examples or execution feedback are inserted into the prompt.
 The primary adapter accepts A/B/C/D only. The separate secondary path below uses
 T009's versioned preparation contract and its own reviewed manifest and launch
 records; it cannot silently map a control onto a primary condition.
