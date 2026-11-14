@@ -91814,6 +91814,31 @@
         "submission": null,
         "task": "T040"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794625739,
+      "command": {
+        "action": "claim",
+        "op": "aebcde25-8288-4bf3-a61b-6aba8e24c599",
+        "session": "d96020e9-d6d2-4e37-bf03-f60df8054108",
+        "task": "T041"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794629339,
+          "progress": "claimed",
+          "session": "d96020e9-d6d2-4e37-bf03-f60df8054108",
+          "started_at": 1794625739
+        },
+        "op": "aebcde25-8288-4bf3-a61b-6aba8e24c599",
+        "state": "leased",
+        "submission": null,
+        "task": "T041"
+      }
     }
   ],
   "intake": {
@@ -117724,6 +117749,24 @@
         "task": "_intake"
       }
     },
+    "aebcde25-8288-4bf3-a61b-6aba8e24c599": {
+      "fingerprint": "41d4fc7de2c543a97ac980cd02ef28b6bdce34c0c1648b1a7d37a0e59fdbe718",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794629339,
+          "progress": "claimed",
+          "session": "d96020e9-d6d2-4e37-bf03-f60df8054108",
+          "started_at": 1794625739
+        },
+        "op": "aebcde25-8288-4bf3-a61b-6aba8e24c599",
+        "state": "leased",
+        "submission": null,
+        "task": "T041"
+      }
+    },
     "aebe355c-21c3-4678-9651-d216c47c9e3e": {
       "fingerprint": "ec41c72daa2cb7afc4b52fb8aaa413bda65d2cd5315ef45b8d33aab1642cd912",
       "result": {
@@ -131159,19 +131202,25 @@
         "T027",
         "T029"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T041",
       "issue": 129,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794629339,
+        "progress": "claimed",
+        "session": "d96020e9-d6d2-4e37-bf03-f60df8054108",
+        "started_at": 1794625739
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "evaluation-runtime-preparation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare frozen evaluation runtime admission for both model families"
     },
