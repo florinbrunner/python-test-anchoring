@@ -90472,6 +90472,31 @@
         "task": "_catalog",
         "task_count": 45
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794617777,
+      "command": {
+        "action": "claim",
+        "op": "11066284-13cf-4d69-89ec-4b9dde0d9014",
+        "session": "5bd7801c-a1f7-4b61-83eb-dcaecd44db82",
+        "task": "T045"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794621377,
+          "progress": "claimed",
+          "session": "5bd7801c-a1f7-4b61-83eb-dcaecd44db82",
+          "started_at": 1794617777
+        },
+        "op": "11066284-13cf-4d69-89ec-4b9dde0d9014",
+        "state": "leased",
+        "submission": null,
+        "task": "T045"
+      }
     }
   ],
   "intake": {
@@ -93808,6 +93833,24 @@
         },
         "op": "10a922ad-d38b-4cd2-9ff7-657422d64805",
         "task": "_intake"
+      }
+    },
+    "11066284-13cf-4d69-89ec-4b9dde0d9014": {
+      "fingerprint": "126011d1713e83ac28144a2df94819a63653b3bbf901cb4a8c68f784324cfa52",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794621377,
+          "progress": "claimed",
+          "session": "5bd7801c-a1f7-4b61-83eb-dcaecd44db82",
+          "started_at": 1794617777
+        },
+        "op": "11066284-13cf-4d69-89ec-4b9dde0d9014",
+        "state": "leased",
+        "submission": null,
+        "task": "T045"
       }
     },
     "11214562-0c35-46e6-ae86-316b1426ebc1": {
@@ -129280,19 +129323,25 @@
         "T006",
         "T009"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T045",
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794621377,
+        "progress": "claimed",
+        "session": "5bd7801c-a1f7-4b61-83eb-dcaecd44db82",
+        "started_at": 1794617777
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "prompt-contract",
         "inference-runtime"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Apply the approved shared prompt to future preparation"
     }
