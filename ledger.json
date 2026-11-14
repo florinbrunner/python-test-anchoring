@@ -90497,6 +90497,50 @@
         "submission": null,
         "task": "T045"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794618076,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "5bd7801c-a1f7-4b61-83eb-dcaecd44db82",
+          "base": "main",
+          "epoch": 1,
+          "head": "89097bb7172b76475384612f0e24e5e92dee47d4",
+          "merge_commit": "c3fa34744dbc75c96eea1b458e72e90d43c1c0f3",
+          "merged": false,
+          "pr": 143,
+          "same_repository": true,
+          "state": "open",
+          "task": "T045"
+        },
+        "op": "c364f475-f407-4256-a902-90633355d3a1",
+        "pr": 143,
+        "session": "5bd7801c-a1f7-4b61-83eb-dcaecd44db82",
+        "task": "T045"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794621377,
+          "progress": "claimed",
+          "session": "5bd7801c-a1f7-4b61-83eb-dcaecd44db82",
+          "started_at": 1794617777
+        },
+        "op": "c364f475-f407-4256-a902-90633355d3a1",
+        "state": "review",
+        "submission": {
+          "head": "89097bb7172b76475384612f0e24e5e92dee47d4",
+          "pr": 143,
+          "submitted_at": 1794618076
+        },
+        "task": "T045"
+      }
     }
   ],
   "intake": {
@@ -118332,6 +118376,28 @@
         "task": "T011"
       }
     },
+    "c364f475-f407-4256-a902-90633355d3a1": {
+      "fingerprint": "617ada0296ce9c5b5255aefdf0fc892fe24b27f476535afc4fe66c236372c7ff",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794621377,
+          "progress": "claimed",
+          "session": "5bd7801c-a1f7-4b61-83eb-dcaecd44db82",
+          "started_at": 1794617777
+        },
+        "op": "c364f475-f407-4256-a902-90633355d3a1",
+        "state": "review",
+        "submission": {
+          "head": "89097bb7172b76475384612f0e24e5e92dee47d4",
+          "pr": 143,
+          "submitted_at": 1794618076
+        },
+        "task": "T045"
+      }
+    },
     "c38a43b0-e3d2-47d1-b31f-3e11bd0eeed5": {
       "fingerprint": "4ad574c9098f8433630ef158daa409b44de423e73ba99386a26024f37327d2b2",
       "result": {
@@ -129341,8 +129407,12 @@
         "prompt-contract",
         "inference-runtime"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "89097bb7172b76475384612f0e24e5e92dee47d4",
+        "pr": 143,
+        "submitted_at": 1794618076
+      },
       "title": "Apply the approved shared prompt to future preparation"
     }
   }
