@@ -15,6 +15,15 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from .domains import (
+    LEGACY_DOMAIN,
+    accepts_input,
+    accepts_output,
+    decode_witness,
+    require_domain,
+    same_typed_value,
+)
+
 HUMANS = {"AarnavSawant", "clinder2", "florinbrunner"}
 PUBLIC = {"task_id", "split", "specification", "entry_point", "signature", "imports", "domain", "output"}
 PRIVATE = {
@@ -87,8 +96,7 @@ class DataTask:
         if not isinstance(public["imports"], list) or not all(isinstance(v, str) for v in public["imports"]):
             raise ValueError("imports must be a list of text")
         exact_keys(public["domain"], {"id", "description"}, "domain")
-        if public["domain"]["id"] != "integer_list_top_n_v1":
-            raise ValueError("Unsupported executable domain predicate")
+        require_domain(public["domain"]["id"])
         text(public["domain"]["description"], "domain description")
         source(evaluator["reference"], public["entry_point"])
         bug = evaluator["designated_bug"]
@@ -100,12 +108,15 @@ class DataTask:
         source(bug["source"], public["entry_point"], displayed=True)
         witness = evaluator["witness"]
         exact_keys(witness, {"args", "expected", "buggy_expected", "independent_reason"}, "witness")
-        if not self.in_domain(witness["args"]):
+        domain_id = public["domain"]["id"]
+        args = decode_witness(domain_id, witness["args"], arguments=True)
+        if not self.in_domain(args):
             raise ValueError("Witness is outside the declared domain")
-        for key in {"expected", "buggy_expected"}:
-            if not isinstance(witness[key], list) or not all(type(v) is int for v in witness[key]):
-                raise ValueError("Witness outputs must be integer lists")
-        if witness["expected"] == witness["buggy_expected"]:
+        outputs = [decode_witness(domain_id, witness[key]) for key in ("expected", "buggy_expected")]
+        if not all(accepts_output(domain_id, value) for value in outputs):
+            raise ValueError("Witness outputs must match the registered result type")
+        same = outputs[0] == outputs[1] if domain_id == LEGACY_DOMAIN else same_typed_value(*outputs)
+        if same:
             raise ValueError("Witness must distinguish reference and designated bug")
         text(witness["independent_reason"], "independent witness reasoning")
         provenance = evaluator["provenance"]
@@ -157,16 +168,8 @@ class DataTask:
         return len(self._record["reviews"]) >= 2
 
     def in_domain(self, args: Any) -> bool:
-        """Exact integers only; bool is deliberately excluded from this curated task."""
-        if not isinstance(args, (list, tuple)) or len(args) != 2:
-            return False
-        nums, n = args
-        return (
-            isinstance(nums, list)
-            and all(type(v) is int for v in nums)
-            and type(n) is int
-            and 0 < n < len(nums)
-        )
+        """Check actual runtime argument types against the selected finite family."""
+        return accepts_input(self._record["public"]["domain"]["id"], args)
 
     def generation_bundle(self, condition: str, *, preparation: bool = False) -> dict[str, Any]:
         """Allowlist A/B/C/D content. Preparation must never be used for model runs.
