@@ -91893,6 +91893,50 @@
         "submission": null,
         "task": "T040"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794626519,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "9e092086-0230-4227-8e0a-574fadec1675",
+          "base": "main",
+          "epoch": 1,
+          "head": "2b7fbdc77ba021c105cd888fb968c23e68f61fb2",
+          "merge_commit": "f644dc4154558a3aa5e58272c5c0916928fbe621",
+          "merged": false,
+          "pr": 145,
+          "same_repository": true,
+          "state": "open",
+          "task": "T040"
+        },
+        "op": "97959ce5-ced4-4ca4-bdd8-67e79eff4dc1",
+        "pr": 145,
+        "session": "9e092086-0230-4227-8e0a-574fadec1675",
+        "task": "T040"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794629981,
+          "progress": "Implemented finite predicates for legacy plus ten pinned exposed development families, bounded tuple-only evaluator transport and type-aware new witnesses; 22 inert boundary tests pass, first full 409-test check passed and all four audits passed. Legacy subclass equality preserved; final full check running. No curation/source records or compute authority changed.",
+          "session": "9e092086-0230-4227-8e0a-574fadec1675",
+          "started_at": 1794625685
+        },
+        "op": "97959ce5-ced4-4ca4-bdd8-67e79eff4dc1",
+        "state": "review",
+        "submission": {
+          "head": "2b7fbdc77ba021c105cd888fb968c23e68f61fb2",
+          "pr": 145,
+          "submitted_at": 1794626519
+        },
+        "task": "T040"
+      }
     }
   ],
   "intake": {
@@ -114941,6 +114985,28 @@
         "task": "_intake"
       }
     },
+    "97959ce5-ced4-4ca4-bdd8-67e79eff4dc1": {
+      "fingerprint": "60517800981a4b83026774e9e8b6be899b443e3a2cb2838d3be508b452030473",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794629981,
+          "progress": "Implemented finite predicates for legacy plus ten pinned exposed development families, bounded tuple-only evaluator transport and type-aware new witnesses; 22 inert boundary tests pass, first full 409-test check passed and all four audits passed. Legacy subclass equality preserved; final full check running. No curation/source records or compute authority changed.",
+          "session": "9e092086-0230-4227-8e0a-574fadec1675",
+          "started_at": 1794625685
+        },
+        "op": "97959ce5-ced4-4ca4-bdd8-67e79eff4dc1",
+        "state": "review",
+        "submission": {
+          "head": "2b7fbdc77ba021c105cd888fb968c23e68f61fb2",
+          "pr": 145,
+          "submitted_at": 1794626519
+        },
+        "task": "T040"
+      }
+    },
     "97ceb030-8813-4310-ae2d-b2b9051f73cb": {
       "fingerprint": "03aad9c1f0ce6a2189f2dd0cc82b5b00669ede210525c90c66b691512dfdf711",
       "result": {
@@ -131268,8 +131334,12 @@
       "resources": [
         "data-domain-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "2b7fbdc77ba021c105cd888fb968c23e68f61fb2",
+        "pr": 145,
+        "submitted_at": 1794626519
+      },
       "title": "Extend finite data domains for the reviewed development families"
     },
     "T041": {
