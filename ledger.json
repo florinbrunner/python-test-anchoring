@@ -92106,6 +92106,60 @@
         "op": "b647dd11-3693-4c89-b250-9548da3214fb",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794627119,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 128,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "b19df79c7c6263b99aa79df830e99151b22574fbcb27c4c4af2e4b0b7502fd28",
+              "id": "issue:128",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128",
+          "version": "faaa44cfbf852d85a307ba0ab72abbdb899d8aec377b0ccf604568c152a2c9f7"
+        },
+        "issue": 128,
+        "note": "Agent-authored task view https://github.com/florinbrunner/python-test-anchoring/issues/128 closed after verified T040 ledger completion and PR145 exact-head merge f374343. Engineering preparation only; scientific approval not inferred. Next owner/action: Aarnav consumes current main in retained T011; lead completes T041 and monitors human gates.",
+        "op": "34410f9d-4d7d-4c00-8733-3d7cc1c93494",
+        "session": "a6a2aa6c-21fb-46b3-8309-b2469f18680e",
+        "task": "_intake",
+        "version": "faaa44cfbf852d85a307ba0ab72abbdb899d8aec377b0ccf604568c152a2c9f7"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794627119,
+            "disposition": "handled",
+            "issue": 128,
+            "note": "Agent-authored task view https://github.com/florinbrunner/python-test-anchoring/issues/128 closed after verified T040 ledger completion and PR145 exact-head merge f374343. Engineering preparation only; scientific approval not inferred. Next owner/action: Aarnav consumes current main in retained T011; lead completes T041 and monitors human gates.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "b19df79c7c6263b99aa79df830e99151b22574fbcb27c4c4af2e4b0b7502fd28",
+                "id": "issue:128",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128",
+            "version": "faaa44cfbf852d85a307ba0ab72abbdb899d8aec377b0ccf604568c152a2c9f7"
+          }
+        },
+        "op": "34410f9d-4d7d-4c00-8733-3d7cc1c93494",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -92426,28 +92480,23 @@
     },
     "128": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794627975,
-        "session": "a6a2aa6c-21fb-46b3-8309-b2469f18680e",
-        "version": "faaa44cfbf852d85a307ba0ab72abbdb899d8aec377b0ccf604568c152a2c9f7"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794375085,
+        "at": 1794627119,
         "disposition": "handled",
         "issue": 128,
-        "note": "Agent-authored engineering scope proposed here is integrated in PR131 at main f75cde0 and synchronized to the authoritative catalog. No human scientific or compute approval inferred. Next owner: Aarnav lane for T040, coordinate narrow file ownership with PR98 before a verified claim.",
+        "note": "Agent-authored task view https://github.com/florinbrunner/python-test-anchoring/issues/128 closed after verified T040 ledger completion and PR145 exact-head merge f374343. Engineering preparation only; scientific approval not inferred. Next owner/action: Aarnav consumes current main in retained T011; lead completes T041 and monitors human gates.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "ab50ff064e1fa437981527eca7da7d6eaf5e839a3fa442a1a99bed4f85dcd04a",
+            "hash": "b19df79c7c6263b99aa79df830e99151b22574fbcb27c4c4af2e4b0b7502fd28",
             "id": "issue:128",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128",
-        "version": "fa1361544afbe003735e89d6a964d40673589e8dbf2452947a61159c72eea4b9"
+        "version": "faaa44cfbf852d85a307ba0ab72abbdb899d8aec377b0ccf604568c152a2c9f7"
       }
     },
     "129": {
@@ -101486,6 +101535,35 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "34410f9d-4d7d-4c00-8733-3d7cc1c93494": {
+      "fingerprint": "d997b53ed230d38a5fa7084f2b4ccdfffbc9e6678ac424f3b115a74d23591cf4",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794627119,
+            "disposition": "handled",
+            "issue": 128,
+            "note": "Agent-authored task view https://github.com/florinbrunner/python-test-anchoring/issues/128 closed after verified T040 ledger completion and PR145 exact-head merge f374343. Engineering preparation only; scientific approval not inferred. Next owner/action: Aarnav consumes current main in retained T011; lead completes T041 and monitors human gates.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "b19df79c7c6263b99aa79df830e99151b22574fbcb27c4c4af2e4b0b7502fd28",
+                "id": "issue:128",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128",
+            "version": "faaa44cfbf852d85a307ba0ab72abbdb899d8aec377b0ccf604568c152a2c9f7"
+          }
+        },
+        "op": "34410f9d-4d7d-4c00-8733-3d7cc1c93494",
+        "task": "_intake"
       }
     },
     "35f398fe-5ddb-4973-9ff0-732653382123": {
