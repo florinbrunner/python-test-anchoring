@@ -92050,6 +92050,62 @@
         },
         "task": "T040"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794627075,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 128,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "b19df79c7c6263b99aa79df830e99151b22574fbcb27c4c4af2e4b0b7502fd28",
+              "id": "issue:128",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128",
+          "version": "faaa44cfbf852d85a307ba0ab72abbdb899d8aec377b0ccf604568c152a2c9f7"
+        },
+        "issue": 128,
+        "op": "b647dd11-3693-4c89-b250-9548da3214fb",
+        "session": "a6a2aa6c-21fb-46b3-8309-b2469f18680e",
+        "task": "_intake",
+        "version": "faaa44cfbf852d85a307ba0ab72abbdb899d8aec377b0ccf604568c152a2c9f7"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794627975,
+            "session": "a6a2aa6c-21fb-46b3-8309-b2469f18680e",
+            "version": "faaa44cfbf852d85a307ba0ab72abbdb899d8aec377b0ccf604568c152a2c9f7"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794375085,
+            "disposition": "handled",
+            "issue": 128,
+            "note": "Agent-authored engineering scope proposed here is integrated in PR131 at main f75cde0 and synchronized to the authoritative catalog. No human scientific or compute approval inferred. Next owner: Aarnav lane for T040, coordinate narrow file ownership with PR98 before a verified claim.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "ab50ff064e1fa437981527eca7da7d6eaf5e839a3fa442a1a99bed4f85dcd04a",
+                "id": "issue:128",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128",
+            "version": "fa1361544afbe003735e89d6a964d40673589e8dbf2452947a61159c72eea4b9"
+          }
+        },
+        "op": "b647dd11-3693-4c89-b250-9548da3214fb",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -92369,8 +92425,13 @@
       }
     },
     "128": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794627975,
+        "session": "a6a2aa6c-21fb-46b3-8309-b2469f18680e",
+        "version": "faaa44cfbf852d85a307ba0ab72abbdb899d8aec377b0ccf604568c152a2c9f7"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794375085,
@@ -118853,6 +118914,40 @@
           }
         },
         "op": "b5acf3d6-0768-4a19-af08-bafdf80071b9",
+        "task": "_intake"
+      }
+    },
+    "b647dd11-3693-4c89-b250-9548da3214fb": {
+      "fingerprint": "da78da16df8f84d27b63ba449b60abb12d7dc29d4f3f33c4de703827df9f56bd",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794627975,
+            "session": "a6a2aa6c-21fb-46b3-8309-b2469f18680e",
+            "version": "faaa44cfbf852d85a307ba0ab72abbdb899d8aec377b0ccf604568c152a2c9f7"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794375085,
+            "disposition": "handled",
+            "issue": 128,
+            "note": "Agent-authored engineering scope proposed here is integrated in PR131 at main f75cde0 and synchronized to the authoritative catalog. No human scientific or compute approval inferred. Next owner: Aarnav lane for T040, coordinate narrow file ownership with PR98 before a verified claim.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "ab50ff064e1fa437981527eca7da7d6eaf5e839a3fa442a1a99bed4f85dcd04a",
+                "id": "issue:128",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/128",
+            "version": "fa1361544afbe003735e89d6a964d40673589e8dbf2452947a61159c72eea4b9"
+          }
+        },
+        "op": "b647dd11-3693-4c89-b250-9548da3214fb",
         "task": "_intake"
       }
     },
