@@ -91789,6 +91789,31 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794625685,
+      "command": {
+        "action": "claim",
+        "op": "782a2386-5061-4532-9803-108fbc272b93",
+        "session": "9e092086-0230-4227-8e0a-574fadec1675",
+        "task": "T040"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794629285,
+          "progress": "claimed",
+          "session": "9e092086-0230-4227-8e0a-574fadec1675",
+          "started_at": 1794625685
+        },
+        "op": "782a2386-5061-4532-9803-108fbc272b93",
+        "state": "leased",
+        "submission": null,
+        "task": "T040"
+      }
     }
   ],
   "intake": {
@@ -110884,6 +110909,24 @@
           "submitted_at": 1794290986
         },
         "task": "T030"
+      }
+    },
+    "782a2386-5061-4532-9803-108fbc272b93": {
+      "fingerprint": "76ff8d18a368ae8b34f0159aca198b1bbf84d510be73d10692dd03fb482d5c6e",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794629285,
+          "progress": "claimed",
+          "session": "9e092086-0230-4227-8e0a-574fadec1675",
+          "started_at": 1794625685
+        },
+        "op": "782a2386-5061-4532-9803-108fbc272b93",
+        "state": "leased",
+        "submission": null,
+        "task": "T040"
       }
     },
     "788db77d-916a-4ce5-9cd0-df91a4cfdd4b": {
@@ -131074,19 +131117,25 @@
         "T001",
         "T033"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T040",
       "issue": 128,
       "lane": "data",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794629285,
+        "progress": "claimed",
+        "session": "9e092086-0230-4227-8e0a-574fadec1675",
+        "started_at": 1794625685
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "data-domain-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Extend finite data domains for the reviewed development families"
     },
