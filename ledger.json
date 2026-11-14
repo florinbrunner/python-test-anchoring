@@ -91981,6 +91981,33 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794626662,
+      "command": {
+        "action": "renew",
+        "epoch": 1,
+        "note": "All quality/contracts and four dependency audits pass; full 408-test run exposed atime sensitivity in new checkpoint verifier. Replacing full stat equality with stable identity and adding atime-only and real-mutation regressions before final submission.",
+        "op": "97895074-4b3e-4d03-ade3-dddb012a286e",
+        "session": "d96020e9-d6d2-4e37-bf03-f60df8054108",
+        "task": "T041"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794630262,
+          "progress": "All quality/contracts and four dependency audits pass; full 408-test run exposed atime sensitivity in new checkpoint verifier. Replacing full stat equality with stable identity and adding atime-only and real-mutation regressions before final submission.",
+          "session": "d96020e9-d6d2-4e37-bf03-f60df8054108",
+          "started_at": 1794625739
+        },
+        "op": "97895074-4b3e-4d03-ade3-dddb012a286e",
+        "state": "leased",
+        "submission": null,
+        "task": "T041"
+      }
     }
   ],
   "intake": {
@@ -115029,6 +115056,24 @@
         "task": "_intake"
       }
     },
+    "97895074-4b3e-4d03-ade3-dddb012a286e": {
+      "fingerprint": "5c7fe1aa5acb40fb28f2cff0570a27327fb6d45e0f792bd0123dcf905600fc0b",
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794630262,
+          "progress": "All quality/contracts and four dependency audits pass; full 408-test run exposed atime sensitivity in new checkpoint verifier. Replacing full stat equality with stable identity and adding atime-only and real-mutation regressions before final submission.",
+          "session": "d96020e9-d6d2-4e37-bf03-f60df8054108",
+          "started_at": 1794625739
+        },
+        "op": "97895074-4b3e-4d03-ade3-dddb012a286e",
+        "state": "leased",
+        "submission": null,
+        "task": "T041"
+      }
+    },
     "97959ce5-ced4-4ca4-bdd8-67e79eff4dc1": {
       "fingerprint": "60517800981a4b83026774e9e8b6be899b443e3a2cb2838d3be508b452030473",
       "result": {
@@ -131446,8 +131491,8 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794629753,
-        "progress": "Implemented scoped offline runtime admission and adapter dispatch, strict HF export byte verifier, inclusive allocation reservation and ordinary Slurm templates; adding inert route and failure regressions.",
+        "expires_at": 1794630262,
+        "progress": "All quality/contracts and four dependency audits pass; full 408-test run exposed atime sensitivity in new checkpoint verifier. Replacing full stat equality with stable identity and adding atime-only and real-mutation regressions before final submission.",
         "session": "d96020e9-d6d2-4e37-bf03-f60df8054108",
         "started_at": 1794625739
       },
