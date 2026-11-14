@@ -22,11 +22,12 @@ No research implementation is represented as complete at setup.
    T022 video and submission. T023 handles teammate enrollment.
 
 The original target is **all required deliverables ready November 19** (14 days
-before December 3). **As of November 13, November 19 is not on track.** The missed
+before December 3). **As of November 14 UTC, November 19 is not on track.** The missed
 November 12 pilot/exposure checkpoint activates the recovery rule below. Plan
 against **November 26**, the latest internal recovery target, preserving seven
-days. Its feasibility remains unconfirmed until actual pilot throughput and human
-review capacity support the remaining chain. These targets include report, video,
+days. Its feasibility remains unconfirmed: the completed pilot supplies limited measured
+timing, but full-workload throughput and human review capacity do not yet support
+the remaining chain. These targets include report, video,
 reproducible code and access—not just experiments.
 
 The following original schedule is retained as the baseline; the November 13
@@ -53,42 +54,54 @@ after the other deliverables are finished, as Florin requested. No extra status 
 
 This is a forecast update under the existing recovery rule, not a change to research
 scope, validation, deadlines or compute authority. The remote ledger and the existing
-PRs establish the following state on November 13:
+PRs establish the following state, reconciled November 14 UTC after T006 and T045
+completed. This replaces the earlier queued-continuation status; the November 11
+historical baseline below remains historical.
 
 | Critical path | Actual evidence / remaining gate |
 | --- | --- |
-| Compute preparation | T043 is done: the pinned CPU-installed inference environment is retained. T044 is done: the checkpoint path correction is integrated. CPU job 7002048 verified all ten checkpoint file identities. These establish preparation and content integrity; actual GPU/runtime compatibility remains pending. |
-| T006 pilot and replay | [PR137](https://github.com/florinbrunner/python-test-anchoring/pull/137) remains in review. The owner reports the six-request continuation queued or running; no new scheduler ID, preflight, generation receipts or accounting has been returned. Actual isolated scoring and independent artifact replay remain unmet. |
+| Compute preparation | T043 is done: the pinned CPU-installed inference environment is retained. T044 is done: the checkpoint path correction is integrated. CPU job 7002048 verified all ten checkpoint file identities. The actual Llama pilot subsequently verified the pinned environment, tokenizer, complete checkpoint and BF16 CUDA on one A100 80 GB PCIe. This does not establish full-study or Mistral compatibility. |
+| T006 pilot and replay | T006 is done: [PR137](https://github.com/florinbrunner/python-test-anchoring/pull/137) merged. Job 7003345 completed all six requests; verified isolated assessment and independent retained-artifact replay agree. All six raw suites were forbidden before pytest collection and retain zero scores: A 0/3 valid, B 0/3 valid. This is a completed development path, with no valid-suite sensitivity or anchoring conclusion; see the [actual pilot record](../research/pilot.md). |
+| Future prompt preparation | T045 / [PR143](https://github.com/florinbrunner/python-test-anchoring/pull/143) is done. Florin approved the complete shared prompt plus the common no-fences reminder for future preparation. The [dated amendment](../research/amendments.md#shared-prompt-application--november-14-2026-utc) records prior output exposure. Historical scores remain unchanged; actual tokenizer feasibility and run authorization remain gates. |
 | Development and held-out data | T011 / [PR98](https://github.com/florinbrunner/python-test-anchoring/pull/98) remains in review. The required 20-task development set and exposure prefix are not accepted. T012 held-out selection and T017 validation remain dependency-blocked; T013 cannot freeze. Human review throughput and named availability do not yet establish a completion date. |
 | Parallel engineering | T040 (Aarnav) and T041 (Christopher) are eligible, unclaimed opening tasks in their existing lanes. T042 is done with engineering/fixture evidence; actual research scoring and reproduction remain T018/T021 obligations. Preparation does not establish full-study or Mistral runtime compatibility. |
 | Delivery | T020 / [PR54](https://github.com/florinbrunner/python-test-anchoring/pull/54) remains an outline in review. Actual results, human revision, audit, clean reproduction, access checks and the final video remain ahead. |
 
 The first pilot attempt, job 6996949, waited **1 hour 49 minutes 54 seconds**, then
 failed after **2 allocated GPU seconds**, before generation: **0 of 6 requests**
-were attempted. This is one queue observation and an infrastructure failure, not
-a generation-throughput sample. The reviewed continuation carries those 2 seconds
-and reserves 3,540 seconds within the original 3,600-second cap. Its reservation
-does not establish actual usage, startup time or successful output. CPU hash timing
-and historical T+ID timings are not substitutes for course generation measurements.
+were attempted. Continuation job `7003345;ice-slurm` was submitted November 13 at
+05:04:51 UTC, started 07:04:46 UTC and ended 07:11:36 UTC with exit `0:0`:
+**1 hour 59 minutes 55 seconds queued**, then **410 allocated GPU seconds**.
+Total actual use is **412 seconds** within the original 3,600-second pilot cap;
+the 3,540-second continuation reservation was a limit, not consumed GPU time.
+Unused budget grants no further launch or regeneration authority.
 
-First reconcile the continuation's actual submit/start/end times, environment and
-GPU preflight, every request receipt and all missing/failed cells. Preserve the
-original six-request schedule and all failures. Then score and independently replay
-the saved artifacts only inside verified Mac isolation. Use measured startup and
-per-request time, repeated startup costs, outstanding reservations, failures/replay
-and queue allowance to calculate the remaining serial GPU window. Deduct prior
-usage rather than resetting a budget. One Llama A/B pilot cannot establish timing
-for every condition or the second model; record those uncertainties explicitly.
-The 40-hour target and 60-hour ceiling remain planning bounds until a complete
-manifest budget is reviewed. Human review timings must include corrections and
-two distinct reviewers where required.
+The six completed request receipts total 341.32 seconds. The first receipt took
+317.71 seconds, including lazy backend construction and generation; the remaining
+five took 3.45–6.74 seconds each. These are receipt elapsed times, not a separately
+measured model-startup estimate. All outputs finished with `stop`, totaling 2,423
+output tokens, and all six failed the frozen strict grammar. The full allocation
+also includes checkpoint verification and other work outside those receipt timers.
+Do not extrapolate these short, invalid outputs or the first-call timing directly
+to every condition, the amended prompt, longer tasks or Mistral. No timing from
+historical T+ID work substitutes for current course measurements.
+
+The pilot's scoring and independent replay are complete; do not repeat them as a
+pending prerequisite. Future planning must use fresh authorized evidence to bound
+representative prompt/output lengths, per-shard startup and generation, queue
+allowance, failures, outstanding reservations and actual prior use. The 40-hour
+target and 60-hour ceiling remain planning bounds until a complete manifest budget
+is reviewed. Full-workload timing and representative human review/correction times
+and named availability are still missing, so November 26 remains unconfirmed.
+Required data/defect checks still need two distinct humans. No new measurement run
+is authorized by this forecast.
 
 Use the following recovery windows to test feasibility, not as booked capacity or
 promised finish dates. Move work earlier when its actual prerequisites permit it.
 
 | Window (ET) | Required exit evidence / decision |
 | --- | --- |
-| Nov 13–14 | Reconcile the genuine pilot, isolated scoring and replay as output becomes available. Measure representative human review/correction time and availability; refresh the inclusive compute forecast. Progress T040/T041 through their existing owners in parallel. Missing measurements keep November 26 unconfirmed. |
+| Nov 13–14 | T006 pilot, isolated scoring and replay are complete; T045 future prompt application is integrated. Measure representative human review/correction time and availability and establish the remaining inclusive compute forecast through authorized evidence. Progress T040/T041 through their existing owners in parallel. Missing measurements keep November 26 unconfirmed. |
 | By Nov 17 | Test whether the full remaining chain fits November 26. Close T011's development selection/exposure boundary before held-out inspection; complete T012/T017 validation and T040/T041 before T013. If those gates cannot finish in time for the measured run and delivery windows, mark November 26 at risk and record the specific capacity gap in the existing owner inbox. |
 | Nov 18–21, conditional | Full generation can occupy this window only after all freeze gates and a reviewed inclusive budget are satisfied. Fit serial GPU time plus queue/failure allowance into the actual window; a 60-hour serial workload cannot fit a 48-hour window. Score completed frozen shards only through assigned, authorized isolation without feedback to generation. |
 | Nov 22–23, conditional | Reconcile complete denominators, unresolved infrastructure, the required assertion audit and analysis after the necessary artifacts and human reviews exist. Fixtures or partial cells cannot close these gates. |
