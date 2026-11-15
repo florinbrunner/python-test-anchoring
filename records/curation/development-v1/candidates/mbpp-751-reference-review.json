@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/751",
+  "stage": "provisional static preparation; two human specification/reference verdicts and isolated validation pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "conditional",
+  "source_record": "mbpp-751-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Treat arr as the level-order array of a complete binary tree. Return True exactly when every non-root node has a value greater than or equal to its parent. Duplicates are allowed. Empty and singleton arrays satisfy the property. Leave arr unchanged and return an exact bool.",
+    "entry_point": "check_min_heap",
+    "signature": "check_min_heap(arr: list[int]) -> bool",
+    "imports": [
+      "from implementation import check_min_heap"
+    ],
+    "domain": "One exact Python list of at most 100 exact ints, excluding bool, each with absolute value at most 1000000. Empty input is allowed. Proposed resource bounds and exact-type restriction require human review; every original case is included."
+  },
+  "reference_reasoning": "For nodes with no left child the helper returns True. Otherwise it checks parent <= left child and the left subtree; the right side is True if no right child exists, or checks its edge and subtree. The final conjunction requires both sides. Child indices describe a complete binary tree, so recursion terminates. This is static reasoning only.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        []
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          7
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          1,
+          3,
+          2,
+          0
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          -3,
+          -2,
+          -1
+        ]
+      ],
+      "expected": true
+    }
+  ],
+  "upstream_inputs": {
+    "outside_curated_domain": [],
+    "positions": "Every original base/plus integer list, empty case, duplicate and order retained unchanged.",
+    "base_count": 3,
+    "plus_count": 105,
+    "total": 108,
+    "curated_in_domain": 108
+  },
+  "validation_plan": "After separate reviewed registration, compare all originals in verified isolation with an independently authored flat child-to-parent scan: for every j from 1 through len(arr)-1 compare arr[(j-1)//2] <= arr[j]. This avoids recursive left/right validity composition. Check exact bool output and unchanged input; include empty/singleton, equal keys, only-left-child trees and violations confined to either subtree. Retain all originals and receipts/failures, with no host execution or retry.",
+  "defect_plan": "After two actual human specification/reference approvals, change only the final logical connective combining left_child and right_child, leaving every numeric comparison, child index and recursive call unchanged. The mechanism is non-boundary conditional composition; do not instead change <=, missing-child endpoints or indices. Derive an independent in-domain distinguishing example at that stage. No defect source or defect witness introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "2026-11-15T21:30:41+00:00: frozen-order candidate 25 Mbpp/751 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Codex prepared this static continuation under Florin; Aarnav retains human scientific ownership. Prior Aarnav preparation is preserved."
+}
