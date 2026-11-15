@@ -155,8 +155,9 @@ class DataContractTests(unittest.TestCase):
                 task = DataTask(record)
                 self.assertTrue(task.in_domain(args))
                 self.assertEqual(task.evaluator_bundle(), record)
-                with self.assertRaisesRegex(ValueError, "Two human"):
-                    task.generation_bundle("B")
+                for condition in "ABCD":
+                    with self.assertRaisesRegex(ValueError, "Two human"):
+                        task.generation_bundle(condition)
                 self.assertEqual(set(task.generation_bundle("A", preparation=True)), set(record["public"]))
                 record["evaluator"]["witness"]["buggy_expected"] = deepcopy(
                     record["evaluator"]["witness"]["expected"]
@@ -169,7 +170,7 @@ class DataContractTests(unittest.TestCase):
             record = self.family_record(domain, args, expected, buggy)
             record["evaluator"]["witness"]["expected"] = []
             # An empty list is a supported result only for these list families.
-            if domain in {"bounded_pair_products_v1", "odd_integer_list_v1"}:
+            if domain in {"bounded_pair_products_v1", "bounded_pair_differences_v1", "odd_integer_list_v1"}:
                 record["evaluator"]["witness"]["expected"] = True
             with self.subTest(domain=domain), self.assertRaises(ValueError):
                 DataTask(record)
@@ -180,6 +181,8 @@ class DataContractTests(unittest.TestCase):
 
     def test_typed_numeric_witness_distinction_and_legacy_material_identity(self):
         record = self.family_record("bounded_pair_products_v1", [[1], [1], 1], [1], [1.0])
+        DataTask(record)
+        record = self.family_record("bounded_pair_differences_v1", [[2], [1]], [1], [1.0])
         DataTask(record)
         historical = json.loads(RECORD.read_text())
         task = DataTask(historical)

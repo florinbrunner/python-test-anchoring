@@ -78,6 +78,39 @@ T011's proposed names; the remaining six name the corresponding exposed proposal
 | `odd_integer_list_v1` | Mbpp/554 | One integer list, including empty lists and duplicates | Integer list |
 | `remove_first_last_character_v1` | Mbpp/11 | Nonempty string and a string containing exactly one Unicode code point | String |
 
+T049 adds eight families from only the `public_proposal` fields at retained T011
+head `ee370e7c2001350f28a997ff37d9a2e6f74e057c`, in
+[`development-v1/candidates`](https://github.com/florinbrunner/python-test-anchoring/tree/ee370e7c2001350f28a997ff37d9a2e6f74e057c/records/curation/development-v1/candidates).
+These proposed curated bounds remain subject to actual human review. Registration
+is engineering preparation toward November 19 readiness and November 26 recovery;
+it supplies no reference execution, scientific approval or final dataset record.
+
+| Predicate ID | Proposal | Accepted runtime arguments | Output type |
+| --- | --- | --- | --- |
+| `bounded_bell_number_v1` | Mbpp/608 | One exact integer `0 <= n <= 108` | Integer |
+| `bounded_pair_differences_v1` | Mbpp/282 | Two equal-length exact lists of 1–100 exact integers or finite floats, each with absolute value at most 1,000,000; excludes Boolean values | List of exact integers or finite floats |
+| `bounded_lucas_number_v1` | Mbpp/389 | One exact integer `0 <= n <= 33` | Integer |
+| `bounded_doubling_sequences_v1` | Mbpp/239 | Two exact integers, each from 1 through 202 | Integer |
+| `bounded_odd_interval_sum_v1` | Mbpp/797 | Two exact integers satisfying `0 <= l <= r <= 100001` | Integer |
+| `bounded_special_character_replacement_v1` | Mbpp/732 | One exact string of at most 4,096 Unicode code points, including empty | String |
+| `bounded_integer_min_heap_v1` | Mbpp/751 | One exact list of at most 100 exact integers, each with absolute value at most 1,000,000; includes empty, duplicate and non-heap inputs | Boolean |
+| `bounded_first_odd_integer_v1` | Mbpp/807 | One exact list of 1–100 exact integers, each with absolute value at most 1,000,000, containing at least one odd integer | Integer |
+
+The eight additions reuse the unchanged plain-JSON witness transport and existing
+output kinds. Input membership does not evaluate a reference or require a heap to
+be valid. Numeric-list outputs require exact integer or finite-float elements,
+excluding Boolean values; output checks do not establish positional correctness,
+non-mutation, output length or a signed-zero scoring policy. In particular, the
+input magnitude limit does not impose that same limit on a subtraction result.
+
+Mbpp/284 remains unregistered. Its proposed built-in equality trees require
+separately reviewed depth, aggregate-node and shared-subtree conventions, plus
+domain-specific `None` and cycle handling. This task does not widen the existing
+transport limits or claim all nine new families are supported. T011 retains every
+source, proposal, exposure record and human verdict. Actual two-human reviews,
+isolated reference evidence, later defect/witness validation and final records
+remain outstanding.
+
 Boolean values never substitute for integers except in the explicitly proposed
 Mbpp/308 input semantics. Multiplication of those inputs produces integer or float
 results, so Boolean result elements are rejected. Unicode positions and character
