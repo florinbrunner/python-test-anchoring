@@ -97457,6 +97457,31 @@
         "task": "_catalog",
         "task_count": 48
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794772175,
+      "command": {
+        "action": "claim",
+        "op": "d7d3afa0-6b2c-47be-a049-cf5030a29a48",
+        "session": "e5d3878b-71e3-45a6-bc01-06e30c624bc5",
+        "task": "T048"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794775775,
+          "progress": "claimed",
+          "session": "e5d3878b-71e3-45a6-bc01-06e30c624bc5",
+          "started_at": 1794772175
+        },
+        "op": "d7d3afa0-6b2c-47be-a049-cf5030a29a48",
+        "state": "leased",
+        "submission": null,
+        "task": "T048"
+      }
     }
   ],
   "intake": {
@@ -128433,6 +128458,24 @@
         "task": "T008"
       }
     },
+    "d7d3afa0-6b2c-47be-a049-cf5030a29a48": {
+      "fingerprint": "af25da70178b1de47d90173388d049acea27ef1d5d63470ee89b436d6396eaa3",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794775775,
+          "progress": "claimed",
+          "session": "e5d3878b-71e3-45a6-bc01-06e30c624bc5",
+          "started_at": 1794772175
+        },
+        "op": "d7d3afa0-6b2c-47be-a049-cf5030a29a48",
+        "state": "leased",
+        "submission": null,
+        "task": "T048"
+      }
+    },
     "d81b57fc-f1bb-4f51-a7ce-ac740cb7150e": {
       "fingerprint": "c6e11085f1dde7887efa8e635483d31931fda4e0c0f0986e76afa5a71072170b",
       "result": {
@@ -137948,20 +137991,26 @@
         "T042",
         "T046"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T048",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794775775,
+        "progress": "claimed",
+        "session": "e5d3878b-71e3-45a6-bc01-06e30c624bc5",
+        "started_at": 1794772175
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "execution-contract",
         "metrics-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare isolated assessment handoff for the exact amended development run"
     }
