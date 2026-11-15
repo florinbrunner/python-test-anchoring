@@ -76,3 +76,116 @@ T010's frozen audit frame, all screen positives, two independent humans and blin
 remain unchanged. This bridge adds no audit interface or permission. The November 19
 readiness target and November 26 recovery target require actual evidence, not fixture
 completion. Changes to reviewed plans or evidence require another exact review.
+
+## Exact amended development handoff
+
+T048 supplies `scripts/pilot/assess_amended.py` for job `7076654;ice-slurm` only.
+Preparation has no execution authority. The original collector archive, terminal
+job outcome, manifest and receipt identities must first arrive through the approved
+collector and receive an independent exact-evidence review. Those identities are
+currently pending; engineering fixtures do not fill that gap. Historical job
+7003345, its replay and the original 412 GPU seconds remain separate.
+
+Run preparation from an owned isolated implementation worktree on the current
+claimed task's registered `work/florinbrunner/TNNN-eE-SESSION8` branch. T048 prepares
+the adapter; a later assessment uses its own fresh task/session and branch after
+normal T048 integration and cleanup. The branch name alone grants no authority:
+the lead must verify the current remote reservation before side effects and review
+the separate exact execution decision. The execution backend follows that source checkout, so a shared main
+checkout or a different artifact-root argument cannot be used as an execution gate.
+The adapter refuses existing evidence and reserves one exclusive
+`records/pilot/amended-7076654` directory. An interrupted preparation keeps that
+reservation for lead reconciliation; it never clears or repairs the attempt.
+
+The externally reviewed collection JSON has exactly these fields:
+
+- `version: 1`, `bindings` equal to the adapter's fixed `BINDINGS`,
+  `archive_sha256` and `manifest_sha256` for the actual original bytes.
+- `model` equal to the returned manifest's complete pinned model record, including
+  the concrete chat-template hash. Review must establish this template's provenance
+  against the approved tokenizer revision; the frozen inputs do not contain that
+  hash themselves.
+- `files`, a complete map from normalized regular collector-member paths to
+  `{"bytes": N, "sha256": "<64 hex characters>"}`. Archive directories are allowed
+  only as parents of reviewed members. Links, duplicates, foreign members and
+  escaping paths are refused, with bounds of 256 files and 32 MiB compressed and
+  expanded bytes, including hidden PAX/GNU metadata and tar overhead. The complete
+  gzip stream is bounded before tar parsing. All members are checked before materialization.
+- `final_snapshot: true` and `provenance_reviewed: true`. These express the external
+  review prerequisite, not authenticated human identity. That review must establish
+  a stable terminal snapshot, collector exit 0, source checksums, submission,
+  accounting, job-start, launch/allocation state, outcome and original owner approval.
+  Missing or changing evidence is unresolved and cannot be declared final by a flag.
+
+The reviewer supplies the collection-review hash independently of the artifact
+folder. Use the unchanged registered reference and defect files as raw bytes:
+
+```sh
+python -m scripts.pilot.assess_amended prepare \
+  --archive "$COLLECTOR_ARCHIVE" --review "$COLLECTION_REVIEW" \
+  --reviewed-collection-sha256 "$COLLECTION_REVIEW_SHA" \
+  --reference "$REFERENCE_BYTES" --defect "$DEFECT_BYTES"
+```
+
+Preparation verifies original source/input/owner identities, the six Mbpp/4 A/B
+cells at seeds 11, 22 and 33, model/tokenizer/environment/instructions, generation
+authorization and completed raw generation bytes through the existing completion
+reader. Partial attempts remain in collector custody; missing generations and
+infrastructure receipts stay unresolved. It writes the fixed six-request
+`records/pilot/execution-schedule.json`, the available completed raw-suite/receipt
+`execution-inputs.json`, unchanged implementation bytes and image record, and a
+T042 development plan. The custody directory retains the archive, its full original
+members, collection review and `prepared.json` byte identity. Pending decision and
+authorization records in that directory are explicitly inactive; no live
+`execution-authorization.json` is published by preparation. No generated Python is
+parsed, compiled, imported, collected or executed, and preparation makes no Docker,
+PACE, model or network call.
+
+A later execution needs a distinct reviewed JSON decision with exactly `version: 1`,
+`evidence_type: "lead_reviewed_amended_execution"`, `approved: true`, the fixed
+`bindings`, the exact `prepared_sha256`, the implementation checkout's current
+`source_head` and a nonempty `reviewer_session`. Obtain that decision's hash from
+its lead review. Generation approval, preparation completion and CLI arguments
+alone grant no authority. The later reviewed command is:
+
+```sh
+python -m scripts.pilot.assess_amended execute \
+  --prepared-sha256 "$PREPARED_SHA" --decision "$EXECUTION_DECISION" \
+  --reviewed-decision-sha256 "$EXECUTION_DECISION_SHA"
+```
+
+This reserves `amended-7076654/run-01` before activation, then uses the existing
+`ExecutionRequest`, `authorize` and `run_request` path once per available scheduled
+reference/defect pair. Each invocation retains the full outer receipt and requires
+the existing live runtime verification, boundary probe and cleanup. The first
+incomplete result stops the attempt, leaving remaining cells unresolved. A crash,
+failed admission or infrastructure failure never permits an automatic retry.
+Fresh review must establish receipt provenance; self-reports and matching hashes
+alone are insufficient. Actual execution is outside T048's preparation authority.
+
+For scoring, an independent evidence review supplies a T042 assessment index with
+exactly `version: 1`, the `prepared_sha256` and `assessments` rows in the existing
+snapshot schema. The assessment references must retain full trusted outer receipts;
+validity and any invalid disposition must follow those receipts. Keep completed
+invalid suites as zero. Keep missing generations, infrastructure failures, absent
+assessments and unresolved designated-defect attribution unresolved. A reference
+pass and defect failure do not establish valid-input/designated-defect attribution.
+Any attribution needs its own pinned reviewed record.
+
+```sh
+python -m scripts.pilot.assess_amended snapshot \
+  --prepared-sha256 "$PREPARED_SHA" --index "$ASSESSMENT_INDEX" \
+  --reviewed-index-sha256 "$ASSESSMENT_INDEX_SHA"
+python -m scripts.scoring --root "$ASSESSMENT_WORKTREE" \
+  --plan records/pilot/amended-7076654/plan.json \
+  --reviewed-plan-sha256 "$PLAN_SHA" \
+  --snapshot records/pilot/amended-7076654/snapshot-01.json \
+  --reviewed-snapshot-sha256 "$SNAPSHOT_SHA"
+```
+
+The adapter validates and publishes one immutable `snapshot-01.json` through the
+existing T042 reader. Review the final plan and snapshot hashes independently
+before invoking scoring or the equivalent `python -m scripts.reproduce` command.
+All six cells remain in the denominator, including unresolved cells. Completion of
+this engineering handoff supplies no anchoring result, held-out evidence, human
+scientific verdict or new compute authority.

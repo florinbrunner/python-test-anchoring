@@ -424,3 +424,21 @@ still supported. This is engineering preparation only and supplies no activation
 new GPU evidence or scientific approval. The separately approved development run,
 its frozen source/inputs/owner records, historical 412 GPU seconds and six original
 format-invalid outputs remain unchanged.
+
+## Assessing the exact amended development collection
+
+The bounded adapter for retained job `7076654;ice-slurm` is
+`scripts/pilot/assess_amended.py`. Follow the
+[exact amended development handoff](artifact-scoring.md#exact-amended-development-handoff)
+for the collection-review schema, preparation, separate execution decision and T042
+snapshot commands. The approved collector's actual output and final byte identities
+remain pending. No task completion or preparation flag substitutes for that evidence.
+
+Preparation reads collector JSON and raw generation bytes without parsing or
+executing Python, and publishes only pending execution records in an owned isolated
+implementation worktree. It does not contact PACE, Docker or a model. A later
+assessment needs a distinct affirmative lead-reviewed exact-head execution decision
+and the existing verified sandbox path. Keep all six A/B seeds, partial attempts,
+infrastructure failures and raw receipts; stop on unresolved infrastructure without
+retrying or regenerating. Preserve the original amended source/input/owner records,
+job 7003345 evidence and its 412 historical GPU seconds unchanged.
