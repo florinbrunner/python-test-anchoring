@@ -415,6 +415,8 @@ class QualityInventoryTests(unittest.TestCase):
             "compact-json",
             "source-symlink",
             "provenance-symlink",
+            "source-parent-symlink",
+            "provenance-parent-symlink",
         )
         with (
             patch(
@@ -464,6 +466,11 @@ class QualityInventoryTests(unittest.TestCase):
                         target = root / "linked.json"
                         linked.rename(target)
                         linked.symlink_to(target)
+                    elif case in {"source-parent-symlink", "provenance-parent-symlink"}:
+                        linked = path.parent if case == "source-parent-symlink" else provenance_path.parent
+                        target = root / "linked-directory"
+                        linked.rename(target)
+                        linked.symlink_to(target, target_is_directory=True)
                     line = occurrence_lines[-1]
                     if case == "wrong-line":
                         line += 1
@@ -556,6 +563,8 @@ class QualityInventoryTests(unittest.TestCase):
             "source-directory",
             "source-symlink",
             "provenance-symlink",
+            "source-parent-symlink",
+            "provenance-parent-symlink",
             "outside-parent",
         )
         for case in cases:
@@ -645,6 +654,11 @@ class QualityInventoryTests(unittest.TestCase):
                     target = root / "linked-provenance.json"
                     target.write_text(provenance_text)
                     provenance_path.symlink_to(target)
+                elif case in {"source-parent-symlink", "provenance-parent-symlink"}:
+                    linked = path.parent if case == "source-parent-symlink" else provenance_path.parent
+                    target = root / "linked-directory"
+                    linked.rename(target)
+                    linked.symlink_to(target, target_is_directory=True)
                 elif case == "outside-parent":
                     outside = Path(directory) / "outside"
                     path.parent.rename(outside)

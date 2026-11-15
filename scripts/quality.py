@@ -126,8 +126,13 @@ def verified_source_input_finding(name: str, entry: dict[str, Any], root: Path =
     try:
         documents = []
         for source in (name, "records/curation/mbpp-4-development.json"):
-            path = root / source
-            if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
+            relative = Path(source)
+            path = root / relative
+            if (
+                any((root / part).is_symlink() for part in (relative, *relative.parents))
+                or not path.is_file()
+                or not path.resolve().is_relative_to(root.resolve())
+            ):
                 return False
             with path.open("rb") as stream:
                 raw = stream.read(1_000_001)
