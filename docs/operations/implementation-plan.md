@@ -54,9 +54,9 @@ after the other deliverables are finished, as Florin requested. No extra status 
 
 This is a forecast update under the existing recovery rule, not a change to research
 scope, validation, deadlines or compute authority. The remote ledger and the existing
-PRs establish the following state, reconciled November 14 UTC after T006 and T045
-completed. This replaces the earlier queued-continuation status; the November 11
-historical baseline below remains historical.
+PRs establish the following state, updated November 15 UTC after T040, T041 and
+T046 integration. The earlier November 14 reconciliation completed T006 and T045;
+the November 11 historical baseline below remains historical.
 
 | Critical path | Actual evidence / remaining gate |
 | --- | --- |
@@ -64,8 +64,17 @@ historical baseline below remains historical.
 | T006 pilot and replay | T006 is done: [PR137](https://github.com/florinbrunner/python-test-anchoring/pull/137) merged. Job 7003345 completed all six requests; verified isolated assessment and independent retained-artifact replay agree. All six raw suites were forbidden before pytest collection and retain zero scores: A 0/3 valid, B 0/3 valid. This is a completed development path, with no valid-suite sensitivity or anchoring conclusion; see the [actual pilot record](../research/pilot.md). |
 | Future prompt preparation | T045 / [PR143](https://github.com/florinbrunner/python-test-anchoring/pull/143) is done. Florin approved the complete shared prompt plus the common no-fences reminder for future preparation. The [dated amendment](../research/amendments.md#shared-prompt-application--november-14-2026-utc) records prior output exposure. Historical scores remain unchanged; actual tokenizer feasibility and run authorization remain gates. |
 | Development and held-out data | T011 / [PR98](https://github.com/florinbrunner/python-test-anchoring/pull/98) remains in review. The required 20-task development set and exposure prefix are not accepted. T012 held-out selection and T017 validation remain dependency-blocked; T013 cannot freeze. Human review throughput and named availability do not yet establish a completion date. |
-| Parallel engineering | T040 (Aarnav) and T041 (Christopher) are eligible, unclaimed opening tasks in their existing lanes. T042 is done with engineering/fixture evidence; actual research scoring and reproduction remain T018/T021 obligations. Preparation does not establish full-study or Mistral runtime compatibility. |
+| Parallel engineering | T040 / [PR145](https://github.com/florinbrunner/python-test-anchoring/pull/145) finite-domain preparation and T041 / [PR146](https://github.com/florinbrunner/python-test-anchoring/pull/146) runtime admission are done. T042 is done with engineering/fixture evidence. T047 registers a narrow follow-up to reuse verified caches and ordinary Slurm startup, without another runtime framework. Actual material approval, full-study/Mistral compatibility, research scoring and reproduction remain separate gates. |
+| Amended-prompt development run | T046 / [PR148](https://github.com/florinbrunner/python-test-anchoring/pull/148) preparation is done. Florin separately approved six fresh Mbpp/4 A/B requests and an additional inclusive ceiling of 3,600 GPU seconds. He reports manual submission `7076654;ice-slurm`; terminal outcome, actual usage, outputs and strict scores are not yet observed. The original six format-invalid zeros and 412 actual GPU seconds remain unchanged. |
 | Delivery | T020 / [PR54](https://github.com/florinbrunner/python-test-anchoring/pull/54) remains an outline in review. Actual results, human revision, audit, clean reproduction, access checks and the final video remain ahead. |
+
+The November 15 engineering priority is to finish the simple prepared run paths and
+verify existing artifact/scoring interfaces while job 7076654 waits or runs. Only
+Florin's engineering agents are confirmed; the existing Issue #47 availability
+request has no teammate response at this update. Aarnav retains T011 custody.
+Engineering readiness within 12–18 hours is a working target, not a claim that human
+reviews, the 20/100 dataset, actual GPU runs or final deliverables will be complete.
+It adds no compute authority and does not weaken the unchanged research commitments.
 
 The first pilot attempt, job 6996949, waited **1 hour 49 minutes 54 seconds**, then
 failed after **2 allocated GPU seconds**, before generation: **0 of 6 requests**
@@ -101,8 +110,8 @@ promised finish dates. Move work earlier when its actual prerequisites permit it
 
 | Window (ET) | Required exit evidence / decision |
 | --- | --- |
-| Nov 13–14 | T006 pilot, isolated scoring and replay are complete; T045 future prompt application is integrated. Measure representative human review/correction time and availability and establish the remaining inclusive compute forecast through authorized evidence. Progress T040/T041 through their existing owners in parallel. Missing measurements keep November 26 unconfirmed. |
-| By Nov 17 | Test whether the full remaining chain fits November 26. Close T011's development selection/exposure boundary before held-out inspection; complete T012/T017 validation and T040/T041 before T013. If those gates cannot finish in time for the measured run and delivery windows, mark November 26 at risk and record the specific capacity gap in the existing owner inbox. |
+| Nov 13–14 | T006 pilot, isolated scoring and replay are complete; T045 future prompt application is integrated. Measure representative human review/correction time and availability and establish the remaining inclusive compute forecast through authorized evidence. T040/T041 engineering preparation is now integrated; the full data/protocol freeze remains incomplete. Missing measurements keep November 26 unconfirmed. |
+| By Nov 17 | Test whether the full remaining chain fits November 26. Close T011's development selection/exposure boundary before held-out inspection; complete T012/T017 validation before T013. T040/T041 engineering is complete; actual compatibility and frozen run evidence still need verification. If those gates cannot finish in time for the measured run and delivery windows, mark November 26 at risk and record the specific capacity gap in the existing owner inbox. |
 | Nov 18–21, conditional | Full generation can occupy this window only after all freeze gates and a reviewed inclusive budget are satisfied. Fit serial GPU time plus queue/failure allowance into the actual window; a 60-hour serial workload cannot fit a 48-hour window. Score completed frozen shards only through assigned, authorized isolation without feedback to generation. |
 | Nov 22–23, conditional | Reconcile complete denominators, unresolved infrastructure, the required assertion audit and analysis after the necessary artifacts and human reviews exist. Fixtures or partial cells cannot close these gates. |
 | Nov 24–25, conditional | Complete human-revised report, clean-clone reproduction, code/artifact and grader access checks using actual research evidence. |

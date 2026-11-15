@@ -1399,5 +1399,38 @@
     ],
     "gate": null,
     "milestone": "M2"
+  },
+  {
+    "id": "T047",
+    "title": "Simplify prepared evaluation startup around verified caches and ordinary Slurm",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T041",
+      "T044",
+      "T046"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/evaluation_runtime.py",
+      "scripts/evaluation/**",
+      "tests/inference/test_evaluation_runtime.py",
+      "docs/operations/evaluation-runtime.md",
+      "docs/operations/inference.md"
+    ],
+    "resources": [
+      "inference-runtime",
+      "compute-preflight"
+    ],
+    "acceptance": [
+      "Allow prepared primary evaluation to reuse the already reviewed pinned read-only Llama cache through the existing complete checkpoint/link/content verifier, without requiring a new flat course-owned export; retain the existing flat export route and refuse unknown or unverified cache layouts, changed bytes, escaping links and mismatched model/tokenizer/environment identity",
+      "Prepare one ordinary non-held Slurm batch option with immutable actual-job binding at startup from explicitly pre-authorized frozen scope, preserving affirmative T013 generation authorization, compatibility and distinct inclusive compute budget evidence; absent preparation/approval must fail closed before model construction, and task completion or a preparation flag never activates evaluation",
+      "Preserve fixed primary/secondary/second-model manifest adapters, complete and selected denominators, all raw receipts and failed or uncertain attempts, one-GPU shared locking and actual allocation deadlines covering startup through each new request; no automatic retry, reset, refund, source repair, new scheduler/provisioning framework or silent regeneration",
+      "Keep the existing approved job 7076654, source 3a23a5add748113b507d6baf4e8d6fa825ab87ef, source/input/archive/owner-record hashes and remote state entirely unchanged; preserve all original pilot evidence and the 412 historical GPU seconds; no new actual Mistral compatibility or scientific/material approval is claimed from fixtures or cached-file support",
+      "Use meaningful network-free inert regressions for native-cache and flat-route integrity, missing/misbound approvals, actual job substitution/restart refusal, resource/budget/expiry enforcement and shared lock behavior; document simple prepared commands and remaining actual evidence gates, run make check and make audit, and obtain fresh exact-head engineering review",
+      "Completion is reviewed engineering preparation only: no PACE/SSH action, job submission/control, model load/download, license acceptance, paid API, shared-cache or other-project mutation, generated Python execution, held-out inspection, protocol reduction or coursework submission is authorized"
+    ],
+    "gate": null,
+    "milestone": "M2"
   }
 ]
