@@ -94075,6 +94075,50 @@
         "op": "c2bd3275-5adf-41d7-a6f4-ceb3538ae1ea",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794728545,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "d02ec1b9-a285-4334-a623-108f5c14ae7e",
+          "base": "main",
+          "epoch": 1,
+          "head": "3a23a5add748113b507d6baf4e8d6fa825ab87ef",
+          "merge_commit": "eb8190480c905ab951f5a3e7f52ad72b065b2252",
+          "merged": false,
+          "pr": 148,
+          "same_repository": true,
+          "state": "open",
+          "task": "T046"
+        },
+        "op": "62975eb3-23b4-4b2a-b4ce-334f70425fb7",
+        "pr": 148,
+        "session": "d02ec1b9-a285-4334-a623-108f5c14ae7e",
+        "task": "T046"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794731426,
+          "progress": "Candidate70a1596 and pending package prepared;35 focused inert pilot tests passed, eight new follow-up guards now pass. Full check was interrupted after runtime session loss and is explicitly not passed. Added waiting notice and exact run-state artifact handoff; continuing stable review and final-head checks.",
+          "session": "d02ec1b9-a285-4334-a623-108f5c14ae7e",
+          "started_at": 1794726337
+        },
+        "op": "62975eb3-23b4-4b2a-b4ce-334f70425fb7",
+        "state": "review",
+        "submission": {
+          "head": "3a23a5add748113b507d6baf4e8d6fa825ab87ef",
+          "pr": 148,
+          "submitted_at": 1794728545
+        },
+        "task": "T046"
+      }
     }
   ],
   "intake": {
@@ -109287,6 +109331,28 @@
           "verdict": "changes"
         },
         "task": "_review"
+      }
+    },
+    "62975eb3-23b4-4b2a-b4ce-334f70425fb7": {
+      "fingerprint": "8acdca269eb6317a664ac96fd43e01da803c07a180366880737aabaa53c5e4f4",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794731426,
+          "progress": "Candidate70a1596 and pending package prepared;35 focused inert pilot tests passed, eight new follow-up guards now pass. Full check was interrupted after runtime session loss and is explicitly not passed. Added waiting notice and exact run-state artifact handoff; continuing stable review and final-head checks.",
+          "session": "d02ec1b9-a285-4334-a623-108f5c14ae7e",
+          "started_at": 1794726337
+        },
+        "op": "62975eb3-23b4-4b2a-b4ce-334f70425fb7",
+        "state": "review",
+        "submission": {
+          "head": "3a23a5add748113b507d6baf4e8d6fa825ab87ef",
+          "pr": 148,
+          "submitted_at": 1794728545
+        },
+        "task": "T046"
       }
     },
     "62afc0ba-4c66-4cef-ad01-20393bcc41d3": {
@@ -134200,8 +134266,12 @@
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "3a23a5add748113b507d6baf4e8d6fa825ab87ef",
+        "pr": 148,
+        "submitted_at": 1794728545
+      },
       "title": "Prepare one amended-prompt development run with preserved accounting"
     }
   }
