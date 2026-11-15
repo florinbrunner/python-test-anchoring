@@ -95754,6 +95754,50 @@
         "submission": null,
         "task": "T047"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794732672,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "fed52f1a-99ad-4434-a348-6318a55c74c5",
+          "base": "main",
+          "epoch": 1,
+          "head": "f975167ea82da1047501935e0e457883323b427e",
+          "merge_commit": "f01d2bb0b865d96612f5562f01ff593941947a1f",
+          "merged": false,
+          "pr": 150,
+          "same_repository": true,
+          "state": "open",
+          "task": "T047"
+        },
+        "op": "33d6c04b-4a68-4e92-8b87-69465aa4e4ab",
+        "pr": 150,
+        "session": "fed52f1a-99ad-4434-a348-6318a55c74c5",
+        "task": "T047"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794735968,
+          "progress": "Pinned read-only native Llama delegation and version-2 immutable startup binding implemented; baseline 14 runtime tests passed, expanded inert integrity/startup fixtures running; no remote/GPU actions",
+          "session": "fed52f1a-99ad-4434-a348-6318a55c74c5",
+          "started_at": 1794732019
+        },
+        "op": "33d6c04b-4a68-4e92-8b87-69465aa4e4ab",
+        "state": "review",
+        "submission": {
+          "head": "f975167ea82da1047501935e0e457883323b427e",
+          "pr": 150,
+          "submitted_at": 1794732672
+        },
+        "task": "T047"
+      }
     }
   ],
   "intake": {
@@ -104894,6 +104938,28 @@
         },
         "op": "3373882f-962d-4fa4-9469-8561d514669b",
         "task": "_intake"
+      }
+    },
+    "33d6c04b-4a68-4e92-8b87-69465aa4e4ab": {
+      "fingerprint": "be5dbdb596276d12f6b7323b5fee6891cd2a6613c0b0c16cb649970a10feebd3",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794735968,
+          "progress": "Pinned read-only native Llama delegation and version-2 immutable startup binding implemented; baseline 14 runtime tests passed, expanded inert integrity/startup fixtures running; no remote/GPU actions",
+          "session": "fed52f1a-99ad-4434-a348-6318a55c74c5",
+          "started_at": 1794732019
+        },
+        "op": "33d6c04b-4a68-4e92-8b87-69465aa4e4ab",
+        "state": "review",
+        "submission": {
+          "head": "f975167ea82da1047501935e0e457883323b427e",
+          "pr": 150,
+          "submitted_at": 1794732672
+        },
+        "task": "T047"
       }
     },
     "340a72c4-aa81-4193-9753-3edbe251abbe": {
@@ -136080,8 +136146,12 @@
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "f975167ea82da1047501935e0e457883323b427e",
+        "pr": 150,
+        "submitted_at": 1794732672
+      },
       "title": "Simplify prepared evaluation startup around verified caches and ordinary Slurm"
     }
   }
