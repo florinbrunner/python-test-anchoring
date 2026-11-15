@@ -233,6 +233,39 @@ class AmendedAssessmentTests(unittest.TestCase):
             ["assessment_missing", "generation_infrastructure_error", "generation_missing"],
         )
 
+    def test_isolation_allows_next_claimed_task_branch_after_preparation_cleanup(self):
+        from src.test_anchoring.execution import request_backend
+
+        self.isolated.stop()
+        root = self.root.resolve()
+        (root / ".git").write_text("inert worktree metadata fixture\n")
+        with (
+            patch.object(a, "ROOT", root),
+            patch.object(request_backend, "ROOT", root),
+        ):
+            for branch in (
+                "work/florinbrunner/T048-e1-e5d3878b",
+                "work/florinbrunner/T049-e1-12345678",
+            ):
+                with patch.object(a.subprocess, "check_output", return_value=branch + "\n"):
+                    a.isolated(root)
+            for branch in (
+                "main",
+                "admin/florinbrunner/47-assessment",
+                "work/AarnavSawant/T049-e1-12345678",
+                "work/florinbrunner/T049-malformed",
+            ):
+                with (
+                    self.subTest(branch=branch),
+                    patch.object(a.subprocess, "check_output", return_value=branch + "\n"),
+                    self.assertRaisesRegex(ValueError, "owned worker task"),
+                ):
+                    a.isolated(root)
+            (root / ".git").unlink()
+            (root / ".git").mkdir()
+            with self.assertRaisesRegex(ValueError, "isolated implementation"):
+                a.isolated(root)
+
     def test_malformed_archives_fail_before_any_materialization(self):
         for name, kind in (
             ("../escape", tarfile.REGTYPE),

@@ -13,6 +13,7 @@ import tempfile
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from scripts.repository_policy import WORK_BRANCH
 from src.test_anchoring.inference.adapter import authorize as generation_authorize
 from src.test_anchoring.inference.adapter import completed, unique_object, write_once
 from src.test_anchoring.inference.manifest import canonical, digest, keys, sha, validate_manifest
@@ -84,8 +85,9 @@ def isolated(root: Path) -> None:
     ):
         raise ValueError("owned isolated implementation worktree required")
     branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=root, text=True).strip()
-    if not branch.startswith("work/florinbrunner/T048-"):
-        raise ValueError("owned T048 implementation branch required")
+    match = WORK_BRANCH.fullmatch(branch)
+    if match is None or match[1] != "florinbrunner":
+        raise ValueError("owned worker task implementation branch required")
 
 
 def publish(root: Path, name: str, raw: bytes) -> dict[str, str]:

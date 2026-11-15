@@ -86,8 +86,12 @@ collector and receive an independent exact-evidence review. Those identities are
 currently pending; engineering fixtures do not fill that gap. Historical job
 7003345, its replay and the original 412 GPU seconds remain separate.
 
-Run preparation from an owned isolated `work/florinbrunner/T048-*` implementation
-worktree. The execution backend follows that source checkout, so a shared main
+Run preparation from an owned isolated implementation worktree on the current
+claimed task's registered `work/florinbrunner/TNNN-eE-SESSION8` branch. T048 prepares
+the adapter; a later assessment uses its own fresh task/session and branch after
+normal T048 integration and cleanup. The branch name alone grants no authority:
+the lead must verify the current remote reservation before side effects and review
+the separate exact execution decision. The execution backend follows that source checkout, so a shared main
 checkout or a different artifact-root argument cannot be used as an execution gate.
 The adapter refuses existing evidence and reserves one exclusive
 `records/pilot/amended-7076654` directory. An interrupted preparation keeps that
