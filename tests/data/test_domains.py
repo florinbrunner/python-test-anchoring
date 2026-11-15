@@ -27,6 +27,14 @@ CASES = (
     (TUPLE_DOMAIN, [(1, -2), (3, 1)], (1, 0), (1, 1)),
     ("odd_integer_list_v1", [[-3, 0, -3]], [-3, -3], [-3]),
     ("remove_first_last_character_v1", ["🧪a🧪", "🧪"], "a", "a🧪"),
+    ("bounded_bell_number_v1", [0], 1, 0),
+    ("bounded_pair_differences_v1", [[1, 2.5], [3, 1]], [-2, 1.5], [2, 1.5]),
+    ("bounded_lucas_number_v1", [0], 2, 1),
+    ("bounded_doubling_sequences_v1", [1, 2], 0, 1),
+    ("bounded_odd_interval_sum_v1", [0, 0], 0, 1),
+    ("bounded_special_character_replacement_v1", [" ,a.\t🧪"], "::a:\t🧪", "a"),
+    ("bounded_integer_min_heap_v1", [[2, 1]], False, True),
+    ("bounded_first_odd_integer_v1", [[2, -3, 5]], -3, 5),
 )
 
 
@@ -58,6 +66,120 @@ class DomainTests(unittest.TestCase):
         self.assertTrue(accepts_input("integer_divisible_by_11_v1", [-1]))
         for value, accepted in ((0, True), (10**100 - 1, True), (10**100, False), (-1, False)):
             self.assertEqual(accepts_input("next_palindrome_v1", [value]), accepted)
+
+    def test_added_scalar_and_interval_inclusive_bounds(self):
+        value: Any
+        args: Any
+        for domain, upper in (("bounded_bell_number_v1", 108), ("bounded_lucas_number_v1", 33)):
+            for value in (0, upper):
+                self.assertTrue(accepts_input(domain, [value]))
+            for value in (-1, upper + 1, True, 1.0):
+                self.assertFalse(accepts_input(domain, [value]))
+        domain = "bounded_doubling_sequences_v1"
+        for args in ([1, 202], [202, 1], [202, 202]):
+            self.assertTrue(accepts_input(domain, args))
+        for args in ([0, 1], [1, 0], [203, 1], [1, 203], [True, 1], [1, 1.0]):
+            self.assertFalse(accepts_input(domain, args))
+        domain = "bounded_odd_interval_sum_v1"
+        for args in ([0, 0], [0, 100_001], [100_001, 100_001]):
+            self.assertTrue(accepts_input(domain, args))
+        for args in ([-1, 1], [1, 0], [0, 100_002], [True, 1], [0, 1.0]):
+            self.assertFalse(accepts_input(domain, args))
+
+    def test_added_pair_differences_keep_types_lengths_and_finite_bounds(self):
+        args: Any
+        value: Any
+        domain = "bounded_pair_differences_v1"
+        for args in ([[10**6, -0.0], [-(10**6), 0]], [[0] * 100, [1.0] * 100]):
+            self.assertTrue(accepts_input(domain, args))
+        for args in (
+            [[], []],
+            [[1], []],
+            [[1], [1, 2]],
+            [[0] * 101, [0] * 101],
+            [(1,), [1]],
+            [[1], (1,)],
+            [[True], [1]],
+            [[1], [False]],
+            [[10**6 + 1], [1]],
+            [[1], [-(10**6) - 1]],
+            [[math.inf], [1]],
+            [[1], [math.nan]],
+            [["1"], [1]],
+        ):
+            self.assertFalse(accepts_input(domain, args))
+        for value in ([2_000_000, -2_000_000.0], [], [0.0, -0.0]):
+            self.assertTrue(accepts_output(domain, value))
+        for value in ([True], [math.nan], [math.inf], (1,), [[1]]):
+            self.assertFalse(accepts_output(domain, value))
+
+    def test_added_list_domains_do_not_test_heap_correctness(self):
+        value: Any
+        heap = "bounded_integer_min_heap_v1"
+        odd = "bounded_first_odd_integer_v1"
+        for value in ([], [1], [2, 1], [-(10**6), 10**6], [0] * 100):
+            self.assertTrue(accepts_input(heap, [value]))
+        for value in ([-3], [2, 3], [1] * 100):
+            self.assertTrue(accepts_input(odd, [value]))
+        for value in ([], [2, 4], [0] * 100):
+            self.assertFalse(accepts_input(odd, [value]))
+        for domain in (heap, odd):
+            for value in ([1] * 101, [True], [1.0], [10**6 + 1], [-(10**6) - 1], (1,)):
+                self.assertFalse(accepts_input(domain, [value]))
+
+    def test_added_string_bound_counts_code_points_without_matching_content(self):
+        value: Any
+        domain = "bounded_special_character_replacement_v1"
+        for value in ("", "🧪" * 4096, "e\u0301" * 2048, "\t\n:"):
+            self.assertTrue(accepts_input(domain, [value]))
+        for value in ("🧪" * 4097, "e\u0301" * 2048 + "x", b"", None):
+            self.assertFalse(accepts_input(domain, [value]))
+
+    def test_added_families_refuse_wrong_arity_subclasses_and_output_types(self):
+        malformed: Any
+        invalid: Any
+
+        class IntSubclass(int):
+            pass
+
+        class FloatSubclass(float):
+            pass
+
+        class ListSubclass(list):
+            pass
+
+        class StrSubclass(str):
+            pass
+
+        for domain, args, expected, _ in CASES[-8:]:
+            for malformed in ([], args + [0], {}, None, ListSubclass(args)):
+                self.assertFalse(accepts_input(domain, malformed))
+            for invalid in (None, {}, [True], IntSubclass(1), FloatSubclass(1), StrSubclass("x")):
+                self.assertFalse(accepts_output(domain, invalid))
+            self.assertFalse(accepts_output(domain, ListSubclass([1])))
+            if type(expected) is int:
+                self.assertFalse(accepts_output(domain, True))
+                self.assertFalse(accepts_output(domain, 1.0))
+            if type(expected) is bool:
+                self.assertFalse(accepts_output(domain, 1))
+        for domain in ("bounded_bell_number_v1", "bounded_lucas_number_v1"):
+            self.assertFalse(accepts_input(domain, [IntSubclass(1)]))
+        self.assertFalse(accepts_input("bounded_doubling_sequences_v1", [1, IntSubclass(1)]))
+        self.assertFalse(accepts_input("bounded_odd_interval_sum_v1", [IntSubclass(0), 1]))
+        self.assertFalse(accepts_input("bounded_special_character_replacement_v1", [StrSubclass("x")]))
+        for value in (ListSubclass([1]), [IntSubclass(1)], [FloatSubclass(1)]):
+            self.assertFalse(accepts_input("bounded_pair_differences_v1", [value, [1]]))
+        for domain in ("bounded_integer_min_heap_v1", "bounded_first_odd_integer_v1"):
+            self.assertFalse(accepts_input(domain, [ListSubclass([1])]))
+            self.assertFalse(accepts_input(domain, [[IntSubclass(1)]]))
+
+    def test_added_families_do_not_widen_witness_transport_or_register_tree_family(self):
+        for domain, _, _, _ in CASES[-8:]:
+            for value in (None, {"tuple": [1]}, [[[1]]], "x" * 10_001, 1 << 4096):
+                with self.assertRaises(ValueError):
+                    decode_witness(domain, value)
+        with self.assertRaises(ValueError):
+            accepts_input("bounded_builtin_equality_v1", [[], None])
 
     def test_comparable_lists_do_not_test_sortedness(self):
         value: Any
