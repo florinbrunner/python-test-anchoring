@@ -99784,6 +99784,50 @@
         },
         "task": "T049"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794785803,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "bbc89012-87cf-4e30-a647-72dc36f772d3",
+          "base": "main",
+          "epoch": 1,
+          "head": "bfbc4e6796edd7b0a1e026cf0cf5fdf1ab87512e",
+          "merge_commit": "36a7bc743e3068638ca8b358ea22b9b6bbcb2829",
+          "merged": false,
+          "pr": 157,
+          "same_repository": true,
+          "state": "open",
+          "task": "T049"
+        },
+        "head": "bfbc4e6796edd7b0a1e026cf0cf5fdf1ab87512e",
+        "note": "Fresh exact-head engineering review and lead full-diff inspection: all eight input predicates match pinned public proposals, exact types/arity/inclusive bounds and type-only outputs; unchanged eleven old domains, transports, legacy identity, generation allowlist and human gates. Meaningful boundary/refusal/roundtrip/DataTask coverage; 462 tests and four audits pass. Required unchanged historical Mbpp4 tests still syntax-parse/compile that approved fixture without import/execution; no newly exposed T011 source is parsed/compiled and no generated suite is executed. This clarifies catalog wording without removing legacy coverage or adding source handling. Mbpp284 stays explicitly deferred. Engineering preparation only, no scientific approval.",
+        "op": "4933d7b6-084c-4291-842e-38aba90324c1",
+        "pr": 157,
+        "session": "534a3884-29d4-49cc-b83f-e553d4d964a2",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "4933d7b6-084c-4291-842e-38aba90324c1",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794785803,
+          "fix_rounds": 0,
+          "head": "bfbc4e6796edd7b0a1e026cf0cf5fdf1ab87512e",
+          "note": "Fresh exact-head engineering review and lead full-diff inspection: all eight input predicates match pinned public proposals, exact types/arity/inclusive bounds and type-only outputs; unchanged eleven old domains, transports, legacy identity, generation allowlist and human gates. Meaningful boundary/refusal/roundtrip/DataTask coverage; 462 tests and four audits pass. Required unchanged historical Mbpp4 tests still syntax-parse/compile that approved fixture without import/execution; no newly exposed T011 source is parsed/compiled and no generated suite is executed. This clarifies catalog wording without removing legacy coverage or adding source handling. Mbpp284 stays explicitly deferred. Engineering preparation only, no scientific approval.",
+          "pr": 157,
+          "recoveries": 0,
+          "session": "534a3884-29d4-49cc-b83f-e553d4d964a2",
+          "task": "T049",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -112157,6 +112201,26 @@
           "submitted_at": 1794088327
         },
         "task": "T030"
+      }
+    },
+    "4933d7b6-084c-4291-842e-38aba90324c1": {
+      "fingerprint": "fa4ab05468e151275211516cfa9180ee4a1eda8b62ccfce44a47d3cb5f736ae8",
+      "result": {
+        "action": "review",
+        "op": "4933d7b6-084c-4291-842e-38aba90324c1",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794785803,
+          "fix_rounds": 0,
+          "head": "bfbc4e6796edd7b0a1e026cf0cf5fdf1ab87512e",
+          "note": "Fresh exact-head engineering review and lead full-diff inspection: all eight input predicates match pinned public proposals, exact types/arity/inclusive bounds and type-only outputs; unchanged eleven old domains, transports, legacy identity, generation allowlist and human gates. Meaningful boundary/refusal/roundtrip/DataTask coverage; 462 tests and four audits pass. Required unchanged historical Mbpp4 tests still syntax-parse/compile that approved fixture without import/execution; no newly exposed T011 source is parsed/compiled and no generated suite is executed. This clarifies catalog wording without removing legacy coverage or adding source handling. Mbpp284 stays explicitly deferred. Engineering preparation only, no scientific approval.",
+          "pr": 157,
+          "recoveries": 0,
+          "session": "534a3884-29d4-49cc-b83f-e553d4d964a2",
+          "task": "T049",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "4942b7bd-09da-4680-a07a-35fbe6bfbb32": {
@@ -138122,6 +138186,18 @@
       "recoveries": 0,
       "session": "14e7a46b-04da-4a46-b0ab-2f5543cef8a7",
       "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "157": {
+      "actor": "florinbrunner",
+      "at": 1794785803,
+      "fix_rounds": 0,
+      "head": "bfbc4e6796edd7b0a1e026cf0cf5fdf1ab87512e",
+      "note": "Fresh exact-head engineering review and lead full-diff inspection: all eight input predicates match pinned public proposals, exact types/arity/inclusive bounds and type-only outputs; unchanged eleven old domains, transports, legacy identity, generation allowlist and human gates. Meaningful boundary/refusal/roundtrip/DataTask coverage; 462 tests and four audits pass. Required unchanged historical Mbpp4 tests still syntax-parse/compile that approved fixture without import/execution; no newly exposed T011 source is parsed/compiled and no generated suite is executed. This clarifies catalog wording without removing legacy coverage or adding source handling. Mbpp284 stays explicitly deferred. Engineering preparation only, no scientific approval.",
+      "pr": 157,
+      "recoveries": 0,
+      "session": "534a3884-29d4-49cc-b83f-e553d4d964a2",
+      "task": "T049",
       "verdict": "accept"
     },
     "32": {
