@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import io
 import json
@@ -108,13 +109,19 @@ def archive_bytes(raw: bytes, review: dict[str, Any]) -> dict[str, bytes]:
     """Validate the entire bounded archive in memory before materializing any member."""
     if len(raw) > MAX_BYTES or identity(raw) != review["archive_sha256"]:
         raise ValueError("reviewed archive identity/size mismatch")
+    # Bound the complete tar stream before tarfile can consume hidden PAX/GNU
+    # metadata. Summing exposed member sizes alone does not bound decompression.
+    with gzip.GzipFile(fileobj=io.BytesIO(raw), mode="rb") as compressed:
+        expanded = compressed.read(MAX_BYTES + 1)
+    if len(expanded) > MAX_BYTES:
+        raise ValueError("expanded archive byte bound")
     expected = review["files"]
     if type(expected) is not dict or not 1 <= len(expected) <= MAX_FILES:
         raise ValueError("bounded reviewed file inventory required")
     result: dict[str, bytes] = {}
     seen: set[str] = set()
     total = 0
-    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
+    with tarfile.open(fileobj=io.BytesIO(expanded), mode="r:") as archive:
         for member in archive:
             name = member.name.rstrip("/") if member.isdir() else member.name
             path = PurePosixPath(name)

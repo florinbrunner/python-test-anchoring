@@ -258,6 +258,34 @@ class AmendedAssessmentTests(unittest.TestCase):
         with patch.object(a, "MAX_BYTES", 1), self.assertRaises(ValueError):
             a.archive_bytes(self.f.raw, self.f.review)
 
+    def test_pax_and_gnu_metadata_are_bounded_before_tar_parsing(self):
+        for format in (tarfile.PAX_FORMAT, tarfile.GNU_FORMAT):
+            output = io.BytesIO()
+            with tarfile.open(fileobj=output, mode="w:gz", format=format) as archive:
+                name = "SOURCE_COMMIT" if format == tarfile.PAX_FORMAT else "x" * 100000
+                member = tarfile.TarInfo(name)
+                member.size = 1
+                if format == tarfile.PAX_FORMAT:
+                    member.pax_headers = {"comment": "x" * 100000}
+                archive.addfile(member, io.BytesIO(b"x"))
+            raw = output.getvalue()
+            review = {
+                "archive_sha256": a.identity(raw),
+                "files": {name: {"bytes": 1, "sha256": a.identity(b"x")}},
+            }
+            self.assertLess(len(raw), 1024)
+            with (
+                self.subTest(format=format),
+                patch.object(a, "MAX_BYTES", 1024),
+                patch.object(
+                    a.tarfile,
+                    "open",
+                    side_effect=AssertionError("tar parser must not see oversized metadata"),
+                ),
+                self.assertRaisesRegex(ValueError, "expanded archive byte bound"),
+            ):
+                a.archive_bytes(raw, review)
+
     def test_foreign_members_missing_authority_and_changed_receipts_refused(self):
         self.f.generation(0)
         for mutation in ("foreign", "owner", "receipt", "model", "job", "generation-authority"):

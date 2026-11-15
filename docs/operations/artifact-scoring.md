@@ -105,7 +105,8 @@ The externally reviewed collection JSON has exactly these fields:
   `{"bytes": N, "sha256": "<64 hex characters>"}`. Archive directories are allowed
   only as parents of reviewed members. Links, duplicates, foreign members and
   escaping paths are refused, with bounds of 256 files and 32 MiB compressed and
-  expanded bytes. All members are checked before materialization.
+  expanded bytes, including hidden PAX/GNU metadata and tar overhead. The complete
+  gzip stream is bounded before tar parsing. All members are checked before materialization.
 - `final_snapshot: true` and `provenance_reviewed: true`. These express the external
   review prerequisite, not authenticated human identity. That review must establish
   a stable terminal snapshot, collector exit 0, source checksums, submission,
