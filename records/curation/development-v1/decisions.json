@@ -76,5 +76,11 @@
     "disposition": "retain",
     "category": "arithmetic",
     "reason": "Provisional elementwise subtraction candidate with equal-length numeric-list domain, preserved positions and finite float semantics. All original cases retained; independent rational/rounded-float and exact-integer oracle plan is feasible. The planned defect changes arithmetic only, with no multiplicity or order change. No execution or defect; two-human review remains separate."
+  },
+  {
+    "task_id": "Mbpp/389",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Provisional Lucas recurrence arithmetic candidate. Exact nonnegative integer domain through 33 covers every original non-Boolean; two original Booleans remain separate. Recursive cost is explicitly bounded and requires reviewed sandbox limits before validation; independent Fibonacci identity is feasible. No defect or execution; human verdicts pending."
   }
 ]

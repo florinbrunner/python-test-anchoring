@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/389",
+  "stage": "provisional static preparation; two human specification/reference verdicts and isolated validation pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "arithmetic",
+  "source_record": "mbpp-389-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Return the nth Lucas number L(n), with L(0)=2, L(1)=1 and L(n)=L(n-1)+L(n-2) for n>=2. Return an exact integer.",
+    "entry_point": "find_lucas",
+    "signature": "find_lucas(n: int) -> int",
+    "imports": [
+      "from implementation import find_lucas"
+    ],
+    "domain": "One exact Python int, excluding bool, with 0 <= n <= 33. This proposed resource restriction requires human review and includes every original integer input; it does not claim the supplied recursive implementation scales efficiently."
+  },
+  "reference_reasoning": "The two base branches implement L(0) and L(1); every larger nonnegative n recurses to smaller nonnegative indices and sums the two Lucas predecessors. The supplied recursion is exponential, so its finite domain and validation resources must be reviewed explicitly. No stored Python was parsed, compiled or executed.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        4
+      ],
+      "expected": 7
+    },
+    {
+      "args": [
+        9
+      ],
+      "expected": 76
+    }
+  ],
+  "upstream_inputs": {
+    "base_count": 3,
+    "plus_count": 36,
+    "total": 39,
+    "curated_in_domain": 37,
+    "outside_curated_domain": [
+      {
+        "partition": "plus_input",
+        "index": 8,
+        "reason": "true is bool, not an exact int"
+      },
+      {
+        "partition": "plus_input",
+        "index": 9,
+        "reason": "false is bool, not an exact int"
+      }
+    ],
+    "positions": "Original positions and types retained, including repeated integers and both Boolean cases."
+  },
+  "validation_plan": "After separate exact source/plan registration and resource review, compare all 37 proposed-domain originals in verified isolation with an independently authored iterative Fibonacci oracle using L(n)=F(n-1)+F(n+1) for n>=1 and L(0)=2. Review small explicit sequences independently. The call-count recurrence C(0)=C(1)=1, C(n)=1+C(n-1)+C(n-2) bounds n=33 by 11405773 source calls and depth 34; require an explicit approved wall-clock/memory budget covering all original cases before execution. Do not memoize or repair the reference, discard costly cases or retry automatically. Preserve the two upstream Boolean originals separately and every receipt/failure; infrastructure timeout is not reference approval.",
+  "defect_plan": "After two actual human specification/reference verdicts, change the addition operator in the recursive combination while leaving recursion indices and base branches unchanged. This is arithmetic rather than a boundary or branch-selection change. Derive a distinguishing in-domain example only at that later stage; no defect source or defect witness introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "2026-11-15T21:26:44+00:00: frozen-order candidate 14 Mbpp/389 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Codex prepared this static continuation under Florin; Aarnav retains human scientific ownership. Prior Aarnav preparation is preserved."
+}
