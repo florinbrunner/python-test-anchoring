@@ -1432,5 +1432,37 @@
     ],
     "gate": null,
     "milestone": "M2"
+  },
+  {
+    "id": "T048",
+    "title": "Prepare isolated assessment handoff for the exact amended development run",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T042",
+      "T046"
+    ],
+    "allowed_paths": [
+      "scripts/pilot/assess_amended.py",
+      "tests/inference/test_amended_assessment.py",
+      "docs/operations/artifact-scoring.md",
+      "docs/operations/inference.md"
+    ],
+    "resources": [
+      "execution-contract",
+      "metrics-contract"
+    ],
+    "acceptance": [
+      "Prepare one small job-specific adapter for the retained job 7076654;ice-slurm amended Mbpp/4 development run, reusing the existing raw generation completion reader, ExecutionRequest/authorize/run_request sandbox path and T042 scoring schemas; leave historical replay_retained.py, all evidence from job 7003345 and the approved job 7076654 source/input/archive/owner records unchanged, with no new evaluator or general scheduling framework",
+      "Admit only an externally reviewed bounded collector archive and its exact original run/source/input/model/tokenizer/environment/prompt/owner bindings; reject duplicate, escaping, symlinked, nonregular, over-bound, foreign or changed members as appropriate before materializing raw data. Preserve the original archive and every expected A/B cell at seeds 11, 22 and 33, failure and uncertain state without repair, normalization, favorable selection or regeneration",
+      "Prepare a new exclusive six-request schedule, raw-byte/receipt index and exact reference/designated-defect/image/registry bindings in an owned isolated implementation checkout; no activation records may be published in shared main or overwrite prior evidence. Preparation performs no Docker or generated-source parsing/compilation/import/collection/execution. Any later actual assessment requires a distinct affirmatively lead-reviewed exact execution decision, verified runtime/probe/cleanup and one immutable attempt per scheduled pair; preparation/task completion/CLI flags are not authority",
+      "Provide the narrow handoff from full trusted outer execution receipts to an immutable development plan/snapshot consumed by existing scoring/reproduction commands. Completed invalid suites remain zero while absent generations, infrastructure failures, missing assessment and unresolved designated-defect attribution remain unresolved with all six expected cells; reference-pass/defect-failure alone supplies no attribution or anchoring claim",
+      "Use meaningful network-free inert fixtures for exact bindings, malformed or substituted archives/receipts, missing or misbound authority, immutable attempts, partial populations and full-denominator scoring; use authored non-executable suite text and injected trusted runner evidence only. Document concrete prepared commands and remaining evidence gates; run make check and make audit and obtain fresh exact-head review",
+      "Completion is reviewed engineering preparation only while actual collector/result identities are pending. No PACE/SSH/job action, model/GPU/download/license/paid API, new image or shared-infrastructure change, actual Docker assessment, stored/generated Python execution, new candidate/held-out inspection, human verdict, protocol reduction or coursework submission is authorized by this preparation task"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": null
   }
 ]
