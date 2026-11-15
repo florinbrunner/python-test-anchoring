@@ -97553,6 +97553,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794773277,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e5d3878b-71e3-45a6-bc01-06e30c624bc5",
+          "base": "main",
+          "epoch": 1,
+          "head": "c2afc6ff0edf7428e09cb1750a7c0557ed8d9970",
+          "merge_commit": "8feae69244a16785e30a3a743aa77fa1270e4257",
+          "merged": false,
+          "pr": 152,
+          "same_repository": true,
+          "state": "open",
+          "task": "T048"
+        },
+        "op": "a2609d47-72ec-46a7-a7e4-c215d88b1571",
+        "pr": 152,
+        "session": "e5d3878b-71e3-45a6-bc01-06e30c624bc5",
+        "task": "T048"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794776603,
+          "progress": "Implemented fixed7076654 bounded collector admission, exclusive inert preparation, separate exact-head execution decision, one-attempt outer receipt path and T042 snapshot. Seven authored inert regressions plus Ruff/mypy pass; all four dependency audits pass. Fresh review starting; final fullcheck running. No actual collector/runtime/model/remote actions.",
+          "session": "e5d3878b-71e3-45a6-bc01-06e30c624bc5",
+          "started_at": 1794772175
+        },
+        "op": "a2609d47-72ec-46a7-a7e4-c215d88b1571",
+        "state": "review",
+        "submission": {
+          "head": "c2afc6ff0edf7428e09cb1750a7c0557ed8d9970",
+          "pr": 152,
+          "submitted_at": 1794773277
+        },
+        "task": "T048"
+      }
     }
   ],
   "intake": {
@@ -122404,6 +122448,28 @@
         "task": "_intake"
       }
     },
+    "a2609d47-72ec-46a7-a7e4-c215d88b1571": {
+      "fingerprint": "114d368c11ad838ff9e1aa8a4f0c9f295d9376acb32a65b3893d965add385147",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794776603,
+          "progress": "Implemented fixed7076654 bounded collector admission, exclusive inert preparation, separate exact-head execution decision, one-attempt outer receipt path and T042 snapshot. Seven authored inert regressions plus Ruff/mypy pass; all four dependency audits pass. Fresh review starting; final fullcheck running. No actual collector/runtime/model/remote actions.",
+          "session": "e5d3878b-71e3-45a6-bc01-06e30c624bc5",
+          "started_at": 1794772175
+        },
+        "op": "a2609d47-72ec-46a7-a7e4-c215d88b1571",
+        "state": "review",
+        "submission": {
+          "head": "c2afc6ff0edf7428e09cb1750a7c0557ed8d9970",
+          "pr": 152,
+          "submitted_at": 1794773277
+        },
+        "task": "T048"
+      }
+    },
     "a29fb2c0-d91f-47fc-9239-6589a3162697": {
       "fingerprint": "e93d104253c7ed7aa74c8ad5037d9ecd95daab2a936f80d2e5ffdbe816788948",
       "result": {
@@ -138131,8 +138197,12 @@
         "execution-contract",
         "metrics-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "c2afc6ff0edf7428e09cb1750a7c0557ed8d9970",
+        "pr": 152,
+        "submitted_at": 1794773277
+      },
       "title": "Prepare isolated assessment handoff for the exact amended development run"
     }
   }
