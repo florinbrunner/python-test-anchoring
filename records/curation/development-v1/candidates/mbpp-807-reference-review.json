@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/807",
+  "stage": "provisional static preparation; two human specification/reference verdicts and isolated validation pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "conditional",
+  "source_record": "mbpp-807-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Return the value of the first odd integer in nums, reading from left to right. Preserve input order and leave nums unchanged. The domain guarantees at least one odd element, so return an exact integer from the list.",
+    "entry_point": "first_odd",
+    "signature": "first_odd(nums: list[int]) -> int",
+    "imports": [
+      "from implementation import first_odd"
+    ],
+    "domain": "One exact Python list of length 1 through 100 containing exact ints, excluding bool, each with absolute value at most 1000000, with at least one odd integer. Proposed resource/type bounds require human review; the odd-existence condition is upstream, and every original is included. Empty and all-even lists are outside this domain; no extension is claimed."
+  },
+  "reference_reasoning": "The generator traverses the original list from left to right and admits values whose remainder modulo 2 is nonzero, exactly the odd integers including negative odd values. next returns the first admitted value. The upstream existence precondition prevents the None fallback from being reached in domain. Static reasoning only.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          5
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          2,
+          4,
+          1,
+          3
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          8,
+          9,
+          1
+        ]
+      ],
+      "expected": 9
+    },
+    {
+      "args": [
+        [
+          -4,
+          -3,
+          1
+        ]
+      ],
+      "expected": -3
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          7
+        ]
+      ],
+      "expected": 7
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": 5
+    }
+  ],
+  "upstream_inputs": {
+    "outside_curated_domain": [],
+    "positions": "All original base/plus lists, positions, repeated values and types retained unchanged; no all-even or empty original was removed.",
+    "base_count": 3,
+    "plus_count": 105,
+    "total": 108,
+    "curated_in_domain": 108
+  },
+  "validation_plan": "After separate reviewed registration, compare all originals in verified isolation with an independent explicit scan using integer bit parity rather than modulo: find the smallest position whose value has its low bit set, and return that original value. Check exact integer output and unchanged input; include negative odd/even values, zero, singleton odd, late first odd and repeated odds. Validate the domain before interpretation and retain all cases, receipts and failures; no host execution or automatic retry.",
+  "defect_plan": "After two actual human specification/reference approvals, change only the non-boundary oddness predicate while leaving iteration order, first-match selection and all indices unchanged. Parity classification is conditional under the frozen rule; this is not an ordering, multiplicity or strict/inclusive endpoint fault. Derive a distinguishing in-domain example at that later stage. No defect source or defect witness introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "2026-11-15T21:31:07+00:00: frozen-order candidate 26 Mbpp/807 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Codex prepared this static continuation under Florin; Aarnav retains human scientific ownership. Prior Aarnav preparation is preserved."
+}
