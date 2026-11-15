@@ -98068,6 +98068,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794783221,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "f9831cd3-c467-470a-80e1-f1756de64380",
+          "base": "main",
+          "epoch": 0,
+          "head": "5bc5df873f29a95b8c9f39598e17d041e3e19ef5",
+          "merge_commit": "8dd8982588003d57da9dc36a2c587a8296b7228e",
+          "merged": false,
+          "pr": 155,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "5bc5df873f29a95b8c9f39598e17d041e3e19ef5",
+        "note": "Fresh exact-head engineering review: only tests job deadline changes from five to six minutes. Verified completed-suite cancellation and bounded startup/cleanup margin; all assertions, runner, dependencies, other deadlines, spending ceilings and scientific gates preserved. Local repository checks, 456 tests and four audits pass. T011 scientific acceptance remains withheld.",
+        "op": "472f4b5b-6447-4eab-91a2-3a9513dd37ec",
+        "pr": 155,
+        "session": "5959991a-218b-46a1-ae0d-19da759a5882",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "472f4b5b-6447-4eab-91a2-3a9513dd37ec",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794783221,
+          "fix_rounds": 0,
+          "head": "5bc5df873f29a95b8c9f39598e17d041e3e19ef5",
+          "note": "Fresh exact-head engineering review: only tests job deadline changes from five to six minutes. Verified completed-suite cancellation and bounded startup/cleanup margin; all assertions, runner, dependencies, other deadlines, spending ceilings and scientific gates preserved. Local repository checks, 456 tests and four audits pass. T011 scientific acceptance remains withheld.",
+          "pr": 155,
+          "recoveries": 0,
+          "session": "5959991a-218b-46a1-ae0d-19da759a5882",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -109977,6 +110021,26 @@
         },
         "op": "46c20220-5229-4163-b04e-f572e1a6827c",
         "task": "_intake"
+      }
+    },
+    "472f4b5b-6447-4eab-91a2-3a9513dd37ec": {
+      "fingerprint": "4a88a6af4077850c88141da0a8c8838227ae4127923664c58e611372b9658f47",
+      "result": {
+        "action": "review",
+        "op": "472f4b5b-6447-4eab-91a2-3a9513dd37ec",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794783221,
+          "fix_rounds": 0,
+          "head": "5bc5df873f29a95b8c9f39598e17d041e3e19ef5",
+          "note": "Fresh exact-head engineering review: only tests job deadline changes from five to six minutes. Verified completed-suite cancellation and bounded startup/cleanup margin; all assertions, runner, dependencies, other deadlines, spending ceilings and scientific gates preserved. Local repository checks, 456 tests and four audits pass. T011 scientific acceptance remains withheld.",
+          "pr": 155,
+          "recoveries": 0,
+          "session": "5959991a-218b-46a1-ae0d-19da759a5882",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "47619d2a-e4c6-40e5-8d4d-83d6ad175363": {
@@ -136272,6 +136336,18 @@
       "session": "e1ea4c93-f63e-4205-90ee-96e8ef56ba87",
       "task": "T011",
       "verdict": "changes"
+    },
+    "155": {
+      "actor": "florinbrunner",
+      "at": 1794783221,
+      "fix_rounds": 0,
+      "head": "5bc5df873f29a95b8c9f39598e17d041e3e19ef5",
+      "note": "Fresh exact-head engineering review: only tests job deadline changes from five to six minutes. Verified completed-suite cancellation and bounded startup/cleanup margin; all assertions, runner, dependencies, other deadlines, spending ceilings and scientific gates preserved. Local repository checks, 456 tests and four audits pass. T011 scientific acceptance remains withheld.",
+      "pr": 155,
+      "recoveries": 0,
+      "session": "5959991a-218b-46a1-ae0d-19da759a5882",
+      "task": "ADMIN",
+      "verdict": "accept"
     },
     "32": {
       "actor": "florinbrunner",
