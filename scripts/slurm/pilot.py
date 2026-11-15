@@ -85,23 +85,26 @@ def ordinary(path: Path, parent: Path) -> Path:
 def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
     manifest, authority = authorize(root, "pilot")
     runtime, runtime_sha = read_record(root, RUNTIME)
-    keys(
-        runtime,
-        {
-            "version",
-            "approved",
-            "course_root",
-            "checkout",
-            "environment",
-            "checkpoint",
-            "job",
-            "budget",
-            "shards",
-            "expires_at",
-        },
-        "runtime authorization",
-    )
-    if type(runtime["version"]) is not int or runtime["version"] != 1 or runtime["approved"] is not True:
+    expected_fields = {
+        "version",
+        "approved",
+        "course_root",
+        "checkout",
+        "environment",
+        "checkpoint",
+        "job",
+        "budget",
+        "shards",
+        "expires_at",
+    }
+    if runtime.get("version") == 2:
+        expected_fields.add("development_run")
+    keys(runtime, expected_fields, "runtime authorization")
+    if (
+        type(runtime["version"]) is not int
+        or runtime["version"] not in (1, 2)
+        or runtime["approved"] is not True
+    ):
         raise ValueError("runtime preparation is not launch approval")
     if {"path": RUNTIME, "sha256": runtime_sha} not in authority["evidence"]:
         raise ValueError("runtime authorization not bound by generation authorization")
@@ -151,6 +154,15 @@ def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
         or not 60 <= job["seconds"] <= 3600
     ):
         raise ValueError("job differs from bounded primary pilot profile")
+    if runtime["version"] == 2:
+        from scripts.pilot.followup import APPROVAL, approved_scope
+
+        approval = approved_scope(root, root / "public-inputs")
+        if runtime["development_run"] != approval["run_id"] or job["name"] != approval["run_id"]:
+            raise ValueError("Development runtime differs from approved run")
+        _, approval_sha = read_record(root, APPROVAL)
+        if {"path": APPROVAL, "sha256": approval_sha} not in authority["evidence"]:
+            raise ValueError("Owner approval not bound by generation authorization")
     budget = runtime["budget"]
     keys(budget, {"total_gpu_seconds", "prior_gpu_seconds", "reserved_gpu_seconds"}, "budget")
     if (
@@ -235,6 +247,11 @@ def observe_job(job: dict[str, Any]) -> str:
 def reserve_allocation(runtime: dict[str, Any], runtime_sha: str) -> None:
     """One fixed course budget record: uncertainty or another job never authorizes a retry."""
     state = ordinary(COURSE / "state", COURSE)
+    if runtime.get("version") == 2:
+        run_id = runtime["development_run"]
+        if not re.fullmatch(r"team18-pilot-[a-f0-9]{12}", run_id) or runtime["job"]["name"] != run_id:
+            raise ValueError("Invalid development allocation namespace")
+        state = ordinary(state / ("development-" + run_id), COURSE)
     if not state.is_dir():
         raise ValueError("course state directory must be provisioned first")
     path = ordinary(state / "pilot-allocation.json", COURSE)

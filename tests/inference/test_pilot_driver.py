@@ -475,3 +475,160 @@ class PilotDriverTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AmendedDevelopmentTests(unittest.TestCase):
+    """Inert development authorization/state tests; synthetic owner records stay in temp dirs."""
+
+    def setUp(self):
+        from scripts.pilot import followup, one_task
+        from scripts.pilot.test_one_task import OneTaskTests
+
+        self.followup = followup
+        self.one_task = one_task
+        helper = OneTaskTests()
+        helper.setUp()
+        self.addCleanup(helper.doCleanups)
+        self.course = helper.root
+        self.root = self.course / "checkout"
+        self.root.mkdir()
+        for name in followup.SOURCE_MEMBERS:
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((Path(__file__).resolve().parents[2] / name).read_bytes())
+        self.inventory = {name: one_task.sha_file(self.root / name) for name in followup.SOURCE_MEMBERS}
+        (self.root / "source-files.json").write_bytes(canonical(self.inventory))
+        (self.root / "SOURCE_COMMIT").write_text("a" * 40 + "\n")
+        self.inputs_dir = self.root / "public-inputs"
+        self.inputs = one_task.prepare(
+            Path(__file__).resolve().parents[2], helper.metadata, helper.environment, self.inputs_dir
+        )
+        self.patch = patch.object(pilot, "COURSE", self.course)
+        self.patch.start()
+        self.addCleanup(self.patch.stop)
+        (self.course / "state").mkdir()
+        (self.course / "cache").mkdir()
+        (self.root / "records/pilot").mkdir(parents=True)
+        self.approval = followup.scope(self.root, self.inputs_dir)
+        self.approval.update(approved=True, decision_source="https://github.com/example/test/issues/1")
+
+    def approve(self):
+        (self.root / self.followup.APPROVAL).write_bytes(canonical(self.approval))
+
+    def test_preparation_and_prompt_approval_do_not_authorize_new_launch(self):
+        with self.assertRaises(ValueError):
+            self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        self.approval["approved"] = False
+        self.approve()
+        with self.assertRaises(ValueError):
+            self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        self.assertEqual(list((self.course / "state").iterdir()), [])
+
+    def test_exact_source_input_and_owner_scope_must_match(self):
+        self.approve()
+        original = (self.inputs_dir / "inputs.json").read_bytes()
+        (self.inputs_dir / "inputs.json").write_bytes(original + b"\n")
+        with self.assertRaises(ValueError):
+            self.followup.approved_scope(self.root, self.inputs_dir)
+        (self.inputs_dir / "inputs.json").write_bytes(original)
+        source = self.root / "scripts/pilot/one_task.py"
+        source.write_bytes(source.read_bytes() + b"\n")
+        with self.assertRaises(ValueError):
+            self.followup.approved_scope(self.root, self.inputs_dir)
+
+    def test_new_intent_preserves_every_historical_file_and_cannot_resubmit(self):
+        state = self.course / "state"
+        saved = {}
+        for name in ("pilot-launch-intent.json", "pilot-continuation-intent.json", "pilot-allocation.json"):
+            saved[name] = ("historical " + name).encode()
+            (state / name).write_bytes(saved[name])
+        self.approve()
+        intent = self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        self.assertEqual(intent["reserved_gpu_seconds"], 3600)
+        scoped = state / ("development-" + self.inputs["run_id"])
+        self.assertTrue((scoped / "pilot-launch-intent.json").is_file())
+        with self.assertRaises(FileExistsError):
+            self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        for name, raw in saved.items():
+            self.assertEqual((state / name).read_bytes(), raw)
+        self.assertEqual(self.approval["historical_gpu_seconds"], 412)
+
+    def test_allocation_is_run_bound_and_keeps_uncertain_reservation(self):
+        self.approve()
+        self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        runtime = {
+            "version": 2,
+            "development_run": self.inputs["run_id"],
+            "job": dict(job(), name=self.inputs["run_id"]),
+            "budget": {"total_gpu_seconds": 3600, "prior_gpu_seconds": 0, "reserved_gpu_seconds": 3600},
+        }
+        pilot.reserve_allocation(runtime, "a" * 64)
+        path = self.course / "state" / ("development-" + self.inputs["run_id"]) / "pilot-allocation.json"
+        before = path.read_bytes()
+        runtime["job"]["id"] = "54321"
+        with self.assertRaises(ValueError):
+            pilot.reserve_allocation(runtime, "b" * 64)
+        self.assertEqual(path.read_bytes(), before)
+        self.assertFalse((self.course / "state/pilot-allocation.json").exists())
+
+    def test_shared_course_lock_precedes_checkpoint_or_model_access(self):
+        import fcntl
+
+        self.approve()
+        with (self.course / "state/evaluation.lock").open("a+b") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with patch.object(self.one_task, "checkpoint") as checkpoint:
+                with self.assertRaises(BlockingIOError):
+                    self.one_task.run(self.root, self.inputs_dir, development=True)
+                checkpoint.assert_not_called()
+
+    def test_missing_approval_stops_before_scheduler_and_model_work(self):
+        with (
+            patch.object(pilot, "observe_job") as observe,
+            patch.object(self.one_task, "checkpoint") as checkpoint,
+        ):
+            with self.assertRaises(ValueError):
+                self.one_task.run(self.root, self.inputs_dir, development=True)
+            observe.assert_not_called()
+            checkpoint.assert_not_called()
+
+    def test_deadline_is_armed_before_checkpoint_hashing_and_failure_is_retained(self):
+        import sys
+
+        env_path = self.inputs_dir / "environment.json"
+        env = json.loads(env_path.read_text())
+        env["prefix"] = sys.prefix
+        env_path.write_bytes(canonical(env))
+        self.inputs.update(
+            environment_source=str(env_path), environment_sha256=self.one_task.sha_file(env_path)
+        )
+        (self.inputs_dir / "inputs.json").write_bytes(canonical(self.inputs))
+        self.approval = self.followup.scope(self.root, self.inputs_dir)
+        self.approval.update(approved=True, decision_source="https://github.com/example/test/issues/1")
+        self.approve()
+        self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        observed = scheduler().replace("team18-pilot-0123456789ab", self.inputs["run_id"])
+        alarm_events = []
+        with (
+            patch.dict(os.environ, {"SLURM_JOB_ID": "12345", "SLURM_CLUSTER_NAME": "ice-slurm"}),
+            patch.object(pilot, "observe_job", return_value=observed),
+            patch.object(pilot, "verify_environment"),
+            patch.object(pilot, "cache_environment"),
+            patch.object(self.one_task.signal, "alarm", side_effect=lambda n: alarm_events.append(n)),
+            patch.object(
+                self.one_task, "checkpoint", side_effect=TimeoutError("inert hashing timeout")
+            ) as checkpoint,
+        ):
+            with self.assertRaises(TimeoutError):
+                self.one_task.run(self.root, self.inputs_dir, development=True)
+            checkpoint.assert_called_once()
+        self.assertEqual(alarm_events[0], 3510)
+        self.assertEqual(alarm_events[-1], 0)
+        outcome = json.loads((self.root / "records/pilot/pilot-outcome.json").read_text())
+        self.assertEqual(outcome["error_type"], "TimeoutError")
+        self.assertFalse(outcome["automatic_retry"])
+        self.assertTrue(
+            (
+                self.course / "state" / ("development-" + self.inputs["run_id"]) / "pilot-launch-intent.json"
+            ).exists()
+        )

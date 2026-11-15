@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import importlib
 import json
 import os
 import re
+import signal
 import sys
 import time
 import uuid
@@ -268,11 +270,22 @@ def continuation_evidence(root: Path, input_dir: Path, inputs: dict[str, Any]) -
 
 
 def launch_intent(
-    root: Path, input_dir: Path, inputs: dict[str, Any], *, continuation: bool = False
+    root: Path,
+    input_dir: Path,
+    inputs: dict[str, Any],
+    *,
+    continuation: bool = False,
+    development: bool = False,
 ) -> dict[str, Any]:
     commit = (root / "SOURCE_COMMIT").read_text().strip()
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("Expected the reviewed source commit identity")
+    if continuation and development:
+        raise ValueError("Development follow-up is not a historical continuation")
+    if development:
+        from .followup import approved_scope
+
+        approved_scope(root, input_dir)
     evidence = continuation_evidence(root, input_dir, inputs) if continuation else None
     seconds = 3540 if continuation else 3600
     value = {
@@ -301,30 +314,60 @@ def launch_intent(
     return value
 
 
-def reserve_launch(root: Path, input_dir: Path, *, continuation: bool = False) -> dict[str, Any]:
+def reserve_launch(
+    root: Path, input_dir: Path, *, continuation: bool = False, development: bool = False
+) -> dict[str, Any]:
     """Write once before sbatch; an uncertain/failed submission retains its budget intent."""
     root = pilot.ordinary(root.resolve(), pilot.COURSE)
     inputs, _ = read_record(input_dir, "inputs.json")
-    state = pilot.ordinary(pilot.COURSE / "state", pilot.COURSE)
+    if development:
+        from .followup import state_directory
+
+        state = state_directory(root, input_dir)
+    else:
+        state = pilot.ordinary(pilot.COURSE / "state", pilot.COURSE)
     state.mkdir(exist_ok=True)
     if (state / "pilot-allocation.json").exists():
         raise ValueError("Previous pilot allocation needs accounting reconciliation")
-    intent = launch_intent(root, input_dir, inputs, continuation=continuation)
+    intent = launch_intent(root, input_dir, inputs, continuation=continuation, development=development)
     name = "pilot-continuation-intent.json" if continuation else "pilot-launch-intent.json"
     write_once(state / name, canonical(intent))
     return intent
 
 
-def run(root: Path, input_dir: Path, *, continuation: bool = False) -> dict[str, Any]:
+def run(
+    root: Path, input_dir: Path, *, continuation: bool = False, development: bool = False
+) -> dict[str, Any]:
+    if not development:
+        return _run(root, input_dir, continuation=continuation)
+    # Share the existing one-GPU evaluation lock for the entire follow-up runtime.
+    state = pilot.ordinary(pilot.COURSE / "state", pilot.COURSE)
+    with pilot.ordinary(state / "evaluation.lock", pilot.COURSE).open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return _run(root, input_dir, continuation=continuation, development=True)
+
+
+def _run(
+    root: Path, input_dir: Path, *, continuation: bool = False, development: bool = False
+) -> dict[str, Any]:
     root = pilot.ordinary(root.resolve(), pilot.COURSE)
     gate = pilot.ordinary(root / "records/pilot", pilot.COURSE)
     gate.mkdir(parents=True, exist_ok=True)
     outcome: dict[str, Any] = {"status": "incomplete", "expected_requests": 6, "automatic_retry": False}
+    previous_alarm = None
     try:
         inputs, _ = read_record(input_dir, "inputs.json")
-        expected_intent = launch_intent(root, input_dir, inputs, continuation=continuation)
+        expected_intent = launch_intent(
+            root, input_dir, inputs, continuation=continuation, development=development
+        )
+        if development:
+            from .followup import state_directory
+
+            state = state_directory(root, input_dir)
+        else:
+            state = pilot.COURSE / "state"
         intent_name = "pilot-continuation-intent.json" if continuation else "pilot-launch-intent.json"
-        intent, _ = read_record(pilot.COURSE / "state", intent_name)
+        intent, _ = read_record(state, intent_name)
         if intent != expected_intent:
             raise ValueError("Pre-submission launch/budget intent differs")
         write_once(
@@ -369,6 +412,9 @@ def run(root: Path, input_dir: Path, *, continuation: bool = False) -> dict[str,
         observed = pilot.observe_job(job)
         remaining = pilot.check_job(job, observed)
         deadline = int(time.time()) + remaining
+        if development:
+            previous_alarm = signal.signal(signal.SIGALRM, pilot.timeout_handler)
+            signal.alarm(remaining)
         write_once(gate / "scheduler.txt", observed.encode())
         environment = (input_dir / "environment.json").read_bytes()
         if hashlib.sha256(environment).hexdigest() != inputs["environment_sha256"]:
@@ -385,7 +431,7 @@ def run(root: Path, input_dir: Path, *, continuation: bool = False) -> dict[str,
         )
         for directory in (pilot.COURSE / "state", pilot.COURSE / "cache"):
             pilot.ordinary(directory, pilot.COURSE).mkdir(exist_ok=True)
-        if (pilot.COURSE / "state/pilot-allocation.json").exists():
+        if (state / "pilot-allocation.json").exists():
             raise ValueError("An existing pilot allocation needs reconciliation; no automatic retry")
         pilot.cache_environment()
         verified_checkpoint = checkpoint(inputs)
@@ -411,6 +457,8 @@ def run(root: Path, input_dir: Path, *, continuation: bool = False) -> dict[str,
             "shards": [0],
             "expires_at": deadline,
         }
+        if development:
+            runtime.update(version=2, development_run=inputs["run_id"])
         preflight = {
             "evidence_type": "compute_preflight",
             "launch_authorized": True,
@@ -452,6 +500,10 @@ def run(root: Path, input_dir: Path, *, continuation: bool = False) -> dict[str,
         }
         if continuation:
             authority["evidence"].append(intent["prior_attempt"])
+        if development:
+            from .followup import APPROVAL
+
+            authority["evidence"].append({"path": APPROVAL, "sha256": sha_file(root / APPROVAL)})
         write_once(gate / "generation-authorization.json", canonical(authority))
         pilot.reserve_allocation(runtime, sha_file(gate / "runtime-authorization.json"))
         receipts = pilot.execute(root)
@@ -469,6 +521,9 @@ def run(root: Path, input_dir: Path, *, continuation: bool = False) -> dict[str,
         outcome.update(error_type=type(exc).__name__, error=str(exc))
         raise
     finally:
+        if previous_alarm is not None:
+            signal.alarm(0)
+            signal.signal(signal.SIGALRM, previous_alarm)
         write_once(gate / "pilot-outcome.json", canonical(outcome))
 
 
@@ -482,7 +537,9 @@ def main() -> None:
         gpu = sub.add_parser(action)
         gpu.add_argument("--root", type=Path, required=True)
         gpu.add_argument("--inputs", type=Path, required=True)
-        gpu.add_argument(
+        mode = gpu.add_mutually_exclusive_group()
+        mode.add_argument("--development", action="store_true", help="Separately approved amended-prompt run")
+        mode.add_argument(
             "--continuation", action="store_true", help="One reviewed continuation after job 6996949"
         )
     args = p.parse_args()
@@ -490,9 +547,16 @@ def main() -> None:
         result = prepare(args.root, args.upstream, args.environment, args.output)
         print(json.dumps({"run_id": result["run_id"], "output": str(args.output), "expected_requests": 6}))
     elif args.action == "intent":
-        print(json.dumps(reserve_launch(args.root, args.inputs, continuation=args.continuation), indent=2))
+        print(
+            json.dumps(
+                reserve_launch(
+                    args.root, args.inputs, continuation=args.continuation, development=args.development
+                ),
+                indent=2,
+            )
+        )
     else:
-        result = run(args.root, args.inputs, continuation=args.continuation)
+        result = run(args.root, args.inputs, continuation=args.continuation, development=args.development)
         print(json.dumps(result, indent=2))
         if result["status"] != "completed":
             raise SystemExit(1)
