@@ -198,13 +198,12 @@ def verified_source_input_finding(name: str, entry: dict[str, Any], root: Path =
             return False
         value = json.loads(lines[line_number - 1])
         if name == MBPP247_SOURCE:
-            from detect_secrets.plugins.aws import AWSKeyDetector
-
-            # Match locally, never analyze_line/verify: the finding hashes a substring,
-            # not the entire argument. Only the independently verified match is eligible.
+            # Independent offline detector review identified a 20-character substring.
+            # Recompute its fixed fingerprint only within this immutable public field;
+            # no detector import or credential verification is needed at runtime.
             return entry.get("hashed_secret") == MBPP247_INPUT_FINGERPRINT and any(
-                hashlib.sha1(match.encode()).hexdigest() == MBPP247_INPUT_FINGERPRINT
-                for match in AWSKeyDetector().analyze_string(value)
+                hashlib.sha1(value[start : start + 20].encode()).hexdigest() == MBPP247_INPUT_FINGERPRINT
+                for start in range(len(value) - 19)
             )
         return entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
     except (OSError, UnicodeError, ValueError, TypeError, KeyError, RecursionError):

@@ -400,6 +400,7 @@ class QualityInventoryTests(unittest.TestCase):
             "wrong-detector",
             "whole-input-hash",
             "wrong-fingerprint",
+            "no-matching-substring",
             "wrong-line",
             "bool-line",
             "prompt-line",
@@ -418,16 +419,8 @@ class QualityInventoryTests(unittest.TestCase):
             "source-parent-symlink",
             "provenance-parent-symlink",
         )
-        with (
-            patch(
-                "detect_secrets.plugins.aws.AWSKeyDetector.verify",
-                side_effect=AssertionError("network verification"),
-            ) as verify,
-            patch(
-                "detect_secrets.plugins.aws.AWSKeyDetector.analyze_line",
-                side_effect=AssertionError("line verification"),
-            ) as analyze_line,
-        ):
+        # Unit tests and this boundary must work without development packages.
+        with patch.dict("sys.modules", {"detect_secrets": None}):
             for case in cases:
                 with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
                     root = Path(directory)
@@ -478,6 +471,11 @@ class QualityInventoryTests(unittest.TestCase):
                         line = occurrence_lines[
                             {"prompt-line": 0, "base-input-line": 1, "other-plus-input-line": 2}[case]
                         ]
+                    expected_fingerprint = (
+                        hashlib.sha1(("AKIA" + "R" * 16).encode()).hexdigest()
+                        if case == "no-matching-substring"
+                        else fingerprint
+                    )
                     entry = {
                         "type": "Base64 High Entropy String"
                         if case == "wrong-detector"
@@ -487,18 +485,16 @@ class QualityInventoryTests(unittest.TestCase):
                         if case == "whole-input-hash"
                         else "unknown"
                         if case == "wrong-fingerprint"
-                        else fingerprint,
+                        else expected_fingerprint,
                     }
                     if case == "production-pin":
                         self.assertFalse(verified_source_input_finding(name, entry, root))
                         continue
                     with (
                         patch("scripts.quality.MBPP247_IDENTITY", identity),
-                        patch("scripts.quality.MBPP247_INPUT_FINGERPRINT", fingerprint),
+                        patch("scripts.quality.MBPP247_INPUT_FINGERPRINT", expected_fingerprint),
                     ):
                         self.assertEqual(verified_source_input_finding(name, entry, root), case == "verified")
-            verify.assert_not_called()
-            analyze_line.assert_not_called()
 
     def test_public_source_inputs_require_verified_identity_provenance_and_exact_fields(self):
         value = "".join(chr(code) for code in range(97, 123))
