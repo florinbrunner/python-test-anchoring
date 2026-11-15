@@ -505,9 +505,14 @@ def execute(root: Path, prepared_sha256: str, decision_path: Path, reviewed_deci
         },
         "execution decision",
     )
+    if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=root):
+        raise ValueError("reviewed implementation source has tracked changes")
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
     if (
         identity(decision_raw) != reviewed_decision_sha256
+        or type(decision["version"]) is not int
+        or decision["approved"] is not True
+        or type(decision["reviewer_session"]) is not str
         or decision
         != {
             "version": 1,

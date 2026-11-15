@@ -325,7 +325,13 @@ class AmendedAssessmentTests(unittest.TestCase):
             return {"complete": False, "outcome": result.__dict__}
 
         with (
-            patch.object(a.subprocess, "check_output", return_value="authored-fixture-head\n"),
+            patch.object(
+                a.subprocess,
+                "check_output",
+                side_effect=lambda args, **kwargs: (
+                    "authored-fixture-head\n" if args[1] == "rev-parse" else ""
+                ),
+            ),
             patch("src.test_anchoring.execution.request_backend.authorize") as authorize,
             patch("src.test_anchoring.execution.request_backend.run_request", side_effect=runner) as run,
         ):
@@ -339,6 +345,45 @@ class AmendedAssessmentTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 a.execute(self.root, digest(value), path, decision_sha)
             self.assertEqual(run.call_count, 1)
+
+    def test_nonaffirmative_misbound_or_dirty_execution_authority_refused(self):
+        self.f.generation(0)
+        self.f.package()
+        value = self.f.prepare()
+        path, _ = self.f.decision(digest(value))
+        original = json.loads(path.read_bytes())
+
+        def git_output(args, **kwargs):
+            return "authored-fixture-head\n" if args[1] == "rev-parse" else ""
+
+        with (
+            patch.object(a.subprocess, "check_output", side_effect=git_output),
+            patch("src.test_anchoring.execution.request_backend.run_request") as run,
+        ):
+            for field, replacement in (
+                ("approved", False),
+                ("approved", 1),
+                ("version", True),
+                ("reviewer_session", ["foreign"]),
+                ("source_head", "foreign-head"),
+                ("prepared_sha256", digest("foreign preparation")),
+            ):
+                decision = original | {field: replacement}
+                raw = canonical(decision)
+                path.write_bytes(raw)
+                with (
+                    self.subTest(field=field, replacement=replacement),
+                    self.assertRaisesRegex(ValueError, "lead execution decision"),
+                ):
+                    a.execute(self.root, digest(value), path, a.identity(raw))
+                self.assertFalse((self.root / a.BASE / "run-01").exists())
+            run.assert_not_called()
+        path, decision_sha = self.f.decision(digest(value))
+        with (
+            patch.object(a.subprocess, "check_output", return_value=b" M source.py"),
+            self.assertRaisesRegex(ValueError, "tracked changes"),
+        ):
+            a.execute(self.root, digest(value), path, decision_sha)
 
     def test_t042_invalid_zero_unattributed_failure_and_missing_keep_denominator(self):
         for ordinal in range(2):
