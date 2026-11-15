@@ -95702,6 +95702,31 @@
         "task": "_catalog",
         "task_count": 47
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794732019,
+      "command": {
+        "action": "claim",
+        "op": "603d8ccf-bfd9-4050-85fa-34c880a954e2",
+        "session": "fed52f1a-99ad-4434-a348-6318a55c74c5",
+        "task": "T047"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794735619,
+          "progress": "claimed",
+          "session": "fed52f1a-99ad-4434-a348-6318a55c74c5",
+          "started_at": 1794732019
+        },
+        "op": "603d8ccf-bfd9-4050-85fa-34c880a954e2",
+        "state": "leased",
+        "submission": null,
+        "task": "T047"
+      }
     }
   ],
   "intake": {
@@ -110836,6 +110861,24 @@
           "verdict": "changes"
         },
         "task": "_review"
+      }
+    },
+    "603d8ccf-bfd9-4050-85fa-34c880a954e2": {
+      "fingerprint": "54dd75066695b94e27e9e9f99a189f3ed45e0c108d1fe26c2b2abc7fc704e6d2",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794735619,
+          "progress": "claimed",
+          "session": "fed52f1a-99ad-4434-a348-6318a55c74c5",
+          "started_at": 1794732019
+        },
+        "op": "603d8ccf-bfd9-4050-85fa-34c880a954e2",
+        "state": "leased",
+        "submission": null,
+        "task": "T047"
       }
     },
     "60694e05-e8ac-4906-b782-7d5399f00ace": {
@@ -135974,19 +136017,25 @@
         "T044",
         "T046"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T047",
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794735619,
+        "progress": "claimed",
+        "session": "fed52f1a-99ad-4434-a348-6318a55c74c5",
+        "started_at": 1794732019
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Simplify prepared evaluation startup around verified caches and ordinary Slurm"
     }
