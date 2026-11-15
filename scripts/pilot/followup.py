@@ -182,6 +182,7 @@ cd -- "$source"
 # Approval and actual source/input bytes are checked before the immutable intent and sbatch.
 env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC "$inference_python" -s -m scripts.pilot.one_task intent --root "$source" --inputs "$source/public-inputs" --development > "$source/launch-intent.json"
 printf 'Submitting six fresh Mbpp/4 development requests. Waiting for the same job; keep this terminal open.\\n'
+printf 'Submitting six fresh Mbpp/4 requests; waiting for this same job. Keep this terminal open.\\n'
 if env -i PATH=/opt/slurm/current/bin:/usr/bin:/bin LC_ALL=C TZ=UTC \\
  /opt/slurm/current/bin/sbatch --clusters=ice-slurm --parsable --wait --chdir="$source" \\
  --job-name='{run_id}' --account=coc --qos=coc-ice --partition=coc-gpu \\
@@ -202,6 +203,12 @@ for item in pilot-outcome.json job-start.json; do
 done
 for item in stdout stderr; do
  if [[ -f "$source/$item" ]]; then printf '\\nLast 35 lines of %s\\n' "$item"; tail -n 35 "$source/$item"; fi
+done
+# Retain only this run's exact accounting records; historical state is untouched.
+mkdir -- "$source/records/pilot/course-state"
+for item in pilot-launch-intent.json pilot-allocation.json; do
+ path="$course/state/development-{run_id}/$item"
+ if [[ -f "$path" && ! -L "$path" ]]; then cp -- "$path" "$source/records/pilot/course-state/$item"; fi
 done
 # Return raw suites only as data. No parsing, importing or execution occurs here.
 returned=()

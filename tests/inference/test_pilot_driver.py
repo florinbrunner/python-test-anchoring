@@ -632,3 +632,25 @@ class AmendedDevelopmentTests(unittest.TestCase):
                 self.course / "state" / ("development-" + self.inputs["run_id"]) / "pilot-launch-intent.json"
             ).exists()
         )
+
+    def test_pending_manual_block_refuses_without_owner_record_before_any_action(self):
+        import subprocess
+
+        script = self.course / "manual.sh"
+        script.write_text(
+            self.followup.manual_command(
+                b"inert archive",
+                {
+                    "run_id": self.inputs["run_id"],
+                    "archive_sha256": "a" * 64,
+                },
+            )
+        )
+        subprocess.run(["bash", "-n", str(script)], check=True)
+        result = subprocess.run(
+            ["bash", str(script)], env={"PATH": "/usr/bin:/bin"}, text=True, capture_output=True, timeout=5
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("TEAM18_OWNER_APPROVAL_BASE64", result.stderr)
+        self.assertIn("pilot-allocation.json", script.read_text())
+        self.assertIn("waiting for this same job", script.read_text())
