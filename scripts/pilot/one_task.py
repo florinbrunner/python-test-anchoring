@@ -14,7 +14,7 @@ import sys
 import time
 import uuid
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 
 from scripts.slurm import pilot
 from src.test_anchoring.inference.adapter import read_record, write_once
@@ -344,11 +344,16 @@ def run(
     state = pilot.ordinary(pilot.COURSE / "state", pilot.COURSE)
     with pilot.ordinary(state / "evaluation.lock", pilot.COURSE).open("a+b") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        return _run(root, input_dir, continuation=continuation, development=True)
+        return _run(root, input_dir, continuation=continuation, development=True, startup_lock=lock)
 
 
 def _run(
-    root: Path, input_dir: Path, *, continuation: bool = False, development: bool = False
+    root: Path,
+    input_dir: Path,
+    *,
+    continuation: bool = False,
+    development: bool = False,
+    startup_lock: BinaryIO | None = None,
 ) -> dict[str, Any]:
     root = pilot.ordinary(root.resolve(), pilot.COURSE)
     gate = pilot.ordinary(root / "records/pilot", pilot.COURSE)
@@ -506,7 +511,7 @@ def _run(
             authority["evidence"].append({"path": APPROVAL, "sha256": sha_file(root / APPROVAL)})
         write_once(gate / "generation-authorization.json", canonical(authority))
         pilot.reserve_allocation(runtime, sha_file(gate / "runtime-authorization.json"))
-        receipts = pilot.execute(root)
+        receipts = pilot.execute(root, startup_lock=startup_lock) if development else pilot.execute(root)
         outcome.update(
             status="completed"
             if len(receipts) == 6 and all(r["status"] == "completed" for r in receipts)

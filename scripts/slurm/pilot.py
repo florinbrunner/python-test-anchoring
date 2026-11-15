@@ -20,7 +20,7 @@ import sys
 import time
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 
 from src.test_anchoring.inference.adapter import (
     Backend,
@@ -603,9 +603,29 @@ def timeout_handler(signum: int, frame: Any) -> None:
 
 
 def execute(
-    root: Path, *, builder: Callable[[Path, dict[str, Any]], Backend] = construct_backend
+    root: Path,
+    *,
+    builder: Callable[[Path, dict[str, Any]], Backend] = construct_backend,
+    startup_lock: BinaryIO | None = None,
 ) -> list[Any]:
     runtime, manifest, runtime_sha = admitted_runtime(root)
+    if runtime["version"] == 2:
+        lock_path = ordinary(COURSE / "state/evaluation.lock", COURSE)
+        if startup_lock is None:
+            # Direct API/CLI calls use the same lifetime lock as the startup wrapper.
+            with lock_path.open("a+b") as owned_lock:
+                return execute(root, builder=builder, startup_lock=owned_lock)
+        opened = os.fstat(startup_lock.fileno())
+        actual = lock_path.stat(follow_symlinks=False)
+        if (
+            not stat.S_ISREG(actual.st_mode)
+            or not stat.S_ISREG(opened.st_mode)
+            or (opened.st_dev, opened.st_ino) != (actual.st_dev, actual.st_ino)
+        ):
+            raise ValueError("Startup descriptor is not the ordinary shared course lock")
+        # Re-locking the same open descriptor is idempotent. Its caller retains
+        # ownership; execute never closes or unlocks the caller's startup lock.
+        fcntl.flock(startup_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     job = runtime["job"]
     if os.environ.get("SLURM_JOB_ID") != job["id"] or os.environ.get("SLURM_CLUSTER_NAME") != job["cluster"]:
         raise ValueError("not in the bound course allocation")

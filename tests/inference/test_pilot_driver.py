@@ -172,6 +172,97 @@ class PilotDriverTests(unittest.TestCase):
         self.assertEqual(verify.call_count, 1)
         build.assert_not_called()
 
+    def development_admission(self):
+        # Isolate serialization after admission; owner/source admission is tested separately.
+        runtime = deepcopy(self.runtime)
+        runtime.update(version=2, development_run=runtime["job"]["name"])
+        state = self.course / "state" / ("development-" + runtime["development_run"])
+        state.mkdir()
+        return runtime, self.manifest, "a" * 64
+
+    def test_direct_development_execute_refuses_held_course_lock_before_model_work(self):
+        import fcntl
+
+        admitted = self.development_admission()
+        path = self.course / "state/evaluation.lock"
+        with path.open("a+b") as other:
+            fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with (
+                patch.object(pilot, "admitted_runtime", return_value=admitted),
+                patch.object(pilot, "observe_job") as observe,
+                patch.object(pilot, "construct_backend") as build,
+            ):
+                with self.assertRaises(BlockingIOError):
+                    pilot.execute(self.root, builder=build)
+                observe.assert_not_called()
+                build.assert_not_called()
+        state = self.course / "state" / ("development-" + admitted[0]["development_run"])
+        self.assertFalse((state / "pilot-allocation.json").exists())
+
+    def test_development_execute_refuses_wrong_startup_descriptor(self):
+        admitted = self.development_admission()
+        (self.course / "state/evaluation.lock").touch()
+        with (
+            (self.course / "state/wrong.lock").open("a+b") as wrong,
+            patch.object(pilot, "admitted_runtime", return_value=admitted),
+            patch.object(pilot, "observe_job") as observe,
+        ):
+            with self.assertRaisesRegex(ValueError, "descriptor"):
+                pilot.execute(self.root, startup_lock=wrong)
+            observe.assert_not_called()
+            self.assertFalse(wrong.closed)
+
+    def test_development_execute_retains_caller_lock_and_replays_without_regeneration(self):
+        import fcntl
+
+        admitted = self.development_admission()
+        backend = FakeBackend()
+        path = self.course / "state/evaluation.lock"
+        with (
+            path.open("a+b") as startup,
+            patch.object(pilot, "admitted_runtime", return_value=admitted),
+            patch.dict(os.environ, {"SLURM_JOB_ID": "12345", "SLURM_CLUSTER_NAME": "ice-slurm"}),
+            patch.object(pilot, "observe_job", return_value=scheduler()),
+            patch.object(pilot, "verify_environment"),
+            patch.object(pilot, "verify_checkpoint", return_value=Path("/inert")),
+            patch.object(pilot, "cache_environment"),
+            patch.object(pilot, "construct_backend", return_value=backend) as build,
+        ):
+            fcntl.flock(startup, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            first = pilot.execute(self.root, builder=build, startup_lock=startup)
+            self.assertFalse(startup.closed)
+            with path.open("a+b") as competing:
+                with self.assertRaises(BlockingIOError):
+                    fcntl.flock(competing, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            second = pilot.execute(self.root, builder=build, startup_lock=startup)
+            self.assertEqual(first, second)
+            self.assertEqual(len(backend.calls), 6)
+            self.assertEqual(build.call_count, 1)
+        with path.open("a+b") as released:
+            fcntl.flock(released, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def test_failed_direct_development_call_retains_allocation_and_attempt(self):
+        admitted = self.development_admission()
+        with (
+            patch.object(pilot, "admitted_runtime", return_value=admitted),
+            patch.dict(os.environ, {"SLURM_JOB_ID": "12345", "SLURM_CLUSTER_NAME": "ice-slurm"}),
+            patch.object(pilot, "observe_job", return_value=scheduler()),
+            patch.object(
+                pilot, "verify_environment", side_effect=ValueError("inert startup failure")
+            ) as verify,
+            patch.object(pilot, "construct_backend") as build,
+        ):
+            first = pilot.execute(self.root, builder=build)
+            second = pilot.execute(self.root, builder=build)
+        self.assertEqual(first, second)
+        self.assertEqual(first[0]["status"], "infrastructure_error")
+        self.assertEqual(verify.call_count, 1)
+        build.assert_not_called()
+        state = self.course / "state" / ("development-" + admitted[0]["development_run"])
+        self.assertTrue((state / "pilot-allocation.json").exists())
+        output = self.root / "records/pilot/generations" / digest(self.manifest)
+        self.assertTrue((output / "00000000/attempt.json").exists())
+
     def test_environment_matches_frozen_interpreter_and_every_target_pin(self):
         prefix = self.course / "venvs/inference"
         prefix.mkdir(parents=True)

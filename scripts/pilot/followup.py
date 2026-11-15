@@ -189,7 +189,7 @@ if env -i PATH=/opt/slurm/current/bin:/usr/bin:/bin LC_ALL=C TZ=UTC \\
  --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=32768M --gres=gpu:a100:1 \\
  --time=01:00:00 --no-requeue --export=NIL --output="$source/stdout" --error="$source/stderr" \\
  "$source/scripts/pilot/one_task.sbatch" "$source" "$source/public-inputs" "$inference_python" development \\
- > "$source/submission.txt" 2> "$source/submission.stderr"; then result=0; else result=$?; fi
+ 2> "$source/submission.stderr" | tee "$source/submission.txt"; then result=0; else result=$?; fi
 printf '%s\\n' "$result" > "$source/submission-exit.txt"
 cat "$source/submission.txt" "$source/submission.stderr"
 response=$(cat "$source/submission.txt")
