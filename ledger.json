@@ -99715,6 +99715,31 @@
         "task": "_catalog",
         "task_count": 49
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794785089,
+      "command": {
+        "action": "claim",
+        "op": "21566964-f4f8-4e46-b5f1-98c2778ad0b4",
+        "session": "bbc89012-87cf-4e30-a647-72dc36f772d3",
+        "task": "T049"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794788689,
+          "progress": "claimed",
+          "session": "bbc89012-87cf-4e30-a647-72dc36f772d3",
+          "started_at": 1794785089
+        },
+        "op": "21566964-f4f8-4e46-b5f1-98c2778ad0b4",
+        "state": "leased",
+        "submission": null,
+        "task": "T049"
+      }
     }
   ],
   "intake": {
@@ -105550,6 +105575,24 @@
           "submitted_at": 1794182078
         },
         "task": "T030"
+      }
+    },
+    "21566964-f4f8-4e46-b5f1-98c2778ad0b4": {
+      "fingerprint": "f59547c8d5b98805cce02da22caa2ec2aee3fab3abb893e165d163e78a57c8fd",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794788689,
+          "progress": "claimed",
+          "session": "bbc89012-87cf-4e30-a647-72dc36f772d3",
+          "started_at": 1794785089
+        },
+        "op": "21566964-f4f8-4e46-b5f1-98c2778ad0b4",
+        "state": "leased",
+        "submission": null,
+        "task": "T049"
       }
     },
     "216b5faf-2ea5-4800-90e8-7bf75f5e0946": {
@@ -140719,19 +140762,25 @@
       "depends_on": [
         "T040"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T049",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794788689,
+        "progress": "claimed",
+        "session": "bbc89012-87cf-4e30-a647-72dc36f772d3",
+        "started_at": 1794785089
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "data-domain-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Register eight additional exposed development domain predicates"
     }
