@@ -1,10 +1,10 @@
 # Development curation and exposure
 
 T011 prepares 20 development tasks separate from the 100 held-out evaluation tasks.
-This first increment proposes a reproducible selection rule and records its full
-identifier order before inspecting new task bodies. It is not a completed dataset,
-a human-approved sampling freeze, evidence of reference correctness or a research
-result. The lead must review this rule before candidate inspection proceeds.
+The provisional roster now contains all 20 slots under the unchanged selection rule
+frozen at commit `0d7110bdc50745a37dc56d6afef211a10c1fbf62`. This is preparation,
+not a completed dataset, evidence of reference correctness, a human-approved
+material freeze or a research result. Actual human scientific reviews remain separate.
 
 ## Source and reproducible order
 
@@ -39,8 +39,8 @@ The four designated-defect categories from the proposal are arithmetic, boundary
 collection and conditional. The proposed development balance is five tasks per
 category, counting Mbpp/4 toward collection. This balance is a new operational
 sampling choice, not a claim that the proposal specified equal development counts.
-The lead reviews it before use; it does not alter the primary analysis or 20/100
-split. Category describes the designated source change, not measured model errors:
+The lead accepted this rule before inspection; it does not alter the primary
+analysis or 20/100 split. Category describes the designated source change, not measured model errors:
 
 | Category | Definition |
 | --- | --- |
@@ -92,7 +92,9 @@ approved development records. It does not authenticate human authorship, provide
 a concurrent writer/lease, validate an arbitrary order's provenance, execute code
 or grant a research-run permission. Callers must regenerate and compare the order
 from the verified source IDs and preserve the durable ledger before advancing.
-The checked-in proposed order and this rule need exact-head lead acceptance first.
+The order and selection rule retain their accepted frozen bytes, including the
+order file's historical proposal-status label. This acceptance covers the selection
+procedure, not the scientific correctness of the resulting tasks.
 
 Each retained task still needs its versioned public/evaluator record, source
 provenance, explicit domain predicate and meaningful boundary tests, retained
@@ -103,15 +105,62 @@ existing public allowlist; reference source, upstream assertions, witnesses,
 review labels, ledger reasons and results remain evaluator-only. No host execution
 of stored research Python is permitted, including collection.
 
-Only Mbpp/4 has those completed reviews and retained technical validation today.
-The decision ledger for new candidates is empty. Nineteen further reviewed tasks,
-any required domain extensions and isolated evidence remain outstanding. The
-current contract supports only `integer_list_top_n_v1`; do not label unsupported
-families ready merely because their records look plausible. A complete T011 freeze
-must pin all 20 material versions, category assignments, exposure and rejection
-history, source identity and the two-human evidence for each. T013 separately owns
-full protocol/run freeze. Missing data or human review is a blocker, not approval.
+As of November 15, 2026, the frozen prefix has 26 dispositions: 19 new provisional
+retains and seven rejects. Legacy Mbpp/4 supplies the twentieth roster slot.
+All four category quotas are full, so `inspect_progress` returns no next candidate
+and inspection stopped immediately. The remaining 348 candidate IDs have not been
+inspected in this selection pass; the 100-ID reserve remains intact. The exposure
+union contains 30 IDs: all 26 inspected candidates and the four legacy exposures.
+T012 must still reconcile other project exposure before held-out selection.
 
-Codex prepared this rule and inert selection tooling. Tests exercise refusal and
+| Category | Provisional roster, including legacy Mbpp/4 | Slots |
+| --- | --- | --- |
+| Arithmetic | Mbpp/555, Mbpp/308, Mbpp/608, Mbpp/282, Mbpp/389 | 5 |
+| Boundary | Mbpp/100, Mbpp/226, Mbpp/11, Mbpp/239, Mbpp/797 | 5 |
+| Collection | Mbpp/4, Mbpp/567, Mbpp/429, Mbpp/57, Mbpp/732 | 5 |
+| Conditional | Mbpp/77, Mbpp/554, Mbpp/284, Mbpp/751, Mbpp/807 | 5 |
+
+The November 15 continuation filled nine remaining slots after 15 sequential
+inspections. Each exact source packet and dated disposition was committed before
+the next body was read. The six new rejects remain permanently exposed: Mbpp/84
+and Mbpp/86 have full arithmetic categories; Mbpp/626 has a full boundary category;
+Mbpp/579 has a full collection category and unresolved set-derived output order;
+Mbpp/247 has an empty-string source/domain mismatch; Mbpp/558 has unresolved
+unequal-width digit alignment. The earlier Mbpp/773 rejection is unchanged.
+No retained candidate, including deferred Mbpp/429, was replaced or relabeled.
+
+All 2799 original base/plus cases from the 26 inspected packets are preserved in
+original order and types. The 19 new retained packets contain 1986 originals;
+14 are explicitly outside their proposed domains, leaving 1972 proposed-domain
+cases. Rejected packets retain 813 originals without an approved curated-domain
+denominator. The nine November 15 retains add 903 originals, including seven
+Boolean cases outside their proposed exact-integer domains. These are metadata
+counts, not execution outcomes or approved domain choices.
+
+Only Mbpp/4 has completed human reviews and final task material. All 19 new retained
+packets have empty human-review arrays and `approval: false`. Nine earlier packets
+link retained isolated reference evidence; Mbpp/429 remains deferred. The nine new
+packets have empty execution-evidence arrays and were inspected only as inert text:
+no reference parsing, compilation, import, collection or execution occurred in this
+continuation. Their finite hand checks and independent validation plans still need
+review. In particular, Lucas recursion needs a reviewed resource budget, numeric
+list subtraction needs explicit float/signed-zero policy, and universal equality
+needs review of its bounded built-in value domain. Proposed resource/type limits
+are recorded as restrictions for human assessment, not silently approved semantics.
+
+T011 remains incomplete. Nineteen tasks still need final domain/transport support,
+reference review by two distinct humans, any missing isolated reference evidence,
+and later designated-defect/witness preparation and validation. No actual defect
+or defect witness was introduced for these new packets. The current final task
+contract supports only `integer_list_top_n_v1`; a plausible reference packet does
+not implement another domain family. A complete T011 material freeze must pin all
+20 versions, category assignments, exposure/rejection history, source identity and
+two-human evidence. T013 separately owns the protocol/run freeze.
+
+Aarnav's earlier Codex preparation and retained evidence links are preserved.
+Florin owns the November 15 engineering continuation; Aarnav remains the human
+scientific owner. Codex prepared the new static packets and this progress account.
+Austin et al./Liu et al. source attribution and the source licenses remain intact.
+Codex also prepared the rule and inert selection tooling. Tests exercise refusal and
 selection bookkeeping with synthetic metadata, not research execution or empirical
 findings. Humans must understand their scientific and coursework contributions.
