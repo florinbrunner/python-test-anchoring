@@ -14,7 +14,19 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from scripts.slurm.pilot import COURSE, check_job, observe_job, ordinary, verify_environment
+from scripts.slurm.pilot import (
+    COURSE,
+    FILES,
+    SHARED_REVISION,
+    SHARED_SHARDS,
+    check_job,
+    observe_job,
+    ordinary,
+    verify_environment,
+)
+from scripts.slurm.pilot import (
+    verify_checkpoint as verify_native_checkpoint,
+)
 
 from .adapter import Backend, BackendOutput, GenerationInput, authorize, read_record, run_shard, write_once
 from .manifest import canonical, keys, sha
@@ -24,6 +36,12 @@ from .vllm_backend import ChatTokenizer, VllmBackend
 RUNTIME = "config/freeze/evaluation-runtime.json"
 LLAMA = "meta-llama/Llama-3.1-8B-Instruct"
 MISTRAL = "mistralai/Mistral-7B-Instruct-v0.3"
+BINDING = "config/freeze/evaluation-job-binding.json"
+NATIVE = "llama-pinned-huggingface-cache-v1"
+LLAMA_CACHE = Path(
+    "/storage/ice1/6/2/fbrunner3/tid-lab/cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct"
+)
+STARTUP = "bind-at-startup"
 HARDWARE = {"gpu_type": "a100", "gpus": 1, "cpus": 8, "memory_mb": 32768}
 
 
@@ -78,7 +96,7 @@ def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
         raise ValueError("T013 generation authorization must bind this runtime")
     if (
         type(runtime["version"]) is not int
-        or runtime["version"] != 1
+        or runtime["version"] not in {1, 2}
         or runtime["approved"] is not True
         or runtime["course_root"] != str(COURSE)
         or runtime["checkout"] != str(root)
@@ -110,12 +128,14 @@ def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
         }:
             raise ValueError("runtime requires the entire frozen evaluation population")
     checkpoint = runtime["checkpoint"]
-    keys(checkpoint, {"format", "snapshot", "upstream_revision_url", "files"}, "checkpoint")
-    if checkpoint["format"] != "huggingface-safetensors-export-v1":
-        raise ValueError("unsupported checkpoint format; native caches are not admitted")
-    ordinary(Path(checkpoint["snapshot"]), COURSE)
+    checkpoint_layout(checkpoint, model)
     job = runtime["job"]
-    validate_job(job)
+    if runtime["version"] == 2:
+        if job.get("id") != STARTUP:
+            raise ValueError("version 2 requires explicit startup job binding")
+        validate_job(job | {"id": "1"})
+    else:
+        validate_job(job)
     # Both records must be separate, explicitly reviewed and bound at the T013 gate.
     for name in ("budget", "compatibility"):
         ref = runtime[name]
@@ -177,12 +197,36 @@ def file_identity(value: os.stat_result) -> tuple[int, ...]:
     return (value.st_dev, value.st_ino, value.st_mode, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
 
 
-def verify_checkpoint(checkpoint: dict[str, Any], model: dict[str, Any]) -> Path:
-    """A prepared flat HF export, with every byte bound to reviewed upstream identity.
+def checkpoint_layout(checkpoint: dict[str, Any], model: dict[str, Any]) -> None:
+    """Only the observed pinned Llama native layout or the retained flat export."""
+    native = checkpoint.get("format") == NATIVE
+    keys(
+        checkpoint,
+        {"format", "snapshot", "upstream_revision_url", "files"} | ({"blob_root"} if native else set()),
+        "checkpoint",
+    )
+    if native:
+        snapshot = Path(checkpoint["snapshot"])
+        if (
+            model["id"] != LLAMA
+            or model["revision"] != SHARED_REVISION
+            or model["tokenizer_revision"] != SHARED_REVISION
+            or snapshot != LLAMA_CACHE / "snapshots" / SHARED_REVISION
+            or Path(checkpoint["blob_root"]) != LLAMA_CACHE / "blobs"
+            or set(checkpoint["files"]) != FILES | SHARED_SHARDS.keys()
+        ):
+            raise ValueError("native cache requires the exact observed pinned Llama layout")
+    elif checkpoint["format"] == "huggingface-safetensors-export-v1":
+        ordinary(Path(checkpoint["snapshot"]), COURSE)
+    else:
+        raise ValueError("unsupported or unverified checkpoint format")
 
-    Native Mistral caches and Hugging Face cache indirections are deliberately not
-    interpreted here. An approved export and compatibility evidence are required.
-    """
+
+def verify_checkpoint(checkpoint: dict[str, Any], model: dict[str, Any]) -> Path:
+    """Reuse the proven read-only native verifier; retain full flat export checks."""
+    checkpoint_layout(checkpoint, model)
+    if checkpoint["format"] == NATIVE:
+        return verify_native_checkpoint({k: v for k, v in checkpoint.items() if k != "format"}, model)
     snapshot = ordinary(Path(checkpoint["snapshot"]), COURSE)
     if (
         checkpoint["format"] != "huggingface-safetensors-export-v1"
@@ -309,6 +353,10 @@ def execute(
     """One bounded allocation; a failed job is charged and never silently relaunched."""
     runtime, manifest, runtime_sha = admitted_runtime(root)
     job = runtime["job"]
+    startup = runtime["version"] == 2
+    if startup:
+        job = job | {"id": os.environ.get("SLURM_JOB_ID")}
+        validate_job(job)
     if (
         os.environ.get("SLURM_JOB_ID") != job["id"]
         or os.environ.get("SLURM_CLUSTER_NAME") != job["cluster"]
@@ -322,6 +370,21 @@ def execute(
     lock_path = ordinary(state / "evaluation.lock", COURSE)
     with lock_path.open("a+b") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        binding = None
+        binding_sha = None
+        if startup:
+            ordinary(root / BINDING, COURSE)
+            if (root / BINDING).exists():
+                raise ValueError("startup job already bound; never restart or rebind this checkout")
+            gate = "config/freeze/secondary" if runtime["route"] == "secondary" else "config/freeze"
+            _, authority_sha = read_record(root, f"{gate}/generation-authorization.json")
+            binding = {
+                "version": 1,
+                "runtime_sha256": runtime_sha,
+                "generation_authorization_sha256": authority_sha,
+                "manifest_sha256": hashlib.sha256(canonical(manifest)).hexdigest(),
+                "job": job,
+            }
         budget, _ = read_record(root, runtime["budget"]["path"])
         reservations = []
         for path in state.glob("evaluation-job-*.json"):
@@ -342,6 +405,10 @@ def execute(
             seconds = saved["job"].get("seconds")
             if type(seconds) is not int or seconds <= 0:
                 raise ValueError("invalid retained allocation charge")
+            if startup and saved["runtime_sha256"] == runtime_sha:
+                raise ValueError(
+                    "startup allocation already reserved; retain uncertain binding without retry"
+                )
             reservations.append(seconds)
         if budget["prior_gpu_seconds"] + sum(reservations) + job["seconds"] > budget["total_gpu_seconds"]:
             raise ValueError("inclusive evaluation budget exhausted")
@@ -359,14 +426,28 @@ def execute(
                 }
             ),
         )
+        if binding is not None:
+            write_once(root / BINDING, canonical(binding))
+            _, binding_sha = read_record(root, BINDING)
         # Use the existing ordinary read-only Slurm identity/resource check. Any
         # observation or startup failure leaves the full allocation charge intact.
+        observed_at = time.monotonic()
         remaining = check_job(job, observe_job(job))
-        deadline = time.monotonic() + min(remaining, runtime["expires_at"] - time.time())
+        deadline = min(observed_at + remaining, time.monotonic() + runtime["expires_at"] - time.time())
         backend: Backend | None = None
 
         def check() -> None:
             current, current_manifest, current_sha = admitted_runtime(root)
+            if startup:
+                saved_binding, saved_sha = read_record(root, BINDING)
+                _, current_authority_sha = read_record(root, f"{gate}/generation-authorization.json")
+                if (
+                    saved_binding != binding
+                    or saved_sha != binding_sha
+                    or current_authority_sha != authority_sha
+                    or os.environ.get("SLURM_JOB_ID") != job["id"]
+                ):
+                    raise ValueError("immutable startup job/authority binding changed")
             if (current, current_manifest, current_sha) != (runtime, manifest, runtime_sha):
                 raise ValueError("evaluation authority changed during execution")
 

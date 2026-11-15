@@ -406,3 +406,21 @@ archive of retained raw artifacts as data. Keep the directory and return the out
 to the lead. Generated suites are never parsed, repaired, imported or executed on
 PACE. Later strict scoring and any generated-code collection still require the
 existing verified isolation and separate reviewed execution scope.
+
+## Prepared evaluation cache and batch startup
+
+The [evaluation runtime](evaluation-runtime.md) can reuse the exact observed pinned
+Llama snapshot through the existing complete read-only pilot checkpoint verifier,
+without another flat export. Its explicit native format fixes the approved root,
+revision and ten-file profile; unknown or native Mistral layouts remain refused.
+Flat course exports remain supported under separately verified compatibility.
+
+T047 also prepares an ordinary non-held Slurm option using a version-2 frozen
+runtime template and a write-once actual-job binding. T013 authorization, actual
+compatibility and a distinct inclusive evaluation budget must already be affirmative
+and hash-bound. Expired queue starts and restarts fail closed; full startup/failure
+charges and the course-wide one-GPU lock remain. Existing exact-ID held records are
+still supported. This is engineering preparation only and supplies no activation,
+new GPU evidence or scientific approval. The separately approved development run,
+its frozen source/inputs/owner records, historical 412 GPU seconds and six original
+format-invalid outputs remain unchanged.
