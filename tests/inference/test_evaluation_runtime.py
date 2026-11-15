@@ -178,6 +178,252 @@ class EvaluationRuntimeTests(unittest.TestCase):
     def execute(self):
         return runtime.execute(self.root, builder=self.builder)
 
+    def startup(self):
+        self.activate()
+        self.settings["version"] = 2
+        self.settings["job"]["id"] = runtime.STARTUP
+        self.rebind()
+
+    def test_startup_binding_retains_frozen_authority_and_stable_identity(self):
+        self.startup()
+        frozen = (self.root / runtime.RUNTIME).read_bytes()
+        authority = (self.root / f"{self.gate}/generation-authorization.json").read_bytes()
+        result = self.execute()
+        binding, _ = read_record(self.root, runtime.BINDING)
+        self.assertEqual(binding["job"]["id"], "123")
+        self.assertEqual(binding["runtime_sha256"], hashlib.sha256(frozen).hexdigest())
+        self.assertEqual(binding["generation_authorization_sha256"], hashlib.sha256(authority).hexdigest())
+        self.assertEqual(result["runtime_sha256"], binding["runtime_sha256"])
+        self.assertEqual((self.root / runtime.RUNTIME).read_bytes(), frozen)
+        self.assertEqual((self.root / f"{self.gate}/generation-authorization.json").read_bytes(), authority)
+        saved = (self.root / runtime.BINDING).read_bytes()
+        for job_id in ("123", "124"):
+            with patch.dict(os.environ, {"SLURM_JOB_ID": job_id}):
+                with self.assertRaisesRegex(ValueError, "already bound"):
+                    self.execute()
+        self.assertEqual((self.root / runtime.BINDING).read_bytes(), saved)
+        self.assertEqual(len(self.backend.calls), 6)
+
+    def test_startup_scheduler_substitution_restart_and_expiry_refuse(self):
+        self.startup()
+        self.observer.return_value = self.job_observation(JobId="124")
+        with self.assertRaisesRegex(ValueError, "ownership/resources"):
+            self.execute()
+        self.assertTrue((self.root / runtime.BINDING).exists())
+        self.assertTrue((self.course / "state/evaluation-job-123.json").exists())
+        self.assertEqual(self.models, [])
+        # The same scheduler verifier rejects a restarted allocation.
+        self.assertRaises(
+            ValueError,
+            runtime.check_job,
+            self.settings["job"] | {"id": "123"},
+            self.job_observation(Restarts="1"),
+        )
+        self.settings["expires_at"] = 0
+        self.rebind()
+        with self.assertRaisesRegex(ValueError, "expired"):
+            runtime.admitted_runtime(self.root)
+
+    def test_startup_partial_publication_is_charged_and_cannot_rebind(self):
+        self.startup()
+        original = runtime.write_once
+
+        def interrupt_binding(path, raw):
+            if path == self.root / runtime.BINDING:
+                raise OSError("inert publication interruption")
+            original(path, raw)
+
+        with patch.object(runtime, "write_once", side_effect=interrupt_binding):
+            with self.assertRaisesRegex(OSError, "publication interruption"):
+                self.execute()
+        charge = (self.course / "state/evaluation-job-123.json").read_bytes()
+        with patch.dict(os.environ, {"SLURM_JOB_ID": "124"}):
+            with self.assertRaisesRegex(ValueError, "already reserved"):
+                self.execute()
+        self.assertEqual((self.course / "state/evaluation-job-123.json").read_bytes(), charge)
+        self.assertFalse((self.course / "state/evaluation-job-124.json").exists())
+
+    def test_startup_binding_mutation_between_requests_preserves_first_receipt(self):
+        self.startup()
+
+        def change(_):
+            binding, _ = read_record(self.root, runtime.BINDING)
+            binding["job"]["id"] = "124"
+            record(self.root, runtime.BINDING, binding)
+            return BackendOutput("retained inert text", (1,), "stop", None)
+
+        self.backend.behavior = change
+        result = self.execute()
+        self.assertEqual(result["infrastructure_errors"], 1)
+        self.assertEqual(result["completed_cells"], 1)
+        self.assertEqual(len(self.backend.calls), 1)
+        self.assertTrue(
+            (
+                self.root / "records/runs/generations" / digest(self.manifest) / "00000000/receipt.json"
+            ).exists()
+        )
+
+    def test_startup_missing_t013_binding_and_expired_queue_refuse_without_effects(self):
+        self.startup()
+        self.settings["shards"] = [0]
+        record(self.root, runtime.RUNTIME, self.settings)
+        with self.assertRaisesRegex(ValueError, "reviewed evidence changed"):
+            self.execute()
+        self.rebind()
+        self.settings["expires_at"] = 0
+        self.rebind()
+        with self.assertRaisesRegex(ValueError, "expired"):
+            self.execute()
+        self.assertFalse((self.root / runtime.BINDING).exists())
+        self.assertFalse((self.course / "state/evaluation-job-123.json").exists())
+        self.assertEqual(self.models, [])
+
+    def test_scheduler_and_checkpoint_startup_time_cannot_extend_allocation(self):
+        self.startup()
+        with patch.object(runtime.time, "monotonic", return_value=0) as clock:
+
+            def delay_observation(_):
+                clock.return_value = 3500
+                return self.job_observation(RunTime="00:01:00")
+
+            def delay_checkpoint(*_):
+                clock.return_value = 3520
+                return Path(self.settings["checkpoint"]["snapshot"])
+
+            self.observer.side_effect = delay_observation
+            with patch.object(runtime, "verify_checkpoint", side_effect=delay_checkpoint):
+                result = self.execute()
+        self.assertEqual(result["infrastructure_errors"], 1)
+        self.assertEqual(result["charged_gpu_seconds"], 3600)
+        self.assertEqual(self.models, [])
+        self.assertTrue((self.root / runtime.BINDING).exists())
+
+    def test_environment_expiry_refuses_checkpoint_verification(self):
+        self.startup()
+        with patch.object(runtime.time, "monotonic", return_value=0) as clock:
+
+            def exhaust_allocation(*_):
+                clock.return_value = 4000
+
+            with (
+                patch.object(runtime, "verify_environment", side_effect=exhaust_allocation),
+                patch.object(runtime, "verify_checkpoint") as checkpoint,
+            ):
+                result = self.execute()
+        checkpoint.assert_not_called()
+        self.assertEqual(self.models, [])
+        self.assertEqual(result["infrastructure_errors"], 1)
+        self.assertEqual(result["charged_gpu_seconds"], 3600)
+        self.assertTrue((self.root / runtime.BINDING).exists())
+        self.assertTrue((self.course / "state/evaluation-job-123.json").exists())
+
+    def test_shared_lock_symlink_refused_before_reservation_or_backend(self):
+        self.startup()
+        target = self.course / "other.lock"
+        target.touch()
+        (self.course / "state/evaluation.lock").symlink_to(target)
+        with self.assertRaisesRegex(ValueError, "symlinked course path"):
+            self.execute()
+        self.assertFalse((self.root / runtime.BINDING).exists())
+        self.assertFalse((self.course / "state/evaluation-job-123.json").exists())
+
+    def native_snapshot(self):
+        model = self.manifest["model"]
+        self.assertEqual(model["revision"], runtime.SHARED_REVISION)
+        base = self.course / "readonly-hub/models--meta-llama--Llama-3.1-8B-Instruct"
+        patch.object(runtime, "LLAMA_CACHE", base).start()
+        snapshot = base / "snapshots" / model["revision"]
+        blobs = base / "blobs"
+        snapshot.mkdir(parents=True)
+        blobs.mkdir()
+        raw = {name: canonical({"inert": name}) for name in runtime.FILES}
+        raw.update({name: b"trusted inert shard " + name.encode() for name in runtime.SHARED_SHARDS})
+        raw["config.json"] = canonical({"model_type": "llama"})
+        raw["model.safetensors.index.json"] = canonical(
+            {"weight_map": {str(i): name for i, name in enumerate(runtime.SHARED_SHARDS)}}
+        )
+        entries = {}
+        for name, data in raw.items():
+            lfs = name.endswith(".safetensors")
+            sha256 = hashlib.sha256(data).hexdigest()
+            oid = sha256 if lfs else hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+            (blobs / oid).write_bytes(data)
+            (snapshot / name).symlink_to(f"../../blobs/{oid}")
+            entries[name] = {
+                "bytes": len(data),
+                "sha256": sha256,
+                "upstream_oid": oid,
+                "kind": "lfs" if lfs else "git",
+            }
+        return {
+            "format": runtime.NATIVE,
+            "snapshot": str(snapshot),
+            "blob_root": str(blobs),
+            "upstream_revision_url": f"https://huggingface.co/{model['id']}/tree/{model['revision']}",
+            "files": entries,
+        }
+
+    def test_native_primary_admission_requires_bound_compatibility_before_real_verifier(self):
+        self.activate()
+        checkpoint = self.native_snapshot()
+        self.settings["checkpoint"] = checkpoint
+        self.rebind()
+        with self.assertRaisesRegex(ValueError, "compatibility evidence"):
+            self.execute()
+        compatibility, _ = read_record(self.root, self.settings["compatibility"]["path"])
+        compatibility["checkpoint"] = checkpoint
+        ref = record(self.root, self.settings["compatibility"]["path"], compatibility)
+        self.settings["compatibility"] = ref
+        authority, _ = read_record(self.root, f"{self.gate}/generation-authorization.json")
+        authority["evidence"] = [r for r in authority["evidence"] if r["path"] != ref["path"]] + [ref]
+        record(self.root, f"{self.gate}/generation-authorization.json", authority)
+        self.rebind()
+        result = self.execute()
+        self.assertEqual(result["completed_cells"], 6)
+        self.assertEqual(self.models, [self.manifest["model"]])
+
+    def test_native_llama_uses_complete_verifier_and_refuses_corruption_escape_and_changed_link(self):
+        checkpoint = self.native_snapshot()
+        model = self.manifest["model"]
+        snapshot = Path(checkpoint["snapshot"])
+        self.assertEqual(runtime.verify_checkpoint(checkpoint, model), snapshot)
+        with patch.object(runtime, "LLAMA_CACHE", self.course / "other-hub"):
+            with self.assertRaisesRegex(ValueError, "exact observed"):
+                runtime.verify_checkpoint(checkpoint, model)
+        name = next(iter(runtime.SHARED_SHARDS))
+        link = snapshot / name
+        target = link.resolve()
+        raw = target.read_bytes()
+        target.write_bytes(b"x" * len(raw))
+        with self.assertRaisesRegex(ValueError, "content hash"):
+            runtime.verify_checkpoint(checkpoint, model)
+        target.write_bytes(raw)
+        link.unlink()
+        escaped = self.course / "outside-blob"
+        escaped.write_bytes(raw)
+        link.symlink_to(escaped)
+        with self.assertRaisesRegex(ValueError, "target/size"):
+            runtime.verify_checkpoint(checkpoint, model)
+        link.unlink()
+        link.symlink_to(f"../../blobs/{target.name}")
+        original = runtime.os.fstat
+        changed = False
+
+        def relink(fd):
+            nonlocal changed
+            if not changed:
+                changed = True
+                link.unlink()
+                link.symlink_to(f"../../blobs/{target.name}")
+            return original(fd)
+
+        with patch.object(runtime.os, "fstat", side_effect=relink):
+            with self.assertRaisesRegex(ValueError, "changed"):
+                runtime.verify_checkpoint(checkpoint, model)
+        for altered_model in (model | {"id": runtime.MISTRAL}, model | {"tokenizer_revision": "0" * 40}):
+            with self.assertRaisesRegex(ValueError, "exact observed"):
+                runtime.verify_checkpoint(checkpoint, altered_model)
+
     def test_exact_primary_and_second_family_routes_retain_every_raw_output(self):
         for model_id in (runtime.LLAMA, runtime.MISTRAL):
             with self.subTest(model=model_id):
