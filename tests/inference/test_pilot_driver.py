@@ -172,6 +172,97 @@ class PilotDriverTests(unittest.TestCase):
         self.assertEqual(verify.call_count, 1)
         build.assert_not_called()
 
+    def development_admission(self):
+        # Isolate serialization after admission; owner/source admission is tested separately.
+        runtime = deepcopy(self.runtime)
+        runtime.update(version=2, development_run=runtime["job"]["name"])
+        state = self.course / "state" / ("development-" + runtime["development_run"])
+        state.mkdir()
+        return runtime, self.manifest, "a" * 64
+
+    def test_direct_development_execute_refuses_held_course_lock_before_model_work(self):
+        import fcntl
+
+        admitted = self.development_admission()
+        path = self.course / "state/evaluation.lock"
+        with path.open("a+b") as other:
+            fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with (
+                patch.object(pilot, "admitted_runtime", return_value=admitted),
+                patch.object(pilot, "observe_job") as observe,
+                patch.object(pilot, "construct_backend") as build,
+            ):
+                with self.assertRaises(BlockingIOError):
+                    pilot.execute(self.root, builder=build)
+                observe.assert_not_called()
+                build.assert_not_called()
+        state = self.course / "state" / ("development-" + admitted[0]["development_run"])
+        self.assertFalse((state / "pilot-allocation.json").exists())
+
+    def test_development_execute_refuses_wrong_startup_descriptor(self):
+        admitted = self.development_admission()
+        (self.course / "state/evaluation.lock").touch()
+        with (
+            (self.course / "state/wrong.lock").open("a+b") as wrong,
+            patch.object(pilot, "admitted_runtime", return_value=admitted),
+            patch.object(pilot, "observe_job") as observe,
+        ):
+            with self.assertRaisesRegex(ValueError, "descriptor"):
+                pilot.execute(self.root, startup_lock=wrong)
+            observe.assert_not_called()
+            self.assertFalse(wrong.closed)
+
+    def test_development_execute_retains_caller_lock_and_replays_without_regeneration(self):
+        import fcntl
+
+        admitted = self.development_admission()
+        backend = FakeBackend()
+        path = self.course / "state/evaluation.lock"
+        with (
+            path.open("a+b") as startup,
+            patch.object(pilot, "admitted_runtime", return_value=admitted),
+            patch.dict(os.environ, {"SLURM_JOB_ID": "12345", "SLURM_CLUSTER_NAME": "ice-slurm"}),
+            patch.object(pilot, "observe_job", return_value=scheduler()),
+            patch.object(pilot, "verify_environment"),
+            patch.object(pilot, "verify_checkpoint", return_value=Path("/inert")),
+            patch.object(pilot, "cache_environment"),
+            patch.object(pilot, "construct_backend", return_value=backend) as build,
+        ):
+            fcntl.flock(startup, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            first = pilot.execute(self.root, builder=build, startup_lock=startup)
+            self.assertFalse(startup.closed)
+            with path.open("a+b") as competing:
+                with self.assertRaises(BlockingIOError):
+                    fcntl.flock(competing, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            second = pilot.execute(self.root, builder=build, startup_lock=startup)
+            self.assertEqual(first, second)
+            self.assertEqual(len(backend.calls), 6)
+            self.assertEqual(build.call_count, 1)
+        with path.open("a+b") as released:
+            fcntl.flock(released, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def test_failed_direct_development_call_retains_allocation_and_attempt(self):
+        admitted = self.development_admission()
+        with (
+            patch.object(pilot, "admitted_runtime", return_value=admitted),
+            patch.dict(os.environ, {"SLURM_JOB_ID": "12345", "SLURM_CLUSTER_NAME": "ice-slurm"}),
+            patch.object(pilot, "observe_job", return_value=scheduler()),
+            patch.object(
+                pilot, "verify_environment", side_effect=ValueError("inert startup failure")
+            ) as verify,
+            patch.object(pilot, "construct_backend") as build,
+        ):
+            first = pilot.execute(self.root, builder=build)
+            second = pilot.execute(self.root, builder=build)
+        self.assertEqual(first, second)
+        self.assertEqual(first[0]["status"], "infrastructure_error")
+        self.assertEqual(verify.call_count, 1)
+        build.assert_not_called()
+        state = self.course / "state" / ("development-" + admitted[0]["development_run"])
+        self.assertTrue((state / "pilot-allocation.json").exists())
+        output = self.root / "records/pilot/generations" / digest(self.manifest)
+        self.assertTrue((output / "00000000/attempt.json").exists())
+
     def test_environment_matches_frozen_interpreter_and_every_target_pin(self):
         prefix = self.course / "venvs/inference"
         prefix.mkdir(parents=True)
@@ -475,3 +566,182 @@ class PilotDriverTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AmendedDevelopmentTests(unittest.TestCase):
+    """Inert development authorization/state tests; synthetic owner records stay in temp dirs."""
+
+    def setUp(self):
+        from scripts.pilot import followup, one_task
+        from scripts.pilot.test_one_task import OneTaskTests
+
+        self.followup = followup
+        self.one_task = one_task
+        helper = OneTaskTests()
+        helper.setUp()
+        self.addCleanup(helper.doCleanups)
+        self.course = helper.root
+        self.root = self.course / "checkout"
+        self.root.mkdir()
+        for name in followup.SOURCE_MEMBERS:
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((Path(__file__).resolve().parents[2] / name).read_bytes())
+        self.inventory = {name: one_task.sha_file(self.root / name) for name in followup.SOURCE_MEMBERS}
+        (self.root / "source-files.json").write_bytes(canonical(self.inventory))
+        (self.root / "SOURCE_COMMIT").write_text("a" * 40 + "\n")
+        self.inputs_dir = self.root / "public-inputs"
+        self.inputs = one_task.prepare(
+            Path(__file__).resolve().parents[2], helper.metadata, helper.environment, self.inputs_dir
+        )
+        self.patch = patch.object(pilot, "COURSE", self.course)
+        self.patch.start()
+        self.addCleanup(self.patch.stop)
+        (self.course / "state").mkdir()
+        (self.course / "cache").mkdir()
+        (self.root / "records/pilot").mkdir(parents=True)
+        self.approval = followup.scope(self.root, self.inputs_dir)
+        self.approval.update(approved=True, decision_source="https://github.com/example/test/issues/1")
+
+    def approve(self):
+        (self.root / self.followup.APPROVAL).write_bytes(canonical(self.approval))
+
+    def test_preparation_and_prompt_approval_do_not_authorize_new_launch(self):
+        with self.assertRaises(ValueError):
+            self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        self.approval["approved"] = False
+        self.approve()
+        with self.assertRaises(ValueError):
+            self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        self.assertEqual(list((self.course / "state").iterdir()), [])
+
+    def test_exact_source_input_and_owner_scope_must_match(self):
+        self.approve()
+        original = (self.inputs_dir / "inputs.json").read_bytes()
+        (self.inputs_dir / "inputs.json").write_bytes(original + b"\n")
+        with self.assertRaises(ValueError):
+            self.followup.approved_scope(self.root, self.inputs_dir)
+        (self.inputs_dir / "inputs.json").write_bytes(original)
+        source = self.root / "scripts/pilot/one_task.py"
+        source.write_bytes(source.read_bytes() + b"\n")
+        with self.assertRaises(ValueError):
+            self.followup.approved_scope(self.root, self.inputs_dir)
+
+    def test_new_intent_preserves_every_historical_file_and_cannot_resubmit(self):
+        state = self.course / "state"
+        saved = {}
+        for name in ("pilot-launch-intent.json", "pilot-continuation-intent.json", "pilot-allocation.json"):
+            saved[name] = ("historical " + name).encode()
+            (state / name).write_bytes(saved[name])
+        self.approve()
+        intent = self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        self.assertEqual(intent["reserved_gpu_seconds"], 3600)
+        scoped = state / ("development-" + self.inputs["run_id"])
+        self.assertTrue((scoped / "pilot-launch-intent.json").is_file())
+        with self.assertRaises(FileExistsError):
+            self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        for name, raw in saved.items():
+            self.assertEqual((state / name).read_bytes(), raw)
+        self.assertEqual(self.approval["historical_gpu_seconds"], 412)
+
+    def test_allocation_is_run_bound_and_keeps_uncertain_reservation(self):
+        self.approve()
+        self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        runtime = {
+            "version": 2,
+            "development_run": self.inputs["run_id"],
+            "job": dict(job(), name=self.inputs["run_id"]),
+            "budget": {"total_gpu_seconds": 3600, "prior_gpu_seconds": 0, "reserved_gpu_seconds": 3600},
+        }
+        pilot.reserve_allocation(runtime, "a" * 64)
+        path = self.course / "state" / ("development-" + self.inputs["run_id"]) / "pilot-allocation.json"
+        before = path.read_bytes()
+        runtime["job"]["id"] = "54321"
+        with self.assertRaises(ValueError):
+            pilot.reserve_allocation(runtime, "b" * 64)
+        self.assertEqual(path.read_bytes(), before)
+        self.assertFalse((self.course / "state/pilot-allocation.json").exists())
+
+    def test_shared_course_lock_precedes_checkpoint_or_model_access(self):
+        import fcntl
+
+        self.approve()
+        with (self.course / "state/evaluation.lock").open("a+b") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with patch.object(self.one_task, "checkpoint") as checkpoint:
+                with self.assertRaises(BlockingIOError):
+                    self.one_task.run(self.root, self.inputs_dir, development=True)
+                checkpoint.assert_not_called()
+
+    def test_missing_approval_stops_before_scheduler_and_model_work(self):
+        with (
+            patch.object(pilot, "observe_job") as observe,
+            patch.object(self.one_task, "checkpoint") as checkpoint,
+        ):
+            with self.assertRaises(ValueError):
+                self.one_task.run(self.root, self.inputs_dir, development=True)
+            observe.assert_not_called()
+            checkpoint.assert_not_called()
+
+    def test_deadline_is_armed_before_checkpoint_hashing_and_failure_is_retained(self):
+        import sys
+
+        env_path = self.inputs_dir / "environment.json"
+        env = json.loads(env_path.read_text())
+        env["prefix"] = sys.prefix
+        env_path.write_bytes(canonical(env))
+        self.inputs.update(
+            environment_source=str(env_path), environment_sha256=self.one_task.sha_file(env_path)
+        )
+        (self.inputs_dir / "inputs.json").write_bytes(canonical(self.inputs))
+        self.approval = self.followup.scope(self.root, self.inputs_dir)
+        self.approval.update(approved=True, decision_source="https://github.com/example/test/issues/1")
+        self.approve()
+        self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        observed = scheduler().replace("team18-pilot-0123456789ab", self.inputs["run_id"])
+        alarm_events = []
+        with (
+            patch.dict(os.environ, {"SLURM_JOB_ID": "12345", "SLURM_CLUSTER_NAME": "ice-slurm"}),
+            patch.object(pilot, "observe_job", return_value=observed),
+            patch.object(pilot, "verify_environment"),
+            patch.object(pilot, "cache_environment"),
+            patch.object(self.one_task.signal, "alarm", side_effect=lambda n: alarm_events.append(n)),
+            patch.object(
+                self.one_task, "checkpoint", side_effect=TimeoutError("inert hashing timeout")
+            ) as checkpoint,
+        ):
+            with self.assertRaises(TimeoutError):
+                self.one_task.run(self.root, self.inputs_dir, development=True)
+            checkpoint.assert_called_once()
+        self.assertEqual(alarm_events[0], 3510)
+        self.assertEqual(alarm_events[-1], 0)
+        outcome = json.loads((self.root / "records/pilot/pilot-outcome.json").read_text())
+        self.assertEqual(outcome["error_type"], "TimeoutError")
+        self.assertFalse(outcome["automatic_retry"])
+        self.assertTrue(
+            (
+                self.course / "state" / ("development-" + self.inputs["run_id"]) / "pilot-launch-intent.json"
+            ).exists()
+        )
+
+    def test_pending_manual_block_refuses_without_owner_record_before_any_action(self):
+        import subprocess
+
+        script = self.course / "manual.sh"
+        script.write_text(
+            self.followup.manual_command(
+                b"inert archive",
+                {
+                    "run_id": self.inputs["run_id"],
+                    "archive_sha256": "a" * 64,
+                },
+            )
+        )
+        subprocess.run(["bash", "-n", str(script)], check=True)
+        result = subprocess.run(
+            ["bash", str(script)], env={"PATH": "/usr/bin:/bin"}, text=True, capture_output=True, timeout=5
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("TEAM18_OWNER_APPROVAL_BASE64", result.stderr)
+        self.assertIn("pilot-allocation.json", script.read_text())
+        self.assertIn("waiting for this same job", script.read_text())

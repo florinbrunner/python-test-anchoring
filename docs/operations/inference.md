@@ -354,3 +354,55 @@ python -s -m scripts.slurm.pilot cancel --root /home/hice1/fbrunner3/python-test
 The preparation tests use inert byte strings and synthetic scheduler/approval records.
 Actual scheduler output compatibility, checkpoint integrity, environment imports and
 GPU feasibility must be observed before the affirmative run record is approved.
+
+## Separately approved amended-prompt development follow-up
+
+T046 prepares one fresh Mbpp/4 A/B development diagnostic with seeds 11, 22 and 33.
+It reuses the approved Llama snapshot, successful course interpreter and original
+sampling settings. The shared prompt includes the approved no-fences reminder.
+This is a post-output development check, not a replacement for the six original
+format-invalid outputs or evidence of anchoring. T011's new packets and evaluation
+materials are outside this run.
+
+From a clean committed source checkout, prepare a local package with:
+
+```sh
+python3 -m scripts.pilot.followup --root "$PWD" \
+  --upstream /absolute/path/to/retained/model-info.json \
+  --environment /absolute/path/to/retained/environment.json \
+  --output /absolute/path/to/new-package
+```
+
+The package contains immutable public inputs, committed source, the shared prompt,
+source inventory and a pending approval template. Its manifest identifies every
+member and the compressed source archive. No owner activation record is shipped.
+The lead reviews those exact bytes and obtains Florin's explicit decision for that
+run and an additional inclusive ceiling of 3,600 GPU seconds. The original pilot's
+412 actual allocated GPU seconds remain separate historical usage; they are not
+refunded, replaced or reset. Hashes bind the decision's scope but do not authenticate
+its human author; the lead verifies the original human answer.
+
+After that decision, the lead supplies the exact affirmative template values and
+original decision source in `records/pilot/owner-run-approval.json`. The pending
+manual block requires that record as base64 in `TEAM18_OWNER_APPROVAL_BASE64`; the
+lead may embed the verified bytes directly in the final paste block. Florin need
+not construct JSON himself. Do not interpret the preparation request, prompt
+approval or a task claim as this separate run-budget decision.
+
+One ordinary Slurm command in `paste-in-pace.sh` then submits one A100 with eight
+CPUs, 32 GiB, one hour, no requeue and a sanitized environment. It uses a fresh
+exclusive course directory and `state/development-<run_id>/` for write-once intent
+and allocation records. Existing initial/continuation records are untouched. An
+uncertain or failed submission retains its intent and logs; reconcile that same
+submission instead of repeating the command. The runtime holds the existing course
+`evaluation.lock`, checks real scheduler ownership/resources, and arms its allocation
+deadline before checkpoint hashing, GPU checks and tokenizer setup. Admission
+rechecks source, input and owner-record bindings before model construction and each
+new generation request.
+
+Leave the terminal open for `sbatch --wait`. The same block prints the submitted job,
+accounting, outcome and bounded stdout/stderr, followed by a checksum and base64
+archive of retained raw artifacts as data. Keep the directory and return the output
+to the lead. Generated suites are never parsed, repaired, imported or executed on
+PACE. Later strict scoring and any generated-code collection still require the
+existing verified isolation and separate reviewed execution scope.

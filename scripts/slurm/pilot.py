@@ -20,7 +20,7 @@ import sys
 import time
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 
 from src.test_anchoring.inference.adapter import (
     Backend,
@@ -85,23 +85,26 @@ def ordinary(path: Path, parent: Path) -> Path:
 def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
     manifest, authority = authorize(root, "pilot")
     runtime, runtime_sha = read_record(root, RUNTIME)
-    keys(
-        runtime,
-        {
-            "version",
-            "approved",
-            "course_root",
-            "checkout",
-            "environment",
-            "checkpoint",
-            "job",
-            "budget",
-            "shards",
-            "expires_at",
-        },
-        "runtime authorization",
-    )
-    if type(runtime["version"]) is not int or runtime["version"] != 1 or runtime["approved"] is not True:
+    expected_fields = {
+        "version",
+        "approved",
+        "course_root",
+        "checkout",
+        "environment",
+        "checkpoint",
+        "job",
+        "budget",
+        "shards",
+        "expires_at",
+    }
+    if runtime.get("version") == 2:
+        expected_fields.add("development_run")
+    keys(runtime, expected_fields, "runtime authorization")
+    if (
+        type(runtime["version"]) is not int
+        or runtime["version"] not in (1, 2)
+        or runtime["approved"] is not True
+    ):
         raise ValueError("runtime preparation is not launch approval")
     if {"path": RUNTIME, "sha256": runtime_sha} not in authority["evidence"]:
         raise ValueError("runtime authorization not bound by generation authorization")
@@ -151,6 +154,15 @@ def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
         or not 60 <= job["seconds"] <= 3600
     ):
         raise ValueError("job differs from bounded primary pilot profile")
+    if runtime["version"] == 2:
+        from scripts.pilot.followup import APPROVAL, approved_scope
+
+        approval = approved_scope(root, root / "public-inputs")
+        if runtime["development_run"] != approval["run_id"] or job["name"] != approval["run_id"]:
+            raise ValueError("Development runtime differs from approved run")
+        _, approval_sha = read_record(root, APPROVAL)
+        if {"path": APPROVAL, "sha256": approval_sha} not in authority["evidence"]:
+            raise ValueError("Owner approval not bound by generation authorization")
     budget = runtime["budget"]
     keys(budget, {"total_gpu_seconds", "prior_gpu_seconds", "reserved_gpu_seconds"}, "budget")
     if (
@@ -235,6 +247,11 @@ def observe_job(job: dict[str, Any]) -> str:
 def reserve_allocation(runtime: dict[str, Any], runtime_sha: str) -> None:
     """One fixed course budget record: uncertainty or another job never authorizes a retry."""
     state = ordinary(COURSE / "state", COURSE)
+    if runtime.get("version") == 2:
+        run_id = runtime["development_run"]
+        if not re.fullmatch(r"team18-pilot-[a-f0-9]{12}", run_id) or runtime["job"]["name"] != run_id:
+            raise ValueError("Invalid development allocation namespace")
+        state = ordinary(state / ("development-" + run_id), COURSE)
     if not state.is_dir():
         raise ValueError("course state directory must be provisioned first")
     path = ordinary(state / "pilot-allocation.json", COURSE)
@@ -586,9 +603,29 @@ def timeout_handler(signum: int, frame: Any) -> None:
 
 
 def execute(
-    root: Path, *, builder: Callable[[Path, dict[str, Any]], Backend] = construct_backend
+    root: Path,
+    *,
+    builder: Callable[[Path, dict[str, Any]], Backend] = construct_backend,
+    startup_lock: BinaryIO | None = None,
 ) -> list[Any]:
     runtime, manifest, runtime_sha = admitted_runtime(root)
+    if runtime["version"] == 2:
+        lock_path = ordinary(COURSE / "state/evaluation.lock", COURSE)
+        if startup_lock is None:
+            # Direct API/CLI calls use the same lifetime lock as the startup wrapper.
+            with lock_path.open("a+b") as owned_lock:
+                return execute(root, builder=builder, startup_lock=owned_lock)
+        opened = os.fstat(startup_lock.fileno())
+        actual = lock_path.stat(follow_symlinks=False)
+        if (
+            not stat.S_ISREG(actual.st_mode)
+            or not stat.S_ISREG(opened.st_mode)
+            or (opened.st_dev, opened.st_ino) != (actual.st_dev, actual.st_ino)
+        ):
+            raise ValueError("Startup descriptor is not the ordinary shared course lock")
+        # Re-locking the same open descriptor is idempotent. Its caller retains
+        # ownership; execute never closes or unlocks the caller's startup lock.
+        fcntl.flock(startup_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     job = runtime["job"]
     if os.environ.get("SLURM_JOB_ID") != job["id"] or os.environ.get("SLURM_CLUSTER_NAME") != job["cluster"]:
         raise ValueError("not in the bound course allocation")

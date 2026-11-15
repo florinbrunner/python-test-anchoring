@@ -89,3 +89,24 @@ request settings, task split and required two-human validation remain unchanged.
 There is no decoder, repair, historical rescoring, regeneration or new compute
 permission. Unused pilot budget grants no launch authority. November 19 readiness
 remains off track; November 26 is an unconfirmed recovery target before December 3.
+
+## Amended-prompt development follow-up preparation — November 15, 2026
+
+Florin requested preparation of a simple development run using the already approved
+shared prompt in progress chat `01a1b51d-4859-7783-9bc7-5c9a02469e3c`, user item
+`01a1ddf9-11e9-7f01-85b0-d71f36179238`. T046 prepares six fresh Mbpp/4 A/B requests
+with the existing seeds 11, 22 and 33, pinned Llama checkpoint and installed course
+environment. The active shared instruction record and strict parser/scoring remain
+as documented in the November 14 amendment. A separately verified affirmative human
+run decision, bound to the exact source, public inputs and additional inclusive
+one-GPU-hour ceiling, is still required before submission. Preparation is not launch
+approval and no model call or new output is claimed here.
+
+The six prior outputs from job 7003345 were already observed and all remain strict
+format-invalid zeros. Earlier job 6996949 used two GPU seconds and job 7003345 used
+410 GPU seconds: all 412 actual seconds remain historical usage. Original source,
+inputs, raw outputs, receipts, denominator and scoring are preserved. The new run
+uses fresh identifiers and write-once state and may test development formatting and
+validity; it is not an unbiased held-out comparison or anchoring result. No later
+candidate, evaluation task or favorable seed is selected, and no prior suite is
+repaired or regenerated under its old identity.

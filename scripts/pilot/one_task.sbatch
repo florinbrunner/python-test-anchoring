@@ -22,6 +22,7 @@ args=()
 case "$mode" in
     initial) ;;
     continuation) args+=(--continuation) ;;
+    development) args+=(--development) ;;
     *) printf 'Unknown pilot mode\n' >&2; exit 1 ;;
 esac
 [[ -d "$source_root" && -O "$source_root" && ! -L "$source_root" ]]
