@@ -97727,6 +97727,38 @@
         },
         "task": "T048"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794777710,
+      "command": {
+        "action": "reopen",
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "ac5611f4-c3b2-4c20-98b7-2a2335e88356",
+          "base": "main",
+          "epoch": 1,
+          "head": "f2ae922ed04a59d0bb2daed4efd3ee51e6882619",
+          "merge_commit": "6841359b660cfcfbe2d45b4fad33521d79f8113e",
+          "merged": false,
+          "pr": 98,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T011"
+        },
+        "note": "Replace retained unmerged T011 draft for a fresh Florin-principal preparation attempt, explicitly authorized by Florin in this chat; Aarnav remains accountable scientific owner. Preserve previous work and human gates. Old PR98 closed unmerged with explicit replacement disposition; source f2ae922 retained. Continue only frozen-order provisional preparation, with real human and execution gates separate.",
+        "op": "2f8fd6fc-3626-4435-b68f-1b0595684172",
+        "task": "T011"
+      },
+      "result": {
+        "action": "reopen",
+        "epoch": 2,
+        "lease": null,
+        "op": "2f8fd6fc-3626-4435-b68f-1b0595684172",
+        "state": "ready",
+        "submission": null,
+        "task": "T011"
+      }
     }
   ],
   "intake": {
@@ -106315,6 +106347,18 @@
         },
         "op": "2f234dc7-0a02-49f6-8f80-3fa5a6b506d5",
         "task": "_intake"
+      }
+    },
+    "2f8fd6fc-3626-4435-b68f-1b0595684172": {
+      "fingerprint": "9016e8209caba85a9472ff4af98b763b807ebce0f8744a565a47574650033780",
+      "result": {
+        "action": "reopen",
+        "epoch": 2,
+        "lease": null,
+        "op": "2f8fd6fc-3626-4435-b68f-1b0595684172",
+        "state": "ready",
+        "submission": null,
+        "task": "T011"
       }
     },
     "2f91c9ee-3f9b-4cdd-89d7-962c33529378": {
@@ -136764,30 +136808,20 @@
       "depends_on": [
         "T001"
       ],
-      "epoch": 1,
+      "epoch": 2,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T011",
       "issue": 11,
       "lane": "data",
-      "lease": {
-        "actor": "AarnavSawant",
-        "expires_at": 1794093629,
-        "progress": "claimed",
-        "session": "ac5611f4-c3b2-4c20-98b7-2a2335e88356",
-        "started_at": 1794090029
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P1",
       "resources": [
         "data-contract"
       ],
-      "state": "review",
-      "submission": {
-        "head": "f2ae922ed04a59d0bb2daed4efd3ee51e6882619",
-        "pr": 98,
-        "submitted_at": 1794163556
-      },
+      "state": "ready",
+      "submission": null,
       "title": "Curate and approve 20 development tasks"
     },
     "T012": {
