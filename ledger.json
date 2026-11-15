@@ -99740,6 +99740,50 @@
         "submission": null,
         "task": "T049"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794785727,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "bbc89012-87cf-4e30-a647-72dc36f772d3",
+          "base": "main",
+          "epoch": 1,
+          "head": "bfbc4e6796edd7b0a1e026cf0cf5fdf1ab87512e",
+          "merge_commit": "36a7bc743e3068638ca8b358ea22b9b6bbcb2829",
+          "merged": false,
+          "pr": 157,
+          "same_repository": true,
+          "state": "open",
+          "task": "T049"
+        },
+        "op": "eab7c98f-e4ee-4a15-a2a3-a8d739e13790",
+        "pr": 157,
+        "session": "bbc89012-87cf-4e30-a647-72dc36f772d3",
+        "task": "T049"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794788689,
+          "progress": "claimed",
+          "session": "bbc89012-87cf-4e30-a647-72dc36f772d3",
+          "started_at": 1794785089
+        },
+        "op": "eab7c98f-e4ee-4a15-a2a3-a8d739e13790",
+        "state": "review",
+        "submission": {
+          "head": "bfbc4e6796edd7b0a1e026cf0cf5fdf1ab87512e",
+          "pr": 157,
+          "submitted_at": 1794785727
+        },
+        "task": "T049"
+      }
     }
   ],
   "intake": {
@@ -134490,6 +134534,28 @@
         "task": "_review"
       }
     },
+    "eab7c98f-e4ee-4a15-a2a3-a8d739e13790": {
+      "fingerprint": "91a306be13945c3de42d0c58cf8f698c917aae2cf4f2c251d87408ff1ea0dd4a",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794788689,
+          "progress": "claimed",
+          "session": "bbc89012-87cf-4e30-a647-72dc36f772d3",
+          "started_at": 1794785089
+        },
+        "op": "eab7c98f-e4ee-4a15-a2a3-a8d739e13790",
+        "state": "review",
+        "submission": {
+          "head": "bfbc4e6796edd7b0a1e026cf0cf5fdf1ab87512e",
+          "pr": 157,
+          "submitted_at": 1794785727
+        },
+        "task": "T049"
+      }
+    },
     "eacacdd0-65aa-41be-acba-7e82f42cc12c": {
       "fingerprint": "9498eb256624854ba91e9f6071ebe48d45eb7333382c38a08975974747b59feb",
       "result": {
@@ -140780,8 +140846,12 @@
       "resources": [
         "data-domain-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "bfbc4e6796edd7b0a1e026cf0cf5fdf1ab87512e",
+        "pr": 157,
+        "submitted_at": 1794785727
+      },
       "title": "Register eight additional exposed development domain predicates"
     }
   }
