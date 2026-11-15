@@ -100,5 +100,11 @@
     "disposition": "reject",
     "category": "arithmetic",
     "reason": "The clear proposed mechanism is an addition-operator error in the Newman-Conway recurrence, but the arithmetic quota is already full. Initialization/loop/index endpoint alternatives would be boundary, also full. No independently clear collection or non-boundary conditional plan is adopted; do not relabel to fill a quota. Preserve all source inputs and permanent exposure."
+  },
+  {
+    "task_id": "Mbpp/247",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved source/domain mismatch: upstream accepts any str, including empty, but the final dp[0][n-1] indexes an empty table when n=0. Empty-string longest palindromic subsequence naturally has length zero. Do not silently repair reference or narrow away a known contract failure to retain it. All original cases and permanent exposure preserved; any reconsideration needs a dated reviewed amendment."
   }
 ]
