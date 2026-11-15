@@ -108,7 +108,7 @@ of stored research Python is permitted, including collection.
 As of November 15, 2026, the frozen prefix has 26 dispositions: 19 new provisional
 retains and seven rejects. Legacy Mbpp/4 supplies the twentieth roster slot.
 All four category quotas are full, so `inspect_progress` returns no next candidate
-and inspection stopped immediately. The remaining 348 candidate IDs have not been
+and inspection stopped immediately. The remaining 349 candidate IDs have not been
 inspected in this selection pass; the 100-ID reserve remains intact. The exposure
 union contains 30 IDs: all 26 inspected candidates and the four legacy exposures.
 T012 must still reconcile other project exposure before held-out selection.
