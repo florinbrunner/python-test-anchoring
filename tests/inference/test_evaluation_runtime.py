@@ -298,6 +298,25 @@ class EvaluationRuntimeTests(unittest.TestCase):
         self.assertEqual(self.models, [])
         self.assertTrue((self.root / runtime.BINDING).exists())
 
+    def test_environment_expiry_refuses_checkpoint_verification(self):
+        self.startup()
+        with patch.object(runtime.time, "monotonic", return_value=0) as clock:
+
+            def exhaust_allocation(*_):
+                clock.return_value = 4000
+
+            with (
+                patch.object(runtime, "verify_environment", side_effect=exhaust_allocation),
+                patch.object(runtime, "verify_checkpoint") as checkpoint,
+            ):
+                result = self.execute()
+        checkpoint.assert_not_called()
+        self.assertEqual(self.models, [])
+        self.assertEqual(result["infrastructure_errors"], 1)
+        self.assertEqual(result["charged_gpu_seconds"], 3600)
+        self.assertTrue((self.root / runtime.BINDING).exists())
+        self.assertTrue((self.course / "state/evaluation-job-123.json").exists())
+
     def test_shared_lock_symlink_refused_before_reservation_or_backend(self):
         self.startup()
         target = self.course / "other.lock"

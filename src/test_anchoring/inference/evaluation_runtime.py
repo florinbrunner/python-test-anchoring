@@ -461,6 +461,7 @@ def execute(
             before_call()
             if backend is None:
                 verify_environment(root, runtime["environment"], model)
+                before_call()
                 snapshot = verify_checkpoint(runtime["checkpoint"], model)
                 # Keep every library/cache write inside the course namespace.
                 from scripts.slurm.pilot import cache_environment
