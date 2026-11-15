@@ -98112,6 +98112,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794784026,
+      "command": {
+        "action": "submit",
+        "epoch": 3,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "8466038b-8959-4c24-b4cb-990a08f265ff",
+          "base": "main",
+          "epoch": 3,
+          "head": "ee370e7c2001350f28a997ff37d9a2e6f74e057c",
+          "merge_commit": "a1f62385da5a08d9cd4f0c481ac47afa150dcade",
+          "merged": false,
+          "pr": 154,
+          "same_repository": true,
+          "state": "open",
+          "task": "T011"
+        },
+        "op": "6adb2d34-a850-4cc7-8335-838d9ce4320e",
+        "pr": 154,
+        "session": "8466038b-8959-4c24-b4cb-990a08f265ff",
+        "task": "T011"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 3,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794784635,
+          "progress": "All bounded continuation content remains accepted at 6f572e4 and reviewed replacement PR body is ready; source/order/domain/exposure checks, five selector tests and four audits passed. Lead requires accepted scanner maintenance to merge before final check/push; remote main still 2b44cdb, branch paused, no additional exposure or research execution. Waiting on that external CI dependency before normal incorporation and exact-head draft submission",
+          "session": "8466038b-8959-4c24-b4cb-990a08f265ff",
+          "started_at": 1794777724
+        },
+        "op": "6adb2d34-a850-4cc7-8335-838d9ce4320e",
+        "state": "review",
+        "submission": {
+          "head": "ee370e7c2001350f28a997ff37d9a2e6f74e057c",
+          "pr": 154,
+          "submitted_at": 1794784026
+        },
+        "task": "T011"
+      }
     }
   ],
   "intake": {
@@ -115525,6 +115569,28 @@
         },
         "op": "6a8be229-9e90-4d9e-8676-bfe071c4417b",
         "task": "_intake"
+      }
+    },
+    "6adb2d34-a850-4cc7-8335-838d9ce4320e": {
+      "fingerprint": "b79c1a51a98af99d628cc9e1d396bffed5f40359ee240cebaafc2092fe38d13d",
+      "result": {
+        "action": "submit",
+        "epoch": 3,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794784635,
+          "progress": "All bounded continuation content remains accepted at 6f572e4 and reviewed replacement PR body is ready; source/order/domain/exposure checks, five selector tests and four audits passed. Lead requires accepted scanner maintenance to merge before final check/push; remote main still 2b44cdb, branch paused, no additional exposure or research execution. Waiting on that external CI dependency before normal incorporation and exact-head draft submission",
+          "session": "8466038b-8959-4c24-b4cb-990a08f265ff",
+          "started_at": 1794777724
+        },
+        "op": "6adb2d34-a850-4cc7-8335-838d9ce4320e",
+        "state": "review",
+        "submission": {
+          "head": "ee370e7c2001350f28a997ff37d9a2e6f74e057c",
+          "pr": 154,
+          "submitted_at": 1794784026
+        },
+        "task": "T011"
       }
     },
     "6ba0d34b-f6a2-4e52-83be-7ecf0e804ac7": {
@@ -137409,9 +137475,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "dc0fd9c2537538b5f7a2117582366c71a2a55f85",
+        "head": "ee370e7c2001350f28a997ff37d9a2e6f74e057c",
         "pr": 154,
-        "submitted_at": 1794781500
+        "submitted_at": 1794784026
       },
       "title": "Curate and approve 20 development tasks"
     },
