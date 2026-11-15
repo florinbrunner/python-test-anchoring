@@ -33,7 +33,7 @@ BINDINGS = {
     "cluster": "ice-slurm",
     "principal": "fbrunner3",
     "run_id": RUN,
-    "source_commit": "3a23a5add748113b507d6baf4e8d6fa825ab87ef",
+    "source_commit": "3a23a5add748113b507d6baf4e8d6fa825ab87ef",  # pragma: allowlist secret
     "source_archive_sha256": "16a73de45b0c258bd91dbad75b213961206e2b0f5c5e46ddb14be8f45a3c72d0",  # pragma: allowlist secret
     "source_inventory_sha256": "af025841f4bff493e9c70ff079744041ba3b6e3f5a1ba1854b830bde5aa77048",  # pragma: allowlist secret
     "inputs_sha256": "fb4b53c34407f0f09f8660463ea97ab343eea57006093f59b4da222c343ed3da",  # pragma: allowlist secret
@@ -48,9 +48,9 @@ IMPLEMENTATIONS = {
     "defect": "1aab02958bdf122c0bcd2594b0855e54e46f97fd20bca941b7fd67af91cbbbed",  # pragma: allowlist secret
 }
 RUNTIME = {
-    "config/sandbox/reusable-image.json": "1f6584359d34fe12907bd75e35d83fddcce4b9e799641cc9abec5f9351920ece",
+    "config/sandbox/reusable-image.json": "1f6584359d34fe12907bd75e35d83fddcce4b9e799641cc9abec5f9351920ece",  # pragma: allowlist secret
     "config/sandbox/implementation-registry.json": "7d430207534c2cff7a6f18660dd78c91568913f99c653540a89f38fd85281f0d",
-    "config/research.json": "ef974e656b106329a0f51778ac5b8a3783a8c005f811770873d0322d921b67d3",
+    "config/research.json": "ef974e656b106329a0f51778ac5b8a3783a8c005f811770873d0322d921b67d3",  # pragma: allowlist secret
 }
 
 
