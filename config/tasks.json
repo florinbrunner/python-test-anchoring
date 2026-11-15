@@ -1366,5 +1366,38 @@
     ],
     "gate": null,
     "milestone": "M2"
+  },
+  {
+    "id": "T046",
+    "title": "Prepare one amended-prompt development run with preserved accounting",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T006",
+      "T045"
+    ],
+    "allowed_paths": [
+      "scripts/pilot/**",
+      "scripts/slurm/pilot.py",
+      "tests/inference/test_pilot_driver.py",
+      "docs/operations/inference.md",
+      "docs/research/amendments.md",
+      "records/pilot/development-amended-prompt/**"
+    ],
+    "resources": [
+      "inference-runtime",
+      "compute-preflight"
+    ],
+    "acceptance": [
+      "Prepare exactly six fresh development-only Mbpp/4 A/B requests with seeds 11, 22 and 33 using the approved shared prompt SHA256 d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d, existing pinned Llama checkpoint and installed environment; keep tokenizer, request settings, strict parser/scoring, original material and held-out exclusions unchanged",
+      "Use fresh run-bound write-once intent, allocation and output state without deleting, resetting, refunding or relabelling original pilot state, six format-invalid outputs, retained evidence or 412 actual allocated GPU seconds; preserve historical initial and continuation behavior and replay",
+      "Require explicit separately recorded human approval bound to the exact new source/input scope and an additional inclusive limit of at most one GPU-hour before a new run; preparation and prior prompt application alone fail closed, retain uncertain or failed submission intent and require reconciliation rather than automatic retry",
+      "Prepare one simple reviewed manual PACE command/package using the successful course interpreter and read-only cache with ordinary Slurm, one A100, 8 CPUs, 32 GiB, no requeue and allocation-bounded execution; preserve credential isolation, checkpoint/environment integrity, aggregate single-GPU authority and no generated Python execution on PACE",
+      "Retain a dated development-only amendment disclosing prior outputs/exposure and a deterministic package inventory including the amended shared prompt; verify meaningful inert regressions for fresh state, denied/misbound approval, changed bytes and retry/accounting preservation plus make check, make audit and fresh exact-head review",
+      "Completion means reviewed preparation and a concrete pending owner decision/command handoff, not execution evidence; no remote provisioning or job submission, model call/download, new license, paid API, shared-infrastructure mutation, scientific approval or coursework submission is authorized by this task"
+    ],
+    "gate": null,
+    "milestone": "M2"
   }
 ]
