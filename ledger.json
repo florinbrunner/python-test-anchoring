@@ -94163,6 +94163,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794728914,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "d02ec1b9-a285-4334-a623-108f5c14ae7e",
+          "base": "main",
+          "epoch": 1,
+          "head": "3a23a5add748113b507d6baf4e8d6fa825ab87ef",
+          "merge_commit": "34aa06330e314c169e50bbf265231a606aa9d191",
+          "merged": true,
+          "pr": 148,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T046"
+        },
+        "op": "4c091004-a493-493f-858d-5555f2c70139",
+        "pr": 148,
+        "task": "T046"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794731426,
+          "progress": "Candidate70a1596 and pending package prepared;35 focused inert pilot tests passed, eight new follow-up guards now pass. Full check was interrupted after runtime session loss and is explicitly not passed. Added waiting notice and exact run-state artifact handoff; continuing stable review and final-head checks.",
+          "session": "d02ec1b9-a285-4334-a623-108f5c14ae7e",
+          "started_at": 1794726337
+        },
+        "op": "4c091004-a493-493f-858d-5555f2c70139",
+        "state": "done",
+        "submission": {
+          "head": "3a23a5add748113b507d6baf4e8d6fa825ab87ef",
+          "pr": 148,
+          "submitted_at": 1794728545
+        },
+        "task": "T046"
+      }
     }
   ],
   "intake": {
@@ -106560,6 +106602,28 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "4c091004-a493-493f-858d-5555f2c70139": {
+      "fingerprint": "51e2667c2c2ce3236c6ac309a2490e079ff93cdbf12b345dfa146c8735ef6530",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794731426,
+          "progress": "Candidate70a1596 and pending package prepared;35 focused inert pilot tests passed, eight new follow-up guards now pass. Full check was interrupted after runtime session loss and is explicitly not passed. Added waiting notice and exact run-state artifact handoff; continuing stable review and final-head checks.",
+          "session": "d02ec1b9-a285-4334-a623-108f5c14ae7e",
+          "started_at": 1794726337
+        },
+        "op": "4c091004-a493-493f-858d-5555f2c70139",
+        "state": "done",
+        "submission": {
+          "head": "3a23a5add748113b507d6baf4e8d6fa825ab87ef",
+          "pr": 148,
+          "submitted_at": 1794728545
+        },
+        "task": "T046"
       }
     },
     "4c0aa483-c5b1-4385-ada8-550319710305": {
@@ -134336,13 +134400,14 @@
         "session": "d02ec1b9-a285-4334-a623-108f5c14ae7e",
         "started_at": 1794726337
       },
+      "merge_commit": "34aa06330e314c169e50bbf265231a606aa9d191",
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "3a23a5add748113b507d6baf4e8d6fa825ab87ef",
         "pr": 148,
