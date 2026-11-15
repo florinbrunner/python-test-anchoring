@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/226",
+  "stage": "isolated reference evidence linked; two human specification/reference verdicts pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "boundary",
+  "source_record": "mbpp-226-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Remove characters at odd zero-based positions from str1, preserving the characters at positions 0,2,4,... in their original order. Positions count Python Unicode code points, not bytes or grapheme clusters. Return a string; the empty string returns the empty string.",
+    "entry_point": "odd_values_string",
+    "signature": "odd_values_string(str1: str) -> str",
+    "imports": [
+      "from implementation import odd_values_string"
+    ],
+    "domain": "One exact finite Python str value, including empty and Unicode strings. No implicit string conversion of other types."
+  },
+  "reference_reasoning": "range(0,len(str1),2) enumerates exactly the valid even zero-based indexes. Joining the selected characters preserves order and returns a string; empty input yields no characters. This is source reasoning, not execution.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "expected": "a"
+    },
+    {
+      "args": [
+        "ab"
+      ],
+      "expected": "a"
+    },
+    {
+      "args": [
+        "abc"
+      ],
+      "expected": "ac"
+    },
+    {
+      "args": [
+        "\u00e9\ud83d\ude42x"
+      ],
+      "expected": "\u00e9x"
+    },
+    {
+      "args": [
+        "a\u0301b"
+      ],
+      "expected": "ab"
+    }
+  ],
+  "upstream_inputs": {
+    "base_count": 4,
+    "plus_count": 103,
+    "total": 107,
+    "curated_in_domain": 107,
+    "outside_curated_domain": [],
+    "positions": "Original base then plus order unchanged."
+  },
+  "validation_plan": "After reviewed plan/source registration, validate all 107 original inputs in verified isolation against an independently reviewed character-position/parity oracle, with exact string type checks and separate empty/singleton/odd-even-length/Unicode controls. Do not split UTF-8 bytes or assume grapheme-cluster indexing. Retain original cases, raw receipts and failures; no host fallback or automatic retry.",
+  "defect_plan": "After two humans approve specification/reference evidence, introduce one indexing/start/endpoint boundary defect and independent valid witness. No faulty source or defect witness introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [
+    {
+      "task": "T036",
+      "pr_url": "https://github.com/florinbrunner/python-test-anchoring/pull/116",
+      "result_url": "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/result.json",
+      "summary_url": "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/summary.json",
+      "retained_plan_url": "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/plan.json",
+      "reviewed_plan_url": "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/execution-plan.json",
+      "request_indices": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "receipt_urls": [
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-25.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-26.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-27.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-28.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-29.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-30.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-31.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-32.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-33.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-34.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-35.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/32930baae4a12548ebea5430b8d37093949b5f52/records/curation/development-reference-batch-02-validation/attempt-01/request-36.json"
+      ],
+      "proposed_domain_original_cases": 107,
+      "upstream_only_original_cases": 0,
+      "separate_controls": 7,
+      "passed_authored_test_cases": 114,
+      "status": "All fixed authored cases passed in retained verified isolation; evidence produced by the lead and not rerun by this author.",
+      "limitations": "Assertion outcomes only; no generic same-call actual-value diagnostics or all-domain proof. Mbpp/308 shares primitive multiplication with its oracle and signed-zero identity is not independently established. Reviewed and executed plan byte versions differ only in hash-map key ordering, with equal parsed values. Mbpp/429 remains deferred; master batch incomplete. No human approval, defect validation, model result or run authorization."
+    }
+  ],
+  "approval": false,
+  "exposure": "November 7, 2026: seventh frozen-order candidate Mbpp/226 body inspected by Aarnav Codex author; permanently excluded from evaluation.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Proposed indexing clarification and review plan prepared with Codex."
+}

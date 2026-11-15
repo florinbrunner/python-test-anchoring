@@ -1,0 +1,68 @@
+[
+  {
+    "task_id": "Mbpp/555",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Provisional arithmetic candidate: deterministic integer formula with clear natural-number specification and independent sum-of-cubes reasoning. Retained for specification/reference review before any defect introduction. Original 106 inputs kept; two boolean cases fall outside the proposed exact-integer domain and are explicitly recorded. Isolation and both humans remain pending; later failure requires reviewed amendment."
+  },
+  {
+    "task_id": "Mbpp/77",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Provisional conditional candidate with explicit divisibility predicate over signed integers including zero; non-boundary predicate defect is feasible after the specification/reference stage. Original inputs retained, any Boolean domain exclusions disclosed, isolated evidence and two humans pending."
+  },
+  {
+    "task_id": "Mbpp/100",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Provisional boundary candidate with next-palindrome strictness confirmed by original assertions, finite original-case search-oracle plan and odd/even/carry review obligations. Proposed 100-digit curated bound is explicit and needs human review; all 105 original cases remain in domain. No defect source introduced; isolation and two-human reference stage pending."
+  },
+  {
+    "task_id": "Mbpp/567",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Provisional collection-ordering candidate with explicit ascending/equal/empty behavior and comparable-element domain covering all 108 original inputs. A collection-preprocessing defect is planned only after reference-stage approval; strict-boundary faults will not be relabeled. Independent sorted-copy oracle is feasible; isolated evidence and two humans remain pending."
+  },
+  {
+    "task_id": "Mbpp/429",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Provisional equal-length elementwise bitwise tuple candidate. Clear positional semantics and independent integer oracle are feasible, but JSON-to-tuple reconstruction must be separately reviewed and preserved; raw arrays are not tuple runtime proof. Two Boolean-containing cases are disclosed outside curated integer elements. Isolation, domain/witness transport and two-human reference stage remain pending; no defect introduced."
+  },
+  {
+    "task_id": "Mbpp/57",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Provisional digit-ordering/multiplicity candidate with independent frequency/place-value oracle. All 105 original cases remain in the proposed nonempty 100-digit-bounded domain. In-place input sorting is expressly allowed, not incorrectly labeled a reference failure. Domain clarification, isolated evidence and two-human reference stage remain pending; no defect introduced."
+  },
+  {
+    "task_id": "Mbpp/226",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Provisional even-index selection candidate with explicit zero-based Unicode code-point semantics and independent positional oracle. All 107 original inputs are retained and in the proposed string domain. Boundary defect preparation awaits isolated reference evidence and two human reference verdicts."
+  },
+  {
+    "task_id": "Mbpp/773",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved literal-substring versus regular-expression semantics: prompt says substring but source uses re.finditer(pattern,text), and original literal examples do not independently resolve metacharacter behavior. Reject before reference approval/defect preparation; preserve all 105 original cases and permanent development exposure."
+  },
+  {
+    "task_id": "Mbpp/308",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Provisional positional-pair product arithmetic candidate. All 104 original inputs fit the explicit bounded proposal, including retained Boolean numeric/N semantics. Independent top-N oracle plan, finite-float and multiplicity controls require review. No execution or defect; two-human reference approval remains pending. Interrupted-pass exposure preserved before any later inspection."
+  },
+  {
+    "task_id": "Mbpp/554",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Provisional non-boundary parity-predicate candidate with order/duplicate-preserving specification and independent bit-parity oracle plan. All 107 originals retained; one Boolean-containing case outside exact-integer domain, and empty-input extension explicit for human assessment. Category, isolated evidence and two real human reference verdicts pending; no defect introduced."
+  },
+  {
+    "task_id": "Mbpp/11",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Provisional first/last occurrence-endpoint candidate. Explicit zero/single/multiple occurrence semantics and Unicode code-point domain; all 106 originals retained in domain. Independent positional oracle feasible. No defect introduced; isolated evidence and two real human reference verdicts remain pending."
+  }
+]

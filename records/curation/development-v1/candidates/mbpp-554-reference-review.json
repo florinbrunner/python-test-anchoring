@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/554",
+  "stage": "specification/reference review pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "conditional",
+  "source_record": "mbpp-554-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Return the odd integers from l in their original order, retaining duplicates. Negative odd integers are included. Return a new list and do not mutate l. Empty input returns an empty list.",
+    "entry_point": "Split",
+    "signature": "Split(l: list[int]) -> list[int]",
+    "imports": [
+      "from implementation import Split"
+    ],
+    "domain": "One exact Python list whose elements have exact type int, excluding bool. The empty list is included as an explicit proposed extension of the upstream nonempty contract; this clarification needs human review."
+  },
+  "reference_reasoning": "For every Python integer x, x % 2 is 0 or 1, including negative x. The predicate therefore keeps exactly odd integers. filter traverses the input in order and list materializes a new result, preserving duplicates without mutation. This is static source reasoning, not runtime evidence.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "expected": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        -3,
+        -1,
+        1,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          3,
+          3,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          2,
+          -4
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ],
+  "upstream_inputs": {
+    "base_count": 3,
+    "plus_count": 104,
+    "total": 107,
+    "curated_in_domain": 106,
+    "outside_curated_domain": [
+      {
+        "combined_index": 32,
+        "plus_index": 29,
+        "reason": "Three Boolean False values; preserved upstream input, outside exact-integer proposed domain."
+      }
+    ],
+    "positions": "Zero-based combined base-then-plus order; all inputs, values, duplicates and order retained."
+  },
+  "validation_plan": "Obtain separately reviewed source/plan registration before verified isolated execution. Check all 107 originals, separating 106 proposed-domain cases from the one upstream-only Boolean case. Use an independent specification oracle based on the low bit of each integer rather than the reference modulo/filter expression, with exact list/integer checks, order/multiplicity and non-mutation. Add separate negative/zero/duplicate/all-even/empty controls. Record every outcome and raw receipt; no host fallback or automatic retry.",
+  "defect_plan": "After two real human specification/reference approvals, prepare one non-boundary parity-predicate inversion in the otherwise unchanged filter. This is a conditional-predicate proposal, not arithmetic, ordering or multiplicity relabeling; obtain category confirmation during review before defect preparation. No faulty implementation or defect witness introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "November 8, 2026 UTC: tenth frozen-prefix candidate Mbpp/554 body inspected by Aarnav Codex author; permanently excluded from evaluation. Disposition recorded before advancing.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve underlying CC-BY-4.0 terms and retained release Apache-2.0 notice. Contract clarification and review plan prepared with Codex."
+}
