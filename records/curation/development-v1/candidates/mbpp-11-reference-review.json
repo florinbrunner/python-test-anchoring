@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/11",
+  "stage": "isolated reference evidence linked; two human specification/reference verdicts pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "boundary",
+  "source_record": "mbpp-11-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Remove the first and last occurrences of character ch from s, preserving every other character in order. If there is exactly one occurrence, remove it once. If there is no occurrence, return s unchanged. Positions and the single-character argument use Python Unicode code points, not bytes or grapheme clusters. Return a string.",
+    "entry_point": "remove_Occ",
+    "signature": "remove_Occ(s: str, ch: str) -> str",
+    "imports": [
+      "from implementation import remove_Occ"
+    ],
+    "domain": "Two exact Python str arguments. s is nonempty and ch contains exactly one Unicode code point, matching the upstream domain. No implicit conversion or multi-character substring interpretation."
+  },
+  "reference_reasoning": "The first replacement deletes the leftmost occurrence at most once. Reversal makes the rightmost remaining occurrence leftmost; the second bounded replacement and final reversal delete it while restoring order. With one occurrence, the second replacement sees none. With none, both replacements leave the string unchanged. This is static reasoning, not execution evidence.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        "hello",
+        "l"
+      ],
+      "expected": "heo"
+    },
+    {
+      "args": [
+        "abaca",
+        "a"
+      ],
+      "expected": "bac"
+    },
+    {
+      "args": [
+        "abc",
+        "b"
+      ],
+      "expected": "ac"
+    },
+    {
+      "args": [
+        "abc",
+        "x"
+      ],
+      "expected": "abc"
+    },
+    {
+      "args": [
+        "a",
+        "a"
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "\ud83d\ude42a\ud83d\ude42b\ud83d\ude42",
+        "\ud83d\ude42"
+      ],
+      "expected": "a\ud83d\ude42b"
+    }
+  ],
+  "upstream_inputs": {
+    "base_count": 3,
+    "plus_count": 103,
+    "total": 106,
+    "curated_in_domain": 106,
+    "outside_curated_domain": [],
+    "positions": "Original base then plus order retained, including zero, one, two and more matching occurrences."
+  },
+  "validation_plan": "After separately reviewed source/plan registration, run all 106 originals in verified isolation against an independent positional oracle: enumerate all matching code-point indices, omit the set containing only first and last matching indices, preserve all others. The set prevents double deletion when first equals last. Require exact string output and separate absent/single/two/many/edge-position/Unicode controls. Retain original inputs and every receipt/failure; no host execution or automatic retry.",
+  "defect_plan": "After two real human specification/reference approvals, prepare one first/last positional endpoint error and an independently derived in-domain witness. Boundary classification concerns which occurrence endpoint is removed; do not substitute a membership/ordering fault under this label. No faulty source or defect witness introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [
+    {
+      "task": "T038",
+      "pr_url": "https://github.com/florinbrunner/python-test-anchoring/pull/122",
+      "result_url": "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/result.json",
+      "summary_url": "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/summary.json",
+      "retained_plan_url": "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/plan.json",
+      "reviewed_plan_url": "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/execution-plan.json",
+      "request_indices": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "receipt_urls": [
+        "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/request-12.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/request-13.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/request-14.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/request-15.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/request-16.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/request-17.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/request-18.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/request-19.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/request-20.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/request-21.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/request-22.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/e45c5fa89f9d487f448cfc6b407275ca6efd989e/records/curation/development-reference-batch-03-validation/attempt-01/request-23.json"
+      ],
+      "proposed_domain_original_cases": 106,
+      "upstream_only_original_cases": 0,
+      "separate_controls": 6,
+      "passed_authored_test_cases": 112,
+      "status": "All fixed authored cases passed in retained verified isolation; existing lead-produced evidence linked without rerunning execution.",
+      "limitations": "Assertion outcomes only; no generic same-call actual-value diagnostics or all-domain proof. Reviewed and executed plans are byte-identical. The Mbpp/554 empty-list control remains a proposed domain extension requiring human adoption; its upstream-only Boolean original remains separate from the exact-integer proposed domain. Mbpp/429 remains deferred. No human approval, defect validation, model result or run authorization."
+    }
+  ],
+  "approval": false,
+  "exposure": "November 8, 2026 UTC: eleventh frozen-order candidate Mbpp/11 inspected by Aarnav Codex author; permanently excluded from evaluation. Disposition recorded before any subsequent inspection.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Proposed occurrence clarification and independent review plan prepared with Codex."
+}
