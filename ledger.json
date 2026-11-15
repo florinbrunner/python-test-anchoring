@@ -93864,6 +93864,31 @@
         "task": "_catalog",
         "task_count": 46
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794726337,
+      "command": {
+        "action": "claim",
+        "op": "c64769fc-d364-4ad4-85e4-6f40156a257b",
+        "session": "d02ec1b9-a285-4334-a623-108f5c14ae7e",
+        "task": "T046"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794729937,
+          "progress": "claimed",
+          "session": "d02ec1b9-a285-4334-a623-108f5c14ae7e",
+          "started_at": 1794726337
+        },
+        "op": "c64769fc-d364-4ad4-85e4-6f40156a257b",
+        "state": "leased",
+        "submission": null,
+        "task": "T046"
+      }
     }
   ],
   "intake": {
@@ -122367,6 +122392,24 @@
         "task": "T030"
       }
     },
+    "c64769fc-d364-4ad4-85e4-6f40156a257b": {
+      "fingerprint": "61f59f3515dc5a3a138911b696603837f6fbafe81fbd7b0d775ccfb90741f1a4",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794729937,
+          "progress": "claimed",
+          "session": "d02ec1b9-a285-4334-a623-108f5c14ae7e",
+          "started_at": 1794726337
+        },
+        "op": "c64769fc-d364-4ad4-85e4-6f40156a257b",
+        "state": "leased",
+        "submission": null,
+        "task": "T046"
+      }
+    },
     "c65f445b-ebca-431c-a102-6928f31042a2": {
       "fingerprint": "931a1dcc5e8be5dbb9902abb6c83282f0306d6bfd2caf296a44f7ad4fcdefd44",
       "result": {
@@ -133844,19 +133887,25 @@
         "T006",
         "T045"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T046",
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794729937,
+        "progress": "claimed",
+        "session": "d02ec1b9-a285-4334-a623-108f5c14ae7e",
+        "started_at": 1794726337
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare one amended-prompt development run with preserved accounting"
     }
