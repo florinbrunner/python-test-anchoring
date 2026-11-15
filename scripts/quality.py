@@ -33,7 +33,7 @@ MBPP247_SOURCE = "records/curation/development-v1/candidates/mbpp-247-upstream.j
 MBPP247_IDENTITY = (
     "sha256:6c515465e4e0a8d76e94510ae4eee76a4a0781550d62bc990938fd5532afa22f"  # pragma: allowlist secret
 )
-MBPP247_INPUT_FINGERPRINT = "6d851641f94c7650f497e393a4254f969b016a55"
+MBPP247_INPUT_FINGERPRINT = "6d851641f94c7650f497e393a4254f969b016a55"  # pragma: allowlist secret
 HISTORICAL_SANDBOX_SOURCES = "records/curation/validation-mbpp4/supplement-01/historical-sources.json"
 HISTORICAL_SANDBOX_IDENTITY = "sha256:0f18e831e96c3d00dd31a028a2153beff1ba7b2a463185bca421804613695459"
 
