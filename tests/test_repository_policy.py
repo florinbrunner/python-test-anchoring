@@ -15,6 +15,7 @@ from scripts.quality import (
     CURATION_TYPE_FIXTURES,
     HISTORICAL_SANDBOX_SOURCES,
     MBPP226_SOURCE,
+    MBPP247_SOURCE,
     MBPP_ASSET_SHA256,
     MBPP_ASSET_URL,
     MBPP_ASSET_VERSION,
@@ -368,6 +369,133 @@ class QualityInventoryTests(unittest.TestCase):
                             quality_main()
                         self.assertEqual(failure.exception.code, 1)
 
+    def test_public_aws_input_requires_verified_record_and_exact_substring_field(self):
+        # Authored fixture only; the real source comparison is independent review evidence.
+        token = "AKIA" + "Q" * 16
+        value = "prefix " + token + " suffix"
+        fingerprint = hashlib.sha1(token.encode()).hexdigest()
+        record: dict[str, Any] = {
+            "task_id": "Mbpp/247",
+            "prompt": value,
+            "entry_point": "inert_fixture",
+            "canonical_solution": "inert source; never execute",
+            "contract": "",
+            "assertion": "",
+            "base_input": [[value]],
+            "atol": 0,
+            "plus_input": [[value]] + [["inert"] for _ in range(51)] + [[value]],
+        }
+        identity = (
+            "sha256:"
+            + hashlib.sha256(
+                (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode()
+            ).hexdigest()
+        )
+        original_lines = json.dumps(record, indent=2).splitlines()
+        occurrence_lines = [i for i, line in enumerate(original_lines, 1) if json.dumps(value) in line]
+        cases = (
+            "verified",
+            "production-pin",
+            "wrong-path",
+            "wrong-detector",
+            "whole-input-hash",
+            "wrong-fingerprint",
+            "no-matching-substring",
+            "wrong-line",
+            "bool-line",
+            "prompt-line",
+            "base-input-line",
+            "other-plus-input-line",
+            "changed-record",
+            "moved-input",
+            "wrong-task",
+            "wrong-url",
+            "wrong-version",
+            "wrong-asset",
+            "duplicate-key",
+            "compact-json",
+            "source-symlink",
+            "provenance-symlink",
+            "source-parent-symlink",
+            "provenance-parent-symlink",
+        )
+        # Unit tests and this boundary must work without development packages.
+        with patch.dict("sys.modules", {"detect_secrets": None}):
+            for case in cases:
+                with self.subTest(case=case), tempfile.TemporaryDirectory() as directory:
+                    root = Path(directory)
+                    data = deepcopy(record)
+                    provenance = {
+                        "source_url": MBPP_ASSET_URL,
+                        "version": MBPP_ASSET_VERSION,
+                        "asset_sha256": MBPP_ASSET_SHA256,
+                    }
+                    if case == "changed-record":
+                        data["canonical_solution"] += " changed"
+                    elif case == "moved-input":
+                        data["plus_input"][52][0], data["plus_input"][51][0] = "inert", value
+                    elif case == "wrong-task":
+                        data["task_id"] = "Mbpp/226"
+                    elif case in {"wrong-url", "wrong-version", "wrong-asset"}:
+                        key = {
+                            "wrong-url": "source_url",
+                            "wrong-version": "version",
+                            "wrong-asset": "asset_sha256",
+                        }[case]
+                        provenance[key] = "unverified"
+                    name = MBPP247_SOURCE if case != "wrong-path" else "records/curation/copied.json"
+                    path = root / name
+                    path.parent.mkdir(parents=True)
+                    provenance_path = root / "records/curation/mbpp-4-development.json"
+                    provenance_path.write_text(
+                        json.dumps({"evaluator": {"provenance": provenance}}, indent=2) + "\n"
+                    )
+                    text = json.dumps(data, indent=None if case == "compact-json" else 2) + "\n"
+                    if case == "duplicate-key":
+                        text = text.replace('  "task_id":', '  "task_id": "hidden",\n  "task_id":', 1)
+                    path.write_text(text)
+                    if case in {"source-symlink", "provenance-symlink"}:
+                        linked = path if case == "source-symlink" else provenance_path
+                        target = root / "linked.json"
+                        linked.rename(target)
+                        linked.symlink_to(target)
+                    elif case in {"source-parent-symlink", "provenance-parent-symlink"}:
+                        linked = path.parent if case == "source-parent-symlink" else provenance_path.parent
+                        target = root / "linked-directory"
+                        linked.rename(target)
+                        linked.symlink_to(target, target_is_directory=True)
+                    line = occurrence_lines[-1]
+                    if case == "wrong-line":
+                        line += 1
+                    elif case in {"prompt-line", "base-input-line", "other-plus-input-line"}:
+                        line = occurrence_lines[
+                            {"prompt-line": 0, "base-input-line": 1, "other-plus-input-line": 2}[case]
+                        ]
+                    expected_fingerprint = (
+                        hashlib.sha1(("AKIA" + "R" * 16).encode()).hexdigest()
+                        if case == "no-matching-substring"
+                        else fingerprint
+                    )
+                    entry = {
+                        "type": "Base64 High Entropy String"
+                        if case == "wrong-detector"
+                        else "AWS Access Key",
+                        "line_number": True if case == "bool-line" else line,
+                        "hashed_secret": hashlib.sha1(value.encode()).hexdigest()
+                        if case == "whole-input-hash"
+                        else "unknown"
+                        if case == "wrong-fingerprint"
+                        else expected_fingerprint,
+                    }
+                    if case == "production-pin":
+                        self.assertFalse(verified_source_input_finding(name, entry, root))
+                        continue
+                    with (
+                        patch("scripts.quality.MBPP247_IDENTITY", identity),
+                        patch("scripts.quality.MBPP247_INPUT_FINGERPRINT", expected_fingerprint),
+                    ):
+                        self.assertEqual(verified_source_input_finding(name, entry, root), case == "verified")
+
     def test_public_source_inputs_require_verified_identity_provenance_and_exact_fields(self):
         value = "".join(chr(code) for code in range(97, 123))
         record: dict[str, Any] = {
@@ -431,6 +559,8 @@ class QualityInventoryTests(unittest.TestCase):
             "source-directory",
             "source-symlink",
             "provenance-symlink",
+            "source-parent-symlink",
+            "provenance-parent-symlink",
             "outside-parent",
         )
         for case in cases:
@@ -520,6 +650,11 @@ class QualityInventoryTests(unittest.TestCase):
                     target = root / "linked-provenance.json"
                     target.write_text(provenance_text)
                     provenance_path.symlink_to(target)
+                elif case in {"source-parent-symlink", "provenance-parent-symlink"}:
+                    linked = path.parent if case == "source-parent-symlink" else provenance_path.parent
+                    target = root / "linked-directory"
+                    linked.rename(target)
+                    linked.symlink_to(target, target_is_directory=True)
                 elif case == "outside-parent":
                     outside = Path(directory) / "outside"
                     path.parent.rename(outside)

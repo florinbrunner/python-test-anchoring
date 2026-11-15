@@ -27,6 +27,13 @@ MBPP226_SOURCE = "records/curation/development-v1/candidates/mbpp-226-upstream.j
 # PR #98: every field independently matched the checksum-verified official v0.2.0 asset.
 # Identity is SHA256 of sorted compact JSON plus a newline, not a submitted manifest.
 MBPP226_IDENTITY = "sha256:ead61931e7e0cec18e52184277b794d6d2465cb3267ade4fa9c396d8ffb8eecd"
+MBPP247_SOURCE = "records/curation/development-v1/candidates/mbpp-247-upstream.json"
+# T011 continuation: complete record independently matched the same verified asset.
+# The AWS-shaped substring belongs to public input /plus_input/52/0.
+MBPP247_IDENTITY = (
+    "sha256:6c515465e4e0a8d76e94510ae4eee76a4a0781550d62bc990938fd5532afa22f"  # pragma: allowlist secret
+)
+MBPP247_INPUT_FINGERPRINT = "6d851641f94c7650f497e393a4254f969b016a55"  # pragma: allowlist secret
 HISTORICAL_SANDBOX_SOURCES = "records/curation/validation-mbpp4/supplement-01/historical-sources.json"
 HISTORICAL_SANDBOX_IDENTITY = "sha256:0f18e831e96c3d00dd31a028a2153beff1ba7b2a463185bca421804613695459"
 
@@ -103,18 +110,29 @@ def unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 def verified_source_input_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
-    """Recognize an unchanged public Mbpp/226 input at its actual serialized field.
+    """Recognize independently verified public inputs at their actual serialized fields.
 
     Parse source only as data. Neither the submitted finding manifest nor a declared
     digest supplies authority; the complete record must match independent verification.
     """
-    if name != MBPP226_SOURCE or entry.get("type") != "Base64 High Entropy String":
+    if name == MBPP226_SOURCE:
+        task_id, expected_identity, detector = "Mbpp/226", MBPP226_IDENTITY, "Base64 High Entropy String"
+    elif name == MBPP247_SOURCE:
+        task_id, expected_identity, detector = "Mbpp/247", MBPP247_IDENTITY, "AWS Access Key"
+    else:
+        return False
+    if entry.get("type") != detector:
         return False
     try:
         documents = []
         for source in (name, "records/curation/mbpp-4-development.json"):
-            path = root / source
-            if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
+            relative = Path(source)
+            path = root / relative
+            if (
+                any((root / part).is_symlink() for part in (relative, *relative.parents))
+                or not path.is_file()
+                or not path.resolve().is_relative_to(root.resolve())
+            ):
                 return False
             with path.open("rb") as stream:
                 raw = stream.read(1_000_001)
@@ -137,7 +155,7 @@ def verified_source_input_finding(name: str, entry: dict[str, Any], root: Path =
                 "contract",
                 "assertion",
             }
-            or record["task_id"] != "Mbpp/226"
+            or record["task_id"] != task_id
             or type(record["plus_input"]) is not list
             or any(
                 type(inputs) is not list or len(inputs) != 1 or type(inputs[0]) is not str
@@ -150,7 +168,7 @@ def verified_source_input_finding(name: str, entry: dict[str, Any], root: Path =
         ).hexdigest()
         provenance = provenance_record["evaluator"]["provenance"]
         if (
-            "sha256:" + identity != MBPP226_IDENTITY
+            "sha256:" + identity != expected_identity
             or type(provenance) is not dict
             or any(
                 provenance.get(key) != value
@@ -165,10 +183,11 @@ def verified_source_input_finding(name: str, entry: dict[str, Any], root: Path =
         canonical = json.dumps(record, indent=2, allow_nan=False)
         if text != canonical + "\n":
             return False
-        # Mark only /plus_input/<index>/0. JSON escaping keeps every string on one
+        # Mark only verified /plus_input/<index>/0 fields. JSON escaping keeps each string on one
         # serialized line, so differences identify the actual fields, not similar text.
-        for inputs in record["plus_input"]:
-            inputs[0] = None
+        for index, inputs in enumerate(record["plus_input"]):
+            if name == MBPP226_SOURCE or index == 52:
+                inputs[0] = None
         marked = json.dumps(record, indent=2, allow_nan=False).splitlines()
         lines = canonical.splitlines()
         line_number = entry.get("line_number")
@@ -178,6 +197,14 @@ def verified_source_input_finding(name: str, entry: dict[str, Any], root: Path =
         if type(line_number) is not int or line_number not in permitted_lines:
             return False
         value = json.loads(lines[line_number - 1])
+        if name == MBPP247_SOURCE:
+            # Independent offline detector review identified a 20-character substring.
+            # Recompute its fixed fingerprint only within this immutable public field;
+            # no detector import or credential verification is needed at runtime.
+            return entry.get("hashed_secret") == MBPP247_INPUT_FINGERPRINT and any(
+                hashlib.sha1(value[start : start + 20].encode()).hexdigest() == MBPP247_INPUT_FINGERPRINT
+                for start in range(len(value) - 19)
+            )
         return entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
     except (OSError, UnicodeError, ValueError, TypeError, KeyError, RecursionError):
         return False
