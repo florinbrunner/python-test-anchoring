@@ -148,14 +148,21 @@ list subtraction needs explicit float/signed-zero policy, and universal equality
 needs review of its bounded built-in value domain. Proposed resource/type limits
 are recorded as restrictions for human assessment, not silently approved semantics.
 
-T011 remains incomplete. Nineteen tasks still need final domain/transport support,
-reference review by two distinct humans, any missing isolated reference evidence,
+T011 remains incomplete. All 19 new retained tasks still need reference review by
+two distinct humans, any missing isolated reference evidence, final task records,
 and later designated-defect/witness preparation and validation. No actual defect
-or defect witness was introduced for these new packets. The current final task
-contract supports only `integer_list_top_n_v1`; a plausible reference packet does
-not implement another domain family. A complete T011 material freeze must pin all
-20 versions, category assignments, exposure/rejection history, source identity and
-two-human evidence. T013 separately owns the protocol/run freeze.
+or defect witness was introduced for the nine November 15 packets.
+
+The existing [domain registry](../../src/test_anchoring/data/domains.py) implements
+11 families: legacy `integer_list_top_n_v1` and the ten earlier retained proposals,
+with their associated output checks and witness transport. That engineering
+registration is preserved, including Mbpp/429's tuple family; it does not resolve
+its deferred validation or grant human scientific approval. The nine newly
+prepared candidate domains still need separately scoped implementation and review
+before final records can use them. A reference packet alone supplies no new
+registered domain or execution authority. A complete T011 material freeze must
+pin all 20 versions, category assignments, exposure/rejection history, source
+identity and two-human evidence. T013 separately owns the protocol/run freeze.
 
 Aarnav's earlier Codex preparation and retained evidence links are preserved.
 Florin owns the November 15 engineering continuation; Aarnav remains the human
