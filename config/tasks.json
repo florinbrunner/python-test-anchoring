@@ -1464,5 +1464,35 @@
     "gate": null,
     "milestone": "M2",
     "issue": null
+  },
+  {
+    "id": "T049",
+    "title": "Register eight additional exposed development domain predicates",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T040"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/data/domains.py",
+      "tests/data/test_domains.py",
+      "tests/data/test_contracts.py",
+      "docs/research/data-contract.md"
+    ],
+    "resources": [
+      "data-domain-contract"
+    ],
+    "acceptance": [
+      "Register only the eight unambiguous public proposals for Mbpp/608, 282, 389, 239, 797, 732, 751 and 807 at retained T011 head ee370e7c2001350f28a997ff37d9a2e6f74e057c, using their public_proposal fields as pinned engineering input; no source/reference bodies, unexposed candidates, evaluation data or model outcomes supply semantics",
+      "Add a finite explicit input/output registry preserving exact built-in types, inclusive proposed bounds, Boolean/subclass refusals and arity. Reuse existing plain-JSON witness transport and integer, string, Boolean and numeric-list output kinds; output checks establish types only, not correctness, positional order, non-mutation or signed-zero scoring policy",
+      "Preserve all 11 existing domain meanings, witness transports, legacy material identity, generation allowlist, independent in-domain witness validation and content-bound two-distinct-human approval gate; do not globally widen _bounded_json or introduce None, deeper recursion or arbitrary tuple conversion",
+      "Coordinate exclusive writes once with retained T011 PR154 before implementation; T011 keeps all candidate/source/proposal/exposure/review custody. Leave Mbpp/284 explicitly pending separately reviewed depth/node/shared-subtree conventions and domain-specific None/cycle transport, without claiming nine-family completion",
+      "Use meaningful inert fixtures for every new family, exact types and subclasses, arity, inclusive bounds, supported/refused output kinds, witness roundtrips and DataTask integration; run make check and make audit and obtain fresh exact-head review. Do not execute, parse or compile stored research Python",
+      "Document the eight predicates and pinned proposal provenance in data-contract.md as engineering preparation only, supporting November 19 readiness and November 26 recovery. No actual human verdict, reference/defect validation, final dataset record, scientific freeze, model/GPU/download/license/paid API, image/runtime/shared-infrastructure change, research execution or coursework submission is authorized by this task"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": null
   }
 ]
