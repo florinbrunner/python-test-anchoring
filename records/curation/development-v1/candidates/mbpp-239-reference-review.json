@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/239",
+  "stage": "provisional static preparation; two human specification/reference verdicts and isolated validation pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "boundary",
+  "source_record": "mbpp-239-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Count sequences of length n whose entries are positive integers at most m and each entry after the first is at least twice its predecessor. Distinct ordered sequences count once each. Return an exact integer; if no such sequence exists return zero.",
+    "entry_point": "get_total_number_of_sequences",
+    "signature": "get_total_number_of_sequences(m: int, n: int) -> int",
+    "imports": [
+      "from implementation import get_total_number_of_sequences"
+    ],
+    "domain": "Two exact Python ints, excluding bool, with 1 <= m <= 202 and 1 <= n <= 202. These proposed finite resource bounds require human review; all original cases are included."
+  },
+  "reference_reasoning": "T[i][j] counts length-j sequences bounded by i. For j=1 there are i choices. Larger sequences either avoid i, counted by T[i-1][j], or end at i, leaving a predecessor sequence bounded by floor(i/2). Positive entries make zero-bound states empty. The i<j shortcut is valid because doubling forces strict increase. This is static reasoning, not executed evidence.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        1,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        1,
+        2
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        3,
+        2
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        4,
+        2
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        10,
+        4
+      ],
+      "expected": 4
+    }
+  ],
+  "upstream_inputs": {
+    "outside_curated_domain": [],
+    "positions": "Every original base/plus case, position and exact integer type retained.",
+    "base_count": 3,
+    "plus_count": 104,
+    "total": 107,
+    "curated_in_domain": 107
+  },
+  "validation_plan": "After separately reviewed source/plan registration, validate all originals in verified isolation with an independent endpoint-count oracle: for length 1 each possible last value has one sequence; for each later length and last value x, sum previous counts over positive k with 2*k <= x, then sum final counts. Use direct finite sequence enumeration for small m,n as a separate check. Include impossible lengths, m=1/n=1, and endpoints just below/at/above twice a predecessor. Check exact integer output and retain all cases/receipts/failures; no host execution or retry.",
+  "defect_plan": "After two actual human specification/reference approvals, alter only the inclusive predecessor bound in the table index so that the allowed predecessor endpoint is incorrectly excluded. The endpoint/index mechanism is boundary under the frozen rule, even though its index expression uses integer arithmetic. Derive an independent in-domain distinguishing example later. No defect source or defect witness is introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "2026-11-15T21:27:16+00:00: frozen-order candidate 15 Mbpp/239 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Codex prepared this static continuation under Florin; Aarnav retains human scientific ownership. Prior Aarnav preparation is preserved."
+}
