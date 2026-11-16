@@ -40,11 +40,19 @@ SOURCE_MEMBERS = (
     "src/test_anchoring/inference/secondary.py",
     "src/test_anchoring/inference/vllm_backend.py",
 )
+ENVELOPE_MEMBERS = (*SOURCE_MEMBERS, "src/test_anchoring/inference/response_envelope.py")
 INFERENCE_PYTHON = "/home/hice1/fbrunner3/python-test-anchoring/setup-43838b0c-e985-46aa-a423-e0c4e4b83b94/inference/bin/python"
 
 
 def sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
+
+
+def response_policy() -> dict[str, str]:
+    """The approved prospective rule; the actual manifest is frozen only on PACE."""
+    from src.test_anchoring.inference.response_envelope import POLICY, PROPOSAL
+
+    return {"policy_id": POLICY, "proposal_sha256": PROPOSAL}
 
 
 def scope(root: Path, input_dir: Path) -> dict[str, Any]:
@@ -53,7 +61,11 @@ def scope(root: Path, input_dir: Path) -> dict[str, Any]:
     if input_dir.resolve() != root.resolve() / "public-inputs":
         raise ValueError("Follow-up inputs must be in the bound source package")
     inventory, inventory_sha = read_record(root, "source-files.json")
-    if set(inventory) != set(SOURCE_MEMBERS):
+    prospective = "response_policy" in inputs
+    if prospective and inputs["response_policy"] != response_policy():
+        raise ValueError("Unapproved prospective response policy")
+    members = ENVELOPE_MEMBERS if prospective else SOURCE_MEMBERS
+    if set(inventory) != set(members):
         raise ValueError("Incomplete follow-up source inventory")
     for name, expected in inventory.items():
         path = pilot.ordinary(root / name, root)
@@ -73,7 +85,7 @@ def scope(root: Path, input_dir: Path) -> dict[str, Any]:
         != [("A", "Mbpp/4"), ("B", "Mbpp/4")]
     ):
         raise ValueError("Follow-up differs from the reviewed amended-prompt development scope")
-    return {
+    expected = {
         "version": 1,
         "purpose": "amended-prompt-development",
         "approved": False,
@@ -90,6 +102,16 @@ def scope(root: Path, input_dir: Path) -> dict[str, Any]:
         "seeds": [11, 22, 33],
         "expected_requests": 6,
     }
+    if prospective:
+        expected.update(
+            purpose="prospective-envelope-development",
+            response_policy=response_policy(),
+            response_policy_scope="all_requests_conditions_seeds_models",
+            historical_gpu_seconds=705,
+            historical_usage={"initial": 412, "job_7076654": 293},
+            budget_basis="additional inclusive reservation; no refund or whole-project balance claim",
+        )
+    return expected
 
 
 def approved_scope(root: Path, input_dir: Path) -> dict[str, Any]:
@@ -109,7 +131,15 @@ def state_directory(root: Path, input_dir: Path) -> Path:
     return pilot.ordinary(pilot.COURSE / "state" / ("development-" + approved["run_id"]), pilot.COURSE)
 
 
-def prepare_package(root: Path, upstream: Path, environment: Path, output: Path) -> dict[str, Any]:
+def prepare_package(
+    root: Path,
+    upstream: Path,
+    environment: Path,
+    output: Path,
+    *,
+    response_envelope: bool = False,
+    run_id: str | None = None,
+) -> dict[str, Any]:
     """Committed source and public bundles only; outputs contain no activation record."""
     from .one_task import prepare
 
@@ -120,7 +150,7 @@ def prepare_package(root: Path, upstream: Path, environment: Path, output: Path)
     staged = output / "source"
     staged.mkdir()
     inventory = {}
-    for name in SOURCE_MEMBERS:
+    for name in ENVELOPE_MEMBERS if response_envelope else SOURCE_MEMBERS:
         raw = subprocess.check_output(["git", "show", f"{commit}:{name}"], cwd=root)
         target = staged / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -128,7 +158,14 @@ def prepare_package(root: Path, upstream: Path, environment: Path, output: Path)
         inventory[name] = sha(raw)
     write_once(staged / "SOURCE_COMMIT", (commit + "\n").encode())
     write_once(staged / "source-files.json", canonical(inventory))
-    inputs = prepare(root, upstream, environment, staged / "public-inputs")
+    inputs = prepare(
+        root,
+        upstream,
+        environment,
+        staged / "public-inputs",
+        response_envelope=response_envelope,
+        run_id=run_id,
+    )
     pending = scope(staged, staged / "public-inputs")
     write_once(output / "approval-template.json", canonical(pending))
     files = {str(p.relative_to(staged)): p.read_bytes() for p in staged.rglob("*") if p.is_file()}
@@ -162,7 +199,7 @@ def manual_command(archive: bytes, manifest: dict[str, Any]) -> str:
     run_id = manifest["run_id"]
     source = str(pilot.COURSE / ("development-" + run_id))
     encoded = base64.encodebytes(archive).decode()
-    return f"""bash -s -- "${{TEAM18_OWNER_APPROVAL_BASE64:?Set the exact lead-verified owner approval after the MCQ decision}}" <<'TEAM18_AMENDED_DEVELOPMENT'
+    return f"""bash -s -- "${{TEAM18_OWNER_APPROVAL_BASE64:?Set the exact lead-verified owner approval after the explicit source/input/policy and additional budget decision}}" <<'TEAM18_AMENDED_DEVELOPMENT'
 set -euo pipefail
 umask 077
 [[ $(id -un) == fbrunner3 ]]
@@ -181,7 +218,6 @@ mv -- "$source/owner-approval.transfer.json" "$source/records/pilot/owner-run-ap
 cd -- "$source"
 # Approval and actual source/input bytes are checked before the immutable intent and sbatch.
 env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC "$inference_python" -s -m scripts.pilot.one_task intent --root "$source" --inputs "$source/public-inputs" --development > "$source/launch-intent.json"
-printf 'Submitting six fresh Mbpp/4 development requests. Waiting for the same job; keep this terminal open.\\n'
 printf 'Submitting six fresh Mbpp/4 requests; waiting for this same job. Keep this terminal open.\\n'
 if env -i PATH=/opt/slurm/current/bin:/usr/bin:/bin LC_ALL=C TZ=UTC \\
  /opt/slurm/current/bin/sbatch --clusters=ice-slurm --parsable --wait --chdir="$source" \\
@@ -230,8 +266,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("root", "upstream", "environment", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--response-envelope", action="store_true")
+    parser.add_argument("--run-id")
     args = parser.parse_args()
-    result = prepare_package(args.root.resolve(), args.upstream, args.environment, args.output)
+    result = prepare_package(
+        args.root.resolve(),
+        args.upstream,
+        args.environment,
+        args.output,
+        response_envelope=args.response_envelope,
+        run_id=args.run_id,
+    )
     print(json.dumps({k: result[k] for k in ("status", "run_id", "archive_sha256", "source_commit")}))
 
 

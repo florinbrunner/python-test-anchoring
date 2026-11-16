@@ -210,3 +210,23 @@ excludes historical rescoring, diagnostic execution, new generation/GPU/model ru
 downloads/licenses/paid resources and coursework submission. November 19 readiness
 and November 26 recovery remain targets. Humans must understand contributions and
 substantially revise AI prose before coursework submission.
+
+## Prospective Mbpp/4 package preparation — November 16, 2026
+
+T056 prepares a new six-request development package for Mbpp/4, conditions A and B
+at seeds 11, 22 and 33, under the previously approved response-envelope rule. The
+amended shared prompt, pinned model/tokenizer/environment and 8,192/4,096 context
+and output limits remain unchanged. Both prior development collections and their
+twelve invalid zeros were exposed before this preparation; they remain immutable
+under their original admission protocol. This package is development preparation,
+not a held-out result or a claim about anchoring.
+
+The exact manifest and response policy will be frozen on PACE before any new
+model construction or output, with the policy reference retained in original
+authorization and attempt authority. The [package record](../../records/pilot/development-envelope-check/README.md)
+keeps owner approval inactive. It requires a new explicit source/input/policy and
+additional inclusive GPU-budget decision; preparation grants no launch authority.
+Known prior usage is 412 + 293 = 705 GPU seconds, without a whole-project balance
+claim or refund. No new outputs exist, and no tokenizer download, remote action,
+generation or execution occurred during local preparation. Codex prepared these
+engineering changes; the separate scientific human reviews remain required.
