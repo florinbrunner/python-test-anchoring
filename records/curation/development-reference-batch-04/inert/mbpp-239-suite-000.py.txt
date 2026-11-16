@@ -1,0 +1,111 @@
+from implementation import get_total_number_of_sequences
+
+def test_base_000():
+    argument_0 = 10
+    argument_1 = 4
+    actual = get_total_number_of_sequences(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 4
+    assert type(argument_0) is int
+    assert argument_0 == 10
+    assert type(argument_1) is int
+    assert argument_1 == 4
+
+def test_base_001():
+    argument_0 = 5
+    argument_1 = 2
+    actual = get_total_number_of_sequences(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 6
+    assert type(argument_0) is int
+    assert argument_0 == 5
+    assert type(argument_1) is int
+    assert argument_1 == 2
+
+def test_base_002():
+    argument_0 = 16
+    argument_1 = 3
+    actual = get_total_number_of_sequences(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 84
+    assert type(argument_0) is int
+    assert argument_0 == 16
+    assert type(argument_1) is int
+    assert argument_1 == 3
+
+def test_plus_000():
+    argument_0 = 100
+    argument_1 = 10
+    actual = get_total_number_of_sequences(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 0
+    assert type(argument_0) is int
+    assert argument_0 == 100
+    assert type(argument_1) is int
+    assert argument_1 == 10
+
+def test_plus_001():
+    argument_0 = 50
+    argument_1 = 5
+    actual = get_total_number_of_sequences(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 2264
+    assert type(argument_0) is int
+    assert argument_0 == 50
+    assert type(argument_1) is int
+    assert argument_1 == 5
+
+def test_plus_002():
+    argument_0 = 20
+    argument_1 = 8
+    actual = get_total_number_of_sequences(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 0
+    assert type(argument_0) is int
+    assert argument_0 == 20
+    assert type(argument_1) is int
+    assert argument_1 == 8
+
+def test_plus_003():
+    argument_0 = 200
+    argument_1 = 6
+    actual = get_total_number_of_sequences(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 2598596
+    assert type(argument_0) is int
+    assert argument_0 == 200
+    assert type(argument_1) is int
+    assert argument_1 == 6
+
+def test_plus_004():
+    argument_0 = 20
+    argument_1 = 20
+    actual = get_total_number_of_sequences(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 0
+    assert type(argument_0) is int
+    assert argument_0 == 20
+    assert type(argument_1) is int
+    assert argument_1 == 20
+
+def test_plus_005():
+    argument_0 = 199
+    argument_1 = 6
+    actual = get_total_number_of_sequences(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 2519482
+    assert type(argument_0) is int
+    assert argument_0 == 199
+    assert type(argument_1) is int
+    assert argument_1 == 6
+
+def test_plus_006():
+    argument_0 = 49
+    argument_1 = 6
+    actual = get_total_number_of_sequences(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 238
+    assert type(argument_0) is int
+    assert argument_0 == 49
+    assert type(argument_1) is int
+    assert argument_1 == 6

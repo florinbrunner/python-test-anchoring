@@ -1,0 +1,81 @@
+from implementation import replace_specialchar
+
+def test_plus_027():
+    argument_0 = 'Selanguage.....ProgrammingThis.s....,..d'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'Selanguage:::::ProgrammingThis:s:::::::d'
+    assert type(argument_0) is str
+    assert argument_0 == 'Selanguage.....ProgrammingThis.s....,..d'
+
+def test_plus_028():
+    argument_0 = 'is'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'is'
+    assert type(argument_0) is str
+    assert argument_0 == 'is'
+
+def test_plus_029():
+    argument_0 = 'coond'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'coond'
+    assert type(argument_0) is str
+    assert argument_0 == 'coond'
+
+def test_plus_030():
+    argument_0 = 'No spPytho1,,,,,,23...456,,,,P78.......9,,,,0necial characters here'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'No:spPytho1::::::23:::456::::P78:::::::9::::0necial:characters:here'
+    assert type(argument_0) is str
+    assert argument_0 == 'No spPytho1,,,,,,23...456,,,,P78.......9,,,,0necial characters here'
+
+def test_plus_031():
+    argument_0 = '1.2.3.4,5,6,7 18,9.10 11.12'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2:3:4:5:6:7:18:9:10:11:12'
+    assert type(argument_0) is str
+    assert argument_0 == '1.2.3.4,5,6,7 18,9.10 11.12'
+
+def test_plus_032():
+    argument_0 = 'special'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'special'
+    assert type(argument_0) is str
+    assert argument_0 == 'special'
+
+def test_plus_033():
+    argument_0 = 'dcoond'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'dcoond'
+    assert type(argument_0) is str
+    assert argument_0 == 'dcoond'
+
+def test_plus_034():
+    argument_0 = '   Thsis     is   a    '
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == ':::Thsis:::::is:::a::::'
+    assert type(argument_0) is str
+    assert argument_0 == '   Thsis     is   a    '
+
+def test_plus_035():
+    argument_0 = 'First line... Second line,,, with a comma and a dont....'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'First:line::::Second:line::::with:a:comma:and:a:dont::::'
+    assert type(argument_0) is str
+    assert argument_0 == 'First line... Second line,,, with a comma and a dont....'
+
+def test_plus_036():
+    argument_0 = 'c'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'c'
+    assert type(argument_0) is str
+    assert argument_0 == 'c'

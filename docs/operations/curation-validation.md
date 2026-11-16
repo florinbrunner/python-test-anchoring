@@ -689,3 +689,91 @@ Codex authored this operator, inert and synthetic tests, historical test overlay
 and operational prose. These are engineering artifacts, not model or held-out
 results. The source attribution retained by T037 remains unchanged; humans must
 verify contributions and substantially revise coursework prose before submission.
+
+## Fourth batch: nine inactive reference plans
+
+T054 prepares [nine inactive plans](../../records/curation/development-reference-batch-04/plan.json)
+from the eighteen exact packet/upstream blobs at
+[PR #154 head](https://github.com/florinbrunner/python-test-anchoring/tree/c8067b72ae285448147adc51d9fe99b177bce045).
+The retained copies preserve their original bytes and Git blob identities, so fresh
+checkouts and CI need neither an unmerged object nor network access. T011 and Aarnav
+retain source, proposal, exposure and human-review custody. No other candidate body
+was inspected for this increment.
+
+| Reference | Proposed-domain originals | Upstream-only originals | Separate controls | Requests |
+| --- | ---: | ---: | ---: | ---: |
+| Mbpp/608 | 106 | 2 | 8 | 12 |
+| Mbpp/282 | 107 | 0 | 7 | 12 |
+| Mbpp/389 | 37 | 2 | 7 | 46 |
+| Mbpp/239 | 107 | 0 | 8 | 12 |
+| Mbpp/797 | 102 | 3 | 8 | 12 |
+| Mbpp/732 | 115 | 0 | 6 | 13 |
+| Mbpp/284 | 106 | 0 | 9 | 12 |
+| Mbpp/751 | 108 | 0 | 9 | 12 |
+| Mbpp/807 | 108 | 0 | 7 | 12 |
+| Total | 896 | 7 | 69 | 143 |
+
+Each plan pins its source, public proposal, entry point, domain and complete upstream
+case identity. Original base then plus order, duplicates and Boolean types are
+preserved. Controls follow in separate requests. Lucas uses one case per request;
+other requests contain at most ten cases and 131,072 suite bytes. The proposed
+suite strings assert exact output and nested element types and values, signed float
+zeros, list order and length, unchanged arguments and nested list identities.
+Subtraction additionally requires a new list distinct from both arguments.
+
+The [preparation driver](../../scripts/curation/prepare_reference_batch04.py) computes
+proposed expected values only from inert data using independent mathematical
+characterizations: Stirling second-kind Bell counts, the iterative Fibonacci Lucas
+identity, endpoint-count doubling-sequence DP with prefix sums, direct odd-interval
+enumeration, literal character translation, an equality counterexample scan, a flat
+child-to-parent heap check and a low-bit first-odd scan. Small set partitions and
+short doubling sequences are independently enumerated in tests. These finite
+controls do not prove reference correctness.
+
+Subtraction uses exact integer arithmetic for integer pairs. Mixed pairs first
+convert integers to binary64 exactly, justified by the magnitude bound of 1,000,000,
+which is below 2^53. The oracle forms exact rational binary64 operands, subtracts
+rationals and rounds once. Exact zero is negative only when its zero left operand
+is negative and its zero right operand is positive; nonzero exact cancellation
+produces positive zero. Separate controls cover all zero-sign combinations,
+mixed integer/float zeros, cancellation, output types, order and unchanged inputs.
+This proposal relies on trusted Python Fraction/binary64 conversion semantics,
+which remain a stated oracle limitation and a pre-execution review obligation.
+
+Mbpp/284 uses `bounded_builtin_equality_v1`: both argument roots start at depth zero,
+the argument vector is excluded, and all node occurrences across both arguments
+count toward 1,000, including repeated acyclic aliases. Maximum depth is eight.
+Each selector item has the target's exact built-in type. Original Boolean and float
+values retain their types; numeric equality preserves ordinary built-in semantics.
+Pure domain membership reads data only; no retained source is loaded as a DataTask.
+
+```sh
+python3 -m scripts.curation.prepare_reference_batch04 --plan
+```
+
+This command only recomputes and verifies the retained deterministic plans and
+artifacts. It never parses, compiles, imports, collects or executes retained Python.
+The current checker, registry and reusable image do not authorize these source/suite
+pairs. A future task must review finite admission, registry enrollment, exact build
+inputs and image, and verify isolation before execution, including collection.
+Every build, execution and research approval flag remains false; no affirmative
+runtime or result record exists.
+
+The proposed limits retain ten seconds including collection, 256 MiB memory, one
+CPU, 32 processes, 16 MiB writable space and 65,536 output bytes per serial request.
+Lucas n = 33 entails 11,405,773 unchanged recursive source calls and a conservative
+depth bound of 34. Actual budget sufficiency is unmeasured and blocks execution
+until qualified under those unchanged limits. No host benchmark, memoization,
+repair, costly-input removal, automatic retry or budget increase is authorized.
+
+Real two-human specification/reference verdicts, domain adoption, defect/witness
+approval and final freeze remain separate and pending. Agent checks are engineering
+preparation, not human scientific validation or research results. The historical
+12 zeros, source/protocol invariants and approved Mbpp/4 syntax-only fixtures remain
+unchanged. November 19 readiness and November 26 recovery remain the targets.
+
+Codex authored the proposed oracles, inert suites, driver, tests and operational
+prose under Florin. Austin et al. MBPP and Liu et al. EvalPlus attribution, underlying
+CC-BY-4.0 terms and the retained release Apache-2.0 notice remain preserved. Humans
+must verify contributions and substantially revise AI prose before coursework
+submission.

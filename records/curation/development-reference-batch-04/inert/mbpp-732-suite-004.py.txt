@@ -1,0 +1,81 @@
+from implementation import replace_specialchar
+
+def test_plus_037():
+    argument_0 = 'First loine. Second line, with a comma and a dot. 1,2 3,4 5.6 only spaces.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'First:loine::Second:line::with:a:comma:and:a:dot::1:2:3:4:5:6:only:spaces:'
+    assert type(argument_0) is str
+    assert argument_0 == 'First loine. Second line, with a comma and a dot. 1,2 3,4 5.6 only spaces.'
+
+def test_plus_038():
+    argument_0 = 'lin,e,'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'lin:e:'
+    assert type(argument_0) is str
+    assert argument_0 == 'lin,e,'
+
+def test_plus_039():
+    argument_0 = 'coondFirst line. Second line, with a comma and a dot. 1,2 3,4 5.6 only spaces.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'coondFirst:line::Second:line::with:a:comma:and:a:dot::1:2:3:4:5:6:only:spaces:'
+    assert type(argument_0) is str
+    assert argument_0 == 'coondFirst line. Second line, with a comma and a dot. 1,2 3,4 5.6 only spaces.'
+
+def test_plus_040():
+    argument_0 = 'dcodont....ond'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'dcodont::::ond'
+    assert type(argument_0) is str
+    assert argument_0 == 'dcodont....ond'
+
+def test_plus_041():
+    argument_0 = 'No'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'No'
+    assert type(argument_0) is str
+    assert argument_0 == 'No'
+
+def test_plus_042():
+    argument_0 = 'comma'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'comma'
+    assert type(argument_0) is str
+    assert argument_0 == 'comma'
+
+def test_plus_043():
+    argument_0 = '1,2 4 5.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2:4:5:6'
+    assert type(argument_0) is str
+    assert argument_0 == '1,2 4 5.6'
+
+def test_plus_044():
+    argument_0 = 'No spPythonecial charaFirst line... Second line,,, with a comma and a dot....cters here'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'No:spPythonecial:charaFirst:line::::Second:line::::with:a:comma:and:a:dot::::cters:here'
+    assert type(argument_0) is str
+    assert argument_0 == 'No spPythonecial charaFirst line... Second line,,, with a comma and a dot....cters here'
+
+def test_plus_045():
+    argument_0 = 'VWtW'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'VWtW'
+    assert type(argument_0) is str
+    assert argument_0 == 'VWtW'
+
+def test_plus_046():
+    argument_0 = 'dot....'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'dot::::'
+    assert type(argument_0) is str
+    assert argument_0 == 'dot....'

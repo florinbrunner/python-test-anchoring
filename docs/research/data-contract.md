@@ -103,23 +103,60 @@ excluding Boolean values; output checks do not establish positional correctness,
 non-mutation, output length or a signed-zero scoring policy. In particular, the
 input magnitude limit does not impose that same limit on a subtraction result.
 
-Mbpp/284 remains unregistered. Its proposed built-in equality trees require
-separately reviewed depth, aggregate-node and shared-subtree conventions, plus
-domain-specific `None` and cycle handling. This task does not widen the existing
-transport limits or claim all nine new families are supported. T011 retains every
-source, proposal, exposure record and human verdict. Actual two-human reviews,
-isolated reference evidence, later defect/witness validation and final records
-remain outstanding.
+T053 registers `bounded_builtin_equality_v1` for Mbpp/284 from only the
+`public_proposal` at T011 PR #154 head `c8067b72ae285448147adc51d9fe99b177bce045`, in
+[the pinned proposal packet](https://github.com/florinbrunner/python-test-anchoring/blob/c8067b72ae285448147adc51d9fe99b177bce045/records/curation/development-v1/candidates/mbpp-284-reference-review.json).
+It accepts exactly two arguments: an exact list `list1` of at most 100 items and
+an `element`. Every item in `list1` must have the same exact top-level built-in
+type as `element`. An empty `list1` is allowed for any bounded element. Accepted
+values contain only exact lists, strings, integers, finite floats, Booleans and
+`None`; nested lists may mix those types. Strings have at most 4,096 Unicode code
+points, and integer and float magnitudes are at most 1,000,000. Outputs are exact
+Booleans. Membership checks types and bounds without evaluating equality or
+calling a reference; it does not determine whether all items equal `element`.
+
+Each argument root has depth 0. The `list1` container itself counts, so its items
+start at depth 1; every list edge adds one level, and no node may exceed depth 8.
+The list or tuple holding the two runtime arguments is a vector, outside both the
+depth and node counts. Count every primitive and list occurrence across both
+arguments toward one limit of 1,000 nodes, including empty lists and repeated
+occurrences of the same object. Shared acyclic subtrees are allowed and counted
+again on every visit. An active-path identity set rejects cycles; a shared subtree
+that is no longer on the active path is not a cycle. Traversal checks depth and
+the remaining budget before descending, and rejects a list whose children alone
+would exceed that budget before iterating over them. Subclasses, custom objects,
+tuples within either value, mappings, NaN and infinity fail closed without custom
+equality, truthiness or coercion.
+
+Only this family selects the domain-specific plain-JSON witness path that permits
+`None` and these deeper trees. Encoding validates the complete argument pair
+before copying or converting the argument vector to a JSON array; decoding
+requires an exact array and validates it before copying. Only exact Boolean
+witness outputs are accepted. Structural values, exact primitive types and signed
+float zero survive a JSON roundtrip without mutating the source; alias identity
+is outside the value contract and need not survive serialization. The existing
+`_bounded_json` limits, tuple tags and legacy material identity are unchanged.
+
+This registration supplies engineering preparation only, toward November 19
+readiness and November 26 recovery. Source ownership was coordinated with stopped
+PR #154 in [Issue #11](https://github.com/florinbrunner/python-test-anchoring/issues/11#issuecomment-6911549735).
+T011 retains every source, proposal, exposure record and human verdict. Actual
+two-human reviews, scientific domain adoption, isolated reference evidence, later
+defect/witness validation and final records remain outstanding. Authored inert
+boundary tests and stub records supply no scientific approval or run authority.
 
 Boolean values never substitute for integers except in the explicitly proposed
-Mbpp/308 input semantics. Multiplication of those inputs produces integer or float
+Mbpp/308 input semantics. Mbpp/284 permits Booleans as their own exact type;
+its top-level type rule distinguishes them from integers. Multiplication of the
+Mbpp/308 inputs produces integer or float
 results, so Boolean result elements are rejected. Unicode positions and character
 length count Python code points, including the distinction between one code point
 and a combining sequence. Mathematical input domains and witness transport bounds
 are separate: registering a nonnegative integer domain does not promise executable
 resource bounds for every integer in it.
 
-New witnesses use a JSON array of at most three arguments. Each list or tuple has
+Except for Mbpp/284's domain-specific path above, new witnesses use a JSON array
+of at most three arguments. Each list or tuple has
 at most 10,000 elements, strings have at most 10,000 code points, integers have at
 most 4,096 magnitude bits and floats must be finite. Plain JSON witnesses permit
 at most two list nesting levels; domain and output checks then reject unsupported

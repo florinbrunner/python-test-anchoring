@@ -1680,3 +1680,97 @@ class Batch03ScannerTests(unittest.TestCase):
             for invalid in invalid_records:
                 (root / name).write_text(json.dumps(invalid, indent=2) + "\n")
                 self.assertFalse(verified_batch03_finding(name, entry, root, expected))
+
+
+class Batch04ScannerTests(unittest.TestCase):
+    def test_fixed_plan_checksum_fields_without_external_tools(self):
+        import re
+
+        from scripts.curation import prepare_reference_batch04 as preparation
+        from scripts.quality import batch04_expected_artifacts, verified_batch04_finding
+
+        expected = batch04_expected_artifacts(preparation.ROOT)
+        paths = [preparation.DRIVER] + [name for name in expected if name.endswith(".json")]
+        # The mandatory quality job runs the actual detector. This standard-library
+        # regression job intentionally has no development executables installed.
+        # Exercise every structured checksum field, including those below the
+        # detector's entropy threshold, rather than depending only on its heuristic.
+        examples = []
+        for name in paths:
+            lines = preparation.read(name).decode().splitlines()
+            for index, line in enumerate(lines, 1):
+                match = re.fullmatch(
+                    r'\s*"(?:sha256|git_blob|commit|candidate_commit|proposal_sha256|upstream_cases_sha256|reference_sha256|suite_sha256|plan_sha256)": "(?:sha256:)?([0-9a-f]{40}|[0-9a-f]{64})",?',
+                    line,
+                )
+                if name == preparation.DRIVER and line.startswith("COMMIT = "):
+                    value = preparation.COMMIT
+                elif match:
+                    value = match[1]
+                else:
+                    continue
+                entry = {
+                    "type": "Hex High Entropy String",
+                    "line_number": index,
+                    "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+                }
+                self.assertTrue(
+                    verified_batch04_finding(name, entry, preparation.ROOT, expected), (name, index)
+                )
+                for changes in (
+                    {"line_number": 1},
+                    {"line_number": True},
+                    {"type": "Base64 High Entropy String"},
+                    {"hashed_secret": hashlib.sha1(b"unknown").hexdigest()},
+                ):
+                    self.assertFalse(
+                        verified_batch04_finding(name, dict(entry, **changes), preparation.ROOT, expected)
+                    )
+                self.assertFalse(
+                    verified_batch04_finding("elsewhere/" + name, entry, preparation.ROOT, expected)
+                )
+                examples.append((name, entry, value))
+        self.assertGreater(len(examples), 200)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for source_name in preparation.SOURCE_IDENTITIES:
+                name = f"{preparation.RECORDS}/sources/{source_name}"
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(preparation.read(name))
+            selected = {name: (entry, value) for name, entry, value in examples}
+            for name, (entry, value) in selected.items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                raw = preparation.read(name)
+                path.write_bytes(raw)
+                self.assertTrue(verified_batch04_finding(name, entry, root))
+                for corrupted in (
+                    raw.replace(b'"sha256":', b'"wrong_field":')
+                    if name == preparation.DRIVER
+                    else raw + b" ",
+                    raw.replace(value.encode(), b"0" * len(value)),
+                    raw + f"\n# extra occurrence {value}\n".encode(),
+                ):
+                    path.write_bytes(corrupted)
+                    self.assertFalse(verified_batch04_finding(name, entry, root))
+                path.write_bytes(raw)
+                if name != preparation.DRIVER:
+                    record = json.loads(raw)
+                    record["unapproved_hash"] = value
+                    path.write_bytes(preparation.encoded(record))
+                    self.assertFalse(verified_batch04_finding(name, entry, root))
+                    path.write_bytes(raw)
+            # A valid plan alone never validates a damaged or substituted source.
+            name = f"{preparation.RECORDS}/plans/mbpp-608.json"
+            entry = selected[name][0]
+            source = root / f"{preparation.RECORDS}/sources/mbpp-608-upstream.json"
+            original = source.read_bytes()
+            source.write_bytes(original + b" ")
+            self.assertFalse(verified_batch04_finding(name, entry, root))
+            source.write_bytes(original)
+            path = root / name
+            path.unlink()
+            path.symlink_to(source)
+            self.assertFalse(verified_batch04_finding(name, entry, root))

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/732",
+  "stage": "provisional static preparation; two human specification/reference verdicts and isolated validation pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "collection",
+  "source_record": "mbpp-732-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Replace each occurrence of the literal ASCII space, comma or period in text with one colon. Preserve every other Unicode code point in its original position, including tabs, newlines and existing colons. Do not collapse adjacent matches. Return a string; empty input returns empty output.",
+    "entry_point": "replace_specialchar",
+    "signature": "replace_specialchar(text: str) -> str",
+    "imports": [
+      "from implementation import replace_specialchar"
+    ],
+    "domain": "One exact Python str of at most 4096 Unicode code points, including empty. The finite resource bound is proposed for human review and includes all original strings."
+  },
+  "reference_reasoning": "Within the regular-expression character class, space, comma and dot are literal single-character alternatives. re.sub replaces every matched code point with one colon, preserving unmatched content and order. This class uses no wildcard dot semantics and no quantifier, so runs of matches produce equally long runs of colons. Static reasoning only.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        ""
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "a,b.c d"
+      ],
+      "expected": "a:b:c:d"
+    },
+    {
+      "args": [
+        " ,.."
+      ],
+      "expected": "::::"
+    },
+    {
+      "args": [
+        "a\tb\nc:d"
+      ],
+      "expected": "a\tb\nc:d"
+    },
+    {
+      "args": [
+        "\u00e9.\ud83d\ude42"
+      ],
+      "expected": "\u00e9:\ud83d\ude42"
+    }
+  ],
+  "upstream_inputs": {
+    "outside_curated_domain": [],
+    "positions": "All original base/plus strings, empty input, duplicates and ordering retained unchanged.",
+    "base_count": 3,
+    "plus_count": 112,
+    "total": 115,
+    "curated_in_domain": 115
+  },
+  "validation_plan": "After separate reviewed registration, compare all originals in verified isolation with an independently authored literal translation-table oracle for code points U+0020, U+002C and U+002E; avoid regular expressions. Require exact string equality and unchanged length. Review empty/no-match strings, adjacent mixed matches, repeated spaces/dots/commas, tabs/newlines/non-ASCII whitespace, existing colons and Unicode characters. Retain every original and receipt/failure, with no host execution or automatic retry.",
+  "defect_plan": "After two actual human specification/reference verdicts, alter membership of exactly one literal character in the replacement set while leaving replacement multiplicity and traversal unchanged. This is a collection membership/transformation error; do not substitute an index or arithmetic fault. Derive a distinguishing in-domain example at that later stage. No defect source or defect witness introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "2026-11-15T21:29:29+00:00: frozen-order candidate 22 Mbpp/732 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Codex prepared this static continuation under Florin; Aarnav retains human scientific ownership. Prior Aarnav preparation is preserved."
+}

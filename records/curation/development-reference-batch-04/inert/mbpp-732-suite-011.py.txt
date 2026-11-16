@@ -1,0 +1,41 @@
+from implementation import replace_specialchar
+
+def test_plus_107():
+    argument_0 = '55.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '55:6'
+    assert type(argument_0) is str
+    assert argument_0 == '55.6'
+
+def test_plus_108():
+    argument_0 = 'dScondecond'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'dScondecond'
+    assert type(argument_0) is str
+    assert argument_0 == 'dScondecond'
+
+def test_plus_109():
+    argument_0 = '1language.....Programming'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1language:::::Programming'
+    assert type(argument_0) is str
+    assert argument_0 == '1language.....Programming'
+
+def test_plus_110():
+    argument_0 = '   This     is   a  sentence     with      randoms.    '
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == ':::This:::::is:::a::sentence:::::with::::::randoms:::::'
+    assert type(argument_0) is str
+    assert argument_0 == '   This     is   a  sentence     with      randoms.    '
+
+def test_plus_111():
+    argument_0 = 'coma'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'coma'
+    assert type(argument_0) is str
+    assert argument_0 == 'coma'

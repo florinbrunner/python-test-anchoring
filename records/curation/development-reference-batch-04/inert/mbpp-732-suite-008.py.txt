@@ -1,0 +1,81 @@
+from implementation import replace_specialchar
+
+def test_plus_077():
+    argument_0 = 'ccommma'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'ccommma'
+    assert type(argument_0) is str
+    assert argument_0 == 'ccommma'
+
+def test_plus_078():
+    argument_0 = 'language.....ProgrNo special characters hereamming'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'language:::::ProgrNo:special:characters:hereamming'
+    assert type(argument_0) is str
+    assert argument_0 == 'language.....ProgrNo special characters hereamming'
+
+def test_plus_079():
+    argument_0 = 'First loine. Secondlanguage.....Programming line, with a comma an4 5.6 only spaces.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'First:loine::Secondlanguage:::::Programming:line::with:a:comma:an4:5:6:only:spaces:'
+    assert type(argument_0) is str
+    assert argument_0 == 'First loine. Secondlanguage.....Programming line, with a comma an4 5.6 only spaces.'
+
+def test_plus_080():
+    argument_0 = 'dSecond'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'dSecond'
+    assert type(argument_0) is str
+    assert argument_0 == 'dSecond'
+
+def test_plus_081():
+    argument_0 = '1.2.3.4,5,6,87 18,9.10 11.12'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2:3:4:5:6:87:18:9:10:11:12'
+    assert type(argument_0) is str
+    assert argument_0 == '1.2.3.4,5,6,87 18,9.10 11.12'
+
+def test_plus_082():
+    argument_0 = '1,2 3,4,545,6,7.6 5.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2:3:4:545:6:7:6:5:6'
+    assert type(argument_0) is str
+    assert argument_0 == '1,2 3,4,545,6,7.6 5.6'
+
+def test_plus_083():
+    argument_0 = '3,56.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '3:56:6'
+    assert type(argument_0) is str
+    assert argument_0 == '3,56.6'
+
+def test_plus_084():
+    argument_0 = 'lin,1line.2.3.14,5,6,7,'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'lin:1line:2:3:14:5:6:7:'
+    assert type(argument_0) is str
+    assert argument_0 == 'lin,1line.2.3.14,5,6,7,'
+
+def test_plus_085():
+    argument_0 = '1,,,,,commas,,23...456,,,,78.......9,,,,0'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:::::commas::23:::456::::78:::::::9::::0'
+    assert type(argument_0) is str
+    assert argument_0 == '1,,,,,commas,,23...456,,,,78.......9,,,,0'
+
+def test_plus_086():
+    argument_0 = '6ccommma51,2'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '6ccommma51:2'
+    assert type(argument_0) is str
+    assert argument_0 == '6ccommma51,2'

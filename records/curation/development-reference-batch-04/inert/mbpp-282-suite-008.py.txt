@@ -1,0 +1,543 @@
+from implementation import sub_list
+
+def test_plus_077():
+    argument_0 = [10, 20, 30, 40, 2, 31, 7, -1, 1, 10, 30]
+    argument_1 = [10, 20, 30, 40, 2, 31, 7, -1, 1, 10, 30]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = sub_list(argument_0, argument_1)
+    assert type(actual) is list
+    assert len(actual) == 11
+    assert type(actual[0]) is int
+    assert actual[0] == 0
+    assert type(actual[1]) is int
+    assert actual[1] == 0
+    assert type(actual[2]) is int
+    assert actual[2] == 0
+    assert type(actual[3]) is int
+    assert actual[3] == 0
+    assert type(actual[4]) is int
+    assert actual[4] == 0
+    assert type(actual[5]) is int
+    assert actual[5] == 0
+    assert type(actual[6]) is int
+    assert actual[6] == 0
+    assert type(actual[7]) is int
+    assert actual[7] == 0
+    assert type(actual[8]) is int
+    assert actual[8] == 0
+    assert type(actual[9]) is int
+    assert actual[9] == 0
+    assert type(actual[10]) is int
+    assert actual[10] == 0
+    assert actual is not argument_0
+    assert actual is not argument_1
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 11
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == 10
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 20
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 30
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 40
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 2
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 31
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 7
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == -1
+    assert type(argument_0[8]) is int
+    assert argument_0[8] == 1
+    assert type(argument_0[9]) is int
+    assert argument_0[9] == 10
+    assert type(argument_0[10]) is int
+    assert argument_0[10] == 30
+    assert type(argument_1) is list
+    assert len(argument_1) == 11
+    assert type(argument_1[0]) is int
+    assert argument_1[0] == 10
+    assert type(argument_1[1]) is int
+    assert argument_1[1] == 20
+    assert type(argument_1[2]) is int
+    assert argument_1[2] == 30
+    assert type(argument_1[3]) is int
+    assert argument_1[3] == 40
+    assert type(argument_1[4]) is int
+    assert argument_1[4] == 2
+    assert type(argument_1[5]) is int
+    assert argument_1[5] == 31
+    assert type(argument_1[6]) is int
+    assert argument_1[6] == 7
+    assert type(argument_1[7]) is int
+    assert argument_1[7] == -1
+    assert type(argument_1[8]) is int
+    assert argument_1[8] == 1
+    assert type(argument_1[9]) is int
+    assert argument_1[9] == 10
+    assert type(argument_1[10]) is int
+    assert argument_1[10] == 30
+
+def test_plus_078():
+    argument_0 = [1.2555626492437502, 1.2555626492437502, 2.7219722320551716, 2.5]
+    argument_1 = [1.2555626492437502, 1.2555626492437502, 2.7219722320551716, 2.5]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = sub_list(argument_0, argument_1)
+    assert type(actual) is list
+    assert len(actual) == 4
+    assert type(actual[0]) is float
+    assert actual[0].hex() == '0x0.0p+0'
+    assert type(actual[1]) is float
+    assert actual[1].hex() == '0x0.0p+0'
+    assert type(actual[2]) is float
+    assert actual[2].hex() == '0x0.0p+0'
+    assert type(actual[3]) is float
+    assert actual[3].hex() == '0x0.0p+0'
+    assert actual is not argument_0
+    assert actual is not argument_1
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 4
+    assert type(argument_0[0]) is float
+    assert argument_0[0].hex() == '0x1.416c8dc494be2p+0'
+    assert type(argument_0[1]) is float
+    assert argument_0[1].hex() == '0x1.416c8dc494be2p+0'
+    assert type(argument_0[2]) is float
+    assert argument_0[2].hex() == '0x1.5c69960aa606ep+1'
+    assert type(argument_0[3]) is float
+    assert argument_0[3].hex() == '0x1.4000000000000p+1'
+    assert type(argument_1) is list
+    assert len(argument_1) == 4
+    assert type(argument_1[0]) is float
+    assert argument_1[0].hex() == '0x1.416c8dc494be2p+0'
+    assert type(argument_1[1]) is float
+    assert argument_1[1].hex() == '0x1.416c8dc494be2p+0'
+    assert type(argument_1[2]) is float
+    assert argument_1[2].hex() == '0x1.5c69960aa606ep+1'
+    assert type(argument_1[3]) is float
+    assert argument_1[3].hex() == '0x1.4000000000000p+1'
+
+def test_plus_079():
+    argument_0 = [30, 49, 10, 20, 30, 6, 40, 50, 20]
+    argument_1 = [30, 49, 10, 20, 30, 6, 40, 50, 20]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = sub_list(argument_0, argument_1)
+    assert type(actual) is list
+    assert len(actual) == 9
+    assert type(actual[0]) is int
+    assert actual[0] == 0
+    assert type(actual[1]) is int
+    assert actual[1] == 0
+    assert type(actual[2]) is int
+    assert actual[2] == 0
+    assert type(actual[3]) is int
+    assert actual[3] == 0
+    assert type(actual[4]) is int
+    assert actual[4] == 0
+    assert type(actual[5]) is int
+    assert actual[5] == 0
+    assert type(actual[6]) is int
+    assert actual[6] == 0
+    assert type(actual[7]) is int
+    assert actual[7] == 0
+    assert type(actual[8]) is int
+    assert actual[8] == 0
+    assert actual is not argument_0
+    assert actual is not argument_1
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 9
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == 30
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 49
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 10
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 20
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 30
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 6
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 40
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == 50
+    assert type(argument_0[8]) is int
+    assert argument_0[8] == 20
+    assert type(argument_1) is list
+    assert len(argument_1) == 9
+    assert type(argument_1[0]) is int
+    assert argument_1[0] == 30
+    assert type(argument_1[1]) is int
+    assert argument_1[1] == 49
+    assert type(argument_1[2]) is int
+    assert argument_1[2] == 10
+    assert type(argument_1[3]) is int
+    assert argument_1[3] == 20
+    assert type(argument_1[4]) is int
+    assert argument_1[4] == 30
+    assert type(argument_1[5]) is int
+    assert argument_1[5] == 6
+    assert type(argument_1[6]) is int
+    assert argument_1[6] == 40
+    assert type(argument_1[7]) is int
+    assert argument_1[7] == 50
+    assert type(argument_1[8]) is int
+    assert argument_1[8] == 20
+
+def test_plus_080():
+    argument_0 = [-1, 31, 1, 3, 1, 3]
+    argument_1 = [-1, 31, 1, 3, 1, 3]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = sub_list(argument_0, argument_1)
+    assert type(actual) is list
+    assert len(actual) == 6
+    assert type(actual[0]) is int
+    assert actual[0] == 0
+    assert type(actual[1]) is int
+    assert actual[1] == 0
+    assert type(actual[2]) is int
+    assert actual[2] == 0
+    assert type(actual[3]) is int
+    assert actual[3] == 0
+    assert type(actual[4]) is int
+    assert actual[4] == 0
+    assert type(actual[5]) is int
+    assert actual[5] == 0
+    assert actual is not argument_0
+    assert actual is not argument_1
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 6
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == -1
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 31
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 1
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 3
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 1
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 3
+    assert type(argument_1) is list
+    assert len(argument_1) == 6
+    assert type(argument_1[0]) is int
+    assert argument_1[0] == -1
+    assert type(argument_1[1]) is int
+    assert argument_1[1] == 31
+    assert type(argument_1[2]) is int
+    assert argument_1[2] == 1
+    assert type(argument_1[3]) is int
+    assert argument_1[3] == 3
+    assert type(argument_1[4]) is int
+    assert argument_1[4] == 1
+    assert type(argument_1[5]) is int
+    assert argument_1[5] == 3
+
+def test_plus_081():
+    argument_0 = [50, 50, 3, 50]
+    argument_1 = [50, 50, 3, 50]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = sub_list(argument_0, argument_1)
+    assert type(actual) is list
+    assert len(actual) == 4
+    assert type(actual[0]) is int
+    assert actual[0] == 0
+    assert type(actual[1]) is int
+    assert actual[1] == 0
+    assert type(actual[2]) is int
+    assert actual[2] == 0
+    assert type(actual[3]) is int
+    assert actual[3] == 0
+    assert actual is not argument_0
+    assert actual is not argument_1
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 4
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == 50
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 50
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 3
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 50
+    assert type(argument_1) is list
+    assert len(argument_1) == 4
+    assert type(argument_1[0]) is int
+    assert argument_1[0] == 50
+    assert type(argument_1[1]) is int
+    assert argument_1[1] == 50
+    assert type(argument_1[2]) is int
+    assert argument_1[2] == 3
+    assert type(argument_1[3]) is int
+    assert argument_1[3] == 50
+
+def test_plus_082():
+    argument_0 = [50, 1, 8, 3, 1]
+    argument_1 = [50, 1, 8, 3, 1]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = sub_list(argument_0, argument_1)
+    assert type(actual) is list
+    assert len(actual) == 5
+    assert type(actual[0]) is int
+    assert actual[0] == 0
+    assert type(actual[1]) is int
+    assert actual[1] == 0
+    assert type(actual[2]) is int
+    assert actual[2] == 0
+    assert type(actual[3]) is int
+    assert actual[3] == 0
+    assert type(actual[4]) is int
+    assert actual[4] == 0
+    assert actual is not argument_0
+    assert actual is not argument_1
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 5
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == 50
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 1
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 8
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 3
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 1
+    assert type(argument_1) is list
+    assert len(argument_1) == 5
+    assert type(argument_1[0]) is int
+    assert argument_1[0] == 50
+    assert type(argument_1[1]) is int
+    assert argument_1[1] == 1
+    assert type(argument_1[2]) is int
+    assert argument_1[2] == 8
+    assert type(argument_1[3]) is int
+    assert argument_1[3] == 3
+    assert type(argument_1[4]) is int
+    assert argument_1[4] == 1
+
+def test_plus_083():
+    argument_0 = [3.4835765355343726]
+    argument_1 = [3.4835765355343726]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = sub_list(argument_0, argument_1)
+    assert type(actual) is list
+    assert len(actual) == 1
+    assert type(actual[0]) is float
+    assert actual[0].hex() == '0x0.0p+0'
+    assert actual is not argument_0
+    assert actual is not argument_1
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 1
+    assert type(argument_0[0]) is float
+    assert argument_0[0].hex() == '0x1.bde5d5fe9dd6ap+1'
+    assert type(argument_1) is list
+    assert len(argument_1) == 1
+    assert type(argument_1[0]) is float
+    assert argument_1[0].hex() == '0x1.bde5d5fe9dd6ap+1'
+
+def test_plus_084():
+    argument_0 = [20, 10, 20, 30, 40, 25, 0, 1, 30, 30, 30]
+    argument_1 = [20, 10, 20, 30, 40, 25, 0, 1, 30, 30, 30]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = sub_list(argument_0, argument_1)
+    assert type(actual) is list
+    assert len(actual) == 11
+    assert type(actual[0]) is int
+    assert actual[0] == 0
+    assert type(actual[1]) is int
+    assert actual[1] == 0
+    assert type(actual[2]) is int
+    assert actual[2] == 0
+    assert type(actual[3]) is int
+    assert actual[3] == 0
+    assert type(actual[4]) is int
+    assert actual[4] == 0
+    assert type(actual[5]) is int
+    assert actual[5] == 0
+    assert type(actual[6]) is int
+    assert actual[6] == 0
+    assert type(actual[7]) is int
+    assert actual[7] == 0
+    assert type(actual[8]) is int
+    assert actual[8] == 0
+    assert type(actual[9]) is int
+    assert actual[9] == 0
+    assert type(actual[10]) is int
+    assert actual[10] == 0
+    assert actual is not argument_0
+    assert actual is not argument_1
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 11
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == 20
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 10
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 20
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 30
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 40
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 25
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 0
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == 1
+    assert type(argument_0[8]) is int
+    assert argument_0[8] == 30
+    assert type(argument_0[9]) is int
+    assert argument_0[9] == 30
+    assert type(argument_0[10]) is int
+    assert argument_0[10] == 30
+    assert type(argument_1) is list
+    assert len(argument_1) == 11
+    assert type(argument_1[0]) is int
+    assert argument_1[0] == 20
+    assert type(argument_1[1]) is int
+    assert argument_1[1] == 10
+    assert type(argument_1[2]) is int
+    assert argument_1[2] == 20
+    assert type(argument_1[3]) is int
+    assert argument_1[3] == 30
+    assert type(argument_1[4]) is int
+    assert argument_1[4] == 40
+    assert type(argument_1[5]) is int
+    assert argument_1[5] == 25
+    assert type(argument_1[6]) is int
+    assert argument_1[6] == 0
+    assert type(argument_1[7]) is int
+    assert argument_1[7] == 1
+    assert type(argument_1[8]) is int
+    assert argument_1[8] == 30
+    assert type(argument_1[9]) is int
+    assert argument_1[9] == 30
+    assert type(argument_1[10]) is int
+    assert argument_1[10] == 30
+
+def test_plus_085():
+    argument_0 = [31, 1, 3, 2, 1, 0, 40, 0]
+    argument_1 = [31, 1, 3, 2, 1, 0, 40, 0]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = sub_list(argument_0, argument_1)
+    assert type(actual) is list
+    assert len(actual) == 8
+    assert type(actual[0]) is int
+    assert actual[0] == 0
+    assert type(actual[1]) is int
+    assert actual[1] == 0
+    assert type(actual[2]) is int
+    assert actual[2] == 0
+    assert type(actual[3]) is int
+    assert actual[3] == 0
+    assert type(actual[4]) is int
+    assert actual[4] == 0
+    assert type(actual[5]) is int
+    assert actual[5] == 0
+    assert type(actual[6]) is int
+    assert actual[6] == 0
+    assert type(actual[7]) is int
+    assert actual[7] == 0
+    assert actual is not argument_0
+    assert actual is not argument_1
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 8
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == 31
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 1
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 3
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 2
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 1
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 0
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 40
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == 0
+    assert type(argument_1) is list
+    assert len(argument_1) == 8
+    assert type(argument_1[0]) is int
+    assert argument_1[0] == 31
+    assert type(argument_1[1]) is int
+    assert argument_1[1] == 1
+    assert type(argument_1[2]) is int
+    assert argument_1[2] == 3
+    assert type(argument_1[3]) is int
+    assert argument_1[3] == 2
+    assert type(argument_1[4]) is int
+    assert argument_1[4] == 1
+    assert type(argument_1[5]) is int
+    assert argument_1[5] == 0
+    assert type(argument_1[6]) is int
+    assert argument_1[6] == 40
+    assert type(argument_1[7]) is int
+    assert argument_1[7] == 0
+
+def test_plus_086():
+    argument_0 = [3.4835765355343726, 3.5, 3.5]
+    argument_1 = [3.4835765355343726, 3.5, 3.5]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = sub_list(argument_0, argument_1)
+    assert type(actual) is list
+    assert len(actual) == 3
+    assert type(actual[0]) is float
+    assert actual[0].hex() == '0x0.0p+0'
+    assert type(actual[1]) is float
+    assert actual[1].hex() == '0x0.0p+0'
+    assert type(actual[2]) is float
+    assert actual[2].hex() == '0x0.0p+0'
+    assert actual is not argument_0
+    assert actual is not argument_1
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 3
+    assert type(argument_0[0]) is float
+    assert argument_0[0].hex() == '0x1.bde5d5fe9dd6ap+1'
+    assert type(argument_0[1]) is float
+    assert argument_0[1].hex() == '0x1.c000000000000p+1'
+    assert type(argument_0[2]) is float
+    assert argument_0[2].hex() == '0x1.c000000000000p+1'
+    assert type(argument_1) is list
+    assert len(argument_1) == 3
+    assert type(argument_1[0]) is float
+    assert argument_1[0].hex() == '0x1.bde5d5fe9dd6ap+1'
+    assert type(argument_1[1]) is float
+    assert argument_1[1].hex() == '0x1.c000000000000p+1'
+    assert type(argument_1[2]) is float
+    assert argument_1[2].hex() == '0x1.c000000000000p+1'

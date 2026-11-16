@@ -1,0 +1,81 @@
+from implementation import bell_Number
+
+def test_plus_017():
+    argument_0 = 99
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 1618706027446068305855680628161135741330684513088812399898409470089128730792407044351108134019449028191480663320741
+    assert type(argument_0) is int
+    assert argument_0 == 99
+
+def test_plus_018():
+    argument_0 = 83
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 15892292813296951899433594303207669496517041849871581501737510069308817348770226226653966474
+    assert type(argument_0) is int
+    assert argument_0 == 83
+
+def test_plus_019():
+    argument_0 = True
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 1
+    assert type(argument_0) is bool
+    assert argument_0 == True
+
+def test_plus_020():
+    argument_0 = 8
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 4140
+    assert type(argument_0) is int
+    assert argument_0 == 8
+
+def test_plus_021():
+    argument_0 = 13
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 27644437
+    assert type(argument_0) is int
+    assert argument_0 == 13
+
+def test_plus_022():
+    argument_0 = 28
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 6160539404599934652455
+    assert type(argument_0) is int
+    assert argument_0 == 28
+
+def test_plus_023():
+    argument_0 = False
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 1
+    assert type(argument_0) is bool
+    assert argument_0 == False
+
+def test_plus_024():
+    argument_0 = 21
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 474869816156751
+    assert type(argument_0) is int
+    assert argument_0 == 21
+
+def test_plus_025():
+    argument_0 = 15
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 1382958545
+    assert type(argument_0) is int
+    assert argument_0 == 15
+
+def test_plus_026():
+    argument_0 = 22
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 4506715738447323
+    assert type(argument_0) is int
+    assert argument_0 == 22

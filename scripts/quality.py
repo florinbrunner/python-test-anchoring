@@ -604,6 +604,96 @@ BATCH03_HISTORICAL_FILES = {
 }
 
 
+def batch04_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
+    """Recompute only the nine inactive plans from eighteen pinned inert source blobs."""
+    from scripts.curation import prepare_reference_batch04 as preparation
+
+    if not (root / preparation.RECORDS).exists():
+        return {}
+    plan, expected = preparation.prepared(root)
+    expected[f"{preparation.RECORDS}/plan.json"] = preparation.encoded(plan)
+    return expected
+
+
+def verified_batch04_finding(
+    name: str, entry: dict[str, Any], root: Path = ROOT, expected: dict[str, bytes] | None = None
+) -> bool:
+    """Bind finite batch04 identities to exact structured fields, never arbitrary hashes."""
+    from scripts.curation import prepare_reference_batch04 as preparation
+
+    allowed_plans = {
+        f"{preparation.RECORDS}/plan.json",
+        *(f"{preparation.RECORDS}/plans/mbpp-{task}.json" for task in preparation.TASKS),
+    }
+    if entry.get("type") != "Hex High Entropy String" or name not in {preparation.DRIVER, *allowed_plans}:
+        return False
+    try:
+        expected = batch04_expected_artifacts(root) if expected is None else expected
+        if not expected:
+            return False
+        raw = preparation.read(name, root)
+        text = raw.decode()
+        lines = text.splitlines()
+        line = entry.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        permitted: dict[int, str] = {}
+        if name == preparation.DRIVER:
+            # These are authored provenance constants, not research Python. Read the
+            # fixed JSON-shaped literal block as data; do not parse Python with AST.
+            start = lines.index("SOURCE_IDENTITIES = {")
+            end = lines.index("}", start)
+            block = "\n".join(["{"] + lines[start + 1 : end + 1])
+            identities = json.loads(re.sub(r",(\s*})", r"\1", block), object_pairs_hook=unique_json_object)
+            if identities != preparation.SOURCE_IDENTITIES:
+                return False
+            for task in preparation.TASKS:
+                preparation.sources(task, root)
+            for index in range(start + 1, end):
+                match = re.fullmatch(
+                    r'        "(?:sha256|git_blob)": "(?:sha256:)?([0-9a-f]{40}|[0-9a-f]{64})",', lines[index]
+                )
+                if match:
+                    value = match[1]
+                    if text.count(value) != 1:
+                        return False
+                    permitted[index + 1] = value
+            commit_line = f'COMMIT = "{preparation.COMMIT}"'
+            if text.count(preparation.COMMIT) != 1 or lines.count(commit_line) != 1:
+                return False
+            permitted[lines.index(commit_line) + 1] = preparation.COMMIT
+        else:
+            if raw != expected[name]:
+                return False
+            record = json.loads(raw, object_pairs_hook=unique_json_object)
+            # Mark only exact provenance/checksum fields in the deterministic plan.
+            marked = copy.deepcopy(record)
+            if name.endswith("/plan.json"):
+                marked["candidate_commit"] = None
+                for row in marked["plans"]:
+                    row["plan_sha256"] = None
+            else:
+                for source in marked["provenance"].values():
+                    for key in ("commit", "sha256", "git_blob"):
+                        source[key] = None
+                for key in ("proposal_sha256", "upstream_cases_sha256", "reference_sha256"):
+                    marked[key] = None
+                for row in marked["schedule"]:
+                    row["suite_sha256"] = None
+            marked_lines = preparation.encoded(marked).decode().splitlines()
+            for index, (before, after) in enumerate(zip(lines, marked_lines, strict=True), 1):
+                if before != after:
+                    match = re.fullmatch(
+                        r'\s*"[a-z_0-9]+": "(?:sha256:)?([0-9a-f]{40}|[0-9a-f]{64})",?', before
+                    )
+                    if match:
+                        permitted[index] = match[1]
+        value = permitted.get(line)
+        return value is not None and entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError, RecursionError):
+        return False
+
+
 def batch03_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
     """Recompute finite batch03 suites and proposed registry from four pinned sources."""
     from scripts.curation import prepare_reference_batch03 as preparation
@@ -998,6 +1088,7 @@ def main() -> None:
     public_fingerprints = {hashlib.sha1(value.encode()).hexdigest() for value in public}
     batch02_expected = batch02_expected_artifacts(ROOT)
     batch03_expected = batch03_expected_artifacts(ROOT)
+    batch04_expected = batch04_expected_artifacts(ROOT)
     findings = {
         name: [
             entry
@@ -1013,6 +1104,7 @@ def main() -> None:
             and not verified_batch02_history_finding(name, entry, ROOT)
             and not verified_batch03_finding(name, entry, ROOT, batch03_expected)
             and not verified_batch03_history_finding(name, entry, ROOT)
+            and not verified_batch04_finding(name, entry, ROOT, batch04_expected)
         ]
         for name, entries in findings.items()
     }

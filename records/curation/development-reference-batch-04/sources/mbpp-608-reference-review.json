@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/608",
+  "stage": "provisional static preparation; two human specification/reference verdicts and isolated validation pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "arithmetic",
+  "source_record": "mbpp-608-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Return the nth Bell number: the number of partitions of a set of n distinguishable elements into nonempty, unordered blocks. The empty set has one partition, so B(0) = 1. Return an exact integer.",
+    "entry_point": "bell_Number",
+    "signature": "bell_Number(n: int) -> int",
+    "imports": [
+      "from implementation import bell_Number"
+    ],
+    "domain": "One exact Python int, excluding bool, with 0 <= n <= 108. The finite resource bound is a proposed curated restriction requiring human review; every original non-Boolean input fits."
+  },
+  "reference_reasoning": "The source constructs Bell's triangle: row i begins with the previous row's last entry, and each later cell adds its left neighbor to the previous row's upper-left cell. Its first column gives Bell numbers with initial value 1. This is static reasoning; an independently derived partition-count oracle still needs review and isolated comparison.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        4
+      ],
+      "expected": 15
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": 52
+    }
+  ],
+  "upstream_inputs": {
+    "base_count": 3,
+    "plus_count": 105,
+    "total": 108,
+    "curated_in_domain": 106,
+    "outside_curated_domain": [
+      {
+        "partition": "plus_input",
+        "index": 19,
+        "reason": "true is bool, not an exact int"
+      },
+      {
+        "partition": "plus_input",
+        "index": 23,
+        "reason": "false is bool, not an exact int"
+      }
+    ],
+    "positions": "Zero-based original base/plus positions and types retained unchanged."
+  },
+  "validation_plan": "After separate registration and review, compare every original exact-integer case in verified isolation against independently authored Stirling second-kind counts S(n,k), with S(0,0)=1, S(n,0)=0 for n>0, and S(n,k)=k*S(n-1,k)+S(n-1,k-1); sum over k. Independently enumerate set partitions for small n as a separate control rather than relying only on two recurrences. Check exact int outputs, zero/one cases and upper bound. Preserve the two upstream Boolean originals separately with original types; no dropped cases, host execution or automatic retry.",
+  "defect_plan": "After actual two-human specification/reference approval, change one addition operand or operator in an otherwise unchanged triangle computation; derive an independent in-domain distinguishing example then. The designated mechanism is arithmetic, not a loop endpoint change. No defect source or defect witness is introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "2026-11-15T21:25:27+00:00: frozen-order candidate 12 Mbpp/608 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Codex prepared this static continuation under Florin; Aarnav retains human scientific ownership. Prior Aarnav preparation is preserved."
+}

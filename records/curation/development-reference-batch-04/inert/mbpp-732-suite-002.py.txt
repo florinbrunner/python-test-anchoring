@@ -1,0 +1,81 @@
+from implementation import replace_specialchar
+
+def test_plus_017():
+    argument_0 = 'First line. Second line, with a comma and a dot. 1,2 3,4 5.6 only spaces.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'First:line::Second:line::with:a:comma:and:a:dot::1:2:3:4:5:6:only:spaces:'
+    assert type(argument_0) is str
+    assert argument_0 == 'First line. Second line, with a comma and a dot. 1,2 3,4 5.6 only spaces.'
+
+def test_plus_018():
+    argument_0 = 'It'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'It'
+    assert type(argument_0) is str
+    assert argument_0 == 'It'
+
+def test_plus_019():
+    argument_0 = 'aprKPinjxV'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'aprKPinjxV'
+    assert type(argument_0) is str
+    assert argument_0 == 'aprKPinjxV'
+
+def test_plus_020():
+    argument_0 = 'line,,,'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'line:::'
+    assert type(argument_0) is str
+    assert argument_0 == 'line,,,'
+
+def test_plus_021():
+    argument_0 = 'charactrers'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'charactrers'
+    assert type(argument_0) is str
+    assert argument_0 == 'charactrers'
+
+def test_plus_022():
+    argument_0 = 'No spPythonecial characters here'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'No:spPythonecial:characters:here'
+    assert type(argument_0) is str
+    assert argument_0 == 'No spPythonecial characters here'
+
+def test_plus_023():
+    argument_0 = 'This'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'This'
+    assert type(argument_0) is str
+    assert argument_0 == 'This'
+
+def test_plus_024():
+    argument_0 = 'SeThiscond'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'SeThiscond'
+    assert type(argument_0) is str
+    assert argument_0 == 'SeThiscond'
+
+def test_plus_025():
+    argument_0 = 'chareactrers'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'chareactrers'
+    assert type(argument_0) is str
+    assert argument_0 == 'chareactrers'
+
+def test_plus_026():
+    argument_0 = 'cond'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'cond'
+    assert type(argument_0) is str
+    assert argument_0 == 'cond'
