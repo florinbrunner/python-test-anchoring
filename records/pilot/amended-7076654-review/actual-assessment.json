@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "evidence_kind": "actual development handoff; not held-out research or human scientific validation",
+  "task": "T050",
+  "run_id": "team18-pilot-d31990eb2274",
+  "job_id": "7076654",
+  "cluster": "ice-slurm",
+  "execution_source_commit": "git:0c5f01575aa4faa5e0ef75bae62f982723265a08",
+  "original_archive": {
+    "bytes": 58952,
+    "identity": "sha256:81b8cea39324b9f1e242663d1a055696004a5ad05493e67efa6494ca7fa6803a",
+    "unchanged": true
+  },
+  "generation_manifest_identity": "sha256:4f3183e36100f8eda562100c8828a644702440734910e6ea1b040616c82afbda",
+  "collection_review_identity": "sha256:e0e9c58b5b0f1401e81d64cf2c1337f120234820dfe88151209bdb4f5cbfd98f",
+  "prepared_identity": "sha256:7cc02d48fe395af52596518c6b77bcb362ab139cf001ccb5f9bfada7692d73f9",
+  "execution_decision_identity": "sha256:b73f0df2da652c713eadf9bb3a2660d9d2666a413b71635bfc6f987e67b9620c",
+  "actual_pair_index_identity": "sha256:868e3db4a73db6739e0d4743e1f23fb5c6f73b6517ad0690aa2241f8ce290ada",
+  "image_id": "sha256:6085546b4300758cdb6f4ce5ddd05095e0ecb5e5e249a35f4ed746497301ee0e",
+  "image_manifest_identity": "sha256:80eeeb172778fd9fbfda0e08937bc235d94ba90da6830a165d6a5ba279653b48",
+  "fixed_trusted_probe": {
+    "private_receipt_identity": "sha256:419ef32cbcb7091968487f17610a1e08b40ea52f49bc5151185198e752c84a3d",
+    "complete": true,
+    "generated_code_executed": false,
+    "course_cleanup_confirmed": true,
+    "unrelated_snapshot_equal_for_that_probe": true
+  },
+  "assessment": {
+    "expected_cells": 6,
+    "verified_completed_generations": 6,
+    "complete_reference_defect_receipts": 12,
+    "fresh_probe_request_containers_cleaned": 24,
+    "outer_infrastructure_errors": 0,
+    "trusted_report_disposition": "rejected",
+    "trusted_report_reason": "grammar_rejected",
+    "outer_outcome": "invalid_forbidden",
+    "pytest_cases_collected": 0,
+    "finer_syntax_cause": "The trusted report retains only grammar_rejected and identifies no finer syntax cause; any later text-only diagnosis is separate post-result evidence."
+  },
+  "technical_scoring": {
+    "complete": true,
+    "expected_cells": 6,
+    "scored_cells": 6,
+    "task_count": 1,
+    "conditions": {
+      "A": {
+        "expected_cells": 3,
+        "scored_cells": 3,
+        "seeds": [
+          11,
+          22,
+          33
+        ],
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "reason_counts": {
+          "forbidden": 3
+        }
+      },
+      "B": {
+        "expected_cells": 3,
+        "scored_cells": 3,
+        "seeds": [
+          11,
+          22,
+          33
+        ],
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "reason_counts": {
+          "forbidden": 3
+        }
+      }
+    },
+    "descriptive_delta_percentage_points": 0.0,
+    "interpretation": "Every cell is a completed forbidden-suite zero under the frozen policy. The zero difference and degenerate one-task bootstrap supply no informative valid-suite sensitivity, anchoring or held-out inference."
+  },
+  "reviewed_read_only_handoff": {
+    "reviewer_session": "f270ed7d-16a4-484c-95b8-f4feeeccee1d",
+    "plan_identity": "sha256:7c8210a202d4645cd25057ef89525735ce2c11378c701f32f7cad34dfce8844d",
+    "snapshot_identity": "sha256:8ff553eddd8d2cae74daf35ad523acfe6bc551f46a41fe93e0987efb8da26533",
+    "scoring_output_identity": "sha256:30e1e2d22c734f4fc48fc45191bfd532d536dfd23c21a6b4ab3d946b080b8f9b",
+    "reproduction_output_identity": "sha256:a4a67df2482da15359d34f9d36c165515a00499be9ef8edf4205f2df76ff5fc2",
+    "original_and_retained_root_outputs_byte_equal": true
+  },
+  "independent_review_identities": {
+    "actual_receipts": "sha256:dd5edc989a172920de009c2929daf5bbc29e1a7c9d9681a7ecfe0ff983940c45",
+    "plan_and_snapshot": "sha256:ef92d2645194b6d37964c3cf916094cb13a694511a54909eb5e7b8f9fadfef5a",
+    "retained_custody_and_replay": "sha256:8ec445df9b5a387b666085a6aab0c85281d3f039f6df8ed9db6323dc2ae14e7a",
+    "late_preservation_observation": "sha256:ef96ccbe616f7254b9214c168f60ece06237d2ab374aa9d5bd2d8e3bf4b2e9e0"
+  },
+  "execution_deactivation": {
+    "record_identity": "sha256:dc2b016f36856f1896aadb67b97bab7f50d86d2a7ed446198ae20cf526d5637a",
+    "active_execution_decision_absent": true,
+    "active_execution_authorization_absent": true,
+    "original_exact_gates_preserved_in_inactive_custody": true,
+    "new_execution_or_retry_authorized": false
+  },
+  "outside_git_retention": {
+    "scoring_replay_root": ".agent-state/T050/final-evidence",
+    "inventory_identity": "sha256:616750d3719adca0e3a634775bc98de2cc26e6697b8b0d868be5c566431c0f67",
+    "verified_files": 122,
+    "verified_bytes": 917296,
+    "exact_membership_and_no_symlinks": true,
+    "separate_provenance_root": ".agent-state/T050",
+    "original_archive_root": ".agent-state/development-followup/T046/job7076654/received-collection",
+    "note": "The 122-file closure includes original raw generations, custody, implementations, inactive gates and scoring references. Separate restoration/probe/authority/preservation/review records and the original collection remain retained too; hashes are not substitutes for those raw bytes."
+  },
+  "preservation_scope": {
+    "restoration_record_is_unchanged_build_stage_history": true,
+    "late_strict_foreign_snapshot_equal": false,
+    "assessment_finished_at_utc": "2026-11-16T02:05:37.550840Z",
+    "two_same_identity_foreign_services_restarted_after_assessment": true,
+    "earliest_selected_restart_event_seconds_after_assessment": 225.328199,
+    "cause": "Not established. No whole-interval foreign-container preservation or causal claim is made. The later observation does not contradict the reviewed exact-owned completion/cleanup receipts."
+  },
+  "restoration_source_snapshot_encoding": {
+    "record": "records/pilot/amended-7076654-review/runtime-restoration.json",
+    "field": "source_snapshot_identity",
+    "object_keys": {
+      "image_inputs": "manifest.inputs_sha256 (15 unchanged entries)",
+      "host_inputs": "manifest.host_inputs_sha256 (19 unchanged entries)"
+    },
+    "json_dumps_options": {
+      "sort_keys": true,
+      "separators": [
+        ",",
+        ":"
+      ],
+      "ensure_ascii": true
+    },
+    "text_encoding": "UTF-8",
+    "trailing_newline": false,
+    "encoded_bytes": 3833,
+    "identity": "sha256:5cd32403a6df426541980babffec0f14aa96f86d454caca6058fa03d71dfbf2e"
+  },
+  "allocation_accounting": {
+    "historical_initial_6996949_seconds": 2,
+    "historical_continuation_7003345_seconds": 410,
+    "historical_logical_run_seconds": 412,
+    "amended_7076654_seconds": 293,
+    "sum_for_two_logical_runs_three_known_allocations_seconds": 705,
+    "project_wide_total_claimed": false,
+    "refund_or_new_launch_authority": false
+  },
+  "limitations": [
+    "Development only: one already exposed Mbpp/4 task with A/B seeds 11, 22 and 33; no valid-suite detection sensitivity or anchoring conclusion.",
+    "No output repair, regeneration, seed selection, grammar/scoring change, model/GPU call or additional assessment attempt.",
+    "No generated/reference Python was parsed, compiled, imported, collected or executed on the host for actual evidence review or replay; raw bytes and JSON were read inertly. Existing mandatory historical fixture syntax-only coverage remains unchanged.",
+    "Actual human scientific reviews, assertion/attribution audits, held-out selection/freezes/full runs/report obligations and November 19/26 readiness remain separate."
+  ]
+}

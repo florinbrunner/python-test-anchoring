@@ -431,8 +431,14 @@ The bounded adapter for retained job `7076654;ice-slurm` is
 `scripts/pilot/assess_amended.py`. Follow the
 [exact amended development handoff](artifact-scoring.md#exact-amended-development-handoff)
 for the collection-review schema, preparation, separate execution decision and T042
-snapshot commands. The approved collector's actual output and final byte identities
-remain pending. No task completion or preparation flag substitutes for that evidence.
+snapshot commands. The original 58,952-byte collector archive and all six completed
+generation receipts are independently byte-verified. A separately reviewed one-shot
+assessment produced twelve complete reference/defect receipts: all six suites were
+rejected by the frozen grammar before pytest collection. The
+[actual summary](../../records/pilot/amended-7076654-review/actual-assessment.json)
+retains all six forbidden-suite zeros and the complete read-only scoring/replay
+handoff. No valid-suite sensitivity, designated-defect attribution or anchoring
+inference is supplied by this one-task development result.
 
 Preparation reads collector JSON and raw generation bytes without parsing or
 executing Python, and publishes only pending execution records in an owned isolated
@@ -441,4 +447,83 @@ assessment needs a distinct affirmative lead-reviewed exact-head execution decis
 and the existing verified sandbox path. Keep all six A/B seeds, partial attempts,
 infrastructure failures and raw receipts; stop on unresolved infrastructure without
 retrying or regenerating. Preserve the original amended source/input/owner records,
-job 7003345 evidence and its 412 historical GPU seconds unchanged.
+the historical logical run's evidence and 412 allocated GPU seconds unchanged:
+2 seconds in job 6996949 and 410 in continuation 7003345. The amended job's
+293 seconds are separate. Their 705-second sum covers two logical development runs
+and three known allocations, not the whole project's usage or new launch authority.
+
+The [restoration summary](../../records/pilot/amended-7076654-review/runtime-restoration.json)
+records the separately reviewed unchanged-input runtime rebuild. The image has a
+new identity; historical validation pointers do not prove its live boundary.
+Fresh image/source, trusted-probe, actual-preparation and exact execution reviews
+were separately completed for the retained attempt. Both live execution gate paths
+are now absent; exact original gates remain in inactive custody. No repeat run or
+new generation is authorized. The full raw closure and independent byte-identical
+replay remain under primary `.agent-state/T050/final-evidence`, with separate
+restoration/authority/probe/preservation metadata retained under T050.
+
+## Prospective response-envelope admission
+
+Florin approved `raw-or-single-fence-v1` on November 15, 2026 (local time), in
+[Issue 160](https://github.com/florinbrunner/python-test-anchoring/issues/160#issuecomment-6906551262).
+The approved proposal SHA256 is
+`adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb`.
+This is engineering preparation for future frozen runs. No policy freeze, generation
+or execution activation is published by this implementation. All twelve historical
+and amended raw suites, receipts and zero scores retain their original protocol.
+
+The host-only [response helper](../../src/test_anchoring/inference/response_envelope.py)
+provides `extract`, `prepare`, `verify` and `execution_input`; it reads bytes/JSON
+without parsing, compiling, importing, collecting or executing Python. `prepare`
+accepts a root, context, logical request ID, original generation locator and new
+destination. The context has exactly `manifest`, `policy` and `authorization` pinned
+references; each reference has `path` and `sha256`. The generation locator has
+`directory`, `receipt_sha256` and `attempt_sha256`. Reused secondary cells additionally
+supply their original primary `source_context`.
+
+Before affected generation, freeze a version-1 JSON policy with
+`evidence_type: "response_policy_freeze"`, `policy_id: "raw-or-single-fence-v1"`,
+`proposal_sha256` equal to the approved proposal, the exact pinned `manifest`
+reference and `scope: "all_requests_conditions_seeds_models"`. Include that exact
+policy reference in the original generation authorization evidence. Its full
+manifest binding covers every request, condition, seed and model; use this same
+rule in every primary and secondary freeze. A secondary reuse additionally needs
+the original primary's prospective opt-in. A new secondary policy cannot convert
+an old primary completion. Both original authorization and attempt evidence must
+match; a marker added to an attempt or a later freeze is insufficient.
+
+`verify` rechecks the complete original authorization, settings, model and evidence
+hashes against the original attempt authority, and pins the original attempt,
+receipt, backend output and raw suite. Keep original gate/configuration records
+available under their original paths within the retained root. External lead review
+must establish that those exact records were approved before the affected outputs;
+hashes and timestamps do not establish human approval or temporal provenance.
+
+The original 131,072-byte input limit applies before extraction. Only an opening
+line exactly three backticks, optionally followed by `python`, then LF or CRLF,
+and a closing line exactly three backticks at EOF or with one LF/CRLF terminator
+can be removed. Interior bytes and line endings remain unchanged. A leading
+candidate with BOM, whitespace, another label, malformed closing line, extra
+blocks/delimiter lines or suffix is rejected. No block search occurs: nonleading
+markers, including raw multiline docstrings and prose before a fence, pass through
+as the complete raw response. Prose therefore still fails the unchanged Python
+grammar; byte admission does not establish Python validity. Empty bodies remain
+empty and follow existing invalid-suite rules in the isolated evaluator.
+
+`prepare` reserves a new directory outside the original generation, writes
+`executable-body.py` for accepted forms and writes `response-admission.json` with
+explicit `DERIVED_response_admission` type. It never overwrites original artifacts
+or an existing destination. Interrupted/partial publication requires review and
+has no automatic retry or repair. Sidecars retain raw/body identities, byte offsets,
+form, policy, both logical and original generation IDs and original authority.
+Use `verify` before composing an inert v1 execution-input row through
+`execution_input`; rejected envelopes have no body or execution row.
+
+A future external lead review must pin the complete prepared admission index and
+sidecars in the execution decision/evidence, then derive existing v1 inputs with
+the body hash and derived sidecar in the legacy `generation_receipt` field. The
+unchanged backend checks exact body bytes, schedule, implementation and isolation;
+it does not independently establish extraction. The helper plus externally
+reviewed evidence supply that chain. Existing scientific reviews, budgets and
+separate execution gates remain required. Never pool historical and prospective
+admission rates as one protocol.

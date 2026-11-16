@@ -17,6 +17,7 @@ from ..analysis.paired import AnalysisManifest, IncompleteAnalysis, analyze_prim
 from ..execution.contract import ExecutionEvidence as RunnerEvidence
 from ..inference.adapter import MANIFEST_LIMIT, completed, unique_object
 from ..inference.manifest import digest, keys, sha, validate_manifest
+from ..inference.response_envelope import verify as verify_admission
 from ..inference.secondary import _primary_reuse, validate_secondary_manifest
 from .records import EvaluationRecord, ExecutionEvidence, score_suite
 
@@ -113,8 +114,12 @@ def collect(
     searches for a preferred attempt or treats a partial snapshot as a final run.
     """
     plan, _ = pinned(root, {"path": plan_path, "sha256": plan_sha256})
-    keys(plan, {"version", "evidence_kind", "manifest", "implementations"}, "scoring plan")
-    if type(plan["version"]) is not int or plan["version"] != 1:
+    version = plan.get("version") if type(plan) is dict else None
+    fields = {"version", "evidence_kind", "manifest", "implementations"}
+    if version == 2:
+        fields |= {"response_context", "primary_response_context"}
+    keys(plan, fields, "scoring plan")
+    if type(version) is not int or version not in {1, 2}:
         raise ValueError("unsupported scoring plan version")
     if plan["evidence_kind"] not in {"fixture", "development", "heldout"}:
         raise ValueError("unrecognized evidence kind")
@@ -134,6 +139,8 @@ def collect(
         (plan["evidence_kind"] == "development") != (manifest["purpose"] == "pilot")
     ):
         raise ValueError("evidence label differs from manifest purpose")
+    if version == 2 and plan["response_context"]["manifest"] != plan["manifest"]:
+        raise ValueError("response policy differs from scoring manifest")
     manifest_sha = digest(manifest)
     requests = {r["request_id"]: r for r in manifest["requests"]}
     tasks = {r["task_id"] for r in requests.values()}
@@ -175,7 +182,10 @@ def collect(
         if request_id not in generations:
             continue
         row = generations[request_id]
-        keys(row, {"request_id", "directory", "receipt_sha256"}, "generation artifact")
+        generation_fields = {"request_id", "directory", "receipt_sha256"}
+        if version == 2:
+            generation_fields |= {"attempt_sha256", "admission"}
+        keys(row, generation_fields, "generation artifact")
         source_request, source_manifest_sha = request, manifest_sha
         if secondary and request["reuse"] is not None:
             source_request = originals[request["reuse"]["request_id"]]
@@ -207,6 +217,39 @@ def collect(
                 raise ValueError("infrastructure generation cannot have a model assessment")
             continue
         suite = receipt["suite_sha256"]
+        admission = None
+        if version == 2:
+            cell.update(
+                raw_suite_sha256=suite,
+                response_context=plan["response_context"],
+                primary_response_context=plan["primary_response_context"],
+                admission=row["admission"],
+            )
+            if row["admission"] is None:
+                if request_id in assessments:
+                    raise ValueError("assessment has no verified admission")
+                cell["status"] = "admission_missing"
+                continue
+            admission = verify_admission(
+                root,
+                plan["response_context"],
+                request_id,
+                {k: row[k] for k in ("directory", "receipt_sha256", "attempt_sha256")},
+                row["admission"],
+                source_context=plan["primary_response_context"]
+                if secondary and request["reuse"] is not None
+                else None,
+            )
+            cell.update(
+                raw_suite=admission["raw_suite"],
+                body=admission["body"],
+                response_form=admission["form"],
+                response_disposition=admission["disposition"],
+                body_start=admission["start"],
+                body_end=admission["end"],
+            )
+            if admission["disposition"] == "accepted":
+                suite = admission["suite_sha256"]
         record = EvaluationRecord(
             manifest["run_id"],
             request["task_id"],
@@ -215,28 +258,43 @@ def collect(
             suite,
             f"{row['directory']}/receipt.json",
         )
-        if request_id in assessments:
+        if admission is not None and admission["disposition"] == "rejected":
+            if request_id in assessments:
+                raise ValueError("rejected envelope cannot claim execution/assessment")
+            record = EvaluationRecord(
+                record.run_id,
+                record.task_id,
+                record.condition,
+                record.seed,
+                suite,
+                record.generation_record,
+                permitted=False,
+                invalid_reason=admission["reason"],
+            )
+            cell.update(status="scored", score=0, reason=admission["reason"])
+        elif request_id in assessments:
             assessment_ref = assessments[request_id]
             keys(assessment_ref, {"request_id", "artifact"}, "assessment reference")
             assessment, _ = pinned(root, assessment_ref["artifact"])
-            keys(
-                assessment,
-                {
-                    "version",
-                    "request_id",
-                    "manifest_sha256",
-                    "suite_sha256",
-                    "permitted",
-                    "invalid_reason",
-                    "reference",
-                    "defect",
-                    "attribution",
-                },
-                "assessment",
-            )
+            assessment_fields = {
+                "version",
+                "request_id",
+                "manifest_sha256",
+                "suite_sha256",
+                "permitted",
+                "invalid_reason",
+                "reference",
+                "defect",
+                "attribution",
+            }
+            if version == 2:
+                assessment_fields.add("admission")
+            keys(assessment, assessment_fields, "assessment")
+            if version == 2 and assessment["admission"] != row["admission"]:
+                raise ValueError("assessment admission mismatch")
             if (
                 type(assessment["version"]) is not int
-                or assessment["version"] != 1
+                or assessment["version"] != version
                 or assessment["request_id"] != request_id
                 or assessment["manifest_sha256"] != manifest_sha
                 or assessment["suite_sha256"] != suite
@@ -282,7 +340,7 @@ def collect(
             )
         records.append(asdict(record))
     return {
-        "version": 1,
+        "version": version,
         "evidence_kind": plan["evidence_kind"],
         "run_id": manifest["run_id"],
         "manifest_sha256": manifest_sha,

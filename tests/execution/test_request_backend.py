@@ -94,6 +94,34 @@ def gate(root, purpose="pilot"):
 
 
 class RequestBackendTests(unittest.TestCase):
+    def test_derived_body_receipt_composes_with_existing_gate_without_executing(self):
+        # Fixed backend binds body/schedule; helper and lead review bind extraction.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            request, _, index = gate(root)
+            receipt = {
+                "version": 1,
+                "evidence_type": "DERIVED_response_admission",
+                "request_id": "fixed-request",
+                "suite_sha256": hashlib.sha256(request.suite).hexdigest(),
+                "raw_suite_sha256": hashlib.sha256(b"authored inert raw envelope").hexdigest(),
+            }
+            reference = index["inputs"][0]["generation_receipt"]
+            reference["sha256"] = write_record(root, reference["path"], receipt)
+            write_record(root, "records/pilot/execution-inputs.json", index)
+            with (
+                patch("src.test_anchoring.execution.request_backend.ROOT", root),
+                patch("src.test_anchoring.execution.request_backend.verify_inputs"),
+            ):
+                authorize(request, "pilot")
+                with self.assertRaises(ValueError):
+                    authorize(ExecutionRequest(request.suite + b"changed", request.implementation), "pilot")
+                receipt["suite_sha256"] = hashlib.sha256(b"wrong body").hexdigest()
+                reference["sha256"] = write_record(root, reference["path"], receipt)
+                write_record(root, "records/pilot/execution-inputs.json", index)
+                with self.assertRaises(ValueError):
+                    authorize(request, "pilot")
+
     def test_engineering_pair_guard_is_independent_of_registry_and_records(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

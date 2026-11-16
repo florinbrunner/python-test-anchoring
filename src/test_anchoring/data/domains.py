@@ -24,6 +24,14 @@ _OUTPUTS = {
     TUPLE_DOMAIN: "integer_tuple",
     "odd_integer_list_v1": "integer_list",
     "remove_first_last_character_v1": "string",
+    "bounded_bell_number_v1": "integer",
+    "bounded_pair_differences_v1": "numeric_list",
+    "bounded_lucas_number_v1": "integer",
+    "bounded_doubling_sequences_v1": "integer",
+    "bounded_odd_interval_sum_v1": "integer",
+    "bounded_special_character_replacement_v1": "string",
+    "bounded_integer_min_heap_v1": "boolean",
+    "bounded_first_odd_integer_v1": "integer",
 }
 DOMAIN_IDS = frozenset(_OUTPUTS)
 
@@ -49,6 +57,26 @@ def accepts_input(domain_id: str, args: Any) -> bool:
         )
     if type(args) not in (list, tuple):
         return False
+    if domain_id == "bounded_pair_differences_v1":
+        return (
+            len(args) == 2
+            and all(
+                type(values) is list
+                and 1 <= len(values) <= 100
+                and all(
+                    type(v) in (int, float)
+                    and (type(v) is not float or math.isfinite(v))
+                    and abs(v) <= 1_000_000
+                    for v in values
+                )
+                for values in args
+            )
+            and len(args[0]) == len(args[1])
+        )
+    if domain_id == "bounded_doubling_sequences_v1":
+        return len(args) == 2 and all(type(v) is int and 1 <= v <= 202 for v in args)
+    if domain_id == "bounded_odd_interval_sum_v1":
+        return len(args) == 2 and all(type(v) is int for v in args) and 0 <= args[0] <= args[1] <= 100_001
     if domain_id == TUPLE_DOMAIN:
         return (
             len(args) == 2
@@ -79,6 +107,12 @@ def accepts_input(domain_id: str, args: Any) -> bool:
     if len(args) != 1:
         return False
     value = args[0]
+    if domain_id == "bounded_bell_number_v1":
+        return type(value) is int and 0 <= value <= 108
+    if domain_id == "bounded_lucas_number_v1":
+        return type(value) is int and 0 <= value <= 33
+    if domain_id == "bounded_special_character_replacement_v1":
+        return type(value) is str and len(value) <= 4096
     if domain_id == "natural_cubes_difference_v1":
         return type(value) is int and value >= 0
     if domain_id == "integer_divisible_by_11_v1":
@@ -89,6 +123,10 @@ def accepts_input(domain_id: str, args: Any) -> bool:
         return type(value) is str
     if type(value) is not list:
         return False
+    if domain_id in {"bounded_integer_min_heap_v1", "bounded_first_odd_integer_v1"}:
+        if len(value) > 100 or not all(type(v) is int and abs(v) <= 1_000_000 for v in value):
+            return False
+        return domain_id == "bounded_integer_min_heap_v1" or any(v % 2 for v in value)
     if domain_id == "digit_list_maximum_v1":
         return 1 <= len(value) <= 100 and all(type(v) is int and 0 <= v <= 9 for v in value)
     if domain_id == "odd_integer_list_v1":

@@ -163,3 +163,24 @@ The original instructor feedback and the repository protocol motivate this rubri
 New procedure, machine-readable policy and hypothetical examples were prepared with
 Codex assistance. Humans must understand and revise submission-facing prose; no
 actual outputs, annotations, scientific signoffs or model runs are produced here.
+
+## Prospective raw and body locators
+
+For future frozen `raw-or-single-fence-v1` evidence, retain both the original
+response locator/hash and the derived executable body locator/hash, the sidecar
+reference, response form, body byte start/end offsets, original attempt/receipt and
+policy/authorization references. The [version-2 scoring handoff](../operations/artifact-scoring.md#prospective-response-evidence-version-2)
+retains these links without changing the rubric, sampling denominator, condition
+blinding or primary score. Keep provenance metadata in the audit custody packet;
+show condition-sensitive metadata only after the existing blinded labeling stage.
+
+Locate assertions against the exact admitted body and map quoted bytes back to the
+original response using the retained offsets. Offsets count bytes, not decoded
+characters or normalized lines. Accepted raw form has a byte-identical body;
+rejected envelopes have no executable body and keep invalid/unparseable or
+no-assertion suite records as appropriate. A body with invalid syntax remains an
+invalid suite; its form does not establish validity or an anchoring label. No
+snippet repair or substitute execution is authorized. Keep historical raw-only
+audit packets and prospective policy strata separate, with all original denominator
+and ambiguous/unassessable rules intact. No actual annotations or human verdicts
+are produced by this engineering addition.

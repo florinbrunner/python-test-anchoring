@@ -83,8 +83,57 @@ T048 supplies `scripts/pilot/assess_amended.py` for job `7076654;ice-slurm` only
 Preparation has no execution authority. The original collector archive, terminal
 job outcome, manifest and receipt identities must first arrive through the approved
 collector and receive an independent exact-evidence review. Those identities are
-currently pending; engineering fixtures do not fill that gap. Historical job
-7003345, its replay and the original 412 GPU seconds remain separate.
+now available in the original 58,952-byte collection and independently reviewed.
+All six generation receipts and raw-byte identities are complete. The subsequent
+one-shot isolated assessment and read-only replay are recorded in the
+[actual development summary](../../records/pilot/amended-7076654-review/actual-assessment.json):
+all six suites were rejected by the frozen grammar before pytest collection and
+score zero with every cell retained. This supplies no valid-suite sensitivity,
+scientific attribution or anchoring conclusion. The original
+logical run used 2 GPU seconds in job 6996949 and 410 in continuation 7003345;
+its replay and 412-second total remain separate from this job's 293 allocated
+GPU seconds. Queue waiting time is not GPU allocation time.
+
+T050 preserves the collector's actual `queue_exit=1` rather than rewriting it as
+success. The sole admitted nonzero queue case is the exact
+`slurm_load_jobs error: Invalid job id specified` diagnostic with an otherwise
+empty live queue, successful checksum/accounting collection, unique matching
+`7076654` parent accounting in `COMPLETED 0:0`, the original one-A100/eight-CPU/
+32-GiB allocation, coherent elapsed timestamps and all six matching completed
+outcome receipts. Other errors, live/foreign/duplicate parents, inconsistent
+steps or incomplete outcomes fail before materialization. The original status,
+diagnostic and explicit missing login-shell files remain in custody unchanged.
+The fixed collector membership also admits `records/pilot/scheduler.txt`; it
+does not admit arbitrary neighboring metadata or execution gates.
+
+Raw custody, generation directories and supplied implementation bytes are ignored
+by Git and host source discovery. Review summaries remain separately visible under
+`records/pilot/amended-7076654-review/`. Do not materialize a real archive before
+these exclusions and its exact collection review are accepted, or reserve a
+preparation against a stale runtime-image identity. The task, archive and
+generation completion supply no execution authority.
+The [restoration summary](../../records/pilot/amended-7076654-review/runtime-restoration.json)
+records the separately reviewed rebuild of the same immutable base and unchanged
+runtime inputs. Its new image identity is not a fresh boundary proof: image/source
+review and a separately authorized trusted probe precede actual preparation and
+the later exact execution decision. Those distinct reviews were completed for the
+one retained attempt. Historical reference-validation pointers in the image
+manifest remain explicitly historical.
+
+That attempt now has twelve complete reference/defect outer receipts, all reporting
+`grammar_rejected`, zero collected cases and 24 exact-owned probe/request container
+removals. Both live execution gates were removed after their original bytes were
+preserved in inactive custody. The complete 122-file, 917,296-byte scoring/replay
+closure remains outside Git under primary `.agent-state/T050/final-evidence`;
+independent replay byte-matches both original outputs. Separate raw authority,
+restoration, probe and preservation records remain retained under primary T050.
+Do not repeat preparation or execution in a new directory: no repair, regeneration,
+additional assessment or retry is authorized by these results or inactive records.
+
+The trusted report does not retain a finer syntax cause. Late unrelated-container
+snapshots differ in two start times after assessment completion; their cause is
+unestablished. This does not contradict the reviewed exact-owned cleanup, but it
+does not prove uninterrupted preservation of unrelated services over the full interval.
 
 Run preparation from an owned isolated implementation worktree on the current
 claimed task's registered `work/florinbrunner/TNNN-eE-SESSION8` branch. T048 prepares
@@ -189,3 +238,36 @@ before invoking scoring or the equivalent `python -m scripts.reproduce` command.
 All six cells remain in the denominator, including unresolved cells. Completion of
 this engineering handoff supplies no anchoring result, held-out evidence, human
 scientific verdict or new compute authority.
+
+## Prospective response evidence, version 2
+
+Legacy plan/assessment/output version 1 remains unchanged. For future runs using
+[prospective response admission](inference.md#prospective-response-envelope-admission),
+a version-2 plan adds `response_context` and `primary_response_context` to the
+existing fields. The first is the helper's exact context and must name the plan's
+manifest reference. The second is the original primary context for secondary
+reuse, otherwise null. The snapshot stays version 1 because its plan hash binds
+the selected schema. Version-2 generation rows add `attempt_sha256` and `admission`
+(the pinned derived sidecar, or null when not available). Version-2 assessments
+add the same `admission` reference and use the executable body `suite_sha256`.
+
+The reader independently verifies original completion, full prospective
+policy/authorization/attempt evidence, deterministic extraction, sidecar bytes,
+body bytes/hash/offsets, then execution and designated-defect attribution against
+the body identity. An accepted form is not a valid suite: unchanged isolated
+screening, collection, case/domain and reference/defect checks still apply. A
+verified rejected envelope contributes an invalid zero (`malformed` or
+`over_limit`) with its raw identity and no execution/assessment claim. Accepted
+empty/invalid bodies retain the ordinary invalid-suite rules. Generation or
+execution infrastructure failure, missing generation/admission/assessment and
+unresolved attribution remain unresolved. Every expected cell stays in the
+manifest denominator; partial evidence cannot produce the primary estimate.
+
+Output version 2 retains original generation identity, raw hash/reference, body
+reference, form/disposition, offsets and policy contexts in each admitted cell,
+including invalid cells. Keep the complete plan/snapshot and pinned sidecars with
+the [assertion-audit handoff](../research/assertion-audit.md#prospective-raw-and-body-locators).
+Independent review must establish original receipt provenance and pre-output
+approval; matching JSON hashes alone do not establish either. No retained
+historical result is converted by selecting version 2, and old/new policy rates
+must be reported separately. Scoring and the primary A–B decision rule are unchanged.
