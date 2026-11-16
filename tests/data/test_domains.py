@@ -1,11 +1,15 @@
 """Authored inert values exercise proposed computational boundaries only."""
 
+import json
 import math
 import unittest
 from typing import Any
+from unittest.mock import patch
 
 from src.test_anchoring.data.domains import (
     DOMAIN_IDS,
+    EQUALITY_TREE_DOMAIN,
+    LEGACY_DOMAIN,
     TUPLE_DOMAIN,
     accepts_input,
     accepts_output,
@@ -35,6 +39,7 @@ CASES = (
     ("bounded_special_character_replacement_v1", [" ,a.\t🧪"], "::a:\t🧪", "a"),
     ("bounded_integer_min_heap_v1", [[2, 1]], False, True),
     ("bounded_first_odd_integer_v1", [[2, -3, 5]], -3, 5),
+    (EQUALITY_TREE_DOMAIN, [[None, None], None], True, False),
 )
 
 
@@ -151,7 +156,7 @@ class DomainTests(unittest.TestCase):
         class StrSubclass(str):
             pass
 
-        for domain, args, expected, _ in CASES[-8:]:
+        for domain, args, expected, _ in CASES[11:19]:
             for malformed in ([], args + [0], {}, None, ListSubclass(args)):
                 self.assertFalse(accepts_input(domain, malformed))
             for invalid in (None, {}, [True], IntSubclass(1), FloatSubclass(1), StrSubclass("x")):
@@ -173,13 +178,11 @@ class DomainTests(unittest.TestCase):
             self.assertFalse(accepts_input(domain, [ListSubclass([1])]))
             self.assertFalse(accepts_input(domain, [[IntSubclass(1)]]))
 
-    def test_added_families_do_not_widen_witness_transport_or_register_tree_family(self):
-        for domain, _, _, _ in CASES[-8:]:
-            for value in (None, {"tuple": [1]}, [[[1]]], "x" * 10_001, 1 << 4096):
+    def test_old_families_keep_their_witness_transport(self):
+        for domain in DOMAIN_IDS - {LEGACY_DOMAIN, EQUALITY_TREE_DOMAIN}:
+            for value in (None, {"unexpected": [1]}, [[[1]]], "x" * 10_001, 1 << 4096):
                 with self.assertRaises(ValueError):
                     decode_witness(domain, value)
-        with self.assertRaises(ValueError):
-            accepts_input("bounded_builtin_equality_v1", [[], None])
 
     def test_comparable_lists_do_not_test_sortedness(self):
         value: Any
@@ -271,6 +274,184 @@ class DomainTests(unittest.TestCase):
         self.assertFalse(accepts_input("odd_integer_list_v1", [ListSubclass([1])]))
         self.assertFalse(accepts_output("odd_integer_list_v1", ListSubclass([1])))
         self.assertTrue(accepts_input("integer_list_top_n_v1", [ListSubclass([1, 2]), 1]))
+
+
+class EqualityTreeTests(unittest.TestCase):
+    """Only authored values; these tests do not evaluate a research reference."""
+
+    def nested(self, value: Any, lists: int) -> Any:
+        for _ in range(lists):
+            value = [value]
+        return value
+
+    def test_empty_selector_exact_types_and_mixed_nested_values(self):
+        element: Any
+        for element in (None, False, 1, -0.0, "🧪", [], [None, True, 1, 1.0, "x", []]):
+            for selector in ([], [element], [element] * 100):
+                self.assertTrue(accepts_input(EQUALITY_TREE_DOMAIN, [selector, element]))
+        for args in ([[1], True], [[True], 1], [[1], 1.0], [[1.0], 1], [[None], []]):
+            self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, args))
+        # Membership checks exact top-level types, not equality of values or children.
+        self.assertTrue(accepts_input(EQUALITY_TREE_DOMAIN, [[[1, None], [False]], ["x"]]))
+
+    def test_depth_roots_and_selector_container_count(self):
+        at_eight = self.nested(None, 8)
+        self.assertTrue(accepts_input(EQUALITY_TREE_DOMAIN, [[], at_eight]))
+        self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, [[], [at_eight]]))
+        at_seven = self.nested(None, 7)
+        self.assertTrue(accepts_input(EQUALITY_TREE_DOMAIN, [[at_seven], at_seven]))
+        self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, [[at_eight], at_seven]))
+
+    def test_aggregate_node_limit_and_alias_occurrences(self):
+        shared = [None] * 100
+        # Selector: 1 + 9 * 101 = 910; element: 1 + 89 = 90.
+        args = [[shared] * 9, [False] * 89]
+        self.assertTrue(accepts_input(EQUALITY_TREE_DOMAIN, args))
+        encoded = encode_witness(EQUALITY_TREE_DOMAIN, args, arguments=True)
+        self.assertTrue(
+            accepts_input(EQUALITY_TREE_DOMAIN, decode_witness(EQUALITY_TREE_DOMAIN, encoded, arguments=True))
+        )
+        self.assertTrue(accepts_input(EQUALITY_TREE_DOMAIN, [args[0], [False] * 88]))
+        self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, [args[0], [False] * 90]))
+        # Individually small arguments must still share one budget.
+        self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, [[shared] * 5, [None] * 494]))
+        self.assertTrue(accepts_input(EQUALITY_TREE_DOMAIN, [[shared], shared]))
+        # An empty list is a node too: 1 + 100 * 1 + 899 = 1000.
+        self.assertTrue(accepts_input(EQUALITY_TREE_DOMAIN, [[[]] * 100, [None] * 898]))
+        self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, [[[]] * 100, [None] * 899]))
+
+    def test_cycles_and_exponential_alias_graphs_fail_before_copying(self):
+        direct: list[Any] = []
+        direct.append(direct)
+        indirect: list[Any] = []
+        child = [indirect]
+        indirect.append(child)
+        fanout: Any = None
+        for _ in range(8):
+            fanout = [fanout] * 100
+        deep = self.nested(None, 2000)
+        huge = [None] * 100_000
+        for args in ([[], direct], [[direct], []], [[], indirect], [[], fanout], [[], deep], [[], huge]):
+            with (
+                self.subTest(kind=id(args)),
+                patch(
+                    "src.test_anchoring.data.domains.deepcopy",
+                    side_effect=AssertionError("copied invalid value"),
+                ),
+            ):
+                self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, args))
+                for transport in (encode_witness, decode_witness):
+                    with self.assertRaises(ValueError):
+                        transport(EQUALITY_TREE_DOMAIN, args, arguments=True)
+
+    def test_bounds_and_wrong_arity(self):
+        args: Any
+        element: Any
+        for element in (-1_000_000, 1_000_000, -1_000_000.0, 1_000_000.0, "🧪" * 4096):
+            self.assertTrue(accepts_input(EQUALITY_TREE_DOMAIN, [[element], element]))
+        for element in (
+            -1_000_001,
+            1_000_001,
+            -1_000_000.01,
+            1_000_000.01,
+            1 << 100_000,
+            math.nan,
+            math.inf,
+            -math.inf,
+            "🧪" * 4097,
+            {},
+            (),
+            b"",
+            object(),
+        ):
+            self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, [[], element]))
+            self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, [[element], element]))
+        for args in (None, {}, [], [[], None, 0], [()], [(), None], [[None] * 101, None]):
+            self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, args))
+        self.assertTrue(accepts_input(EQUALITY_TREE_DOMAIN, ([], None)))
+        with self.assertRaises(ValueError):
+            decode_witness(EQUALITY_TREE_DOMAIN, ([], None), arguments=True)
+
+    def test_custom_objects_and_subclasses_never_run_hooks(self):
+        args: Any
+
+        class HostileMeta(type):
+            def __eq__(cls, other):
+                raise AssertionError("custom metaclass equality")
+
+        class HostileClass(metaclass=HostileMeta):
+            pass
+
+        class Hooks:
+            def __eq__(self, other):
+                raise AssertionError("custom equality")
+
+            def __deepcopy__(self, memo):
+                raise AssertionError("custom deepcopy")
+
+            def __bool__(self):
+                raise AssertionError("custom truthiness")
+
+        class IntSubclass(Hooks, int):
+            pass
+
+        class FloatSubclass(Hooks, float):
+            pass
+
+        class StrSubclass(Hooks, str):
+            pass
+
+        class ListSubclass(Hooks, list):
+            def __len__(self):
+                raise AssertionError("custom length")
+
+            def __iter__(self):
+                raise AssertionError("custom iteration")
+
+        for value in (
+            HostileClass(),
+            Hooks(),
+            IntSubclass(1),
+            FloatSubclass(1),
+            StrSubclass("x"),
+            ListSubclass(),
+        ):
+            self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, value))
+            for args in ([[], value], [[value], value], [[], [value]], [value, None]):
+                self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, args))
+                for transport in (encode_witness, decode_witness):
+                    with self.assertRaises(ValueError):
+                        transport(EQUALITY_TREE_DOMAIN, args, arguments=True)
+            for transport in (encode_witness, decode_witness):
+                with self.assertRaises(ValueError):
+                    transport(EQUALITY_TREE_DOMAIN, value)
+        self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, ListSubclass()))
+
+    def test_roundtrip_preserves_values_signed_zero_and_source(self):
+        element = [None, True, 1, -0.0, 0.0, "🧪", self.nested(False, 6)]
+        args = ([element], element)
+        for vector in (list(args), args):
+            encoded = encode_witness(EQUALITY_TREE_DOMAIN, vector, arguments=True)
+            self.assertIs(type(encoded), list)
+            decoded = decode_witness(
+                EQUALITY_TREE_DOMAIN, json.loads(json.dumps(encoded, allow_nan=False)), arguments=True
+            )
+            self.assertTrue(same_typed_value(list(vector), decoded))
+            for value in (encoded, decoded):
+                self.assertEqual(math.copysign(1.0, value[1][3]), -1.0)
+                self.assertEqual(math.copysign(1.0, value[1][4]), 1.0)
+            decoded[1][0] = "changed"
+            self.assertIsNone(element[0])
+            self.assertIsNone(encoded[1][0])
+        for value in (True, False):
+            self.assertIs(
+                decode_witness(EQUALITY_TREE_DOMAIN, encode_witness(EQUALITY_TREE_DOMAIN, value)), value
+            )
+        for value in (None, 0, 1, 1.0, [], "True", {}):
+            self.assertFalse(accepts_output(EQUALITY_TREE_DOMAIN, value))
+            for transport in (encode_witness, decode_witness):
+                with self.assertRaises(ValueError):
+                    transport(EQUALITY_TREE_DOMAIN, value)
 
 
 if __name__ == "__main__":
