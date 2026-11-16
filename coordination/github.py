@@ -1,6 +1,8 @@
 """GitHub REST transport using the caller's own gh authentication; never prints tokens."""
 
+import base64
 import email.utils
+import hashlib
 import json
 import re
 import subprocess
@@ -56,7 +58,24 @@ class GitHub:
         return json.loads(body) if body.strip() else None, now
 
     def read_file(self, path: str, ref: str) -> tuple[dict[str, Any], int]:
-        # Raw JSON supports ledgers above the Contents API inline-base64 1MB limit.
+        if path == "ledger.json":
+            # Large Contents responses can stall; resolve the same immutable Git blob.
+            commit, _ = self.api(f"{self.prefix}/git/commits/{ref}")
+            tree, _ = self.api(f"{self.prefix}/git/trees/{commit['tree']['sha']}")
+            entries = [entry for entry in tree["tree"] if entry["path"] == path]
+            if tree["truncated"] or len(entries) != 1:
+                raise RuntimeError("Incomplete ledger tree")
+            entry = entries[0]
+            if entry["type"] != "blob" or entry["mode"] != "100644":
+                raise RuntimeError("Ledger must be an ordinary Git blob")
+            blob, now = self.api(f"{self.prefix}/git/blobs/{entry['sha']}")
+            if blob["encoding"] != "base64" or blob["sha"] != entry["sha"]:
+                raise RuntimeError("Ledger blob encoding or identity differs")
+            raw = base64.b64decode(blob["content"].replace("\n", ""), validate=True)
+            identity = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            if len(raw) != blob["size"] or identity != entry["sha"]:
+                raise RuntimeError("Ledger blob size or content differs")
+            return json.loads(raw), now
         return self.api(f"{self.prefix}/contents/{path}?ref={ref}", accept="application/vnd.github.raw+json")
 
     def read(self) -> tuple[str, dict[str, Any], int]:

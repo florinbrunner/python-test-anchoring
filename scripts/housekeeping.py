@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from coordination.github import GitHub
 from scripts.repository_policy import ADMIN_BRANCH, ROOT, WORK_BRANCH, check_branch
 
 REPO = json.loads((ROOT / "config/repository.json").read_text())["repository"]
@@ -91,18 +92,7 @@ def reserved(branch: str, state: dict[str, Any]) -> bool:
 
 
 def ledger() -> dict[str, Any]:
-    return json.loads(
-        subprocess.check_output(
-            [
-                "gh",
-                "api",
-                f"repos/{REPO}/contents/ledger.json?ref=coordination",
-                "-H",
-                "Accept: application/vnd.github.raw+json",
-            ],
-            text=True,
-        )
-    )
+    return GitHub(REPO).read()[1]
 
 
 def local_report(

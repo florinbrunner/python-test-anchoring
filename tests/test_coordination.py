@@ -1,4 +1,6 @@
+import base64
 import copy
+import hashlib
 import json
 import unittest
 from typing import Any
@@ -517,13 +519,78 @@ class ReviewCapacityTests(unittest.TestCase):
 
 
 class LedgerTransportSizeTests(unittest.TestCase):
-    def test_raw_json_avoids_inline_contents_size_ceiling(self):
+    def test_small_file_contents_route_is_unchanged(self):
         remote = GitHub("x/y")
         with patch.object(remote, "api", return_value=({"events": []}, 123)) as api:
-            state, now = remote.read_file("ledger.json", "a" * 40)
+            state, now = remote.read_file("config/coordination.json", "a" * 40)
         self.assertEqual(state, {"events": []})
         self.assertEqual(now, 123)
         self.assertEqual(api.call_args.kwargs["accept"], "application/vnd.github.raw+json")
+
+    def blob_fixture(self):
+        state = {"retained": "x" * 1_100_000}
+        raw = json.dumps(state).encode()
+        sha = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        responses = [
+            ({"tree": {"sha": "b" * 40}}, 121),
+            (
+                {
+                    "truncated": False,
+                    "tree": [{"path": "ledger.json", "type": "blob", "mode": "100644", "sha": sha}],
+                },
+                122,
+            ),
+            (
+                {
+                    "encoding": "base64",
+                    "sha": sha,
+                    "size": len(raw),
+                    "content": base64.encodebytes(raw).decode(),
+                },
+                123,
+            ),
+        ]
+        return state, responses
+
+    def test_large_immutable_ledger_uses_verified_blob(self):
+        expected, responses = self.blob_fixture()
+        remote = GitHub("x/y")
+        with patch.object(remote, "api", side_effect=responses) as api:
+            state, now = remote.read_file("ledger.json", "a" * 40)
+        self.assertEqual(state, expected)
+        self.assertEqual(now, 123)
+        self.assertEqual(api.call_args_list[0].args, ("repos/x/y/git/commits/" + "a" * 40,))
+        self.assertTrue(all("/contents/" not in call.args[0] for call in api.call_args_list))
+
+    def test_incomplete_foreign_or_corrupt_ledger_is_refused(self):
+        for field, value in (
+            ("truncated", True),
+            ("missing", None),
+            ("duplicate", None),
+            ("mode", "120000"),
+            ("type", "tree"),
+            ("encoding", "utf-8"),
+            ("sha", "c" * 40),
+            ("size", 1),
+            ("content", "e30="),
+        ):
+            with self.subTest(field=field):
+                _, responses = self.blob_fixture()
+                if field == "truncated":
+                    responses[1][0][field] = value
+                elif field == "missing":
+                    responses[1][0]["tree"] = []
+                elif field == "duplicate":
+                    responses[1][0]["tree"] *= 2
+                elif field in ("mode", "type"):
+                    responses[1][0]["tree"][0][field] = value
+                else:
+                    responses[2][0][field] = value
+                    if field == "content":
+                        responses[2][0]["size"] = 2  # Same declared size, wrong Git identity.
+                with patch.object(GitHub, "api", side_effect=responses):
+                    with self.assertRaises(RuntimeError):
+                        GitHub("x/y").read_file("ledger.json", "a" * 40)
 
 
 class LeadReviewFixture:
