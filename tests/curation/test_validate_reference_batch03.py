@@ -449,20 +449,11 @@ class Batch03ExecutionTests(unittest.TestCase):
         self.assertEqual(read(f"{driver.RECORDS}/attempt-01/image.json"), image_raw)
         self.assertEqual(result["image_manifest_sha256"], driver.common.digest(image_raw))
         self.assertEqual(result["image_id"], image["image_id"])
-        self.assertEqual(verify_inputs(promoted), promoted["image_id"])
-        # The canonical pointer may advance; archived execution remains bound to
-        # its original image, while the new pointer must retain that lineage.
-        if promoted["image_id"] != image["image_id"]:
-            historical = promoted["historical_validation"]
-            self.assertEqual(historical["image_id"], image["image_id"])
-            self.assertEqual(historical["runtime_receipt"], f"{driver.RECORDS}/attempt-01/runtime.json")
-            self.assertEqual(historical["validation_summary"], f"{driver.RECORDS}/attempt-01/summary.json")
-            self.assertEqual(historical["build_receipt"], f"{driver.RECORDS}/build-01.json")
-        for key in driver.IMAGE_KEYS:
+        self.assertEqual(verify_inputs(promoted), image["image_id"])
+        for key in (*driver.IMAGE_KEYS, "image_id"):
             self.assertEqual(promoted[key], image[key])
             if key != "base_image":
                 self.assertEqual(runtime[key], image[key])
-        self.assertEqual(runtime["image_id"], image["image_id"])
         self.assertEqual(
             {path.name for path in attempt.iterdir()},
             {"plan.json", "image.json", "runtime.json", "summary.json", "probe.json", "probe-intent.json"}
