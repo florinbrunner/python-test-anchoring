@@ -461,3 +461,69 @@ are now absent; exact original gates remain in inactive custody. No repeat run o
 new generation is authorized. The full raw closure and independent byte-identical
 replay remain under primary `.agent-state/T050/final-evidence`, with separate
 restoration/authority/probe/preservation metadata retained under T050.
+
+## Prospective response-envelope admission
+
+Florin approved `raw-or-single-fence-v1` on November 15, 2026 (local time), in
+[Issue 160](https://github.com/florinbrunner/python-test-anchoring/issues/160#issuecomment-6906551262).
+The approved proposal SHA256 is
+`adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb`.
+This is engineering preparation for future frozen runs. No policy freeze, generation
+or execution activation is published by this implementation. All twelve historical
+and amended raw suites, receipts and zero scores retain their original protocol.
+
+The host-only [response helper](../../src/test_anchoring/inference/response_envelope.py)
+provides `extract`, `prepare`, `verify` and `execution_input`; it reads bytes/JSON
+without parsing, compiling, importing, collecting or executing Python. `prepare`
+accepts a root, context, logical request ID, original generation locator and new
+destination. The context has exactly `manifest`, `policy` and `authorization` pinned
+references; each reference has `path` and `sha256`. The generation locator has
+`directory`, `receipt_sha256` and `attempt_sha256`. Reused secondary cells additionally
+supply their original primary `source_context`.
+
+Before affected generation, freeze a version-1 JSON policy with
+`evidence_type: "response_policy_freeze"`, `policy_id: "raw-or-single-fence-v1"`,
+`proposal_sha256` equal to the approved proposal, the exact pinned `manifest`
+reference and `scope: "all_requests_conditions_seeds_models"`. Include that exact
+policy reference in the original generation authorization evidence. Its full
+manifest binding covers every request, condition, seed and model; use this same
+rule in every primary and secondary freeze. A secondary reuse additionally needs
+the original primary's prospective opt-in. A new secondary policy cannot convert
+an old primary completion. Both original authorization and attempt evidence must
+match; a marker added to an attempt or a later freeze is insufficient.
+
+`verify` rechecks the complete original authorization, settings, model and evidence
+hashes against the original attempt authority, and pins the original attempt,
+receipt, backend output and raw suite. Keep original gate/configuration records
+available under their original paths within the retained root. External lead review
+must establish that those exact records were approved before the affected outputs;
+hashes and timestamps do not establish human approval or temporal provenance.
+
+The original 131,072-byte input limit applies before extraction. Only an opening
+line exactly three backticks, optionally followed by `python`, then LF or CRLF,
+and a closing line exactly three backticks at EOF or with one LF/CRLF terminator
+can be removed. Interior bytes and line endings remain unchanged. A leading
+candidate with BOM, whitespace, another label, malformed closing line, extra
+blocks/delimiter lines or suffix is rejected. No block search occurs: nonleading
+markers, including raw multiline docstrings and prose before a fence, pass through
+as the complete raw response. Prose therefore still fails the unchanged Python
+grammar; byte admission does not establish Python validity. Empty bodies remain
+empty and follow existing invalid-suite rules in the isolated evaluator.
+
+`prepare` reserves a new directory outside the original generation, writes
+`executable-body.py` for accepted forms and writes `response-admission.json` with
+explicit `DERIVED_response_admission` type. It never overwrites original artifacts
+or an existing destination. Interrupted/partial publication requires review and
+has no automatic retry or repair. Sidecars retain raw/body identities, byte offsets,
+form, policy, both logical and original generation IDs and original authority.
+Use `verify` before composing an inert v1 execution-input row through
+`execution_input`; rejected envelopes have no body or execution row.
+
+A future external lead review must pin the complete prepared admission index and
+sidecars in the execution decision/evidence, then derive existing v1 inputs with
+the body hash and derived sidecar in the legacy `generation_receipt` field. The
+unchanged backend checks exact body bytes, schedule, implementation and isolation;
+it does not independently establish extraction. The helper plus externally
+reviewed evidence supply that chain. Existing scientific reviews, budgets and
+separate execution gates remain required. Never pool historical and prospective
+admission rates as one protocol.

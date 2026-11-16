@@ -263,3 +263,147 @@ class ArtifactTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProspectiveArtifactTests(unittest.TestCase):
+    def setUp(self):
+        from tests.inference.test_response_envelope import EnvelopeFixture
+
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.f = ArtifactsFixture(self.root)
+        self.envelope = EnvelopeFixture(self.root, self.f.manifest)
+        self.f.plan.update(
+            version=2,
+            manifest=self.envelope.context["manifest"],
+            response_context=self.envelope.context,
+            primary_response_context=None,
+        )
+        self.f.plan_sha = record(self.root, "plan.json", self.f.plan)["sha256"]
+        self.f.snapshot["plan_sha256"] = self.f.plan_sha
+
+    def add(self, ordinal, *, raw=b"```python\ninert fixture body\n```\n", **kwargs):
+        self.f.add(ordinal, **kwargs)
+        row = self.f.snapshot["generations"][-1]
+        if kwargs.get("status", "completed") != "completed":
+            row.update(
+                attempt_sha256=hashlib.sha256(
+                    (self.root / row["directory"] / "attempt.json").read_bytes()
+                ).hexdigest(),
+                admission=None,
+            )
+            return
+        source_context = None
+        source = self.envelope
+        source_ordinal = ordinal
+        request = self.f.manifest["requests"][ordinal]
+        if request.get("reuse"):
+            source = self.primary_envelope
+            source_ordinal = request["reuse"]["ordinal"]
+            source_context = source.context
+        generation = source.generation(source_ordinal, raw, name=row["directory"])
+        row.update(generation)
+        ref = self.envelope.prepare(generation, f"derived-{ordinal}", ordinal, source_context=source_context)
+        row["admission"] = ref
+        admission = self.envelope.verify(generation, ref, ordinal, source_context=source_context)
+        if admission["disposition"] == "rejected":
+            self.f.snapshot["assessments"] = [
+                a for a in self.f.snapshot["assessments"] if a["request_id"] != row["request_id"]
+            ]
+            return
+        assessment_row = next(
+            (a for a in self.f.snapshot["assessments"] if a["request_id"] == row["request_id"]), None
+        )
+        if assessment_row is None:
+            return
+        assessment = json.loads((self.root / assessment_row["artifact"]["path"]).read_text())
+        assessment.update(version=2, admission=ref, suite_sha256=admission["suite_sha256"])
+        for role in ("reference", "defect"):
+            if assessment[role] is None:
+                continue
+            value = json.loads((self.root / assessment[role]["path"]).read_text())
+            value["outcome"]["suite_sha256"] = admission["suite_sha256"]
+            value["request"]["outcome"]["suite_sha256"] = admission["suite_sha256"]
+            assessment[role] = record(self.root, assessment[role]["path"], value)
+        if assessment["attribution"] is not None:
+            value = json.loads((self.root / assessment["attribution"]["path"]).read_text())
+            value["suite_sha256"] = admission["suite_sha256"]
+            assessment["attribution"] = record(self.root, assessment["attribution"]["path"], value)
+        assessment_row["artifact"] = record(self.root, assessment_row["artifact"]["path"], assessment)
+
+    def test_v2_body_identity_invalid_rejections_and_full_denominator(self):
+        self.add(0)
+        self.add(1, raw=b"```other\ninert\n```\n")
+        self.add(2, raw=b"x" * 131_073)
+        self.add(3, raw=b"```\n```\n", invalid="empty")
+        result = self.f.collect()
+        self.assertEqual((result["version"], result["expected_cells"], result["scored_cells"]), (2, 6, 4))
+        self.assertEqual([c["score"] for c in result["cells"]], [1, 0, 0, 0, None, None])
+        first = result["cells"][0]
+        self.assertNotEqual(first["raw_suite_sha256"], first["body"]["sha256"])
+        self.assertEqual(first["body"]["sha256"], result["records"][0]["suite_sha256"])
+        self.assertEqual(first["response_form"], "python_fence")
+        with self.assertRaises(IncompleteAnalysis):
+            self.f.estimate()
+        self.add(4)
+        self.add(5)
+        self.assertEqual(self.f.estimate()["estimate"]["denominator_per_condition"], 3)
+
+    def test_v2_infrastructure_missing_admission_and_unattributed_are_unresolved(self):
+        self.add(0, status="infrastructure_error")
+        self.add(1, attributed=False)
+        self.add(2, assessed=False)
+        self.f.snapshot["generations"][-1]["admission"] = None
+        result = self.f.collect()
+        self.assertEqual(
+            [c["status"] for c in result["cells"][:3]],
+            ["generation_infrastructure_error", "assessment_unresolved", "admission_missing"],
+        )
+        self.assertTrue(all(c["score"] is None for c in result["cells"]))
+
+    def test_v2_rederives_sidecar_even_when_assessment_is_missing(self):
+        self.add(0, assessed=False)
+        (self.root / "derived-0/executable-body.py").write_bytes(b"tampered")
+        with self.assertRaisesRegex(ValueError, "body changed"):
+            self.f.collect()
+
+    def test_v2_rejects_raw_execution_identity_and_wrong_admission(self):
+        self.add(0)
+        row = self.f.snapshot["assessments"][0]
+        original = json.loads((self.root / row["artifact"]["path"]).read_text())
+        for change in ("suite", "admission"):
+            value = deepcopy(original)
+            if change == "suite":
+                value["suite_sha256"] = digest("raw identity")
+            else:
+                value["admission"]["sha256"] = digest("wrong")
+            row["artifact"] = record(self.root, row["artifact"]["path"], value)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.f.collect()
+
+    def test_v2_secondary_reuse_binds_both_policy_contexts_and_all_cells(self):
+        from tests.inference.test_response_envelope import EnvelopeFixture
+
+        primary, args = panel_fixture()
+        secondary = make_secondary_manifest(**args)
+        self.f = ArtifactsFixture(self.root, secondary, primary)
+        self.primary_envelope = EnvelopeFixture(self.root, primary)
+        self.envelope = EnvelopeFixture(self.root, secondary, gate="config/freeze/secondary", activate=False)
+        self.f.plan.update(
+            version=2,
+            manifest=self.envelope.context["manifest"],
+            response_context=self.envelope.context,
+            primary_response_context=self.primary_envelope.context,
+        )
+        self.f.plan_sha = record(self.root, "plan.json", self.f.plan)["sha256"]
+        self.f.snapshot["plan_sha256"] = self.f.plan_sha
+        self.add(0)
+        result = self.f.collect()
+        self.assertEqual((result["expected_cells"], result["scored_cells"]), (252, 1))
+        self.assertNotEqual(result["cells"][0]["request_id"], result["cells"][0]["generation_request_id"])
+        self.f.plan["primary_response_context"] = None
+        self.f.plan_sha = record(self.root, "plan.json", self.f.plan)["sha256"]
+        self.f.snapshot["plan_sha256"] = self.f.plan_sha
+        with self.assertRaisesRegex(ValueError, "primary prospective"):
+            self.f.collect()

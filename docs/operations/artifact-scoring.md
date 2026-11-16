@@ -238,3 +238,36 @@ before invoking scoring or the equivalent `python -m scripts.reproduce` command.
 All six cells remain in the denominator, including unresolved cells. Completion of
 this engineering handoff supplies no anchoring result, held-out evidence, human
 scientific verdict or new compute authority.
+
+## Prospective response evidence, version 2
+
+Legacy plan/assessment/output version 1 remains unchanged. For future runs using
+[prospective response admission](inference.md#prospective-response-envelope-admission),
+a version-2 plan adds `response_context` and `primary_response_context` to the
+existing fields. The first is the helper's exact context and must name the plan's
+manifest reference. The second is the original primary context for secondary
+reuse, otherwise null. The snapshot stays version 1 because its plan hash binds
+the selected schema. Version-2 generation rows add `attempt_sha256` and `admission`
+(the pinned derived sidecar, or null when not available). Version-2 assessments
+add the same `admission` reference and use the executable body `suite_sha256`.
+
+The reader independently verifies original completion, full prospective
+policy/authorization/attempt evidence, deterministic extraction, sidecar bytes,
+body bytes/hash/offsets, then execution and designated-defect attribution against
+the body identity. An accepted form is not a valid suite: unchanged isolated
+screening, collection, case/domain and reference/defect checks still apply. A
+verified rejected envelope contributes an invalid zero (`malformed` or
+`over_limit`) with its raw identity and no execution/assessment claim. Accepted
+empty/invalid bodies retain the ordinary invalid-suite rules. Generation or
+execution infrastructure failure, missing generation/admission/assessment and
+unresolved attribution remain unresolved. Every expected cell stays in the
+manifest denominator; partial evidence cannot produce the primary estimate.
+
+Output version 2 retains original generation identity, raw hash/reference, body
+reference, form/disposition, offsets and policy contexts in each admitted cell,
+including invalid cells. Keep the complete plan/snapshot and pinned sidecars with
+the [assertion-audit handoff](../research/assertion-audit.md#prospective-raw-and-body-locators).
+Independent review must establish original receipt provenance and pre-output
+approval; matching JSON hashes alone do not establish either. No retained
+historical result is converted by selecting version 2, and old/new policy rates
+must be reported separately. Scoring and the primary A–B decision rule are unchanged.
