@@ -694,6 +694,241 @@ def verified_batch04_finding(
         return False
 
 
+def batch04_admission_expected(root: Path = ROOT) -> dict[str, bytes]:
+    """Recompute T055's fixed byte/data plans and independently bound history."""
+    from scripts.curation import qualify_reference_batch04 as qualification
+    from scripts.curation import reference_batch04_admission as admission
+
+    if root != ROOT or not (root / admission.RECORDS).exists():
+        return {}
+    _, expected = admission.verified_master()
+    expected[f"{admission.RECORDS}/plan.json"] = admission.preparation.encoded(admission.admission_plan())
+    expected["config/sandbox/implementation-registry.json"] = admission.enrolled_registry()
+    expected["config/sandbox/reusable-image.json"] = expected[
+        f"{admission.RECORDS}/reusable-image-before.json"
+    ]
+    expected[f"{qualification.RECORDS}/execution-plan.json"] = qualification.common.encoded(
+        qualification.inputs()[0]
+    )
+    return expected
+
+
+def verified_batch04_admission_finding(
+    name: str, entry: dict[str, Any], root: Path = ROOT, expected: dict[str, bytes] | None = None
+) -> bool:
+    """Exact recomputed fields and authored constant tables; no path/hash blanket."""
+    from scripts.curation import qualify_reference_batch04 as qualification
+    from scripts.curation import reference_batch04_admission as admission
+
+    module = "src/test_anchoring/execution/curation_types.py"
+    verifier = "scripts/curation/reference_batch04_admission.py"
+    allowed = {
+        module,
+        verifier,
+        qualification.DRIVER,
+        "config/sandbox/implementation-registry.json",
+        "config/sandbox/reusable-image.json",
+        "scripts/pilot/assess_amended.py",
+        f"{admission.RECORDS}/historical-records.json",
+        *(
+            f"records/curation/development-reference-batch-03-validation/{path}"
+            for path in (
+                "attempt-01/image.json",
+                "attempt-01/plan.json",
+                "attempt-01/runtime.json",
+                "build-plan.json",
+                "execution-plan.json",
+                "image.json",
+            )
+        ),
+        f"{admission.RECORDS}/plan.json",
+        f"{qualification.RECORDS}/execution-plan.json",
+        *(f"{admission.RECORDS}/{path}" for path in admission.HISTORY),
+    }
+    if entry.get("type") != "Hex High Entropy String" or name not in allowed:
+        return False
+    try:
+        expected = batch04_admission_expected(root) if expected is None else expected
+        if not expected:
+            return False
+        raw = batch02_bytes(root, name)
+        lines = raw.decode().splitlines()
+        line = entry.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        mutable = {
+            "config/sandbox/implementation-registry.json",
+            "config/sandbox/reusable-image.json",
+            f"{admission.RECORDS}/plan.json",
+            f"{qualification.RECORDS}/execution-plan.json",
+        }
+        for path, material in expected.items():
+            if path not in mutable and batch02_bytes(root, path) != material:
+                return False
+        permitted: dict[int, str] = {}
+        if name == "scripts/pilot/assess_amended.py":
+            source = "config/sandbox/implementation-registry.json"
+            digest = hashlib.sha256(expected[f"{admission.RECORDS}/registry-before.json"]).hexdigest()
+            assignments = [
+                node
+                for node in ast.parse(raw).body
+                if isinstance(node, ast.Assign)
+                and len(node.targets) == 1
+                and isinstance(node.targets[0], ast.Name)
+                and node.targets[0].id == "RUNTIME"
+            ]
+            if len(assignments) != 1:
+                return False
+            runtime = ast.literal_eval(assignments[0].value)
+            if type(runtime) is not dict or runtime.get(source) != digest or raw.decode().count(digest) != 1:
+                return False
+            if (
+                not assignments[0].lineno < line <= (assignments[0].end_lineno or 0)
+                or lines[line - 1] != f'    "{source}": "{digest}",'
+            ):
+                return False
+            permitted[line] = digest
+        elif name in {module, verifier, qualification.DRIVER}:
+            # These are authored infrastructure modules, never research Python.
+            tree = ast.parse(raw)
+            if name == module:
+                nodes = [
+                    n
+                    for n in tree.body
+                    if isinstance(n, ast.AnnAssign)
+                    and isinstance(n.target, ast.Name)
+                    and n.target.id == "BATCH04_AUTHORIZATIONS"
+                ]
+                master = json.loads(expected[f"{admission.preparation.RECORDS}/plan.json"])
+                plans = [json.loads(expected[row["plan_path"]]) for row in master["plans"]]
+                pairs = tuple(
+                    (
+                        plan["reference_sha256"][7:],
+                        plan["entry_point"],
+                        tuple(row["suite_sha256"][7:] for row in plan["schedule"]),
+                    )
+                    for plan in plans
+                )
+                if len(nodes) != 1 or nodes[0].value is None or ast.literal_eval(nodes[0].value) != pairs:
+                    return False
+                candidates = list(ast.walk(nodes[0].value))
+            elif name == verifier:
+                identities = {
+                    "MASTER": admission.MASTER,
+                    "PREPARATION_COMMIT": admission.PREPARATION_COMMIT,
+                    "HISTORY": admission.HISTORY,
+                    "HISTORICAL_RECORDS_SHA256": admission.HISTORICAL_RECORDS_SHA256,
+                }
+                assignments = [
+                    n
+                    for n in tree.body
+                    if isinstance(n, ast.Assign)
+                    and len(n.targets) == 1
+                    and isinstance(n.targets[0], ast.Name)
+                    and n.targets[0].id in identities
+                ]
+                if len(assignments) != len(identities):
+                    return False
+                for assignment in assignments:
+                    assert isinstance(assignment.targets[0], ast.Name)
+                    if ast.literal_eval(assignment.value) != identities[assignment.targets[0].id]:
+                        return False
+                candidates = [child for assignment in assignments for child in ast.walk(assignment.value)]
+            else:
+                fixed = admission.schedule()[69]
+                allowed_values = {fixed["suite_sha256"], fixed["implementation_sha256"]}
+                candidates = [
+                    n
+                    for n in ast.walk(tree)
+                    if isinstance(n, ast.Constant) and type(n.value) is str and n.value in allowed_values
+                ]
+                if len(candidates) != 2:
+                    return False
+            text = raw.decode()
+            for node in candidates:
+                if isinstance(node, ast.Constant) and type(node.value) is str:
+                    value = node.value.removeprefix("sha256:").removeprefix("git:")
+                    if re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", value):
+                        if text.count(value) != 1 or node.lineno in permitted:
+                            return False
+                        permitted[node.lineno] = value
+        else:
+            if raw != expected[name]:
+                return False
+            if name.endswith(".py.txt"):
+                # Whole bytes are independently hash-bound. Read only literal
+                # digest lines inside the three prior authorization table blocks.
+                active = False
+                for index, text in enumerate(lines, 1):
+                    if text.startswith(
+                        ("AUTHORIZATIONS:", "BATCH02_AUTHORIZATIONS:", "BATCH03_AUTHORIZATIONS:")
+                    ):
+                        active = True
+                    elif text == ")":
+                        active = False
+                    elif active:
+                        match = re.fullmatch(r'\s*"([0-9a-f]{64})",', text)
+                        if match:
+                            permitted[index] = match[1]
+            else:
+                record = json.loads(raw, object_pairs_hook=unique_json_object)
+                marked = copy.deepcopy(record)
+                fields = {
+                    "preparation_commit",
+                    "preparation_master_sha256",
+                    "preparation_plan_sha256",
+                    "admission_plan_sha256",
+                    "baseline_verifier_sha256",
+                    "driver_sha256",
+                    "build_operator_sha256",
+                    "implementation_sha256",
+                    "suite_sha256",
+                    "image_id",
+                    "profile_sha256",
+                    "image_manifest_sha256",
+                    "candidate_commit",
+                    "plan_sha256",
+                }
+
+                def mark(value: Any, parent: str = "") -> None:
+                    if type(value) is dict:
+                        for key, child in value.items():
+                            if key in fields or parent in {
+                                "history",
+                                "files",
+                                "inputs_sha256",
+                                "host_inputs_sha256",
+                            }:
+                                if type(child) is str and re.fullmatch(
+                                    r"(?:sha256:|git:)?(?:[0-9a-f]{40}|[0-9a-f]{64})", child
+                                ):
+                                    value[key] = None
+                                    continue
+                            mark(child, key)
+                    elif type(value) is list:
+                        for child in value:
+                            mark(child, parent)
+
+                mark(marked)
+                if name == f"{qualification.RECORDS}/execution-plan.json":
+                    marked["build_operator_command"][6] = None
+                rendered = admission.preparation.encoded(marked).decode().splitlines()
+                for index, (before, after) in enumerate(zip(lines, rendered, strict=True), 1):
+                    if before != after:
+                        match = re.fullmatch(
+                            r'\s*(?:"[^"]+": )?"(?:sha256:|git:)?([0-9a-f]{40}|[0-9a-f]{64})",?', before
+                        )
+                        if match:
+                            permitted[index] = match[1]
+        allowed_value = permitted.get(line)
+        return (
+            allowed_value is not None
+            and entry.get("hashed_secret") == hashlib.sha1(allowed_value.encode()).hexdigest()
+        )
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError, SyntaxError, RecursionError):
+        return False
+
+
 def batch03_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
     """Recompute finite batch03 suites and proposed registry from four pinned sources."""
     from scripts.curation import prepare_reference_batch03 as preparation
@@ -1089,6 +1324,7 @@ def main() -> None:
     batch02_expected = batch02_expected_artifacts(ROOT)
     batch03_expected = batch03_expected_artifacts(ROOT)
     batch04_expected = batch04_expected_artifacts(ROOT)
+    batch04_admission_artifacts = batch04_admission_expected(ROOT)
     findings = {
         name: [
             entry
@@ -1105,6 +1341,7 @@ def main() -> None:
             and not verified_batch03_finding(name, entry, ROOT, batch03_expected)
             and not verified_batch03_history_finding(name, entry, ROOT)
             and not verified_batch04_finding(name, entry, ROOT, batch04_expected)
+            and not verified_batch04_admission_finding(name, entry, ROOT, batch04_admission_artifacts)
         ]
         for name, entries in findings.items()
     }

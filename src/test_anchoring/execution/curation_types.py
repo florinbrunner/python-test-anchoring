@@ -182,6 +182,218 @@ BATCH03_AUTHORIZATIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
 )
 
 
+# T055 exact immutable T054 pairs; separate engineering activation is required.
+BATCH04_GRAMMAR_VERSION = "restricted-curation-types-batch04-v1"
+BATCH04_REPORT_KIND = "restricted_pytest_curation_types_batch04_v1"
+BATCH04_AUTHORIZATIONS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    (
+        "26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+        "bell_Number",
+        (
+            "70026df97cf065ab7349bb89e3e5792666a233120cb4576ae58dc5fa40130cc0",
+            "6f51a9823eff3820a5c6f0fba16de2e8c22df5a2fd3b01c8b136899e3303ee96",
+            "a419b1a4c67a9171ffda7059005ec047de0293540c9d3d9fc7510e2ac4f6d14d",
+            "820edbe6ec87c6f8630434a63ad69ee771d475ffdc332737eb77305e062a5496",
+            "77942787bd58a5e8f159736fb6b2a1473a61db2eef233c2132b79beaf4dc9d42",
+            "8aa68d0739221b26afd7a63c14ced106c2869549572c945a8722f53a873e98fb",
+            "fb23b5b5fd21cc3991fa6ee56b67705abaaf490ef911538d855c957ea761f73a",
+            "e1d6719a8c271bfccfd86f4841fa3dea225121f6938d8d0b68b85343f4e6733a",
+            "ca17446c107d0e3ddc203e98fff40aaeacd2802359fad69a2da4922a246909fd",
+            "5c84b07a95232417cd7310a0522223386e8915133735531841d8a2fe4b513e0e",
+            "1c810a5cad45e17d5a99baa94d66c036ae7e709b85dc61b407a2b49a4eabf3b9",
+            "4f3b7d04102b8ba229bae8181f309869d7aacf880925de0651505b04ca2d4d02",
+        ),
+    ),
+    (
+        "130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+        "sub_list",
+        (
+            "65206d4b8b3c6f063100464c383e6af9e54827d00a0939e681c9b226a890feca",
+            "fef2dbbb10fcfc9b8cf756216b5db221b96b9e6ffe620d8847c848639bbb5dbf",
+            "a4e65adc0e7f1b017b1c55a143f263921f93fe2987c0d85bcd170cc7ce93212e",
+            "97d1f5e6c2b57d9ab57e44989cdf70378878bc172dd9121ccfbce0838c8bd9a8",
+            "60cf3cbd46a3ca10a0e7012e21d50af7d569d9486f99e8beeaef1a586b1a54b9",
+            "47ab0e1d065ec40dd31ff26657bd57adad5bbe83fe9cc1deecbc6376752e70ee",
+            "99baffd7b56b2684b5e65ca9ce4944bbb8d173efce278e6cf10022d9eb99b25c",
+            "c0a042d06091990214b46439ba8a1f8a17faa9e8cff7c67c4dc942d90c529a89",
+            "58c3832605ebec7d2def8c3fc8623964f7a5e1e4cee82694f2df905018b822f5",
+            "8c531064f68085a91f4148f7225b2f79f737d4d2ae36d83538bbbafffc5a6a8e",
+            "9ebed522cbd6e09b18a775cb28f026fac9e3bd383dd2fe37c31807f0010471a9",
+            "48650bd2f83c436254b64dfbe40e7ebe98ce3bee2e23e7b059b43b926ccf13e5",
+        ),
+    ),
+    (
+        "1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+        "find_lucas",
+        (
+            "e6c921e6a15b3d40e15f8185d023f017cf1d2c44506f2f2d24e922e835d4a1c9",
+            "6ec56b74540c3541ec388bb95f8d81841fd984511b38286b695134e37b21e502",
+            "dc17fc198623e051a24cb69e37aca738236d2bf66f300db78ae055ba98ab2389",
+            "08a4e2c9f0a940b9f68827726991fef87ac671f4b9067662dc7cea87ce90fb0e",
+            "65663cff8ea39a1260b57b7859315a84bc94709e79f11294d21b5e61efd688a2",
+            "a1eaab3c0ef1645487d2d07783e44bb9ab02fa1e6a423c34f6a28c8e80ea09eb",
+            "4f9d5b678407722d68175dc575965842f86dde1b70d067393e766b5ad9a2275a",
+            "33f866e419e8119d0e474ce7f09cf4d7c55b5ec63627e2ad7ec180fd491ece2d",
+            "669a45749458abd00d730111d890b73d74e69e2cee583bf3d08fd136c8cf10b1",
+            "5132151fa7091daff8e7e343e4919a7abc7943886e0c0a2392778035e0f48912",
+            "dc38c57830724a8161b05adb2babc3182858a82c630e06191a013c36ee84aeac",
+            "d683921850effe4dc42d35045f969dafe9604a8b994eadc5988ef19a88fa6406",
+            "2786c4a1e9034824740d03033bd3281e07fb435b3854591837754692504c188a",
+            "20bee7abc6c968ed76dc081498050a50ad541789b251a85271bf8a64ea7b439f",
+            "5c49a7dbcf9189a762e80940ec2226fad566d7cd749515f8afa309e1438225cc",
+            "41a24ac892ec522b5e9292599e36da5d19d51d5473145a069343056400edc682",
+            "a855552c2d87b52b34dd97b719d274adaa7860d9f4774dde439c355074c515b0",
+            "ea6aec9b1870513d7e1e69dae4123edc5979dc7b8cfac3eb97ec0f4d476fd9ab",
+            "aef9ba7769b05f9168fe9ae5b47eb427029d349444ae70162f60deaa0322d06e",
+            "d94d72cd8d09537a921855df1f80385ab382dec96938ca13ce01c18ecf446934",
+            "12b31ce8097053e89be1d93c1fdc3e4e28a695afa697b26f97370b6a84dbe7fb",
+            "0fac6ba2531dad49e7b9ca01e630135a89bf81958e651679e279cf2fa7018071",
+            "f85f0fa9c90c943c59809bd89c752d6fae68162fba1eb18c1427f645e4c4ef35",
+            "9b2e70f973074d53d184753508a77f25b5d2105f43c12e00db291ccfdf581bc0",
+            "66751db8fa5bf414b6a4167ed213459693bf5b80ac0a7f6facefd74b1f4baa59",
+            "f33fe739baeefaf78fcfe959ff364bada4cfdb6466c91f2fa18caabf7f80cd00",
+            "bc6adf53293c141fbafd02d27cfbde195a6ce00330fbbef3542d56081e4040ef",
+            "18a9368ee31d27bed81c888ce7a0ba9669fca0c89a1143b93760b3b14a4b7a86",
+            "2e27be158c981429fe16da7fee05f5b9955a2dc0b79dd8b705af78624203165c",
+            "e13d9c962cda87caf294e15662c3c5af60cd6aff576fc75ebd2578765441f74c",
+            "c56edc940c1db4e244c9d97547488b1d7c7d78af0ff724c237231a218b1f29cf",
+            "642ce0c7b40565c25229abb2c405207178e3bf9e06a0cec32385026aca6d88a1",
+            "1146e09e8170fa96f8f2e6551b84357342ecac610080a3ed9a34c62ff86b5118",
+            "fe8a5a127f5884da6b70f528260f4a924ac4ba6003584fb94b032ec596655ddf",
+            "742fe90d586fc86146651ae75ed74b7b6fab1578fff48522da454f3d1ac1bc4c",
+            "a64e50d2d08e8dbad938cadc584049049a30ffab1a937a4c0ce9bd843076579c",
+            "d1f7f47cbcac2f17d3fa08b51a6f9cf77861875eee2d2ec28cc99d234019106f",
+            "b22f1aa98d3560dc694d1d7f3c443bfb0355be43c3b8111ddbd90bd1153d4093",
+            "c85fb435db22e56d9710fd86f1928486371603e0eea2dcbc885552cc15c76fed",
+            "444fd3e1f8d3d5b610f8d8cc66a3589d5b73a08b59c2b0e683d295cca0a7f3a2",
+            "330344e18a21265eaff5ee81bc0532bb874d1c8c99870f0a8648535edf55d39f",
+            "057f2cf5ef6cb91eb4b4daf5bfdeca13ba7dbcefbc3253c082e9162107426114",
+            "c225f434a003334585b862bac8ac8c83e67c9bac9e7c6b455f5f8830801bd5bc",
+            "d49573d49c1d34e40adbd5628cb006ad8926bb288534522a9f9c721f13f56516",
+            "244d7e3ad01684ad3a27a6b5cf5cd96a04857ae823f7171d7ef75698045b8357",
+            "9e61a4fa1d547ace50c701411a47a290ee48dac9c0c2f71a41728329c46f434d",
+        ),
+    ),
+    (
+        "84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+        "get_total_number_of_sequences",
+        (
+            "b608812388bd8444e1abc6dcfe0228d212613f668b0a01e22633a91d51245439",
+            "bc453263d68ddb1ca427ab2e31511cd9d15d1c38e9cb99cb9298aa1f1bd1e874",
+            "4af7967480046ee3dc21fdb9b940f8becce96d83e22cbd4b479111609c48cb96",
+            "404769cf0ea3fd1500c302b4e52ba1ff64d596dca1aa7eae8fdd3bd0be6728df",
+            "9c4d5231ca500146618d798e354e9b6c6f577dbd4ed3fed0ecb4628a448d54a0",
+            "0a932500db8dee876884ed5dc5bb494210bc03eb9f4bc048ac5c4816f4a699f8",
+            "e6859d62f19658317b6db55a4a003696a370be881076fbe7787641faf8534cb8",
+            "ec624b8930d6f6fc83c5e4c05197d9271b78b0b6f2fbda1dcbd63adda7c51ebc",
+            "4b1ec16b4377ab4aac92feca228222181e6159f3104be049d18e855369e1830f",
+            "fc25548152a6a93a309087ce45d11e823db927c63e61a322323fae4c059aa211",
+            "31ad0361e46f5d5f6b3045d9b57a3696aa1d946da72a89958a920de8408bfe2b",
+            "606442ee3657b3636c5e94d9f951ddc8ca931c410912f537bb04f04b9b9558bd",
+        ),
+    ),
+    (
+        "1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+        "sum_in_range",
+        (
+            "e7c7f0eff1257da98447f7ed8ff9313e61c849448aa3b1ff905c8435bfff5e47",
+            "1a1a60452953e16bfd9415ea2962c82a0ac4c6fa1b6fbc85bc50b8efcdd4fe1b",
+            "39b480564ce573a30525a5bd7b0d4da0bf251bbaf6caf9634e202d3e3cc8b81d",
+            "f57404ffa56bd77a06d7036505cd5e6b1003344d611be642385921bdac36c2a1",
+            "b772939f7056e78c7ef88cb8780ea2b7a9e626eb11233a3529510bb7e646b83a",
+            "4f55cfa1e6729cbd006e4df3786e91a25fa7d35184623d48f31902b6b6e7d189",
+            "24383574400f61997633efa664046ef3cae55972d97a967df74f8797a77407fc",
+            "a3aabb000c0f51349d6ec2c023f35f059a487be898f2b902cd2c56b192040993",
+            "8a2f52dd0fb13425c65716582dd826e6147435b34745af5ca7d04a326d64f6c5",
+            "4ac33b9118dffbbcc7c7433501ec7d53716bbeb8d26996c76e75c6afad923fae",
+            "22208fcc14c68ab753d62637836402906b3ec9baabad6aea7a81c064488f4762",
+            "5621636ab587bf99cda88dad8a37e95beb73a864ccc41be114d301d2d6ee1885",
+        ),
+    ),
+    (
+        "b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+        "replace_specialchar",
+        (
+            "1e2de69edc4a966d7f677a8b429471568e2a38e3ae745ed3680cbf53c74b43cc",
+            "8fdef2515a174f3d14dbe22ccfd95369b4b4300b24d0ea0cd7df688191fa775f",
+            "f879a13f7bec41887e23bfc8d589670a2f22e0ba4ddf197f97231feac9b0e982",
+            "b3baaef846b9c22ae66ad4cdb5e5c7cd00401f14ed5d09770555f4e1cd91edde",
+            "11f75332fe9a11adc1054131fdc771db132c8052e009a4f767427d96ed839f5d",
+            "dbf0f589952f2cf9d9e5774780503bb09203fa884cefbbf1cb33f47669942736",
+            "bdf2a1bc5607b62cdc6734764b3a31d8ba90c266d0909cade520be809b23cc3a",
+            "28af5cb919b1ac234a191dfe7f768ac14861bef9b7a28ba3a9d0ae8cb842e47e",
+            "afcbd1c73dfcd22e53cd1a4108604d6a716bfd5a0e79c17bc44cdc9ea894e92f",
+            "e43d6bff42f088c85e020e15ddc8163a29c4861880ac778c96c90b69177affdf",
+            "19ffa5fac802789492da83518bc1b511183637e8f7f5eff265cf3af6221061fb",
+            "d8ad5e93c4593cc9c49ddb045ef00b25334542d61adadb22072d701ebec02c3b",
+            "64c4aaced032cbbe273ac651f987a4796307c77d7d3a4b476795cdcd1a489495",
+        ),
+    ),
+    (
+        "261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+        "check_element",
+        (
+            "bbc4f24e873baa1e1d9ad38baa6977cbbb1529f24662b653706fafedb69f22d3",
+            "b184f7735bdb884079a6744805bd9e8477af3c42b7db4c40040a91db664d7172",
+            "59bab763a1169e8a946ed0b4e6387eabdcfbd0056c68804e5787c76714a494ff",
+            "81ab8138e942eb3af2095f395df7fc8d7240b296328e684828bab5802f35f129",
+            "0ab1ae559f249fd87afc0358a92f0a7b753334c53f953a41d58ebfd726ac80dc",
+            "d3c375cf1bdd2c09fd941467cd6014cddcd138fbe45be002e8295f7c3dd5b181",
+            "3bee8910d7fdebb7b585435b45805d11d0137558360dfe51cca441fe4899e3dc",
+            "92d6b679e6b6ebde96c05f1fbc3049a4863a4268cb7b29655c39a64de6369c9e",
+            "04880b61651410f0841d260ca37ab6693a6aaa966772fa8731bb687d34860101",
+            "0b4f95ac01542c39d8e567f0a96eeb46a428b880f77b3103f1dfcc002c8c7d46",
+            "005e75188e20176d46f243c1e59f6fd78462b8224513eebd3e6ca50b5d41348e",
+            "8652664cc37e8abded93a150462d38d66617971a7abf35ad4691fabe0b079d0f",
+        ),
+    ),
+    (
+        "552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+        "check_min_heap",
+        (
+            "e090c175962019e8c414d9518ee21249734a8c5701e97decdafe6fd86e22d336",
+            "51132ea57b89afeec92533e0e7fc67e7a937abb0aac063f0d0e3511f6c6c1dd1",
+            "77c7c8ec0b969db26bb08f028f48af55b0c45556585ee9e144260bc3c6d2af3a",
+            "9663c849f8745cd48e6542af31e2aa8e1d82d3950974cf9c0e23b2ac7deb50e9",
+            "74268ba879ba7fe8ab6009952b88bcbf30ae6eb14d5e1f93c29c214d5aaed622",
+            "5b7244ab0a5d2238d65577ae44b59b796754decbd7e02ce338a5b2829e61fd2f",
+            "5f8988d46efae691bf77aeff0465a05941a73ffca2c8d676b516398238be1883",
+            "0eb3a6f899a4277d3bc936f3690fae8aba449cf33b12ab99224d2ea69c0699e9",
+            "88c59f7d5d3141a4abde88049f69dea80ac0025de0ed7bd3c1651c0e18b62be2",
+            "4c9512dada552a7e11c648e596b66cf5ca80d65e314f0549dcdd89cda23cc34d",
+            "53bc08f79ac71277abc6bef412085e80abd265a8385e48369fafdb7b7771ab7b",
+            "d0ae076489ddefbae4122443192b5d05783f02af864f62350a8f127d8249e69f",
+        ),
+    ),
+    (
+        "77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+        "first_odd",
+        (
+            "d4d3a6d4f74797bb6052144d39af5a6e29fbc67c31f08e9d1586bd4b8040fda3",
+            "3de748aa2ece9fbbfd994566d954547f8cb9ae40bd3c0d37aaf1b3a8fba4934b",
+            "a056d7c047add10e6defac70b6352bddda77abf35f388a51df29b608e6e1f23f",
+            "590b5c424c2370e161689ea3709b66c9ceed348f8f486ef8c7455f038682deef",
+            "534a9f5354b647ac92c816a0a2ecf52e4b7582765f585c03252b46141250ba13",
+            "01ca05af8629dce40fdd43f37512f9c24dd8de82af817d4b1f3830f8eb43e80e",
+            "c8706c7595fc9c596a83aef5e5f4700b8f106b5fc38146c5703ae0cd03a771f5",
+            "6c57b67e69851d42cf1ccc976f445e906880e4596c48815026518ee0d3e6e8e6",
+            "68ccd85b9662ccaccabc0d5120e3f4b4b133da4d5da0963c535dc6af7fcb8187",
+            "8721ab013e23c70ccf6ab8f13836d1d568aa49e198a1a20a098eb3c59bca9970",
+            "94d109abc869b6f56e746527c8f5fc59e96c783a5dfce32c36a1ba2d22cccfd8",
+            "7d021f985ffa015272c362786174d4c233fc05f98e07b786a27b2439838d48d3",
+        ),
+    ),
+)
+
+
+def batch04_public(suite_sha256: str, implementation_sha256: str) -> tuple[str, ...] | None:
+    """Select only the fixed 143 suite/reference pairs and exact public interface."""
+    for implementation, function, suites in BATCH04_AUTHORIZATIONS:
+        if implementation_sha256 == implementation and suite_sha256 in suites:
+            return (function,)
+    return None
+
+
 def batch03_public(suite_sha256: str, implementation_sha256: str) -> tuple[str, ...] | None:
     """Exact inert batch03 pairs, using only the existing fixed assertion syntax."""
     for implementation, function, suites in BATCH03_AUTHORIZATIONS:
@@ -214,6 +426,8 @@ def request_grammar(request: ExecutionRequest) -> str:
         return BATCH02_GRAMMAR_VERSION
     if batch03_public(prepared.suite_sha256, prepared.implementation_sha256) is not None:
         return BATCH03_GRAMMAR_VERSION
+    if batch04_public(prepared.suite_sha256, prepared.implementation_sha256) is not None:
+        return BATCH04_GRAMMAR_VERSION
     return GRAMMAR_VERSION
 
 
@@ -225,6 +439,8 @@ def curation_report_kind(grammar_version: str, ordinary: str) -> str:
         return BATCH02_REPORT_KIND
     if grammar_version == BATCH03_GRAMMAR_VERSION:
         return BATCH03_REPORT_KIND
+    if grammar_version == BATCH04_GRAMMAR_VERSION:
+        return BATCH04_REPORT_KIND
     _require(grammar_version == GRAMMAR_VERSION, "unknown report grammar")
     return ordinary
 
@@ -309,4 +525,87 @@ def admit_request_suite(request: ExecutionRequest, public_functions: tuple[str, 
     if public is not None:
         _require(public_functions == public, "curation public interface mismatch")
         return _admit_suite(request.suite, public_functions, _Batch02Grammar, BATCH03_GRAMMAR_VERSION)
+    public = batch04_public(prepared.suite_sha256, prepared.implementation_sha256)
+    if public is not None:
+        _require(public_functions == public, "curation public interface mismatch")
+        return _admit_suite(request.suite, public_functions, _Batch04Grammar, BATCH04_GRAMMAR_VERSION)
     return admit_suite(request.suite, public_functions)
+
+
+class _Batch04Grammar(_Batch02Grammar):
+    """Standalone exact types and guarded fixed-path float.hex only, no reflection."""
+
+    def __init__(self, public: tuple[str, ...], tests: set[str], pytest_imported: bool) -> None:
+        super().__init__(public, tests, pytest_imported)
+        self.checked: dict[tuple[str | int, ...], str] = {}
+
+    def test(self, node: ast.FunctionDef) -> int:
+        self.checked.clear()
+        return super().test(node)
+
+    def fixed_path(self, node: ast.expr, bound: set[str]) -> tuple[str | int, ...]:
+        if isinstance(node, ast.Name):
+            _require(node.id in bound, "type/hex requires bound local")
+            return (node.id,)
+        _require(
+            isinstance(node, ast.Subscript)
+            and isinstance(node.slice, ast.Constant)
+            and type(node.slice.value) is int
+            and node.slice.value >= 0,
+            "type/hex requires fixed nonnegative literal subscript path",
+        )
+        assert isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Constant)
+        assert type(node.slice.value) is int
+        return (*self.fixed_path(node.value, bound), node.slice.value)
+
+    def body(self, statements: list[ast.stmt], bound: set[str], *, docstring: bool = False) -> None:
+        # No conditional guard propagation; these exact suites use straight-line statements.
+        for statement in statements:
+            _require(
+                isinstance(statement, (ast.Assign, ast.Assert)), "batch04 requires straight-line assertions"
+            )
+            if isinstance(statement, ast.Assign):
+                for target in statement.targets:
+                    if isinstance(target, ast.Name):
+                        self.checked = {
+                            path: kind for path, kind in self.checked.items() if path[0] != target.id
+                        }
+            super().body([statement], bound)
+
+    def assert_statement(self, node: ast.Assert, bound: set[str]) -> None:
+        import re
+
+        expression = node.test
+        if isinstance(expression, ast.Compare) and len(expression.ops) == len(expression.comparators) == 1:
+            left, right = expression.left, expression.comparators[0]
+            if isinstance(left, ast.Call) and isinstance(left.func, ast.Name) and left.func.id == "type":
+                _require(
+                    node.msg is None
+                    and isinstance(expression.ops[0], ast.Is)
+                    and isinstance(right, ast.Name)
+                    and right.id in BATCH02_TYPES
+                    and len(left.args) == 1
+                    and not left.keywords,
+                    "standalone exact builtin type assertion required",
+                )
+                assert isinstance(right, ast.Name)
+                self.checked[self.fixed_path(left.args[0], bound)] = right.id
+                return
+            if isinstance(left, ast.Call) and isinstance(left.func, ast.Attribute):
+                _require(
+                    node.msg is None
+                    and isinstance(expression.ops[0], ast.Eq)
+                    and left.func.attr == "hex"
+                    and not left.args
+                    and not left.keywords
+                    and isinstance(right, ast.Constant)
+                    and type(right.value) is str
+                    and re.fullmatch(r"-?0x[0-9a-f]+\.[0-9a-f]+p[+-][0-9]+", right.value) is not None,
+                    "only no-argument float.hex equality to a fixed hexadecimal string",
+                )
+                _require(
+                    self.checked.get(self.fixed_path(left.func.value, bound)) == "float",
+                    "float.hex requires prior exact float type assertion on the same path",
+                )
+                return
+        super().assert_statement(node, bound)

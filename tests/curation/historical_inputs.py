@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 from collections.abc import Iterator
 from contextlib import ExitStack, contextmanager
+from pathlib import Path
 from unittest.mock import patch
 
 from scripts.curation import prepare_development_references as early
@@ -12,8 +13,11 @@ from scripts.curation import prepare_reference_batch02 as later
 from scripts.curation import prepare_reference_batch03 as batch03
 from scripts.curation import reference_batch02_baseline as baseline
 from scripts.curation import reference_batch03_baseline as batch03_baseline
+from scripts.curation import reference_batch04_admission as batch04_baseline
 from scripts.curation import validate_development_references as execution
 from scripts.curation import validate_reference_batch02 as batch02_execution
+from scripts.curation import validate_reference_batch03 as batch03_execution
+from src.test_anchoring.execution import restricted_image
 from src.test_anchoring.execution.restricted_image import source_snapshot
 
 ARCHIVE = "records/curation/development-reference-batch-02-validation"
@@ -117,6 +121,9 @@ def batch03_prior_inputs() -> dict[str, bytes]:
 def preparation03_snapshot() -> dict[str, bytes]:
     """Reconstruct all T037 source inputs, checking every entry against its fixed manifest."""
     values = source_snapshot()
+    values["src/test_anchoring/execution/curation_types.py"] = batch04_prior_inputs()[
+        "src/test_anchoring/execution/curation_types.py"
+    ]
     values["config/sandbox/implementation-registry.json"] = batch03_prior_inputs()[
         "config/sandbox/implementation-registry.json"
     ]
@@ -145,4 +152,65 @@ def retained_batch03_inputs() -> Iterator[None]:
             )
         stack.enter_context(patch.object(batch03, "source_snapshot", side_effect=preparation03_snapshot))
         stack.enter_context(patch.object(batch02_execution, "source_snapshot", side_effect=batch03_snapshot))
+        yield
+
+
+def batch04_prior_inputs() -> dict[str, bytes]:
+    """Exact T038/T054 source history; archives are bytes, never imported."""
+    mapping = {
+        "src/test_anchoring/execution/curation_types.py": "curation-types-before.py.txt",
+        "config/sandbox/implementation-registry.json": "registry-before.json",
+        "config/sandbox/reusable-image.json": "reusable-image-before.json",
+        "scripts/curation/build_supplement.py": "build-supplement-before.py.txt",
+    }
+    values = {}
+    for path, archive in mapping.items():
+        raw = batch04_baseline.read(f"{batch04_baseline.RECORDS}/{archive}")
+        if batch04_baseline.preparation.digest(raw) != batch04_baseline.HISTORY[archive]:
+            raise ValueError("historical batch04 prior source differs")
+        values[path] = raw
+    return values
+
+
+def batch04_prior_snapshot() -> dict[str, bytes]:
+    values = source_snapshot()
+    fixed = batch04_prior_inputs()
+    values.update({name: raw for name, raw in fixed.items() if name in values})
+    image = batch04_baseline.value(fixed["config/sandbox/reusable-image.json"])
+    if {name: hashlib.sha256(raw).hexdigest() for name, raw in values.items()} != image["inputs_sha256"]:
+        raise ValueError("historical T038 image sources differ")
+    return values
+
+
+@contextmanager
+def retained_batch04_prior_inputs() -> Iterator[None]:
+    """Historical test reconstruction only; production verify_inputs stays strict."""
+    fixed = batch04_prior_inputs()
+    original = batch03_baseline.read
+    with ExitStack() as stack:
+        ordinary = batch03_execution.builder.ordinary_bytes
+        stack.enter_context(
+            patch.object(
+                batch03_execution.builder,
+                "ordinary_bytes",
+                side_effect=lambda path: (
+                    fixed["scripts/curation/build_supplement.py"]
+                    if path == Path(batch03_execution.builder.__file__)
+                    else ordinary(path)
+                ),
+            )
+        )
+        stack.enter_context(
+            patch.object(
+                batch03_baseline,
+                "read",
+                side_effect=lambda name: fixed[name] if name in fixed else original(name),
+            )
+        )
+        stack.enter_context(
+            patch.object(batch03_execution, "source_snapshot", side_effect=batch04_prior_snapshot)
+        )
+        stack.enter_context(
+            patch.object(restricted_image, "source_snapshot", side_effect=batch04_prior_snapshot)
+        )
         yield
