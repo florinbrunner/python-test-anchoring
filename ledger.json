@@ -101672,6 +101672,33 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794797692,
+      "command": {
+        "action": "renew",
+        "epoch": 1,
+        "note": "Final T050 evidence/docs frozen at6b360c0; quality and all four audits pass. Full464-test check exposed one stale historical image-pointer assertion; separate narrowly reviewed ADMIN PR159 fixes only that test,462 tests and audit pass, required CI finishing. Lead owns integration and will incorporate main fix then rerun fullT050 check before exact-head acceptance. Actual raw evidence and all invalid zeros remain unchanged.",
+        "op": "400b87b5-7f69-4691-95b9-fb2747322557",
+        "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+        "task": "T050"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794801292,
+          "progress": "Final T050 evidence/docs frozen at6b360c0; quality and all four audits pass. Full464-test check exposed one stale historical image-pointer assertion; separate narrowly reviewed ADMIN PR159 fixes only that test,462 tests and audit pass, required CI finishing. Lead owns integration and will incorporate main fix then rerun fullT050 check before exact-head acceptance. Actual raw evidence and all invalid zeros remain unchanged.",
+          "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+          "started_at": 1794790553
+        },
+        "op": "400b87b5-7f69-4691-95b9-fb2747322557",
+        "state": "leased",
+        "submission": null,
+        "task": "T050"
+      }
     }
   ],
   "intake": {
@@ -112763,6 +112790,24 @@
         },
         "op": "40063df0-9c9e-40d8-ae4a-0c71edeb92dd",
         "task": "_intake"
+      }
+    },
+    "400b87b5-7f69-4691-95b9-fb2747322557": {
+      "fingerprint": "0da1d2d919174d74b4b7244e3566976f842f6dd4948dcc9a917b85e13844ab53",
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794801292,
+          "progress": "Final T050 evidence/docs frozen at6b360c0; quality and all four audits pass. Full464-test check exposed one stale historical image-pointer assertion; separate narrowly reviewed ADMIN PR159 fixes only that test,462 tests and audit pass, required CI finishing. Lead owns integration and will incorporate main fix then rerun fullT050 check before exact-head acceptance. Actual raw evidence and all invalid zeros remain unchanged.",
+          "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+          "started_at": 1794790553
+        },
+        "op": "400b87b5-7f69-4691-95b9-fb2747322557",
+        "state": "leased",
+        "submission": null,
+        "task": "T050"
       }
     },
     "4078a7df-86d2-430a-a231-2fa2e5e89d2f": {
@@ -143012,8 +143057,8 @@
       "lane": "execution",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794800384,
-        "progress": "Exact actual plan/snapshot accepted independently; six invalid zeros scored and reproduced. Retained122-file closure byte-verified and replay matches; live execution gates retired and verified raw WT duplicates removed. Final evidence/docs and full check/audit in progress; prompt-policy diagnosis remains text-only, no protocol change or retry.",
+        "expires_at": 1794801292,
+        "progress": "Final T050 evidence/docs frozen at6b360c0; quality and all four audits pass. Full464-test check exposed one stale historical image-pointer assertion; separate narrowly reviewed ADMIN PR159 fixes only that test,462 tests and audit pass, required CI finishing. Lead owns integration and will incorporate main fix then rerun fullT050 check before exact-head acceptance. Actual raw evidence and all invalid zeros remain unchanged.",
         "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
         "started_at": 1794790553
       },
