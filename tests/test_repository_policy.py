@@ -1683,29 +1683,16 @@ class Batch03ScannerTests(unittest.TestCase):
 
 
 class Batch04ScannerTests(unittest.TestCase):
-    def test_fixed_plan_checksum_fields_and_actual_detector_findings(self):
+    def test_fixed_plan_checksum_fields_without_external_tools(self):
         import re
-        import sys
 
         from scripts.curation import prepare_reference_batch04 as preparation
         from scripts.quality import batch04_expected_artifacts, verified_batch04_finding
 
         expected = batch04_expected_artifacts(preparation.ROOT)
         paths = [preparation.DRIVER] + [name for name in expected if name.endswith(".json")]
-        output = subprocess.check_output(
-            [str(Path(sys.executable).parent / "detect-secrets"), "scan", "--no-verify", *paths],
-            cwd=preparation.ROOT,
-        )
-        actual = json.loads(output)["results"]
-        actual_count = 0
-        for name, findings in actual.items():
-            for entry in findings:
-                self.assertTrue(
-                    verified_batch04_finding(name, entry, preparation.ROOT, expected),
-                    (name, entry["line_number"]),
-                )
-                actual_count += 1
-        self.assertEqual(actual_count, 47)
+        # The mandatory quality job runs the actual detector. This standard-library
+        # regression job intentionally has no development executables installed.
         # Exercise every structured checksum field, including those below the
         # detector's entropy threshold, rather than depending only on its heuristic.
         examples = []
