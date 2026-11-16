@@ -103500,6 +103500,60 @@
         "op": "e6bea9e5-25c8-45e6-9eea-2ca408e29063",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794799078,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "waiting",
+        "epoch": 1,
+        "evidence": {
+          "issue": 160,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "2577671f1d38e969a1fa91cdbcc83d29baba0bae6bfcbde6b353d8585ef0f41f",
+              "id": "issue:160",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/160"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/160",
+          "version": "1cfc944dfcf1b271de790fd2050e1207de9d4a83a59d1c1e9d9423921dd66776"
+        },
+        "issue": 160,
+        "note": "Issue160 is the agent-marked mirror of the pending app MCQ, not approval. Owner Florin chooses A/B on exact prospective proposal adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb; lead acts only after verified reply. Continue independent T050/T051 integration. No affected policy lease or new run.",
+        "op": "8980f5ac-0142-4816-9a1c-53d9881fa60e",
+        "session": "bbc32795-6f02-4ef1-8efb-c9b4c38ebd58",
+        "task": "_intake",
+        "version": "1cfc944dfcf1b271de790fd2050e1207de9d4a83a59d1c1e9d9423921dd66776"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794799078,
+            "disposition": "waiting",
+            "issue": 160,
+            "note": "Issue160 is the agent-marked mirror of the pending app MCQ, not approval. Owner Florin chooses A/B on exact prospective proposal adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb; lead acts only after verified reply. Continue independent T050/T051 integration. No affected policy lease or new run.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "2577671f1d38e969a1fa91cdbcc83d29baba0bae6bfcbde6b353d8585ef0f41f",
+                "id": "issue:160",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/160"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/160",
+            "version": "1cfc944dfcf1b271de790fd2050e1207de9d4a83a59d1c1e9d9423921dd66776"
+          }
+        },
+        "op": "8980f5ac-0142-4816-9a1c-53d9881fa60e",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -103967,13 +104021,24 @@
     },
     "160": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1794799844,
-        "session": "bbc32795-6f02-4ef1-8efb-c9b4c38ebd58",
+        "at": 1794799078,
+        "disposition": "waiting",
+        "issue": 160,
+        "note": "Issue160 is the agent-marked mirror of the pending app MCQ, not approval. Owner Florin chooses A/B on exact prospective proposal adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb; lead acts only after verified reply. Continue independent T050/T051 integration. No affected policy lease or new run.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "2577671f1d38e969a1fa91cdbcc83d29baba0bae6bfcbde6b353d8585ef0f41f",
+            "id": "issue:160",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/160"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/160",
         "version": "1cfc944dfcf1b271de790fd2050e1207de9d4a83a59d1c1e9d9423921dd66776"
-      },
-      "receipt": null
+      }
     },
     "17": {
       "epoch": 1,
@@ -125538,6 +125603,35 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "8980f5ac-0142-4816-9a1c-53d9881fa60e": {
+      "fingerprint": "afb567ee09f90d90ce3f43a96e0dc85481226bd30a66c827f8584f02c2edcfe1",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794799078,
+            "disposition": "waiting",
+            "issue": 160,
+            "note": "Issue160 is the agent-marked mirror of the pending app MCQ, not approval. Owner Florin chooses A/B on exact prospective proposal adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb; lead acts only after verified reply. Continue independent T050/T051 integration. No affected policy lease or new run.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "2577671f1d38e969a1fa91cdbcc83d29baba0bae6bfcbde6b353d8585ef0f41f",
+                "id": "issue:160",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/160"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/160",
+            "version": "1cfc944dfcf1b271de790fd2050e1207de9d4a83a59d1c1e9d9423921dd66776"
+          }
+        },
+        "op": "8980f5ac-0142-4816-9a1c-53d9881fa60e",
+        "task": "_intake"
       }
     },
     "89945b8d-ded8-414e-b725-73b24fcd81dd": {
