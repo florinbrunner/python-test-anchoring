@@ -1667,15 +1667,21 @@
     "allowed_paths": [
       "src/test_anchoring/execution/curation_types.py",
       "scripts/curation/reference_batch04_admission.py",
+      "tests/execution/test_curation_batch04_types.py",
+      "tests/curation/test_reference_batch04_admission.py",
+      "tests/curation/historical_inputs.py",
       "records/curation/development-reference-batch-04-admission/**",
       "docs/operations/curation-validation.md",
       "scripts/quality.py",
+      "tests/test_repository_policy.py",
       "scripts/curation/qualify_reference_batch04.py",
       "scripts/curation/build_supplement.py",
+      "tests/curation/test_qualify_reference_batch04.py",
+      "tests/curation/test_build_supplement.py",
+      "tests/execution/**",
       "config/sandbox/implementation-registry.json",
       "config/sandbox/reusable-image.json",
-      "records/curation/development-reference-batch-04-qualification/**",
-      "tests/**"
+      "records/curation/development-reference-batch-04-qualification/**"
     ],
     "resources": [
       "execution-contract",
@@ -1730,6 +1736,50 @@
       "Use meaningful inert tests for policy/manifest/original-authorization ordering before backend construction, denied/missing/misbound source/input/policy/budget approval, changed bytes, fresh state and legacy replay preservation. No new reference/generated Python parsing, compilation, import, collection or execution on host; unchanged human-reviewed Mbpp/4 syntax-only fixtures remain. Run make check/make audit and obtain fresh exact-head review and required CI before serial integration.",
       "If new public package hashes need scanner support, limit it to exact structured-field finite verification at the new package paths with corruption/wrong-path/extra-occurrence/symlink refusals. Coordinate shared scanner ownership once with T055 and serialize edits; no blanket file/hash exemption or relaxed credential scan.",
       "Completion means reviewed package plus concrete pending owner source/budget decision and manual handoff, not launch or execution evidence. No GPU/model launch, download/license/paid/shared-infrastructure change, held-out activation, scientific human verdict, protocol weakening or coursework submission. Keep real two-human reviews and Mbpp/429 oracle-before-use gate separate; November 19 readiness and November 26 recovery remain targets."
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": null
+  },
+  {
+    "id": "T057",
+    "title": "Finish nine-reference admission and one-control resource qualification",
+    "lane": "execution",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T054"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/execution/curation_types.py",
+      "scripts/curation/reference_batch04_admission.py",
+      "records/curation/development-reference-batch-04-admission/**",
+      "docs/operations/curation-validation.md",
+      "scripts/quality.py",
+      "scripts/curation/qualify_reference_batch04.py",
+      "scripts/curation/build_supplement.py",
+      "config/sandbox/implementation-registry.json",
+      "config/sandbox/reusable-image.json",
+      "records/curation/development-reference-batch-04-qualification/**",
+      "tests/**"
+    ],
+    "resources": [
+      "execution-contract",
+      "curation-validation"
+    ],
+    "acceptance": [
+      "Continue the completed disabled T055 source at exact commit 37cc86588db657ce6c6ff0ec10dd5aa1655f34cf under a fresh T057 session/worktree; do not redo its verified finite grammar, artifacts or scanner work. Preserve the original handoff and stopped source. Scope covers directly affected historical regression fixtures, normal current-main integration, minimal task/private-evidence identity changes and the existing staged check/review/activation work. No additional source exposure, human review, framework or full 143-request execution is introduced. T055 is cancelled with explicit retain-and-replace disposition; this continuation depends on completed T054, not T055 or human verdicts.",
+      "Pin T054 merged main 4f480707aed07bc64d1d32c15ec14f370435b895, master SHA256 0ac3238122ddc7b528d2e92ad3d37802b16d8ae3866d89fbcabc123c9ac95b90 and exactly nine reference identities and 143 suite/reference pairs. Verify pinned sources and deterministic artifacts as inert bytes/data only. Neither preparation, tests nor review may parse/compile/import/collect/execute stored batch04 research Python on host; synthetic authored grammar fixtures are permitted.",
+      "Add only a separately versioned finite batch04 admission/report route selected by exact suite and implementation hashes plus exact public interface. Support necessary standalone exact type assertions on bound locals and fixed nonnegative literal-index subscript paths, and narrow no-argument float.hex comparisons for already type-checked bound/subscript values. Reserve relevant builtin names; reject aliases, shadowing, dynamic/unbound indices, arbitrary calls/attributes/type expressions and altered/cross-reference pairs. Preserve ordinary/model grammar and all historical batch01/02/03 pair tables, meanings, report parsing and resource limits; no new general execution backend or caller mode.",
+      "Preserve the old curation_types.py as an exact independently hash-bound inert archive and change only historical test reconstruction where needed to reproduce prior source manifests. Do not rewrite old evidence/manifests, weaken production verify_inputs, or claim the old image authorizes batch04 after admission input changes. Admission preparation keeps active registry/image untouched; subsequent enrollment and promotion require the separate exact source/build/image/boundary reviews below and preserved prior registry/image bytes.",
+      "Run meaningful host-synthetic positive/refusal grammar tests, finite pair/source/tamper/order/count/interface/report-version tests, make check and all make audit locks. If public authorization hashes trigger scanner findings, add only an exact structured-field finite verifier recomputing the fixed preparation identities, with wrong-field/path/line/type/fingerprint/changed-source/extra-occurrence/symlink refusals; no blanket hash/path baseline.",
+      "Preserve T054 preparation and T057 finite admission identities. Enroll only the nine exact batch04 references alongside unchanged existing registry entries, exclude Mbpp/429, and prepare a disabled exact image/build/qualification plan with all nine reference identities and 143 suite/reference pairs and future full validation denominators. Do not call host AST admission on stored research suites or implementations. Use existing reviewed restricted runner/registry interface and strict outer receipt contracts; do not change request_backend engineering pairs, research/model authorization gates or production isolation behavior.",
+      "Obtain fresh independent exact-head review of enrollment, admission, source/oracles, concrete command, builder and fixed qualification schedule before one cached approved local Docker image build. Require pinned local base/dependency layers, no pull/download/new dependency/license, no networked build fallback; fail closed if cached inputs unavailable. Verify measured spare capacity and unchanged shared services. Preserve exact historical module/image/registry artifacts needed by historical tests rather than changing their recorded hashes or weakening current identity verification.",
+      "After a separate exact image/manifest/source/capacity/command review, record affirmative lead activation for at most one fresh boundary probe plus one qualification request: unchanged Mbpp/389 separate control local 45, concatenated global 69, n = 33, suite SHA-256 9e61a4fa1d547ace50c701411a47a290ee48dac9c0c2f71a41728329c46f434d and unchanged reference SHA-256 1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb. Bind these complete identities in the concrete plan before review. This one case entails 11,405,773 recursive calls and depth bound 34. Keep it a separately counted engineering qualification, without reordering/consuming/replacing any of the original 143 planned validation requests. Any later full validation must prospectively disclose repeated control exposure, never call it an automatic retry or independent evidence.",
+      "Use the existing exclusive sandbox lock and credential-free Docker control, exact local source/image/profile identities and fresh verified isolation before collection/reference execution. No network, credentials, host mounts or capabilities; ten seconds including collection, 256 MiB, one CPU, 32 pids, 16 MiB writable space, 65,536 output bytes; serial unique owned containers, full raw/partial receipts and verified cleanup, unchanged before/after shared services. No host fallback. Qualification success requires complete matching one-case pass and boundary/cleanup/resource evidence; one pass does not prove every suite resource-safe. Stop on failure, uncertainty, timeout, mismatch or incomplete cleanup; preserve all unresolved validation denominators and do not retry, repair or increase limits.",
+      "Only the one declared control may execute in this task; the full 143-request validation remains unexecuted and requires its own reviewed activation/claim. Keep all T054 build/execution/research flags and human-review state unchanged; record new engineering activations and observed evidence in the separate qualification subtree. Promote reusable-image manifest only after exact-source image and fresh boundary proof with clear evidence status, retaining old manifest bytes. If blocked, keep disabled or partial evidence honestly and owner/next action; no fabricated pass.",
+      "Run meaningful inert driver/authority/source-plan-image-report/admission/refusal/cleanup tests and required make check/make audit. Scanner support, if needed, must recompute exact public/derived fields and bind raw outer receipts at fixed paths with adversarial tests, not blanket-exempt hashes/runtime outputs. Fresh final exact-head review, required CI and serial merge/completion remain mandatory.",
+      "Preserve all T054 source, suite, plan, original-case order/types/duplicates and historical evidence bytes. Keep 903 originals (896 proposed-domain plus seven original-typed Boolean diagnostics), 69 separate controls and 143 planned serial requests distinct. No candidate inspection/replacement, source repair, memoization, input removal, automatic retry or increased limits. Mbpp/429 stays excluded with its explicit human oracle-before-use gate intact. Actual two-distinct-human scientific reference/domain/defect/witness verdicts and final freezes remain separate and pending; no agent action supplies them. No PACE/GPU/model/download/license/paid/shared-infrastructure or coursework action. November 19 readiness and November 26 recovery remain targets."
     ],
     "gate": null,
     "milestone": "M2",
