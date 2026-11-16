@@ -107982,6 +107982,50 @@
         "submission": null,
         "task": "T054"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794821755,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c36cf05f-5a38-4344-a8da-2c5fb88df56c",
+          "base": "main",
+          "epoch": 1,
+          "head": "c88a6d0c2970bf15286337d22bf339998c2a35b8",
+          "merge_commit": "cab2ad0828f24d9b4521667655eb146dcb2a7454",
+          "merged": false,
+          "pr": 167,
+          "same_repository": true,
+          "state": "open",
+          "task": "T054"
+        },
+        "op": "fd09042f-bd91-49b6-9c31-becabec464a3",
+        "pr": 167,
+        "session": "c36cf05f-5a38-4344-a8da-2c5fb88df56c",
+        "task": "T054"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794824676,
+          "progress": "Nine deterministic inactive plans preserve 903 originals (896 proposed-domain and 7 Boolean diagnostics), 69 separate controls and 143 requests; eight inert oracle/provenance/order/type/sign/tamper checks pass. No retained Python parsed or executed.",
+          "session": "c36cf05f-5a38-4344-a8da-2c5fb88df56c",
+          "started_at": 1794820700
+        },
+        "op": "fd09042f-bd91-49b6-9c31-becabec464a3",
+        "state": "review",
+        "submission": {
+          "head": "c88a6d0c2970bf15286337d22bf339998c2a35b8",
+          "pr": 167,
+          "submitted_at": 1794821755
+        },
+        "task": "T054"
+      }
     }
   ],
   "intake": {
@@ -146575,6 +146619,28 @@
         "task": "_review"
       }
     },
+    "fd09042f-bd91-49b6-9c31-becabec464a3": {
+      "fingerprint": "98ff4d54ab40df627e41dbff89307cd37d983082d8060d574741554ea20d90e3",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794824676,
+          "progress": "Nine deterministic inactive plans preserve 903 originals (896 proposed-domain and 7 Boolean diagnostics), 69 separate controls and 143 requests; eight inert oracle/provenance/order/type/sign/tamper checks pass. No retained Python parsed or executed.",
+          "session": "c36cf05f-5a38-4344-a8da-2c5fb88df56c",
+          "started_at": 1794820700
+        },
+        "op": "fd09042f-bd91-49b6-9c31-becabec464a3",
+        "state": "review",
+        "submission": {
+          "head": "c88a6d0c2970bf15286337d22bf339998c2a35b8",
+          "pr": 167,
+          "submitted_at": 1794821755
+        },
+        "task": "T054"
+      }
+    },
     "fd6448ff-1cc6-40cb-9ae8-31c1edd2e1aa": {
       "fingerprint": "0d2c34a5309853d260aeb0ff5ff4ac35e8113707e12fe8f6bd8b73bd1d0288e8",
       "result": {
@@ -150407,8 +150473,12 @@
       "resources": [
         "reference-batch04-preparation"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "c88a6d0c2970bf15286337d22bf339998c2a35b8",
+        "pr": 167,
+        "submitted_at": 1794821755
+      },
       "title": "Prepare nine inactive reference-validation plans and independent oracle checks"
     }
   }
