@@ -108114,6 +108114,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794855312,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c36cf05f-5a38-4344-a8da-2c5fb88df56c",
+          "base": "main",
+          "epoch": 1,
+          "head": "466eb561347896dba04af8122d110edeb3330cbe",
+          "merge_commit": "4f480707aed07bc64d1d32c15ec14f370435b895",
+          "merged": true,
+          "pr": 167,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T054"
+        },
+        "op": "c5642742-969c-4669-99d6-a3f9e7e7b55f",
+        "pr": 167,
+        "task": "T054"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794824676,
+          "progress": "Nine deterministic inactive plans preserve 903 originals (896 proposed-domain and 7 Boolean diagnostics), 69 separate controls and 143 requests; eight inert oracle/provenance/order/type/sign/tamper checks pass. No retained Python parsed or executed.",
+          "session": "c36cf05f-5a38-4344-a8da-2c5fb88df56c",
+          "started_at": 1794820700
+        },
+        "op": "c5642742-969c-4669-99d6-a3f9e7e7b55f",
+        "state": "done",
+        "submission": {
+          "head": "466eb561347896dba04af8122d110edeb3330cbe",
+          "pr": 167,
+          "submitted_at": 1794821755
+        },
+        "task": "T054"
+      }
     }
   ],
   "intake": {
@@ -138127,6 +138169,28 @@
         "task": "T050"
       }
     },
+    "c5642742-969c-4669-99d6-a3f9e7e7b55f": {
+      "fingerprint": "c29b7f487e548ab10957e90c56a620110b635e511a050643c65e122bf1a44e19",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794824676,
+          "progress": "Nine deterministic inactive plans preserve 903 originals (896 proposed-domain and 7 Boolean diagnostics), 69 separate controls and 143 requests; eight inert oracle/provenance/order/type/sign/tamper checks pass. No retained Python parsed or executed.",
+          "session": "c36cf05f-5a38-4344-a8da-2c5fb88df56c",
+          "started_at": 1794820700
+        },
+        "op": "c5642742-969c-4669-99d6-a3f9e7e7b55f",
+        "state": "done",
+        "submission": {
+          "head": "466eb561347896dba04af8122d110edeb3330cbe",
+          "pr": 167,
+          "submitted_at": 1794821755
+        },
+        "task": "T054"
+      }
+    },
     "c5752236-6123-44e4-b1c7-f7750777636d": {
       "fingerprint": "aaa4e8d800b44e7ebd1f19ead1a070e31b315b0bb8b2bb1f21475a10112804fb",
       "result": {
@@ -150608,12 +150672,13 @@
         "session": "c36cf05f-5a38-4344-a8da-2c5fb88df56c",
         "started_at": 1794820700
       },
+      "merge_commit": "4f480707aed07bc64d1d32c15ec14f370435b895",
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "reference-batch04-preparation"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "466eb561347896dba04af8122d110edeb3330cbe",
         "pr": 167,
