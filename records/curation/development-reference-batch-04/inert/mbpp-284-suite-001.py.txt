@@ -1,0 +1,213 @@
+from implementation import check_element
+
+def test_plus_007():
+    argument_0 = ['a', '', 'a', 'a', 'a']
+    argument_1 = 'a'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 5
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'a'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == ''
+    assert type(argument_0[2]) is str
+    assert argument_0[2] == 'a'
+    assert type(argument_0[3]) is str
+    assert argument_0[3] == 'a'
+    assert type(argument_0[4]) is str
+    assert argument_0[4] == 'a'
+    assert type(argument_1) is str
+    assert argument_1 == 'a'
+
+def test_plus_008():
+    argument_0 = []
+    argument_1 = 'gren'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 0
+    assert type(argument_1) is str
+    assert argument_1 == 'gren'
+
+def test_plus_009():
+    argument_0 = ['a', '', 'a', 'a', 'a']
+    argument_1 = 'ared'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 5
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'a'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == ''
+    assert type(argument_0[2]) is str
+    assert argument_0[2] == 'a'
+    assert type(argument_0[3]) is str
+    assert argument_0[3] == 'a'
+    assert type(argument_0[4]) is str
+    assert argument_0[4] == 'a'
+    assert type(argument_1) is str
+    assert argument_1 == 'ared'
+
+def test_plus_010():
+    argument_0 = ['a', '', 'a', 'green', 'a', 'a']
+    argument_1 = 'ared'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 6
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'a'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == ''
+    assert type(argument_0[2]) is str
+    assert argument_0[2] == 'a'
+    assert type(argument_0[3]) is str
+    assert argument_0[3] == 'green'
+    assert type(argument_0[4]) is str
+    assert argument_0[4] == 'a'
+    assert type(argument_0[5]) is str
+    assert argument_0[5] == 'a'
+    assert type(argument_1) is str
+    assert argument_1 == 'ared'
+
+def test_plus_011():
+    argument_0 = []
+    argument_1 = 'ared'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 0
+    assert type(argument_1) is str
+    assert argument_1 == 'ared'
+
+def test_plus_012():
+    argument_0 = ['a', '', 'a', 'redaa', 'green', 'a', 'a']
+    argument_1 = 'red'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 7
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'a'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == ''
+    assert type(argument_0[2]) is str
+    assert argument_0[2] == 'a'
+    assert type(argument_0[3]) is str
+    assert argument_0[3] == 'redaa'
+    assert type(argument_0[4]) is str
+    assert argument_0[4] == 'green'
+    assert type(argument_0[5]) is str
+    assert argument_0[5] == 'a'
+    assert type(argument_0[6]) is str
+    assert argument_0[6] == 'a'
+    assert type(argument_1) is str
+    assert argument_1 == 'red'
+
+def test_plus_013():
+    argument_0 = ['a', '', 'a', 'a', 'a', 'a']
+    argument_1 = 'ared'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 6
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'a'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == ''
+    assert type(argument_0[2]) is str
+    assert argument_0[2] == 'a'
+    assert type(argument_0[3]) is str
+    assert argument_0[3] == 'a'
+    assert type(argument_0[4]) is str
+    assert argument_0[4] == 'a'
+    assert type(argument_0[5]) is str
+    assert argument_0[5] == 'a'
+    assert type(argument_1) is str
+    assert argument_1 == 'ared'
+
+def test_plus_014():
+    argument_0 = ['a', '', 'a', 'a', 'a']
+    argument_1 = 'aredd'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 5
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'a'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == ''
+    assert type(argument_0[2]) is str
+    assert argument_0[2] == 'a'
+    assert type(argument_0[3]) is str
+    assert argument_0[3] == 'a'
+    assert type(argument_0[4]) is str
+    assert argument_0[4] == 'a'
+    assert type(argument_1) is str
+    assert argument_1 == 'aredd'
+
+def test_plus_015():
+    argument_0 = ['a', '', 'a', 'a', 'a']
+    argument_1 = 'gren'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 5
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'a'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == ''
+    assert type(argument_0[2]) is str
+    assert argument_0[2] == 'a'
+    assert type(argument_0[3]) is str
+    assert argument_0[3] == 'a'
+    assert type(argument_0[4]) is str
+    assert argument_0[4] == 'a'
+    assert type(argument_1) is str
+    assert argument_1 == 'gren'
+
+def test_plus_016():
+    argument_0 = []
+    argument_1 = ['IMSzNXr']
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 0
+    assert type(argument_1) is list
+    assert len(argument_1) == 1
+    assert type(argument_1[0]) is str
+    assert argument_1[0] == 'IMSzNXr'

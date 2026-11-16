@@ -1,0 +1,3499 @@
+{
+  "version": 1,
+  "task": "T054",
+  "task_id": "Mbpp/751",
+  "evidence_type": "inactive pure-data oracle and inert-suite proposal; no execution evidence",
+  "research_approval": false,
+  "build_authorized": false,
+  "execution_authorized": false,
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "provenance": {
+    "reference-review": {
+      "commit": "c8067b72ae285448147adc51d9fe99b177bce045",
+      "git_path": "records/curation/development-v1/candidates/mbpp-751-reference-review.json",
+      "retained_path": "records/curation/development-reference-batch-04/sources/mbpp-751-reference-review.json",
+      "sha256": "sha256:ec4d2d7989a859310a9fad0d4116eddce9753c770e4e548afe9fbf4b96e78e90",
+      "git_blob": "71b39d393640ec81679818b0cbab8be95618dfa4"
+    },
+    "upstream": {
+      "commit": "c8067b72ae285448147adc51d9fe99b177bce045",
+      "git_path": "records/curation/development-v1/candidates/mbpp-751-upstream.json",
+      "retained_path": "records/curation/development-reference-batch-04/sources/mbpp-751-upstream.json",
+      "sha256": "sha256:e2725cd4c8854a77b0e398c82b848e3b3fd8f22b34f44b7fbfd210bdd5000286",
+      "git_blob": "5aeaa4f2738d92655dd5d0e63df0869fa80f7254"
+    }
+  },
+  "public_proposal": {
+    "specification": "Treat arr as the level-order array of a complete binary tree. Return True exactly when every non-root node has a value greater than or equal to its parent. Duplicates are allowed. Empty and singleton arrays satisfy the property. Leave arr unchanged and return an exact bool.",
+    "entry_point": "check_min_heap",
+    "signature": "check_min_heap(arr: list[int]) -> bool",
+    "imports": [
+      "from implementation import check_min_heap"
+    ],
+    "domain": "One exact Python list of at most 100 exact ints, excluding bool, each with absolute value at most 1000000. Empty input is allowed. Proposed resource bounds and exact-type restriction require human review; every original case is included."
+  },
+  "proposal_sha256": "sha256:7c57df2686049a2f8d6d6d6e814ea6d66a97f044f26f65d2e492a3a66e4da9df",
+  "upstream_cases_sha256": "sha256:4cc3910a54c1f3376bde71a5da2f35e97cfaadd7fcdd1d813670baabb6cb9eea",
+  "entry_point": "check_min_heap",
+  "domain_id": "bounded_integer_min_heap_v1",
+  "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+  "reference_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+  "original_input_count": 108,
+  "proposed_domain_input_count": 108,
+  "upstream_only_input_count": 0,
+  "upstream_only_positions": [],
+  "separate_control_count": 9,
+  "request_count": 12,
+  "request_policy": "serial original base then plus, duplicates retained; controls separately batched afterwards; one Lucas case/request; otherwise <=10 and <=131072 suite bytes; zero retries",
+  "schedule": [
+    {
+      "request_index": 0,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-000.py.txt",
+      "suite_sha256": "sha256:e090c175962019e8c414d9518ee21249734a8c5701e97decdafe6fd86e22d336",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "base",
+          "source_index": 0,
+          "position": 0,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2, 3, 4, 5, 6]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "base",
+          "source_index": 1,
+          "position": 1,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              2,
+              3,
+              4,
+              5,
+              10,
+              15
+            ]
+          ],
+          "argument_literals": [
+            "[2, 3, 4, 5, 10, 15]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "base",
+          "source_index": 2,
+          "position": 2,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              2,
+              10,
+              4,
+              5,
+              3,
+              15
+            ]
+          ],
+          "argument_literals": [
+            "[2, 10, 4, 5, 3, 15]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 0,
+          "position": 3,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              8,
+              3,
+              9,
+              6,
+              7,
+              5,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[8, 3, 9, 6, 7, 5, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 1,
+          "position": 4,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 2,
+          "position": 5,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 6, 5, 4, 3, 2, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 3,
+          "position": 6,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 4,
+          "position": 7,
+          "classification": "proposed_domain",
+          "original_args": [
+            []
+          ],
+          "argument_literals": [
+            "[]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 5,
+          "position": 8,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              6,
+              1,
+              9
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 6, 5, 4, 3, 2, 6, 1, 9]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 6,
+          "position": 9,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              2,
+              3,
+              16,
+              5,
+              6,
+              7,
+              8,
+              10
+            ]
+          ],
+          "argument_literals": [
+            "[4, 2, 3, 16, 5, 6, 7, 8, 10]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 1,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-001.py.txt",
+      "suite_sha256": "sha256:51132ea57b89afeec92533e0e7fc67e7a937abb0aac063f0d0e3511f6c6c1dd1",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 7,
+          "position": 10,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              6,
+              1,
+              15,
+              9,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 7, 6, 5, 4, 3, 2, 6, 1, 15, 9, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 8,
+          "position": 11,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              31,
+              4,
+              18,
+              5,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 31, 4, 18, 5, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 9,
+          "position": 12,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              2,
+              11,
+              3,
+              16,
+              5,
+              6,
+              7,
+              8,
+              10,
+              11
+            ]
+          ],
+          "argument_literals": [
+            "[4, 2, 11, 3, 16, 5, 6, 7, 8, 10, 11]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 10,
+          "position": 13,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              4,
+              18,
+              5,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 4, 18, 5, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 11,
+          "position": 14,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              -80,
+              19,
+              31,
+              4,
+              18,
+              5,
+              7,
+              5,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[-80, -80, 19, 31, 4, 18, 5, 7, 5, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 12,
+          "position": 15,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              5,
+              4,
+              3,
+              2,
+              6,
+              1,
+              9
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 5, 4, 3, 2, 6, 1, 9]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 13,
+          "position": 16,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              5,
+              4,
+              3,
+              2,
+              6,
+              1,
+              9,
+              6
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 5, 4, 3, 2, 6, 1, 9, 6]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 14,
+          "position": 17,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 7, 6, 5, 4, 3, 2, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 15,
+          "position": 18,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              5,
+              4,
+              12,
+              3,
+              2,
+              6,
+              1,
+              9,
+              6,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 5, 4, 12, 3, 2, 6, 1, 9, 6, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 16,
+          "position": 19,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              31,
+              4,
+              18,
+              30,
+              5,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 31, 4, 18, 30, 5, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 2,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-002.py.txt",
+      "suite_sha256": "sha256:77c7c8ec0b969db26bb08f028f48af55b0c45556585ee9e144260bc3c6d2af3a",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 17,
+          "position": 20,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              3,
+              4,
+              3
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 3, 4, 3]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 18,
+          "position": 21,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              6,
+              1,
+              9,
+              4
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 6, 5, 4, 3, 2, 6, 1, 9, 4]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 19,
+          "position": 22,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              5,
+              4,
+              3,
+              2,
+              6,
+              1,
+              9,
+              10,
+              4
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 5, 4, 3, 2, 6, 1, 9, 10, 4]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 20,
+          "position": 23,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              6,
+              20,
+              5,
+              4,
+              3,
+              2,
+              6,
+              1,
+              9
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 6, 20, 5, 4, 3, 2, 6, 1, 9]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 21,
+          "position": 24,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              10,
+              9,
+              7,
+              0,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[4, 10, 9, 7, 0, 6, 5, 4, 3, 2, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 22,
+          "position": 25,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              30,
+              3,
+              2,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 6, 5, 4, 30, 3, 2, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 23,
+          "position": 26,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              31,
+              4,
+              18,
+              5,
+              7,
+              19
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 31, 4, 18, 5, 7, 19]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 24,
+          "position": 27,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              2,
+              11,
+              3,
+              16,
+              5,
+              6,
+              7,
+              8,
+              10,
+              11,
+              2,
+              11
+            ]
+          ],
+          "argument_literals": [
+            "[4, 2, 11, 3, 16, 5, 6, 7, 8, 10, 11, 2, 11]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 25,
+          "position": 28,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              7,
+              6,
+              20,
+              4,
+              3,
+              2,
+              6,
+              1,
+              9
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 7, 6, 20, 4, 3, 2, 6, 1, 9]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 26,
+          "position": 29,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              5,
+              19,
+              31,
+              4,
+              18,
+              5,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 5, 19, 31, 4, 18, 5, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 3,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-003.py.txt",
+      "suite_sha256": "sha256:9663c849f8745cd48e6542af31e2aa8e1d82d3950974cf9c0e23b2ac7deb50e9",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 27,
+          "position": 30,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              8,
+              8,
+              3,
+              9,
+              6,
+              7,
+              5,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[8, 8, 3, 9, 6, 7, 5, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 28,
+          "position": 31,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              5,
+              4,
+              12,
+              3,
+              2,
+              6,
+              1,
+              9,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 5, 4, 12, 3, 2, 6, 1, 9, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 29,
+          "position": 32,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 9, 8, 7, 6, 5, 4, 3, 2, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 30,
+          "position": 33,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              31,
+              4,
+              18,
+              30,
+              12,
+              7,
+              18
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 31, 4, 18, 30, 12, 7, 18]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 31,
+          "position": 34,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              2,
+              11,
+              3,
+              16,
+              5,
+              6,
+              7,
+              8,
+              10,
+              11,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[4, 2, 11, 3, 16, 5, 6, 7, 8, 10, 11, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 32,
+          "position": 35,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              10,
+              9,
+              8,
+              0,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              9
+            ]
+          ],
+          "argument_literals": [
+            "[4, 10, 9, 8, 0, 6, 5, 4, 3, 2, 1, 9]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 33,
+          "position": 36,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              -80,
+              19,
+              31,
+              4,
+              18,
+              5,
+              5,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[-80, -80, 19, 31, 4, 18, 5, 5, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 34,
+          "position": 37,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              5,
+              31,
+              4,
+              18,
+              19,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 5, 31, 4, 18, 19, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 35,
+          "position": 38,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              31,
+              10
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2, 3, 4, 5, 6, 7, 8, 31, 10]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 36,
+          "position": 39,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              31,
+              -80,
+              19,
+              31,
+              4,
+              18,
+              5,
+              7,
+              5,
+              5,
+              5,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 31, -80, 19, 31, 4, 18, 5, 7, 5, 5, 5, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 4,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-004.py.txt",
+      "suite_sha256": "sha256:74268ba879ba7fe8ab6009952b88bcbf30ae6eb14d5e1f93c29c214d5aaed622",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 37,
+          "position": 40,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              4,
+              5,
+              18,
+              5,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 4, 5, 18, 5, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 38,
+          "position": 41,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              5,
+              18,
+              6,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 5, 18, 6, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 39,
+          "position": 42,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              5,
+              19,
+              31,
+              4,
+              18,
+              5,
+              7,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 5, 19, 31, 4, 18, 5, 7, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 40,
+          "position": 43,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              4,
+              8,
+              5,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 4, 8, 5, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 41,
+          "position": 44,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              4,
+              18,
+              5,
+              7,
+              19
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 4, 18, 5, 7, 19]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 42,
+          "position": 45,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              5,
+              0,
+              18,
+              6,
+              7,
+              -80
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 5, 0, 18, 6, 7, -80]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 43,
+          "position": 46,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              8,
+              7,
+              5,
+              16,
+              3,
+              2,
+              6,
+              1,
+              9,
+              6
+            ]
+          ],
+          "argument_literals": [
+            "[10, 8, 7, 5, 16, 3, 2, 6, 1, 9, 6]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 44,
+          "position": 47,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              -80,
+              19,
+              31,
+              4,
+              18,
+              5,
+              7,
+              5,
+              5,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[-80, -80, 19, 31, 4, 18, 5, 7, 5, 5, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 45,
+          "position": 48,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              2,
+              3,
+              16,
+              5,
+              6,
+              7,
+              31,
+              8,
+              10
+            ]
+          ],
+          "argument_literals": [
+            "[4, 2, 3, 16, 5, 6, 7, 31, 8, 10]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 46,
+          "position": 49,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              7,
+              6,
+              5,
+              4,
+              1,
+              3,
+              2,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 7, 6, 5, 4, 1, 3, 2, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 5,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-005.py.txt",
+      "suite_sha256": "sha256:5b7244ab0a5d2238d65577ae44b59b796754decbd7e02ce338a5b2829e61fd2f",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 47,
+          "position": 50,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1,
+              2,
+              2
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 9, 8, 7, 6, 5, 4, 3, 2, 1, 2, 2]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 48,
+          "position": 51,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              31,
+              -80,
+              19,
+              31,
+              4,
+              18,
+              5,
+              7,
+              5,
+              4,
+              5,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 31, -80, 19, 31, 4, 18, 5, 7, 5, 4, 5, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 49,
+          "position": 52,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              4,
+              31,
+              4,
+              18,
+              5,
+              7,
+              19
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 4, 31, 4, 18, 5, 7, 19]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 50,
+          "position": 53,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              11,
+              3,
+              16,
+              5,
+              6,
+              7,
+              8,
+              10,
+              11,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[4, 11, 3, 16, 5, 6, 7, 8, 10, 11, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 51,
+          "position": 54,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              6,
+              8,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 6, 8, 5, 4, 3, 2, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 52,
+          "position": 55,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              5,
+              4,
+              12,
+              3,
+              2,
+              6,
+              20,
+              1,
+              9,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 5, 4, 12, 3, 2, 6, 20, 1, 9, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 53,
+          "position": 56,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              18,
+              5,
+              31,
+              4,
+              18,
+              19,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 18, 5, 31, 4, 18, 19, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 54,
+          "position": 57,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              2,
+              3,
+              16,
+              5,
+              6,
+              7,
+              6,
+              10
+            ]
+          ],
+          "argument_literals": [
+            "[4, 2, 3, 16, 5, 6, 7, 6, 10]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 55,
+          "position": 58,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              6,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[3, 4, 5, 6, 7, 8, 9, 6, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 56,
+          "position": 59,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              5,
+              4,
+              12,
+              3,
+              2,
+              16,
+              1,
+              9,
+              6,
+              1,
+              9
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 5, 4, 12, 3, 2, 16, 1, 9, 6, 1, 9]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 6,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-006.py.txt",
+      "suite_sha256": "sha256:5f8988d46efae691bf77aeff0465a05941a73ffca2c8d676b516398238be1883",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 57,
+          "position": 60,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              6,
+              5,
+              30,
+              3,
+              2,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 6, 5, 30, 3, 2, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 58,
+          "position": 61,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              2,
+              11,
+              3,
+              16,
+              31,
+              7,
+              8,
+              11,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[4, 2, 11, 3, 16, 31, 7, 8, 11, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 59,
+          "position": 62,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              2,
+              11,
+              3,
+              16,
+              5,
+              6,
+              7,
+              8,
+              10,
+              11,
+              4
+            ]
+          ],
+          "argument_literals": [
+            "[4, 2, 11, 3, 16, 5, 6, 7, 8, 10, 11, 4]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 60,
+          "position": 63,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              5,
+              12,
+              13,
+              14,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 5, 12, 13, 14, 16, 17, 18, 19]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 61,
+          "position": 64,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              1,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              20
+            ]
+          ],
+          "argument_literals": [
+            "[1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 62,
+          "position": 65,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              11,
+              3,
+              16,
+              5,
+              6,
+              7,
+              10,
+              11,
+              7,
+              5,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[4, 11, 3, 16, 5, 6, 7, 10, 11, 7, 5, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 63,
+          "position": 66,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              5,
+              4,
+              3,
+              2,
+              1,
+              6,
+              1,
+              9,
+              10,
+              4
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 5, 4, 3, 2, 1, 6, 1, 9, 10, 4]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 64,
+          "position": 67,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              9,
+              8,
+              7,
+              5,
+              4,
+              12,
+              3,
+              2,
+              6,
+              20,
+              1,
+              9,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[9, 8, 7, 5, 4, 12, 3, 2, 6, 20, 1, 9, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 65,
+          "position": 68,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              2,
+              3,
+              16,
+              5,
+              6,
+              7,
+              31,
+              8,
+              10,
+              3
+            ]
+          ],
+          "argument_literals": [
+            "[4, 2, 3, 16, 5, 6, 7, 31, 8, 10, 3]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 66,
+          "position": 69,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              2,
+              7,
+              11,
+              3,
+              16,
+              31,
+              7,
+              8,
+              11,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[4, 2, 7, 11, 3, 16, 31, 7, 8, 11, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 7,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-007.py.txt",
+      "suite_sha256": "sha256:0eb3a6f899a4277d3bc936f3690fae8aba449cf33b12ab99224d2ea69c0699e9",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 67,
+          "position": 70,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              -80,
+              19,
+              30,
+              4,
+              10,
+              18,
+              5,
+              7,
+              5,
+              5,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[-80, -80, 19, 30, 4, 10, 18, 5, 7, 5, 5, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 68,
+          "position": 71,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              5,
+              4,
+              12,
+              3,
+              2,
+              16,
+              1,
+              9,
+              6,
+              1,
+              10,
+              9
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 5, 4, 12, 3, 2, 16, 1, 9, 6, 1, 10, 9]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 69,
+          "position": 72,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              14,
+              5,
+              18,
+              5,
+              7,
+              19,
+              14
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 14, 5, 18, 5, 7, 19, 14]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 70,
+          "position": 73,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              7,
+              5,
+              4,
+              12,
+              3,
+              2,
+              16,
+              0,
+              1,
+              9,
+              6,
+              10,
+              9,
+              12
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 7, 5, 4, 12, 3, 2, 16, 0, 1, 9, 6, 10, 9, 12]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 71,
+          "position": 74,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              31,
+              -80,
+              19,
+              31,
+              4,
+              18,
+              5,
+              7,
+              5,
+              4,
+              5,
+              5,
+              19
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 31, -80, 19, 31, 4, 18, 5, 7, 5, 4, 5, 5, 19]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 72,
+          "position": 75,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              3,
+              4,
+              3
+            ]
+          ],
+          "argument_literals": [
+            "[4, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 3, 4, 3]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 73,
+          "position": 76,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              -80,
+              19,
+              31,
+              4,
+              5,
+              5,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[-80, -80, 19, 31, 4, 5, 5, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 74,
+          "position": 77,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              4,
+              31,
+              4,
+              17,
+              5,
+              7,
+              19,
+              31
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 4, 31, 4, 17, 5, 7, 19, 31]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 75,
+          "position": 78,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              9,
+              8,
+              7,
+              6,
+              4,
+              3,
+              2,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 9, 8, 7, 6, 4, 3, 2, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 76,
+          "position": 79,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              6,
+              5,
+              4,
+              1,
+              3,
+              3,
+              2,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 6, 5, 4, 1, 3, 3, 2, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 8,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-008.py.txt",
+      "suite_sha256": "sha256:88c59f7d5d3141a4abde88049f69dea80ac0025de0ed7bd3c1651c0e18b62be2",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 77,
+          "position": 80,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              -80,
+              19,
+              31,
+              4,
+              18,
+              5,
+              14,
+              5,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[-80, -80, 19, 31, 4, 18, 5, 14, 5, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 78,
+          "position": 81,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              18,
+              10,
+              9,
+              8,
+              7,
+              5,
+              4,
+              12,
+              3,
+              2,
+              16,
+              1,
+              9,
+              6,
+              1,
+              9
+            ]
+          ],
+          "argument_literals": [
+            "[18, 10, 9, 8, 7, 5, 4, 12, 3, 2, 16, 1, 9, 6, 1, 9]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 79,
+          "position": 82,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              11,
+              10,
+              9,
+              8,
+              7,
+              5,
+              9,
+              3,
+              2,
+              6,
+              1,
+              9
+            ]
+          ],
+          "argument_literals": [
+            "[10, 11, 10, 9, 8, 7, 5, 9, 3, 2, 6, 1, 9]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 80,
+          "position": 83,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              4,
+              5,
+              5,
+              18,
+              5,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 4, 5, 5, 18, 5, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 81,
+          "position": 84,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              18,
+              7,
+              3,
+              3,
+              16,
+              5,
+              6,
+              7,
+              6,
+              10
+            ]
+          ],
+          "argument_literals": [
+            "[4, 18, 7, 3, 3, 16, 5, 6, 7, 6, 10]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 82,
+          "position": 85,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              9,
+              8,
+              7,
+              6,
+              5,
+              4,
+              3,
+              1,
+              2,
+              2
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 9, 8, 7, 6, 5, 4, 3, 1, 2, 2]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 83,
+          "position": 86,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              19,
+              2,
+              11,
+              3,
+              15,
+              5,
+              6,
+              7,
+              8,
+              10,
+              11,
+              2,
+              11
+            ]
+          ],
+          "argument_literals": [
+            "[19, 2, 11, 3, 15, 5, 6, 7, 8, 10, 11, 2, 11]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 84,
+          "position": 87,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              3,
+              4,
+              31,
+              3
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 3, 4, 31, 3]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 85,
+          "position": 88,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              9,
+              8,
+              7,
+              5,
+              4,
+              3,
+              2,
+              1,
+              2,
+              2
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 9, 8, 7, 5, 4, 3, 2, 1, 2, 2]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 86,
+          "position": 89,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              8,
+              10,
+              9,
+              8,
+              7,
+              6,
+              8,
+              5,
+              30,
+              3,
+              2,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[8, 10, 9, 8, 7, 6, 8, 5, 30, 3, 2, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 9,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-009.py.txt",
+      "suite_sha256": "sha256:4c9512dada552a7e11c648e596b66cf5ca80d65e314f0549dcdd89cda23cc34d",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 87,
+          "position": 90,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              9,
+              8,
+              7,
+              5,
+              4,
+              3,
+              2,
+              1,
+              2,
+              2,
+              2
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 9, 8, 7, 5, 4, 3, 2, 1, 2, 2, 2]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 88,
+          "position": 91,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              5,
+              31,
+              4,
+              18,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 5, 31, 4, 18, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 89,
+          "position": 92,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              4,
+              31,
+              4,
+              17,
+              6,
+              32,
+              7,
+              19,
+              31
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 4, 31, 4, 17, 6, 32, 7, 19, 31]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 90,
+          "position": 93,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              16,
+              6,
+              1,
+              8,
+              10,
+              4
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 8, 6, 5, 4, 3, 2, 16, 6, 1, 8, 10, 4]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 91,
+          "position": 94,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              1,
+              2,
+              6,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              3,
+              4,
+              3,
+              3
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2, 6, 3, 4, 5, 6, 7, 8, 9, 10, 3, 4, 3, 3]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 92,
+          "position": 95,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              5,
+              9,
+              10,
+              3,
+              4,
+              3,
+              3
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2, 3, 4, 5, 6, 7, 8, 5, 9, 10, 3, 4, 3, 3]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 93,
+          "position": 96,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              -80,
+              19,
+              31,
+              4,
+              18,
+              5,
+              7,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[-80, -80, 19, 31, 4, 18, 5, 7, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 94,
+          "position": 97,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              -80,
+              19,
+              31,
+              4,
+              18,
+              5,
+              14,
+              5,
+              5,
+              -80
+            ]
+          ],
+          "argument_literals": [
+            "[-80, -80, 19, 31, 4, 18, 5, 14, 5, 5, -80]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 95,
+          "position": 98,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              9,
+              8,
+              7,
+              5,
+              4,
+              3,
+              2,
+              2,
+              2,
+              14,
+              2
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 9, 8, 7, 5, 4, 3, 2, 2, 2, 14, 2]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 96,
+          "position": 99,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              2,
+              7,
+              11,
+              3,
+              16,
+              31,
+              7,
+              8,
+              11,
+              14
+            ]
+          ],
+          "argument_literals": [
+            "[4, 2, 7, 11, 3, 16, 31, 7, 8, 11, 14]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 10,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-010.py.txt",
+      "suite_sha256": "sha256:53bc08f79ac71277abc6bef412085e80abd265a8385e48369fafdb7b7771ab7b",
+      "case_count": 8,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 97,
+          "position": 100,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              19,
+              31,
+              4,
+              5,
+              18,
+              5,
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 19, 31, 4, 5, 18, 5, 7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 98,
+          "position": 101,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 99,
+          "position": 102,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              4,
+              11,
+              3,
+              16,
+              5,
+              6,
+              7,
+              10,
+              11,
+              7,
+              5,
+              7,
+              6
+            ]
+          ],
+          "argument_literals": [
+            "[4, 11, 3, 16, 5, 6, 7, 10, 11, 7, 5, 7, 6]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 100,
+          "position": 103,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              31,
+              -80,
+              19,
+              31,
+              4,
+              11,
+              5,
+              7,
+              5,
+              4,
+              5,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 31, -80, 19, 31, 4, 11, 5, 7, 5, 4, 5, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 101,
+          "position": 104,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              1,
+              6,
+              2,
+              6,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              3,
+              4,
+              3,
+              3
+            ]
+          ],
+          "argument_literals": [
+            "[1, 6, 2, 6, 3, 4, 5, 6, 7, 8, 9, 10, 3, 4, 3, 3]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 102,
+          "position": 105,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              10,
+              9,
+              7,
+              6,
+              5,
+              4,
+              3,
+              2,
+              6,
+              1,
+              15,
+              9,
+              7,
+              4
+            ]
+          ],
+          "argument_literals": [
+            "[10, 9, 7, 6, 5, 4, 3, 2, 6, 1, 15, 9, 7, 4]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 103,
+          "position": 106,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              9,
+              8,
+              7,
+              5,
+              4,
+              3,
+              2,
+              2,
+              2,
+              14,
+              2,
+              2
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 9, 8, 7, 5, 4, 3, 2, 2, 2, 14, 2, 2]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 104,
+          "position": 107,
+          "classification": "proposed_domain",
+          "original_args": [
+            [
+              -80,
+              5,
+              19,
+              31,
+              8,
+              18,
+              5,
+              7,
+              5
+            ]
+          ],
+          "argument_literals": [
+            "[-80, 5, 19, 31, 8, 18, 5, 7, 5]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 11,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-011.py.txt",
+      "suite_sha256": "sha256:d0ae076489ddefbae4122443192b5d05783f02af864f62350a8f127d8249e69f",
+      "case_count": 9,
+      "cases": [
+        {
+          "origin": "control",
+          "source_index": 0,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            []
+          ],
+          "argument_literals": [
+            "[]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 1,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            [
+              7
+            ]
+          ],
+          "argument_literals": [
+            "[7]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 2,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "argument_literals": [
+            "[1, 1, 1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 3,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2, 3, 4]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 4,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            [
+              2,
+              1,
+              3
+            ]
+          ],
+          "argument_literals": [
+            "[2, 1, 3]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 5,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            [
+              1,
+              3,
+              2,
+              0
+            ]
+          ],
+          "argument_literals": [
+            "[1, 3, 2, 0]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 6,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            [
+              -3,
+              -2,
+              -1
+            ]
+          ],
+          "argument_literals": [
+            "[-3, -2, -1]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 7,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              0
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2, 3, 4, 0]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": false,
+          "expected_literal": "False",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 8,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "argument_literals": [
+            "[1, 2]"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": true,
+          "expected_literal": "True",
+          "return_type": "bool",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    }
+  ],
+  "oracle_strategy": "Flat scan every child j=1..len(arr)-1 and compare parent arr[(j-1)//2] <= arr[j]; <=99 edges; no recursive left/right composition.",
+  "oracle_provenance": "Authored from retained written public specification using the stated independent mathematical characterization, not reference outputs. Packet hand-derived controls cross-checked, additional controls separately labelled. Trusted pure-data code runs only on inert JSON, never retained Python.",
+  "oracle_limits": "Finite-domain proposal; trusted builtin equality, integer/Fraction arithmetic and binary64 conversion assumptions need human review. Controls check small finite examples, not a proof of reference correctness. Upstream-only Boolean diagnostics do not adopt bool into exact-int domains.",
+  "assertions": "Exact return and element/node types and values; floats compared by hex including signed zero; list length/order/multiplicity; unchanged argument types/values/float signs and every nested list identity; subtraction output new list distinct from both inputs. Inert syntax requires future reviewed admission.",
+  "resources": {
+    "wall_seconds_including_collection": 10,
+    "max_collected_cases": 10,
+    "input_bytes_per_file": 131072,
+    "memory_bytes": 268435456,
+    "processes": 32,
+    "writable_disk_bytes": 16777216,
+    "combined_output_bytes": 65536,
+    "cpu_cores": 1,
+    "parallel_requests": 1,
+    "automatic_retries": 0
+  },
+  "pre_execution_gates": [
+    "Separate registered execution task and exact-head engineering review of all retained source, oracle, suites, order and build inputs; T054 authorizes no build or run.",
+    "Future finite suite admission/checker and reference registry enrollment must be reviewed separately. Current runtime, registry and reusable image confer no authority for these new pairs; no claim that these suites are runnable today.",
+    "Review exact build/image/dependencies and obtain fresh isolation proof: no network, credentials or host mounts, bounded resources and unique cleaned container per request, including collection. No host fallback.",
+    "Qualify unchanged 10-second/256-MiB/one-CPU sandbox per request, particularly Lucas n=33 (11405773 calls; depth bound34). Actual sufficiency is unmeasured. If not sufficient, stop and record failure; no memoization, repair, deletion, budget change or automatic retry.",
+    "Real two-distinct-human specification/reference verdicts, domain adoption, defect/witness approval and final freeze remain separate scientific obligations; all are pending. Mathematical proposals and agent engineering review supply no human approval."
+  ],
+  "source_exposure": "2026-11-15T21:30:41+00:00: frozen-order candidate 25 Mbpp/751 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection."
+}

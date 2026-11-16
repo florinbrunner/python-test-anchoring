@@ -1,0 +1,2249 @@
+{
+  "version": 1,
+  "task": "T054",
+  "task_id": "Mbpp/732",
+  "evidence_type": "inactive pure-data oracle and inert-suite proposal; no execution evidence",
+  "research_approval": false,
+  "build_authorized": false,
+  "execution_authorized": false,
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "provenance": {
+    "reference-review": {
+      "commit": "c8067b72ae285448147adc51d9fe99b177bce045",
+      "git_path": "records/curation/development-v1/candidates/mbpp-732-reference-review.json",
+      "retained_path": "records/curation/development-reference-batch-04/sources/mbpp-732-reference-review.json",
+      "sha256": "sha256:51877a9924776f6e3099aff9f544e4b39779a673c2a12792a8bfd6f95cf6f5c1",
+      "git_blob": "7cbddf520e70ac7ec5bdb913cae759fc157d2cdc"
+    },
+    "upstream": {
+      "commit": "c8067b72ae285448147adc51d9fe99b177bce045",
+      "git_path": "records/curation/development-v1/candidates/mbpp-732-upstream.json",
+      "retained_path": "records/curation/development-reference-batch-04/sources/mbpp-732-upstream.json",
+      "sha256": "sha256:a7f0a7c9736e2bcab0c111463b190fdee5c0bb6bc9b82873ea2763041800580f",
+      "git_blob": "6b148e62bf88cf335755b2cffc32d4bec2f97e6d"
+    }
+  },
+  "public_proposal": {
+    "specification": "Replace each occurrence of the literal ASCII space, comma or period in text with one colon. Preserve every other Unicode code point in its original position, including tabs, newlines and existing colons. Do not collapse adjacent matches. Return a string; empty input returns empty output.",
+    "entry_point": "replace_specialchar",
+    "signature": "replace_specialchar(text: str) -> str",
+    "imports": [
+      "from implementation import replace_specialchar"
+    ],
+    "domain": "One exact Python str of at most 4096 Unicode code points, including empty. The finite resource bound is proposed for human review and includes all original strings."
+  },
+  "proposal_sha256": "sha256:bbc04d6bd0ba9762e0ea59c50cf39ace05bbda5519c18baf2ef862cdade92a95",
+  "upstream_cases_sha256": "sha256:d7513b1bb29bcd66afcfd4b0d442cbbe7f36ef25facfbf0ba1e8c276053d4904",
+  "entry_point": "replace_specialchar",
+  "domain_id": "bounded_special_character_replacement_v1",
+  "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+  "reference_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+  "original_input_count": 115,
+  "proposed_domain_input_count": 115,
+  "upstream_only_input_count": 0,
+  "upstream_only_positions": [],
+  "separate_control_count": 6,
+  "request_count": 13,
+  "request_policy": "serial original base then plus, duplicates retained; controls separately batched afterwards; one Lucas case/request; otherwise <=10 and <=131072 suite bytes; zero retries",
+  "schedule": [
+    {
+      "request_index": 0,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-000.py.txt",
+      "suite_sha256": "sha256:1e2de69edc4a966d7f677a8b429471568e2a38e3ae745ed3680cbf53c74b43cc",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "base",
+          "source_index": 0,
+          "position": 0,
+          "classification": "proposed_domain",
+          "original_args": [
+            "Python language, Programming language."
+          ],
+          "argument_literals": [
+            "'Python language, Programming language.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "Python:language::Programming:language:",
+          "expected_literal": "'Python:language::Programming:language:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "base",
+          "source_index": 1,
+          "position": 1,
+          "classification": "proposed_domain",
+          "original_args": [
+            "a b c,d e f"
+          ],
+          "argument_literals": [
+            "'a b c,d e f'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "a:b:c:d:e:f",
+          "expected_literal": "'a:b:c:d:e:f'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "base",
+          "source_index": 2,
+          "position": 2,
+          "classification": "proposed_domain",
+          "original_args": [
+            "ram reshma,ram rahim"
+          ],
+          "argument_literals": [
+            "'ram reshma,ram rahim'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "ram:reshma:ram:rahim",
+          "expected_literal": "'ram:reshma:ram:rahim'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 0,
+          "position": 3,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,2 3,4 5.6"
+          ],
+          "argument_literals": [
+            "'1,2 3,4 5.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2:3:4:5:6",
+          "expected_literal": "'1:2:3:4:5:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 1,
+          "position": 4,
+          "classification": "proposed_domain",
+          "original_args": [
+            "This is a sentence with multiple spaces. It also has multiple commas, and some dots."
+          ],
+          "argument_literals": [
+            "'This is a sentence with multiple spaces. It also has multiple commas, and some dots.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "This:is:a:sentence:with:multiple:spaces::It:also:has:multiple:commas::and:some:dots:",
+          "expected_literal": "'This:is:a:sentence:with:multiple:spaces::It:also:has:multiple:commas::and:some:dots:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 2,
+          "position": 5,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1.2.3.4,5,6,7 8,9.10 11.12"
+          ],
+          "argument_literals": [
+            "'1.2.3.4,5,6,7 8,9.10 11.12'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2:3:4:5:6:7:8:9:10:11:12",
+          "expected_literal": "'1:2:3:4:5:6:7:8:9:10:11:12'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 3,
+          "position": 6,
+          "classification": "proposed_domain",
+          "original_args": [
+            "First line. Second line, with a comma and a dot. Third line with only spaces."
+          ],
+          "argument_literals": [
+            "'First line. Second line, with a comma and a dot. Third line with only spaces.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "First:line::Second:line::with:a:comma:and:a:dot::Third:line:with:only:spaces:",
+          "expected_literal": "'First:line::Second:line::with:a:comma:and:a:dot::Third:line:with:only:spaces:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 4,
+          "position": 7,
+          "classification": "proposed_domain",
+          "original_args": [
+            "   This     is   a  sentence     with      random    spaces.    "
+          ],
+          "argument_literals": [
+            "'   This     is   a  sentence     with      random    spaces.    '"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": ":::This:::::is:::a::sentence:::::with::::::random::::spaces:::::",
+          "expected_literal": "':::This:::::is:::a::sentence:::::with::::::random::::spaces:::::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 5,
+          "position": 8,
+          "classification": "proposed_domain",
+          "original_args": [
+            "Hello...world.....testing,,123"
+          ],
+          "argument_literals": [
+            "'Hello...world.....testing,,123'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "Hello:::world:::::testing::123",
+          "expected_literal": "'Hello:::world:::::testing::123'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 6,
+          "position": 9,
+          "classification": "proposed_domain",
+          "original_args": [
+            ".....,.. .,. ..."
+          ],
+          "argument_literals": [
+            "'.....,.. .,. ...'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "::::::::::::::::",
+          "expected_literal": "'::::::::::::::::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 1,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-001.py.txt",
+      "suite_sha256": "sha256:8fdef2515a174f3d14dbe22ccfd95369b4b4300b24d0ea0cd7df688191fa775f",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 7,
+          "position": 10,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,,,,,,23...456,,,,78......9,,,,0"
+          ],
+          "argument_literals": [
+            "'1,,,,,,23...456,,,,78......9,,,,0'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1::::::23:::456::::78::::::9::::0",
+          "expected_literal": "'1::::::23:::456::::78::::::9::::0'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 8,
+          "position": 11,
+          "classification": "proposed_domain",
+          "original_args": [
+            "Python language.....Programming language..."
+          ],
+          "argument_literals": [
+            "'Python language.....Programming language...'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "Python:language:::::Programming:language:::",
+          "expected_literal": "'Python:language:::::Programming:language:::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 9,
+          "position": 12,
+          "classification": "proposed_domain",
+          "original_args": [
+            ""
+          ],
+          "argument_literals": [
+            "''"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "",
+          "expected_literal": "''",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 10,
+          "position": 13,
+          "classification": "proposed_domain",
+          "original_args": [
+            "First line... Second line,,, with a comma and a dot...."
+          ],
+          "argument_literals": [
+            "'First line... Second line,,, with a comma and a dot....'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "First:line::::Second:line::::with:a:comma:and:a:dot::::",
+          "expected_literal": "'First:line::::Second:line::::with:a:comma:and:a:dot::::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 11,
+          "position": 14,
+          "classification": "proposed_domain",
+          "original_args": [
+            "No special characters here"
+          ],
+          "argument_literals": [
+            "'No special characters here'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "No:special:characters:here",
+          "expected_literal": "'No:special:characters:here'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 12,
+          "position": 15,
+          "classification": "proposed_domain",
+          "original_args": [
+            "dot."
+          ],
+          "argument_literals": [
+            "'dot.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "dot:",
+          "expected_literal": "'dot:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 13,
+          "position": 16,
+          "classification": "proposed_domain",
+          "original_args": [
+            "multiple"
+          ],
+          "argument_literals": [
+            "'multiple'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "multiple",
+          "expected_literal": "'multiple'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 14,
+          "position": 17,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,,,,,,23...456,,,,78.......9,,,,0"
+          ],
+          "argument_literals": [
+            "'1,,,,,,23...456,,,,78.......9,,,,0'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1::::::23:::456::::78:::::::9::::0",
+          "expected_literal": "'1::::::23:::456::::78:::::::9::::0'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 15,
+          "position": 18,
+          "classification": "proposed_domain",
+          "original_args": [
+            "Second"
+          ],
+          "argument_literals": [
+            "'Second'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "Second",
+          "expected_literal": "'Second'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 16,
+          "position": 19,
+          "classification": "proposed_domain",
+          "original_args": [
+            ".....,..."
+          ],
+          "argument_literals": [
+            "'.....,...'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": ":::::::::",
+          "expected_literal": "':::::::::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 2,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-002.py.txt",
+      "suite_sha256": "sha256:f879a13f7bec41887e23bfc8d589670a2f22e0ba4ddf197f97231feac9b0e982",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 17,
+          "position": 20,
+          "classification": "proposed_domain",
+          "original_args": [
+            "First line. Second line, with a comma and a dot. 1,2 3,4 5.6 only spaces."
+          ],
+          "argument_literals": [
+            "'First line. Second line, with a comma and a dot. 1,2 3,4 5.6 only spaces.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "First:line::Second:line::with:a:comma:and:a:dot::1:2:3:4:5:6:only:spaces:",
+          "expected_literal": "'First:line::Second:line::with:a:comma:and:a:dot::1:2:3:4:5:6:only:spaces:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 18,
+          "position": 21,
+          "classification": "proposed_domain",
+          "original_args": [
+            "It"
+          ],
+          "argument_literals": [
+            "'It'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "It",
+          "expected_literal": "'It'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 19,
+          "position": 22,
+          "classification": "proposed_domain",
+          "original_args": [
+            "aprKPinjxV"
+          ],
+          "argument_literals": [
+            "'aprKPinjxV'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "aprKPinjxV",
+          "expected_literal": "'aprKPinjxV'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 20,
+          "position": 23,
+          "classification": "proposed_domain",
+          "original_args": [
+            "line,,,"
+          ],
+          "argument_literals": [
+            "'line,,,'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "line:::",
+          "expected_literal": "'line:::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 21,
+          "position": 24,
+          "classification": "proposed_domain",
+          "original_args": [
+            "charactrers"
+          ],
+          "argument_literals": [
+            "'charactrers'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "charactrers",
+          "expected_literal": "'charactrers'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 22,
+          "position": 25,
+          "classification": "proposed_domain",
+          "original_args": [
+            "No spPythonecial characters here"
+          ],
+          "argument_literals": [
+            "'No spPythonecial characters here'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "No:spPythonecial:characters:here",
+          "expected_literal": "'No:spPythonecial:characters:here'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 23,
+          "position": 26,
+          "classification": "proposed_domain",
+          "original_args": [
+            "This"
+          ],
+          "argument_literals": [
+            "'This'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "This",
+          "expected_literal": "'This'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 24,
+          "position": 27,
+          "classification": "proposed_domain",
+          "original_args": [
+            "SeThiscond"
+          ],
+          "argument_literals": [
+            "'SeThiscond'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "SeThiscond",
+          "expected_literal": "'SeThiscond'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 25,
+          "position": 28,
+          "classification": "proposed_domain",
+          "original_args": [
+            "chareactrers"
+          ],
+          "argument_literals": [
+            "'chareactrers'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "chareactrers",
+          "expected_literal": "'chareactrers'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 26,
+          "position": 29,
+          "classification": "proposed_domain",
+          "original_args": [
+            "cond"
+          ],
+          "argument_literals": [
+            "'cond'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "cond",
+          "expected_literal": "'cond'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 3,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-003.py.txt",
+      "suite_sha256": "sha256:b3baaef846b9c22ae66ad4cdb5e5c7cd00401f14ed5d09770555f4e1cd91edde",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 27,
+          "position": 30,
+          "classification": "proposed_domain",
+          "original_args": [
+            "Selanguage.....ProgrammingThis.s....,..d"
+          ],
+          "argument_literals": [
+            "'Selanguage.....ProgrammingThis.s....,..d'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "Selanguage:::::ProgrammingThis:s:::::::d",
+          "expected_literal": "'Selanguage:::::ProgrammingThis:s:::::::d'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 28,
+          "position": 31,
+          "classification": "proposed_domain",
+          "original_args": [
+            "is"
+          ],
+          "argument_literals": [
+            "'is'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "is",
+          "expected_literal": "'is'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 29,
+          "position": 32,
+          "classification": "proposed_domain",
+          "original_args": [
+            "coond"
+          ],
+          "argument_literals": [
+            "'coond'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "coond",
+          "expected_literal": "'coond'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 30,
+          "position": 33,
+          "classification": "proposed_domain",
+          "original_args": [
+            "No spPytho1,,,,,,23...456,,,,P78.......9,,,,0necial characters here"
+          ],
+          "argument_literals": [
+            "'No spPytho1,,,,,,23...456,,,,P78.......9,,,,0necial characters here'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "No:spPytho1::::::23:::456::::P78:::::::9::::0necial:characters:here",
+          "expected_literal": "'No:spPytho1::::::23:::456::::P78:::::::9::::0necial:characters:here'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 31,
+          "position": 34,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1.2.3.4,5,6,7 18,9.10 11.12"
+          ],
+          "argument_literals": [
+            "'1.2.3.4,5,6,7 18,9.10 11.12'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2:3:4:5:6:7:18:9:10:11:12",
+          "expected_literal": "'1:2:3:4:5:6:7:18:9:10:11:12'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 32,
+          "position": 35,
+          "classification": "proposed_domain",
+          "original_args": [
+            "special"
+          ],
+          "argument_literals": [
+            "'special'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "special",
+          "expected_literal": "'special'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 33,
+          "position": 36,
+          "classification": "proposed_domain",
+          "original_args": [
+            "dcoond"
+          ],
+          "argument_literals": [
+            "'dcoond'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "dcoond",
+          "expected_literal": "'dcoond'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 34,
+          "position": 37,
+          "classification": "proposed_domain",
+          "original_args": [
+            "   Thsis     is   a    "
+          ],
+          "argument_literals": [
+            "'   Thsis     is   a    '"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": ":::Thsis:::::is:::a::::",
+          "expected_literal": "':::Thsis:::::is:::a::::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 35,
+          "position": 38,
+          "classification": "proposed_domain",
+          "original_args": [
+            "First line... Second line,,, with a comma and a dont...."
+          ],
+          "argument_literals": [
+            "'First line... Second line,,, with a comma and a dont....'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "First:line::::Second:line::::with:a:comma:and:a:dont::::",
+          "expected_literal": "'First:line::::Second:line::::with:a:comma:and:a:dont::::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 36,
+          "position": 39,
+          "classification": "proposed_domain",
+          "original_args": [
+            "c"
+          ],
+          "argument_literals": [
+            "'c'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "c",
+          "expected_literal": "'c'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 4,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-004.py.txt",
+      "suite_sha256": "sha256:11f75332fe9a11adc1054131fdc771db132c8052e009a4f767427d96ed839f5d",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 37,
+          "position": 40,
+          "classification": "proposed_domain",
+          "original_args": [
+            "First loine. Second line, with a comma and a dot. 1,2 3,4 5.6 only spaces."
+          ],
+          "argument_literals": [
+            "'First loine. Second line, with a comma and a dot. 1,2 3,4 5.6 only spaces.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "First:loine::Second:line::with:a:comma:and:a:dot::1:2:3:4:5:6:only:spaces:",
+          "expected_literal": "'First:loine::Second:line::with:a:comma:and:a:dot::1:2:3:4:5:6:only:spaces:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 38,
+          "position": 41,
+          "classification": "proposed_domain",
+          "original_args": [
+            "lin,e,"
+          ],
+          "argument_literals": [
+            "'lin,e,'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "lin:e:",
+          "expected_literal": "'lin:e:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 39,
+          "position": 42,
+          "classification": "proposed_domain",
+          "original_args": [
+            "coondFirst line. Second line, with a comma and a dot. 1,2 3,4 5.6 only spaces."
+          ],
+          "argument_literals": [
+            "'coondFirst line. Second line, with a comma and a dot. 1,2 3,4 5.6 only spaces.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "coondFirst:line::Second:line::with:a:comma:and:a:dot::1:2:3:4:5:6:only:spaces:",
+          "expected_literal": "'coondFirst:line::Second:line::with:a:comma:and:a:dot::1:2:3:4:5:6:only:spaces:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 40,
+          "position": 43,
+          "classification": "proposed_domain",
+          "original_args": [
+            "dcodont....ond"
+          ],
+          "argument_literals": [
+            "'dcodont....ond'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "dcodont::::ond",
+          "expected_literal": "'dcodont::::ond'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 41,
+          "position": 44,
+          "classification": "proposed_domain",
+          "original_args": [
+            "No"
+          ],
+          "argument_literals": [
+            "'No'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "No",
+          "expected_literal": "'No'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 42,
+          "position": 45,
+          "classification": "proposed_domain",
+          "original_args": [
+            "comma"
+          ],
+          "argument_literals": [
+            "'comma'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "comma",
+          "expected_literal": "'comma'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 43,
+          "position": 46,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,2 4 5.6"
+          ],
+          "argument_literals": [
+            "'1,2 4 5.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2:4:5:6",
+          "expected_literal": "'1:2:4:5:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 44,
+          "position": 47,
+          "classification": "proposed_domain",
+          "original_args": [
+            "No spPythonecial charaFirst line... Second line,,, with a comma and a dot....cters here"
+          ],
+          "argument_literals": [
+            "'No spPythonecial charaFirst line... Second line,,, with a comma and a dot....cters here'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "No:spPythonecial:charaFirst:line::::Second:line::::with:a:comma:and:a:dot::::cters:here",
+          "expected_literal": "'No:spPythonecial:charaFirst:line::::Second:line::::with:a:comma:and:a:dot::::cters:here'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 45,
+          "position": 48,
+          "classification": "proposed_domain",
+          "original_args": [
+            "VWtW"
+          ],
+          "argument_literals": [
+            "'VWtW'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "VWtW",
+          "expected_literal": "'VWtW'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 46,
+          "position": 49,
+          "classification": "proposed_domain",
+          "original_args": [
+            "dot...."
+          ],
+          "argument_literals": [
+            "'dot....'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "dot::::",
+          "expected_literal": "'dot::::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 5,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-005.py.txt",
+      "suite_sha256": "sha256:dbf0f589952f2cf9d9e5774780503bb09203fa884cefbbf1cb33f47669942736",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 47,
+          "position": 50,
+          "classification": "proposed_domain",
+          "original_args": [
+            "No spPythonecial charachere"
+          ],
+          "argument_literals": [
+            "'No spPythonecial charachere'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "No:spPythonecial:charachere",
+          "expected_literal": "'No:spPythonecial:charachere'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 48,
+          "position": 51,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,2 3,5.6"
+          ],
+          "argument_literals": [
+            "'1,2 3,5.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2:3:5:6",
+          "expected_literal": "'1:2:3:5:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 49,
+          "position": 52,
+          "classification": "proposed_domain",
+          "original_args": [
+            "..."
+          ],
+          "argument_literals": [
+            "'...'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": ":::",
+          "expected_literal": "':::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 50,
+          "position": 53,
+          "classification": "proposed_domain",
+          "original_args": [
+            "Python languagoe.....Programmionlyng language..."
+          ],
+          "argument_literals": [
+            "'Python languagoe.....Programmionlyng language...'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "Python:languagoe:::::Programmionlyng:language:::",
+          "expected_literal": "'Python:languagoe:::::Programmionlyng:language:::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 51,
+          "position": 54,
+          "classification": "proposed_domain",
+          "original_args": [
+            "3,5.6"
+          ],
+          "argument_literals": [
+            "'3,5.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "3:5:6",
+          "expected_literal": "'3:5:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 52,
+          "position": 55,
+          "classification": "proposed_domain",
+          "original_args": [
+            "No spPytho1,,,,,,23...456,,,,P78.......9,also,,,0necial characters here"
+          ],
+          "argument_literals": [
+            "'No spPytho1,,,,,,23...456,,,,P78.......9,also,,,0necial characters here'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "No:spPytho1::::::23:::456::::P78:::::::9:also:::0necial:characters:here",
+          "expected_literal": "'No:spPytho1::::::23:::456::::P78:::::::9:also:::0necial:characters:here'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 53,
+          "position": 56,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,,,,,,23...456,,,,78....0"
+          ],
+          "argument_literals": [
+            "'1,,,,,,23...456,,,,78....0'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1::::::23:::456::::78::::0",
+          "expected_literal": "'1::::::23:::456::::78::::0'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 54,
+          "position": 57,
+          "classification": "proposed_domain",
+          "original_args": [
+            "5.6"
+          ],
+          "argument_literals": [
+            "'5.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "5:6",
+          "expected_literal": "'5:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 55,
+          "position": 58,
+          "classification": "proposed_domain",
+          "original_args": [
+            "TThis"
+          ],
+          "argument_literals": [
+            "'TThis'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "TThis",
+          "expected_literal": "'TThis'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 56,
+          "position": 59,
+          "classification": "proposed_domain",
+          "original_args": [
+            "3,545,6,7.6"
+          ],
+          "argument_literals": [
+            "'3,545,6,7.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "3:545:6:7:6",
+          "expected_literal": "'3:545:6:7:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 6,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-006.py.txt",
+      "suite_sha256": "sha256:bdf2a1bc5607b62cdc6734764b3a31d8ba90c266d0909cade520be809b23cc3a",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 57,
+          "position": 60,
+          "classification": "proposed_domain",
+          "original_args": [
+            "ionlys"
+          ],
+          "argument_literals": [
+            "'ionlys'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "ionlys",
+          "expected_literal": "'ionlys'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 58,
+          "position": 61,
+          "classification": "proposed_domain",
+          "original_args": [
+            "18,9.10"
+          ],
+          "argument_literals": [
+            "'18,9.10'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "18:9:10",
+          "expected_literal": "'18:9:10'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 59,
+          "position": 62,
+          "classification": "proposed_domain",
+          "original_args": [
+            "33,545,6,7.6"
+          ],
+          "argument_literals": [
+            "'33,545,6,7.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "33:545:6:7:6",
+          "expected_literal": "'33:545:6:7:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 60,
+          "position": 63,
+          "classification": "proposed_domain",
+          "original_args": [
+            "chVWtWareactrers"
+          ],
+          "argument_literals": [
+            "'chVWtWareactrers'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "chVWtWareactrers",
+          "expected_literal": "'chVWtWareactrers'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 61,
+          "position": 64,
+          "classification": "proposed_domain",
+          "original_args": [
+            "Selanguage.....Progrdont....ammingThis.s....,..d"
+          ],
+          "argument_literals": [
+            "'Selanguage.....Progrdont....ammingThis.s....,..d'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "Selanguage:::::Progrdont::::ammingThis:s:::::::d",
+          "expected_literal": "'Selanguage:::::Progrdont::::ammingThis:s:::::::d'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 62,
+          "position": 65,
+          "classification": "proposed_domain",
+          "original_args": [
+            "has"
+          ],
+          "argument_literals": [
+            "'has'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "has",
+          "expected_literal": "'has'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 63,
+          "position": 66,
+          "classification": "proposed_domain",
+          "original_args": [
+            "dcoondVWtW"
+          ],
+          "argument_literals": [
+            "'dcoondVWtW'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "dcoondVWtW",
+          "expected_literal": "'dcoondVWtW'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 64,
+          "position": 67,
+          "classification": "proposed_domain",
+          "original_args": [
+            "61,2 4 5.6"
+          ],
+          "argument_literals": [
+            "'61,2 4 5.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "61:2:4:5:6",
+          "expected_literal": "'61:2:4:5:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 65,
+          "position": 68,
+          "classification": "proposed_domain",
+          "original_args": [
+            "haThis is a sentence with multiple spaces. It also has multiple commas, and some dots.s"
+          ],
+          "argument_literals": [
+            "'haThis is a sentence with multiple spaces. It also has multiple commas, and some dots.s'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "haThis:is:a:sentence:with:multiple:spaces::It:also:has:multiple:commas::and:some:dots:s",
+          "expected_literal": "'haThis:is:a:sentence:with:multiple:spaces::It:also:has:multiple:commas::and:some:dots:s'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 66,
+          "position": 69,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1.2.3.14,5,6,7 8,9.10 11.12"
+          ],
+          "argument_literals": [
+            "'1.2.3.14,5,6,7 8,9.10 11.12'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2:3:14:5:6:7:8:9:10:11:12",
+          "expected_literal": "'1:2:3:14:5:6:7:8:9:10:11:12'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 7,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-007.py.txt",
+      "suite_sha256": "sha256:28af5cb919b1ac234a191dfe7f768ac14861bef9b7a28ba3a9d0ae8cb842e47e",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 67,
+          "position": 70,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,2d"
+          ],
+          "argument_literals": [
+            "'1,2d'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2d",
+          "expected_literal": "'1:2d'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 68,
+          "position": 71,
+          "classification": "proposed_domain",
+          "original_args": [
+            "651,2 4 5.6"
+          ],
+          "argument_literals": [
+            "'651,2 4 5.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "651:2:4:5:6",
+          "expected_literal": "'651:2:4:5:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 69,
+          "position": 72,
+          "classification": "proposed_domain",
+          "original_args": [
+            "haThis"
+          ],
+          "argument_literals": [
+            "'haThis'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "haThis",
+          "expected_literal": "'haThis'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 70,
+          "position": 73,
+          "classification": "proposed_domain",
+          "original_args": [
+            "and"
+          ],
+          "argument_literals": [
+            "'and'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "and",
+          "expected_literal": "'and'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 71,
+          "position": 74,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1line.2.3.14,5,6,7 8,9.10 11.12"
+          ],
+          "argument_literals": [
+            "'1line.2.3.14,5,6,7 8,9.10 11.12'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1line:2:3:14:5:6:7:8:9:10:11:12",
+          "expected_literal": "'1line:2:3:14:5:6:7:8:9:10:11:12'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 72,
+          "position": 75,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,2 4.....,... 5.6"
+          ],
+          "argument_literals": [
+            "'1,2 4.....,... 5.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2:4::::::::::5:6",
+          "expected_literal": "'1:2:4::::::::::5:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 73,
+          "position": 76,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,,,,,,,78.......9,,,,0"
+          ],
+          "argument_literals": [
+            "'1,,,,,,,78.......9,,,,0'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:::::::78:::::::9::::0",
+          "expected_literal": "'1:::::::78:::::::9::::0'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 74,
+          "position": 77,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,,,,,,23comma...456,,,,78.......9,,,,0"
+          ],
+          "argument_literals": [
+            "'1,,,,,,23comma...456,,,,78.......9,,,,0'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1::::::23comma:::456::::78:::::::9::::0",
+          "expected_literal": "'1::::::23comma:::456::::78:::::::9::::0'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 75,
+          "position": 78,
+          "classification": "proposed_domain",
+          "original_args": [
+            "nYdDDY"
+          ],
+          "argument_literals": [
+            "'nYdDDY'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "nYdDDY",
+          "expected_literal": "'nYdDDY'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 76,
+          "position": 79,
+          "classification": "proposed_domain",
+          "original_args": [
+            "TThichVWtWareactrerss"
+          ],
+          "argument_literals": [
+            "'TThichVWtWareactrerss'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "TThichVWtWareactrerss",
+          "expected_literal": "'TThichVWtWareactrerss'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 8,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-008.py.txt",
+      "suite_sha256": "sha256:afcbd1c73dfcd22e53cd1a4108604d6a716bfd5a0e79c17bc44cdc9ea894e92f",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 77,
+          "position": 80,
+          "classification": "proposed_domain",
+          "original_args": [
+            "ccommma"
+          ],
+          "argument_literals": [
+            "'ccommma'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "ccommma",
+          "expected_literal": "'ccommma'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 78,
+          "position": 81,
+          "classification": "proposed_domain",
+          "original_args": [
+            "language.....ProgrNo special characters hereamming"
+          ],
+          "argument_literals": [
+            "'language.....ProgrNo special characters hereamming'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "language:::::ProgrNo:special:characters:hereamming",
+          "expected_literal": "'language:::::ProgrNo:special:characters:hereamming'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 79,
+          "position": 82,
+          "classification": "proposed_domain",
+          "original_args": [
+            "First loine. Secondlanguage.....Programming line, with a comma an4 5.6 only spaces."
+          ],
+          "argument_literals": [
+            "'First loine. Secondlanguage.....Programming line, with a comma an4 5.6 only spaces.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "First:loine::Secondlanguage:::::Programming:line::with:a:comma:an4:5:6:only:spaces:",
+          "expected_literal": "'First:loine::Secondlanguage:::::Programming:line::with:a:comma:an4:5:6:only:spaces:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 80,
+          "position": 83,
+          "classification": "proposed_domain",
+          "original_args": [
+            "dSecond"
+          ],
+          "argument_literals": [
+            "'dSecond'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "dSecond",
+          "expected_literal": "'dSecond'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 81,
+          "position": 84,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1.2.3.4,5,6,87 18,9.10 11.12"
+          ],
+          "argument_literals": [
+            "'1.2.3.4,5,6,87 18,9.10 11.12'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2:3:4:5:6:87:18:9:10:11:12",
+          "expected_literal": "'1:2:3:4:5:6:87:18:9:10:11:12'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 82,
+          "position": 85,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,2 3,4,545,6,7.6 5.6"
+          ],
+          "argument_literals": [
+            "'1,2 3,4,545,6,7.6 5.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2:3:4:545:6:7:6:5:6",
+          "expected_literal": "'1:2:3:4:545:6:7:6:5:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 83,
+          "position": 86,
+          "classification": "proposed_domain",
+          "original_args": [
+            "3,56.6"
+          ],
+          "argument_literals": [
+            "'3,56.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "3:56:6",
+          "expected_literal": "'3:56:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 84,
+          "position": 87,
+          "classification": "proposed_domain",
+          "original_args": [
+            "lin,1line.2.3.14,5,6,7,"
+          ],
+          "argument_literals": [
+            "'lin,1line.2.3.14,5,6,7,'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "lin:1line:2:3:14:5:6:7:",
+          "expected_literal": "'lin:1line:2:3:14:5:6:7:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 85,
+          "position": 88,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,,,,,commas,,23...456,,,,78.......9,,,,0"
+          ],
+          "argument_literals": [
+            "'1,,,,,commas,,23...456,,,,78.......9,,,,0'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:::::commas::23:::456::::78:::::::9::::0",
+          "expected_literal": "'1:::::commas::23:::456::::78:::::::9::::0'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 86,
+          "position": 89,
+          "classification": "proposed_domain",
+          "original_args": [
+            "6ccommma51,2"
+          ],
+          "argument_literals": [
+            "'6ccommma51,2'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "6ccommma51:2",
+          "expected_literal": "'6ccommma51:2'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 9,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-009.py.txt",
+      "suite_sha256": "sha256:e43d6bff42f088c85e020e15ddc8163a29c4861880ac778c96c90b69177affdf",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 87,
+          "position": 90,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1line.2.3.14,5,6,7"
+          ],
+          "argument_literals": [
+            "'1line.2.3.14,5,6,7'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1line:2:3:14:5:6:7",
+          "expected_literal": "'1line:2:3:14:5:6:7'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 88,
+          "position": 91,
+          "classification": "proposed_domain",
+          "original_args": [
+            "3,545"
+          ],
+          "argument_literals": [
+            "'3,545'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "3:545",
+          "expected_literal": "'3:545'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 89,
+          "position": 92,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1.2.3.4,15,6,7 8,9.10 11.12"
+          ],
+          "argument_literals": [
+            "'1.2.3.4,15,6,7 8,9.10 11.12'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2:3:4:15:6:7:8:9:10:11:12",
+          "expected_literal": "'1:2:3:4:15:6:7:8:9:10:11:12'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 90,
+          "position": 93,
+          "classification": "proposed_domain",
+          "original_args": [
+            "...."
+          ],
+          "argument_literals": [
+            "'....'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "::::",
+          "expected_literal": "'::::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 91,
+          "position": 94,
+          "classification": "proposed_domain",
+          "original_args": [
+            "VWWtW"
+          ],
+          "argument_literals": [
+            "'VWWtW'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "VWWtW",
+          "expected_literal": "'VWWtW'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 92,
+          "position": 95,
+          "classification": "proposed_domain",
+          "original_args": [
+            "First line. Second line, with a comma and a dot. Third line with only   This     is   a  sentence     with      random    spaces.     spaces."
+          ],
+          "argument_literals": [
+            "'First line. Second line, with a comma and a dot. Third line with only   This     is   a  sentence     with      random    spaces.     spaces.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "First:line::Second:line::with:a:comma:and:a:dot::Third:line:with:only:::This:::::is:::a::sentence:::::with::::::random::::spaces::::::spaces:",
+          "expected_literal": "'First:line::Second:line::with:a:comma:and:a:dot::Third:line:with:only:::This:::::is:::a::sentence:::::with::::::random::::spaces::::::spaces:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 93,
+          "position": 96,
+          "classification": "proposed_domain",
+          "original_args": [
+            "dot....cters"
+          ],
+          "argument_literals": [
+            "'dot....cters'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "dot::::cters",
+          "expected_literal": "'dot::::cters'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 94,
+          "position": 97,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1.2   Thsis     is   a    .3.4,5,6,7"
+          ],
+          "argument_literals": [
+            "'1.2   Thsis     is   a    .3.4,5,6,7'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2:::Thsis:::::is:::a:::::3:4:5:6:7",
+          "expected_literal": "'1:2:::Thsis:::::is:::a:::::3:4:5:6:7'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 95,
+          "position": 98,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1.line.2.3.14,5,6,7"
+          ],
+          "argument_literals": [
+            "'1.line.2.3.14,5,6,7'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:line:2:3:14:5:6:7",
+          "expected_literal": "'1:line:2:3:14:5:6:7'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 96,
+          "position": 99,
+          "classification": "proposed_domain",
+          "original_args": [
+            "First line. Second line, with a comma and a dot. Third line with o is   a  sentence     with      random    spaces.     spaces."
+          ],
+          "argument_literals": [
+            "'First line. Second line, with a comma and a dot. Third line with o is   a  sentence     with      random    spaces.     spaces.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "First:line::Second:line::with:a:comma:and:a:dot::Third:line:with:o:is:::a::sentence:::::with::::::random::::spaces::::::spaces:",
+          "expected_literal": "'First:line::Second:line::with:a:comma:and:a:dot::Third:line:with:o:is:::a::sentence:::::with::::::random::::spaces::::::spaces:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 10,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-010.py.txt",
+      "suite_sha256": "sha256:19ffa5fac802789492da83518bc1b511183637e8f7f5eff265cf3af6221061fb",
+      "case_count": 10,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 97,
+          "position": 100,
+          "classification": "proposed_domain",
+          "original_args": [
+            "mcomma"
+          ],
+          "argument_literals": [
+            "'mcomma'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "mcomma",
+          "expected_literal": "'mcomma'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 98,
+          "position": 101,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,,,,,,,78.......9,,,,0This is a sentence with multiple spaces. It also has multiple commas, and some dots."
+          ],
+          "argument_literals": [
+            "'1,,,,,,,78.......9,,,,0This is a sentence with multiple spaces. It also has multiple commas, and some dots.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:::::::78:::::::9::::0This:is:a:sentence:with:multiple:spaces::It:also:has:multiple:commas::and:some:dots:",
+          "expected_literal": "'1:::::::78:::::::9::::0This:is:a:sentence:with:multiple:spaces::It:also:has:multiple:commas::and:some:dots:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 99,
+          "position": 102,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1.2"
+          ],
+          "argument_literals": [
+            "'1.2'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2",
+          "expected_literal": "'1:2'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 100,
+          "position": 103,
+          "classification": "proposed_domain",
+          "original_args": [
+            "dots."
+          ],
+          "argument_literals": [
+            "'dots.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "dots:",
+          "expected_literal": "'dots:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 101,
+          "position": 104,
+          "classification": "proposed_domain",
+          "original_args": [
+            "Hello...world.....testin1,2 4.....,... 5.623"
+          ],
+          "argument_literals": [
+            "'Hello...world.....testin1,2 4.....,... 5.623'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "Hello:::world:::::testin1:2:4::::::::::5:623",
+          "expected_literal": "'Hello:::world:::::testin1:2:4::::::::::5:623'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 102,
+          "position": 105,
+          "classification": "proposed_domain",
+          "original_args": [
+            "SecondhaThidSeconds"
+          ],
+          "argument_literals": [
+            "'SecondhaThidSeconds'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "SecondhaThidSeconds",
+          "expected_literal": "'SecondhaThidSeconds'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 103,
+          "position": 106,
+          "classification": "proposed_domain",
+          "original_args": [
+            "languagoe.....Programmionlyng"
+          ],
+          "argument_literals": [
+            "'languagoe.....Programmionlyng'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "languagoe:::::Programmionlyng",
+          "expected_literal": "'languagoe:::::Programmionlyng'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 104,
+          "position": 107,
+          "classification": "proposed_domain",
+          "original_args": [
+            "Thi1,,,,,,,78.......9,,,,0This is a sentence with multiple spaces. It also has multiple commas, and some dots.s"
+          ],
+          "argument_literals": [
+            "'Thi1,,,,,,,78.......9,,,,0This is a sentence with multiple spaces. It also has multiple commas, and some dots.s'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "Thi1:::::::78:::::::9::::0This:is:a:sentence:with:multiple:spaces::It:also:has:multiple:commas::and:some:dots:s",
+          "expected_literal": "'Thi1:::::::78:::::::9::::0This:is:a:sentence:with:multiple:spaces::It:also:has:multiple:commas::and:some:dots:s'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 105,
+          "position": 108,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1,,,,,,,78.......9,,,,0This is a sentence with multihaThisple spaces. It also has multiple commas, and some dots."
+          ],
+          "argument_literals": [
+            "'1,,,,,,,78.......9,,,,0This is a sentence with multihaThisple spaces. It also has multiple commas, and some dots.'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:::::::78:::::::9::::0This:is:a:sentence:with:multihaThisple:spaces::It:also:has:multiple:commas::and:some:dots:",
+          "expected_literal": "'1:::::::78:::::::9::::0This:is:a:sentence:with:multihaThisple:spaces::It:also:has:multiple:commas::and:some:dots:'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 106,
+          "position": 109,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1.2.3.4,5,6,7 81.12"
+          ],
+          "argument_literals": [
+            "'1.2.3.4,5,6,7 81.12'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1:2:3:4:5:6:7:81:12",
+          "expected_literal": "'1:2:3:4:5:6:7:81:12'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 11,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-011.py.txt",
+      "suite_sha256": "sha256:d8ad5e93c4593cc9c49ddb045ef00b25334542d61adadb22072d701ebec02c3b",
+      "case_count": 5,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 107,
+          "position": 110,
+          "classification": "proposed_domain",
+          "original_args": [
+            "55.6"
+          ],
+          "argument_literals": [
+            "'55.6'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "55:6",
+          "expected_literal": "'55:6'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 108,
+          "position": 111,
+          "classification": "proposed_domain",
+          "original_args": [
+            "dScondecond"
+          ],
+          "argument_literals": [
+            "'dScondecond'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "dScondecond",
+          "expected_literal": "'dScondecond'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 109,
+          "position": 112,
+          "classification": "proposed_domain",
+          "original_args": [
+            "1language.....Programming"
+          ],
+          "argument_literals": [
+            "'1language.....Programming'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "1language:::::Programming",
+          "expected_literal": "'1language:::::Programming'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 110,
+          "position": 113,
+          "classification": "proposed_domain",
+          "original_args": [
+            "   This     is   a  sentence     with      randoms.    "
+          ],
+          "argument_literals": [
+            "'   This     is   a  sentence     with      randoms.    '"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": ":::This:::::is:::a::sentence:::::with::::::randoms:::::",
+          "expected_literal": "':::This:::::is:::a::sentence:::::with::::::randoms:::::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "plus",
+          "source_index": 111,
+          "position": 114,
+          "classification": "proposed_domain",
+          "original_args": [
+            "coma"
+          ],
+          "argument_literals": [
+            "'coma'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "coma",
+          "expected_literal": "'coma'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 12,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-012.py.txt",
+      "suite_sha256": "sha256:64c4aaced032cbbe273ac651f987a4796307c77d7d3a4b476795cdcd1a489495",
+      "case_count": 6,
+      "cases": [
+        {
+          "origin": "control",
+          "source_index": 0,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            ""
+          ],
+          "argument_literals": [
+            "''"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "",
+          "expected_literal": "''",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 1,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            "a,b.c d"
+          ],
+          "argument_literals": [
+            "'a,b.c d'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "a:b:c:d",
+          "expected_literal": "'a:b:c:d'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 2,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            " ,.."
+          ],
+          "argument_literals": [
+            "' ,..'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "::::",
+          "expected_literal": "'::::'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 3,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            "a\tb\nc:d"
+          ],
+          "argument_literals": [
+            "'a\\tb\\nc:d'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "a\tb\nc:d",
+          "expected_literal": "'a\\tb\\nc:d'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 4,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            "é.🙂"
+          ],
+          "argument_literals": [
+            "'é.🙂'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": "é:🙂",
+          "expected_literal": "'é:🙂'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        },
+        {
+          "origin": "control",
+          "source_index": 5,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            " \t\n ,.:🙂"
+          ],
+          "argument_literals": [
+            "'\\xa0\\t\\n ,.:🙂'"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": " \t\n::::🙂",
+          "expected_literal": "'\\xa0\\t\\n::::🙂'",
+          "return_type": "str",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    }
+  ],
+  "oracle_strategy": "Literal translation table U+0020/U+002C/U+002E to colon; <=4096 code points, preserve all other characters and length, no regular expression.",
+  "oracle_provenance": "Authored from retained written public specification using the stated independent mathematical characterization, not reference outputs. Packet hand-derived controls cross-checked, additional controls separately labelled. Trusted pure-data code runs only on inert JSON, never retained Python.",
+  "oracle_limits": "Finite-domain proposal; trusted builtin equality, integer/Fraction arithmetic and binary64 conversion assumptions need human review. Controls check small finite examples, not a proof of reference correctness. Upstream-only Boolean diagnostics do not adopt bool into exact-int domains.",
+  "assertions": "Exact return and element/node types and values; floats compared by hex including signed zero; list length/order/multiplicity; unchanged argument types/values/float signs and every nested list identity; subtraction output new list distinct from both inputs. Inert syntax requires future reviewed admission.",
+  "resources": {
+    "wall_seconds_including_collection": 10,
+    "max_collected_cases": 10,
+    "input_bytes_per_file": 131072,
+    "memory_bytes": 268435456,
+    "processes": 32,
+    "writable_disk_bytes": 16777216,
+    "combined_output_bytes": 65536,
+    "cpu_cores": 1,
+    "parallel_requests": 1,
+    "automatic_retries": 0
+  },
+  "pre_execution_gates": [
+    "Separate registered execution task and exact-head engineering review of all retained source, oracle, suites, order and build inputs; T054 authorizes no build or run.",
+    "Future finite suite admission/checker and reference registry enrollment must be reviewed separately. Current runtime, registry and reusable image confer no authority for these new pairs; no claim that these suites are runnable today.",
+    "Review exact build/image/dependencies and obtain fresh isolation proof: no network, credentials or host mounts, bounded resources and unique cleaned container per request, including collection. No host fallback.",
+    "Qualify unchanged 10-second/256-MiB/one-CPU sandbox per request, particularly Lucas n=33 (11405773 calls; depth bound34). Actual sufficiency is unmeasured. If not sufficient, stop and record failure; no memoization, repair, deletion, budget change or automatic retry.",
+    "Real two-distinct-human specification/reference verdicts, domain adoption, defect/witness approval and final freeze remain separate scientific obligations; all are pending. Mathematical proposals and agent engineering review supply no human approval."
+  ],
+  "source_exposure": "2026-11-15T21:29:29+00:00: frozen-order candidate 22 Mbpp/732 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection."
+}

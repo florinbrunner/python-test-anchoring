@@ -1,0 +1,1274 @@
+{
+  "version": 1,
+  "task": "T054",
+  "task_id": "Mbpp/389",
+  "evidence_type": "inactive pure-data oracle and inert-suite proposal; no execution evidence",
+  "research_approval": false,
+  "build_authorized": false,
+  "execution_authorized": false,
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "provenance": {
+    "reference-review": {
+      "commit": "c8067b72ae285448147adc51d9fe99b177bce045",
+      "git_path": "records/curation/development-v1/candidates/mbpp-389-reference-review.json",
+      "retained_path": "records/curation/development-reference-batch-04/sources/mbpp-389-reference-review.json",
+      "sha256": "sha256:f8e7d87a8cae5afdff7995b8052cb72e6fab5b76faebad6c9c26c9829448502b",
+      "git_blob": "e01a99782531abd65ae7eb4e5f39508313c986fb"
+    },
+    "upstream": {
+      "commit": "c8067b72ae285448147adc51d9fe99b177bce045",
+      "git_path": "records/curation/development-v1/candidates/mbpp-389-upstream.json",
+      "retained_path": "records/curation/development-reference-batch-04/sources/mbpp-389-upstream.json",
+      "sha256": "sha256:10deddaf202c4dbcde727763d0095b840ad0a52d3c01adb1a3775384eb555abb",
+      "git_blob": "b7100e2ff09a59610b989329772c023c289b6227"
+    }
+  },
+  "public_proposal": {
+    "specification": "Return the nth Lucas number L(n), with L(0)=2, L(1)=1 and L(n)=L(n-1)+L(n-2) for n>=2. Return an exact integer.",
+    "entry_point": "find_lucas",
+    "signature": "find_lucas(n: int) -> int",
+    "imports": [
+      "from implementation import find_lucas"
+    ],
+    "domain": "One exact Python int, excluding bool, with 0 <= n <= 33. This proposed resource restriction requires human review and includes every original integer input; it does not claim the supplied recursive implementation scales efficiently."
+  },
+  "proposal_sha256": "sha256:0bbc3bb0862c11b3655be9cafc178e02f7a0370cc5e8ec4b1122598759b2b020",
+  "upstream_cases_sha256": "sha256:65e087985159a0168801f1d77f03da4baf44a010fe8232d0022fdf45e8b48091",
+  "entry_point": "find_lucas",
+  "domain_id": "bounded_lucas_number_v1",
+  "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+  "reference_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+  "original_input_count": 39,
+  "proposed_domain_input_count": 37,
+  "upstream_only_input_count": 2,
+  "upstream_only_positions": [
+    11,
+    12
+  ],
+  "separate_control_count": 7,
+  "request_count": 46,
+  "request_policy": "serial original base then plus, duplicates retained; controls separately batched afterwards; one Lucas case/request; otherwise <=10 and <=131072 suite bytes; zero retries",
+  "schedule": [
+    {
+      "request_index": 0,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-000.py.txt",
+      "suite_sha256": "sha256:e6c921e6a15b3d40e15f8185d023f017cf1d2c44506f2f2d24e922e835d4a1c9",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "base",
+          "source_index": 0,
+          "position": 0,
+          "classification": "proposed_domain",
+          "original_args": [
+            9
+          ],
+          "argument_literals": [
+            "9"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 76,
+          "expected_literal": "76",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 1,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-001.py.txt",
+      "suite_sha256": "sha256:6ec56b74540c3541ec388bb95f8d81841fd984511b38286b695134e37b21e502",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "base",
+          "source_index": 1,
+          "position": 1,
+          "classification": "proposed_domain",
+          "original_args": [
+            4
+          ],
+          "argument_literals": [
+            "4"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 7,
+          "expected_literal": "7",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 2,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-002.py.txt",
+      "suite_sha256": "sha256:dc17fc198623e051a24cb69e37aca738236d2bf66f300db78ae055ba98ab2389",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "base",
+          "source_index": 2,
+          "position": 2,
+          "classification": "proposed_domain",
+          "original_args": [
+            3
+          ],
+          "argument_literals": [
+            "3"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 4,
+          "expected_literal": "4",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 3,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-003.py.txt",
+      "suite_sha256": "sha256:08a4e2c9f0a940b9f68827726991fef87ac671f4b9067662dc7cea87ce90fb0e",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 0,
+          "position": 3,
+          "classification": "proposed_domain",
+          "original_args": [
+            15
+          ],
+          "argument_literals": [
+            "15"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 1364,
+          "expected_literal": "1364",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 4,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-004.py.txt",
+      "suite_sha256": "sha256:65663cff8ea39a1260b57b7859315a84bc94709e79f11294d21b5e61efd688a2",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 1,
+          "position": 4,
+          "classification": "proposed_domain",
+          "original_args": [
+            20
+          ],
+          "argument_literals": [
+            "20"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 15127,
+          "expected_literal": "15127",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 5,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-005.py.txt",
+      "suite_sha256": "sha256:a1eaab3c0ef1645487d2d07783e44bb9ab02fa1e6a423c34f6a28c8e80ea09eb",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 2,
+          "position": 5,
+          "classification": "proposed_domain",
+          "original_args": [
+            25
+          ],
+          "argument_literals": [
+            "25"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 167761,
+          "expected_literal": "167761",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 6,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-006.py.txt",
+      "suite_sha256": "sha256:4f9d5b678407722d68175dc575965842f86dde1b70d067393e766b5ad9a2275a",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 3,
+          "position": 6,
+          "classification": "proposed_domain",
+          "original_args": [
+            30
+          ],
+          "argument_literals": [
+            "30"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 1860498,
+          "expected_literal": "1860498",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 7,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-007.py.txt",
+      "suite_sha256": "sha256:33f866e419e8119d0e474ce7f09cf4d7c55b5ec63627e2ad7ec180fd491ece2d",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 4,
+          "position": 7,
+          "classification": "proposed_domain",
+          "original_args": [
+            0
+          ],
+          "argument_literals": [
+            "0"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 2,
+          "expected_literal": "2",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 8,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-008.py.txt",
+      "suite_sha256": "sha256:669a45749458abd00d730111d890b73d74e69e2cee583bf3d08fd136c8cf10b1",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 5,
+          "position": 8,
+          "classification": "proposed_domain",
+          "original_args": [
+            1
+          ],
+          "argument_literals": [
+            "1"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 1,
+          "expected_literal": "1",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 9,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-009.py.txt",
+      "suite_sha256": "sha256:5132151fa7091daff8e7e343e4919a7abc7943886e0c0a2392778035e0f48912",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 6,
+          "position": 9,
+          "classification": "proposed_domain",
+          "original_args": [
+            2
+          ],
+          "argument_literals": [
+            "2"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 3,
+          "expected_literal": "3",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 10,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-010.py.txt",
+      "suite_sha256": "sha256:dc38c57830724a8161b05adb2babc3182858a82c630e06191a013c36ee84aeac",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 7,
+          "position": 10,
+          "classification": "proposed_domain",
+          "original_args": [
+            10
+          ],
+          "argument_literals": [
+            "10"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 123,
+          "expected_literal": "123",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 11,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-011.py.txt",
+      "suite_sha256": "sha256:d683921850effe4dc42d35045f969dafe9604a8b994eadc5988ef19a88fa6406",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 8,
+          "position": 11,
+          "classification": "upstream_only",
+          "original_args": [
+            true
+          ],
+          "argument_literals": [
+            "True"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 1,
+          "expected_literal": "1",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 12,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-012.py.txt",
+      "suite_sha256": "sha256:2786c4a1e9034824740d03033bd3281e07fb435b3854591837754692504c188a",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 9,
+          "position": 12,
+          "classification": "upstream_only",
+          "original_args": [
+            false
+          ],
+          "argument_literals": [
+            "False"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 2,
+          "expected_literal": "2",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 13,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-013.py.txt",
+      "suite_sha256": "sha256:20bee7abc6c968ed76dc081498050a50ad541789b251a85271bf8a64ea7b439f",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 10,
+          "position": 13,
+          "classification": "proposed_domain",
+          "original_args": [
+            19
+          ],
+          "argument_literals": [
+            "19"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 9349,
+          "expected_literal": "9349",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 14,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-014.py.txt",
+      "suite_sha256": "sha256:5c49a7dbcf9189a762e80940ec2226fad566d7cd749515f8afa309e1438225cc",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 11,
+          "position": 14,
+          "classification": "proposed_domain",
+          "original_args": [
+            11
+          ],
+          "argument_literals": [
+            "11"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 199,
+          "expected_literal": "199",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 15,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-015.py.txt",
+      "suite_sha256": "sha256:41a24ac892ec522b5e9292599e36da5d19d51d5473145a069343056400edc682",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 12,
+          "position": 15,
+          "classification": "proposed_domain",
+          "original_args": [
+            24
+          ],
+          "argument_literals": [
+            "24"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 103682,
+          "expected_literal": "103682",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 16,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-016.py.txt",
+      "suite_sha256": "sha256:a855552c2d87b52b34dd97b719d274adaa7860d9f4774dde439c355074c515b0",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 13,
+          "position": 16,
+          "classification": "proposed_domain",
+          "original_args": [
+            26
+          ],
+          "argument_literals": [
+            "26"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 271443,
+          "expected_literal": "271443",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 17,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-017.py.txt",
+      "suite_sha256": "sha256:ea6aec9b1870513d7e1e69dae4123edc5979dc7b8cfac3eb97ec0f4d476fd9ab",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 14,
+          "position": 17,
+          "classification": "proposed_domain",
+          "original_args": [
+            16
+          ],
+          "argument_literals": [
+            "16"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 2207,
+          "expected_literal": "2207",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 18,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-018.py.txt",
+      "suite_sha256": "sha256:aef9ba7769b05f9168fe9ae5b47eb427029d349444ae70162f60deaa0322d06e",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 15,
+          "position": 18,
+          "classification": "proposed_domain",
+          "original_args": [
+            31
+          ],
+          "argument_literals": [
+            "31"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 3010349,
+          "expected_literal": "3010349",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 19,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-019.py.txt",
+      "suite_sha256": "sha256:d94d72cd8d09537a921855df1f80385ab382dec96938ca13ce01c18ecf446934",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 16,
+          "position": 19,
+          "classification": "proposed_domain",
+          "original_args": [
+            18
+          ],
+          "argument_literals": [
+            "18"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 5778,
+          "expected_literal": "5778",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 20,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-020.py.txt",
+      "suite_sha256": "sha256:12b31ce8097053e89be1d93c1fdc3e4e28a695afa697b26f97370b6a84dbe7fb",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 17,
+          "position": 20,
+          "classification": "proposed_domain",
+          "original_args": [
+            9
+          ],
+          "argument_literals": [
+            "9"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 76,
+          "expected_literal": "76",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 21,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-021.py.txt",
+      "suite_sha256": "sha256:0fac6ba2531dad49e7b9ca01e630135a89bf81958e651679e279cf2fa7018071",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 18,
+          "position": 21,
+          "classification": "proposed_domain",
+          "original_args": [
+            32
+          ],
+          "argument_literals": [
+            "32"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 4870847,
+          "expected_literal": "4870847",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 22,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-022.py.txt",
+      "suite_sha256": "sha256:f85f0fa9c90c943c59809bd89c752d6fae68162fba1eb18c1427f645e4c4ef35",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 19,
+          "position": 22,
+          "classification": "proposed_domain",
+          "original_args": [
+            3
+          ],
+          "argument_literals": [
+            "3"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 4,
+          "expected_literal": "4",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 23,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-023.py.txt",
+      "suite_sha256": "sha256:9b2e70f973074d53d184753508a77f25b5d2105f43c12e00db291ccfdf581bc0",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 20,
+          "position": 23,
+          "classification": "proposed_domain",
+          "original_args": [
+            33
+          ],
+          "argument_literals": [
+            "33"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 7881196,
+          "expected_literal": "7881196",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 24,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-024.py.txt",
+      "suite_sha256": "sha256:66751db8fa5bf414b6a4167ed213459693bf5b80ac0a7f6facefd74b1f4baa59",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 21,
+          "position": 24,
+          "classification": "proposed_domain",
+          "original_args": [
+            29
+          ],
+          "argument_literals": [
+            "29"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 1149851,
+          "expected_literal": "1149851",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 25,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-025.py.txt",
+      "suite_sha256": "sha256:f33fe739baeefaf78fcfe959ff364bada4cfdb6466c91f2fa18caabf7f80cd00",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 22,
+          "position": 25,
+          "classification": "proposed_domain",
+          "original_args": [
+            27
+          ],
+          "argument_literals": [
+            "27"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 439204,
+          "expected_literal": "439204",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 26,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-026.py.txt",
+      "suite_sha256": "sha256:bc6adf53293c141fbafd02d27cfbde195a6ce00330fbbef3542d56081e4040ef",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 23,
+          "position": 26,
+          "classification": "proposed_domain",
+          "original_args": [
+            28
+          ],
+          "argument_literals": [
+            "28"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 710647,
+          "expected_literal": "710647",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 27,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-027.py.txt",
+      "suite_sha256": "sha256:18a9368ee31d27bed81c888ce7a0ba9669fca0c89a1143b93760b3b14a4b7a86",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 24,
+          "position": 27,
+          "classification": "proposed_domain",
+          "original_args": [
+            8
+          ],
+          "argument_literals": [
+            "8"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 47,
+          "expected_literal": "47",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 28,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-028.py.txt",
+      "suite_sha256": "sha256:2e27be158c981429fe16da7fee05f5b9955a2dc0b79dd8b705af78624203165c",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 25,
+          "position": 28,
+          "classification": "proposed_domain",
+          "original_args": [
+            17
+          ],
+          "argument_literals": [
+            "17"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 3571,
+          "expected_literal": "3571",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 29,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-029.py.txt",
+      "suite_sha256": "sha256:e13d9c962cda87caf294e15662c3c5af60cd6aff576fc75ebd2578765441f74c",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 26,
+          "position": 29,
+          "classification": "proposed_domain",
+          "original_args": [
+            4
+          ],
+          "argument_literals": [
+            "4"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 7,
+          "expected_literal": "7",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 30,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-030.py.txt",
+      "suite_sha256": "sha256:c56edc940c1db4e244c9d97547488b1d7c7d78af0ff724c237231a218b1f29cf",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 27,
+          "position": 30,
+          "classification": "proposed_domain",
+          "original_args": [
+            7
+          ],
+          "argument_literals": [
+            "7"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 29,
+          "expected_literal": "29",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 31,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-031.py.txt",
+      "suite_sha256": "sha256:642ce0c7b40565c25229abb2c405207178e3bf9e06a0cec32385026aca6d88a1",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 28,
+          "position": 31,
+          "classification": "proposed_domain",
+          "original_args": [
+            21
+          ],
+          "argument_literals": [
+            "21"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 24476,
+          "expected_literal": "24476",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 32,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-032.py.txt",
+      "suite_sha256": "sha256:1146e09e8170fa96f8f2e6551b84357342ecac610080a3ed9a34c62ff86b5118",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 29,
+          "position": 32,
+          "classification": "proposed_domain",
+          "original_args": [
+            12
+          ],
+          "argument_literals": [
+            "12"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 322,
+          "expected_literal": "322",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 33,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-033.py.txt",
+      "suite_sha256": "sha256:fe8a5a127f5884da6b70f528260f4a924ac4ba6003584fb94b032ec596655ddf",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 30,
+          "position": 33,
+          "classification": "proposed_domain",
+          "original_args": [
+            23
+          ],
+          "argument_literals": [
+            "23"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 64079,
+          "expected_literal": "64079",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 34,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-034.py.txt",
+      "suite_sha256": "sha256:742fe90d586fc86146651ae75ed74b7b6fab1578fff48522da454f3d1ac1bc4c",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 31,
+          "position": 34,
+          "classification": "proposed_domain",
+          "original_args": [
+            22
+          ],
+          "argument_literals": [
+            "22"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 39603,
+          "expected_literal": "39603",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 35,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-035.py.txt",
+      "suite_sha256": "sha256:a64e50d2d08e8dbad938cadc584049049a30ffab1a937a4c0ce9bd843076579c",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 32,
+          "position": 35,
+          "classification": "proposed_domain",
+          "original_args": [
+            14
+          ],
+          "argument_literals": [
+            "14"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 843,
+          "expected_literal": "843",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 36,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-036.py.txt",
+      "suite_sha256": "sha256:d1f7f47cbcac2f17d3fa08b51a6f9cf77861875eee2d2ec28cc99d234019106f",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 33,
+          "position": 36,
+          "classification": "proposed_domain",
+          "original_args": [
+            13
+          ],
+          "argument_literals": [
+            "13"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 521,
+          "expected_literal": "521",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 37,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-037.py.txt",
+      "suite_sha256": "sha256:b22f1aa98d3560dc694d1d7f3c443bfb0355be43c3b8111ddbd90bd1153d4093",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 34,
+          "position": 37,
+          "classification": "proposed_domain",
+          "original_args": [
+            6
+          ],
+          "argument_literals": [
+            "6"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 18,
+          "expected_literal": "18",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 38,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-038.py.txt",
+      "suite_sha256": "sha256:c85fb435db22e56d9710fd86f1928486371603e0eea2dcbc885552cc15c76fed",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "plus",
+          "source_index": 35,
+          "position": 38,
+          "classification": "proposed_domain",
+          "original_args": [
+            5
+          ],
+          "argument_literals": [
+            "5"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 11,
+          "expected_literal": "11",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 39,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-039.py.txt",
+      "suite_sha256": "sha256:444fd3e1f8d3d5b610f8d8cc66a3589d5b73a08b59c2b0e683d295cca0a7f3a2",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "control",
+          "source_index": 0,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            0
+          ],
+          "argument_literals": [
+            "0"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 2,
+          "expected_literal": "2",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 40,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-040.py.txt",
+      "suite_sha256": "sha256:330344e18a21265eaff5ee81bc0532bb874d1c8c99870f0a8648535edf55d39f",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "control",
+          "source_index": 1,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            1
+          ],
+          "argument_literals": [
+            "1"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 1,
+          "expected_literal": "1",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 41,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-041.py.txt",
+      "suite_sha256": "sha256:057f2cf5ef6cb91eb4b4daf5bfdeca13ba7dbcefbc3253c082e9162107426114",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "control",
+          "source_index": 2,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            2
+          ],
+          "argument_literals": [
+            "2"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 3,
+          "expected_literal": "3",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 42,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-042.py.txt",
+      "suite_sha256": "sha256:c225f434a003334585b862bac8ac8c83e67c9bac9e7c6b455f5f8830801bd5bc",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "control",
+          "source_index": 3,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            3
+          ],
+          "argument_literals": [
+            "3"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 4,
+          "expected_literal": "4",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 43,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-043.py.txt",
+      "suite_sha256": "sha256:d49573d49c1d34e40adbd5628cb006ad8926bb288534522a9f9c721f13f56516",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "control",
+          "source_index": 4,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            4
+          ],
+          "argument_literals": [
+            "4"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 7,
+          "expected_literal": "7",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 44,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-044.py.txt",
+      "suite_sha256": "sha256:244d7e3ad01684ad3a27a6b5cf5cd96a04857ae823f7171d7ef75698045b8357",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "control",
+          "source_index": 5,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            9
+          ],
+          "argument_literals": [
+            "9"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 76,
+          "expected_literal": "76",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    },
+    {
+      "request_index": 45,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-045.py.txt",
+      "suite_sha256": "sha256:9e61a4fa1d547ace50c701411a47a290ee48dac9c0c2f71a41728329c46f434d",
+      "case_count": 1,
+      "cases": [
+        {
+          "origin": "control",
+          "source_index": 6,
+          "position": null,
+          "classification": "separate_control",
+          "original_args": [
+            33
+          ],
+          "argument_literals": [
+            "33"
+          ],
+          "mapping": "identity; original built-in types and signed zeros retained; no coercion",
+          "expected": 7881196,
+          "expected_literal": "7881196",
+          "return_type": "int",
+          "oracle_status": "independent agent proposal; real human review pending; no observed reference result"
+        }
+      ]
+    }
+  ],
+  "oracle_strategy": "Iterative Fibonacci identity L(0)=2 and L(n)=F(n-1)+F(n+1), n>=1; <=34 additions. Separate explicit small Lucas values. Unmodified source C(0)=C(1)=1; C(n)=1+C(n-1)+C(n-2), C(33)=11405773, conservative depth bound n+1=34. One case per request. No measured runtime sufficiency; resource qualification is a blocking pre-execution gate.",
+  "oracle_provenance": "Authored from retained written public specification using the stated independent mathematical characterization, not reference outputs. Packet hand-derived controls cross-checked, additional controls separately labelled. Trusted pure-data code runs only on inert JSON, never retained Python.",
+  "oracle_limits": "Finite-domain proposal; trusted builtin equality, integer/Fraction arithmetic and binary64 conversion assumptions need human review. Controls check small finite examples, not a proof of reference correctness. Upstream-only Boolean diagnostics do not adopt bool into exact-int domains.",
+  "assertions": "Exact return and element/node types and values; floats compared by hex including signed zero; list length/order/multiplicity; unchanged argument types/values/float signs and every nested list identity; subtraction output new list distinct from both inputs. Inert syntax requires future reviewed admission.",
+  "resources": {
+    "wall_seconds_including_collection": 10,
+    "max_collected_cases": 10,
+    "input_bytes_per_file": 131072,
+    "memory_bytes": 268435456,
+    "processes": 32,
+    "writable_disk_bytes": 16777216,
+    "combined_output_bytes": 65536,
+    "cpu_cores": 1,
+    "parallel_requests": 1,
+    "automatic_retries": 0
+  },
+  "pre_execution_gates": [
+    "Separate registered execution task and exact-head engineering review of all retained source, oracle, suites, order and build inputs; T054 authorizes no build or run.",
+    "Future finite suite admission/checker and reference registry enrollment must be reviewed separately. Current runtime, registry and reusable image confer no authority for these new pairs; no claim that these suites are runnable today.",
+    "Review exact build/image/dependencies and obtain fresh isolation proof: no network, credentials or host mounts, bounded resources and unique cleaned container per request, including collection. No host fallback.",
+    "Qualify unchanged 10-second/256-MiB/one-CPU sandbox per request, particularly Lucas n=33 (11405773 calls; depth bound34). Actual sufficiency is unmeasured. If not sufficient, stop and record failure; no memoization, repair, deletion, budget change or automatic retry.",
+    "Real two-distinct-human specification/reference verdicts, domain adoption, defect/witness approval and final freeze remain separate scientific obligations; all are pending. Mathematical proposals and agent engineering review supply no human approval."
+  ],
+  "source_exposure": "2026-11-15T21:26:44+00:00: frozen-order candidate 14 Mbpp/389 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection."
+}

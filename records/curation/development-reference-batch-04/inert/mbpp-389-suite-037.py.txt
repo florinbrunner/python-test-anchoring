@@ -1,0 +1,9 @@
+from implementation import find_lucas
+
+def test_plus_034():
+    argument_0 = 6
+    actual = find_lucas(argument_0)
+    assert type(actual) is int
+    assert actual == 18
+    assert type(argument_0) is int
+    assert argument_0 == 6

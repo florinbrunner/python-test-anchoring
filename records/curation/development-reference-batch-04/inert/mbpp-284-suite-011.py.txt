@@ -1,0 +1,176 @@
+from implementation import check_element
+
+def test_control_000():
+    argument_0 = []
+    argument_1 = 'red'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 0
+    assert type(argument_1) is str
+    assert argument_1 == 'red'
+
+def test_control_001():
+    argument_0 = ['a', 'a']
+    argument_1 = 'a'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 2
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'a'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == 'a'
+    assert type(argument_1) is str
+    assert argument_1 == 'a'
+
+def test_control_002():
+    argument_0 = ['a', 'b']
+    argument_1 = 'a'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 2
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'a'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == 'b'
+    assert type(argument_1) is str
+    assert argument_1 == 'a'
+
+def test_control_003():
+    argument_0 = [1, 2]
+    argument_1 = 7
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 2
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == 1
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 2
+    assert type(argument_1) is int
+    assert argument_1 == 7
+
+def test_control_004():
+    argument_0 = []
+    argument_1 = [False, True]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 0
+    assert type(argument_1) is list
+    assert len(argument_1) == 2
+    assert type(argument_1[0]) is bool
+    assert argument_1[0] == False
+    assert type(argument_1[1]) is bool
+    assert argument_1[1] == True
+
+def test_control_005():
+    argument_0 = [[1], [1]]
+    argument_1 = [1]
+    original_list_0 = argument_0
+    original_list_1 = argument_0[0]
+    original_list_2 = argument_0[1]
+    original_list_3 = argument_1
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert argument_0[0] is original_list_1
+    assert argument_0[1] is original_list_2
+    assert argument_1 is original_list_3
+    assert type(argument_0) is list
+    assert len(argument_0) == 2
+    assert type(argument_0[0]) is list
+    assert len(argument_0[0]) == 1
+    assert type(argument_0[0][0]) is int
+    assert argument_0[0][0] == 1
+    assert type(argument_0[1]) is list
+    assert len(argument_0[1]) == 1
+    assert type(argument_0[1][0]) is int
+    assert argument_0[1][0] == 1
+    assert type(argument_1) is list
+    assert len(argument_1) == 1
+    assert type(argument_1[0]) is int
+    assert argument_1[0] == 1
+
+def test_control_006():
+    argument_0 = [[1], [True]]
+    argument_1 = [1]
+    original_list_0 = argument_0
+    original_list_1 = argument_0[0]
+    original_list_2 = argument_0[1]
+    original_list_3 = argument_1
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert argument_0[0] is original_list_1
+    assert argument_0[1] is original_list_2
+    assert argument_1 is original_list_3
+    assert type(argument_0) is list
+    assert len(argument_0) == 2
+    assert type(argument_0[0]) is list
+    assert len(argument_0[0]) == 1
+    assert type(argument_0[0][0]) is int
+    assert argument_0[0][0] == 1
+    assert type(argument_0[1]) is list
+    assert len(argument_0[1]) == 1
+    assert type(argument_0[1][0]) is bool
+    assert argument_0[1][0] == True
+    assert type(argument_1) is list
+    assert len(argument_1) == 1
+    assert type(argument_1[0]) is int
+    assert argument_1[0] == 1
+
+def test_control_007():
+    argument_0 = [0.0, -0.0]
+    argument_1 = -0.0
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 2
+    assert type(argument_0[0]) is float
+    assert argument_0[0].hex() == '0x0.0p+0'
+    assert type(argument_0[1]) is float
+    assert argument_0[1].hex() == '-0x0.0p+0'
+    assert type(argument_1) is float
+    assert argument_1.hex() == '-0x0.0p+0'
+
+def test_control_008():
+    argument_0 = [False, True]
+    argument_1 = False
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 2
+    assert type(argument_0[0]) is bool
+    assert argument_0[0] == False
+    assert type(argument_0[1]) is bool
+    assert argument_0[1] == True
+    assert type(argument_1) is bool
+    assert argument_1 == False

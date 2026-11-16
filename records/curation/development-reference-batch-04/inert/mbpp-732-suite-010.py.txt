@@ -1,0 +1,81 @@
+from implementation import replace_specialchar
+
+def test_plus_097():
+    argument_0 = 'mcomma'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'mcomma'
+    assert type(argument_0) is str
+    assert argument_0 == 'mcomma'
+
+def test_plus_098():
+    argument_0 = '1,,,,,,,78.......9,,,,0This is a sentence with multiple spaces. It also has multiple commas, and some dots.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:::::::78:::::::9::::0This:is:a:sentence:with:multiple:spaces::It:also:has:multiple:commas::and:some:dots:'
+    assert type(argument_0) is str
+    assert argument_0 == '1,,,,,,,78.......9,,,,0This is a sentence with multiple spaces. It also has multiple commas, and some dots.'
+
+def test_plus_099():
+    argument_0 = '1.2'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2'
+    assert type(argument_0) is str
+    assert argument_0 == '1.2'
+
+def test_plus_100():
+    argument_0 = 'dots.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'dots:'
+    assert type(argument_0) is str
+    assert argument_0 == 'dots.'
+
+def test_plus_101():
+    argument_0 = 'Hello...world.....testin1,2 4.....,... 5.623'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'Hello:::world:::::testin1:2:4::::::::::5:623'
+    assert type(argument_0) is str
+    assert argument_0 == 'Hello...world.....testin1,2 4.....,... 5.623'
+
+def test_plus_102():
+    argument_0 = 'SecondhaThidSeconds'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'SecondhaThidSeconds'
+    assert type(argument_0) is str
+    assert argument_0 == 'SecondhaThidSeconds'
+
+def test_plus_103():
+    argument_0 = 'languagoe.....Programmionlyng'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'languagoe:::::Programmionlyng'
+    assert type(argument_0) is str
+    assert argument_0 == 'languagoe.....Programmionlyng'
+
+def test_plus_104():
+    argument_0 = 'Thi1,,,,,,,78.......9,,,,0This is a sentence with multiple spaces. It also has multiple commas, and some dots.s'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'Thi1:::::::78:::::::9::::0This:is:a:sentence:with:multiple:spaces::It:also:has:multiple:commas::and:some:dots:s'
+    assert type(argument_0) is str
+    assert argument_0 == 'Thi1,,,,,,,78.......9,,,,0This is a sentence with multiple spaces. It also has multiple commas, and some dots.s'
+
+def test_plus_105():
+    argument_0 = '1,,,,,,,78.......9,,,,0This is a sentence with multihaThisple spaces. It also has multiple commas, and some dots.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:::::::78:::::::9::::0This:is:a:sentence:with:multihaThisple:spaces::It:also:has:multiple:commas::and:some:dots:'
+    assert type(argument_0) is str
+    assert argument_0 == '1,,,,,,,78.......9,,,,0This is a sentence with multihaThisple spaces. It also has multiple commas, and some dots.'
+
+def test_plus_106():
+    argument_0 = '1.2.3.4,5,6,7 81.12'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2:3:4:5:6:7:81:12'
+    assert type(argument_0) is str
+    assert argument_0 == '1.2.3.4,5,6,7 81.12'

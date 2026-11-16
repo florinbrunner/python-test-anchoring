@@ -1,0 +1,81 @@
+from implementation import replace_specialchar
+
+def test_plus_007():
+    argument_0 = '1,,,,,,23...456,,,,78......9,,,,0'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1::::::23:::456::::78::::::9::::0'
+    assert type(argument_0) is str
+    assert argument_0 == '1,,,,,,23...456,,,,78......9,,,,0'
+
+def test_plus_008():
+    argument_0 = 'Python language.....Programming language...'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'Python:language:::::Programming:language:::'
+    assert type(argument_0) is str
+    assert argument_0 == 'Python language.....Programming language...'
+
+def test_plus_009():
+    argument_0 = ''
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == ''
+    assert type(argument_0) is str
+    assert argument_0 == ''
+
+def test_plus_010():
+    argument_0 = 'First line... Second line,,, with a comma and a dot....'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'First:line::::Second:line::::with:a:comma:and:a:dot::::'
+    assert type(argument_0) is str
+    assert argument_0 == 'First line... Second line,,, with a comma and a dot....'
+
+def test_plus_011():
+    argument_0 = 'No special characters here'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'No:special:characters:here'
+    assert type(argument_0) is str
+    assert argument_0 == 'No special characters here'
+
+def test_plus_012():
+    argument_0 = 'dot.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'dot:'
+    assert type(argument_0) is str
+    assert argument_0 == 'dot.'
+
+def test_plus_013():
+    argument_0 = 'multiple'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'multiple'
+    assert type(argument_0) is str
+    assert argument_0 == 'multiple'
+
+def test_plus_014():
+    argument_0 = '1,,,,,,23...456,,,,78.......9,,,,0'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1::::::23:::456::::78:::::::9::::0'
+    assert type(argument_0) is str
+    assert argument_0 == '1,,,,,,23...456,,,,78.......9,,,,0'
+
+def test_plus_015():
+    argument_0 = 'Second'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'Second'
+    assert type(argument_0) is str
+    assert argument_0 == 'Second'
+
+def test_plus_016():
+    argument_0 = '.....,...'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == ':::::::::'
+    assert type(argument_0) is str
+    assert argument_0 == '.....,...'

@@ -1,0 +1,81 @@
+from implementation import replace_specialchar
+
+def test_plus_087():
+    argument_0 = '1line.2.3.14,5,6,7'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1line:2:3:14:5:6:7'
+    assert type(argument_0) is str
+    assert argument_0 == '1line.2.3.14,5,6,7'
+
+def test_plus_088():
+    argument_0 = '3,545'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '3:545'
+    assert type(argument_0) is str
+    assert argument_0 == '3,545'
+
+def test_plus_089():
+    argument_0 = '1.2.3.4,15,6,7 8,9.10 11.12'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2:3:4:15:6:7:8:9:10:11:12'
+    assert type(argument_0) is str
+    assert argument_0 == '1.2.3.4,15,6,7 8,9.10 11.12'
+
+def test_plus_090():
+    argument_0 = '....'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '::::'
+    assert type(argument_0) is str
+    assert argument_0 == '....'
+
+def test_plus_091():
+    argument_0 = 'VWWtW'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'VWWtW'
+    assert type(argument_0) is str
+    assert argument_0 == 'VWWtW'
+
+def test_plus_092():
+    argument_0 = 'First line. Second line, with a comma and a dot. Third line with only   This     is   a  sentence     with      random    spaces.     spaces.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'First:line::Second:line::with:a:comma:and:a:dot::Third:line:with:only:::This:::::is:::a::sentence:::::with::::::random::::spaces::::::spaces:'
+    assert type(argument_0) is str
+    assert argument_0 == 'First line. Second line, with a comma and a dot. Third line with only   This     is   a  sentence     with      random    spaces.     spaces.'
+
+def test_plus_093():
+    argument_0 = 'dot....cters'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'dot::::cters'
+    assert type(argument_0) is str
+    assert argument_0 == 'dot....cters'
+
+def test_plus_094():
+    argument_0 = '1.2   Thsis     is   a    .3.4,5,6,7'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2:::Thsis:::::is:::a:::::3:4:5:6:7'
+    assert type(argument_0) is str
+    assert argument_0 == '1.2   Thsis     is   a    .3.4,5,6,7'
+
+def test_plus_095():
+    argument_0 = '1.line.2.3.14,5,6,7'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:line:2:3:14:5:6:7'
+    assert type(argument_0) is str
+    assert argument_0 == '1.line.2.3.14,5,6,7'
+
+def test_plus_096():
+    argument_0 = 'First line. Second line, with a comma and a dot. Third line with o is   a  sentence     with      random    spaces.     spaces.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'First:line::Second:line::with:a:comma:and:a:dot::Third:line:with:o:is:::a::sentence:::::with::::::random::::spaces::::::spaces:'
+    assert type(argument_0) is str
+    assert argument_0 == 'First line. Second line, with a comma and a dot. Third line with o is   a  sentence     with      random    spaces.     spaces.'
