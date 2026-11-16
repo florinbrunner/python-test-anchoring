@@ -110680,6 +110680,31 @@
         "submission": null,
         "task": "T055"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794861288,
+      "command": {
+        "action": "cancel",
+        "note": "Retain and replace: stopped author confirmed clean local source 37cc86588db657ce6c6ff0ec10dd5aa1655f34cf and all processes stopped, no Docker or push. Scope repair cannot update an attempted task. Restore original catalog spec and continue completed work under correctly scoped fresh T057 session/worktree; preserve source, audit/test evidence and all scientific/isolation gates. Lead owns reconciliation; no engineering rewrite or human approval inferred.",
+        "op": "8c8a9cd7-c90f-4e9b-949a-954b99aec878",
+        "task": "T055"
+      },
+      "result": {
+        "action": "cancel",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794863996,
+          "progress": "Committed disabled source/plan 37cc86588db657ce6c6ff0ec10dd5aa1655f34cf for independent review. Exact-head quality check and 16 admission/report/qualification/finite-scanner tests pass; four audits pass. Historical fixture edits await catalog CI/sync. Production/plan writes stopped; no push or Docker.",
+          "session": "fd07d59a-df04-478c-a6d9-7e3c972b1c14",
+          "started_at": 1794857903
+        },
+        "op": "8c8a9cd7-c90f-4e9b-949a-954b99aec878",
+        "state": "cancelled",
+        "submission": null,
+        "task": "T055"
+      }
     }
   ],
   "intake": {
@@ -133673,6 +133698,24 @@
         "task": "T030"
       }
     },
+    "8c8a9cd7-c90f-4e9b-949a-954b99aec878": {
+      "fingerprint": "4171e4caa80716c5d0c3b50419c9ae1b17623bd4ee981f16c5d4abdc0e977bcd",
+      "result": {
+        "action": "cancel",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794863996,
+          "progress": "Committed disabled source/plan 37cc86588db657ce6c6ff0ec10dd5aa1655f34cf for independent review. Exact-head quality check and 16 admission/report/qualification/finite-scanner tests pass; four audits pass. Historical fixture edits await catalog CI/sync. Production/plan writes stopped; no push or Docker.",
+          "session": "fd07d59a-df04-478c-a6d9-7e3c972b1c14",
+          "started_at": 1794857903
+        },
+        "op": "8c8a9cd7-c90f-4e9b-949a-954b99aec878",
+        "state": "cancelled",
+        "submission": null,
+        "task": "T055"
+      }
+    },
     "8c9483d2-1b69-419f-88c8-fcce92b6d945": {
       "fingerprint": "f70dc63d06e7cfb2b9b50041d1c98a0d795b6f19455d1fea03a8bfb5bd61525e",
       "result": {
@@ -153706,7 +153749,7 @@
       "depends_on": [
         "T054"
       ],
-      "epoch": 1,
+      "epoch": 2,
       "gate": null,
       "human_owner": "Florin",
       "id": "T055",
@@ -153725,7 +153768,7 @@
         "execution-contract",
         "curation-validation"
       ],
-      "state": "leased",
+      "state": "cancelled",
       "submission": null,
       "title": "Admit nine reference plans and qualify existing sandbox resource bounds"
     },
