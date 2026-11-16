@@ -1494,5 +1494,44 @@
     "gate": null,
     "milestone": "M2",
     "issue": null
+  },
+  {
+    "id": "T050",
+    "title": "Admit and assess the exact retained amended development run",
+    "lane": "execution",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T048"
+    ],
+    "allowed_paths": [
+      "scripts/pilot/assess_amended.py",
+      "tests/inference/test_amended_assessment.py",
+      "config/sandbox/reusable-image.json",
+      "records/pilot/amended-7076654-review/**",
+      "docs/operations/artifact-scoring.md",
+      "docs/operations/inference.md",
+      "docs/operations/sandbox.md",
+      "docs/research/amendments.md",
+      "docs/research/run-ledger.md",
+      ".gitignore"
+    ],
+    "resources": [
+      "execution-contract",
+      "metrics-contract"
+    ],
+    "acceptance": [
+      "Admit only the original job 7076654;ice-slurm collector archive, 58952 bytes with SHA256 81b8cea39324b9f1e242663d1a055696004a5ad05493e67efa6494ca7fa6803a, independently reviewed under session 151fe21f-3504-4bfa-888f-b15e2d7045af. Verify immutable transfer provenance, complete bounded membership, original source/input/owner/model/tokenizer/environment/prompt identities and all six A/B generation cells at seeds 11, 22 and 33 using the existing trusted completion reader; retain the untouched original archive and every raw attempt/output/suite outside Git",
+      "Correct only the two demonstrated T048 admission mismatches: retain and admit the exact completed-job squeue absence diagnostic only with matching independently checked terminal parent accounting and outcome, while rejecting other queue errors; add only the approved collector member records/pilot/scheduler.txt to the finite allowlist. Never rewrite status, fabricate missing login-shell records, widen archive bounds, trust suite stdout or change original generation/source/owner bindings",
+      "Use the owned isolated implementation checkout and current live reservation for inert preparation. Keep raw custody, generations and implementation bytes out of Git and out of host source discovery; add only narrow artifact-directory ignore rules where needed. Obtain independent exact collection, prepared-record and source-head reviews before any activation; CLI arguments, completed generation, a task claim and preparation are not execution authority",
+      "If the approved course runtime image is absent, first prepare a bounded restoration plan using only the existing reviewed minimal-context recipe, immutable Python base, exact audited lock, unchanged registry/runtime source and seccomp limits. Freshly review exact inputs and commands, measure spare capacity and preserve unrelated container identities/configuration before any build. Use the existing approved cache/refetch policy, retain honest build/download receipts and validate the immutable image; no new base/packages/models/licenses/paid resources, builder/daemon/service changes or unreviewed shared-infrastructure changes. Stop for an owner decision if restoration exceeds existing authority; no blind build retry or runtime substitution",
+      "Record any restored image/provenance identity and dated environment amendment before affected assessment; update only the adapter's exact restored-image binding after separate review, preserving original generation metadata and historical evidence. Require current runtime and boundary-probe verification with no credentials, network or host mounts and unchanged bounded CPU/memory/process/output/wall limits; no host fallback, image-policy bypass or change to execution-library behavior",
+      "After a distinct affirmative lead-reviewed decision binding exact prepared bytes and current clean source head, execute at most one immutable assessment attempt for the fixed six-suite reference/designated-defect schedule through the existing ExecutionRequest/authorize/run_request path. Retain full trusted outer receipts and cleanup evidence; stop at first infrastructure or uncertain result, preserve every remaining unresolved cell and reconcile rather than automatically retrying, regenerating, repairing or selecting outputs",
+      "Independently review actual outcome/receipt provenance and publish the existing T042 plan/snapshot/scoring/replay handoff with all six cells retained. Completed invalid suites remain zero; absent evidence, infrastructure failure and missing designated-defect attribution remain unresolved. Reference pass plus defect failure alone supplies no attribution, human assertion audit or anchoring result. Retain bulk evidence and exact replay inputs outside Git with reviewed manifests/hashes and explicit owner/next action for unresolved gates",
+      "Run meaningful network-free regressions for admission refusals and the exact terminal case, plus make check and make audit and fresh exact-head integration review. Existing mandatory historical Mbpp/4 syntax-only fixture coverage stays unchanged; no newly exposed or generated Python is parsed, compiled, imported, collected or executed on the host. No PACE/SSH/job control, generation retry, GPU/model launch, model download, scientific source repair, human verdict, held-out activation, protocol reduction or coursework submission is authorized. Record 293 new allocation seconds separately from the historical 412 seconds, preserve November 19 readiness and November 26 recovery targets, and label all actual evidence as development only"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": null
   }
 ]
