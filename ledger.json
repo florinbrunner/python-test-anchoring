@@ -110304,6 +110304,31 @@
         "task": "_catalog",
         "task_count": 56
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794857903,
+      "command": {
+        "action": "claim",
+        "op": "61e08ce3-162d-4204-bd40-6e1ecdc3adea",
+        "session": "fd07d59a-df04-478c-a6d9-7e3c972b1c14",
+        "task": "T055"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794861503,
+          "progress": "claimed",
+          "session": "fd07d59a-df04-478c-a6d9-7e3c972b1c14",
+          "started_at": 1794857903
+        },
+        "op": "61e08ce3-162d-4204-bd40-6e1ecdc3adea",
+        "state": "leased",
+        "submission": null,
+        "task": "T055"
+      }
     }
   ],
   "intake": {
@@ -126294,6 +126319,24 @@
         },
         "op": "61652bf2-ae2d-4d8a-a839-cc5c3ad082d0",
         "task": "_intake"
+      }
+    },
+    "61e08ce3-162d-4204-bd40-6e1ecdc3adea": {
+      "fingerprint": "15b1d89029e7ee1280d899e466eb516e1977575733712815173a6275341947a8",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794861503,
+          "progress": "claimed",
+          "session": "fd07d59a-df04-478c-a6d9-7e3c972b1c14",
+          "started_at": 1794857903
+        },
+        "op": "61e08ce3-162d-4204-bd40-6e1ecdc3adea",
+        "state": "leased",
+        "submission": null,
+        "task": "T055"
       }
     },
     "626410f4-37b2-4c18-ac07-6cbd7a485400": {
@@ -153094,20 +153137,26 @@
       "depends_on": [
         "T054"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T055",
       "issue": null,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794861503,
+        "progress": "claimed",
+        "session": "fd07d59a-df04-478c-a6d9-7e3c972b1c14",
+        "started_at": 1794857903
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "execution-contract",
         "curation-validation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Admit nine reference plans and qualify existing sandbox resource bounds"
     },
