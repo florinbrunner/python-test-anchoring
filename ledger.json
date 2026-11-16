@@ -99870,6 +99870,50 @@
         },
         "task": "T049"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794790132,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "cc454fe7-1fa3-469b-ba0b-bb90fdb9899e",
+          "base": "main",
+          "epoch": 0,
+          "head": "14804ad105a09cbe7bc403f0979b96b6a95013d6",
+          "merge_commit": "42dd18270c528b648951d6ebad83ccacd94310ee",
+          "merged": false,
+          "pr": 158,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "14804ad105a09cbe7bc403f0979b96b6a95013d6",
+        "note": "Fresh exact-head scoped ADMIN review: append-only T050 pins the actual archive and six cells, correct T048 dependency and execution/metrics resources. Narrow admission fixes, immutable raw evidence, separate collection/pre-build/source/execution reviews, existing-only conditional restoration, unchanged isolation, one attempt/no retries and unresolved attribution gates are explicit. Claim alone grants no build/execution authority. 462 tests and four audits pass; no runtime action performed.",
+        "op": "c4201980-e3da-4e34-bc55-e6e2399ca4f2",
+        "pr": 158,
+        "session": "a3dfca10-2ba6-42e2-bf94-3017c7e1a5fa",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "c4201980-e3da-4e34-bc55-e6e2399ca4f2",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794790132,
+          "fix_rounds": 0,
+          "head": "14804ad105a09cbe7bc403f0979b96b6a95013d6",
+          "note": "Fresh exact-head scoped ADMIN review: append-only T050 pins the actual archive and six cells, correct T048 dependency and execution/metrics resources. Narrow admission fixes, immutable raw evidence, separate collection/pre-build/source/execution reviews, existing-only conditional restoration, unchanged isolation, one attempt/no retries and unresolved attribution gates are explicit. Claim alone grants no build/execution authority. 462 tests and four audits pass; no runtime action performed.",
+          "pr": 158,
+          "recoveries": 0,
+          "session": "a3dfca10-2ba6-42e2-bf94-3017c7e1a5fa",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -129056,6 +129100,26 @@
         "task": "T009"
       }
     },
+    "c4201980-e3da-4e34-bc55-e6e2399ca4f2": {
+      "fingerprint": "7db110b228a18c5cee764823f5d2264a8b0e29b765d7ac0a7e24a628f0079792",
+      "result": {
+        "action": "review",
+        "op": "c4201980-e3da-4e34-bc55-e6e2399ca4f2",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794790132,
+          "fix_rounds": 0,
+          "head": "14804ad105a09cbe7bc403f0979b96b6a95013d6",
+          "note": "Fresh exact-head scoped ADMIN review: append-only T050 pins the actual archive and six cells, correct T048 dependency and execution/metrics resources. Narrow admission fixes, immutable raw evidence, separate collection/pre-build/source/execution reviews, existing-only conditional restoration, unchanged isolation, one attempt/no retries and unresolved attribution gates are explicit. Claim alone grants no build/execution authority. 462 tests and four audits pass; no runtime action performed.",
+          "pr": 158,
+          "recoveries": 0,
+          "session": "a3dfca10-2ba6-42e2-bf94-3017c7e1a5fa",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "c5752236-6123-44e4-b1c7-f7750777636d": {
       "fingerprint": "aaa4e8d800b44e7ebd1f19ead1a070e31b315b0bb8b2bb1f21475a10112804fb",
       "result": {
@@ -138262,6 +138326,18 @@
       "recoveries": 0,
       "session": "534a3884-29d4-49cc-b83f-e553d4d964a2",
       "task": "T049",
+      "verdict": "accept"
+    },
+    "158": {
+      "actor": "florinbrunner",
+      "at": 1794790132,
+      "fix_rounds": 0,
+      "head": "14804ad105a09cbe7bc403f0979b96b6a95013d6",
+      "note": "Fresh exact-head scoped ADMIN review: append-only T050 pins the actual archive and six cells, correct T048 dependency and execution/metrics resources. Narrow admission fixes, immutable raw evidence, separate collection/pre-build/source/execution reviews, existing-only conditional restoration, unchanged isolation, one attempt/no retries and unresolved attribution gates are explicit. Claim alone grants no build/execution authority. 462 tests and four audits pass; no runtime action performed.",
+      "pr": 158,
+      "recoveries": 0,
+      "session": "a3dfca10-2ba6-42e2-bf94-3017c7e1a5fa",
+      "task": "ADMIN",
       "verdict": "accept"
     },
     "32": {
