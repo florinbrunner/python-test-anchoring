@@ -10,6 +10,7 @@ import json
 import subprocess
 import tarfile
 import tempfile
+from datetime import datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -190,6 +191,92 @@ def generation_state(root: Path, manifest: dict[str, Any], prefix: str) -> tuple
     return generations, inputs
 
 
+def collector_checks(data: dict[str, bytes], manifest: dict[str, Any]) -> None:
+    """Keep one corroborated terminal-job absence distinct from a queue failure."""
+    status = data["collection/status.txt"]
+    if status == b"checksum_exit=0\naccounting_exit=0\nqueue_exit=0\n":
+        return
+    if (
+        status != b"checksum_exit=0\naccounting_exit=0\nqueue_exit=1\n"
+        or data.get("collection/queue.stderr") != b"slurm_load_jobs error: Invalid job id specified\n"
+        or data.get("collection/queue.txt") != b"CLUSTER: ice-slurm\n"
+        or data.get("collection/accounting.stderr") != b""
+    ):
+        raise ValueError("collector checks unresolved")
+    fields = (
+        "JobIDRaw|JobName|User|Cluster|State|ExitCode|ElapsedRaw|AllocCPUS|ReqMem|"
+        "AllocTRES|Submit|Start|End|TimelimitRaw"
+    ).split("|")
+    lines = data["collection/accounting.txt"].decode("utf-8").splitlines()
+    if not lines or lines[0].split("|") != fields:
+        raise ValueError("terminal accounting schema mismatch")
+    rows = [line.split("|") for line in lines[1:]]
+    if any(len(row) != len(fields) for row in rows):
+        raise ValueError("terminal accounting row mismatch")
+    records = [dict(zip(fields, row, strict=True)) for row in rows]
+    identities = [row["JobIDRaw"] for row in records]
+    if (
+        identities.count(BINDINGS["job_id"]) != 1
+        or len(identities) != len(set(identities))
+        or not set(identities) <= {"7076654", "7076654.batch", "7076654.extern"}
+        or any(
+            row["Cluster"] != BINDINGS["cluster"] or row["State"] != "COMPLETED" or row["ExitCode"] != "0:0"
+            for row in records
+        )
+    ):
+        raise ValueError("terminal parent accounting mismatch")
+    parent = next(row for row in records if row["JobIDRaw"] == BINDINGS["job_id"])
+    tres = [part.split("=", 1) for part in parent["AllocTRES"].split(",")]
+    if any(len(part) != 2 for part in tres) or len({part[0] for part in tres}) != len(tres):
+        raise ValueError("terminal allocation resources malformed")
+    if (
+        parent["JobName"] != RUN
+        or parent["User"] != BINDINGS["principal"]
+        or parent["AllocCPUS"] != "8"
+        or parent["ReqMem"] != "32G"
+        or parent["TimelimitRaw"] != "60"
+        or not parent["ElapsedRaw"].isdecimal()
+        or not 0 < int(parent["ElapsedRaw"]) <= 3600
+        or dict(tres)
+        != {"billing": "8", "cpu": "8", "gres/gpu:a100": "1", "gres/gpu": "1", "mem": "32G", "node": "1"}
+    ):
+        raise ValueError("terminal allocation identity mismatch")
+    if any(
+        any(row[field] != parent[field] for field in ("ElapsedRaw", "AllocCPUS", "Start", "End"))
+        for row in records
+    ):
+        raise ValueError("terminal step accounting mismatch")
+    submitted, started, ended = (
+        datetime.strptime(parent[name], "%Y-%m-%dT%H:%M:%S") for name in ("Submit", "Start", "End")
+    )
+    if not submitted <= started < ended or (ended - started).total_seconds() != int(parent["ElapsedRaw"]):
+        raise ValueError("terminal allocation timing mismatch")
+    outcome = decode(data["records/pilot/pilot-outcome.json"])
+    if (
+        type(outcome) is not dict
+        or outcome.get("run_id") != RUN
+        or outcome.get("status") != "completed"
+        or type(outcome.get("expected_requests")) is not int
+        or outcome["expected_requests"] != 6
+        or type(outcome.get("completed_requests")) is not int
+        or outcome["completed_requests"] != 6
+        or outcome.get("manifest_sha256") != digest(manifest)
+        or type(outcome.get("receipts")) is not list
+        or len(outcome["receipts"]) != 6
+    ):
+        raise ValueError("terminal generation outcome mismatch")
+    for request, receipt in zip(manifest["requests"], outcome["receipts"], strict=True):
+        name = f"{GATE}/generations/{digest(manifest)}/{request['ordinal']:08d}/receipt.json"
+        if (
+            type(receipt) is not dict
+            or receipt.get("request_id") != request["request_id"]
+            or receipt.get("status") != "completed"
+            or name not in data
+            or receipt != decode(data[name])
+        ):
+            raise ValueError("terminal generation receipt mismatch")
+
+
 def validate_run(data: dict[str, bytes], review: dict[str, Any]) -> dict[str, Any]:
     """JSON and raw bytes only; external review establishes terminal/provenance facts."""
     for name, field in (
@@ -202,8 +289,6 @@ def validate_run(data: dict[str, bytes], review: dict[str, Any]) -> dict[str, An
             raise ValueError("original source/input/owner binding mismatch")
     if data["SOURCE_COMMIT"] != (BINDINGS["source_commit"] + "\n").encode():
         raise ValueError("original source commit mismatch")
-    if data["collection/status.txt"] != b"checksum_exit=0\naccounting_exit=0\nqueue_exit=0\n":
-        raise ValueError("collector checks unresolved")
     for name in (
         "collection/accounting.txt",
         "collection/source-checksums.txt",
@@ -251,6 +336,7 @@ def validate_run(data: dict[str, bytes], review: dict[str, Any]) -> dict[str, An
         original = next(b for b in inputs["bundles"] if b["condition"] == request["condition"])
         if request["bundle_sha256"] != digest(original["bundle"]):
             raise ValueError("original generation bundle changed")
+    collector_checks(data, manifest)
     return manifest
 
 
@@ -337,6 +423,7 @@ def prepare(
             "runtime-authorization.json",
             "environment.json",
             "checkpoint-content.json",
+            "scheduler.txt",
         )
     )
     allowed.add(f"{GATE}/generations/{digest(manifest)}/.writer.lock")

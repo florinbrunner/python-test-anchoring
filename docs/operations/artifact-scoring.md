@@ -83,8 +83,31 @@ T048 supplies `scripts/pilot/assess_amended.py` for job `7076654;ice-slurm` only
 Preparation has no execution authority. The original collector archive, terminal
 job outcome, manifest and receipt identities must first arrive through the approved
 collector and receive an independent exact-evidence review. Those identities are
-currently pending; engineering fixtures do not fill that gap. Historical job
-7003345, its replay and the original 412 GPU seconds remain separate.
+now available in the original 58,952-byte collection and independently reviewed.
+All six generation receipts and raw-byte identities are complete; suite validity,
+isolated assessment and scientific attribution remain unverified. Historical job
+7003345, its replay and the original 412 GPU seconds remain separate from this
+job's 293 allocated GPU seconds. Queue waiting time is not GPU allocation time.
+
+T050 preserves the collector's actual `queue_exit=1` rather than rewriting it as
+success. The sole admitted nonzero queue case is the exact
+`slurm_load_jobs error: Invalid job id specified` diagnostic with an otherwise
+empty live queue, successful checksum/accounting collection, unique matching
+`7076654` parent accounting in `COMPLETED 0:0`, the original one-A100/eight-CPU/
+32-GiB allocation, coherent elapsed timestamps and all six matching completed
+outcome receipts. Other errors, live/foreign/duplicate parents, inconsistent
+steps or incomplete outcomes fail before materialization. The original status,
+diagnostic and explicit missing login-shell files remain in custody unchanged.
+The fixed collector membership also admits `records/pilot/scheduler.txt`; it
+does not admit arbitrary neighboring metadata or execution gates.
+
+Raw custody, generation directories and supplied implementation bytes are ignored
+by Git and host source discovery. Review summaries remain separately visible under
+`records/pilot/amended-7076654-review/`. Do not materialize a real archive before
+these exclusions and its exact collection review are accepted, or reserve a
+preparation against a stale runtime-image identity. The currently absent approved
+runtime must first follow the existing separately reviewed restoration procedure;
+the new task, archive and generation completion supply no execution authority.
 
 Run preparation from an owned isolated implementation worktree on the current
 claimed task's registered `work/florinbrunner/TNNN-eE-SESSION8` branch. T048 prepares
