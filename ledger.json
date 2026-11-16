@@ -105655,6 +105655,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794803460,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "216f209b-aad0-4944-a03f-1b31a3b1b327",
+          "base": "main",
+          "epoch": 1,
+          "head": "78b51d927921fd506dbad3867f6ec537da544b8f",
+          "merge_commit": "065e3f3055020330d7b10fd731841fd529a23bdb",
+          "merged": true,
+          "pr": 164,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T052"
+        },
+        "op": "77556523-b62f-47a8-b15c-10910d62bc52",
+        "pr": 164,
+        "task": "T052"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794805729,
+          "progress": "Host-only response helper and prospective scoring v2 joins implemented; fourteen authored-inert byte/provenance/legacy scoring tests pass. Adding full-denominator v2 and existing-backend composition checks; no runtime/research action.",
+          "session": "216f209b-aad0-4944-a03f-1b31a3b1b327",
+          "started_at": 1794801775
+        },
+        "op": "77556523-b62f-47a8-b15c-10910d62bc52",
+        "state": "done",
+        "submission": {
+          "head": "78b51d927921fd506dbad3867f6ec537da544b8f",
+          "pr": 164,
+          "submitted_at": 1794802701
+        },
+        "task": "T052"
+      }
     }
   ],
   "intake": {
@@ -125554,6 +125596,28 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "77556523-b62f-47a8-b15c-10910d62bc52": {
+      "fingerprint": "decb9c0ba69581297bea784440d6ca662643ce9d3aaac90dcccf510333e38cc3",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794805729,
+          "progress": "Host-only response helper and prospective scoring v2 joins implemented; fourteen authored-inert byte/provenance/legacy scoring tests pass. Adding full-denominator v2 and existing-backend composition checks; no runtime/research action.",
+          "session": "216f209b-aad0-4944-a03f-1b31a3b1b327",
+          "started_at": 1794801775
+        },
+        "op": "77556523-b62f-47a8-b15c-10910d62bc52",
+        "state": "done",
+        "submission": {
+          "head": "78b51d927921fd506dbad3867f6ec537da544b8f",
+          "pr": 164,
+          "submitted_at": 1794802701
+        },
+        "task": "T052"
       }
     },
     "77ccb8c2-654c-4e92-ac9f-a92af44dc178": {
@@ -147601,13 +147665,14 @@
         "session": "216f209b-aad0-4944-a03f-1b31a3b1b327",
         "started_at": 1794801775
       },
+      "merge_commit": "065e3f3055020330d7b10fd731841fd529a23bdb",
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "execution-contract",
         "metrics-contract"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "78b51d927921fd506dbad3867f6ec537da544b8f",
         "pr": 164,
