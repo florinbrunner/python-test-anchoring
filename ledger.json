@@ -103320,6 +103320,31 @@
         "task": "_catalog",
         "task_count": 51
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794798462,
+      "command": {
+        "action": "claim",
+        "op": "8e6886a5-5fe2-4f48-b635-240c855a316f",
+        "session": "be0a61df-263c-40a7-9551-0a5a500528e0",
+        "task": "T051"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794802062,
+          "progress": "claimed",
+          "session": "be0a61df-263c-40a7-9551-0a5a500528e0",
+          "started_at": 1794798462
+        },
+        "op": "8e6886a5-5fe2-4f48-b635-240c855a316f",
+        "state": "leased",
+        "submission": null,
+        "task": "T051"
+      }
     }
   ],
   "intake": {
@@ -125892,6 +125917,24 @@
         "task": "_intake"
       }
     },
+    "8e6886a5-5fe2-4f48-b635-240c855a316f": {
+      "fingerprint": "5ae32c285c4c76abe7482656c0cc639e905ae4311c0cbf802ad77c8eedcbb218",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794802062,
+          "progress": "claimed",
+          "session": "be0a61df-263c-40a7-9551-0a5a500528e0",
+          "started_at": 1794798462
+        },
+        "op": "8e6886a5-5fe2-4f48-b635-240c855a316f",
+        "state": "leased",
+        "submission": null,
+        "task": "T051"
+      }
+    },
     "8ead50cc-b7e8-4ff1-8bc0-cd3c0783ca71": {
       "fingerprint": "d89645ded7e75436f1b51ccbe2714953645c02c7d5ed174e2f4b9747d092fe51",
       "result": {
@@ -144735,17 +144778,23 @@
       "depends_on": [
         "T038"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T051",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794802062,
+        "progress": "claimed",
+        "session": "be0a61df-263c-40a7-9551-0a5a500528e0",
+        "started_at": 1794798462
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Keep historical runtime tests independent of the current image pointer"
     }
