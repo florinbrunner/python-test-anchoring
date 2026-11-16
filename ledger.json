@@ -103901,6 +103901,1620 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794801760,
+      "command": {
+        "action": "sync-catalog",
+        "evidence": {
+          "catalog": [
+            {
+              "acceptance": [
+                "One deterministic development task with explicit domain, reference, compile-valid designated bug and independent witness",
+                "Two distinct human reviewers approve specification and witness; include provenance/license and no held-out selection",
+                "Separate generation-safe and evaluator-only fields; record rejected ambiguities"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/data/**",
+                "tests/data/**",
+                "docs/research/data-contract.md",
+                "records/curation/**"
+              ],
+              "depends_on": [],
+              "gate": null,
+              "human_owner": "Aarnav",
+              "id": "T001",
+              "issue": 1,
+              "lane": "data",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "data-contract"
+              ],
+              "title": "Review one development task and define data contracts"
+            },
+            {
+              "acceptance": [
+                "Collection and execution inside verified isolation; 10 s deadline, bounded memory/processes/disk/output, no network/credentials/host home",
+                "Reject empty, skipped-only, malformed, >10 collected, forbidden and timed-out suites without repair",
+                "Test abnormal zero exit, collection loop, plugin injection, child survival, state leakage and infrastructure-error separation",
+                "Document verified platform boundary; never fall back to host execution of generated code"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/execution/**",
+                "tests/execution/**",
+                "docs/operations/sandbox.md",
+                "config/sandbox/**"
+              ],
+              "depends_on": [],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T002",
+              "issue": 2,
+              "lane": "evaluation",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "execution-contract"
+              ],
+              "title": "Implement isolated execution and adversarial scorer fixtures"
+            },
+            {
+              "acceptance": [
+                "Explicit request IDs, pinned revisions, rendered prompt hashes, tokenizer counts, fresh contexts and settings",
+                "Preserve raw output and failed attempts; atomic per-request writes, no outcome-based retry",
+                "Fixed shards and per-request seeds; interrupted replay and duplicate-submission fixture checks",
+                "No actual GPU submission until T004 access/budget gate"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/inference/**",
+                "tests/inference/**",
+                "config/inference/**",
+                "docs/operations/inference.md"
+              ],
+              "depends_on": [],
+              "gate": null,
+              "human_owner": "Christopher",
+              "id": "T003",
+              "issue": 3,
+              "lane": "inference",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "inference-contract"
+              ],
+              "title": "Implement generation manifest and offline inference adapter"
+            },
+            {
+              "acceptance": [
+                "Record actual ICE account/partition/GPU >= 40 GB/policies/storage and Llama revision; do not assume allocation",
+                "Verify allowed isolation path separately from GPU access; record no-go if unavailable",
+                "Forecast inclusive development and replay cost; record human authorization for pilot only",
+                "No Hetzner changes, no idle interactive reservation or paid API fallback",
+                "A documented no-go is a valid preflight outcome; it does not authorize T006. Initial read-only inventory is in compute-preflight.md"
+              ],
+              "allowed_paths": [
+                "docs/operations/compute-preflight.md",
+                "records/compute/**",
+                "scripts/slurm/**"
+              ],
+              "depends_on": [],
+              "gate": null,
+              "human_owner": "Christopher",
+              "id": "T004",
+              "issue": 4,
+              "lane": "inference",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "compute-preflight"
+              ],
+              "title": "Verify ICE/model/sandbox access and authorize bounded development pilot"
+            },
+            {
+              "acceptance": [
+                "BDR includes all completed generations; invalid suites score 0; infra errors remain unresolved until accounted",
+                "Delta A minus B in pp; 10,000 task-cluster bootstrap seed 42; >= 5 pp and lower CI > 0",
+                "Known-answer fixtures verify repeated-task weighting, missing pairs refusal, sign and null interpretation",
+                "Mutation and assertion summaries remain separate; no research result claimed from fixtures"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/scoring/**",
+                "src/test_anchoring/analysis/**",
+                "tests/scoring/**",
+                "tests/analysis/**",
+                "docs/research/metrics.md"
+              ],
+              "depends_on": [],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T005",
+              "issue": 5,
+              "lane": "evaluation",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "metrics-contract"
+              ],
+              "title": "Implement scoring records and paired analysis with known-answer fixtures"
+            },
+            {
+              "acceptance": [
+                "One genuine development task A/B preferably A-D with raw artifacts and exact denominator",
+                "Two-human data approval and verified sandbox before execution; report settings and limitations",
+                "Independent replay of saved artifacts; if infeasible document strongest actual evidence and unmet gate",
+                "No claim of hypothesis support or primary evaluation from development pilot"
+              ],
+              "allowed_paths": [
+                "records/pilot/**",
+                "docs/research/pilot.md",
+                "scripts/pilot/**",
+                "config/sandbox/implementation-registry.json"
+              ],
+              "depends_on": [
+                "T001",
+                "T002",
+                "T003",
+                "T004",
+                "T005"
+              ],
+              "gate": "Lane owners approve bounded run after preflight",
+              "human_owner": "Christopher",
+              "id": "T006",
+              "issue": 6,
+              "lane": "integration",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "pilot-run"
+              ],
+              "title": "Run and independently reproduce one honest development path"
+            },
+            {
+              "acceptance": [
+                "Start outline immediately; final content reconciles actual T006 status without claiming uncompleted work",
+                "One page: progress, exact preliminary evidence, blockers, revised plan; human revised AI prose",
+                "Use Florin's stated extension and relative 32-hour plan without another verification request; stop new runs by hour 26",
+                "One submitter uploads; retain receipt; submission is human action, never implied by merged PR",
+                "Independent of T006: may report clearly labeled fixture evidence and unresolved minimum requirements; do not wait for blocked dependencies"
+              ],
+              "allowed_paths": [
+                "docs/deliverables/milestone/**",
+                "records/submissions/**"
+              ],
+              "depends_on": [],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T007",
+              "issue": 7,
+              "lane": "integration",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "milestone-document"
+              ],
+              "title": "Prepare one-page milestone and single-submitter handoff"
+            },
+            {
+              "acceptance": [
+                "Verify all 11 proposal references against primary sources; record discrepancies rather than propagate citations",
+                "Check EvalPlus/MBPP+/BugsInPy/model redistribution and access terms",
+                "Document replication target details and what this Python extension actually isolates"
+              ],
+              "allowed_paths": [
+                "docs/research/literature.md",
+                "records/attribution/**",
+                "docs/research/licenses.md"
+              ],
+              "depends_on": [],
+              "gate": null,
+              "human_owner": "Aarnav",
+              "id": "T008",
+              "issue": 8,
+              "lane": "data",
+              "milestone": "M2",
+              "priority": "P1",
+              "resources": [
+                "literature"
+              ],
+              "title": "Verify related work and third-party licenses"
+            },
+            {
+              "acceptance": [
+                "Preserve primary A-D; 12-task balanced secondary panel: one/two alternative buggy implementations x relevant/unrelated/neutral contexts",
+                "Version prompt templates and preparation rules for actual tokenizer length and block matching, order counterbalancing and strict generation-only fields; reject reference/witness leakage",
+                "Freeze deterministic task selection, replacement and donor assignment methods and secondary contrasts before outputs; T012 fixes the actual materials and assignments",
+                "Implement preparation checks for exact rendered token counts and 8192 total context with 4096 output tokens; no silent truncation, budget reduction or fixture-based claims of actual tokenizer feasibility",
+                "Keep method/template readiness distinct from T013's actual panel, tokenizer and environment freeze; preserve all 7 conditions, 252 cells, 72 exact A/B reuses and 180 additional generations",
+                "Full all-feedback scope includes multiple buggy context; no silent demotion"
+              ],
+              "allowed_paths": [
+                "docs/research/feedback-design.md",
+                "prompts/**",
+                "config/secondary.json",
+                "tests/prompts/**"
+              ],
+              "depends_on": [],
+              "gate": null,
+              "human_owner": "Christopher",
+              "id": "T009",
+              "issue": 9,
+              "lane": "inference",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "prompt-contract"
+              ],
+              "title": "Freeze all-feedback methods and prompt preparation contracts"
+            },
+            {
+              "acceptance": [
+                "Expected output must contradict independent specification/reference and agree with identifiable exposed faulty rule on valid input",
+                "Two independent human annotations; ambiguous category, disagreement resolution and complete denominators",
+                "Audit invalid suites too; no repaired primary suites; blinded condition labels where feasible"
+              ],
+              "allowed_paths": [
+                "docs/research/assertion-audit.md",
+                "records/audit-rubric/**",
+                "tests/audit/**"
+              ],
+              "depends_on": [],
+              "gate": null,
+              "human_owner": "Aarnav",
+              "id": "T010",
+              "issue": 10,
+              "lane": "data",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "audit-rubric"
+              ],
+              "title": "Freeze direct assertion audit rubric and reviewer procedure"
+            },
+            {
+              "acceptance": [
+                "Frozen sampling and category rules, provenance and exclusions; two human reviews each",
+                "No development/evaluation overlap or selecting tasks by model outcomes"
+              ],
+              "allowed_paths": [
+                "records/curation/**",
+                "src/test_anchoring/data/**",
+                "tests/data/**",
+                "docs/research/dataset.md"
+              ],
+              "depends_on": [
+                "T001"
+              ],
+              "gate": null,
+              "human_owner": "Aarnav",
+              "id": "T011",
+              "issue": 11,
+              "lane": "data",
+              "milestone": "M2",
+              "priority": "P1",
+              "resources": [
+                "data-contract"
+              ],
+              "title": "Curate and approve 20 development tasks"
+            },
+            {
+              "acceptance": [
+                "100 held-out task specs/references/designated bugs, 20 dev disjoint, two human approvals each",
+                "Freeze the actual 12 panel tasks, 3/category, with independently validated B2 defects, unrelated/neutral donor materials and assignments, counterbalanced variant order and replacements before outputs under T009's methods",
+                "Only approved generation fields leave evaluator bundle; agent accounts are not substitutes for two humans"
+              ],
+              "allowed_paths": [
+                "records/curation/**",
+                "docs/research/dataset.md",
+                "records/secondary-panel/**"
+              ],
+              "depends_on": [
+                "T011",
+                "T009"
+              ],
+              "gate": null,
+              "human_owner": "Aarnav",
+              "id": "T012",
+              "issue": 12,
+              "lane": "data",
+              "milestone": "M2",
+              "priority": "P1",
+              "resources": [
+                "evaluation-curation"
+              ],
+              "title": "Curate 100 evaluation tasks and balanced two-variant panel"
+            },
+            {
+              "acceptance": [
+                "Lead approves frozen protocol and precise revisions/software/hardware/request shards; preserve required two-human data validation",
+                "Bind T012's actual panel and assignments, T009's versioned prompt contract and T027's reviewed integration to actual tokenizer revisions/files, chat template, fully rendered token counts, matching residuals and environment hashes; verify every prompt fits 8192 total context with 4096 output tokens before generation",
+                "Record any observed development/evaluation data before changes; hash all artifacts",
+                "Resolve over-limit collection, nondeterminism, attribution rules and inclusive budget before eval",
+                "Enable evaluation only by reviewed config change; unchanged primary or explicit dated deviation"
+              ],
+              "allowed_paths": [
+                "config/research.json",
+                "config/freeze/**",
+                "docs/research/amendments.md",
+                "records/freeze/**",
+                "requirements/**",
+                "config/sandbox/implementation-registry.json"
+              ],
+              "depends_on": [
+                "T002",
+                "T003",
+                "T005",
+                "T006",
+                "T008",
+                "T009",
+                "T010",
+                "T012",
+                "T017",
+                "T027",
+                "T040",
+                "T041"
+              ],
+              "gate": "Lead approves protocol freeze after required data/scoring evidence",
+              "human_owner": "Florin",
+              "id": "T013",
+              "issue": 13,
+              "lane": "integration",
+              "milestone": "M2",
+              "priority": "P1",
+              "resources": [
+                "protocol-freeze"
+              ],
+              "title": "Freeze protocol, dependencies, prompts, manifests and exposure history"
+            },
+            {
+              "acceptance": [
+                "1200 generation requests (100 x 4 x 3); recorded outputs immutable; one GPU at a time",
+                "Charge startup, replay and failures; check forecast before every shard",
+                "Complete manifest without outcome-based filtering, no evaluator feedback to generator"
+              ],
+              "allowed_paths": [
+                "records/runs/**",
+                "docs/research/run-ledger.md"
+              ],
+              "depends_on": [
+                "T013"
+              ],
+              "gate": "Approved evaluation manifest and GPU reservation",
+              "human_owner": "Christopher",
+              "id": "T014",
+              "issue": 14,
+              "lane": "inference",
+              "milestone": "M3",
+              "priority": "P1",
+              "resources": [
+                "gpu:ice"
+              ],
+              "title": "Run primary Llama A/B and C/D evaluation"
+            },
+            {
+              "acceptance": [
+                "252 panel generations across 7 conditions; reuse 72 exact A/B cells, 180 additional calls if approved 12-task design fits",
+                "Both matched controls at both doses, variants remain alternative listings with same interface",
+                "Fixed B1 endpoint; separate B2 and task-level means; do not inflate sample size with variants"
+              ],
+              "allowed_paths": [
+                "records/runs/**",
+                "records/secondary-panel/**"
+              ],
+              "depends_on": [
+                "T013",
+                "T014"
+              ],
+              "gate": "Approved secondary manifest and inclusive budget",
+              "human_owner": "Christopher",
+              "id": "T015",
+              "issue": 15,
+              "lane": "inference",
+              "milestone": "M3",
+              "priority": "P1",
+              "resources": [
+                "gpu:ice"
+              ],
+              "title": "Run length/content and multiple-bug context panel"
+            },
+            {
+              "acceptance": [
+                "Mistral access/license/revision verified; 100 x 4 x 3 cells; exact settings and hardware disclosed",
+                "No pooling into primary; departures dated before affected outputs",
+                "Run the separately frozen BugsInPy A/B comparison on both models with three seeds (up to 120 calls); preserve exclusions and do not pool into primary"
+              ],
+              "allowed_paths": [
+                "records/runs/**",
+                "docs/research/replication.md"
+              ],
+              "depends_on": [
+                "T013",
+                "T014"
+              ],
+              "gate": "Mistral runtime and remaining compute budget confirmed",
+              "human_owner": "Christopher",
+              "id": "T016",
+              "issue": 16,
+              "lane": "inference",
+              "milestone": "M3",
+              "priority": "P2",
+              "resources": [
+                "gpu:ice"
+              ],
+              "title": "Replicate with Mistral and retain paired comparisons"
+            },
+            {
+              "acceptance": [
+                "Up to 5 hidden mutants/task compile and have in-domain nonequivalence witness, designated bug excluded",
+                "Up to 10 real defects preserve original bug/fix behavior with two reviewers; no patch leakage in specs",
+                "Freeze before generation; report all exclusions and preserve prioritized feedback capacity"
+              ],
+              "allowed_paths": [
+                "records/mutants/**",
+                "records/bugsinpy/**",
+                "docs/research/secondary-data.md"
+              ],
+              "depends_on": [
+                "T012",
+                "T008"
+              ],
+              "gate": null,
+              "human_owner": "Aarnav",
+              "id": "T017",
+              "issue": 17,
+              "lane": "data",
+              "milestone": "M3",
+              "priority": "P2",
+              "resources": [
+                "secondary-curation"
+              ],
+              "title": "Validate hidden mutants and separate BugsInPy subset"
+            },
+            {
+              "acceptance": [
+                "Immutable inputs and exact provenance; designated-defect attribution with unresolved cases explicit",
+                "Two independent human assertion audits; representative examples and complete suite/assertion denominators",
+                "Timeouts never mutation kills; separate infra missingness from completed zero-score observations",
+                "Include planned second-family, hidden-mutant and real-defect results or an explicit dated scope amendment; final readiness cannot silently omit them"
+              ],
+              "allowed_paths": [
+                "records/scores/**",
+                "records/assertion-audit/**",
+                "docs/research/error-analysis.md"
+              ],
+              "depends_on": [
+                "T014",
+                "T015",
+                "T010",
+                "T016",
+                "T017",
+                "T042"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T018",
+              "issue": 18,
+              "lane": "evaluation",
+              "milestone": "M3",
+              "priority": "P1",
+              "resources": [
+                "scoring-run"
+              ],
+              "title": "Score frozen generations and perform assertion audit"
+            },
+            {
+              "acceptance": [
+                "Primary decision exactly registered; paired task bootstrap with all repetitions",
+                "Feedback contrasts account for context volume and task clustering; dose changes diversity too",
+                "Not-supported is not equivalence; no claim of anchoring from detection drop alone"
+              ],
+              "allowed_paths": [
+                "records/analysis/**",
+                "docs/results/**",
+                "scripts/figures/**"
+              ],
+              "depends_on": [
+                "T018"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T019",
+              "issue": 19,
+              "lane": "evaluation",
+              "milestone": "M3",
+              "priority": "P1",
+              "resources": [
+                "analysis-run"
+              ],
+              "title": "Produce primary estimates, secondary contrasts and figures"
+            },
+            {
+              "acceptance": [
+                "Outline early; final claims use T019 evidence and actual deviations, no invented results",
+                "NeurIPS 2026 format, 8-10 pages excluding refs/appendix; repo URL first page",
+                "All tools disclosed, AI prose substantially human-revised, code understood/tested/attributed"
+              ],
+              "allowed_paths": [
+                "docs/deliverables/report/**",
+                "records/ai-use/**",
+                "records/attribution/**"
+              ],
+              "depends_on": [],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T020",
+              "issue": 20,
+              "lane": "integration",
+              "milestone": "M4",
+              "priority": "P1",
+              "resources": [
+                "report"
+              ],
+              "title": "Draft 8-10-page report and AI/attribution appendix"
+            },
+            {
+              "acceptance": [
+                "Fresh clone produces headline number from retained immutable outputs with exact commands",
+                "Generation reproduction path separate from inexpensive scoring reproduction; manifests and licenses verified",
+                "Human verifier not original implementation author; checksummed private artifact access available to graders"
+              ],
+              "allowed_paths": [
+                "docs/operations/reproduction.md",
+                "records/reproduction/**",
+                "scripts/reproduce/**",
+                "README.md"
+              ],
+              "depends_on": [
+                "T019",
+                "T042"
+              ],
+              "gate": null,
+              "human_owner": "Christopher",
+              "id": "T021",
+              "issue": 21,
+              "lane": "integration",
+              "milestone": "M4",
+              "priority": "P1",
+              "resources": [
+                "reproduction"
+              ],
+              "title": "Clean reproduction and artifact release candidate"
+            },
+            {
+              "acceptance": [
+                "All three members appear and speak, MP4 <= 500 MB, claims match report",
+                "One designated submitter per deliverable, Nov 19 submission-ready target, Nov 26 latest recovery target, Dec 3 23:59 ET external deadline",
+                "Verify report PDF, video and repository grader access; preserve upload receipt"
+              ],
+              "allowed_paths": [
+                "docs/deliverables/video/**",
+                "docs/deliverables/submission.md",
+                "records/submissions/**"
+              ],
+              "depends_on": [
+                "T019",
+                "T020",
+                "T021"
+              ],
+              "gate": null,
+              "human_owner": "Aarnav",
+              "id": "T022",
+              "issue": 22,
+              "lane": "integration",
+              "milestone": "M4",
+              "priority": "P1",
+              "resources": [
+                "final-submission"
+              ],
+              "title": "Record 10-minute video and final Canvas handoff"
+            },
+            {
+              "acceptance": [
+                "Use owner-supplied AarnavSawant and clinder2 handles; owner sends invitations only after setup handoff",
+                "Each human uses own credentials, accepts access, joins member list and learns lease protocol",
+                "Fresh-session lead Codex review and protected-branch checks exercised; no impersonated human approval",
+                "Add each verified principal to the ownership registry and regenerate CODEOWNERS; use owned branches and shared-lock worktree creation"
+              ],
+              "allowed_paths": [
+                "config/coordination.json",
+                ".github/CODEOWNERS",
+                "docs/operations/owners.md",
+                "records/onboarding/**",
+                "config/ownership.json"
+              ],
+              "depends_on": [],
+              "gate": "Owner supplied teammate handles; invitations follow setup handoff",
+              "human_owner": "Florin",
+              "id": "T023",
+              "issue": 23,
+              "lane": "integration",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "membership"
+              ],
+              "title": "Enroll teammates and validate first independent review"
+            },
+            {
+              "acceptance": [
+                "Trace spacing defects through Git history and formatting tools; distinguish observed cause from unsupported training explanations",
+                "Correct authored prose and human-readable metadata; preserve original sources, scientific settings, identifiers, URLs, executable commands and model revisions",
+                "Reconcile accepted deadline extension and bootstrap instructions; retain historical amendment entries with a dated clarification if needed",
+                "Review the complete diff for scientific equivalence; make check and make audit pass; record a practical editorial standard without indiscriminate rewriting",
+                "Allow only whitespace-only title/acceptance corrections on ready previously attempted tasks during catalog sync; preserve scope, gates, active-task fencing and history with regression checks"
+              ],
+              "allowed_paths": [
+                "README.md",
+                "AGENTS.md",
+                "CONTRIBUTING.md",
+                "docs/operations/**",
+                "docs/research/requirements.md",
+                "docs/research/protocol.md",
+                "docs/research/amendments.md",
+                "docs/research/feedback-design.md",
+                "docs/simulations/README.md",
+                "records/setup-verification.md",
+                "config/tasks.json",
+                "config/models.json",
+                "coordination/core.py",
+                "tests/test_coordination.py"
+              ],
+              "depends_on": [],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T024",
+              "issue": 42,
+              "lane": "integration",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "documentation-proofreading"
+              ],
+              "title": "Audit and repair spacing in authored project prose"
+            },
+            {
+              "acceptance": [
+                "Pin and verify the exact candidate commit and material SHA-256 from PR #65 as recorded in Issue #71, with asset/version and source indices; reject identity mismatches before validation",
+                "Preserve all 109 inputs (3 base and 106 plus) in source order; compare the reference and designated bug with an independent written-spec oracle and verify the supplied witness",
+                "Use one fixed curation-validation driver, at most 10 cases per bounded request and serial containers; lead reviews the concrete pinned image rebuild and command plan before local isolated execution",
+                "Reuse existing verified isolation, profile, probe, report and cleanup enforcement; no host execution or fallback, generic backend, authority bypass or new approval framework",
+                "Retain immutable partial and raw receipts, exact commands, image/source identities and all failures; no automatic retries or outcome-based filtering",
+                "Use inert regression tests; label execution evidence curation validation, not a model pilot, held-out result, research finding or human approval; T001 retains its owner and two actual human reviews",
+                "No GPU launch, model download, shared-infrastructure change or changed research eligibility; restrict reusable-image.json edits to pinning the reviewed rebuilt image; make check and make audit pass"
+              ],
+              "allowed_paths": [
+                "config/sandbox/implementation-registry.json",
+                "config/sandbox/reusable-image.json",
+                "config/sandbox/curation-mbpp4-*.py.txt",
+                "scripts/curation/**",
+                "tests/curation/**",
+                "records/curation/validation-mbpp4/**",
+                "docs/operations/curation-validation.md"
+              ],
+              "depends_on": [
+                "T002"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T025",
+              "issue": 71,
+              "lane": "evaluation",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "curation-validation"
+              ],
+              "title": "Validate the first curation candidate in verified isolation"
+            },
+            {
+              "acceptance": [
+                "Remove assumptions that the live registry contains exactly two entries while preserving checks for the original toy bytes and public interfaces",
+                "Preserve finite explicit registry validation, unknown-entry rejection and strict duplicate, schema and size parsing checks",
+                "Add a meaningful inert regression for an explicit additional registry entry; registration does not grant execution approval and stored candidate Python never executes",
+                "Keep engineering authorization independently pinned to the original byte pairs; no runtime, registry data, gate, approval or research changes",
+                "Change only the two assigned test files without widening active T025 scope or ADMIN permissions; make check and make audit pass and obtain independent review before integration"
+              ],
+              "allowed_paths": [
+                "tests/execution/test_request_backend.py",
+                "tests/execution/test_restricted_report.py"
+              ],
+              "depends_on": [
+                "T002"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T026",
+              "issue": 74,
+              "lane": "evaluation",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "registry-tests"
+              ],
+              "title": "Make registry tests support reviewed candidate additions"
+            },
+            {
+              "acceptance": [
+                "Consume T009's versioned secondary preparation contract through the existing authorization path; require reviewed secondary authorization and actual frozen manifest evidence before generation, preserving the primary A-D validator and rejecting secondary conditions on that path",
+                "Retain strict generation-only fields, independent human validation and generation gates; no references, witnesses, hidden tests or execution feedback reach tokenization or generation",
+                "Preserve all 7 secondary conditions and the 12-task, 3-seed panel: 252 cells, 72 exact A/B reuses and 180 explicit additional calls; verify reuse by exact prompt/model/settings/seed identity and count each reused cell once",
+                "Retain the approved model and sampling settings, exact rendered token evidence, 8192 total context and 4096 output tokens; no silent truncation, altered budgets or weakened primary validation",
+                "Preserve immutable raw outputs and failed attempts, fixed request IDs/shards/seeds, interrupted-attempt handling and no outcome-based regeneration",
+                "Use meaningful inert integration tests; no GPU/model download, paid API, new service or generation launch, and no changes to research configuration, authorization gates or human-review requirements"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/inference/**",
+                "tests/inference/**",
+                "docs/operations/inference.md"
+              ],
+              "depends_on": [
+                "T003",
+                "T009"
+              ],
+              "gate": null,
+              "human_owner": "Christopher",
+              "id": "T027",
+              "issue": 78,
+              "lane": "inference",
+              "milestone": "M2",
+              "priority": "P1",
+              "resources": [
+                "inference-contract"
+              ],
+              "title": "Support frozen secondary manifests without changing primary inference"
+            },
+            {
+              "acceptance": [
+                "Preserve the authenticated November 7 08:52 UTC metadata report and reviewed helper with exact source hashes, provenance and observation time; retain the earlier T004 no-go unchanged as historical evidence",
+                "Update the canonical preflight with actual coc/coc-ice access, partition policy, user quota, course-path and pinned-cache observations; distinguish node RAM from GPU VRAM, filesystem capacity from user quota and readable links from verified checkpoint contents",
+                "Record owner-reported existing Llama license acceptance for Florin without claiming new acceptance, other teammate entitlement, model load, human scientific validation or positive launch authority",
+                "Keep the pilot no-go until exact suitable GPU resources, course namespace/environment, model/tokenizer integrity and compatibility, two-human data approval and reviewed run manifest are established; retain the already approved inclusive one-GPU-hour cap",
+                "Provide concrete next owners/actions and retention disposition for temporary evidence; make check and make audit pass; no extra tests for this observational documentation change",
+                "No remote commands, provisioning, model load/download, installs, jobs, cache/shared-host changes, research config or authorization-gate changes; completion records metadata progress only"
+              ],
+              "allowed_paths": [
+                "docs/operations/compute-preflight.md",
+                "records/compute/**"
+              ],
+              "depends_on": [
+                "T004"
+              ],
+              "gate": null,
+              "human_owner": "Christopher",
+              "id": "T028",
+              "issue": 83,
+              "lane": "inference",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "compute-preflight"
+              ],
+              "title": "Reconcile authenticated PACE inventory and remaining pilot gates"
+            },
+            {
+              "acceptance": [
+                "Prepare a separately owned Linux/Python inference environment with exact direct and transitive dependency versions and hashes, registered audit coverage including Linux-only dependencies, and primary authoritative compatibility sources; no GPU packages or models installed on this Mac and no audit bypass or broad suppression",
+                "Prepare the course namespace, bounded user-quota allowance and retention plan, explicit suitable GPU type with at least 40 GB verified specification and Slurm account/QoS/CPU/RAM/time request; distinguish documented hardware capability from actual allocation or runtime proof",
+                "Provide a bounded pilot driver using the existing primary generation adapter and reviewed manifest/authorization boundary; verify admission and owned run plan before heavyweight imports or model construction, frozen offline local checkpoint/tokenizer/environment identity, read-only cache targets and content provenance, bfloat16 and unchanged sampling/context settings",
+                "Enforce one GPU and the already approved inclusive one-GPU-hour cap, including startup and failed attempts; bind any intended Slurm job to an owned recorded run, bound wall time, preserve partial receipts, prohibit automatic retries and restrict any cancellation to the recorded course job; do not claim a runtime forecast without measurement",
+                "Use meaningful inert regression tests for refusal, authorization order, path/content mismatches, budget/ownership and failure retention; make check and make audit pass and obtain exact-head independent review",
+                "Preparation only: no remote provisioning or commands, actual model load/download, new license acceptance, GPU reservation/launch, paid API, shared cache/environment/host/VPN/runner change or generated Python execution; preserve T004/T028 historical no-go records, T006/data gates, two-human validation and all research configuration; lead reviews the concrete plan before later effects"
+              ],
+              "allowed_paths": [
+                "requirements/inference.in",
+                "requirements/inference.txt",
+                "config/dependencies.json",
+                ".github/workflows/ci.yml",
+                "scripts/quality.py",
+                "scripts/slurm/**",
+                "tests/inference/test_pilot_driver.py",
+                "tests/test_repository_policy.py",
+                "docs/operations/compute-preflight.md",
+                "docs/operations/inference.md",
+                "records/compute/**"
+              ],
+              "depends_on": [
+                "T003",
+                "T028"
+              ],
+              "gate": null,
+              "human_owner": "Christopher",
+              "id": "T029",
+              "issue": 86,
+              "lane": "inference",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "inference-runtime",
+                "compute-preflight"
+              ],
+              "title": "Prepare the course inference environment and bounded pilot driver"
+            },
+            {
+              "acceptance": [
+                "Prepare and independently review a bounded read-only compatibility collector using the existing confined gateway and separate course SSH sessions; preserve exact observations/statuses/hashes and no credentials, authentication output or overwrites; no shared gateway changes or Terminal automation bypass",
+                "Obtain actual current PACE glibc, available Python 3.11 interpreter, scheduler binary/version/NIL support, course-path ownership/content and quota evidence; distinguish login metadata from compute-node/GPU proof and wheel metadata from installed peak usage",
+                "Prepare exact wheel-only, hash-enforced, no-source-build installation/inventory commands within the approved course root and at most 20 GB total working ceiling; include realistic installation peak and cache budget, refuse incompatible platform or unexplained existing content, and obtain concrete lead plan review before remote writes",
+                "After compatible evidence and reviewed plan, provision only course-owned directories and environment without pip/user-site extras or modification/activation of T+ID environments; preserve exact installed interpreter/package/ABI observations and read-only checkpoint/upstream verification without loading models; any necessary dependency/driver adaptation must be justified by actual compatibility evidence and independently reviewed before use",
+                "Use meaningful inert regressions, make check and make audit, retain owned partial work on the existing PR when authentication is missing, and keep one concrete owner action in Issue29; missing authentication is not completed provisioning or runtime proof",
+                "No GPU reservation/launch, model load/download, new license, generated Python execution, paid API, new service or shared infrastructure mutation; keep historical records and all research settings, human data approvals, affirmative run-manifest and inclusive one-GPU-hour gates unchanged; record a precise compatibility no-go if the verified platform cannot safely support the reviewed plan"
+              ],
+              "allowed_paths": [
+                "scripts/slurm/**",
+                "tests/inference/test_pilot_driver.py",
+                "tests/inference/test_pace_preflight.py",
+                "docs/operations/compute-preflight.md",
+                "docs/operations/inference.md",
+                "records/compute/**",
+                "requirements/inference.in",
+                "requirements/inference.txt",
+                "config/dependencies.json",
+                ".github/workflows/ci.yml",
+                "scripts/quality.py",
+                "tests/test_repository_policy.py"
+              ],
+              "depends_on": [
+                "T029"
+              ],
+              "gate": null,
+              "human_owner": "Christopher",
+              "id": "T030",
+              "issue": 89,
+              "lane": "inference",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "inference-runtime",
+                "compute-preflight"
+              ],
+              "title": "Verify PACE compatibility and prepare the course-owned environment"
+            },
+            {
+              "acceptance": [
+                "Capture bounded structured expected value, actual return value and failed check from the same isolated curation witness call; preserve strict report parsing and existing scoring semantics, and do not rerun the function merely to obtain diagnostics",
+                "Preserve the exact PR65 candidate/material identity, original attempt-01 and all 109 case records unchanged; retain new raw and partial receipts, source/image/command identities and observed-versus-derived distinctions in the separate supplement-01 directory",
+                "Independently review and pin the revised reporter, image and exact command before one supplementary reference and designated-bug witness validation inside the existing verified isolation; enforce network, credential, mount, time, memory, process, output and cleanup boundaries with no host fallback or automatic retry",
+                "Keep this a curation reporting correction, not generated-suite repair, favorable-result selection, a model or held-out result, additional generation feedback or human approval; no need to repeat all 109 cases solely for this omission; T001 keeps Aarnav and the two distinct human review requirement",
+                "Use meaningful inert refusal/diagnostic regression checks plus make check and make audit; restrict reusable-image.json and registry edits to binding the reviewed reporter/image and unchanged candidate for this supplementary validation; any source-digest policy change must recognize only verified exact public/source identities with regression coverage, never blanket-baseline findings or weaken credential scanning",
+                "Florin-authorized existing reporting chat owns implementation under a fresh atomic claim and isolated worktree; lead owns independent review/integration; no concurrent duplicate implementation, GPU/model work, changed research configuration, shared infrastructure change, coursework submission or new correspondence"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/execution/**",
+                "tests/execution/**",
+                "scripts/curation/**",
+                "tests/curation/**",
+                "scripts/sandbox/**",
+                "config/sandbox/reusable-image.json",
+                "config/sandbox/implementation-registry.json",
+                "config/sandbox/curation-mbpp4-*.py.txt",
+                "records/curation/validation-mbpp4/supplement-01/**",
+                "docs/operations/curation-validation.md",
+                "docs/operations/sandbox.md",
+                "scripts/quality.py",
+                "tests/test_repository_policy.py"
+              ],
+              "depends_on": [
+                "T025"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T031",
+              "issue": 93,
+              "lane": "evaluation",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "execution-contract",
+                "curation-validation"
+              ],
+              "title": "Report bounded witness diagnostics and retain supplementary Mbpp/4 evidence"
+            },
+            {
+              "acceptance": [
+                "Pin the four inactive reference-stage packets and unchanged upstream records for Mbpp/555, Mbpp/77, Mbpp/100 and Mbpp/567 at PR98 commit da6188a610b828f838720f867c83dc12f20ad540; retain every one of the 438 original cases in source order, including duplicates, and report 434 proposed-domain versus four upstream-only Boolean cases separately",
+                "Prepare independently reviewed fixed oracles, strict return-type and non-mutation checks; bind finite original-input work bounds and separate added boundary/large-digit controls from the original denominator; no designated defects, candidate replacement or model-outcome selection",
+                "Reuse the verified restricted curation runner, profile, isolation probe, reports and cleanup; register only the four exact reference sources, review exact build/image/command/schedule before execution, and use serial isolated requests of at most 10 cases with no host fallback or automatic retry",
+                "Retain immutable raw and partial evidence, exact source/plan/image/command identities, all outcomes and cleanup in records/curation/development-reference-validation; record a precise blocker if admission cannot be satisfied, never report unexecuted checks as passed",
+                "Do not edit T011 candidate packets, order, exposure decisions or human approvals; Aarnav retains data/domain work and two distinct human specification/reference reviews before defect preparation; evidence is curation engineering, not human approval, a model pilot, held-out result or research/run freeze",
+                "Run meaningful inert regressions, make check and make audit; any source-digest scanner support must recompute exact reviewed public/source identities with adversarial checks, never blanket-exempt findings or weaken secret scanning; no GPU/model downloads, shared infrastructure changes, coursework submission or new scientific authority"
+              ],
+              "allowed_paths": [
+                "scripts/curation/**",
+                "tests/curation/**",
+                "config/sandbox/implementation-registry.json",
+                "config/sandbox/reusable-image.json",
+                "config/sandbox/curation-development-*.py.txt",
+                "records/curation/development-reference-validation/**",
+                "docs/operations/curation-validation.md",
+                "scripts/quality.py",
+                "tests/test_repository_policy.py"
+              ],
+              "depends_on": [
+                "T002",
+                "T025",
+                "T031"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T032",
+              "issue": 99,
+              "lane": "evaluation",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "curation-validation"
+              ],
+              "title": "Validate four development references in verified isolation"
+            },
+            {
+              "acceptance": [
+                "Before implementation, pin the reviewed partial T032 commit and finite exact suite/implementation SHA-256 pairs for its strict integer checks; suite identities must be independent of the mutable aggregate build/plan digest, and any changed pair requires new review",
+                "Preserve default restricted-suite grammar and model report admission unchanged; add only a separately identified curation route selected by the exact reviewed byte pair, never a caller flag, name, task label or ordinary registry membership",
+                "Permit only a standalone assert type(actual) is int for an already bound local on that route; reserve type/int names, reject shadowing, aliases, reflection, alternate expressions and changed/unbound requests, and retain all existing grammar/resource limits",
+                "Bind the finite authorization input into the image source snapshot and validate its distinct curation admission/report identity only for the exact authorized pairs; do not auto-enroll source files, trust self-declared manifest hashes or alter the existing Mbpp/4 diagnostic contract",
+                "Run focused inert regressions for pair changes, missing authorization, reserved names, syntax refusal, report mismatch and unchanged default refusal, plus make check and make audit; independently review the exact implementation before integration",
+                "T032 retains fixture/driver/registry/build/execution ownership and normal-merges the completed prerequisite before refreshing build/plan identities; no source/suite rewriting, new candidate exposure, generic diagnostics, container build, stored Python execution, GPU/model/shared infrastructure operation or human/scientific/run approval in T033"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/execution/**",
+                "tests/execution/**",
+                "config/sandbox/restricted.Dockerfile",
+                "docs/operations/sandbox.md",
+                "scripts/quality.py",
+                "tests/test_repository_policy.py"
+              ],
+              "depends_on": [
+                "T002",
+                "T031"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T033",
+              "issue": 101,
+              "lane": "evaluation",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "execution-contract"
+              ],
+              "title": "Admit exact integer type checks for fixed curation requests"
+            },
+            {
+              "acceptance": [
+                "Retain the exact implementation registry from main d3ebe7f826e57805fa9c7c96d49e717c31c504cb as one inert fixture, independently of unmerged T032 files; preserve historical Mbpp/4 reports and every source/suite byte",
+                "Read immutable legacy reports with the original registry path scoped to tests; bind only in-memory synthetic current diagnostic reports to the live registry and require a valid baseline before corruption variants so unrelated registry mismatch cannot mask the diagnostic checks",
+                "Demonstrate historical identity and current diagnostic failure boundaries with inert tests, make check and make audit; obtain fresh exact-head review before T032 normally merges the correction",
+                "Test-only prerequisite: do not alter production reader identity, runtime behavior, historical evidence or research contracts; no research Python execution/import/collection, image build, container, model/GPU/shared infrastructure operation or human/scientific authority"
+              ],
+              "allowed_paths": [
+                "tests/execution/test_curation_diagnostics.py",
+                "tests/execution/curation_diagnostic_inputs/registry-before-development.json"
+              ],
+              "depends_on": [
+                "T031",
+                "T033"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T034",
+              "issue": 106,
+              "lane": "evaluation",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "execution-contract"
+              ],
+              "title": "Bind historical diagnostic tests to their original registry"
+            },
+            {
+              "acceptance": [
+                "Pin the eight inactive reference proposal/upstream files for Mbpp/429, Mbpp/57, Mbpp/226 and Mbpp/308 at PR98 commit 16ba03a9a6b671cea72044cad8cb073b5606b8b2; preserve exact source bytes and all 432 originals in base/plus order with duplicates, separating 430 proposed-domain cases from the two upstream-only Boolean cases at Mbpp/429 positions 58 and 90; inspect no later candidate body",
+                "Prepare fixed bounded oracle proposals, explicit per-case original-to-runtime mappings, exact return/element types and mutation expectations; reconstruct only the two top-level Mbpp/429 arrays as tuple literals, preserve Boolean outputs for its two excluded cases, allow the proposed Mbpp/57 in-place sorting, and preserve Mbpp/308 Boolean numeric/count behavior; keep added controls outside original denominators",
+                "Prepare an immutable request schedule of at most ten cases per request, exact suite/reference hashes and pending source/build inputs for the existing restricted runner; do not build an image, execute these candidate sources or batch suites, or describe a prepared image/plan as runtime verification",
+                "Add only necessary separately versioned finite source/suite-pair admission for fixed bound-local exact-type assertions; preserve default grammar, the historical 24 integer pairs, active implementation registry, current reusable-image manifest and all prior receipts byte-for-byte; refuse unknown or altered pairs/types without broader reflection, arbitrary calls or a new execution backend",
+                "Retain Mbpp/429 arithmetic-oracle human review as explicitly pending, not supplied by agent analysis; later execution needs a separately registered task, explicit reconciliation of that clause, fresh exact source/plan/build/image/schedule review and verified isolation; no human scientific verdict, domain adoption, designated defect, model result or freeze is granted here",
+                "Keep T011 proposals, exposure/order, human-review arrays and candidate custody untouched; Aarnav retains the data lane and real two-human specification/reference review before defect preparation; place only inert preparation artifacts in the new lead-owned subtree and hand off their exact identities on the existing PR",
+                "Run meaningful inert schema/AST/math and adversarial admission regressions, make check and make audit; any public-source scanner support must verify exact source/derived fields and reject modified or misplaced artifacts, without broad exemptions; no PACE action, GPU/model operation, paid service, shared infrastructure change or coursework submission; retain November 19 readiness and November 26 recovery targets"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/execution/**",
+                "tests/execution/**",
+                "scripts/curation/**",
+                "tests/curation/**",
+                "config/sandbox/development-reference-batch-02/**",
+                "records/curation/development-reference-batch-02/**",
+                "docs/operations/curation-validation.md",
+                "scripts/quality.py",
+                "tests/test_repository_policy.py"
+              ],
+              "depends_on": [
+                "T032",
+                "T033",
+                "T034"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T035",
+              "issue": 111,
+              "lane": "evaluation",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "curation-validation",
+                "execution-contract"
+              ],
+              "title": "Prepare the later development reference batch without execution"
+            },
+            {
+              "acceptance": [
+                "Pin T035 main e98b99fbf04144438420fba5119ffa9f8cc9e8b4 and master plan SHA-256 3cf876e34760255b1ae8589db9bd4684ec9dc92e932479c62d7b0988e2249e0b; record the dated pre-outcome split from Issue 114: execute only Mbpp/57, Mbpp/226 and Mbpp/308 master requests 13-48, retaining their 316 originals and 23 separate controls in 36 unchanged requests",
+                "Reconcile the Mbpp/429 human-before-oracle-use clause by deferring every master request 0-12, its 116 originals including two upstream-only Boolean cases and four controls; do not enroll or execute 429 in this task even after a later reply; preserve the immutable 49-request master with 432 originals and 27 controls and explicitly report that batch incomplete",
+                "Preserve all T035 source, suite, reference, plan and proposed-registry bytes and all historical evidence; enroll only the three exact execution references in the active registry and verify immutable preparation independently of registry evolution; pin any necessary historical test baselines without weakening production identity checks or changing admission/runtime behavior",
+                "Obtain fresh exact-head independent review of the source/oracles/plan, finite admission pairs, build inputs and concrete command before any build; separately review the resulting image, measured host capacity, isolation probe, command and full schedule before collection/execution; reuse only existing approved local Docker inputs and preserve shared services",
+                "Use one exclusive attempt with fresh verified isolation probe first and 36 serial requests of at most ten cases; retain strict types, mutation expectations, all raw/partial evidence and outcomes, source/image/command identities and verified cleanup; no network, credentials, host mounts, host fallback or automatic retry; record admission failure honestly",
+                "Do not edit T011 candidate packets, proposed domains, exposure/order or human-review arrays, and inspect no later candidate body; Aarnav retains candidate custody and two distinct human specification/reference reviews before defect preparation; this is reference engineering evidence, not domain approval, a model pilot, held-out result, scientific verdict or freeze",
+                "Run meaningful inert regressions, make check and make audit; source-digest scanner support must verify exact reviewed public/derived fields with adversarial checks, not blanket exemptions; no PACE action, GPU/model download, paid service, shared infrastructure change or coursework submission; retain November 19 readiness and November 26 recovery targets"
+              ],
+              "allowed_paths": [
+                "scripts/curation/**",
+                "tests/curation/**",
+                "tests/execution/**",
+                "config/sandbox/implementation-registry.json",
+                "config/sandbox/reusable-image.json",
+                "records/curation/development-reference-batch-02-validation/**",
+                "docs/operations/curation-validation.md",
+                "scripts/quality.py",
+                "tests/test_repository_policy.py"
+              ],
+              "depends_on": [
+                "T035"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T036",
+              "issue": 114,
+              "lane": "evaluation",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "curation-validation",
+                "execution-contract"
+              ],
+              "title": "Validate three prepared development references in isolation"
+            },
+            {
+              "acceptance": [
+                "Pin the four inactive proposal/upstream files for Mbpp/554 and Mbpp/11 at T011 PR98 commit 91c283be7ef6f1fadecd63954add78234d9d5182; preserve exact source bytes and all 213 originals in base/plus order with duplicates, separating 212 proposed-domain cases from the one Mbpp/554 upstream-only Boolean case at combined index 32 / plus index 29; inspect no later candidate body",
+                "Prepare fixed low-bit positional filtering and first/last matching-index omission oracles, explicit original-to-runtime mappings, exact list/int/string types and Mbpp/554 new-list/non-mutation checks; preserve exactly the eleven existing controls separately from originals, including the explicitly proposed empty-input extension whose human domain review remains pending; do not adopt domains or infer human approval",
+                "Prepare an immutable 24-request schedule of at most ten cases per request, with original and control batches separate, exact suite/reference hashes and pending source/build inputs; do not build, enroll active references, collect or execute candidate sources or suites, or describe preparation as runtime verification",
+                "Add only necessary separately identified finite batch03 source/suite-pair admission in curation_types.py using existing assertion syntax and fixed types; preserve default admission, the historical 24 and 49 pair tables and identities, active registry, reusable-image manifest and all prior preparation/receipts; refuse unknown or altered pairs without new AST capability, runtime backend or production identity weakening",
+                "Record that the current image remains historical when admission source inputs change; preserve exact old source bytes needed for historical test checks, and separate prospective build inputs from observed runtime evidence; any later execution needs a separately registered task, independent source/oracle/plan/build/image/schedule review and verified isolation",
+                "Keep T011 proposals, exposure/order, human-review arrays and candidate custody untouched; Aarnav retains two distinct human specification/reference reviews before defect preparation; place only inert artifacts in the new lead-owned subtree, do not expand completed T032/T035/T036 or use deferred Mbpp/429, and hand off exact identities on PR98",
+                "Run meaningful inert schema/AST/math and adversarial admission regressions, make check and all dependency audits; any scanner support must bind exact public-source or derived fields and reject altered/misplaced artifacts without blanket exemptions; no PACE/GPU/model operation, paid service, shared infrastructure change or coursework submission; retain November 19 readiness and November 26 recovery targets"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/execution/curation_types.py",
+                "tests/execution/**",
+                "scripts/curation/prepare_reference_batch03.py",
+                "tests/curation/**",
+                "config/sandbox/development-reference-batch-03/**",
+                "records/curation/development-reference-batch-03/**",
+                "docs/operations/curation-validation.md",
+                "scripts/quality.py",
+                "tests/test_repository_policy.py"
+              ],
+              "depends_on": [
+                "T036"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T037",
+              "issue": 117,
+              "lane": "evaluation",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "curation-validation",
+                "execution-contract"
+              ],
+              "title": "Prepare two more development references without execution"
+            },
+            {
+              "acceptance": [
+                "Pin T037 main 399658d340a0c4006fcf6a52621a6c9ef958ef4d, T011 source head 91c283be7ef6f1fadecd63954add78234d9d5182 and master plan SHA-256 baaa66863a256c70920a436d2e38a2c6c08a5b95955b62387beed188d00c514f; preserve all 24 request indices, 213 originals and eleven separate controls, original order, duplicates and exact types; retain 212 proposed-domain originals and the one upstream-only three-False case at Mbpp/554 combined index 32 / plus index 29",
+                "Execute only the unchanged prepared Mbpp/554 and Mbpp/11 reference requests; retain the empty-list case as a separately identified engineering control for an explicitly proposed domain extension, never domain adoption or human validation; independently review the low-bit positional filter and first/last matching-index omission oracles before use; do not defer or edit controls based on outcomes",
+                "Preserve all T037 preparation, source, suite and reference bytes and all historical evidence; enroll only the two exact prepared reference entries, add one fixed build target and a narrow execution driver/baseline verifier; preserve prior registry entries, admission grammars and report identities without AST or backend expansion; bind historical tests to historical bytes without weakening production identity checks",
+                "Before any build, obtain fresh independent exact-head review of source/oracles/plan, finite admission, registry delta, operator and concrete command; permit only one bounded build using existing approved local Docker inputs, current measured spare capacity and unchanged shared-service snapshots; separately review actual image identity, capacity, command and the complete schedule before activation",
+                "Run one exclusive attempt with a fresh verified isolation probe followed by 24 serial requests of at most ten cases; require 25 distinct cleaned containers, no network, credentials, host mounts or host fallback; retain every raw and partial outcome before interpretation, exact source/image/command identities and all planned denominators; stop on mismatch or uncertain cleanup without automatic retry",
+                "Keep execution-plan serialization deterministic including sorted host-input hash maps, preserve reviewed and executed bytes, and reconcile discrepancies honestly; pin the new reusable image only after actual build and verified isolation evidence; run meaningful inert/adversarial regressions, make check and all dependency audits, with finite recomputed scanner bindings and rejection of altered or misplaced material",
+                "Do not edit T011 packets, proposed domains, exposure/order or human-review arrays, use deferred Mbpp/429, inspect later candidate bodies or expand completed tasks; Aarnav retains candidate custody and two distinct human specification/reference reviews before defects; hand off exact evidence on PR98; no PACE/GPU/model operation, paid service, shared infrastructure mutation, model result or coursework submission; retain November 19 readiness and November 26 recovery targets"
+              ],
+              "allowed_paths": [
+                "scripts/curation/**",
+                "tests/curation/**",
+                "tests/execution/**",
+                "config/sandbox/implementation-registry.json",
+                "config/sandbox/reusable-image.json",
+                "records/curation/development-reference-batch-03-validation/**",
+                "docs/operations/curation-validation.md",
+                "scripts/quality.py",
+                "tests/test_repository_policy.py"
+              ],
+              "depends_on": [
+                "T037"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T038",
+              "issue": 120,
+              "lane": "evaluation",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "curation-validation",
+                "execution-contract"
+              ],
+              "title": "Validate two prepared development references in isolation"
+            },
+            {
+              "acceptance": [
+                "Provide a local-only browser interface and easy launcher for pinned human specification/reference and oracle review packets, including Mbpp/429 and the pending development references; show an explicit balanced three-person assignment view",
+                "Guide inspection of exact source, domain, prepared cases and existing evidence without executing reference/generated Python or changing supplied source/protocol artifacts; bind viewed materials and submitted attestations to source revisions and hashes",
+                "Save resumable local drafts and explicit immutable human-entered verdicts, rationale, inspected materials and exposure/assistance declarations; preserve distinct reviewer identities and independent review visibility, and export records for lead reconciliation without automatically granting scientific approval",
+                "Use loopback-only serving and local assets, validate and bound writes, keep saved reviews outside Git and provide meaningful persistence, content-binding and request-boundary tests plus browser workflow verification; run make check and make audit",
+                "Keep scientific candidate custody and two-human validation unchanged; no remote upload, paid service, model download, generated-code execution or coursework submission"
+              ],
+              "allowed_paths": [
+                "scripts/human_review/**",
+                "tests/human_review/**",
+                "docs/operations/human-review-app.md"
+              ],
+              "depends_on": [],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T039",
+              "issue": 123,
+              "lane": "integration",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "human-review-app"
+              ],
+              "title": "Build a local interactive human review app"
+            },
+            {
+              "acceptance": [
+                "Extend the existing DataTask boundary with an explicit finite domain/output registry for the already exposed development families required by T011; use their pinned proposed contracts as engineering input, never inspect evaluation bodies or choose candidates by model outcomes",
+                "Preserve integer_list_top_n_v1 bytes/meaning and historical material identities; distinguish bool from int and preserve exact primitive/container types and bounded witness encodings; unknown domains, malformed inputs and unsupported outputs fail closed",
+                "Retain the generation-field allowlist, content-bound two-distinct-human approvals and independent in-domain witness requirement; preparation does not approve a proposed domain, reference, defect, candidate or research run",
+                "Coordinate exclusive writes to contracts.py and its tests with retained T011 PR98 before implementation; T011 keeps candidate/source/exposure/review custody and consumes this prerequisite without rewriting its existing records",
+                "Use meaningful inert boundary/type/roundtrip regressions, make check and make audit; do not execute stored reference/generated Python, build images, alter scientific source, accept new data or change launch authority"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/data/contracts.py",
+                "src/test_anchoring/data/domains.py",
+                "tests/data/test_contracts.py",
+                "tests/data/test_domains.py",
+                "docs/research/data-contract.md"
+              ],
+              "depends_on": [
+                "T001",
+                "T033"
+              ],
+              "gate": null,
+              "human_owner": "Aarnav",
+              "id": "T040",
+              "issue": 128,
+              "lane": "data",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "data-domain-contract"
+              ],
+              "title": "Extend finite data domains for the reviewed development families"
+            },
+            {
+              "acceptance": [
+                "Prepare a small offline command around existing primary/secondary adapters for frozen Llama and Mistral manifests; use ordinary bounded Slurm batch execution and retained job identity, stdout/stderr and accounting rather than a new transport, service or recovery framework",
+                "Use inert manifests/backend fixtures to validate exact primary, secondary and second-family routes, 72 exact A/B reuses and 180 explicit panel calls; preserve model/revision/settings, immutable raw receipts, request identity, full denominators and no outcome-based regeneration",
+                "Require the existing affirmative compute evidence, T013 generation authorization and separately approved inclusive evaluation budget before any heavyweight import or generation; preparation supplies no activation records, licenses, downloads or GPU permission",
+                "Keep course namespace/checkpoint format and hardware explicit in the reviewed runtime manifest; refuse unsupported or unverified combinations instead of borrowing T+ID environments or claiming Mistral native cache compatibility without evidence; retain one GPU at a time and charge startup/failures",
+                "Keep T030's active observer/provisioning/pilot files and original attempt unchanged; no SSH, remote provisioning, job submission/control, model load/download, generated Python execution or shared infrastructure mutation in this task; make check and make audit plus fresh exact-head review"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/inference/evaluation_runtime.py",
+                "scripts/evaluation/**",
+                "tests/inference/test_evaluation_runtime.py",
+                "docs/operations/evaluation-runtime.md"
+              ],
+              "depends_on": [
+                "T003",
+                "T009",
+                "T027",
+                "T029"
+              ],
+              "gate": null,
+              "human_owner": "Christopher",
+              "id": "T041",
+              "issue": 129,
+              "lane": "inference",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "evaluation-runtime-preparation"
+              ],
+              "title": "Prepare frozen evaluation runtime admission for both model families"
+            },
+            {
+              "acceptance": [
+                "Connect immutable generation/request manifests and trusted retained execution evidence to the existing scoring records and analysis commands; support a growing completed subset with exact per-cell provenance while explicitly retaining every expected, missing, invalid and infrastructure-unresolved cell",
+                "Reject stale hashes, duplicate/foreign cells and mismatched raw suites or implementation evidence; never repair/re-execute stored code, infer designated-defect attribution, choose favorable retries or expose evaluator feedback to generation",
+                "Keep rolling per-cell evidence separate from final estimates: existing complete-denominator analysis must refuse missing/unresolved expected cells; T018 still owns actual isolated execution, all promised run families, human assertion audits and full-task completion",
+                "Prepare reproducible local commands and a fresh temporary checkout rehearsal using inert fixtures and retained JSON evidence only; distinguish fixture verification from T021's later actual headline reproduction and independent human verification; no synthetic artifact is labelled research",
+                "Preserve T010's frozen audit frame, all screen positives, two independent humans and blinding; no new audit UI or review-policy change; make check and make audit with meaningful integrity, partial/completed-set and replay regressions"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/scoring/artifacts.py",
+                "scripts/scoring/**",
+                "scripts/reproduce/**",
+                "tests/scoring/test_artifacts.py",
+                "tests/reproduction/**",
+                "docs/operations/artifact-scoring.md",
+                "docs/operations/reproduction.md"
+              ],
+              "depends_on": [
+                "T002",
+                "T005",
+                "T010",
+                "T027"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T042",
+              "issue": 130,
+              "lane": "evaluation",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "artifact-scoring-preparation"
+              ],
+              "title": "Prepare rolling artifact scoring and clean reproduction from retained evidence"
+            },
+            {
+              "acceptance": [
+                "Replace the active T030 custom installer after its explicit retain-and-replace disposition with an ordinary Bash Slurm CPU job using 2 CPUs, 8 GiB and at most 30 minutes; use a fresh exclusive prefix under the approved /home/hice1/fbrunner3/python-test-anchoring course root and preserve every previous attempt, staged file and historical record without altering T+ID assets",
+                "Use standard venv and pinned hash-verified pip with a separate tools environment and pip-free inference target; install the existing registered inference lock using only binary wheels, required hashes, no dependency resolution and no cache; register and audit the installer bootstrap lock without changing model or inference package selections",
+                "Remove self-imposed storage ceilings, reserves, entry limits, per-wheel allocation predictions, bespoke transport and command-expiry or authority callbacks, brittle cgroup or Slurm-format probes and repeated manual approval stages from the active setup path; retain actual PACE quotas and allocation policy, dependency integrity, file protection and sanitized credential-free setup",
+                "Retain actual native quota and filesystem availability, exact submitted job and resource settings, stdout/stderr and failure status, pip installation report and final interpreter, glibc, prefix, lock hash and complete installed distribution map matching every current inference lock pin; bind the pilot launcher and frozen environment to the actual new prefix",
+                "Use a meaningful network-free inert wheel regression through standard pip, including hash refusal and preservation of previous files, plus make check, make audit and fresh exact-head review; distinguish local fixture verification and prepared commands from actual successful PACE installation and later GPU/runtime or pilot evidence; leave the existing Issue29 with one concrete next owner action when authentication is needed",
+                "No GPU reservation or launch, model download or load, generated Python execution, new license, paid API, service, credential forwarding or shared infrastructure mutation; preserve approved compute and download scope, research settings, human scientific validation, generated-code isolation and separately reviewed run-manifest and inclusive one-GPU-hour gates"
+              ],
+              "allowed_paths": [
+                "scripts/slurm/**",
+                "tests/inference/test_standard_install.py",
+                "tests/inference/test_pilot_driver.py",
+                "docs/operations/compute-preflight.md",
+                "docs/operations/inference.md",
+                "records/compute/**",
+                "requirements/installer.in",
+                "requirements/installer.txt",
+                "config/dependencies.json",
+                ".github/workflows/ci.yml"
+              ],
+              "depends_on": [
+                "T029"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T043",
+              "lane": "inference",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "inference-runtime",
+                "compute-preflight"
+              ],
+              "title": "Replace custom PACE provisioning with standard pinned CPU setup"
+            },
+            {
+              "acceptance": [
+                "Correct the shared pilot checkpoint helper for the four observed Llama 3.1 8B pinned shard links that resolve from model-specific blobs into the same approved Hugging Face hub shared store; retain existing model-local links and limit the new route to the exact reviewed revision, names, upstream identities and observed shared targets, without a generic cache framework",
+                "Preserve exact snapshot file membership, path confinement, regular-file and size checks, full streaming SHA256 and upstream Git/LFS identity validation before any model or generated-code execution; use stable opened-file and link identity checks and refuse unknown, escaping, substituted or changed targets",
+                "Report the failing checkpoint filename and condition; add meaningful inert direct/shared-indirection, wrong-byte, wrong-target and changed-link regressions without loading models or executing stored reference/generated Python",
+                "Retain failure job 6996949 and CPU diagnostic provenance as distinct actual evidence: six expected requests, zero attempted and two allocated GPU seconds charged against the original 3600-second total; actual CPU byte verification must precede another GPU queue, and T006 separately owns its caller adaptation and any reviewed continuation carrying prior usage",
+                "Run make check and make audit with fresh exact-head review. This engineering correction grants no GPU launch, download, license, shared-cache writes, authentication/network changes, scientific approval or budget reset; preserve all prior source, artifacts, settings and human validation gates"
+              ],
+              "allowed_paths": [
+                "scripts/slurm/pilot.py",
+                "tests/inference/test_pilot_driver.py",
+                "docs/operations/inference.md",
+                "records/compute/2026-11-13-checkpoint/**"
+              ],
+              "depends_on": [
+                "T043"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T044",
+              "lane": "integration",
+              "milestone": "M1",
+              "priority": "P0",
+              "resources": [
+                "inference-runtime",
+                "compute-preflight"
+              ],
+              "title": "Admit the observed pinned checkpoint indirection with full byte integrity"
+            },
+            {
+              "acceptance": [
+                "Apply only the exact human-approved candidate SHA256 d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d: preserve the complete shared base and append two LF characters plus Output raw Python only; no opening or closing Markdown fence.; retain schema version 1 and identical critical instructions across conditions and models",
+                "Make future development preparation select the shared instruction record already used by secondary preparation, without divergent authoritative copies; identify required future source-package membership and retire historical package builders from future use",
+                "Record the dated human application approval and pre-output amendment with observed six pilot outputs, their original engineering-prompt provenance and unchanged six strict forbidden zeros; preserve all historical inputs, sources, artifacts and replay identities",
+                "Verify future selection and frozen-input rendering with inert fixtures; keep strict grammar, parser, scoring, primary decision rule, request settings and human validation gates unchanged; run make check and make audit and obtain fresh exact-head review",
+                "No decoder, generated-source execution, historical rescoring or regeneration, model call, GPU launch, download, license acceptance, budget expansion or coursework submission is authorized"
+              ],
+              "allowed_paths": [
+                "prompts/standard-v1.json",
+                "scripts/pilot/one_task.py",
+                "scripts/pilot/test_one_task.py",
+                "docs/research/amendments.md",
+                "docs/operations/inference.md"
+              ],
+              "depends_on": [
+                "T006",
+                "T009"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T045",
+              "lane": "integration",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "prompt-contract",
+                "inference-runtime"
+              ],
+              "title": "Apply the approved shared prompt to future preparation"
+            },
+            {
+              "acceptance": [
+                "Prepare exactly six fresh development-only Mbpp/4 A/B requests with seeds 11, 22 and 33 using the approved shared prompt SHA256 d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d, existing pinned Llama checkpoint and installed environment; keep tokenizer, request settings, strict parser/scoring, original material and held-out exclusions unchanged",
+                "Use fresh run-bound write-once intent, allocation and output state without deleting, resetting, refunding or relabelling original pilot state, six format-invalid outputs, retained evidence or 412 actual allocated GPU seconds; preserve historical initial and continuation behavior and replay",
+                "Require explicit separately recorded human approval bound to the exact new source/input scope and an additional inclusive limit of at most one GPU-hour before a new run; preparation and prior prompt application alone fail closed, retain uncertain or failed submission intent and require reconciliation rather than automatic retry",
+                "Prepare one simple reviewed manual PACE command/package using the successful course interpreter and read-only cache with ordinary Slurm, one A100, 8 CPUs, 32 GiB, no requeue and allocation-bounded execution; preserve credential isolation, checkpoint/environment integrity, aggregate single-GPU authority and no generated Python execution on PACE",
+                "Retain a dated development-only amendment disclosing prior outputs/exposure and a deterministic package inventory including the amended shared prompt; verify meaningful inert regressions for fresh state, denied/misbound approval, changed bytes and retry/accounting preservation plus make check, make audit and fresh exact-head review",
+                "Completion means reviewed preparation and a concrete pending owner decision/command handoff, not execution evidence; no remote provisioning or job submission, model call/download, new license, paid API, shared-infrastructure mutation, scientific approval or coursework submission is authorized by this task"
+              ],
+              "allowed_paths": [
+                "scripts/pilot/**",
+                "scripts/slurm/pilot.py",
+                "tests/inference/test_pilot_driver.py",
+                "docs/operations/inference.md",
+                "docs/research/amendments.md",
+                "records/pilot/development-amended-prompt/**"
+              ],
+              "depends_on": [
+                "T006",
+                "T045"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T046",
+              "lane": "integration",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "inference-runtime",
+                "compute-preflight"
+              ],
+              "title": "Prepare one amended-prompt development run with preserved accounting"
+            },
+            {
+              "acceptance": [
+                "Allow prepared primary evaluation to reuse the already reviewed pinned read-only Llama cache through the existing complete checkpoint/link/content verifier, without requiring a new flat course-owned export; retain the existing flat export route and refuse unknown or unverified cache layouts, changed bytes, escaping links and mismatched model/tokenizer/environment identity",
+                "Prepare one ordinary non-held Slurm batch option with immutable actual-job binding at startup from explicitly pre-authorized frozen scope, preserving affirmative T013 generation authorization, compatibility and distinct inclusive compute budget evidence; absent preparation/approval must fail closed before model construction, and task completion or a preparation flag never activates evaluation",
+                "Preserve fixed primary/secondary/second-model manifest adapters, complete and selected denominators, all raw receipts and failed or uncertain attempts, one-GPU shared locking and actual allocation deadlines covering startup through each new request; no automatic retry, reset, refund, source repair, new scheduler/provisioning framework or silent regeneration",
+                "Keep the existing approved job 7076654, source 3a23a5add748113b507d6baf4e8d6fa825ab87ef, source/input/archive/owner-record hashes and remote state entirely unchanged; preserve all original pilot evidence and the 412 historical GPU seconds; no new actual Mistral compatibility or scientific/material approval is claimed from fixtures or cached-file support",
+                "Use meaningful network-free inert regressions for native-cache and flat-route integrity, missing/misbound approvals, actual job substitution/restart refusal, resource/budget/expiry enforcement and shared lock behavior; document simple prepared commands and remaining actual evidence gates, run make check and make audit, and obtain fresh exact-head engineering review",
+                "Completion is reviewed engineering preparation only: no PACE/SSH action, job submission/control, model load/download, license acceptance, paid API, shared-cache or other-project mutation, generated Python execution, held-out inspection, protocol reduction or coursework submission is authorized"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/inference/evaluation_runtime.py",
+                "scripts/evaluation/**",
+                "tests/inference/test_evaluation_runtime.py",
+                "docs/operations/evaluation-runtime.md",
+                "docs/operations/inference.md"
+              ],
+              "depends_on": [
+                "T041",
+                "T044",
+                "T046"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T047",
+              "lane": "integration",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "inference-runtime",
+                "compute-preflight"
+              ],
+              "title": "Simplify prepared evaluation startup around verified caches and ordinary Slurm"
+            },
+            {
+              "acceptance": [
+                "Prepare one small job-specific adapter for the retained job 7076654;ice-slurm amended Mbpp/4 development run, reusing the existing raw generation completion reader, ExecutionRequest/authorize/run_request sandbox path and T042 scoring schemas; leave historical replay_retained.py, all evidence from job 7003345 and the approved job 7076654 source/input/archive/owner records unchanged, with no new evaluator or general scheduling framework",
+                "Admit only an externally reviewed bounded collector archive and its exact original run/source/input/model/tokenizer/environment/prompt/owner bindings; reject duplicate, escaping, symlinked, nonregular, over-bound, foreign or changed members as appropriate before materializing raw data. Preserve the original archive and every expected A/B cell at seeds 11, 22 and 33, failure and uncertain state without repair, normalization, favorable selection or regeneration",
+                "Prepare a new exclusive six-request schedule, raw-byte/receipt index and exact reference/designated-defect/image/registry bindings in an owned isolated implementation checkout; no activation records may be published in shared main or overwrite prior evidence. Preparation performs no Docker or generated-source parsing/compilation/import/collection/execution. Any later actual assessment requires a distinct affirmatively lead-reviewed exact execution decision, verified runtime/probe/cleanup and one immutable attempt per scheduled pair; preparation/task completion/CLI flags are not authority",
+                "Provide the narrow handoff from full trusted outer execution receipts to an immutable development plan/snapshot consumed by existing scoring/reproduction commands. Completed invalid suites remain zero while absent generations, infrastructure failures, missing assessment and unresolved designated-defect attribution remain unresolved with all six expected cells; reference-pass/defect-failure alone supplies no attribution or anchoring claim",
+                "Use meaningful network-free inert fixtures for exact bindings, malformed or substituted archives/receipts, missing or misbound authority, immutable attempts, partial populations and full-denominator scoring; use authored non-executable suite text and injected trusted runner evidence only. Document concrete prepared commands and remaining evidence gates; run make check and make audit and obtain fresh exact-head review",
+                "Completion is reviewed engineering preparation only while actual collector/result identities are pending. No PACE/SSH/job action, model/GPU/download/license/paid API, new image or shared-infrastructure change, actual Docker assessment, stored/generated Python execution, new candidate/held-out inspection, human verdict, protocol reduction or coursework submission is authorized by this preparation task"
+              ],
+              "allowed_paths": [
+                "scripts/pilot/assess_amended.py",
+                "tests/inference/test_amended_assessment.py",
+                "docs/operations/artifact-scoring.md",
+                "docs/operations/inference.md"
+              ],
+              "depends_on": [
+                "T042",
+                "T046"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T048",
+              "issue": null,
+              "lane": "integration",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "execution-contract",
+                "metrics-contract"
+              ],
+              "title": "Prepare isolated assessment handoff for the exact amended development run"
+            },
+            {
+              "acceptance": [
+                "Register only the eight unambiguous public proposals for Mbpp/608, 282, 389, 239, 797, 732, 751 and 807 at retained T011 head ee370e7c2001350f28a997ff37d9a2e6f74e057c, using their public_proposal fields as pinned engineering input; no source/reference bodies, unexposed candidates, evaluation data or model outcomes supply semantics",
+                "Add a finite explicit input/output registry preserving exact built-in types, inclusive proposed bounds, Boolean/subclass refusals and arity. Reuse existing plain-JSON witness transport and integer, string, Boolean and numeric-list output kinds; output checks establish types only, not correctness, positional order, non-mutation or signed-zero scoring policy",
+                "Preserve all 11 existing domain meanings, witness transports, legacy material identity, generation allowlist, independent in-domain witness validation and content-bound two-distinct-human approval gate; do not globally widen _bounded_json or introduce None, deeper recursion or arbitrary tuple conversion",
+                "Coordinate exclusive writes once with retained T011 PR154 before implementation; T011 keeps all candidate/source/proposal/exposure/review custody. Leave Mbpp/284 explicitly pending separately reviewed depth/node/shared-subtree conventions and domain-specific None/cycle transport, without claiming nine-family completion",
+                "Use meaningful inert fixtures for every new family, exact types and subclasses, arity, inclusive bounds, supported/refused output kinds, witness roundtrips and DataTask integration; run make check and make audit and obtain fresh exact-head review. Do not execute, parse or compile stored research Python",
+                "Document the eight predicates and pinned proposal provenance in data-contract.md as engineering preparation only, supporting November 19 readiness and November 26 recovery. No actual human verdict, reference/defect validation, final dataset record, scientific freeze, model/GPU/download/license/paid API, image/runtime/shared-infrastructure change, research execution or coursework submission is authorized by this task"
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/data/domains.py",
+                "tests/data/test_domains.py",
+                "tests/data/test_contracts.py",
+                "docs/research/data-contract.md"
+              ],
+              "depends_on": [
+                "T040"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T049",
+              "issue": null,
+              "lane": "integration",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "data-domain-contract"
+              ],
+              "title": "Register eight additional exposed development domain predicates"
+            },
+            {
+              "acceptance": [
+                "Admit only the original job 7076654;ice-slurm collector archive, 58952 bytes with SHA256 81b8cea39324b9f1e242663d1a055696004a5ad05493e67efa6494ca7fa6803a, independently reviewed under session 151fe21f-3504-4bfa-888f-b15e2d7045af. Verify immutable transfer provenance, complete bounded membership, original source/input/owner/model/tokenizer/environment/prompt identities and all six A/B generation cells at seeds 11, 22 and 33 using the existing trusted completion reader; retain the untouched original archive and every raw attempt/output/suite outside Git",
+                "Correct only the two demonstrated T048 admission mismatches: retain and admit the exact completed-job squeue absence diagnostic only with matching independently checked terminal parent accounting and outcome, while rejecting other queue errors; add only the approved collector member records/pilot/scheduler.txt to the finite allowlist. Never rewrite status, fabricate missing login-shell records, widen archive bounds, trust suite stdout or change original generation/source/owner bindings",
+                "Use the owned isolated implementation checkout and current live reservation for inert preparation. Keep raw custody, generations and implementation bytes out of Git and out of host source discovery; add only narrow artifact-directory ignore rules where needed. Obtain independent exact collection, prepared-record and source-head reviews before any activation; CLI arguments, completed generation, a task claim and preparation are not execution authority",
+                "If the approved course runtime image is absent, first prepare a bounded restoration plan using only the existing reviewed minimal-context recipe, immutable Python base, exact audited lock, unchanged registry/runtime source and seccomp limits. Freshly review exact inputs and commands, measure spare capacity and preserve unrelated container identities/configuration before any build. Use the existing approved cache/refetch policy, retain honest build/download receipts and validate the immutable image; no new base/packages/models/licenses/paid resources, builder/daemon/service changes or unreviewed shared-infrastructure changes. Stop for an owner decision if restoration exceeds existing authority; no blind build retry or runtime substitution",
+                "Record any restored image/provenance identity and dated environment amendment before affected assessment; update only the adapter's exact restored-image binding after separate review, preserving original generation metadata and historical evidence. Require current runtime and boundary-probe verification with no credentials, network or host mounts and unchanged bounded CPU/memory/process/output/wall limits; no host fallback, image-policy bypass or change to execution-library behavior",
+                "After a distinct affirmative lead-reviewed decision binding exact prepared bytes and current clean source head, execute at most one immutable assessment attempt for the fixed six-suite reference/designated-defect schedule through the existing ExecutionRequest/authorize/run_request path. Retain full trusted outer receipts and cleanup evidence; stop at first infrastructure or uncertain result, preserve every remaining unresolved cell and reconcile rather than automatically retrying, regenerating, repairing or selecting outputs",
+                "Independently review actual outcome/receipt provenance and publish the existing T042 plan/snapshot/scoring/replay handoff with all six cells retained. Completed invalid suites remain zero; absent evidence, infrastructure failure and missing designated-defect attribution remain unresolved. Reference pass plus defect failure alone supplies no attribution, human assertion audit or anchoring result. Retain bulk evidence and exact replay inputs outside Git with reviewed manifests/hashes and explicit owner/next action for unresolved gates",
+                "Run meaningful network-free regressions for admission refusals and the exact terminal case, plus make check and make audit and fresh exact-head integration review. Existing mandatory historical Mbpp/4 syntax-only fixture coverage stays unchanged; no newly exposed or generated Python is parsed, compiled, imported, collected or executed on the host. No PACE/SSH/job control, generation retry, GPU/model launch, model download, scientific source repair, human verdict, held-out activation, protocol reduction or coursework submission is authorized. Record 293 new allocation seconds separately from the historical 412 seconds, preserve November 19 readiness and November 26 recovery targets, and label all actual evidence as development only"
+              ],
+              "allowed_paths": [
+                "scripts/pilot/assess_amended.py",
+                "tests/inference/test_amended_assessment.py",
+                "config/sandbox/reusable-image.json",
+                "records/pilot/amended-7076654-review/**",
+                "docs/operations/artifact-scoring.md",
+                "docs/operations/inference.md",
+                "docs/operations/sandbox.md",
+                "docs/research/amendments.md",
+                "docs/research/run-ledger.md",
+                ".gitignore"
+              ],
+              "depends_on": [
+                "T048"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T050",
+              "issue": null,
+              "lane": "execution",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "execution-contract",
+                "metrics-contract"
+              ],
+              "title": "Admit and assess the exact retained amended development run"
+            },
+            {
+              "acceptance": [
+                "Correct only the demonstrated historical batch03 test assumption that the mutable current canonical image ID must equal its archived execution image; independently validate current source binding and retain the archived runtime/result/plan/image bindings, exact raw reports, request order and all 224 historical cases. Never edit historical evidence or substitute a new runtime result.",
+                "When the canonical image advances, require the exact historical image ID and existing archived build/runtime/summary lineage. Preserve immutable image/host input maps and profile checks. Demonstrate the unchanged old pointer and the exact T050 restored manifest pass, while missing or wrong lineage fields fail; no permissive stale-identity bypass or skipped assertion.",
+                "Run make check and make audit and obtain distinct exact-head engineering review before serial integration. This is a narrow T050 prerequisite with a separate single-file owner; no shared runtime or metrics resource is mutated. Preserve November 19 readiness and November 26 recovery as targets, not claims.",
+                "Test-only authority: no production, image, registry, manifest, dependency, research source, raw receipt, prompt, grammar, scoring or protocol changes; no generated Python parsing/compilation/import/collection/execution on the host, aside from unchanged mandatory historical human-reviewed fixture syntax coverage. No container/build/model/GPU/network research operation, human scientific approval, historical rescore, retry or new launch is authorized."
+              ],
+              "allowed_paths": [
+                "tests/curation/test_validate_reference_batch03.py"
+              ],
+              "depends_on": [
+                "T038"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T051",
+              "issue": null,
+              "lane": "integration",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [],
+              "title": "Keep historical runtime tests independent of the current image pointer"
+            },
+            {
+              "acceptance": [
+                "Implement only Florin-approved prospective rule adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb, recorded in Issue 160 from original native human reply 01a1e263-8e08-78c1-b1f3-78cbdc94772b. Accept unchanged raw source or one exact whole-response Python/unlabelled fence with LF/CRLF; remove only delimiter lines and their terminators, preserving every interior byte. Reject surrounding prose, malformed/other-language/multiple blocks and extra delimiter lines in candidate envelopes; raw comments/docstrings retain existing behavior. Apply the original raw byte cap before extraction and keep form separate from validity.",
+                "Require a versioned run-global policy freeze reference already present in original pre-output generation authorization/attempt evidence, matching the full frozen manifest. Historical no-policy attempts cannot opt in retroactively. Apply the same rule across all conditions A/B/C/D and matched-control/secondary conditions, seeds and models; retain logical and original generation IDs, and reject incompatible primary/secondary policy reuse. Preserve original backend output, suite.py, attempts, receipts and every historical zero.",
+                "Add one host-only byte/JSON helper with bounded write-once body and explicitly DERIVED admission sidecars: original completion/receipt/raw/policy references, raw/body hashes, offsets, form, extractor version and disposition. Compose existing v1 execution inputs with the exact body hash and derived receipt under its existing generic generation_receipt field, without changing backend/runtime/image/source pins. Publish no affirmative execution authorization; future lead-reviewed prepared index/decision must bind the complete chain. Document that fixed backend checks exact body/schedule while helper and reviewed evidence establish extraction.",
+                "Add explicit scoring plan/assessment joins for prospective v2 evidence, independently verify full raw-to-body provenance and use body identity for execution/attribution. Keep legacy v1 behavior, score formula, case/domain criteria, human audit rubric/blinding, full expected denominator and primary A-B decision rule unchanged. Verified envelope rejections remain invalid zeros; missing, infrastructure or attribution evidence stays unresolved. Retain raw/body/policy references in output/audit handoff and never pool old/new admission rates as one protocol.",
+                "Use meaningful authored-inert byte tables, CRLF/EOF/empty/cap/marker cases, prospective/legacy authority and secondary-reuse refusals, sidecar/body/path/hash tampering and write-once failures. Prove existing execution-gate composition using inert controls only; verify scoring v1 compatibility and v2 invalid/missing/infra/attribution/full-denominator cases. Run make check and make audit, obtain fresh exact-head engineering review and required CI before integration; record dated approval/amendment and existing operational/audit usage in the four scoped docs.",
+                "Nine-path implementation only: no adapter, manifest schema, backend, launcher, expressive grammar, runtime, image/pins, locks, registry, prompts, historical evidence or score-formula edits. No actual retained-suite derivation/rescoring or generated/reference Python host parsing, compilation, import, collection or execution. No Docker/build/diagnostic/model/GPU/new run, download/license/paid/shared-infrastructure operation or coursework submission. Required two-human scientific validation and November 19 readiness/November 26 recovery remain separate."
+              ],
+              "allowed_paths": [
+                "src/test_anchoring/inference/response_envelope.py",
+                "src/test_anchoring/scoring/artifacts.py",
+                "tests/inference/test_response_envelope.py",
+                "tests/scoring/test_artifacts.py",
+                "tests/execution/test_request_backend.py",
+                "docs/operations/inference.md",
+                "docs/operations/artifact-scoring.md",
+                "docs/research/amendments.md",
+                "docs/research/assertion-audit.md"
+              ],
+              "depends_on": [
+                "T042",
+                "T050"
+              ],
+              "gate": null,
+              "human_owner": "Florin",
+              "id": "T052",
+              "issue": null,
+              "lane": "integration",
+              "milestone": "M2",
+              "priority": "P0",
+              "resources": [
+                "execution-contract",
+                "metrics-contract"
+              ],
+              "title": "Add prospective single-fence response admission with raw provenance"
+            }
+          ]
+        },
+        "op": "4ef663cc-9804-4fed-9734-9c2b14f66e51",
+        "task": "_catalog"
+      },
+      "result": {
+        "action": "sync-catalog",
+        "op": "4ef663cc-9804-4fed-9734-9c2b14f66e51",
+        "task": "_catalog",
+        "task_count": 52
+      }
     }
   ],
   "intake": {
@@ -116849,6 +118463,15 @@
         },
         "op": "4dfc805a-0f3b-4f0a-b0ba-bc0f4169ad66",
         "task": "_intake"
+      }
+    },
+    "4ef663cc-9804-4fed-9734-9c2b14f66e51": {
+      "fingerprint": "aec5013e448776b1a793e24a658f33437e3c47f3495c70e041abf463749c6b9b",
+      "result": {
+        "action": "sync-catalog",
+        "op": "4ef663cc-9804-4fed-9734-9c2b14f66e51",
+        "task": "_catalog",
+        "task_count": 52
       }
     },
     "4efdb0c2-33b2-42be-b620-331814c9422c": {
@@ -145710,6 +147333,47 @@
         "submitted_at": 1794798818
       },
       "title": "Keep historical runtime tests independent of the current image pointer"
+    },
+    "T052": {
+      "acceptance": [
+        "Implement only Florin-approved prospective rule adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb, recorded in Issue 160 from original native human reply 01a1e263-8e08-78c1-b1f3-78cbdc94772b. Accept unchanged raw source or one exact whole-response Python/unlabelled fence with LF/CRLF; remove only delimiter lines and their terminators, preserving every interior byte. Reject surrounding prose, malformed/other-language/multiple blocks and extra delimiter lines in candidate envelopes; raw comments/docstrings retain existing behavior. Apply the original raw byte cap before extraction and keep form separate from validity.",
+        "Require a versioned run-global policy freeze reference already present in original pre-output generation authorization/attempt evidence, matching the full frozen manifest. Historical no-policy attempts cannot opt in retroactively. Apply the same rule across all conditions A/B/C/D and matched-control/secondary conditions, seeds and models; retain logical and original generation IDs, and reject incompatible primary/secondary policy reuse. Preserve original backend output, suite.py, attempts, receipts and every historical zero.",
+        "Add one host-only byte/JSON helper with bounded write-once body and explicitly DERIVED admission sidecars: original completion/receipt/raw/policy references, raw/body hashes, offsets, form, extractor version and disposition. Compose existing v1 execution inputs with the exact body hash and derived receipt under its existing generic generation_receipt field, without changing backend/runtime/image/source pins. Publish no affirmative execution authorization; future lead-reviewed prepared index/decision must bind the complete chain. Document that fixed backend checks exact body/schedule while helper and reviewed evidence establish extraction.",
+        "Add explicit scoring plan/assessment joins for prospective v2 evidence, independently verify full raw-to-body provenance and use body identity for execution/attribution. Keep legacy v1 behavior, score formula, case/domain criteria, human audit rubric/blinding, full expected denominator and primary A-B decision rule unchanged. Verified envelope rejections remain invalid zeros; missing, infrastructure or attribution evidence stays unresolved. Retain raw/body/policy references in output/audit handoff and never pool old/new admission rates as one protocol.",
+        "Use meaningful authored-inert byte tables, CRLF/EOF/empty/cap/marker cases, prospective/legacy authority and secondary-reuse refusals, sidecar/body/path/hash tampering and write-once failures. Prove existing execution-gate composition using inert controls only; verify scoring v1 compatibility and v2 invalid/missing/infra/attribution/full-denominator cases. Run make check and make audit, obtain fresh exact-head engineering review and required CI before integration; record dated approval/amendment and existing operational/audit usage in the four scoped docs.",
+        "Nine-path implementation only: no adapter, manifest schema, backend, launcher, expressive grammar, runtime, image/pins, locks, registry, prompts, historical evidence or score-formula edits. No actual retained-suite derivation/rescoring or generated/reference Python host parsing, compilation, import, collection or execution. No Docker/build/diagnostic/model/GPU/new run, download/license/paid/shared-infrastructure operation or coursework submission. Required two-human scientific validation and November 19 readiness/November 26 recovery remain separate."
+      ],
+      "allowed_paths": [
+        "src/test_anchoring/inference/response_envelope.py",
+        "src/test_anchoring/scoring/artifacts.py",
+        "tests/inference/test_response_envelope.py",
+        "tests/scoring/test_artifacts.py",
+        "tests/execution/test_request_backend.py",
+        "docs/operations/inference.md",
+        "docs/operations/artifact-scoring.md",
+        "docs/research/amendments.md",
+        "docs/research/assertion-audit.md"
+      ],
+      "depends_on": [
+        "T042",
+        "T050"
+      ],
+      "epoch": 0,
+      "gate": null,
+      "human_owner": "Florin",
+      "id": "T052",
+      "issue": null,
+      "lane": "integration",
+      "lease": null,
+      "milestone": "M2",
+      "priority": "P0",
+      "resources": [
+        "execution-contract",
+        "metrics-contract"
+      ],
+      "state": "ready",
+      "submission": null,
+      "title": "Add prospective single-fence response admission with raw provenance"
     }
   }
 }
