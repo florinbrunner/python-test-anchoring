@@ -110329,6 +110329,31 @@
         "submission": null,
         "task": "T055"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794857972,
+      "command": {
+        "action": "claim",
+        "op": "a56539dd-1bc9-4a17-9c8f-1635a15ab3bd",
+        "session": "e7ad6b96-a67f-424c-b1ff-b0ecf0ac2392",
+        "task": "T056"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794861572,
+          "progress": "claimed",
+          "session": "e7ad6b96-a67f-424c-b1ff-b0ecf0ac2392",
+          "started_at": 1794857972
+        },
+        "op": "a56539dd-1bc9-4a17-9c8f-1635a15ab3bd",
+        "state": "leased",
+        "submission": null,
+        "task": "T056"
+      }
     }
   ],
   "intake": {
@@ -136822,6 +136847,24 @@
         "task": "_intake"
       }
     },
+    "a56539dd-1bc9-4a17-9c8f-1635a15ab3bd": {
+      "fingerprint": "56e26d7fc3d46d2203ad8507f1fc7cc1fbf5fd581dd2c7823968268fed37434c",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794861572,
+          "progress": "claimed",
+          "session": "e7ad6b96-a67f-424c-b1ff-b0ecf0ac2392",
+          "started_at": 1794857972
+        },
+        "op": "a56539dd-1bc9-4a17-9c8f-1635a15ab3bd",
+        "state": "leased",
+        "submission": null,
+        "task": "T056"
+      }
+    },
     "a5769d55-fdb2-45ee-a372-699a6073e931": {
       "fingerprint": "1c7bf87f4fd5339cc089cd8f754ffcec110331c2b6a10b06b3c8fde87d1a9dbf",
       "result": {
@@ -153184,20 +153227,26 @@
       "depends_on": [
         "T052"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T056",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794861572,
+        "progress": "claimed",
+        "session": "e7ad6b96-a67f-424c-b1ff-b0ecf0ac2392",
+        "started_at": 1794857972
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare the next six-request prospective-envelope PACE development package"
     }
