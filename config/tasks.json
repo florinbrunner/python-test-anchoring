@@ -1593,5 +1593,63 @@
     "gate": null,
     "milestone": "M2",
     "issue": null
+  },
+  {
+    "id": "T053",
+    "title": "Register Mbpp/284 bounded equality-tree domain and witness support",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T049"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/data/domains.py",
+      "tests/data/test_domains.py",
+      "tests/data/test_contracts.py",
+      "docs/research/data-contract.md"
+    ],
+    "resources": [
+      "data-domain-contract"
+    ],
+    "acceptance": [
+      "Implement only the exposed Mbpp/284 public_proposal at T011 PR154 head c8067b72ae285448147adc51d9fe99b177bce045. Require two arguments: exact list1 with at most 100 items, each of the same exact built-in type as element; finite acyclic lists/strings/ints/floats/bools/None, depth at most 8, at most 1000 aggregate nodes across both arguments, strings at most 4096 code points, finite numeric magnitude at most 1000000. Empty list1 is allowed and output is exact bool. Never inspect another candidate or use reference/model results to choose semantics.",
+      "Define root depth, node occurrences, outer argument containers and shared-subtree handling explicitly before integration. Reject cycles, custom objects/subclasses, mappings, tuples, NaN/infinity, excessive bounds and wrong arity without invoking arbitrary equality or coercions. Bound traversal even for aliased graphs; value-only JSON may preserve structural values without alias identity, which is outside this contract.",
+      "Add domain-specific encode/decode handling for None and deeper bounded lists; validate before deepcopy or recursive conversion. Preserve exact primitive types, signed float zero, source values and non-mutation. Keep all 19 old domain meanings and transport limits, legacy material identity, generation allowlist, independent witness and two-human gates unchanged; never globally widen _bounded_json.",
+      "Use meaningful inert boundary/refusal/roundtrip and DataTask tests, including exact depth/node limits, cycles/shared subtrees, large container early refusal, type-mismatched top-level items, None, empty lists, subclasses and old-domain refusals. Run make check and all make audit locks; obtain fresh exact-head review and required CI before serial integration.",
+      "Coordinate source ownership once with stopped PR154; T011 retains candidate/source/proposal/exposure/human custody. Document pinned provenance, the chosen finite conventions and engineering-only status in data-contract.md. No actual human verdict, scientific domain adoption, designated defect/witness, final task material, protocol freeze, reference/model/GPU execution, new download/license/paid API/shared infrastructure or coursework action is authorized. Preserve all source/exposure/raw evidence and November 19 readiness / November 26 recovery targets. Required historical human-reviewed Mbpp/4 syntax-only fixture coverage remains unchanged; no new stored research Python is parsed, compiled, imported, collected or executed on the host."
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": null
+  },
+  {
+    "id": "T054",
+    "title": "Prepare nine inactive reference-validation plans and independent oracle checks",
+    "lane": "execution",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T053"
+    ],
+    "allowed_paths": [
+      "scripts/curation/prepare_reference_batch04.py",
+      "tests/curation/test_reference_batch04.py",
+      "records/curation/development-reference-batch-04/**",
+      "docs/operations/curation-validation.md"
+    ],
+    "resources": [
+      "reference-batch04-preparation"
+    ],
+    "acceptance": [
+      "Prepare only nine exposed T011 packets Mbpp/608, 282, 389, 239, 797, 732, 284, 751 and 807 at exact PR154 head c8067b72ae285448147adc51d9fe99b177bce045. Bind source/proposal/upstream-case byte hashes and order to their immutable Git provenance; reject changed/wrong sources rather than normalize or silently replace them. Preserve all 903 originals (896 proposed-domain cases and seven original-typed outside-domain Boolean cases), duplicates/order and all counts. Do not touch Mbpp/429 or any uninspected body.",
+      "Prepare one concrete inactive plan per reference with source/entry point/domain, original case partition and request schedule, independent oracle/check strategy and provenance, separate finite controls, exact type/value/non-mutation assertions, denominators, resource limits and required pre-execution review gates. Use existing reference-validation plan conventions where applicable; generated checker/reference text is inert on host. Do not create an execution authorization or affirmative runtime/result record.",
+      "Use independent partition/Stirling Bell checks, iterative Fibonacci Lucas identity, endpoint-count/enumeration doubling sequences, direct odd-interval enumeration, literal character translation, explicit universal-equality counterexample search, flat child-to-parent heap scan and low-bit first-odd scan. For subtraction specify independent binary64/rational and mixed-conversion semantics plus exact output type and explicit signed-zero checks; do not reuse reference results as expected values.",
+      "Bound checker/control work and isolation resources, keep unchanged source references, no memoization/repair/deleted costly inputs or automatic retries. Lucas n=33 needs explicit call-count/depth accounting and per-request qualification under the unchanged sandbox; retain a concrete pre-execution resource-review gate if actual budget sufficiency is unmeasured. Distinguish mathematical correctness from oracle limitations, engineering review from scientific approval, and planned from observed evidence.",
+      "Run meaningful inert plan/provenance/count/order/type-boundary/tamper/refusal tests and independently derived small oracle fixtures without loading or executing retained research source or original suites. Run make check and make audit, obtain fresh exact-head review, required CI and serial integration. Use only the four allowed path groups; no runtime, sandbox, registry, image, dependency, source packet, human-review state or historical evidence edits. No actual human verdict, scientific domain adoption, designated defect/witness, final task material, protocol freeze, reference/model/GPU execution, new download/license/paid API/shared infrastructure or coursework action is authorized. Preserve all source/exposure/raw evidence and November 19 readiness / November 26 recovery targets. Required historical human-reviewed Mbpp/4 syntax-only fixture coverage remains unchanged; no new stored research Python is parsed, compiled, imported, collected or executed on the host."
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": null
   }
 ]
