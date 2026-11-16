@@ -1,0 +1,81 @@
+from implementation import replace_specialchar
+
+def test_plus_057():
+    argument_0 = 'ionlys'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'ionlys'
+    assert type(argument_0) is str
+    assert argument_0 == 'ionlys'
+
+def test_plus_058():
+    argument_0 = '18,9.10'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '18:9:10'
+    assert type(argument_0) is str
+    assert argument_0 == '18,9.10'
+
+def test_plus_059():
+    argument_0 = '33,545,6,7.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '33:545:6:7:6'
+    assert type(argument_0) is str
+    assert argument_0 == '33,545,6,7.6'
+
+def test_plus_060():
+    argument_0 = 'chVWtWareactrers'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'chVWtWareactrers'
+    assert type(argument_0) is str
+    assert argument_0 == 'chVWtWareactrers'
+
+def test_plus_061():
+    argument_0 = 'Selanguage.....Progrdont....ammingThis.s....,..d'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'Selanguage:::::Progrdont::::ammingThis:s:::::::d'
+    assert type(argument_0) is str
+    assert argument_0 == 'Selanguage.....Progrdont....ammingThis.s....,..d'
+
+def test_plus_062():
+    argument_0 = 'has'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'has'
+    assert type(argument_0) is str
+    assert argument_0 == 'has'
+
+def test_plus_063():
+    argument_0 = 'dcoondVWtW'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'dcoondVWtW'
+    assert type(argument_0) is str
+    assert argument_0 == 'dcoondVWtW'
+
+def test_plus_064():
+    argument_0 = '61,2 4 5.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '61:2:4:5:6'
+    assert type(argument_0) is str
+    assert argument_0 == '61,2 4 5.6'
+
+def test_plus_065():
+    argument_0 = 'haThis is a sentence with multiple spaces. It also has multiple commas, and some dots.s'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'haThis:is:a:sentence:with:multiple:spaces::It:also:has:multiple:commas::and:some:dots:s'
+    assert type(argument_0) is str
+    assert argument_0 == 'haThis is a sentence with multiple spaces. It also has multiple commas, and some dots.s'
+
+def test_plus_066():
+    argument_0 = '1.2.3.14,5,6,7 8,9.10 11.12'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2:3:14:5:6:7:8:9:10:11:12'
+    assert type(argument_0) is str
+    assert argument_0 == '1.2.3.14,5,6,7 8,9.10 11.12'

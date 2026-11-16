@@ -1,0 +1,81 @@
+from implementation import replace_specialchar
+
+def test_plus_047():
+    argument_0 = 'No spPythonecial charachere'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'No:spPythonecial:charachere'
+    assert type(argument_0) is str
+    assert argument_0 == 'No spPythonecial charachere'
+
+def test_plus_048():
+    argument_0 = '1,2 3,5.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2:3:5:6'
+    assert type(argument_0) is str
+    assert argument_0 == '1,2 3,5.6'
+
+def test_plus_049():
+    argument_0 = '...'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == ':::'
+    assert type(argument_0) is str
+    assert argument_0 == '...'
+
+def test_plus_050():
+    argument_0 = 'Python languagoe.....Programmionlyng language...'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'Python:languagoe:::::Programmionlyng:language:::'
+    assert type(argument_0) is str
+    assert argument_0 == 'Python languagoe.....Programmionlyng language...'
+
+def test_plus_051():
+    argument_0 = '3,5.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '3:5:6'
+    assert type(argument_0) is str
+    assert argument_0 == '3,5.6'
+
+def test_plus_052():
+    argument_0 = 'No spPytho1,,,,,,23...456,,,,P78.......9,also,,,0necial characters here'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'No:spPytho1::::::23:::456::::P78:::::::9:also:::0necial:characters:here'
+    assert type(argument_0) is str
+    assert argument_0 == 'No spPytho1,,,,,,23...456,,,,P78.......9,also,,,0necial characters here'
+
+def test_plus_053():
+    argument_0 = '1,,,,,,23...456,,,,78....0'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1::::::23:::456::::78::::0'
+    assert type(argument_0) is str
+    assert argument_0 == '1,,,,,,23...456,,,,78....0'
+
+def test_plus_054():
+    argument_0 = '5.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '5:6'
+    assert type(argument_0) is str
+    assert argument_0 == '5.6'
+
+def test_plus_055():
+    argument_0 = 'TThis'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'TThis'
+    assert type(argument_0) is str
+    assert argument_0 == 'TThis'
+
+def test_plus_056():
+    argument_0 = '3,545,6,7.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '3:545:6:7:6'
+    assert type(argument_0) is str
+    assert argument_0 == '3,545,6,7.6'

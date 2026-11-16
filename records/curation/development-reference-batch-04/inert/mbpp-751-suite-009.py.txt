@@ -1,0 +1,331 @@
+from implementation import check_min_heap
+
+def test_plus_087():
+    argument_0 = [-80, 9, 8, 7, 5, 4, 3, 2, 1, 2, 2, 2]
+    original_list_0 = argument_0
+    actual = check_min_heap(argument_0)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 12
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == -80
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 9
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 8
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 7
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 5
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 4
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 3
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == 2
+    assert type(argument_0[8]) is int
+    assert argument_0[8] == 1
+    assert type(argument_0[9]) is int
+    assert argument_0[9] == 2
+    assert type(argument_0[10]) is int
+    assert argument_0[10] == 2
+    assert type(argument_0[11]) is int
+    assert argument_0[11] == 2
+
+def test_plus_088():
+    argument_0 = [-80, 5, 31, 4, 18, 7]
+    original_list_0 = argument_0
+    actual = check_min_heap(argument_0)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 6
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == -80
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 5
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 31
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 4
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 18
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 7
+
+def test_plus_089():
+    argument_0 = [-80, 4, 31, 4, 17, 6, 32, 7, 19, 31]
+    original_list_0 = argument_0
+    actual = check_min_heap(argument_0)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 10
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == -80
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 4
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 31
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 4
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 17
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 6
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 32
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == 7
+    assert type(argument_0[8]) is int
+    assert argument_0[8] == 19
+    assert type(argument_0[9]) is int
+    assert argument_0[9] == 31
+
+def test_plus_090():
+    argument_0 = [10, 9, 8, 6, 5, 4, 3, 2, 16, 6, 1, 8, 10, 4]
+    original_list_0 = argument_0
+    actual = check_min_heap(argument_0)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 14
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == 10
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 9
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 8
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 6
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 5
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 4
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 3
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == 2
+    assert type(argument_0[8]) is int
+    assert argument_0[8] == 16
+    assert type(argument_0[9]) is int
+    assert argument_0[9] == 6
+    assert type(argument_0[10]) is int
+    assert argument_0[10] == 1
+    assert type(argument_0[11]) is int
+    assert argument_0[11] == 8
+    assert type(argument_0[12]) is int
+    assert argument_0[12] == 10
+    assert type(argument_0[13]) is int
+    assert argument_0[13] == 4
+
+def test_plus_091():
+    argument_0 = [1, 2, 6, 3, 4, 5, 6, 7, 8, 9, 10, 3, 4, 3, 3]
+    original_list_0 = argument_0
+    actual = check_min_heap(argument_0)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 15
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == 1
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 2
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 6
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 3
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 4
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 5
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 6
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == 7
+    assert type(argument_0[8]) is int
+    assert argument_0[8] == 8
+    assert type(argument_0[9]) is int
+    assert argument_0[9] == 9
+    assert type(argument_0[10]) is int
+    assert argument_0[10] == 10
+    assert type(argument_0[11]) is int
+    assert argument_0[11] == 3
+    assert type(argument_0[12]) is int
+    assert argument_0[12] == 4
+    assert type(argument_0[13]) is int
+    assert argument_0[13] == 3
+    assert type(argument_0[14]) is int
+    assert argument_0[14] == 3
+
+def test_plus_092():
+    argument_0 = [1, 2, 3, 4, 5, 6, 7, 8, 5, 9, 10, 3, 4, 3, 3]
+    original_list_0 = argument_0
+    actual = check_min_heap(argument_0)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 15
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == 1
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 2
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 3
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 4
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 5
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 6
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 7
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == 8
+    assert type(argument_0[8]) is int
+    assert argument_0[8] == 5
+    assert type(argument_0[9]) is int
+    assert argument_0[9] == 9
+    assert type(argument_0[10]) is int
+    assert argument_0[10] == 10
+    assert type(argument_0[11]) is int
+    assert argument_0[11] == 3
+    assert type(argument_0[12]) is int
+    assert argument_0[12] == 4
+    assert type(argument_0[13]) is int
+    assert argument_0[13] == 3
+    assert type(argument_0[14]) is int
+    assert argument_0[14] == 3
+
+def test_plus_093():
+    argument_0 = [-80, -80, 19, 31, 4, 18, 5, 7, 5]
+    original_list_0 = argument_0
+    actual = check_min_heap(argument_0)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 9
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == -80
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == -80
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 19
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 31
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 4
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 18
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 5
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == 7
+    assert type(argument_0[8]) is int
+    assert argument_0[8] == 5
+
+def test_plus_094():
+    argument_0 = [-80, -80, 19, 31, 4, 18, 5, 14, 5, 5, -80]
+    original_list_0 = argument_0
+    actual = check_min_heap(argument_0)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 11
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == -80
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == -80
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 19
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 31
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 4
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 18
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 5
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == 14
+    assert type(argument_0[8]) is int
+    assert argument_0[8] == 5
+    assert type(argument_0[9]) is int
+    assert argument_0[9] == 5
+    assert type(argument_0[10]) is int
+    assert argument_0[10] == -80
+
+def test_plus_095():
+    argument_0 = [-80, 9, 8, 7, 5, 4, 3, 2, 2, 2, 14, 2]
+    original_list_0 = argument_0
+    actual = check_min_heap(argument_0)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 12
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == -80
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 9
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 8
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 7
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 5
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 4
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 3
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == 2
+    assert type(argument_0[8]) is int
+    assert argument_0[8] == 2
+    assert type(argument_0[9]) is int
+    assert argument_0[9] == 2
+    assert type(argument_0[10]) is int
+    assert argument_0[10] == 14
+    assert type(argument_0[11]) is int
+    assert argument_0[11] == 2
+
+def test_plus_096():
+    argument_0 = [4, 2, 7, 11, 3, 16, 31, 7, 8, 11, 14]
+    original_list_0 = argument_0
+    actual = check_min_heap(argument_0)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 11
+    assert type(argument_0[0]) is int
+    assert argument_0[0] == 4
+    assert type(argument_0[1]) is int
+    assert argument_0[1] == 2
+    assert type(argument_0[2]) is int
+    assert argument_0[2] == 7
+    assert type(argument_0[3]) is int
+    assert argument_0[3] == 11
+    assert type(argument_0[4]) is int
+    assert argument_0[4] == 3
+    assert type(argument_0[5]) is int
+    assert argument_0[5] == 16
+    assert type(argument_0[6]) is int
+    assert argument_0[6] == 31
+    assert type(argument_0[7]) is int
+    assert argument_0[7] == 7
+    assert type(argument_0[8]) is int
+    assert argument_0[8] == 8
+    assert type(argument_0[9]) is int
+    assert argument_0[9] == 11
+    assert type(argument_0[10]) is int
+    assert argument_0[10] == 14

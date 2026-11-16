@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/797",
+  "stage": "provisional static preparation; two human specification/reference verdicts and isolated validation pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "boundary",
+  "source_record": "mbpp-797-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Return the sum of all odd positive integers x with l <= x <= r. Both interval endpoints are included; zero contributes nothing. Return an exact integer, including zero when the interval contains no odd positive integer.",
+    "entry_point": "sum_in_range",
+    "signature": "sum_in_range(l: int, r: int) -> int",
+    "imports": [
+      "from implementation import sum_in_range"
+    ],
+    "domain": "Two exact Python ints, excluding bool, with 0 <= l <= r <= 100001. This proposed finite resource bound requires human review and includes every original non-Boolean pair."
+  },
+  "reference_reasoning": "There are floor((n+1)/2) positive odd integers up to n, and the first k positive odd integers sum to k squared. Subtracting the prefix through l-1 from the prefix through r leaves the inclusive interval. At l=0 the helper sees -1, giving zero terms. Static reasoning only; independent isolated validation remains pending.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        0,
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        0,
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        2,
+        2
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        3,
+        3
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        2,
+        5
+      ],
+      "expected": 8
+    },
+    {
+      "args": [
+        5,
+        7
+      ],
+      "expected": 12
+    },
+    {
+      "args": [
+        7,
+        13
+      ],
+      "expected": 40
+    }
+  ],
+  "upstream_inputs": {
+    "outside_curated_domain": [
+      {
+        "partition": "plus_input",
+        "index": 24,
+        "reason": "Both arguments are bool"
+      },
+      {
+        "partition": "plus_input",
+        "index": 38,
+        "reason": "Both arguments are bool"
+      },
+      {
+        "partition": "plus_input",
+        "index": 45,
+        "reason": "Both arguments are bool"
+      }
+    ],
+    "positions": "All original base/plus cases and types retained unchanged; Boolean cases remain separately reportable.",
+    "base_count": 3,
+    "plus_count": 102,
+    "total": 105,
+    "curated_in_domain": 102
+  },
+  "validation_plan": "After separate reviewed registration, compare all proposed-domain originals in verified isolation with direct enumeration of positive integers in the inclusive interval, selecting odd values and adding them. This avoids the source's square-prefix identity. Review exact integer output, zero-only and singleton intervals, odd/even endpoints, and the largest interval; enumerate at most 100001 values per original. Preserve and separately report all three original Boolean cases with their types. Keep every receipt/failure; no host execution or retry.",
+  "defect_plan": "After two actual human specification/reference verdicts, change only the lower-prefix endpoint so the lower interval endpoint is wrongly excluded. This is a strict/inclusive boundary change under the frozen precedence rule, even though it occurs inside an arithmetic prefix expression. Derive an independent in-domain distinguishing example later; no defect source or defect witness introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "2026-11-15T21:27:43+00:00: frozen-order candidate 16 Mbpp/797 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Codex prepared this static continuation under Florin; Aarnav retains human scientific ownership. Prior Aarnav preparation is preserved."
+}

@@ -1,0 +1,81 @@
+from implementation import replace_specialchar
+
+def test_base_000():
+    argument_0 = 'Python language, Programming language.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'Python:language::Programming:language:'
+    assert type(argument_0) is str
+    assert argument_0 == 'Python language, Programming language.'
+
+def test_base_001():
+    argument_0 = 'a b c,d e f'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'a:b:c:d:e:f'
+    assert type(argument_0) is str
+    assert argument_0 == 'a b c,d e f'
+
+def test_base_002():
+    argument_0 = 'ram reshma,ram rahim'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'ram:reshma:ram:rahim'
+    assert type(argument_0) is str
+    assert argument_0 == 'ram reshma,ram rahim'
+
+def test_plus_000():
+    argument_0 = '1,2 3,4 5.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2:3:4:5:6'
+    assert type(argument_0) is str
+    assert argument_0 == '1,2 3,4 5.6'
+
+def test_plus_001():
+    argument_0 = 'This is a sentence with multiple spaces. It also has multiple commas, and some dots.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'This:is:a:sentence:with:multiple:spaces::It:also:has:multiple:commas::and:some:dots:'
+    assert type(argument_0) is str
+    assert argument_0 == 'This is a sentence with multiple spaces. It also has multiple commas, and some dots.'
+
+def test_plus_002():
+    argument_0 = '1.2.3.4,5,6,7 8,9.10 11.12'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2:3:4:5:6:7:8:9:10:11:12'
+    assert type(argument_0) is str
+    assert argument_0 == '1.2.3.4,5,6,7 8,9.10 11.12'
+
+def test_plus_003():
+    argument_0 = 'First line. Second line, with a comma and a dot. Third line with only spaces.'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'First:line::Second:line::with:a:comma:and:a:dot::Third:line:with:only:spaces:'
+    assert type(argument_0) is str
+    assert argument_0 == 'First line. Second line, with a comma and a dot. Third line with only spaces.'
+
+def test_plus_004():
+    argument_0 = '   This     is   a  sentence     with      random    spaces.    '
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == ':::This:::::is:::a::sentence:::::with::::::random::::spaces:::::'
+    assert type(argument_0) is str
+    assert argument_0 == '   This     is   a  sentence     with      random    spaces.    '
+
+def test_plus_005():
+    argument_0 = 'Hello...world.....testing,,123'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'Hello:::world:::::testing::123'
+    assert type(argument_0) is str
+    assert argument_0 == 'Hello...world.....testing,,123'
+
+def test_plus_006():
+    argument_0 = '.....,.. .,. ...'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '::::::::::::::::'
+    assert type(argument_0) is str
+    assert argument_0 == '.....,.. .,. ...'

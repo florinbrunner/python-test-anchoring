@@ -1,0 +1,49 @@
+from implementation import replace_specialchar
+
+def test_control_000():
+    argument_0 = ''
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == ''
+    assert type(argument_0) is str
+    assert argument_0 == ''
+
+def test_control_001():
+    argument_0 = 'a,b.c d'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'a:b:c:d'
+    assert type(argument_0) is str
+    assert argument_0 == 'a,b.c d'
+
+def test_control_002():
+    argument_0 = ' ,..'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '::::'
+    assert type(argument_0) is str
+    assert argument_0 == ' ,..'
+
+def test_control_003():
+    argument_0 = 'a\tb\nc:d'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'a\tb\nc:d'
+    assert type(argument_0) is str
+    assert argument_0 == 'a\tb\nc:d'
+
+def test_control_004():
+    argument_0 = 'é.🙂'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'é:🙂'
+    assert type(argument_0) is str
+    assert argument_0 == 'é.🙂'
+
+def test_control_005():
+    argument_0 = '\xa0\t\n ,.:🙂'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '\xa0\t\n::::🙂'
+    assert type(argument_0) is str
+    assert argument_0 == '\xa0\t\n ,.:🙂'

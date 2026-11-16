@@ -1,0 +1,111 @@
+from implementation import sum_in_range
+
+def test_plus_057():
+    argument_0 = 98
+    argument_1 = 101
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 200
+    assert type(argument_0) is int
+    assert argument_0 == 98
+    assert type(argument_1) is int
+    assert argument_1 == 101
+
+def test_plus_058():
+    argument_0 = 97
+    argument_1 = 100000
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 2499997696
+    assert type(argument_0) is int
+    assert argument_0 == 97
+    assert type(argument_1) is int
+    assert argument_1 == 100000
+
+def test_plus_059():
+    argument_0 = 1
+    argument_1 = 98
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 2401
+    assert type(argument_0) is int
+    assert argument_0 == 1
+    assert type(argument_1) is int
+    assert argument_1 == 98
+
+def test_plus_060():
+    argument_0 = 97
+    argument_1 = 97
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 97
+    assert type(argument_0) is int
+    assert argument_0 == 97
+    assert type(argument_1) is int
+    assert argument_1 == 97
+
+def test_plus_061():
+    argument_0 = 1
+    argument_1 = 10002
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 25010001
+    assert type(argument_0) is int
+    assert argument_0 == 1
+    assert type(argument_1) is int
+    assert argument_1 == 10002
+
+def test_plus_062():
+    argument_0 = 99
+    argument_1 = 99999
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 2499997599
+    assert type(argument_0) is int
+    assert argument_0 == 99
+    assert type(argument_1) is int
+    assert argument_1 == 99999
+
+def test_plus_063():
+    argument_0 = 9999
+    argument_1 = 10000
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 9999
+    assert type(argument_0) is int
+    assert argument_0 == 9999
+    assert type(argument_1) is int
+    assert argument_1 == 10000
+
+def test_plus_064():
+    argument_0 = 100
+    argument_1 = 99999
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 2499997500
+    assert type(argument_0) is int
+    assert argument_0 == 100
+    assert type(argument_1) is int
+    assert argument_1 == 99999
+
+def test_plus_065():
+    argument_0 = 99998
+    argument_1 = 99998
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 0
+    assert type(argument_0) is int
+    assert argument_0 == 99998
+    assert type(argument_1) is int
+    assert argument_1 == 99998
+
+def test_plus_066():
+    argument_0 = 0
+    argument_1 = 98
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 2401
+    assert type(argument_0) is int
+    assert argument_0 == 0
+    assert type(argument_1) is int
+    assert argument_1 == 98

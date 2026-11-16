@@ -1,0 +1,81 @@
+from implementation import replace_specialchar
+
+def test_plus_067():
+    argument_0 = '1,2d'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2d'
+    assert type(argument_0) is str
+    assert argument_0 == '1,2d'
+
+def test_plus_068():
+    argument_0 = '651,2 4 5.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '651:2:4:5:6'
+    assert type(argument_0) is str
+    assert argument_0 == '651,2 4 5.6'
+
+def test_plus_069():
+    argument_0 = 'haThis'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'haThis'
+    assert type(argument_0) is str
+    assert argument_0 == 'haThis'
+
+def test_plus_070():
+    argument_0 = 'and'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'and'
+    assert type(argument_0) is str
+    assert argument_0 == 'and'
+
+def test_plus_071():
+    argument_0 = '1line.2.3.14,5,6,7 8,9.10 11.12'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1line:2:3:14:5:6:7:8:9:10:11:12'
+    assert type(argument_0) is str
+    assert argument_0 == '1line.2.3.14,5,6,7 8,9.10 11.12'
+
+def test_plus_072():
+    argument_0 = '1,2 4.....,... 5.6'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:2:4::::::::::5:6'
+    assert type(argument_0) is str
+    assert argument_0 == '1,2 4.....,... 5.6'
+
+def test_plus_073():
+    argument_0 = '1,,,,,,,78.......9,,,,0'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1:::::::78:::::::9::::0'
+    assert type(argument_0) is str
+    assert argument_0 == '1,,,,,,,78.......9,,,,0'
+
+def test_plus_074():
+    argument_0 = '1,,,,,,23comma...456,,,,78.......9,,,,0'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == '1::::::23comma:::456::::78:::::::9::::0'
+    assert type(argument_0) is str
+    assert argument_0 == '1,,,,,,23comma...456,,,,78.......9,,,,0'
+
+def test_plus_075():
+    argument_0 = 'nYdDDY'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'nYdDDY'
+    assert type(argument_0) is str
+    assert argument_0 == 'nYdDDY'
+
+def test_plus_076():
+    argument_0 = 'TThichVWtWareactrerss'
+    actual = replace_specialchar(argument_0)
+    assert type(actual) is str
+    assert actual == 'TThichVWtWareactrerss'
+    assert type(argument_0) is str
+    assert argument_0 == 'TThichVWtWareactrerss'

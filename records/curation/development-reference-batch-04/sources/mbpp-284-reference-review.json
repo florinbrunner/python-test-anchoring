@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/284",
+  "stage": "provisional static preparation; two human specification/reference verdicts and isolated validation pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "conditional",
+  "source_record": "mbpp-284-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Return True exactly when every item in list1 equals element under ordinary Python built-in value equality; otherwise return False. An empty list returns True. Leave both arguments unchanged. Return an exact bool, without converting element or testing its truthiness.",
+    "entry_point": "check_element",
+    "signature": "check_element(list1: list, element: object) -> bool",
+    "imports": [
+      "from implementation import check_element"
+    ],
+    "domain": "list1 is an exact Python list of at most 100 items. Each item has the same exact built-in type as element. Values are finite acyclic trees of exact lists, strings, ints, floats, bools and None: nesting depth at most 8, at most 1000 total nodes across both arguments, each string at most 4096 code points, and numeric magnitude at most 1000000 with all floats finite. Empty list1 admits any element within those value bounds. No custom equality, subclasses, mappings or NaN. Bounds and built-in restriction require human review; all originals are included."
+  },
+  "reference_reasoning": "The generator compares each visited item to element, and all returns False at the first unequal item and True if none exists. With no items it returns True. The finite built-in domain avoids side effects or ambiguous truth from overloaded equality. Nested-list equality uses ordinary recursive Python value semantics; this remains static reasoning.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        [],
+        "red"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          "a",
+          "a"
+        ],
+        "a"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b"
+        ],
+        "a"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        7
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [],
+        [
+          false,
+          true
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        [
+          1
+        ]
+      ],
+      "expected": true
+    }
+  ],
+  "upstream_inputs": {
+    "outside_curated_domain": [],
+    "positions": "Original order and exact scalar/list/Boolean/float types retained. Empty-list cases with arbitrary nested targets are not dropped or converted to strings.",
+    "base_count": 3,
+    "plus_count": 103,
+    "total": 106,
+    "curated_in_domain": 106
+  },
+  "validation_plan": "After separately reviewed source/plan registration, validate all originals in verified isolation using an independent explicit search for an unequal item, returning True only when no counterexample exists. Review equality for finite supported built-ins, exact bool output and unchanged inputs. Include empty, singleton, all-equal, all-unequal, mixed equal/unequal, repeated values and nested-list targets. Numeric built-in equality treats signed float zeros as equal; preserve original float/Boolean types rather than normalizing. Keep all originals, receipts and failures; no host execution or retry.",
+  "defect_plan": "After two actual human reference-stage verdicts, change the universal logical quantification to a different non-boundary quantifier while preserving the equality comparison and list traversal. This is conditional predicate logic, not altered collection membership/order or an endpoint. Derive an independent in-domain distinguishing example at that stage; no defect source or defect witness introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "2026-11-15T21:30:01+00:00: frozen-order candidate 23 Mbpp/284 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Codex prepared this static continuation under Florin; Aarnav retains human scientific ownership. Prior Aarnav preparation is preserved."
+}

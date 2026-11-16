@@ -1,0 +1,65 @@
+from implementation import bell_Number
+
+def test_control_000():
+    argument_0 = 0
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 1
+    assert type(argument_0) is int
+    assert argument_0 == 0
+
+def test_control_001():
+    argument_0 = 1
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 1
+    assert type(argument_0) is int
+    assert argument_0 == 1
+
+def test_control_002():
+    argument_0 = 2
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 2
+    assert type(argument_0) is int
+    assert argument_0 == 2
+
+def test_control_003():
+    argument_0 = 3
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 5
+    assert type(argument_0) is int
+    assert argument_0 == 3
+
+def test_control_004():
+    argument_0 = 4
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 15
+    assert type(argument_0) is int
+    assert argument_0 == 4
+
+def test_control_005():
+    argument_0 = 5
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 52
+    assert type(argument_0) is int
+    assert argument_0 == 5
+
+def test_control_006():
+    argument_0 = 6
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 203
+    assert type(argument_0) is int
+    assert argument_0 == 6
+
+def test_control_007():
+    argument_0 = 108
+    actual = bell_Number(argument_0)
+    assert type(actual) is int
+    assert actual == 34848695651570832694681995982612146702519513392294088468593795408372234278629243707804509644015837249924829627067628405567147261
+    assert type(argument_0) is int
+    assert argument_0 == 108

@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/282",
+  "stage": "provisional static preparation; two human specification/reference verdicts and isolated validation pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "arithmetic",
+  "source_record": "mbpp-282-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "Return a new list containing nums1[i] minus nums2[i] at each position i. Preserve positional order and input lengths; leave both inputs unchanged. Use Python integer subtraction when both operands are integers and Python binary64 subtraction when either operand is a float.",
+    "entry_point": "sub_list",
+    "signature": "sub_list(nums1: list[int | float], nums2: list[int | float]) -> list[int | float]",
+    "imports": [
+      "from implementation import sub_list"
+    ],
+    "domain": "Two exact Python lists of equal length, with 1 <= length <= 100. Each element is an exact int or finite float, excluding bool, with absolute value at most 1000000. Bounds are proposed curated resource restrictions requiring human review; no original case is excluded."
+  },
+  "reference_reasoning": "Equal-length zip visits each pair once in order, and the comprehension subtracts the corresponding operands into a new list without changing either input. A subtraction operator defect is arithmetic because pair selection, ordering and multiplicity stay unchanged. Static reasoning does not establish executed reference correctness.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ],
+      "expected": [
+        -3,
+        -3,
+        -3
+      ]
+    },
+    {
+      "args": [
+        [
+          -2,
+          0,
+          7
+        ],
+        [
+          3,
+          0,
+          -1
+        ]
+      ],
+      "expected": [
+        -5,
+        0,
+        8
+      ]
+    },
+    {
+      "args": [
+        [
+          2.5,
+          3.5
+        ],
+        [
+          1.5,
+          2.5
+        ]
+      ],
+      "expected": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "args": [
+        [
+          5
+        ],
+        [
+          5
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    }
+  ],
+  "upstream_inputs": {
+    "base_count": 3,
+    "plus_count": 104,
+    "total": 107,
+    "curated_in_domain": 107,
+    "outside_curated_domain": [],
+    "positions": "All original base then plus positions and numeric types retained unchanged; repeated/equal input pairs are not deduplicated."
+  },
+  "validation_plan": "After separate reviewed registration, evaluate every original in verified isolation. Independently index the original pre-call lists. For integer pairs use exact integer addition of the negated right operand; for float pairs form exact rational values from the binary64 operands, subtract rationals, then round once to binary64. For mixed pairs apply Python's int-to-float conversion first, justified exact within the proposed integer bound. Check exact output list and element types, order, length and unchanged inputs, including distinct pairs and duplicate values. Retain all originals and failures, and separately review signed-zero/float equality policy; no host execution or automatic retry.",
+  "defect_plan": "After actual two-human reference-stage approval, replace the subtraction operator with another arithmetic operator while preserving the comprehension's pair traversal. Derive an independent in-domain distinguishing example at that later stage. No defect source or defect witness is introduced here.",
+  "human_reference_reviews": [],
+  "execution_evidence": [],
+  "approval": false,
+  "exposure": "2026-11-15T21:25:57+00:00: frozen-order candidate 13 Mbpp/282 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection.",
+  "attribution": "Austin et al. MBPP and Liu et al. EvalPlus; preserve CC-BY-4.0 attribution and release Apache-2.0 notice. Codex prepared this static continuation under Florin; Aarnav retains human scientific ownership. Prior Aarnav preparation is preserved."
+}

@@ -1,0 +1,89 @@
+from implementation import sum_in_range
+
+def test_control_000():
+    argument_0 = 0
+    argument_1 = 0
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 0
+    assert type(argument_0) is int
+    assert argument_0 == 0
+    assert type(argument_1) is int
+    assert argument_1 == 0
+
+def test_control_001():
+    argument_0 = 0
+    argument_1 = 1
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 1
+    assert type(argument_0) is int
+    assert argument_0 == 0
+    assert type(argument_1) is int
+    assert argument_1 == 1
+
+def test_control_002():
+    argument_0 = 2
+    argument_1 = 2
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 0
+    assert type(argument_0) is int
+    assert argument_0 == 2
+    assert type(argument_1) is int
+    assert argument_1 == 2
+
+def test_control_003():
+    argument_0 = 3
+    argument_1 = 3
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 3
+    assert type(argument_0) is int
+    assert argument_0 == 3
+    assert type(argument_1) is int
+    assert argument_1 == 3
+
+def test_control_004():
+    argument_0 = 2
+    argument_1 = 5
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 8
+    assert type(argument_0) is int
+    assert argument_0 == 2
+    assert type(argument_1) is int
+    assert argument_1 == 5
+
+def test_control_005():
+    argument_0 = 5
+    argument_1 = 7
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 12
+    assert type(argument_0) is int
+    assert argument_0 == 5
+    assert type(argument_1) is int
+    assert argument_1 == 7
+
+def test_control_006():
+    argument_0 = 7
+    argument_1 = 13
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 40
+    assert type(argument_0) is int
+    assert argument_0 == 7
+    assert type(argument_1) is int
+    assert argument_1 == 13
+
+def test_control_007():
+    argument_0 = 0
+    argument_1 = 100001
+    actual = sum_in_range(argument_0, argument_1)
+    assert type(actual) is int
+    assert actual == 2500100001
+    assert type(argument_0) is int
+    assert argument_0 == 0
+    assert type(argument_1) is int
+    assert argument_1 == 100001

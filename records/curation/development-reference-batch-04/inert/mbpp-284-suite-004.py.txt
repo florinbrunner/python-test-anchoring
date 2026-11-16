@@ -1,0 +1,245 @@
+from implementation import check_element
+
+def test_plus_037():
+    argument_0 = []
+    argument_1 = ''
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 0
+    assert type(argument_1) is str
+    assert argument_1 == ''
+
+def test_plus_038():
+    argument_0 = []
+    argument_1 = [[56.04013492061608, 22.809175570261317, -19.209978650818854], -9.19614909867073, ['CeR', 'aa', 'reda', 'cX', 'sqkDTbEWNY', 'gaan', 'aa', 'reda'], 'reda', -9.19614909867073]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    original_list_2 = argument_1[0]
+    original_list_3 = argument_1[2]
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert argument_1[0] is original_list_2
+    assert argument_1[2] is original_list_3
+    assert type(argument_0) is list
+    assert len(argument_0) == 0
+    assert type(argument_1) is list
+    assert len(argument_1) == 5
+    assert type(argument_1[0]) is list
+    assert len(argument_1[0]) == 3
+    assert type(argument_1[0][0]) is float
+    assert argument_1[0][0].hex() == '0x1.c0523241dbca0p+5'
+    assert type(argument_1[0][1]) is float
+    assert argument_1[0][1].hex() == '0x1.6cf262152fe98p+4'
+    assert type(argument_1[0][2]) is float
+    assert argument_1[0][2].hex() == '-0x1.335c1292e200cp+4'
+    assert type(argument_1[1]) is float
+    assert argument_1[1].hex() == '-0x1.2646da797dc80p+3'
+    assert type(argument_1[2]) is list
+    assert len(argument_1[2]) == 8
+    assert type(argument_1[2][0]) is str
+    assert argument_1[2][0] == 'CeR'
+    assert type(argument_1[2][1]) is str
+    assert argument_1[2][1] == 'aa'
+    assert type(argument_1[2][2]) is str
+    assert argument_1[2][2] == 'reda'
+    assert type(argument_1[2][3]) is str
+    assert argument_1[2][3] == 'cX'
+    assert type(argument_1[2][4]) is str
+    assert argument_1[2][4] == 'sqkDTbEWNY'
+    assert type(argument_1[2][5]) is str
+    assert argument_1[2][5] == 'gaan'
+    assert type(argument_1[2][6]) is str
+    assert argument_1[2][6] == 'aa'
+    assert type(argument_1[2][7]) is str
+    assert argument_1[2][7] == 'reda'
+    assert type(argument_1[3]) is str
+    assert argument_1[3] == 'reda'
+    assert type(argument_1[4]) is float
+    assert argument_1[4].hex() == '-0x1.2646da797dc80p+3'
+
+def test_plus_039():
+    argument_0 = ['red', '', 'CeR']
+    argument_1 = 'rda'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 3
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'red'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == ''
+    assert type(argument_0[2]) is str
+    assert argument_0[2] == 'CeR'
+    assert type(argument_1) is str
+    assert argument_1 == 'rda'
+
+def test_plus_040():
+    argument_0 = ['a', '', 'a', 'redaa', 'green', 'a', 'a']
+    argument_1 = 'rd'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 7
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'a'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == ''
+    assert type(argument_0[2]) is str
+    assert argument_0[2] == 'a'
+    assert type(argument_0[3]) is str
+    assert argument_0[3] == 'redaa'
+    assert type(argument_0[4]) is str
+    assert argument_0[4] == 'green'
+    assert type(argument_0[5]) is str
+    assert argument_0[5] == 'a'
+    assert type(argument_0[6]) is str
+    assert argument_0[6] == 'a'
+    assert type(argument_1) is str
+    assert argument_1 == 'rd'
+
+def test_plus_041():
+    argument_0 = ['red', 'gregren', '', 'CeR']
+    argument_1 = 'rda'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 4
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'red'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == 'gregren'
+    assert type(argument_0[2]) is str
+    assert argument_0[2] == ''
+    assert type(argument_0[3]) is str
+    assert argument_0[3] == 'CeR'
+    assert type(argument_1) is str
+    assert argument_1 == 'rda'
+
+def test_plus_042():
+    argument_0 = []
+    argument_1 = [-8.3015872751577, -1.6872782556751815, -37.057532027723326, 56.04013492061608, 22.809175570261317]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 0
+    assert type(argument_1) is list
+    assert len(argument_1) == 5
+    assert type(argument_1[0]) is float
+    assert argument_1[0].hex() == '-0x1.09a69a5b76258p+3'
+    assert type(argument_1[1]) is float
+    assert argument_1[1].hex() == '-0x1.aff177bf60780p+0'
+    assert type(argument_1[2]) is float
+    assert argument_1[2].hex() == '-0x1.2875d35a0c5aap+5'
+    assert type(argument_1[3]) is float
+    assert argument_1[3].hex() == '0x1.c0523241dbca0p+5'
+    assert type(argument_1[4]) is float
+    assert argument_1[4].hex() == '0x1.6cf262152fe98p+4'
+
+def test_plus_043():
+    argument_0 = []
+    argument_1 = 'gregren'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 0
+    assert type(argument_1) is str
+    assert argument_1 == 'gregren'
+
+def test_plus_044():
+    argument_0 = []
+    argument_1 = [-8.3015872751577, -1.6872782556751815, -37.057532027723326, 56.04013492061608, 22.809175570261317, -37.057532027723326]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 0
+    assert type(argument_1) is list
+    assert len(argument_1) == 6
+    assert type(argument_1[0]) is float
+    assert argument_1[0].hex() == '-0x1.09a69a5b76258p+3'
+    assert type(argument_1[1]) is float
+    assert argument_1[1].hex() == '-0x1.aff177bf60780p+0'
+    assert type(argument_1[2]) is float
+    assert argument_1[2].hex() == '-0x1.2875d35a0c5aap+5'
+    assert type(argument_1[3]) is float
+    assert argument_1[3].hex() == '0x1.c0523241dbca0p+5'
+    assert type(argument_1[4]) is float
+    assert argument_1[4].hex() == '0x1.6cf262152fe98p+4'
+    assert type(argument_1[5]) is float
+    assert argument_1[5].hex() == '-0x1.2875d35a0c5aap+5'
+
+def test_plus_045():
+    argument_0 = []
+    argument_1 = [-8.3015872751577, -1.6872782556751815, -37.057532027723326, 56.04013492061608, 22.809175570261317, 22.809175570261317]
+    original_list_0 = argument_0
+    original_list_1 = argument_1
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == True
+    assert argument_0 is original_list_0
+    assert argument_1 is original_list_1
+    assert type(argument_0) is list
+    assert len(argument_0) == 0
+    assert type(argument_1) is list
+    assert len(argument_1) == 6
+    assert type(argument_1[0]) is float
+    assert argument_1[0].hex() == '-0x1.09a69a5b76258p+3'
+    assert type(argument_1[1]) is float
+    assert argument_1[1].hex() == '-0x1.aff177bf60780p+0'
+    assert type(argument_1[2]) is float
+    assert argument_1[2].hex() == '-0x1.2875d35a0c5aap+5'
+    assert type(argument_1[3]) is float
+    assert argument_1[3].hex() == '0x1.c0523241dbca0p+5'
+    assert type(argument_1[4]) is float
+    assert argument_1[4].hex() == '0x1.6cf262152fe98p+4'
+    assert type(argument_1[5]) is float
+    assert argument_1[5].hex() == '0x1.6cf262152fe98p+4'
+
+def test_plus_046():
+    argument_0 = ['red', 'IMSzNXr', 'gregren', 'CeRHwtScMmS']
+    argument_1 = 'red'
+    original_list_0 = argument_0
+    actual = check_element(argument_0, argument_1)
+    assert type(actual) is bool
+    assert actual == False
+    assert argument_0 is original_list_0
+    assert type(argument_0) is list
+    assert len(argument_0) == 4
+    assert type(argument_0[0]) is str
+    assert argument_0[0] == 'red'
+    assert type(argument_0[1]) is str
+    assert argument_0[1] == 'IMSzNXr'
+    assert type(argument_0[2]) is str
+    assert argument_0[2] == 'gregren'
+    assert type(argument_0[3]) is str
+    assert argument_0[3] == 'CeRHwtScMmS'
+    assert type(argument_1) is str
+    assert argument_1 == 'red'
