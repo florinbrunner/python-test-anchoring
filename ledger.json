@@ -107800,6 +107800,50 @@
         "submission": null,
         "task": "T053"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794820222,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "018ea165-a59a-4259-838f-809826f696b6",
+          "base": "main",
+          "epoch": 1,
+          "head": "3bf6fdd28bafe4978ee1707e343685acd5d50f03",
+          "merge_commit": "50f68b25b37b42583ce9ffe641f38dba92ddbf28",
+          "merged": false,
+          "pr": 166,
+          "same_repository": true,
+          "state": "open",
+          "task": "T053"
+        },
+        "op": "6c8ddbbc-9bfe-4841-8bb6-6673ca6867ff",
+        "pr": 166,
+        "session": "018ea165-a59a-4259-838f-809826f696b6",
+        "task": "T053"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794823081,
+          "progress": "claimed",
+          "session": "018ea165-a59a-4259-838f-809826f696b6",
+          "started_at": 1794819481
+        },
+        "op": "6c8ddbbc-9bfe-4841-8bb6-6673ca6867ff",
+        "state": "review",
+        "submission": {
+          "head": "3bf6fdd28bafe4978ee1707e343685acd5d50f03",
+          "pr": 166,
+          "submitted_at": 1794820222
+        },
+        "task": "T053"
+      }
     }
   ],
   "intake": {
@@ -125647,6 +125691,28 @@
         },
         "op": "6c78feca-0056-45b0-8243-c4284d18284a",
         "task": "_intake"
+      }
+    },
+    "6c8ddbbc-9bfe-4841-8bb6-6673ca6867ff": {
+      "fingerprint": "560e01320a47c61d720366d6af6b96845010049bb3027f33376510674451c5a9",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794823081,
+          "progress": "claimed",
+          "session": "018ea165-a59a-4259-838f-809826f696b6",
+          "started_at": 1794819481
+        },
+        "op": "6c8ddbbc-9bfe-4841-8bb6-6673ca6867ff",
+        "state": "review",
+        "submission": {
+          "head": "3bf6fdd28bafe4978ee1707e343685acd5d50f03",
+          "pr": 166,
+          "submitted_at": 1794820222
+        },
+        "task": "T053"
       }
     },
     "6d568f23-c0e9-444d-ac39-12fde8ee76f6": {
@@ -150066,8 +150132,12 @@
       "resources": [
         "data-domain-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "3bf6fdd28bafe4978ee1707e343685acd5d50f03",
+        "pr": 166,
+        "submitted_at": 1794820222
+      },
       "title": "Register Mbpp/284 bounded equality-tree domain and witness support"
     },
     "T054": {
