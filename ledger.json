@@ -107775,6 +107775,31 @@
         "task": "_catalog",
         "task_count": 54
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794819481,
+      "command": {
+        "action": "claim",
+        "op": "8776115e-96c1-4f78-b540-b6e03690345b",
+        "session": "018ea165-a59a-4259-838f-809826f696b6",
+        "task": "T053"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794823081,
+          "progress": "claimed",
+          "session": "018ea165-a59a-4259-838f-809826f696b6",
+          "started_at": 1794819481
+        },
+        "op": "8776115e-96c1-4f78-b540-b6e03690345b",
+        "state": "leased",
+        "submission": null,
+        "task": "T053"
+      }
     }
   ],
   "intake": {
@@ -129793,6 +129818,24 @@
         "task": "T030"
       }
     },
+    "8776115e-96c1-4f78-b540-b6e03690345b": {
+      "fingerprint": "f6855709527bcecc6bf90118d064aae917096212ba95da3b1f09cc30f7199917",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794823081,
+          "progress": "claimed",
+          "session": "018ea165-a59a-4259-838f-809826f696b6",
+          "started_at": 1794819481
+        },
+        "op": "8776115e-96c1-4f78-b540-b6e03690345b",
+        "state": "leased",
+        "submission": null,
+        "task": "T053"
+      }
+    },
     "87c9acc3-dc62-4964-82bc-88d80df9ae19": {
       "fingerprint": "86aa7434cfddc6be2a7d0e920d03067451433d2b881aa9699b3cac9bc2fa47b9",
       "result": {
@@ -150005,19 +150048,25 @@
       "depends_on": [
         "T049"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T053",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794823081,
+        "progress": "claimed",
+        "session": "018ea165-a59a-4259-838f-809826f696b6",
+        "started_at": 1794819481
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "data-domain-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Register Mbpp/284 bounded equality-tree domain and witness support"
     },
