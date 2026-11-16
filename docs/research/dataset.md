@@ -142,11 +142,14 @@ packets have empty human-review arrays and `approval: false`. Nine earlier packe
 link retained isolated reference evidence; Mbpp/429 remains deferred. The nine new
 packets have empty execution-evidence arrays and were inspected only as inert text:
 no reference parsing, compilation, import, collection or execution occurred in this
-continuation. Their finite hand checks and independent validation plans still need
-review. In particular, Lucas recursion needs a reviewed resource budget, numeric
-list subtraction needs explicit float/signed-zero policy, and universal equality
-needs review of its bounded built-in value domain. Proposed resource/type limits
-are recorded as restrictions for human assessment, not silently approved semantics.
+continuation. Separately reviewed engineering preparation in
+[PR #167](https://github.com/florinbrunner/python-test-anchoring/pull/167)
+now provides nine inactive plans preserving all 903 originals, with 69 separate
+controls and 143 serial requests. Their independent checks specify subtraction
+binary64/type/signed-zero semantics and universal equality's bounded built-in domain.
+Lucas recursion retains a concrete resource-qualification gate; sufficiency under
+the unchanged sandbox is unmeasured. These plans supply no observed execution
+results or human verdicts. Proposed domains still require human scientific assessment.
 
 T011 remains incomplete. All 19 new retained tasks still need reference review by
 two distinct humans, any missing isolated reference evidence, final task records,
@@ -154,19 +157,20 @@ and later designated-defect/witness preparation and validation. No actual defect
 or defect witness was introduced for the nine November 15 packets.
 
 As of November 16, 2026, the [domain registry](../../src/test_anchoring/data/domains.py)
-implements 19 families: legacy `integer_list_top_n_v1`, the ten earlier retained
-proposals and eight of the nine November 15 additions. Reviewed engineering work
+implements 20 families: legacy `integer_list_top_n_v1`, the ten earlier retained
+proposals and all nine November 15 additions. Reviewed engineering work
 in [PR #157](https://github.com/florinbrunner/python-test-anchoring/pull/157)
 registered Mbpp/608, Mbpp/282, Mbpp/389, Mbpp/239, Mbpp/797, Mbpp/732,
 Mbpp/751 and Mbpp/807, with their output checks and bounded witness transport.
-Mbpp/284 still needs separately reviewed nested-value domain and witness support,
-including explicit depth, node-count, `None` and shared-subtree conventions.
+[PR #166](https://github.com/florinbrunner/python-test-anchoring/pull/166)
+adds Mbpp/284's nested-value domain and witness support, with explicit depth,
+node-occurrence, `None`, cycle and shared-subtree conventions.
 These registrations do not validate the retained references, approve their proposed
 domains scientifically or resolve Mbpp/429's separate oracle-before-use gate.
 The nine new packets still have no isolated reference evidence, and all 19 new
 retained tasks still need two actual human reference verdicts. A reference packet
-or registered predicate supplies no execution authority. A complete T011 material freeze must
-pin all 20 versions, category assignments, exposure/rejection history, source
+or registered predicate supplies no execution authority. A complete T011 material
+freeze must pin all 20 versions, category assignments, exposure/rejection history, source
 identity and two-human evidence. T013 separately owns the protocol/run freeze.
 
 Aarnav's earlier Codex preparation and retained evidence links are preserved.
