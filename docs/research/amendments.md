@@ -175,3 +175,38 @@ bootstrap do not establish valid-suite sensitivity, anchoring or a held-out effe
 The primary A–B rule, scoring/grammar, generation/source/owner evidence and historical
 outcomes remain unchanged. This record grants no retry, new generation or protocol
 change and supplies no human scientific approval or November 19/26 readiness claim.
+
+## Prospective response envelope — November 15, 2026
+
+Florin approved the exact prospective rule and minimal provenance implementation in
+[Issue 160](https://github.com/florinbrunner/python-test-anchoring/issues/160#issuecomment-6906551262),
+from the original native human reply `01a1e263-8e08-78c1-b1f3-78cbdc94772b`.
+The proposal SHA256 is
+`adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb`.
+Codex prepared the implementation and documentation; this records the approval's
+scope and exposure, not a new scientific freeze or run authorization.
+
+The six historical and six amended development outputs and their invalid zeros
+were already observed before this decision. They remain under the old admission
+protocol without extraction, repair or rescoring. No held-out evidence motivates
+this change. Future affected request IDs must be specified by an independently
+reviewed, pre-output run-global freeze bound to the entire generation manifest and
+retained in both original generation authorization and attempt evidence. No such
+active freeze or affected run is created here.
+
+Future responses may be raw bytes or one whole-response Python/unlabelled fenced
+block, under the exact [operational rule](../operations/inference.md#prospective-response-envelope-admission).
+Only delimiter lines and their terminators are removed; interior bytes and original
+artifacts remain immutable. Prose, malformed/multiple envelopes and other labels
+remain invalid through admission and unchanged isolated grammar checks. Response
+form is recorded separately from body validity. The same rule must apply across
+all conditions, seeds and models, including secondary reuse only when the original
+primary generation also opted in prospectively.
+
+Prompt, model, expressive Python grammar, case/domain criteria, scoring formulas,
+primary A–B decision rule, audit rubric/blinding and human validation obligations
+are unchanged. Report old and prospective protocol rates separately. This approval
+excludes historical rescoring, diagnostic execution, new generation/GPU/model runs,
+downloads/licenses/paid resources and coursework submission. November 19 readiness
+and November 26 recovery remain targets. Humans must understand contributions and
+substantially revise AI prose before coursework submission.
