@@ -1556,5 +1556,42 @@
     "gate": null,
     "milestone": "M2",
     "issue": null
+  },
+  {
+    "id": "T052",
+    "title": "Add prospective single-fence response admission with raw provenance",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T042",
+      "T050"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/response_envelope.py",
+      "src/test_anchoring/scoring/artifacts.py",
+      "tests/inference/test_response_envelope.py",
+      "tests/scoring/test_artifacts.py",
+      "tests/execution/test_request_backend.py",
+      "docs/operations/inference.md",
+      "docs/operations/artifact-scoring.md",
+      "docs/research/amendments.md",
+      "docs/research/assertion-audit.md"
+    ],
+    "resources": [
+      "execution-contract",
+      "metrics-contract"
+    ],
+    "acceptance": [
+      "Implement only Florin-approved prospective rule adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb, recorded in Issue 160 from original native human reply 01a1e263-8e08-78c1-b1f3-78cbdc94772b. Accept unchanged raw source or one exact whole-response Python/unlabelled fence with LF/CRLF; remove only delimiter lines and their terminators, preserving every interior byte. Reject surrounding prose, malformed/other-language/multiple blocks and extra delimiter lines in candidate envelopes; raw comments/docstrings retain existing behavior. Apply the original raw byte cap before extraction and keep form separate from validity.",
+      "Require a versioned run-global policy freeze reference already present in original pre-output generation authorization/attempt evidence, matching the full frozen manifest. Historical no-policy attempts cannot opt in retroactively. Apply the same rule across all conditions A/B/C/D and matched-control/secondary conditions, seeds and models; retain logical and original generation IDs, and reject incompatible primary/secondary policy reuse. Preserve original backend output, suite.py, attempts, receipts and every historical zero.",
+      "Add one host-only byte/JSON helper with bounded write-once body and explicitly DERIVED admission sidecars: original completion/receipt/raw/policy references, raw/body hashes, offsets, form, extractor version and disposition. Compose existing v1 execution inputs with the exact body hash and derived receipt under its existing generic generation_receipt field, without changing backend/runtime/image/source pins. Publish no affirmative execution authorization; future lead-reviewed prepared index/decision must bind the complete chain. Document that fixed backend checks exact body/schedule while helper and reviewed evidence establish extraction.",
+      "Add explicit scoring plan/assessment joins for prospective v2 evidence, independently verify full raw-to-body provenance and use body identity for execution/attribution. Keep legacy v1 behavior, score formula, case/domain criteria, human audit rubric/blinding, full expected denominator and primary A-B decision rule unchanged. Verified envelope rejections remain invalid zeros; missing, infrastructure or attribution evidence stays unresolved. Retain raw/body/policy references in output/audit handoff and never pool old/new admission rates as one protocol.",
+      "Use meaningful authored-inert byte tables, CRLF/EOF/empty/cap/marker cases, prospective/legacy authority and secondary-reuse refusals, sidecar/body/path/hash tampering and write-once failures. Prove existing execution-gate composition using inert controls only; verify scoring v1 compatibility and v2 invalid/missing/infra/attribution/full-denominator cases. Run make check and make audit, obtain fresh exact-head engineering review and required CI before integration; record dated approval/amendment and existing operational/audit usage in the four scoped docs.",
+      "Nine-path implementation only: no adapter, manifest schema, backend, launcher, expressive grammar, runtime, image/pins, locks, registry, prompts, historical evidence or score-formula edits. No actual retained-suite derivation/rescoring or generated/reference Python host parsing, compilation, import, collection or execution. No Docker/build/diagnostic/model/GPU/new run, download/license/paid/shared-infrastructure operation or coursework submission. Required two-human scientific validation and November 19 readiness/November 26 recovery remain separate."
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": null
   }
 ]
