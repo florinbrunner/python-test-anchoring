@@ -103345,6 +103345,50 @@
         "submission": null,
         "task": "T051"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794798818,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "be0a61df-263c-40a7-9551-0a5a500528e0",
+          "base": "main",
+          "epoch": 1,
+          "head": "f41dfeaa57dfcd3621479a0bae27e20fe8200ba2",
+          "merge_commit": "449a1995ff5f1776d6f1ce02cfa83c22d082663f",
+          "merged": false,
+          "pr": 161,
+          "same_repository": true,
+          "state": "open",
+          "task": "T051"
+        },
+        "op": "7ace19b9-a738-46cb-a3f6-bb8f05ac2fe7",
+        "pr": 161,
+        "session": "be0a61df-263c-40a7-9551-0a5a500528e0",
+        "task": "T051"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794802062,
+          "progress": "claimed",
+          "session": "be0a61df-263c-40a7-9551-0a5a500528e0",
+          "started_at": 1794798462
+        },
+        "op": "7ace19b9-a738-46cb-a3f6-bb8f05ac2fe7",
+        "state": "review",
+        "submission": {
+          "head": "f41dfeaa57dfcd3621479a0bae27e20fe8200ba2",
+          "pr": 161,
+          "submitted_at": 1794798818
+        },
+        "task": "T051"
+      }
     }
   ],
   "intake": {
@@ -123267,6 +123311,28 @@
         },
         "op": "7aaaded7-1e1f-460d-93c9-cc5f1df991f8",
         "task": "_intake"
+      }
+    },
+    "7ace19b9-a738-46cb-a3f6-bb8f05ac2fe7": {
+      "fingerprint": "9ff6b9151c5d5022f51986273ced3a5b81d0613bac5ce91c4020ab83eebf791c",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794802062,
+          "progress": "claimed",
+          "session": "be0a61df-263c-40a7-9551-0a5a500528e0",
+          "started_at": 1794798462
+        },
+        "op": "7ace19b9-a738-46cb-a3f6-bb8f05ac2fe7",
+        "state": "review",
+        "submission": {
+          "head": "f41dfeaa57dfcd3621479a0bae27e20fe8200ba2",
+          "pr": 161,
+          "submitted_at": 1794798818
+        },
+        "task": "T051"
       }
     },
     "7ae1a1e0-91cf-4f88-bff6-a7bfb748fb03": {
@@ -144794,8 +144860,12 @@
       "milestone": "M2",
       "priority": "P0",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "f41dfeaa57dfcd3621479a0bae27e20fe8200ba2",
+        "pr": 161,
+        "submitted_at": 1794798818
+      },
       "title": "Keep historical runtime tests independent of the current image pointer"
     }
   }
