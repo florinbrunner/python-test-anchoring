@@ -101493,6 +101493,33 @@
         "submission": null,
         "task": "T050"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794791501,
+      "command": {
+        "action": "renew",
+        "epoch": 1,
+        "note": "Committed and froze admission fix 6689cae; all 464 tests and four audits pass. Exact terminal absence and scheduler membership regressions, narrow custody ignores and documentation complete. Prepared separately gated restoration script/plan with fixed old runtime inputs, bounded observer/deadline and unrelated-container preservation; awaiting root fresh pre-build review, no Docker build or actual preparation/execution.",
+        "op": "e09115f7-76a3-48bc-9b7f-252dc4798f90",
+        "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+        "task": "T050"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794795101,
+          "progress": "Committed and froze admission fix 6689cae; all 464 tests and four audits pass. Exact terminal absence and scheduler membership regressions, narrow custody ignores and documentation complete. Prepared separately gated restoration script/plan with fixed old runtime inputs, bounded observer/deadline and unrelated-container preservation; awaiting root fresh pre-build review, no Docker build or actual preparation/execution.",
+          "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+          "started_at": 1794790553
+        },
+        "op": "e09115f7-76a3-48bc-9b7f-252dc4798f90",
+        "state": "leased",
+        "submission": null,
+        "task": "T050"
+      }
     }
   ],
   "intake": {
@@ -134249,6 +134276,24 @@
         "task": "_intake"
       }
     },
+    "e09115f7-76a3-48bc-9b7f-252dc4798f90": {
+      "fingerprint": "d949f3b7a77b6f6a6e302576d985f29ab90c41deef5f15999099d8a659fc85d7",
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794795101,
+          "progress": "Committed and froze admission fix 6689cae; all 464 tests and four audits pass. Exact terminal absence and scheduler membership regressions, narrow custody ignores and documentation complete. Prepared separately gated restoration script/plan with fixed old runtime inputs, bounded observer/deadline and unrelated-container preservation; awaiting root fresh pre-build review, no Docker build or actual preparation/execution.",
+          "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+          "started_at": 1794790553
+        },
+        "op": "e09115f7-76a3-48bc-9b7f-252dc4798f90",
+        "state": "leased",
+        "submission": null,
+        "task": "T050"
+      }
+    },
     "e0eec360-6c71-4c49-a7df-451f7256198a": {
       "fingerprint": "816e4d92e2d1329b14316b683e3d033f9d217a0fcbad3fa5daee9c3b2fca8a0a",
       "result": {
@@ -142711,8 +142756,8 @@
       "lane": "execution",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794794153,
-        "progress": "claimed",
+        "expires_at": 1794795101,
+        "progress": "Committed and froze admission fix 6689cae; all 464 tests and four audits pass. Exact terminal absence and scheduler membership regressions, narrow custody ignores and documentation complete. Prepared separately gated restoration script/plan with fixed old runtime inputs, bounded observer/deadline and unrelated-container preservation; awaiting root fresh pre-build review, no Docker build or actual preparation/execution.",
         "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
         "started_at": 1794790553
       },
