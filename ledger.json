@@ -112708,6 +112708,31 @@
         "task": "_catalog",
         "task_count": 57
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794867726,
+      "command": {
+        "action": "claim",
+        "op": "35b34359-b52f-46b0-b0af-df0458194c57",
+        "session": "9da2c442-b214-4224-a1a5-e3d36d593bad",
+        "task": "T057"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794871326,
+          "progress": "claimed",
+          "session": "9da2c442-b214-4224-a1a5-e3d36d593bad",
+          "started_at": 1794867726
+        },
+        "op": "35b34359-b52f-46b0-b0af-df0458194c57",
+        "state": "leased",
+        "submission": null,
+        "task": "T057"
+      }
     }
   ],
   "intake": {
@@ -122619,6 +122644,24 @@
         },
         "op": "34410f9d-4d7d-4c00-8733-3d7cc1c93494",
         "task": "_intake"
+      }
+    },
+    "35b34359-b52f-46b0-b0af-df0458194c57": {
+      "fingerprint": "aaf9a8d1f1a98fc588b4ee3491a3ca7606e628a09259c7b78aeed6524a87f7b8",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794871326,
+          "progress": "claimed",
+          "session": "9da2c442-b214-4224-a1a5-e3d36d593bad",
+          "started_at": 1794867726
+        },
+        "op": "35b34359-b52f-46b0-b0af-df0458194c57",
+        "state": "leased",
+        "submission": null,
+        "task": "T057"
       }
     },
     "35f398fe-5ddb-4973-9ff0-732653382123": {
@@ -155987,20 +156030,26 @@
       "depends_on": [
         "T054"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T057",
       "issue": null,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794871326,
+        "progress": "claimed",
+        "session": "9da2c442-b214-4224-a1a5-e3d36d593bad",
+        "started_at": 1794867726
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "execution-contract",
         "curation-validation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Finish nine-reference admission and one-control resource qualification"
     }
