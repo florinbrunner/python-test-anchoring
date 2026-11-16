@@ -110435,6 +110435,50 @@
         "submission": null,
         "task": "T055"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794859427,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e7ad6b96-a67f-424c-b1ff-b0ecf0ac2392",
+          "base": "main",
+          "epoch": 1,
+          "head": "ed7fcfa2165d3632f1445572614e67889405e78c",
+          "merge_commit": "0e6a1a4642219e6f5b69a3007f30e7d1c06653fb",
+          "merged": false,
+          "pr": 170,
+          "same_repository": true,
+          "state": "open",
+          "task": "T056"
+        },
+        "op": "929e4675-5c3d-4bf9-8593-8113664f6070",
+        "pr": 170,
+        "session": "e7ad6b96-a67f-424c-b1ff-b0ecf0ac2392",
+        "task": "T056"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794861894,
+          "progress": "Prospective package mode and original pre-output policy binding implemented; 50 inert pilot/legacy tests pass; preparing deterministic inventory and narrow scanner fields",
+          "session": "e7ad6b96-a67f-424c-b1ff-b0ecf0ac2392",
+          "started_at": 1794857972
+        },
+        "op": "929e4675-5c3d-4bf9-8593-8113664f6070",
+        "state": "review",
+        "submission": {
+          "head": "ed7fcfa2165d3632f1445572614e67889405e78c",
+          "pr": 170,
+          "submitted_at": 1794859427
+        },
+        "task": "T056"
+      }
     }
   ],
   "intake": {
@@ -134474,6 +134518,28 @@
         "task": "T036"
       }
     },
+    "929e4675-5c3d-4bf9-8593-8113664f6070": {
+      "fingerprint": "87bac05d94bc5ff6acd6e940abd67dc77c8b2dbe4b70b155c89ec05c72f7f228",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794861894,
+          "progress": "Prospective package mode and original pre-output policy binding implemented; 50 inert pilot/legacy tests pass; preparing deterministic inventory and narrow scanner fields",
+          "session": "e7ad6b96-a67f-424c-b1ff-b0ecf0ac2392",
+          "started_at": 1794857972
+        },
+        "op": "929e4675-5c3d-4bf9-8593-8113664f6070",
+        "state": "review",
+        "submission": {
+          "head": "ed7fcfa2165d3632f1445572614e67889405e78c",
+          "pr": 170,
+          "submitted_at": 1794859427
+        },
+        "task": "T056"
+      }
+    },
     "92de82f3-78f4-486d-a121-b3394adf4d84": {
       "fingerprint": "f56868363caba33adb3e43724eeeec9ce94d45034ccdd3375772356ac7125517",
       "result": {
@@ -153381,8 +153447,12 @@
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "ed7fcfa2165d3632f1445572614e67889405e78c",
+        "pr": 170,
+        "submitted_at": 1794859427
+      },
       "title": "Prepare the next six-request prospective-envelope PACE development package"
     }
   }
