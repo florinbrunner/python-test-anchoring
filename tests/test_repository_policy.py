@@ -1430,7 +1430,11 @@ class Batch03ScannerTests(unittest.TestCase):
                     "line_number": line,
                     "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
                 }
-                self.assertTrue(verified_batch03_finding(name, entry, ROOT, expected), location)
+                self.assertEqual(
+                    verified_batch03_finding(name, entry, ROOT, expected),
+                    (ROOT / name).read_bytes() == raw,
+                    location,
+                )
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(raw)
@@ -1834,3 +1838,138 @@ class Batch04ScannerTests(unittest.TestCase):
             path.unlink()
             path.symlink_to(source)
             self.assertFalse(verified_batch04_finding(name, entry, root))
+
+
+class Batch04AdmissionScannerTests(unittest.TestCase):
+    def test_finite_fields_and_adversarial_bindings(self):
+        import re
+
+        from scripts.curation import qualify_reference_batch04 as q
+        from scripts.curation import reference_batch04_admission as a
+        from scripts.quality import ROOT, batch04_admission_expected, verified_batch04_admission_finding
+
+        expected = batch04_admission_expected(ROOT)
+        selected = [
+            "src/test_anchoring/execution/curation_types.py",
+            "scripts/curation/reference_batch04_admission.py",
+            q.DRIVER,
+            "config/sandbox/implementation-registry.json",
+            f"{a.RECORDS}/plan.json",
+            f"{q.RECORDS}/execution-plan.json",
+            f"{a.RECORDS}/curation-types-before.py.txt",
+            f"{a.RECORDS}/registry-before.json",
+            f"{a.RECORDS}/reusable-image-before.json",
+            f"{a.RECORDS}/historical-records.json",
+            "config/sandbox/reusable-image.json",
+            "scripts/pilot/assess_amended.py",
+            *(
+                f"records/curation/development-reference-batch-03-validation/{path}"
+                for path in (
+                    "attempt-01/image.json",
+                    "attempt-01/plan.json",
+                    "attempt-01/runtime.json",
+                    "build-plan.json",
+                    "execution-plan.json",
+                    "image.json",
+                )
+            ),
+        ]
+        representatives: list[tuple[str, dict[str, Any]]] = []
+        accepted = 0
+        for name in selected:
+            for line, text in enumerate((ROOT / name).read_text().splitlines(), 1):
+                for match in re.finditer(r"(?<![a-z0-9])([0-9a-f]{64}|[0-9a-f]{40})(?![a-z0-9])", text):
+                    entry = dict(
+                        type="Hex High Entropy String",
+                        line_number=line,
+                        hashed_secret=hashlib.sha1(match[1].encode()).hexdigest(),
+                    )
+                    if verified_batch04_admission_finding(name, entry, ROOT, expected):
+                        accepted += 1
+                        if not any(n == name for n, _ in representatives):
+                            representatives.append((name, entry))
+        self.assertGreater(accepted, 500)
+        self.assertEqual(len(representatives), len(selected))
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name, raw in expected.items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            for name in selected:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / name).read_bytes())
+            for name, entry in representatives:
+                self.assertTrue(verified_batch04_admission_finding(name, entry, root, expected), name)
+                for change in (
+                    {"line_number": 1},
+                    {"line_number": True},
+                    {"type": "Secret Keyword"},
+                    {"hashed_secret": hashlib.sha1(b"unknown").hexdigest()},
+                ):
+                    self.assertFalse(
+                        verified_batch04_admission_finding(name, dict(entry, **change), root, expected)
+                    )
+                raw = (root / name).read_bytes()
+                (root / name).write_bytes(
+                    raw
+                    + b"\n# unrelated additional occurrence 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\n"
+                )
+                if name.endswith(".json") or name.endswith(".py.txt"):
+                    self.assertFalse(verified_batch04_admission_finding(name, entry, root, expected))
+                (root / name).write_bytes(raw)
+                moved = root / "unapproved-copy.json"
+                moved.write_bytes(raw)
+                self.assertFalse(
+                    verified_batch04_admission_finding("unapproved-copy.json", entry, root, expected)
+                )
+                (root / name).unlink()
+                (root / name).symlink_to(moved)
+                self.assertFalse(verified_batch04_admission_finding(name, entry, root, expected))
+                (root / name).unlink()
+                (root / name).write_bytes(raw)
+            source_name = f"{a.preparation.RECORDS}/inert/mbpp-389-reference.py.txt"
+            source = root / source_name
+            original = source.read_bytes()
+            source.write_bytes(original + b" ")
+            for name, entry in representatives:
+                self.assertFalse(verified_batch04_admission_finding(name, entry, root, expected))
+            source.write_bytes(original)
+
+    def test_extra_authorization_hash_occurrence_and_wrong_fields_refused(self):
+        from scripts.curation import reference_batch04_admission as a
+        from scripts.quality import ROOT, batch04_admission_expected, verified_batch04_admission_finding
+
+        expected = batch04_admission_expected(ROOT)
+        name = "src/test_anchoring/execution/curation_types.py"
+        raw = (ROOT / name).read_bytes()
+        value = a.authorizations()[0][0]
+        line = next(index for index, text in enumerate(raw.decode().splitlines(), 1) if value in text)
+        entry = dict(
+            type="Hex High Entropy String",
+            line_number=line,
+            hashed_secret=hashlib.sha1(value.encode()).hexdigest(),
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for relative, material in expected.items():
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(material)
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw + f'\nextra = "{value}"\n'.encode())
+            self.assertFalse(verified_batch04_admission_finding(name, entry, root, expected))
+            path.write_bytes(raw.replace(value.encode(), b"f" * 64))
+            self.assertFalse(verified_batch04_admission_finding(name, entry, root, expected))
+            plan_name = f"{a.RECORDS}/plan.json"
+            plan_raw = expected[plan_name]
+            plan = json.loads(plan_raw)
+            value = plan.pop("preparation_master_sha256")
+            plan["unapproved_field"] = value
+            path = root / plan_name
+            path.write_bytes(a.preparation.encoded(plan))
+            line = next(index for index, text in enumerate(path.read_text().splitlines(), 1) if value in text)
+            entry.update(line_number=line, hashed_secret=hashlib.sha1(value[7:].encode()).hexdigest())
+            self.assertFalse(verified_batch04_admission_finding(plan_name, entry, root, expected))
