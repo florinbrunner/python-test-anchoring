@@ -768,6 +768,7 @@ def batch04_admission_expected(root: Path = ROOT) -> dict[str, bytes]:
     expected[f"{qualification.RECORDS}/execution-plan.json"] = qualification.common.encoded(
         qualification.inputs()[0]
     )
+    expected.update(qualification.verified_build())
     return expected
 
 
@@ -801,9 +802,16 @@ def verified_batch04_admission_finding(
         ),
         f"{admission.RECORDS}/plan.json",
         f"{qualification.RECORDS}/execution-plan.json",
+        *(
+            f"{qualification.RECORDS}/{path}"
+            for path in ("build-plan.json", "build-01.json", "build-output.txt", "image.json")
+        ),
         *(f"{admission.RECORDS}/{path}" for path in admission.HISTORY),
     }
-    if entry.get("type") != "Hex High Entropy String" or name not in allowed:
+    keyword_warning = (
+        entry.get("type") == "Secret Keyword" and name == f"{qualification.RECORDS}/build-output.txt"
+    )
+    if (entry.get("type") != "Hex High Entropy String" and not keyword_warning) or name not in allowed:
         return False
     try:
         expected = batch04_admission_expected(root) if expected is None else expected
@@ -902,6 +910,29 @@ def verified_batch04_admission_finding(
                 ]
                 if len(candidates) != 2:
                     return False
+                identities = {
+                    "BUILT_PLAN_SHA256": qualification.common.digest(
+                        expected[f"{qualification.RECORDS}/build-plan.json"]
+                    ),
+                    "BUILD_EVIDENCE_SHA256": qualification.common.digest(
+                        expected[f"{qualification.RECORDS}/build-01.json"]
+                    ),
+                }
+                assignments = [
+                    node
+                    for node in tree.body
+                    if isinstance(node, ast.Assign)
+                    and len(node.targets) == 1
+                    and isinstance(node.targets[0], ast.Name)
+                    and node.targets[0].id in identities
+                ]
+                if len(assignments) != len(identities):
+                    return False
+                for assignment in assignments:
+                    assert isinstance(assignment.targets[0], ast.Name)
+                    if ast.literal_eval(assignment.value) != identities[assignment.targets[0].id]:
+                        return False
+                    candidates.extend(ast.walk(assignment.value))
             text = raw.decode()
             for node in candidates:
                 if isinstance(node, ast.Constant) and type(node.value) is str:
@@ -913,7 +944,21 @@ def verified_batch04_admission_finding(
         else:
             if raw != expected[name]:
                 return False
-            if name.endswith(".py.txt"):
+            if name == f"{qualification.RECORDS}/build-output.txt":
+                if keyword_warning:
+                    warning = '\x1b[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "GPG_KEY") (line 8)'
+                    detected_fragment = "Do not use ARG or ENV instructions for sensitive data (ENV " + "\\"
+                    return (
+                        lines[line - 1] == warning
+                        and entry.get("hashed_secret") == hashlib.sha1(detected_fragment.encode()).hexdigest()
+                    )
+                image = json.loads(expected[f"{qualification.RECORDS}/image.json"])
+                log_identities = {qualification.BASE_IMAGE.rsplit("sha256:", 1)[1], image["image_id"][7:]}
+                for index, text in enumerate(lines, 1):
+                    matches = re.findall(r"(?<![a-z0-9])[0-9a-f]{64}(?![a-z0-9])", text)
+                    if len(matches) == 1 and matches[0] in log_identities:
+                        permitted[index] = matches[0]
+            elif name.endswith(".py.txt"):
                 # Whole bytes are independently hash-bound. Read only literal
                 # digest lines inside the three prior authorization table blocks.
                 active = False
@@ -946,6 +991,10 @@ def verified_batch04_admission_finding(
                     "image_manifest_sha256",
                     "candidate_commit",
                     "plan_sha256",
+                    "source_commit",
+                    "build_plan_sha256",
+                    "build_output_sha256",
+                    "Id",
                 }
 
                 def mark(value: Any, parent: str = "") -> None:
@@ -968,7 +1017,10 @@ def verified_batch04_admission_finding(
                             mark(child, parent)
 
                 mark(marked)
-                if name == f"{qualification.RECORDS}/execution-plan.json":
+                if name in {
+                    f"{qualification.RECORDS}/execution-plan.json",
+                    f"{qualification.RECORDS}/build-plan.json",
+                }:
                     marked["build_operator_command"][6] = None
                 rendered = admission.preparation.encoded(marked).decode().splitlines()
                 for index, (before, after) in enumerate(zip(lines, rendered, strict=True), 1):

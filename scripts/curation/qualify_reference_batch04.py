@@ -30,7 +30,55 @@ PYTHON = "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/pytho
 IMAGE_KEYS = ("base_image", "inputs_sha256", "host_inputs_sha256", "profile_sha256")
 # Separate lead-reviewed activation revisions are required before each phase.
 BUILD_AUTHORIZED = True
-EXECUTION_AUTHORIZED = False
+EXECUTION_AUTHORIZED = True
+BUILT_PLAN_SHA256 = "sha256:ebe01e2092f4d840f2da69a9ff7ce7eb62594d294a5cf066d95c685a018b738b"
+BUILD_EVIDENCE_SHA256 = "sha256:e040ea431b996945b935e012585ea909c1fa15514826d6dbd4c5882a4fa535b2"
+
+
+def verified_build(root: Path = ROOT) -> dict[str, bytes]:
+    """Bind one observed build to its immutable plan, literal log and exact image inputs."""
+    names = ("build-plan.json", "build-01.json", "build-output.txt", "image.json")
+    files = {f"{RECORDS}/{name}": baseline.preparation.read(f"{RECORDS}/{name}", root) for name in names}
+    plan_raw, record_raw, output, image_raw = (files[f"{RECORDS}/{name}"] for name in names)
+    if common.digest(plan_raw) != BUILT_PLAN_SHA256 or common.digest(record_raw) != BUILD_EVIDENCE_SHA256:
+        raise ValueError("fixed build evidence differs")
+    plan, record, image = (common.json_value(raw) for raw in (plan_raw, record_raw, image_raw))
+    verify_inputs(image)
+    observed = record["observed_image"]
+    if (
+        record["build_plan_sha256"] != common.digest(plan_raw)
+        or record["build_operator_sha256"] != plan["build_operator_sha256"]
+        or record["build_operator_sha256"] != common.digest(baseline.read(BUILDER))
+        or record["build_output_path"] != f"{RECORDS}/build-output.txt"
+        or record["build_output_sha256"] != common.digest(output)
+        or record["image_manifest_sha256"] != common.digest(image_raw)
+        or record["candidate_manifest"] != image
+        or any(image[key] != plan[key] for key in IMAGE_KEYS)
+        or observed["Id"] != image["image_id"]
+        or observed["Architecture"] != "arm64"
+        or record["runtime_verified"] is not False
+        or record["shared_services_unchanged"] is not True
+        or record["shared_services_count"] != 8
+        or record["remaining_course_containers"] != []
+        or record["owned_context_removed"] is not True
+        or record["build_capture"]
+        != {
+            "client_reaped": True,
+            "input_complete": True,
+            "input_error": None,
+            "input_requested": 0,
+            "input_written": 0,
+            "overflow": False,
+            "returncode": 0,
+            "timed_out": False,
+        }
+        or b"#6 CACHED\n" not in output
+        or b"#7 CACHED\n" not in output
+        or b"Downloading" in output
+        or f"writing image {image['image_id']} done".encode() not in output
+    ):
+        raise ValueError("build/image/output identity or preservation evidence differs")
+    return files
 
 
 def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
@@ -63,6 +111,8 @@ def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         raise ValueError("qualification input differs")
     image_path = f"{RECORDS}/image.json"
     image_digest = common.digest(baseline.read(image_path)) if (ROOT / image_path).exists() else None
+    if image_digest is not None:
+        verified_build()
     plan = {
         "version": 1,
         "task": "T057",
@@ -114,9 +164,9 @@ def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
             "input": [33],
             "recursive_calls": 11405773,
             "depth_bound": 34,
-            "expected_outcome": ["pass", 1, 1, 0],
+            "expected_outcome": ["passed", 1, 1, 0],
         },
-        "schedule": [{**selected, "expected_outcome": ["pass", 1, 1, 0]}],
+        "schedule": [{**selected, "expected_outcome": ["passed", 1, 1, 0]}],
         "future_validation_schedule": schedule,
         "future_validation_denominators": {
             key: prepared[key]

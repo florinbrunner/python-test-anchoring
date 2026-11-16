@@ -1841,6 +1841,47 @@ class Batch04ScannerTests(unittest.TestCase):
 
 
 class Batch04AdmissionScannerTests(unittest.TestCase):
+    def test_exact_empty_gpg_key_build_warning_finding_is_bound_to_literal_log(self):
+        from scripts.curation import qualify_reference_batch04 as q
+        from scripts.quality import ROOT, batch04_admission_expected, verified_batch04_admission_finding
+
+        expected = batch04_admission_expected(ROOT)
+        name = f"{q.RECORDS}/build-output.txt"
+        raw = expected[name]
+        line = next(
+            index for index, text in enumerate(raw.decode().splitlines(), 1) if 'ENV "GPG_KEY"' in text
+        )
+        fragment = "Do not use ARG or ENV instructions for sensitive data (ENV " + "\\"
+        entry = dict(
+            type="Secret Keyword", line_number=line, hashed_secret=hashlib.sha1(fragment.encode()).hexdigest()
+        )
+        self.assertTrue(verified_batch04_admission_finding(name, entry, ROOT, expected))
+        for changes in (
+            {"line_number": line - 1},
+            {"line_number": True},
+            {"type": "Hex High Entropy String"},
+            {"hashed_secret": hashlib.sha1(b"unknown").hexdigest()},
+        ):
+            self.assertFalse(verified_batch04_admission_finding(name, dict(entry, **changes), ROOT, expected))
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for relative, material in expected.items():
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(material)
+            self.assertTrue(verified_batch04_admission_finding(name, entry, root, expected))
+            path = root / name
+            for altered in (raw.replace(b"GPG_KEY", b"UNKNOWN_KEY"), raw + b"\nGPG_KEY=unexpected-value\n"):
+                path.write_bytes(altered)
+                self.assertFalse(verified_batch04_admission_finding(name, entry, root, expected))
+            path.write_bytes(raw)
+            self.assertFalse(
+                verified_batch04_admission_finding("elsewhere/build-output.txt", entry, root, expected)
+            )
+            path.unlink()
+            path.symlink_to(ROOT / name)
+            self.assertFalse(verified_batch04_admission_finding(name, entry, root, expected))
+
     def test_finite_fields_and_adversarial_bindings(self):
         import re
 
@@ -1856,6 +1897,10 @@ class Batch04AdmissionScannerTests(unittest.TestCase):
             "config/sandbox/implementation-registry.json",
             f"{a.RECORDS}/plan.json",
             f"{q.RECORDS}/execution-plan.json",
+            *(
+                f"{q.RECORDS}/{path}"
+                for path in ("build-plan.json", "build-01.json", "build-output.txt", "image.json")
+            ),
             f"{a.RECORDS}/curation-types-before.py.txt",
             f"{a.RECORDS}/registry-before.json",
             f"{a.RECORDS}/reusable-image-before.json",
@@ -1916,7 +1961,7 @@ class Batch04AdmissionScannerTests(unittest.TestCase):
                     raw
                     + b"\n# unrelated additional occurrence 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\n"
                 )
-                if name.endswith(".json") or name.endswith(".py.txt"):
+                if name.endswith((".json", ".txt")):
                     self.assertFalse(verified_batch04_admission_finding(name, entry, root, expected))
                 (root / name).write_bytes(raw)
                 moved = root / "unapproved-copy.json"

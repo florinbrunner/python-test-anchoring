@@ -11,9 +11,58 @@ from typing import Any
 from unittest.mock import patch
 
 from scripts.curation import qualify_reference_batch04 as driver
+from src.test_anchoring.execution.contract import ExecutionEvidence
 
 
 class QualificationTests(unittest.TestCase):
+    def test_runtime_passed_status_matches_both_planned_outcomes(self):
+        plan, requests = driver.verified_plan()
+        request = requests[0]
+        evidence = ExecutionEvidence(
+            status="passed",
+            collected=1,
+            passed=1,
+            failed=0,
+            skipped=0,
+            trusted_outer_completion=True,
+            suite_sha256=hashlib.sha256(request.suite).hexdigest(),
+            implementation_sha256=hashlib.sha256(request.implementation).hexdigest(),
+            runtime_provenance={"evidence_type": "host-authored synthetic runtime-contract evidence"},
+        )
+        item = dict(
+            container_id="synthetic-runtime-contract",
+            boundary_verified=True,
+            cleanup_confirmed=True,
+            outcome=evidence.to_dict(),
+        )
+        for expected in (plan["qualification"]["expected_outcome"], plan["schedule"][0]["expected_outcome"]):
+            self.assertTrue(driver.common.matched(item, request, expected, set()))
+            self.assertFalse(driver.common.matched(item, request, ["pass", 1, 1, 0], set()))
+
+    def test_observed_build_binds_manifest_log_and_frozen_inputs_as_inert_bytes(self):
+        files = driver.verified_build()
+        self.assertEqual(len(files), 4)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name, raw in files.items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            self.assertEqual(driver.verified_build(root), files)
+            for name, raw in files.items():
+                with self.subTest(name=name):
+                    path = root / name
+                    path.write_bytes(raw + b" ")
+                    with self.assertRaises(ValueError):
+                        driver.verified_build(root)
+                    path.write_bytes(raw)
+                    path.unlink()
+                    path.symlink_to(driver.ROOT / name)
+                    with self.assertRaises(ValueError):
+                        driver.verified_build(root)
+                    path.unlink()
+                    path.write_bytes(raw)
+
     def test_fixed_schedule_and_disabled_phases_stop_before_side_effects(self):
         with patch("ast.parse", side_effect=AssertionError("no research AST")):
             plan, requests = driver.verified_plan()
@@ -150,7 +199,7 @@ class QualificationTests(unittest.TestCase):
             self.assertTrue((attempt / "probe.json").is_file())
             request = requests[0]
             item["outcome"] = dict(
-                status="pass",
+                status="passed",
                 collected=1,
                 passed=1,
                 failed=0,

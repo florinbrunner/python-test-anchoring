@@ -1,0 +1,45 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 592B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 108.00kB done
+#5 DONE 0.0s
+
+#6 [2/7] COPY requirements.txt /opt/team18/requirements.txt
+#6 CACHED
+
+#7 [3/7] RUN python -m pip install --require-hashes --no-cache-dir --only-binary=:all: -r /opt/team18/requirements.txt
+#7 CACHED
+
+#8 [4/7] COPY probe.py restricted_entry.py /opt/team18/
+#8 CACHED
+
+#9 [5/7] COPY src /opt/team18/src
+#9 DONE 0.0s
+
+#10 [6/7] COPY config /opt/team18/config
+#10 DONE 0.0s
+
+#11 [7/7] WORKDIR /tmp
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers 0.0s done
+#12 writing image sha256:c49a3e52d4ec507474be9f06e2d093b10dfd4343176ac808fb2098f83bf1a009 done
+#12 DONE 0.0s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "GPG_KEY") (line 8)
