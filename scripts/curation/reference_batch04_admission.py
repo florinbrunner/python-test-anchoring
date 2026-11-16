@@ -131,7 +131,7 @@ def enrolled_registry() -> bytes:
 def admission_plan() -> dict[str, Any]:
     return {
         "version": 1,
-        "task": "T055",
+        "task": "T057",
         "preparation_commit": PREPARATION_COMMIT,
         "preparation_master_sha256": MASTER,
         "grammar_version": "restricted-curation-types-batch04-v1",

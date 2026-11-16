@@ -780,7 +780,8 @@ submission.
 
 ## Batch04 finite admission and one Lucas qualification
 
-T055 binds the nine unchanged T054 reference plans to a separate
+T057 continues the disabled T055 implementation and binds the nine unchanged
+T054 reference plans to a separate
 [finite admission plan](../../records/curation/development-reference-batch-04-admission/plan.json).
 Its 143 exact suite/reference pairs preserve all 903 original cases, including
 seven Boolean diagnostics outside the proposed domains, and 69 separate controls.

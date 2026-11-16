@@ -23,7 +23,7 @@ from src.test_anchoring.execution.restricted_launcher import _run_one, verified_
 
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = "records/curation/development-reference-batch-04-qualification"
-PRIVATE_RECORDS = Path("/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T055")
+PRIVATE_RECORDS = Path("/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T057")
 DRIVER = "scripts/curation/qualify_reference_batch04.py"
 BUILDER = "scripts/curation/build_supplement.py"
 PYTHON = "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python"
@@ -65,7 +65,7 @@ def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
     image_digest = common.digest(baseline.read(image_path)) if (ROOT / image_path).exists() else None
     plan = {
         "version": 1,
-        "task": "T055",
+        "task": "T057",
         "evidence_type": "one engineering resource qualification; full 143-request validation unexecuted",
         "research_approval": False,
         "build_authorized": BUILD_AUTHORIZED,

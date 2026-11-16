@@ -753,7 +753,7 @@ def verified_batch04_finding(
 
 
 def batch04_admission_expected(root: Path = ROOT) -> dict[str, bytes]:
-    """Recompute T055's fixed byte/data plans and independently bound history."""
+    """Recompute T057's fixed byte/data plans and independently bound history."""
     from scripts.curation import qualify_reference_batch04 as qualification
     from scripts.curation import reference_batch04_admission as admission
 
