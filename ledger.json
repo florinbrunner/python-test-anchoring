@@ -101699,6 +101699,50 @@
         "submission": null,
         "task": "T050"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794798225,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "50c23cee-9507-4d09-ac13-ea0e07bbbf4d",
+          "base": "main",
+          "epoch": 0,
+          "head": "035521ad5bb184d69c225025ababaa945fe1e78a",
+          "merge_commit": "17548e6537013373f841a564612dfd295da8f4e8",
+          "merged": false,
+          "pr": 159,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "035521ad5bb184d69c225025ababaa945fe1e78a",
+        "note": "Fresh catalog-only exact-head review: only config/tasks.json changes; all50 existing tasks and historical test bytes unchanged. Narrow T051 test path, completed T038 dependency, no runtime/metrics resource or execution authority. Actual ADMIN path/body policy preflight passes;462 tests and four unchanged-lock audits pass. Old test-only a589 work is retained for separately claimed T051, not integrated here.",
+        "op": "97f55fcb-ec96-4c1c-b836-00a696706b43",
+        "pr": 159,
+        "session": "2f540067-c015-4e3e-9216-c24f3fdeee77",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "97f55fcb-ec96-4c1c-b836-00a696706b43",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794798225,
+          "fix_rounds": 0,
+          "head": "035521ad5bb184d69c225025ababaa945fe1e78a",
+          "note": "Fresh catalog-only exact-head review: only config/tasks.json changes; all50 existing tasks and historical test bytes unchanged. Narrow T051 test path, completed T038 dependency, no runtime/metrics resource or execution authority. Actual ADMIN path/body policy preflight passes;462 tests and four unchanged-lock audits pass. Old test-only a589 work is retained for separately claimed T051, not integrated here.",
+          "pr": 159,
+          "recoveries": 0,
+          "session": "2f540067-c015-4e3e-9216-c24f3fdeee77",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -125572,6 +125616,26 @@
         "task": "_intake"
       }
     },
+    "97f55fcb-ec96-4c1c-b836-00a696706b43": {
+      "fingerprint": "c9ce9dd2224ee6d92cc855a23dfb09019fcd5b628c9c5e426d88772270d5ee48",
+      "result": {
+        "action": "review",
+        "op": "97f55fcb-ec96-4c1c-b836-00a696706b43",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794798225,
+          "fix_rounds": 0,
+          "head": "035521ad5bb184d69c225025ababaa945fe1e78a",
+          "note": "Fresh catalog-only exact-head review: only config/tasks.json changes; all50 existing tasks and historical test bytes unchanged. Narrow T051 test path, completed T038 dependency, no runtime/metrics resource or execution authority. Actual ADMIN path/body policy preflight passes;462 tests and four unchanged-lock audits pass. Old test-only a589 work is retained for separately claimed T051, not integrated here.",
+          "pr": 159,
+          "recoveries": 0,
+          "session": "2f540067-c015-4e3e-9216-c24f3fdeee77",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "982a1656-3943-4c19-8497-492fb2c29b78": {
       "fingerprint": "7fe9c97c65d7e67be7e5caf740c2d95b2d50ba84ec7e08f4ea0c22f5b76b557f",
       "result": {
@@ -140282,10 +140346,10 @@
     },
     "159": {
       "actor": "florinbrunner",
-      "at": 1794797497,
+      "at": 1794798225,
       "fix_rounds": 0,
-      "head": "a589ec05eb531fa3427816971e455db2e6656480",
-      "note": "Fresh exact-head reviewer verified one test-only correction. Current image retains source binding; archived runtime remains pinned to historical image, and a changed canonical pointer requires exact image/build/runtime/summary lineage. All 462 tests and four audits pass; actual restored pointer passes and five wrong/missing-lineage variants fail. No production, evidence or scientific-policy change.",
+      "head": "035521ad5bb184d69c225025ababaa945fe1e78a",
+      "note": "Fresh catalog-only exact-head review: only config/tasks.json changes; all50 existing tasks and historical test bytes unchanged. Narrow T051 test path, completed T038 dependency, no runtime/metrics resource or execution authority. Actual ADMIN path/body policy preflight passes;462 tests and four unchanged-lock audits pass. Old test-only a589 work is retained for separately claimed T051, not integrated here.",
       "pr": 159,
       "recoveries": 0,
       "session": "2f540067-c015-4e3e-9216-c24f3fdeee77",
