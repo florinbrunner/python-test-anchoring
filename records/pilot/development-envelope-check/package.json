@@ -1,0 +1,65 @@
+{
+  "archive_bytes": 231924,
+  "archive_sha256": "320579c3bd133a8dad19ac7bf174e29ac7dbf85d6c217916df53b38347dde73f",
+  "members": {
+    "SOURCE_COMMIT": "05428510e9208f2bb7d2273395a90f47e557b45b38f73958f48a6a2e8d4e8ec8",
+    "config/models.json": "c0f1beb60e1a91ca412305a85617e05467354de3b96d15febdb0fc9028b0c859",
+    "config/research.json": "ef974e656b106329a0f51778ac5b8a3783a8c005f811770873d0322d921b67d3",
+    "prompts/standard-v1.json": "d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d",
+    "public-inputs/environment.json": "91a3f0018cd061107711bf5a1e96d3a5af31554e0c78ab5e91c140cc044dafd0",
+    "public-inputs/inputs.json": "bb3927feed369e8f94bbd45713def7add4b41d1b3a5b7310513fe3e0a7c4da8a",
+    "requirements/inference.txt": "070d99017cdd6a47317d663a034844bc5660ca3a49d5435301ca97731ae017f2",
+    "scripts/pilot/__init__.py": "4b8ec6bb0ff7959d044c305f605a8367758379ddfef6d791231792482712b621",
+    "scripts/pilot/followup.py": "3b2ee7f224ef17e1edcfa0be68887d6a5ce178dadc1af5b5df62c405653ac98c",
+    "scripts/pilot/one_task.py": "abe98a46a45a5246fd93d2675152946df6aa0c5328dbbac5f869f0b67e840584",
+    "scripts/pilot/one_task.sbatch": "905d39afadb64ba205f732699399743fbb489e19b77ff3767c9fd7558a91cb39",
+    "scripts/slurm/__init__.py": "6a7ca03136846c29b51dd1c7edb78a969ec787aba150725005b7b5b5135d007f",
+    "scripts/slurm/pilot.py": "f8b2dbbfae524d5c63dee243644d1c46ee7bbc9e84d4a8ac33b1d322a97a5094",
+    "source-files.json": "b488a8799ba9a5ca803fbe3a0ef672c56f89df29acf7095070cb762cf7eb3d9e",
+    "src/test_anchoring/inference/__init__.py": "f0316c954c1b277cd749a93244517ba7b8c720734d75beef8a0b34846c1454d7",
+    "src/test_anchoring/inference/adapter.py": "8b69e80dead02636d53120276237cd5887682c09f49e57b3a89931511c63050f",
+    "src/test_anchoring/inference/manifest.py": "30250150a1279b056fc9d4d0ac70e7dfbcb96192f839268aa702776c414aeeed",
+    "src/test_anchoring/inference/response_envelope.py": "1089c72961ed2bad1bf6331143696def423e1b5ee009a947984ec353f9570242",
+    "src/test_anchoring/inference/secondary.py": "ca9e768e221cbe2c66ec46c5be42c1432335a4c71e1cc3ee63715ce32985f618",
+    "src/test_anchoring/inference/vllm_backend.py": "02257756ab851555bbcde809ff8880d4a3c3ba308868da43de9ef5334c686d7d"
+  },
+  "run_id": "team18-pilot-82dce4c991b8",
+  "scope": {
+    "approved": false,
+    "budget_basis": "additional inclusive reservation; no refund or whole-project balance claim",
+    "conditions": [
+      "A",
+      "B"
+    ],
+    "decision_source": "",
+    "expected_requests": 6,
+    "gpu_budget_seconds": 3600,
+    "historical_gpu_seconds": 705,
+    "historical_usage": {
+      "initial": 412,
+      "job_7076654": 293
+    },
+    "inputs_sha256": "bb3927feed369e8f94bbd45713def7add4b41d1b3a5b7310513fe3e0a7c4da8a",
+    "prompt_sha256": "d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d",
+    "purpose": "prospective-envelope-development",
+    "response_policy": {
+      "policy_id": "raw-or-single-fence-v1",
+      "proposal_sha256": "adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb"
+    },
+    "response_policy_scope": "all_requests_conditions_seeds_models",
+    "run_id": "team18-pilot-82dce4c991b8",
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "source_commit": "87571db8c9dc1029841bedf2c18fbcc69f389184",
+    "source_inventory_sha256": "b488a8799ba9a5ca803fbe3a0ef672c56f89df29acf7095070cb762cf7eb3d9e",
+    "task_ids": [
+      "Mbpp/4"
+    ],
+    "version": 1
+  },
+  "source_commit": "87571db8c9dc1029841bedf2c18fbcc69f389184",
+  "status": "prepared; human run approval pending; no remote execution"
+}

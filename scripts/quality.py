@@ -109,6 +109,64 @@ def unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return result
 
 
+# T056: locally reproduced twice from clean commit 87571db and pinned retained inputs.
+# Independent exact-head review must reproduce the archive before trusting these
+# frozen public record identities. CI verifies only these fields in these records.
+ENVELOPE_RECORDS = {
+    "records/pilot/development-envelope-check/package.json": "b04c417821082273ebdb0841f70374b6393d70498bb59d9989d918641a3cf08b",  # pragma: allowlist secret
+    "records/pilot/development-envelope-check/approval-template.json": "a29716c2d1afba307e13f708a9e4795c0a9018133688841d3c654695275da63a",  # pragma: allowlist secret
+    "records/pilot/development-envelope-check/inputs.json": "5302c498cc8899fb293baa2e926e503e47959bbeb00c280e297443ddc50b7f6d",  # pragma: allowlist secret
+}
+
+
+def verified_envelope_package_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Only exact digest fields/lines in three immutable reviewed public records."""
+    if name not in ENVELOPE_RECORDS or entry.get("type") != "Hex High Entropy String":
+        return False
+    try:
+        relative = Path(name)
+        path = root / relative
+        if (
+            any((root / part).is_symlink() for part in (relative, *relative.parents))
+            or not path.is_file()
+            or not path.resolve().is_relative_to(root.resolve())
+        ):
+            return False
+        with path.open("rb") as stream:
+            raw = stream.read(100_001)
+        if len(raw) > 100_000 or hashlib.sha256(raw).hexdigest() != ENVELOPE_RECORDS[name]:
+            return False
+        text = raw.decode("utf-8")
+        document = json.loads(text, object_pairs_hook=unique_json_object)
+        lines = text.splitlines()
+        line = entry.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        match = re.fullmatch(r' *"([^"\n]+)": "([a-f0-9]{40}|[a-f0-9]{64})",?', lines[line - 1])
+        if match is None or entry.get("hashed_secret") != hashlib.sha1(match[2].encode()).hexdigest():
+            return False
+        fields = {
+            "archive_sha256",
+            "source_commit",
+            "source_inventory_sha256",
+            "inputs_sha256",
+            "prompt_sha256",
+            "proposal_sha256",
+            "environment_sha256",
+            "material_sha256",
+            "revision",
+            "upstream_oid",
+            "upstream_metadata_sha256",
+        }
+        # Member keys are source/input paths in this exact independently reproduced
+        # inventory, never a caller-supplied file or an arbitrary record elsewhere.
+        if name.endswith("/package.json"):
+            fields.update(document["members"])
+        return match[1] in fields
+    except (OSError, ValueError, KeyError, TypeError, UnicodeError):
+        return False
+
+
 def verified_source_input_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
     """Recognize independently verified public inputs at their actual serialized fields.
 
@@ -1096,6 +1154,7 @@ def main() -> None:
             if not (
                 entry["type"] == "Hex High Entropy String" and entry["hashed_secret"] in public_fingerprints
             )
+            and not verified_envelope_package_finding(name, entry, ROOT)
             and not verified_dataset_finding(name, entry, ROOT)
             and not verified_source_input_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)
