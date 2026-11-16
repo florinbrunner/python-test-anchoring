@@ -55,7 +55,15 @@ def upstream_files(value: dict[str, Any], revision: str) -> dict[str, Any]:
     return result
 
 
-def prepare(root: Path, upstream: Path, environment: Path, output: Path) -> dict[str, Any]:
+def prepare(
+    root: Path,
+    upstream: Path,
+    environment: Path,
+    output: Path,
+    *,
+    response_envelope: bool = False,
+    run_id: str | None = None,
+) -> dict[str, Any]:
     """The evaluator is read on the Mac; only allowlisted bundles leave this step."""
     from src.test_anchoring.data.contracts import load_task
 
@@ -79,7 +87,7 @@ def prepare(root: Path, upstream: Path, environment: Path, output: Path) -> dict
         raise ValueError("Installed package map differs from lock")
     inputs = {
         "version": 1,
-        "run_id": "team18-pilot-" + uuid.uuid4().hex[:12],
+        "run_id": run_id if run_id is not None else "team18-pilot-" + uuid.uuid4().hex[:12],
         "model": MODEL,
         "revision": revision,
         "snapshot": str(CACHE / "snapshots" / revision),
@@ -102,6 +110,12 @@ def prepare(root: Path, upstream: Path, environment: Path, output: Path) -> dict
         "gpu_budget_seconds": 3600,
         "approval": "Future preparation under the November 14, 2026 shared-prompt amendment after observed development outputs; no new run or evaluation authorization",
     }
+    if not re.fullmatch(r"team18-pilot-[a-f0-9]{12}", inputs["run_id"]):
+        raise ValueError("Invalid fresh run identity")
+    if response_envelope:
+        from .followup import response_policy
+
+        inputs["response_policy"] = response_policy()
     output.mkdir()
     write_once(output / "inputs.json", canonical(inputs))
     write_once(output / "environment.json", environment.read_bytes())
@@ -282,6 +296,8 @@ def launch_intent(
         raise ValueError("Expected the reviewed source commit identity")
     if continuation and development:
         raise ValueError("Development follow-up is not a historical continuation")
+    if "response_policy" in inputs and not development:
+        raise ValueError("Prospective envelope requires a separately approved fresh development run")
     if development:
         from .followup import approved_scope
 
@@ -489,6 +505,29 @@ def _run(
         }
         for name, value in records.items():
             write_once(gate / name, canonical(value))
+        if "response_policy" in inputs:
+            # The exact tokenizer/rendered manifest has now been published, but no
+            # backend has been constructed. This write-once record enters the
+            # ORIGINAL authorization and hence every original attempt authority.
+            from .followup import response_policy
+
+            if inputs["response_policy"] != response_policy():
+                raise ValueError("Unapproved prospective response policy")
+            write_once(
+                gate / "response-policy.json",
+                canonical(
+                    {
+                        "version": 1,
+                        "evidence_type": "response_policy_freeze",
+                        **response_policy(),
+                        "manifest": {
+                            "path": "records/pilot/generation-manifest.json",
+                            "sha256": sha_file(gate / "generation-manifest.json"),
+                        },
+                        "scope": "all_requests_conditions_seeds_models",
+                    }
+                ),
+            )
         authority: dict[str, Any] = {
             "version": 1,
             "purpose": "pilot",
@@ -509,6 +548,13 @@ def _run(
             from .followup import APPROVAL
 
             authority["evidence"].append({"path": APPROVAL, "sha256": sha_file(root / APPROVAL)})
+        if "response_policy" in inputs:
+            authority["evidence"].append(
+                {
+                    "path": "records/pilot/response-policy.json",
+                    "sha256": sha_file(gate / "response-policy.json"),
+                }
+            )
         write_once(gate / "generation-authorization.json", canonical(authority))
         pilot.reserve_allocation(runtime, sha_file(gate / "runtime-authorization.json"))
         receipts = pilot.execute(root, startup_lock=startup_lock) if development else pilot.execute(root)

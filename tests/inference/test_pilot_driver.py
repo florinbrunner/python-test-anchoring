@@ -9,6 +9,7 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 from unittest.mock import patch
 
 from scripts.slurm import pilot
@@ -745,3 +746,141 @@ class AmendedDevelopmentTests(unittest.TestCase):
         self.assertIn("TEAM18_OWNER_APPROVAL_BASE64", result.stderr)
         self.assertIn("pilot-allocation.json", script.read_text())
         self.assertIn("waiting for this same job", script.read_text())
+
+
+class ProspectiveEnvelopeTests(AmendedDevelopmentTests):
+    """Inert request bytes only; no Python syntax or execution checks."""
+
+    def setUp(self):
+        super().setUp()
+        name = "src/test_anchoring/inference/response_envelope.py"
+        (self.root / name).write_bytes((Path(__file__).resolve().parents[2] / name).read_bytes())
+        self.inventory[name] = self.one_task.sha_file(self.root / name)
+        (self.root / "source-files.json").write_bytes(canonical(self.inventory))
+        self.inputs["response_policy"] = self.followup.response_policy()
+        # Keep the inert installed-environment receipt inside this temporary tree.
+        import sys
+
+        env = json.loads((self.inputs_dir / "environment.json").read_text())
+        env["prefix"] = sys.prefix
+        (self.inputs_dir / "environment.json").write_bytes(canonical(env))
+        self.inputs.update(
+            environment_source=str(self.inputs_dir / "environment.json"),
+            environment_sha256=self.one_task.sha_file(self.inputs_dir / "environment.json"),
+        )
+        (self.inputs_dir / "inputs.json").write_bytes(canonical(self.inputs))
+        self.approval = self.followup.scope(self.root, self.inputs_dir)
+        self.approval.update(approved=True, decision_source="https://github.com/example/test/issues/1")
+
+    def test_new_intent_preserves_every_historical_file_and_cannot_resubmit(self):
+        # The inherited legacy assertion is 412; this new scope records both runs.
+        self.assertEqual(self.approval["historical_gpu_seconds"], 705)
+        self.assertEqual(self.approval["historical_usage"], {"initial": 412, "job_7076654": 293})
+        self.approve()
+        self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        with self.assertRaises(FileExistsError):
+            self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+
+    def test_exact_policy_source_input_and_additional_budget_required(self):
+        for key, value in (
+            ("response_policy", {"policy_id": "other"}),
+            ("source_inventory_sha256", "a" * 64),
+            ("inputs_sha256", "b" * 64),
+            ("gpu_budget_seconds", 3599),
+            ("historical_gpu_seconds", 412),
+            ("budget_basis", "reuse old approval"),
+        ):
+            with self.subTest(field=key):
+                original = deepcopy(self.approval)
+                self.approval[key] = value
+                self.approve()
+                with self.assertRaises(ValueError):
+                    self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+                self.approval = original
+        self.assertEqual(list((self.course / "state").iterdir()), [])
+        self.inputs["response_policy"]["policy_id"] = "other"
+        (self.inputs_dir / "inputs.json").write_bytes(canonical(self.inputs))
+        with self.assertRaises(ValueError):
+            self.followup.scope(self.root, self.inputs_dir)
+
+    def test_manifest_policy_original_authority_precede_backend_and_replay_is_immutable(self):
+        from scripts.pilot.test_one_task import InertTokenizer
+        from src.test_anchoring.inference.adapter import authorize, run_shard
+        from src.test_anchoring.inference.response_envelope import _context
+
+        self.approve()
+        self.one_task.reserve_launch(self.root, self.inputs_dir, development=True)
+        backend = FakeBackend()
+        captured: dict[str, Any] = {}
+
+        def factory(manifest):
+            gate = self.root / "records/pilot"
+            policy_ref = {
+                "path": "records/pilot/response-policy.json",
+                "sha256": self.one_task.sha_file(gate / "response-policy.json"),
+            }
+            context = {
+                "manifest": {
+                    "path": "records/pilot/generation-manifest.json",
+                    "sha256": self.one_task.sha_file(gate / "generation-manifest.json"),
+                },
+                "policy": policy_ref,
+                "authorization": {
+                    "path": "records/pilot/generation-authorization.json",
+                    "sha256": self.one_task.sha_file(gate / "generation-authorization.json"),
+                },
+            }
+            verified, authority = _context(self.root, context)
+            self.assertEqual(verified["model"], manifest)
+            self.assertIn(policy_ref, authority["evidence"])
+            captured.update(context=context, authority=authority)
+            return backend
+
+        def execute(root, **kwargs):
+            return run_shard(root, purpose="pilot", shard=0, backend_factory=factory)
+
+        with (
+            patch.dict(os.environ, {"SLURM_JOB_ID": "12345", "SLURM_CLUSTER_NAME": "ice-slurm"}),
+            patch.object(
+                pilot,
+                "observe_job",
+                return_value=scheduler().replace("team18-pilot-0123456789ab", self.inputs["run_id"]),
+            ),
+            patch.object(pilot, "verify_environment"),
+            patch.object(pilot, "cache_environment"),
+            patch.object(self.one_task, "checkpoint", return_value={"fixture": True}),
+            patch.object(self.one_task, "device_check", return_value={"fixture": True}),
+            patch.object(
+                self.one_task.importlib,
+                "import_module",
+                return_value=SimpleNamespace(
+                    AutoTokenizer=SimpleNamespace(from_pretrained=lambda *a, **k: InertTokenizer())
+                ),
+            ),
+            patch.object(pilot, "execute", side_effect=execute),
+        ):
+            self.assertEqual(
+                self.one_task.run(self.root, self.inputs_dir, development=True)["completed_requests"], 6
+            )
+        self.assertEqual(len(backend.calls), 6)
+        attempts = list((self.root / "records/pilot/generations").rglob("attempt.json"))
+        self.assertEqual(len(attempts), 6)
+        for attempt in attempts:
+            self.assertEqual(json.loads(attempt.read_text())["authority"], captured["authority"])
+        before = {p: p.read_bytes() for p in (self.root / "records/pilot").rglob("*") if p.is_file()}
+        run_shard(
+            self.root,
+            purpose="pilot",
+            shard=0,
+            backend_factory=lambda m: self.fail("replay constructed backend"),
+        )
+        self.assertEqual(before, {p: p.read_bytes() for p in before})
+        policy = self.root / "records/pilot/response-policy.json"
+        policy.write_bytes(policy.read_bytes() + b"\n")
+        with self.assertRaises(ValueError):
+            authorize(self.root, "pilot")
+        # Original authorization cannot be repaired by retrospective opt-in.
+        self.assertEqual(
+            (self.root / "records/pilot/generation-authorization.json").read_bytes(),
+            before[self.root / "records/pilot/generation-authorization.json"],
+        )

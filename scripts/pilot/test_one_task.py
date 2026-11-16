@@ -475,5 +475,66 @@ class OneTaskTests(unittest.TestCase):
         )
 
 
+class ProspectivePackageTests(OneTaskTests):
+    def test_committed_package_is_reproducible_and_inactive(self) -> None:
+        import subprocess
+
+        from scripts.pilot import followup
+
+        source = self.root / "repository"
+        source.mkdir()
+        for name in (*followup.ENVELOPE_MEMBERS, "records/curation/mbpp-4-development.json"):
+            target = source / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT / name).read_bytes())
+        subprocess.run(["git", "init", "-q", str(source)], check=True)
+        subprocess.run(["git", "add", "."], cwd=source, check=True)
+        subprocess.run(
+            [
+                "git",
+                "-c",
+                "user.name=Inert fixture",
+                "-c",
+                "user.email=fixture@example.invalid",
+                "commit",
+                "-qm",
+                "fixture",
+            ],
+            cwd=source,
+            check=True,
+        )
+        run_id = "team18-pilot-0123456789ab"
+        manifests = [
+            followup.prepare_package(
+                source,
+                self.metadata,
+                self.environment,
+                self.root / name,
+                response_envelope=True,
+                run_id=run_id,
+            )
+            for name in ("first", "second")
+        ]
+        self.assertEqual(manifests[0], manifests[1])
+        self.assertEqual(
+            (self.root / "first/source.tar.gz").read_bytes(),
+            (self.root / "second/source.tar.gz").read_bytes(),
+        )
+        staged = self.root / "first/source"
+        self.assertFalse((staged / followup.APPROVAL).exists())
+        self.assertFalse((staged / "records/pilot/response-policy.json").exists())
+        self.assertFalse(manifests[0]["scope"]["approved"])
+        self.assertEqual(manifests[0]["scope"]["response_policy"], followup.response_policy())
+        with self.assertRaises(FileExistsError):
+            followup.prepare_package(
+                source,
+                self.metadata,
+                self.environment,
+                self.root / "first",
+                response_envelope=True,
+                run_id=run_id,
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 from scripts.quality import (
     CURATION_TYPE_FIXTURES,
+    ENVELOPE_RECORDS,
     HISTORICAL_SANDBOX_SOURCES,
     MBPP226_SOURCE,
     MBPP247_SOURCE,
@@ -23,10 +24,69 @@ from scripts.quality import (
     quality_paths,
     sandbox_fixture_digests,
     target_lock_pins,
+    verified_envelope_package_finding,
     verified_source_input_finding,
 )
 from scripts.quality import main as quality_main
 from scripts.repository_policy import check_branch, owner_for
+
+
+class EnvelopePackageScannerTests(unittest.TestCase):
+    def test_exact_fields_and_fail_closed_record_bindings(self):
+        import re
+
+        repository = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ENVELOPE_RECORDS:
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                raw = (repository / name).read_bytes()
+                target.write_bytes(raw)
+                entries = []
+                for number, line in enumerate(raw.decode().splitlines(), 1):
+                    match = re.fullmatch(r' *"[^"\n]+": "([a-f0-9]{40}|[a-f0-9]{64})",?', line)
+                    if match:
+                        entry = {
+                            "type": "Hex High Entropy String",
+                            "line_number": number,
+                            "hashed_secret": hashlib.sha1(match[1].encode()).hexdigest(),
+                        }
+                        self.assertTrue(verified_envelope_package_finding(name, entry, root), (name, number))
+                        entries.append(entry)
+                self.assertTrue(entries)
+                entry = entries[0]
+                for changes in (
+                    {"type": "Base64 High Entropy String"},
+                    {"line_number": 1},
+                    {"line_number": True},
+                    {"hashed_secret": hashlib.sha1(b"wrong").hexdigest()},
+                ):
+                    self.assertFalse(verified_envelope_package_finding(name, dict(entry, **changes), root))
+                self.assertFalse(verified_envelope_package_finding("elsewhere/package.json", entry, root))
+                for changed in (
+                    raw + b"\n",
+                    raw.replace(b'"version": 1', b'"version": 2'),
+                    raw[:-2] + b', "extra_sha256": "' + b"a" * 64 + b'"}\n',
+                    raw[:-2] + b', "version": 1}\n',
+                ):
+                    target.write_bytes(changed)
+                    self.assertFalse(verified_envelope_package_finding(name, entry, root))
+                target.write_bytes(raw)
+                saved = root / "ordinary.json"
+                saved.write_bytes(raw)
+                target.unlink()
+                target.symlink_to(saved)
+                self.assertFalse(verified_envelope_package_finding(name, entry, root))
+                target.unlink()
+                target.write_bytes(raw)
+                parent = target.parent
+                moved = root / "moved"
+                parent.rename(moved)
+                parent.symlink_to(moved, target_is_directory=True)
+                self.assertFalse(verified_envelope_package_finding(name, entry, root))
+                parent.unlink()
+                moved.rename(parent)
 
 
 class QualityInventoryTests(unittest.TestCase):
