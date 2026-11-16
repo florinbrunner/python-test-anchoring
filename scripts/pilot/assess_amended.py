@@ -51,7 +51,7 @@ IMPLEMENTATIONS = {
     "defect": "1aab02958bdf122c0bcd2594b0855e54e46f97fd20bca941b7fd67af91cbbbed",  # pragma: allowlist secret
 }
 RUNTIME = {
-    "config/sandbox/reusable-image.json": "1f6584359d34fe12907bd75e35d83fddcce4b9e799641cc9abec5f9351920ece",  # pragma: allowlist secret
+    "config/sandbox/reusable-image.json": "80eeeb172778fd9fbfda0e08937bc235d94ba90da6830a165d6a5ba279653b48",  # pragma: allowlist secret
     "config/sandbox/implementation-registry.json": "7d430207534c2cff7a6f18660dd78c91568913f99c653540a89f38fd85281f0d",
     "config/research.json": "ef974e656b106329a0f51778ac5b8a3783a8c005f811770873d0322d921b67d3",  # pragma: allowlist secret
 }

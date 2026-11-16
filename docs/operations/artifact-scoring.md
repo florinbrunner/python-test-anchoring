@@ -85,9 +85,10 @@ job outcome, manifest and receipt identities must first arrive through the appro
 collector and receive an independent exact-evidence review. Those identities are
 now available in the original 58,952-byte collection and independently reviewed.
 All six generation receipts and raw-byte identities are complete; suite validity,
-isolated assessment and scientific attribution remain unverified. Historical job
-7003345, its replay and the original 412 GPU seconds remain separate from this
-job's 293 allocated GPU seconds. Queue waiting time is not GPU allocation time.
+isolated assessment and scientific attribution remain unverified. The original
+logical run used 2 GPU seconds in job 6996949 and 410 in continuation 7003345;
+its replay and 412-second total remain separate from this job's 293 allocated
+GPU seconds. Queue waiting time is not GPU allocation time.
 
 T050 preserves the collector's actual `queue_exit=1` rather than rewriting it as
 success. The sole admitted nonzero queue case is the exact
@@ -105,9 +106,14 @@ Raw custody, generation directories and supplied implementation bytes are ignore
 by Git and host source discovery. Review summaries remain separately visible under
 `records/pilot/amended-7076654-review/`. Do not materialize a real archive before
 these exclusions and its exact collection review are accepted, or reserve a
-preparation against a stale runtime-image identity. The currently absent approved
-runtime must first follow the existing separately reviewed restoration procedure;
-the new task, archive and generation completion supply no execution authority.
+preparation against a stale runtime-image identity. The task, archive and
+generation completion supply no execution authority.
+The [restoration summary](../../records/pilot/amended-7076654-review/runtime-restoration.json)
+records the separately reviewed rebuild of the same immutable base and unchanged
+runtime inputs. Its new image identity is not a fresh boundary proof: image/source
+review and a separately authorized trusted probe must precede actual preparation
+and the later exact execution decision. Historical reference-validation pointers
+in the image manifest are explicitly historical.
 
 Run preparation from an owned isolated implementation worktree on the current
 claimed task's registered `work/florinbrunner/TNNN-eE-SESSION8` branch. T048 prepares

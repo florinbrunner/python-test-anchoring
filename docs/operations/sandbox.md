@@ -1030,3 +1030,30 @@ These checks are curation preparation, not model-generation results or execution
 approval. Changed suite or implementation bytes require review before changing
 this finite authorization. T032 retains registry, build and isolated validation
 ownership and must refresh its build/plan identities after normal integration.
+
+## Restored reusable image — November 15, 2026 Eastern
+
+T050's separately reviewed one-attempt restoration used the same immutable Python
+base, audited lock, 15 image-source inputs, 19 host-source inputs, registry and
+seccomp profile. The [compact restoration summary](../../records/pilot/amended-7076654-review/runtime-restoration.json)
+binds the exact private raw receipt, plan, script and source identities. The arm64
+image is 165,695,119 bytes and has identity
+`sha256:6085546b4300758cdb6f4ce5ddd05095e0ecb5e5e249a35f4ed746497301ee0e`.
+The successful build took 2.525 seconds; the whole recorded restoration took
+5.139 seconds. The approved default build-stage network mode resolved base
+metadata, and the unchanged locked pip-install layer was cached. No broader
+no-network or download-absence claim is made.
+
+All eight unrelated containers' selected identities/configurations match before
+and after. Their complete private snapshots, including mount and host paths,
+remain outside Git; the summary publishes only counts and snapshot identities.
+No unrelated container, image, volume, cache or daemon setting was changed.
+
+The current [reusable-image manifest](../../config/sandbox/reusable-image.json)
+binds this restored image and labels prior runtime/reference-validation pointers
+as historical. No fresh boundary probe or actual amended-run assessment is claimed
+by the restoration. The lead must still review the exact image/source, authorize
+the trusted probe, review the actual prepared collection and bind a distinct clean
+source-head execution decision before any generated Python is handled in the
+verified runtime. Runtime network, credential, host-mount and resource restrictions
+remain unchanged; a task claim or image build does not activate research execution.

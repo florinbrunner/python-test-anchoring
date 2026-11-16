@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "evidence_kind": "development runtime restoration; no live probe or assessment yet",
+  "task": "T050",
+  "worker_session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+  "source_commit": "git:6689caec23a25d10261bdb567ada0286648ddde6",
+  "started_at_utc": "2026-11-16T01:24:00.068421+00:00",
+  "completed_at_utc": "2026-11-16T01:24:05.249151+00:00",
+  "raw_private_receipt": {
+    "retained_path": ".agent-state/T050/runtime-restoration-01/receipt.json",
+    "bytes": 19759,
+    "identity": "sha256:3b77451b82a9f4b7b2381db7a3bc97ecf4dfe1553e2d33d413a9d546995aada5"
+  },
+  "prebuild_review_identity": "sha256:3b665ed1950e5429bfcb324a6cfde801be7f58090ac94b93dda21c462d413edf",
+  "script_identity": "sha256:96f39a7bf9bcf2aee30cfc7ef3f3abc4572dd41e1cd02a45472eb9ddda258f53",
+  "plan_identity": "sha256:a50714c7c727668407986b9b3f89f31a5c5e57490b714683cafbacb8313f8c60",
+  "prior_image_manifest_identity": "sha256:1f6584359d34fe12907bd75e35d83fddcce4b9e799641cc9abec5f9351920ece",
+  "restored_image_manifest_identity": "sha256:80eeeb172778fd9fbfda0e08937bc235d94ba90da6830a165d6a5ba279653b48",
+  "base_image": "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+  "prior_image_id": "sha256:4a776e801952e692ac7091f1d2fdf734e8ee5f8d35423216d58356ea2b8f4cc2",
+  "restored_image": {
+    "Id": "sha256:6085546b4300758cdb6f4ce5ddd05095e0ecb5e5e249a35f4ed746497301ee0e",
+    "Architecture": "arm64",
+    "Size": 165695119,
+    "Config": {
+      "Labels": {
+        "org.gatech.team18.task": "T002"
+      }
+    }
+  },
+  "image_source_count": 15,
+  "host_source_count": 19,
+  "source_snapshot_identity": "sha256:5cd32403a6df426541980babffec0f14aa96f86d454caca6058fa03d71dfbf2e",
+  "profile_identity": "sha256:c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+  "build": {
+    "returncode": 0,
+    "timed_out": false,
+    "overflow": false,
+    "client_reaped": true,
+    "elapsed_seconds": 2.525359458006278,
+    "build_outcome_requires_reconciliation": false
+  },
+  "build_output_identity": "sha256:87a6394e4cb6ae69fecae707efb1bfbbad7f4ce0e77472bb453e155318f26e15",
+  "network_observation": "Approved default build-stage networking was used. Raw output shows base metadata resolution and the unchanged locked pip-install layer CACHED; no broader no-network or download-absence claim is made. Runtime networking remains none.",
+  "unrelated_containers": {
+    "before_count": 8,
+    "after_count": 8,
+    "before_snapshot_identity": "sha256:3fa7e20350e8b05c3ad8926abcb55d6f882b922d659da89c5336fb5039b72b9a",
+    "after_snapshot_identity": "sha256:3fa7e20350e8b05c3ad8926abcb55d6f882b922d659da89c5336fb5039b72b9a",
+    "unchanged": true,
+    "privacy": "Full selected identities/configurations, including mounts and host paths, remain in the private raw receipt; they are not published here."
+  },
+  "total_elapsed_seconds": 5.138978292001411,
+  "canonical_manifest_update": "Only restored image identity/provenance metadata changes; the 15 image source hashes, 19 host hashes, immutable base, registry and seccomp profile are unchanged. Prior validation pointers are explicitly historical.",
+  "runtime_probe_executed": false,
+  "actual_collection_prepared": false,
+  "assessment_executed": false,
+  "execution_authorized": false,
+  "next_action": "Fresh image/source review, separately authorized trusted boundary probe, actual collection preparation review and distinct exact prepared/source-head execution decision remain required. No additional build or generated-source execution is authorized by this summary.",
+  "prebuild_reviewer_session": "580b1a5b-be08-473c-aa0a-b4a47849e98e"
+}

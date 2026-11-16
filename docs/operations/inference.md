@@ -431,8 +431,11 @@ The bounded adapter for retained job `7076654;ice-slurm` is
 `scripts/pilot/assess_amended.py`. Follow the
 [exact amended development handoff](artifact-scoring.md#exact-amended-development-handoff)
 for the collection-review schema, preparation, separate execution decision and T042
-snapshot commands. The approved collector's actual output and final byte identities
-remain pending. No task completion or preparation flag substitutes for that evidence.
+snapshot commands. The original 58,952-byte collector archive and all six completed
+generation receipts are independently byte-verified. Test validity, isolated
+reference/defect outcomes and attribution remain pending; generation completion
+does not establish any of them. No task completion or preparation flag substitutes
+for the distinct execution review.
 
 Preparation reads collector JSON and raw generation bytes without parsing or
 executing Python, and publishes only pending execution records in an owned isolated
@@ -441,4 +444,13 @@ assessment needs a distinct affirmative lead-reviewed exact-head execution decis
 and the existing verified sandbox path. Keep all six A/B seeds, partial attempts,
 infrastructure failures and raw receipts; stop on unresolved infrastructure without
 retrying or regenerating. Preserve the original amended source/input/owner records,
-job 7003345 evidence and its 412 historical GPU seconds unchanged.
+the historical logical run's evidence and 412 allocated GPU seconds unchanged:
+2 seconds in job 6996949 and 410 in continuation 7003345. The amended job's
+293 seconds are separate. Their 705-second sum covers two logical development runs
+and three known allocations, not the whole project's usage or new launch authority.
+
+The [restoration summary](../../records/pilot/amended-7076654-review/runtime-restoration.json)
+records the separately reviewed unchanged-input runtime rebuild. The image has a
+new identity; historical validation pointers do not prove its live boundary.
+Fresh image/source review and a separately authorized trusted probe remain required
+before actual preparation and the later exact prepared/source-head execution decision.
