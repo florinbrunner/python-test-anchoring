@@ -103596,6 +103596,50 @@
         },
         "task": "T051"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794799477,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+          "base": "main",
+          "epoch": 1,
+          "head": "61c42fd079e8eb566a2c026d3e238548837ec4bd",
+          "merge_commit": null,
+          "merged": false,
+          "pr": 162,
+          "same_repository": true,
+          "state": "open",
+          "task": "T050"
+        },
+        "op": "c5385f88-a171-4be2-be9a-67e636ec546b",
+        "pr": 162,
+        "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+        "task": "T050"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794802445,
+          "progress": "Catalog-only prerequisite registration PR159 merged atfdaace3 with fresh exact review and five green CI checks. T051 freshly claimed in its own worktree; exact historical-pointer correctionf41dfea passes462tests/four audits and fourteen inert old/restored/misbound-lineage probes. T050 actual evidence remains frozen6b360c0; lead finishes prerequisite integration then fullT050 rerun and submission. No research execution or policy change.",
+          "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+          "started_at": 1794790553
+        },
+        "op": "c5385f88-a171-4be2-be9a-67e636ec546b",
+        "state": "review",
+        "submission": {
+          "head": "61c42fd079e8eb566a2c026d3e238548837ec4bd",
+          "pr": 162,
+          "submitted_at": 1794799477
+        },
+        "task": "T050"
+      }
     }
   ],
   "intake": {
@@ -133064,6 +133108,28 @@
         "task": "_review"
       }
     },
+    "c5385f88-a171-4be2-be9a-67e636ec546b": {
+      "fingerprint": "583feedeaa65dec36b4d47550dddf1769164d2964080779dd219ec47dd5d08b6",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794802445,
+          "progress": "Catalog-only prerequisite registration PR159 merged atfdaace3 with fresh exact review and five green CI checks. T051 freshly claimed in its own worktree; exact historical-pointer correctionf41dfea passes462tests/four audits and fourteen inert old/restored/misbound-lineage probes. T050 actual evidence remains frozen6b360c0; lead finishes prerequisite integration then fullT050 rerun and submission. No research execution or policy change.",
+          "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+          "started_at": 1794790553
+        },
+        "op": "c5385f88-a171-4be2-be9a-67e636ec546b",
+        "state": "review",
+        "submission": {
+          "head": "61c42fd079e8eb566a2c026d3e238548837ec4bd",
+          "pr": 162,
+          "submitted_at": 1794799477
+        },
+        "task": "T050"
+      }
+    },
     "c5752236-6123-44e4-b1c7-f7750777636d": {
       "fingerprint": "aaa4e8d800b44e7ebd1f19ead1a070e31b315b0bb8b2bb1f21475a10112804fb",
       "result": {
@@ -145174,8 +145240,12 @@
         "execution-contract",
         "metrics-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "61c42fd079e8eb566a2c026d3e238548837ec4bd",
+        "pr": 162,
+        "submitted_at": 1794799477
+      },
       "title": "Admit and assess the exact retained amended development run"
     },
     "T051": {
