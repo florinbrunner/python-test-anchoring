@@ -101468,6 +101468,31 @@
         "task": "_catalog",
         "task_count": 50
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794790553,
+      "command": {
+        "action": "claim",
+        "op": "f5741fc4-5cae-4436-9f6c-7594180de02e",
+        "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+        "task": "T050"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794794153,
+          "progress": "claimed",
+          "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+          "started_at": 1794790553
+        },
+        "op": "f5741fc4-5cae-4436-9f6c-7594180de02e",
+        "state": "leased",
+        "submission": null,
+        "task": "T050"
+      }
     }
   ],
   "intake": {
@@ -137755,6 +137780,24 @@
         "task": "_intake"
       }
     },
+    "f5741fc4-5cae-4436-9f6c-7594180de02e": {
+      "fingerprint": "3bf97558ce2e8a96a28a0bc9eb4d4776d44d176465c3741f3d88d6781a9ef10c",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794794153,
+          "progress": "claimed",
+          "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+          "started_at": 1794790553
+        },
+        "op": "f5741fc4-5cae-4436-9f6c-7594180de02e",
+        "state": "leased",
+        "submission": null,
+        "task": "T050"
+      }
+    },
     "f5a3bddd-b267-4883-99e4-305cf5614f27": {
       "fingerprint": "d2caba7c43b1be91fd8d46b859810d70c00a89cc91008d1d54c8d2119e1b1d1e",
       "result": {
@@ -142660,20 +142703,26 @@
       "depends_on": [
         "T048"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T050",
       "issue": null,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794794153,
+        "progress": "claimed",
+        "session": "aed5b811-dd30-40d6-b3df-09232c292a70",
+        "started_at": 1794790553
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "execution-contract",
         "metrics-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Admit and assess the exact retained amended development run"
     }
