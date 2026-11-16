@@ -98,7 +98,7 @@ def ledger() -> dict[str, Any]:
                 "api",
                 f"repos/{REPO}/contents/ledger.json?ref=coordination",
                 "-H",
-                "Accept: application/vnd.github.raw+json",
+                "Accept: application/vnd.github.v3.raw",
             ],
             text=True,
         )

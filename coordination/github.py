@@ -56,8 +56,8 @@ class GitHub:
         return json.loads(body) if body.strip() else None, now
 
     def read_file(self, path: str, ref: str) -> tuple[dict[str, Any], int]:
-        # Raw JSON supports ledgers above the Contents API inline-base64 1MB limit.
-        return self.api(f"{self.prefix}/contents/{path}?ref={ref}", accept="application/vnd.github.raw+json")
+        # Raw media supports ledgers above the Contents API inline-base64 1MB limit.
+        return self.api(f"{self.prefix}/contents/{path}?ref={ref}", accept="application/vnd.github.v3.raw")
 
     def read(self) -> tuple[str, dict[str, Any], int]:
         ref, now = self.api(f"{self.prefix}/git/ref/heads/coordination")

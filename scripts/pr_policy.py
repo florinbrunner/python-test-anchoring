@@ -16,7 +16,7 @@ from scripts.repository_policy import check_branch
 def api(endpoint: str, raw: bool = False) -> Any:
     args = ["gh", "api", endpoint]
     if raw:
-        args += ["-H", "Accept: application/vnd.github.raw+json"]
+        args += ["-H", "Accept: application/vnd.github.v3.raw"]
     return json.loads(subprocess.check_output(args, text=True))
 
 

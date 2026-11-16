@@ -523,7 +523,7 @@ class LedgerTransportSizeTests(unittest.TestCase):
             state, now = remote.read_file("ledger.json", "a" * 40)
         self.assertEqual(state, {"events": []})
         self.assertEqual(now, 123)
-        self.assertEqual(api.call_args.kwargs["accept"], "application/vnd.github.raw+json")
+        self.assertEqual(api.call_args.kwargs["accept"], "application/vnd.github.v3.raw")
 
 
 class LeadReviewFixture:
