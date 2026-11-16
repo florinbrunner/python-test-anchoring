@@ -101628,6 +101628,50 @@
         "submission": null,
         "task": "T050"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794797497,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "50c23cee-9507-4d09-ac13-ea0e07bbbf4d",
+          "base": "main",
+          "epoch": 0,
+          "head": "a589ec05eb531fa3427816971e455db2e6656480",
+          "merge_commit": "a3b294477203fbdb6a98ab2fec7d70e8a9d488de",
+          "merged": false,
+          "pr": 159,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "a589ec05eb531fa3427816971e455db2e6656480",
+        "note": "Fresh exact-head reviewer verified one test-only correction. Current image retains source binding; archived runtime remains pinned to historical image, and a changed canonical pointer requires exact image/build/runtime/summary lineage. All 462 tests and four audits pass; actual restored pointer passes and five wrong/missing-lineage variants fail. No production, evidence or scientific-policy change.",
+        "op": "90fd7a42-65ac-4541-a780-775a301b282c",
+        "pr": 159,
+        "session": "2f540067-c015-4e3e-9216-c24f3fdeee77",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "90fd7a42-65ac-4541-a780-775a301b282c",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794797497,
+          "fix_rounds": 0,
+          "head": "a589ec05eb531fa3427816971e455db2e6656480",
+          "note": "Fresh exact-head reviewer verified one test-only correction. Current image retains source binding; archived runtime remains pinned to historical image, and a changed canonical pointer requires exact image/build/runtime/summary lineage. All 462 tests and four audits pass; actual restored pointer passes and five wrong/missing-lineage variants fail. No production, evidence or scientific-policy change.",
+          "pr": 159,
+          "recoveries": 0,
+          "session": "2f540067-c015-4e3e-9216-c24f3fdeee77",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -124577,6 +124621,26 @@
         "task": "T030"
       }
     },
+    "90fd7a42-65ac-4541-a780-775a301b282c": {
+      "fingerprint": "dee0ff9ef19303eaea98ffcfc4b71157366d0d8a7b0c444c798a1e79129d3d90",
+      "result": {
+        "action": "review",
+        "op": "90fd7a42-65ac-4541-a780-775a301b282c",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794797497,
+          "fix_rounds": 0,
+          "head": "a589ec05eb531fa3427816971e455db2e6656480",
+          "note": "Fresh exact-head reviewer verified one test-only correction. Current image retains source binding; archived runtime remains pinned to historical image, and a changed canonical pointer requires exact image/build/runtime/summary lineage. All 462 tests and four audits pass; actual restored pointer passes and five wrong/missing-lineage variants fail. No production, evidence or scientific-policy change.",
+          "pr": 159,
+          "recoveries": 0,
+          "session": "2f540067-c015-4e3e-9216-c24f3fdeee77",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "9158a64f-6c89-4938-84bd-3fe10c20e3b4": {
       "fingerprint": "7734aa155dcc97160dea45692ebd0c70baebdecd88fec6fa417ba163e6c44093",
       "result": {
@@ -140168,6 +140232,18 @@
       "pr": 158,
       "recoveries": 0,
       "session": "a3dfca10-2ba6-42e2-bf94-3017c7e1a5fa",
+      "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "159": {
+      "actor": "florinbrunner",
+      "at": 1794797497,
+      "fix_rounds": 0,
+      "head": "a589ec05eb531fa3427816971e455db2e6656480",
+      "note": "Fresh exact-head reviewer verified one test-only correction. Current image retains source binding; archived runtime remains pinned to historical image, and a changed canonical pointer requires exact image/build/runtime/summary lineage. All 462 tests and four audits pass; actual restored pointer passes and five wrong/missing-lineage variants fail. No production, evidence or scientific-policy change.",
+      "pr": 159,
+      "recoveries": 0,
+      "session": "2f540067-c015-4e3e-9216-c24f3fdeee77",
       "task": "ADMIN",
       "verdict": "accept"
     },
