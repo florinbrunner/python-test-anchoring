@@ -432,10 +432,13 @@ The bounded adapter for retained job `7076654;ice-slurm` is
 [exact amended development handoff](artifact-scoring.md#exact-amended-development-handoff)
 for the collection-review schema, preparation, separate execution decision and T042
 snapshot commands. The original 58,952-byte collector archive and all six completed
-generation receipts are independently byte-verified. Test validity, isolated
-reference/defect outcomes and attribution remain pending; generation completion
-does not establish any of them. No task completion or preparation flag substitutes
-for the distinct execution review.
+generation receipts are independently byte-verified. A separately reviewed one-shot
+assessment produced twelve complete reference/defect receipts: all six suites were
+rejected by the frozen grammar before pytest collection. The
+[actual summary](../../records/pilot/amended-7076654-review/actual-assessment.json)
+retains all six forbidden-suite zeros and the complete read-only scoring/replay
+handoff. No valid-suite sensitivity, designated-defect attribution or anchoring
+inference is supplied by this one-task development result.
 
 Preparation reads collector JSON and raw generation bytes without parsing or
 executing Python, and publishes only pending execution records in an owned isolated
@@ -452,5 +455,9 @@ and three known allocations, not the whole project's usage or new launch authori
 The [restoration summary](../../records/pilot/amended-7076654-review/runtime-restoration.json)
 records the separately reviewed unchanged-input runtime rebuild. The image has a
 new identity; historical validation pointers do not prove its live boundary.
-Fresh image/source review and a separately authorized trusted probe remain required
-before actual preparation and the later exact prepared/source-head execution decision.
+Fresh image/source, trusted-probe, actual-preparation and exact execution reviews
+were separately completed for the retained attempt. Both live execution gate paths
+are now absent; exact original gates remain in inactive custody. No repeat run or
+new generation is authorized. The full raw closure and independent byte-identical
+replay remain under primary `.agent-state/T050/final-evidence`, with separate
+restoration/authority/probe/preservation metadata retained under T050.

@@ -84,8 +84,12 @@ Preparation has no execution authority. The original collector archive, terminal
 job outcome, manifest and receipt identities must first arrive through the approved
 collector and receive an independent exact-evidence review. Those identities are
 now available in the original 58,952-byte collection and independently reviewed.
-All six generation receipts and raw-byte identities are complete; suite validity,
-isolated assessment and scientific attribution remain unverified. The original
+All six generation receipts and raw-byte identities are complete. The subsequent
+one-shot isolated assessment and read-only replay are recorded in the
+[actual development summary](../../records/pilot/amended-7076654-review/actual-assessment.json):
+all six suites were rejected by the frozen grammar before pytest collection and
+score zero with every cell retained. This supplies no valid-suite sensitivity,
+scientific attribution or anchoring conclusion. The original
 logical run used 2 GPU seconds in job 6996949 and 410 in continuation 7003345;
 its replay and 412-second total remain separate from this job's 293 allocated
 GPU seconds. Queue waiting time is not GPU allocation time.
@@ -111,9 +115,25 @@ generation completion supply no execution authority.
 The [restoration summary](../../records/pilot/amended-7076654-review/runtime-restoration.json)
 records the separately reviewed rebuild of the same immutable base and unchanged
 runtime inputs. Its new image identity is not a fresh boundary proof: image/source
-review and a separately authorized trusted probe must precede actual preparation
-and the later exact execution decision. Historical reference-validation pointers
-in the image manifest are explicitly historical.
+review and a separately authorized trusted probe precede actual preparation and
+the later exact execution decision. Those distinct reviews were completed for the
+one retained attempt. Historical reference-validation pointers in the image
+manifest remain explicitly historical.
+
+That attempt now has twelve complete reference/defect outer receipts, all reporting
+`grammar_rejected`, zero collected cases and 24 exact-owned probe/request container
+removals. Both live execution gates were removed after their original bytes were
+preserved in inactive custody. The complete 122-file, 917,296-byte scoring/replay
+closure remains outside Git under primary `.agent-state/T050/final-evidence`;
+independent replay byte-matches both original outputs. Separate raw authority,
+restoration, probe and preservation records remain retained under primary T050.
+Do not repeat preparation or execution in a new directory: no repair, regeneration,
+additional assessment or retry is authorized by these results or inactive records.
+
+The trusted report does not retain a finer syntax cause. Late unrelated-container
+snapshots differ in two start times after assessment completion; their cause is
+unestablished. This does not contradict the reviewed exact-owned cleanup, but it
+does not prove uninterrupted preservation of unrelated services over the full interval.
 
 Run preparation from an owned isolated implementation worktree on the current
 claimed task's registered `work/florinbrunner/TNNN-eE-SESSION8` branch. T048 prepares

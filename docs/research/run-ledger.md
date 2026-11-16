@@ -7,7 +7,7 @@ original source, raw output, receipt and historical scoring evidence is preserve
 | Logical development run | Known Slurm allocations | Allocated GPU seconds | Current evidence status |
 | --- | --- | --- | --- |
 | `team18-pilot-a44bdbd330e0` | Initial job 6996949: 2 seconds; continuation 7003345: 410 seconds | 412 | Historical strict-format-invalid outputs and replay remain unchanged |
-| `team18-pilot-d31990eb2274` | Job 7076654;ice-slurm: 293 seconds | 293 | Six completed A/B generation receipts and raw-byte identities verified; isolated assessment and scientific quality remain pending |
+| `team18-pilot-d31990eb2274` | Job 7076654;ice-slurm: 293 seconds | 293 | Six completed A/B generations; one isolated assessment rejects all six under the frozen grammar; all six forbidden zeros replay unchanged |
 
 The sum is 705 seconds for these two logical runs and three known allocations.
 It does not establish total project usage, refund prior allocations or authorize
@@ -24,10 +24,15 @@ remain outside Git. Incomplete transfer attachments are retained as transfer
 history, not alternative generation attempts or evidence of missing requests.
 
 T050's [runtime restoration summary](../../records/pilot/amended-7076654-review/runtime-restoration.json)
-records a separately reviewed unchanged-input rebuild. It does not establish a
-live boundary probe, authorize execution or fill assessment/attribution cells.
+records the separately reviewed unchanged-input rebuild as pre-assessment history.
+The [actual assessment summary](../../records/pilot/amended-7076654-review/actual-assessment.json)
+records the later distinct reviews, trusted probes and twelve complete outer
+receipts. Zero pytest cases were collected; all six suites were grammar-rejected.
 The [exact handoff](../operations/artifact-scoring.md#exact-amended-development-handoff)
 retains all six cells: completed invalid suites remain zero, while missing evidence,
 infrastructure failure and unresolved designated-defect attribution remain unresolved.
-No pilot sensitivity or anchoring conclusion is claimed before that evidence and
-the separate human scientific obligations are complete.
+Scoring and reproduction are complete for this six-cell development snapshot and
+independently byte-match from the retained raw closure. The numerical A/B difference
+is zero because both three-seed conditions contain only forbidden-suite zeros.
+No informative confidence interval, valid-suite sensitivity or anchoring conclusion
+is claimed. Required human scientific obligations and the full study remain separate.

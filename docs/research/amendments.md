@@ -150,3 +150,28 @@ the amended job 7076654 used 293 seconds. The 705-second sum covers those two
 logical development runs and three known allocations, not the whole project's
 GPU use; no refund or additional launch authority follows. November 19 readiness
 and November 26 recovery remain targets, not claims of completed research.
+
+## Amended development assessment recorded — November 15, 2026 Eastern
+
+T050 subsequently completed one distinctly reviewed isolated assessment on source
+`0c5f01575aa4faa5e0ef75bae62f982723265a08`, after the image/source, fixed-probe,
+collection/preparation and exact execution decisions. The
+[actual evidence summary](../../records/pilot/amended-7076654-review/actual-assessment.json)
+binds the prepared bytes, twelve outer receipts, plan/snapshot, scoring/replay and
+independent reviews. All six A/B cells at seeds 11, 22 and 33 are retained as
+forbidden-suite zeros: the frozen grammar rejected every suite before pytest
+collection, with no finer syntax cause retained. No suite or policy was repaired,
+regenerated, narrowed or rescored after observing this result.
+
+The reviewed raw closure is retained outside Git and independently reproduces both
+original output files byte for byte. Both live execution gate paths are absent;
+their exact original bytes remain in inactive custody. The 24 exact-owned
+assessment probe/request containers were removed. A later unrelated-container
+snapshot has two changed start times after assessment completion, with cause
+unestablished; no whole-interval preservation or causal conclusion is claimed.
+
+This is a one-task development result. Its all-zero difference and degenerate
+bootstrap do not establish valid-suite sensitivity, anchoring or a held-out effect.
+The primary A–B rule, scoring/grammar, generation/source/owner evidence and historical
+outcomes remain unchanged. This record grants no retry, new generation or protocol
+change and supplies no human scientific approval or November 19/26 readiness claim.

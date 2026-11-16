@@ -1051,9 +1051,48 @@ No unrelated container, image, volume, cache or daemon setting was changed.
 
 The current [reusable-image manifest](../../config/sandbox/reusable-image.json)
 binds this restored image and labels prior runtime/reference-validation pointers
-as historical. No fresh boundary probe or actual amended-run assessment is claimed
-by the restoration. The lead must still review the exact image/source, authorize
-the trusted probe, review the actual prepared collection and bind a distinct clean
-source-head execution decision before any generated Python is handled in the
-verified runtime. Runtime network, credential, host-mount and resource restrictions
-remain unchanged; a task claim or image build does not activate research execution.
+as historical. The restoration record alone supplies no fresh boundary or assessment
+proof. The later image/source, trusted-probe, collection and exact clean-source
+execution reviews were separate prerequisites for the actual result below. Runtime
+network, credential, host-mount and resource restrictions remain unchanged; a task
+claim or image build does not activate research execution.
+
+The restoration record's `source_snapshot_identity` hashes this exact object:
+
+```python
+payload = {
+    "image_inputs": manifest["inputs_sha256"],
+    "host_inputs": manifest["host_inputs_sha256"],
+}
+raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+identity = "sha256:" + hashlib.sha256(raw).hexdigest()
+```
+
+Default `ensure_ascii=True` applies. There is no trailing newline. The unchanged
+15 image and 19 host entries encode to 3,833 bytes and produce the recorded
+`sha256:5cd32403a6df426541980babffec0f14aa96f86d454caca6058fa03d71dfbf2e`.
+The original pre-assessment restoration JSON remains unchanged.
+
+## Actual amended development assessment
+
+The [actual evidence summary](../../records/pilot/amended-7076654-review/actual-assessment.json)
+records the one reviewed attempt on source `0c5f01575aa4faa5e0ef75bae62f982723265a08`.
+All twelve reference/defect requests completed under the verified restricted
+runtime. Each rejected its suite as `grammar_rejected` before pytest collection;
+all six cells remain scored forbidden zeros. The trusted report retains no finer
+syntax explanation. Twenty-four exact-owned probe/request container removals are
+verified, and the separately reviewed initial fixed probe was cleaned too.
+
+Build-stage and initial-probe unrelated snapshots matched. A later strict snapshot
+does not match: two unchanged-identity services restarted after assessment ended
+at 02:05:37 UTC on November 16. Retained chronology places the earliest selected
+restart event more than 225 seconds later; cause and continuous foreign-container
+state between snapshots are not established. No whole-interval preservation or
+causal claim is made. The later observation does not contradict exact-owned
+assessment completion and cleanup.
+
+Live execution authorization and decision files were removed after preserving
+their exact bytes in inactive custody. The outside-Git retained closure independently
+replays the original scoring and reproduction outputs byte for byte. No repair,
+regeneration, additional execution or grammar change is authorized; this development
+result supplies no valid-suite sensitivity, anchoring or human scientific verdict.
