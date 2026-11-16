@@ -110567,6 +110567,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794859897,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e7ad6b96-a67f-424c-b1ff-b0ecf0ac2392",
+          "base": "main",
+          "epoch": 1,
+          "head": "ed7fcfa2165d3632f1445572614e67889405e78c",
+          "merge_commit": "52962a20cf3a0bce7faf3413ea595a765ab4ef4e",
+          "merged": true,
+          "pr": 170,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T056"
+        },
+        "op": "bc614f7b-8c10-4770-bbf7-2cdba5d96fc1",
+        "pr": 170,
+        "task": "T056"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794861894,
+          "progress": "Prospective package mode and original pre-output policy binding implemented; 50 inert pilot/legacy tests pass; preparing deterministic inventory and narrow scanner fields",
+          "session": "e7ad6b96-a67f-424c-b1ff-b0ecf0ac2392",
+          "started_at": 1794857972
+        },
+        "op": "bc614f7b-8c10-4770-bbf7-2cdba5d96fc1",
+        "state": "done",
+        "submission": {
+          "head": "ed7fcfa2165d3632f1445572614e67889405e78c",
+          "pr": 170,
+          "submitted_at": 1794859427
+        },
+        "task": "T056"
+      }
     }
   ],
   "intake": {
@@ -140215,6 +140257,28 @@
         "task": "_intake"
       }
     },
+    "bc614f7b-8c10-4770-bbf7-2cdba5d96fc1": {
+      "fingerprint": "b6679ba3ce6c8a6f077ab8bd3a11cb73469fb3df6615de29fc1229e80054661e",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794861894,
+          "progress": "Prospective package mode and original pre-output policy binding implemented; 50 inert pilot/legacy tests pass; preparing deterministic inventory and narrow scanner fields",
+          "session": "e7ad6b96-a67f-424c-b1ff-b0ecf0ac2392",
+          "started_at": 1794857972
+        },
+        "op": "bc614f7b-8c10-4770-bbf7-2cdba5d96fc1",
+        "state": "done",
+        "submission": {
+          "head": "ed7fcfa2165d3632f1445572614e67889405e78c",
+          "pr": 170,
+          "submitted_at": 1794859427
+        },
+        "task": "T056"
+      }
+    },
     "bd08a1d6-16ea-42bc-97a6-b125ad6e1934": {
       "fingerprint": "3225455454804de17814ed063b501b9115dff8a8d977a8f8bc4e5ce265e0a2c6",
       "result": {
@@ -153593,13 +153657,14 @@
         "session": "e7ad6b96-a67f-424c-b1ff-b0ecf0ac2392",
         "started_at": 1794857972
       },
+      "merge_commit": "52962a20cf3a0bce7faf3413ea595a765ab4ef4e",
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "inference-runtime",
         "compute-preflight"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "ed7fcfa2165d3632f1445572614e67889405e78c",
         "pr": 170,
