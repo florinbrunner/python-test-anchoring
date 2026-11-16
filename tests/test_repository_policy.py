@@ -1747,8 +1747,8 @@ class Batch04ScannerTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            for source in preparation.SOURCE_IDENTITIES:
-                name = f"{preparation.RECORDS}/sources/{source}"
+            for source_name in preparation.SOURCE_IDENTITIES:
+                name = f"{preparation.RECORDS}/sources/{source_name}"
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(preparation.read(name))
