@@ -105515,6 +105515,31 @@
         "task": "_catalog",
         "task_count": 52
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794801775,
+      "command": {
+        "action": "claim",
+        "op": "e487b09e-beab-4378-b616-dd7e9f0e3057",
+        "session": "216f209b-aad0-4944-a03f-1b31a3b1b327",
+        "task": "T052"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794805375,
+          "progress": "claimed",
+          "session": "216f209b-aad0-4944-a03f-1b31a3b1b327",
+          "started_at": 1794801775
+        },
+        "op": "e487b09e-beab-4378-b616-dd7e9f0e3057",
+        "state": "leased",
+        "submission": null,
+        "task": "T052"
+      }
     }
   ],
   "intake": {
@@ -139543,6 +139568,24 @@
         "task": "T030"
       }
     },
+    "e487b09e-beab-4378-b616-dd7e9f0e3057": {
+      "fingerprint": "c145dccb591b598c5c0940e9385397db943f7726102902415f0760e979e4cc00",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794805375,
+          "progress": "claimed",
+          "session": "216f209b-aad0-4944-a03f-1b31a3b1b327",
+          "started_at": 1794801775
+        },
+        "op": "e487b09e-beab-4378-b616-dd7e9f0e3057",
+        "state": "leased",
+        "submission": null,
+        "task": "T052"
+      }
+    },
     "e4f46cf5-21b3-430c-b292-ddeda8b6fe7c": {
       "fingerprint": "d0e9733fbe6722a5abbcf5d8595670d9fde8bb723066c65d9e4accf8777f9c57",
       "result": {
@@ -147358,20 +147401,26 @@
         "T042",
         "T050"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T052",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794805375,
+        "progress": "claimed",
+        "session": "216f209b-aad0-4944-a03f-1b31a3b1b327",
+        "started_at": 1794801775
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "execution-contract",
         "metrics-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Add prospective single-fence response admission with raw provenance"
     }
