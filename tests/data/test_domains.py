@@ -285,6 +285,7 @@ class EqualityTreeTests(unittest.TestCase):
         return value
 
     def test_empty_selector_exact_types_and_mixed_nested_values(self):
+        element: Any
         for element in (None, False, 1, -0.0, "🧪", [], [None, True, 1, 1.0, "x", []]):
             for selector in ([], [element], [element] * 100):
                 self.assertTrue(accepts_input(EQUALITY_TREE_DOMAIN, [selector, element]))
@@ -345,6 +346,7 @@ class EqualityTreeTests(unittest.TestCase):
 
     def test_bounds_and_wrong_arity(self):
         args: Any
+        element: Any
         for element in (-1_000_000, 1_000_000, -1_000_000.0, 1_000_000.0, "🧪" * 4096):
             self.assertTrue(accepts_input(EQUALITY_TREE_DOMAIN, [[element], element]))
         for element in (
@@ -371,6 +373,15 @@ class EqualityTreeTests(unittest.TestCase):
             decode_witness(EQUALITY_TREE_DOMAIN, ([], None), arguments=True)
 
     def test_custom_objects_and_subclasses_never_run_hooks(self):
+        args: Any
+
+        class HostileMeta(type):
+            def __eq__(cls, other):
+                raise AssertionError("custom metaclass equality")
+
+        class HostileClass(metaclass=HostileMeta):
+            pass
+
         class Hooks:
             def __eq__(self, other):
                 raise AssertionError("custom equality")
@@ -397,7 +408,15 @@ class EqualityTreeTests(unittest.TestCase):
             def __iter__(self):
                 raise AssertionError("custom iteration")
 
-        for value in (Hooks(), IntSubclass(1), FloatSubclass(1), StrSubclass("x"), ListSubclass()):
+        for value in (
+            HostileClass(),
+            Hooks(),
+            IntSubclass(1),
+            FloatSubclass(1),
+            StrSubclass("x"),
+            ListSubclass(),
+        ):
+            self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, value))
             for args in ([[], value], [[value], value], [[], [value]], [value, None]):
                 self.assertFalse(accepts_input(EQUALITY_TREE_DOMAIN, args))
                 for transport in (encode_witness, decode_witness):

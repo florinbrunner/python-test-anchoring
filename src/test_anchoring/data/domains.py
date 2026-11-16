@@ -44,7 +44,7 @@ def _equality_tree_arguments(args: Any) -> bool:
     An active-path set rejects cycles while allowing shared acyclic values. Each
     occurrence consumes the same budget, so aliases cannot evade traversal bounds.
     """
-    if type(args) not in (list, tuple) or len(args) != 2:
+    if (type(args) is not list and type(args) is not tuple) or len(args) != 2:
         return False
     selector, element = args
     if type(selector) is not list or len(selector) > 100:
@@ -71,7 +71,7 @@ def _equality_tree_arguments(args: Any) -> bool:
                 active.remove(identity)
         if type(value) is str:
             return len(value) <= 4096
-        if type(value) in (int, float):
+        if type(value) is int or type(value) is float:
             return (type(value) is int or math.isfinite(value)) and -1_000_000 <= value <= 1_000_000
         return value is None or type(value) is bool
 
@@ -86,6 +86,8 @@ def require_domain(domain_id: Any) -> None:
 def accepts_input(domain_id: str, args: Any) -> bool:
     """Inspect values without calling a reference or testing its result."""
     require_domain(domain_id)
+    if domain_id == EQUALITY_TREE_DOMAIN:
+        return _equality_tree_arguments(args)
     if domain_id == LEGACY_DOMAIN:
         # Preserve the historical predicate, including its container acceptance.
         if not isinstance(args, (list, tuple)) or len(args) != 2:
@@ -99,8 +101,6 @@ def accepts_input(domain_id: str, args: Any) -> bool:
         )
     if type(args) not in (list, tuple):
         return False
-    if domain_id == EQUALITY_TREE_DOMAIN:
-        return _equality_tree_arguments(args)
     if domain_id == "bounded_pair_differences_v1":
         return (
             len(args) == 2

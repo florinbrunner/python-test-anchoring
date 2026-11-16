@@ -4,6 +4,7 @@ import json
 import unittest
 from copy import deepcopy
 from pathlib import Path
+from typing import Any
 
 from src.test_anchoring.data import DataTask, validate_disjoint
 from src.test_anchoring.data.domains import EQUALITY_TREE_DOMAIN, decode_witness, encode_witness
@@ -191,6 +192,8 @@ class DataContractTests(unittest.TestCase):
             self.assertEqual(task.material_sha256, review["material_sha256"])
 
     def test_equality_tree_inert_record_roundtrip_and_validation(self):
+        malformed: Any
+        value: Any
         element = [None, -0.0, [True, "🧪", [1.0]]]
         args = [[element], element]
         record = self.family_record(EQUALITY_TREE_DOMAIN, args, True, False)
