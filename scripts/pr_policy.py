@@ -10,13 +10,12 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from coordination.github import GitHub
 from scripts.repository_policy import check_branch
 
 
-def api(endpoint: str, raw: bool = False) -> Any:
+def api(endpoint: str) -> Any:
     args = ["gh", "api", endpoint]
-    if raw:
-        args += ["-H", "Accept: application/vnd.github.v3.raw"]
     return json.loads(subprocess.check_output(args, text=True))
 
 
@@ -93,8 +92,8 @@ def relevant(state: dict[str, Any], task: str, pr: int) -> dict[str, Any]:
 def main() -> None:
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     repo = os.environ["GITHUB_REPOSITORY"]
-    ref = api(f"repos/{repo}/git/ref/heads/coordination")["object"]["sha"]
-    state = api(f"repos/{repo}/contents/ledger.json?ref={ref}", raw=True)
+    github = GitHub(repo)
+    ref, state, _ = github.read()
     pr_number = event["number"]
     # Fetch current PR, not an obsolete webhook payload.
     expected_head = event["pull_request"]["head"]["sha"]
@@ -116,7 +115,7 @@ def main() -> None:
     key = check(event, state, files, policy)
     latest_ref = api(f"repos/{repo}/git/ref/heads/coordination")["object"]["sha"]
     if latest_ref != ref:
-        latest = api(f"repos/{repo}/contents/ledger.json?ref={latest_ref}", raw=True)
+        latest, _ = github.read_file("ledger.json", latest_ref)
         # Unrelated workers' heartbeats should not invalidate this PR's acceptance.
         assert relevant(state, key, pr_number) == relevant(latest, key, pr_number), (
             "This PR's task/review changed; rerun"
