@@ -527,3 +527,30 @@ it does not independently establish extraction. The helper plus externally
 reviewed evidence supply that chain. Existing scientific reviews, budgets and
 separate execution gates remain required. Never pool historical and prospective
 admission rates as one protocol.
+
+## Next prospective-envelope development package
+
+T056 adds `--response-envelope --run-id team18-pilot-<12 hex digits>` to the existing
+follow-up preparation command. The explicit run ID allows byte-identical local
+reproduction. Without that option, historical input, approval and replay behavior
+remain unchanged. The new option includes the response helper in the committed
+source inventory and binds the approved policy ID, proposal and all-request scope
+into the inactive owner template. It does not require offline tokenization.
+
+The [prepared package record](../../records/pilot/development-envelope-check/README.md)
+identifies the exact source, public inputs, archive, manual command and custody.
+On PACE, the existing tokenizer/rendered-manifest freeze runs first. The runner then
+writes `response-policy.json` once, with that exact manifest reference, and includes
+its exact reference in the original `generation-authorization.json` before calling
+the generation driver. Every original attempt therefore retains the same authority.
+No policy file is shipped in the local archive, and no historical output can opt
+in through a later marker or edited approval.
+
+The remaining owner decision must bind this exact source/input/policy scope and an
+additional inclusive reservation of 3,600 GPU seconds. Known historical usage is
+412 initial seconds plus 293 seconds for job 7076654, or 705 known seconds; this is
+not a whole-project remaining balance. The prepared approval stays `false` until
+the lead verifies an explicit human decision. Reference qualification and its human
+reviews are independent of this six-request Mbpp/4 package. Keep all twelve old
+zeros and original raw evidence unchanged. An uncertain submission requires
+reconciliation of the same intent and job; it never permits automatic resubmission.
