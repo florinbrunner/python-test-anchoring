@@ -107930,6 +107930,31 @@
         },
         "task": "T053"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794820700,
+      "command": {
+        "action": "claim",
+        "op": "6bcfac68-25b0-4340-be39-8fd7f218a740",
+        "session": "c36cf05f-5a38-4344-a8da-2c5fb88df56c",
+        "task": "T054"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794824300,
+          "progress": "claimed",
+          "session": "c36cf05f-5a38-4344-a8da-2c5fb88df56c",
+          "started_at": 1794820700
+        },
+        "op": "6bcfac68-25b0-4340-be39-8fd7f218a740",
+        "state": "leased",
+        "submission": null,
+        "task": "T054"
+      }
     }
   ],
   "intake": {
@@ -125743,6 +125768,24 @@
         },
         "op": "6ba0d34b-f6a2-4e52-83be-7ecf0e804ac7",
         "task": "_intake"
+      }
+    },
+    "6bcfac68-25b0-4340-be39-8fd7f218a740": {
+      "fingerprint": "d27a97140db5b46aa51594283d6d7e565a8e4e3eca2e2507347c638217beefec",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794824300,
+          "progress": "claimed",
+          "session": "c36cf05f-5a38-4344-a8da-2c5fb88df56c",
+          "started_at": 1794820700
+        },
+        "op": "6bcfac68-25b0-4340-be39-8fd7f218a740",
+        "state": "leased",
+        "submission": null,
+        "task": "T054"
       }
     },
     "6bd3152e-ab95-4cdc-acbe-f308855a9932": {
@@ -150301,19 +150344,25 @@
       "depends_on": [
         "T053"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T054",
       "issue": null,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794824300,
+        "progress": "claimed",
+        "session": "c36cf05f-5a38-4344-a8da-2c5fb88df56c",
+        "started_at": 1794820700
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "reference-batch04-preparation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare nine inactive reference-validation plans and independent oracle checks"
     }
