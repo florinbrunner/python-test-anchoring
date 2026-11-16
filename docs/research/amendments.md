@@ -110,3 +110,68 @@ uses fresh identifiers and write-once state and may test development formatting 
 validity; it is not an unbiased held-out comparison or anchoring result. No later
 candidate, evaluation task or favorable seed is selected, and no prior suite is
 repaired or regenerated under its old identity.
+
+## Runtime restoration — November 15, 2026 Eastern
+
+Author: Florin-authorized Codex worker, T050. This entry is recorded before any
+assessment of the amended development run `team18-pilot-d31990eb2274`. Its original
+six A/B outputs already exist in unchanged retained custody; generation receipts
+and byte identities have been independently reviewed, but suite validity,
+reference/defect execution, attribution and scientific quality remain unassessed.
+This restoration is not represented as a pre-exposure experimental choice.
+
+The approved course runtime image was absent from the local Docker store. A fresh
+exact pre-build review authorized one restoration under the existing immutable-base,
+audited-lock and minimal-context procedure. The build ran at 01:24 UTC on November 16
+(20:24 Eastern on November 15). The
+[restoration summary](../../records/pilot/amended-7076654-review/runtime-restoration.json)
+binds the exact private raw receipt, reviewed script/plan, source commit and image.
+The restored arm64 image has a new identity while all 15 image inputs, 19 host
+inputs, the implementation registry, immutable base and seccomp profile remain
+unchanged. All eight unrelated containers' selected identities/configurations
+match before and after; their private mount/host paths are not published here.
+The build log shows base metadata resolution and a cached locked pip-install layer;
+no broader claim of zero network access or absent downloads is inferred.
+
+The current image manifest and adapter bind the new exact identity. Prior
+reference-validation receipts are retained and explicitly labeled historical;
+they do not prove this restored image's live boundary. A fresh image/source review,
+separately authorized trusted probe, exact collection/preparation review and distinct
+prepared/source-head execution decision remain required. This entry and the build
+grant no generated-code execution authority.
+
+The original generation archive, source/input/model/tokenizer/environment/prompt/
+owner records, request order and seeds remain unchanged. No suite is repaired,
+regenerated or selected, and no execution feedback returns to generation. The
+primary A–B decision rule, strict grammar/scoring, 20/100 task split, required
+two-human scientific validation and evaluation freeze remain unchanged. Original
+allocation usage is 2 seconds for job 6996949 plus 410 for continuation 7003345;
+the amended job 7076654 used 293 seconds. The 705-second sum covers those two
+logical development runs and three known allocations, not the whole project's
+GPU use; no refund or additional launch authority follows. November 19 readiness
+and November 26 recovery remain targets, not claims of completed research.
+
+## Amended development assessment recorded — November 15, 2026 Eastern
+
+T050 subsequently completed one distinctly reviewed isolated assessment on source
+`0c5f01575aa4faa5e0ef75bae62f982723265a08`, after the image/source, fixed-probe,
+collection/preparation and exact execution decisions. The
+[actual evidence summary](../../records/pilot/amended-7076654-review/actual-assessment.json)
+binds the prepared bytes, twelve outer receipts, plan/snapshot, scoring/replay and
+independent reviews. All six A/B cells at seeds 11, 22 and 33 are retained as
+forbidden-suite zeros: the frozen grammar rejected every suite before pytest
+collection, with no finer syntax cause retained. No suite or policy was repaired,
+regenerated, narrowed or rescored after observing this result.
+
+The reviewed raw closure is retained outside Git and independently reproduces both
+original output files byte for byte. Both live execution gate paths are absent;
+their exact original bytes remain in inactive custody. The 24 exact-owned
+assessment probe/request containers were removed. A later unrelated-container
+snapshot has two changed start times after assessment completion, with cause
+unestablished; no whole-interval preservation or causal conclusion is claimed.
+
+This is a one-task development result. Its all-zero difference and degenerate
+bootstrap do not establish valid-suite sensitivity, anchoring or a held-out effect.
+The primary A–B rule, scoring/grammar, generation/source/owner evidence and historical
+outcomes remain unchanged. This record grants no retry, new generation or protocol
+change and supplies no human scientific approval or November 19/26 readiness claim.

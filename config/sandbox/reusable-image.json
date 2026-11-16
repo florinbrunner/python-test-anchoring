@@ -21,7 +21,7 @@
     "src/test_anchoring/execution/restricted_image.py": "80612d86ac88a9a3edf27fbd86b29e011fcda4f89734d95da040ad221309e9c9",
     "src/test_anchoring/execution/restricted_launcher.py": "2a5193a2986d9ec9b5512fb25af282c92436d9af33c329bba5e2741508e0d451"
   },
-  "image_id": "sha256:4a776e801952e692ac7091f1d2fdf734e8ee5f8d35423216d58356ea2b8f4cc2",
+  "image_id": "sha256:6085546b4300758cdb6f4ce5ddd05095e0ecb5e5e249a35f4ed746497301ee0e",
   "inputs_sha256": {
     "config/sandbox/implementation-registry.json": "7d430207534c2cff7a6f18660dd78c91568913f99c653540a89f38fd85281f0d",
     "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
@@ -40,10 +40,15 @@
     "src/test_anchoring/execution/restricted_runtime.py": "0b610ba037c335f520df75bf94321f759bdcdcc08f6ea4f30188f6da1782b26c"
   },
   "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
-  "evidence_type": "Reusable runtime image with isolated development reference validation; engineering evidence, not research activation",
+  "evidence_type": "Restored reusable image from unchanged approved inputs; fresh runtime probe and assessment remain separately gated",
   "architecture": "arm64",
   "size_bytes": 165695119,
-  "build_receipt": "records/curation/development-reference-batch-03-validation/build-01.json",
-  "runtime_receipt": "records/curation/development-reference-batch-03-validation/attempt-01/runtime.json",
-  "validation_summary": "records/curation/development-reference-batch-03-validation/attempt-01/summary.json"
+  "build_receipt": "records/pilot/amended-7076654-review/runtime-restoration.json",
+  "historical_validation": {
+    "image_id": "sha256:4a776e801952e692ac7091f1d2fdf734e8ee5f8d35423216d58356ea2b8f4cc2",
+    "evidence_status": "Historical source/reference validation; these receipts do not establish runtime verification for the restored image",
+    "runtime_receipt": "records/curation/development-reference-batch-03-validation/attempt-01/runtime.json",
+    "validation_summary": "records/curation/development-reference-batch-03-validation/attempt-01/summary.json",
+    "build_receipt": "records/curation/development-reference-batch-03-validation/build-01.json"
+  }
 }

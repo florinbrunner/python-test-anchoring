@@ -133,6 +133,45 @@ class AmendedFixture:
             },
         )
 
+    def terminal_absence(self):
+        """Authored accounting and inert generations model the reviewed terminal case."""
+        for ordinal in range(6):
+            self.generation(ordinal)
+        self.data["collection/status.txt"] = b"checksum_exit=0\naccounting_exit=0\nqueue_exit=1\n"
+        self.data["collection/queue.txt"] = b"CLUSTER: ice-slurm\n"
+        self.data["collection/queue.stderr"] = b"slurm_load_jobs error: Invalid job id specified\n"
+        self.data["collection/accounting.stderr"] = b""
+        self.data["collection/accounting.txt"] = (
+            "JobIDRaw|JobName|User|Cluster|State|ExitCode|ElapsedRaw|AllocCPUS|ReqMem|"
+            "AllocTRES|Submit|Start|End|TimelimitRaw\n"
+            f"7076654|{a.RUN}|fbrunner3|ice-slurm|COMPLETED|0:0|10|8|32G|"
+            "billing=8,cpu=8,gres/gpu:a100=1,gres/gpu=1,mem=32G,node=1|"
+            "2026-11-15T01:00:00|2026-11-15T02:00:00|2026-11-15T02:00:10|60\n"
+            "7076654.batch|batch||ice-slurm|COMPLETED|0:0|10|8||"
+            "cpu=8,gres/gpu:a100=1,gres/gpu=1,mem=32G,node=1|"
+            "2026-11-15T02:00:00|2026-11-15T02:00:00|2026-11-15T02:00:10|\n"
+        ).encode()
+        self.data["collection/missing.txt"] = b"submission-exit.txt\naccounting.txt\naccounting.stderr\n"
+        self.data["records/pilot/scheduler.txt"] = b"authored scheduler metadata fixture\n"
+        self.put(
+            "records/pilot/pilot-outcome.json",
+            {
+                "run_id": a.RUN,
+                "status": "completed",
+                "expected_requests": 6,
+                "completed_requests": 6,
+                "manifest_sha256": digest(self.manifest),
+                "receipts": [
+                    json.loads(
+                        self.data[
+                            f"records/pilot/generations/{digest(self.manifest)}/{ordinal:08d}/receipt.json"
+                        ]
+                    )
+                    for ordinal in range(6)
+                ],
+            },
+        )
+
     def package(self, *, extra=None):
         output = io.BytesIO()
         with tarfile.open(fileobj=output, mode="w:gz") as archive:
@@ -233,6 +272,141 @@ class AmendedAssessmentTests(unittest.TestCase):
             ["assessment_missing", "generation_infrastructure_error", "generation_missing"],
         )
 
+    def test_exact_terminal_queue_absence_preserves_original_status_and_scheduler(self):
+        self.f.terminal_absence()
+        original = deepcopy(self.f.data)
+        self.f.package()
+        with patch(
+            "src.test_anchoring.execution.request_backend.run_request",
+            side_effect=AssertionError("no runtime"),
+        ):
+            value = self.f.prepare()
+        self.assertEqual(len(value["generations"]), 6)
+        self.assertFalse(value["execution_authorized"])
+        for name in (
+            "collection/status.txt",
+            "collection/queue.stderr",
+            "collection/missing.txt",
+            "records/pilot/scheduler.txt",
+        ):
+            self.assertEqual((self.root / a.BASE / "collector" / name).read_bytes(), original[name])
+        for name in ("submission-exit.txt", "accounting.txt", "accounting.stderr"):
+            self.assertFalse((self.root / a.BASE / "collector" / name).exists())
+
+    def test_terminal_absence_refuses_uncorroborated_or_inconsistent_evidence(self):
+        self.f.terminal_absence()
+        original = deepcopy(self.f.data)
+        accounting = "collection/accounting.txt"
+        outcome_path = "records/pilot/pilot-outcome.json"
+        mutations = (
+            "queue-exit",
+            "checksum",
+            "queue-error",
+            "queue-row",
+            "accounting-error",
+            "header",
+            "missing-parent",
+            "duplicate-parent",
+            "foreign-parent",
+            "principal",
+            "cluster",
+            "active",
+            "failed",
+            "exit",
+            "resources",
+            "resource-duplicate",
+            "elapsed",
+            "timing",
+            "step",
+            "outcome-run",
+            "outcome-status",
+            "outcome-count",
+            "outcome-manifest",
+            "receipt-order",
+            "receipt-value",
+            "missing-receipt",
+            "outcome-type",
+        )
+        for mutation in mutations:
+            self.f.data = deepcopy(original)
+            if mutation == "queue-exit":
+                self.f.data["collection/status.txt"] = original["collection/status.txt"].replace(
+                    b"exit=1", b"exit=2"
+                )
+            elif mutation == "checksum":
+                self.f.data["collection/status.txt"] = original["collection/status.txt"].replace(
+                    b"checksum_exit=0", b"checksum_exit=1"
+                )
+            elif mutation == "queue-error":
+                self.f.data["collection/queue.stderr"] = b"authentication failed\n"
+            elif mutation == "queue-row":
+                self.f.data["collection/queue.txt"] += b"7076654|RUNNING\n"
+            elif mutation == "accounting-error":
+                self.f.data["collection/accounting.stderr"] = b"accounting unavailable\n"
+            elif mutation in {
+                "outcome-run",
+                "outcome-status",
+                "outcome-count",
+                "outcome-manifest",
+                "receipt-order",
+                "receipt-value",
+                "outcome-type",
+            }:
+                outcome = json.loads(original[outcome_path])
+                if mutation == "outcome-run":
+                    outcome["run_id"] = "foreign-run"
+                elif mutation == "outcome-status":
+                    outcome["status"] = "running"
+                elif mutation == "outcome-count":
+                    outcome["completed_requests"] = True
+                elif mutation == "outcome-manifest":
+                    outcome["manifest_sha256"] = digest("foreign manifest")
+                elif mutation == "receipt-order":
+                    outcome["receipts"].reverse()
+                elif mutation == "receipt-value":
+                    outcome["receipts"][0]["elapsed_seconds"] = 99
+                else:
+                    outcome = []
+                self.f.put(outcome_path, outcome)
+            elif mutation == "missing-receipt":
+                del self.f.data[f"records/pilot/generations/{digest(self.f.manifest)}/00000000/receipt.json"]
+            else:
+                lines = original[accounting].decode().splitlines()
+                if mutation == "header":
+                    lines[0] += "|Foreign"
+                elif mutation == "missing-parent":
+                    del lines[1]
+                elif mutation == "duplicate-parent":
+                    lines.append(lines[1])
+                elif mutation == "foreign-parent":
+                    lines[1] = lines[1].replace("7076654|", "7076655|", 1)
+                else:
+                    fields = lines[0].split("|")
+                    row_index = 2 if mutation == "step" else 1
+                    row = lines[row_index].split("|")
+                    field, replacement = {
+                        "principal": ("User", "foreign-user"),
+                        "cluster": ("Cluster", "foreign-cluster"),
+                        "active": ("State", "RUNNING"),
+                        "failed": ("State", "FAILED"),
+                        "exit": ("ExitCode", "1:0"),
+                        "resources": (
+                            "AllocTRES",
+                            "billing=8,cpu=8,gres/gpu:a100=2,gres/gpu=2,mem=32G,node=1",
+                        ),
+                        "resource-duplicate": ("AllocTRES", "cpu=8,cpu=8"),
+                        "elapsed": ("ElapsedRaw", "3601"),
+                        "timing": ("End", "2026-11-15T02:00:11"),
+                        "step": ("ElapsedRaw", "11"),
+                    }[mutation]
+                    row[fields.index(field)] = replacement
+                    lines[row_index] = "|".join(row)
+                self.f.data[accounting] = ("\n".join(lines) + "\n").encode()
+            self.f.package()
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.f.prepare()
+            self.assertFalse((self.root / a.BASE).exists())
+
     def test_isolation_allows_next_claimed_task_branch_after_preparation_cleanup(self):
         from src.test_anchoring.execution import request_backend
 
@@ -321,10 +495,20 @@ class AmendedAssessmentTests(unittest.TestCase):
 
     def test_foreign_members_missing_authority_and_changed_receipts_refused(self):
         self.f.generation(0)
-        for mutation in ("foreign", "owner", "receipt", "model", "job", "generation-authority"):
+        for mutation in (
+            "foreign",
+            "scheduler-neighbor",
+            "owner",
+            "receipt",
+            "model",
+            "job",
+            "generation-authority",
+        ):
             original = deepcopy(self.f.data)
             if mutation == "foreign":
                 self.f.data["records/pilot/execution-authorization.json"] = b"injected gate"
+            elif mutation == "scheduler-neighbor":
+                self.f.data["records/pilot/scheduler.txt.extra"] = b"foreign metadata"
             elif mutation == "owner":
                 self.f.data["records/pilot/owner-run-approval.json"] = b"substituted"
             elif mutation == "receipt":
