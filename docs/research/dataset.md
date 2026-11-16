@@ -153,14 +153,19 @@ two distinct humans, any missing isolated reference evidence, final task records
 and later designated-defect/witness preparation and validation. No actual defect
 or defect witness was introduced for the nine November 15 packets.
 
-The existing [domain registry](../../src/test_anchoring/data/domains.py) implements
-11 families: legacy `integer_list_top_n_v1` and the ten earlier retained proposals,
-with their associated output checks and witness transport. That engineering
-registration is preserved, including Mbpp/429's tuple family; it does not resolve
-its deferred validation or grant human scientific approval. The nine newly
-prepared candidate domains still need separately scoped implementation and review
-before final records can use them. A reference packet alone supplies no new
-registered domain or execution authority. A complete T011 material freeze must
+As of November 16, 2026, the [domain registry](../../src/test_anchoring/data/domains.py)
+implements 19 families: legacy `integer_list_top_n_v1`, the ten earlier retained
+proposals and eight of the nine November 15 additions. Reviewed engineering work
+in [PR #157](https://github.com/florinbrunner/python-test-anchoring/pull/157)
+registered Mbpp/608, Mbpp/282, Mbpp/389, Mbpp/239, Mbpp/797, Mbpp/732,
+Mbpp/751 and Mbpp/807, with their output checks and bounded witness transport.
+Mbpp/284 still needs separately reviewed nested-value domain and witness support,
+including explicit depth, node-count, `None` and shared-subtree conventions.
+These registrations do not validate the retained references, approve their proposed
+domains scientifically or resolve Mbpp/429's separate oracle-before-use gate.
+The nine new packets still have no isolated reference evidence, and all 19 new
+retained tasks still need two actual human reference verdicts. A reference packet
+or registered predicate supplies no execution authority. A complete T011 material freeze must
 pin all 20 versions, category assignments, exposure/rejection history, source
 identity and two-human evidence. T013 separately owns the protocol/run freeze.
 
