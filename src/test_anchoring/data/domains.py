@@ -12,6 +12,7 @@ from typing import Any
 
 LEGACY_DOMAIN = "integer_list_top_n_v1"
 TUPLE_DOMAIN = "integer_tuple_and_v1"
+EQUALITY_TREE_DOMAIN = "bounded_builtin_equality_v1"
 _OUTPUTS = {
     LEGACY_DOMAIN: "integer_list",
     "natural_cubes_difference_v1": "integer",
@@ -32,8 +33,49 @@ _OUTPUTS = {
     "bounded_special_character_replacement_v1": "string",
     "bounded_integer_min_heap_v1": "boolean",
     "bounded_first_odd_integer_v1": "integer",
+    EQUALITY_TREE_DOMAIN: "boolean",
 }
 DOMAIN_IDS = frozenset(_OUTPUTS)
+
+
+def _equality_tree_arguments(args: Any) -> bool:
+    """Count node occurrences across roots at depth zero, excluding the vector.
+
+    An active-path set rejects cycles while allowing shared acyclic values. Each
+    occurrence consumes the same budget, so aliases cannot evade traversal bounds.
+    """
+    if type(args) not in (list, tuple) or len(args) != 2:
+        return False
+    selector, element = args
+    if type(selector) is not list or len(selector) > 100:
+        return False
+    if any(type(item) is not type(element) for item in selector):
+        return False
+    remaining = 1000
+    active: set[int] = set()
+
+    def visit(value: Any, depth: int) -> bool:
+        nonlocal remaining
+        if depth > 8 or remaining == 0:
+            return False
+        remaining -= 1
+        if type(value) is list:
+            identity = id(value)
+            # Each child needs at least one node; refuse before iterating.
+            if identity in active or len(value) > remaining:
+                return False
+            active.add(identity)
+            try:
+                return all(visit(child, depth + 1) for child in value)
+            finally:
+                active.remove(identity)
+        if type(value) is str:
+            return len(value) <= 4096
+        if type(value) in (int, float):
+            return (type(value) is int or math.isfinite(value)) and -1_000_000 <= value <= 1_000_000
+        return value is None or type(value) is bool
+
+    return visit(selector, 0) and visit(element, 0)
 
 
 def require_domain(domain_id: Any) -> None:
@@ -57,6 +99,8 @@ def accepts_input(domain_id: str, args: Any) -> bool:
         )
     if type(args) not in (list, tuple):
         return False
+    if domain_id == EQUALITY_TREE_DOMAIN:
+        return _equality_tree_arguments(args)
     if domain_id == "bounded_pair_differences_v1":
         return (
             len(args) == 2
@@ -189,12 +233,21 @@ def _tuple_from_tag(value: Any) -> tuple[int, ...]:
 
 
 def decode_witness(domain_id: str, value: Any, *, arguments: bool = False) -> Any:
-    """Decode only the selected tuple family; other witnesses remain plain JSON.
+    """Decode selected domain transports; ordinary witnesses remain plain JSON.
 
     The legacy record keeps its historical unencoded validation. New witness
     vectors contain at most three arguments, each with at most 10,000 elements.
     """
     require_domain(domain_id)
+    if domain_id == EQUALITY_TREE_DOMAIN:
+        valid = (
+            type(value) is list and accepts_input(domain_id, value)
+            if arguments
+            else accepts_output(domain_id, value)
+        )
+        if not valid:
+            raise ValueError("Equality-tree witness requires bounded arguments or exact bool output")
+        return deepcopy(value)
     if domain_id == LEGACY_DOMAIN:
         return deepcopy(value)
     if arguments and (type(value) is not list or len(value) > 3):
@@ -213,6 +266,12 @@ def decode_witness(domain_id: str, value: Any, *, arguments: bool = False) -> An
 def encode_witness(domain_id: str, value: Any, *, arguments: bool = False) -> Any:
     """Build the bounded JSON witness representation without changing records."""
     require_domain(domain_id)
+    if domain_id == EQUALITY_TREE_DOMAIN:
+        if arguments:
+            if not accepts_input(domain_id, value):
+                raise ValueError("Equality-tree witness requires bounded arguments")
+            return deepcopy(list(value))
+        return decode_witness(domain_id, value)
     if domain_id == TUPLE_DOMAIN:
         values = value if arguments else [value]
         if type(values) not in (list, tuple) or (arguments and len(values) != 2):

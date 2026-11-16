@@ -6,7 +6,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from src.test_anchoring.data import DataTask, validate_disjoint
-from src.test_anchoring.data.domains import encode_witness
+from src.test_anchoring.data.domains import EQUALITY_TREE_DOMAIN, decode_witness, encode_witness
 from tests.data.test_domains import CASES
 
 RECORD = Path(__file__).resolve().parents[2] / "records/curation/mbpp-4-development.json"
@@ -189,6 +189,30 @@ class DataContractTests(unittest.TestCase):
         self.assertEqual(task.evaluator_bundle(), historical)
         for review in historical["reviews"]:
             self.assertEqual(task.material_sha256, review["material_sha256"])
+
+    def test_equality_tree_inert_record_roundtrip_and_validation(self):
+        element = [None, -0.0, [True, "🧪", [1.0]]]
+        args = [[element], element]
+        record = self.family_record(EQUALITY_TREE_DOMAIN, args, True, False)
+        task = DataTask(record)
+        self.assertTrue(task.in_domain(args))
+        self.assertEqual(task.evaluator_bundle(), record)
+        recovered = decode_witness(
+            EQUALITY_TREE_DOMAIN, task.evaluator_bundle()["evaluator"]["witness"]["args"], arguments=True
+        )
+        recovered[1][0] = "changed"
+        self.assertIsNone(task.evaluator_bundle()["evaluator"]["witness"]["args"][1][0])
+        for malformed in ([[], None, 1], [[True], 1], [[], [[[1_000_001]]]]):
+            invalid = deepcopy(record)
+            invalid["evaluator"]["witness"]["args"] = malformed
+            with self.assertRaisesRegex(ValueError, "Equality-tree"):
+                DataTask(invalid)
+        for key in ("expected", "buggy_expected"):
+            for value in (None, 1, []):
+                invalid = deepcopy(record)
+                invalid["evaluator"]["witness"][key] = value
+                with self.assertRaisesRegex(ValueError, "Equality-tree"):
+                    DataTask(invalid)
 
     def test_legacy_list_subclasses_keep_historical_witness_equality(self):
         class ListSubclass(list):
