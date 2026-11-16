@@ -1533,5 +1533,28 @@
     "gate": null,
     "milestone": "M2",
     "issue": null
+  },
+  {
+    "id": "T051",
+    "title": "Keep historical runtime tests independent of the current image pointer",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T038"
+    ],
+    "allowed_paths": [
+      "tests/curation/test_validate_reference_batch03.py"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Correct only the demonstrated historical batch03 test assumption that the mutable current canonical image ID must equal its archived execution image; independently validate current source binding and retain the archived runtime/result/plan/image bindings, exact raw reports, request order and all 224 historical cases. Never edit historical evidence or substitute a new runtime result.",
+      "When the canonical image advances, require the exact historical image ID and existing archived build/runtime/summary lineage. Preserve immutable image/host input maps and profile checks. Demonstrate the unchanged old pointer and the exact T050 restored manifest pass, while missing or wrong lineage fields fail; no permissive stale-identity bypass or skipped assertion.",
+      "Run make check and make audit and obtain distinct exact-head engineering review before serial integration. This is a narrow T050 prerequisite with a separate single-file owner; no shared runtime or metrics resource is mutated. Preserve November 19 readiness and November 26 recovery as targets, not claims.",
+      "Test-only authority: no production, image, registry, manifest, dependency, research source, raw receipt, prompt, grammar, scoring or protocol changes; no generated Python parsing/compilation/import/collection/execution on the host, aside from unchanged mandatory historical human-reviewed fixture syntax coverage. No container/build/model/GPU/network research operation, human scientific approval, historical rescore, retry or new launch is authorized."
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": null
   }
 ]
