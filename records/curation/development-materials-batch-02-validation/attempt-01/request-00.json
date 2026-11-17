@@ -1,0 +1,57 @@
+{
+  "case": "request",
+  "execution_enabled": true,
+  "boundary_verified": true,
+  "cleanup_confirmed": true,
+  "image_id": "sha256:5df00268edffb167393ace48bfe4ac832b6e3d076dfa36bbb65a606215ff06eb",
+  "container_name": "course-t002-99036f0479294f4d9773b9cd5654e2a5",
+  "run_id": "99036f0479294f4d9773b9cd5654e2a5",
+  "container_id": "8ea11b36053d891f2534fe9b7b6c35dfab0a087eb3b060ca85ed0f98fcf5c772",
+  "configuration_verified": true,
+  "elapsed_seconds": 0.267,
+  "outer_state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-11-17T18:35:14.923800544Z",
+    "FinishedAt": "2026-11-17T18:35:15.151722753Z"
+  },
+  "capture": {
+    "returncode": 0,
+    "timed_out": false,
+    "overflow": false,
+    "input_requested": 262,
+    "input_written": 262,
+    "input_complete": true,
+    "input_error": null,
+    "client_reaped": true
+  },
+  "raw_output": "{\"grammar_version\": \"restricted-pytest-v1-candidate\", \"implementation_sha256\": \"2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369\", \"kind\": \"restricted_input_v1_candidate\", \"public_functions\": [\"issort_list\"], \"pytest_version\": \"9.2.0\", \"registry_sha256\": \"738c07be677c48f5bdc372c5122d7b906a38e873a338ca0647b57c0b3455142d\", \"suite_sha256\": \"2d91dac9d497eb7556ab44d31568310b0bf3c22f5a9cd216c9ae65be7d436646\"}\n{\"collection\": [{\"name\": \"test_witness\", \"nodeid\": \"test_suite.py::test_witness\"}], \"collection_completed\": true, \"collection_failures\": [], \"disposition\": \"completed\", \"grammar_version\": \"restricted-pytest-v1-candidate\", \"implementation_sha256\": \"2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369\", \"kind\": \"restricted_pytest_v1_candidate\", \"predicted\": [{\"cases\": 1, \"name\": \"test_witness\"}], \"public_functions\": [\"issort_list\"], \"pytest_exit_code\": 0, \"pytest_version\": \"9.2.0\", \"reason\": null, \"registry_sha256\": \"738c07be677c48f5bdc372c5122d7b906a38e873a338ca0647b57c0b3455142d\", \"reports\": [{\"nodeid\": \"test_suite.py::test_witness\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"setup\"}, {\"nodeid\": \"test_suite.py::test_witness\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"call\"}, {\"nodeid\": \"test_suite.py::test_witness\", \"outcome\": \"passed\", \"wasxfail\": false, \"when\": \"teardown\"}], \"suite_completed\": true, \"suite_sha256\": \"2d91dac9d497eb7556ab44d31568310b0bf3c22f5a9cd216c9ae65be7d436646\", \"transcript\": \".                                                                        [100%]\\n1 passed in 0.00s\\n\", \"transcript_complete\": true, \"transcript_sha256\": \"bea5a77cc68582c0c66ca0fc860c9b8f449e679bec8d6a9178605ee7b7dc69a3\"}\n",
+  "raw_output_encoding": "latin-1",
+  "output_sha256": "1a81284879c8d45b5a4d860091528b254471a796002dc7459e20a0f01ebda020",
+  "active_at_stop": false,
+  "removal_response_uncertain": false,
+  "outcome": {
+    "status": "infrastructure_error",
+    "collected": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "trusted_outer_completion": false,
+    "suite_sha256": "2d91dac9d497eb7556ab44d31568310b0bf3c22f5a9cd216c9ae65be7d436646",
+    "implementation_sha256": "2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+    "runtime_provenance": {
+      "backend": "authorized restricted request",
+      "image_id": "sha256:5df00268edffb167393ace48bfe4ac832b6e3d076dfa36bbb65a606215ff06eb",
+      "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+      "container_id": "8ea11b36053d891f2534fe9b7b6c35dfab0a087eb3b060ca85ed0f98fcf5c772"
+    },
+    "reason": "restricted_report_invalid"
+  }
+}

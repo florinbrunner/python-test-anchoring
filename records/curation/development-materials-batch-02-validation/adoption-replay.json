@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "evidence_type": "Strict inert replay for prospective lead adoption; original runtime outcome retained",
+  "research_approval": false,
+  "lead_adoption_required": true,
+  "original_source": "ef8f18755ecccc635da9842ec87c03cba1411fe3",
+  "original_custody_sha256": "sha256:6bac60d9752663b77fb9be44ab496044bfb5adaa79cc905cb6027b5f0a115953",
+  "original_artifacts": {
+    "image.json": "sha256:5fd4e9ae7cec6a9d7bb802bb812ed6da5baba27b44d38b5b8a68735094484765",
+    "plan.json": "sha256:57c9bff337448b5a2cbcf0b8e9ae9cbeb0ee22c04c4a2eed7051ea1b4845447d",
+    "probe-intent.json": "sha256:0cc3755aa8be3e2fd3b86fb67e7c5c253b855350cdae8f3ba8ce7e00474937cb",
+    "probe.json": "sha256:d67ee15d14be15a1e5eb651feaf771b44f8a3a518f76e2ce13c7772cdea7c69c",
+    "request-00-intent.json": "sha256:130fe72c44a473aff2e56ddefaebfad6314523078e0db152d536ac5d09256994",
+    "request-00.json": "sha256:be46f2055cf5811eb0e372a7e16aed49f00a55372ce7235ed00d9699a40c45bf",
+    "runtime.json": "sha256:8310d6c8912223f01411e6f98707859759843b391a181dbe185437e0bf1d8f50",
+    "services-after-names.txt": "sha256:2e3dee4796e9da4273f5fdab494898501234b781090dccf8a2adc68b17767faa",
+    "services-after.jsonl": "sha256:a4bf65c18ef944013ac0c6208dff55114124519acf5259c0a0fcc589e4e12637",
+    "services-before-names.txt": "sha256:2e3dee4796e9da4273f5fdab494898501234b781090dccf8a2adc68b17767faa",
+    "services-before.jsonl": "sha256:a4bf65c18ef944013ac0c6208dff55114124519acf5259c0a0fcc589e4e12637",
+    "summary.json": "sha256:1a83bef00bf27abe9cc9279aba08087f28bf304da5c4921492fd914e9e92a834",
+    "activation.json": "sha256:03ae050471530a2fa4d1d7df1aa55ad13a901ef6b7964841c5f55ff056203702",
+    "command-intent.json": "sha256:073431b374a1fac1280197569554ad9fb6a1c36a1932f93d3aa13d9c245c31df",
+    "command-completion.json": "sha256:3d071985bfad4ea265704bfaaaabcef934585b7319c32a91d89efa0f63d3fa23"
+  },
+  "corrected_driver_sha256": "sha256:5a04133e0ffa7e72949b6b52ddc8fbdac0b8f21f6e3fb4f0534919c19619cc98",
+  "selected_registry_sha256": "738c07be677c48f5bdc372c5122d7b906a38e873a338ca0647b57c0b3455142d",
+  "request_index": 0,
+  "original_outcome": {
+    "status": "infrastructure_error",
+    "collected": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "trusted_outer_completion": false,
+    "suite_sha256": "2d91dac9d497eb7556ab44d31568310b0bf3c22f5a9cd216c9ae65be7d436646",
+    "implementation_sha256": "2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+    "runtime_provenance": {
+      "backend": "authorized restricted request",
+      "image_id": "sha256:5df00268edffb167393ace48bfe4ac832b6e3d076dfa36bbb65a606215ff06eb",
+      "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+      "container_id": "8ea11b36053d891f2534fe9b7b6c35dfab0a087eb3b060ca85ed0f98fcf5c772"
+    },
+    "reason": "restricted_report_invalid"
+  },
+  "adopted_outcome": {
+    "status": "passed",
+    "collected": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "trusted_outer_completion": true,
+    "suite_sha256": "2d91dac9d497eb7556ab44d31568310b0bf3c22f5a9cd216c9ae65be7d436646",
+    "implementation_sha256": "2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+    "runtime_provenance": {
+      "backend": "authorized restricted request",
+      "image_id": "sha256:5df00268edffb167393ace48bfe4ac832b6e3d076dfa36bbb65a606215ff06eb",
+      "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+      "container_id": "8ea11b36053d891f2534fe9b7b6c35dfab0a087eb3b060ca85ed0f98fcf5c772"
+    },
+    "reason": null
+  },
+  "original_container_ids": [
+    "c9b01fab728536119b74d391e898ad8a724693b22b2b2ca460a5a85c646aba1b",
+    "8ea11b36053d891f2534fe9b7b6c35dfab0a087eb3b060ca85ed0f98fcf5c772"
+  ],
+  "runtime_reexecution": false,
+  "limitation": "No original receipt is rewritten. The new continuation requires independent exact review and affirmative lead activation, including explicit adoption of this separate replay result."
+}

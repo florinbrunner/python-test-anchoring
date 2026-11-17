@@ -12,17 +12,216 @@ import sys
 import tempfile
 import unittest
 import warnings
+from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
 from scripts.curation import build_supplement as builder
 from scripts.curation import development_materials_batch02 as batch
 from scripts.curation import validate_development_materials_batch02 as driver
-from src.test_anchoring.execution import restricted_image
+from src.test_anchoring.execution import (
+    implementation_registry,
+    request_backend,
+    restricted_image,
+    restricted_report,
+)
 from src.test_anchoring.execution.restricted_launcher import DockerControl
 
 
 class RemainingDevelopmentTests(unittest.TestCase):
+    def test_actual_retained_report_strict_replay_and_selector_restoration(self):
+        default = implementation_registry.REGISTRY_PATH
+        original = driver.original_attempt()
+        item = original["request-00.json"]
+        raw = item["raw_output"].encode(item["raw_output_encoding"])
+        _, all_requests = batch.schedule()
+        with (
+            patch.object(ast, "parse", side_effect=AssertionError("no candidate parsing")),
+            patch.object(builtins, "compile", side_effect=AssertionError("no candidate compilation")),
+            patch.object(builtins, "exec", side_effect=AssertionError("no candidate execution")),
+            patch.object(builtins, "eval", side_effect=AssertionError("no candidate evaluation")),
+            patch.object(subprocess, "Popen", side_effect=AssertionError("no processes")),
+            patch.object(DockerControl, "command", side_effect=AssertionError("no Docker")),
+            patch.object(DockerControl, "metadata", side_effect=AssertionError("no Docker")),
+            batch.image_profile(),
+        ):
+            self.assertFalse(restricted_report.receipt_valid(raw.splitlines()[0], all_requests[0]))
+            with self.assertRaisesRegex(RuntimeError, "synthetic interruption"):
+                with driver.fixed_registry():
+                    replay = driver.adoption_replay()
+                    self.assertEqual(replay["original_outcome"]["status"], "infrastructure_error")
+                    self.assertEqual(replay["adopted_outcome"]["status"], "passed")
+                    self.assertFalse(replay["runtime_reexecution"])
+                    self.assertTrue(replay["lead_adoption_required"])
+                    for request in all_requests:
+                        identity = driver.prepare(request).implementation_sha256
+                        entry = restricted_report.implementation_entry(identity)
+                        self.assertEqual(entry.registry_sha256, driver.IMAGE_REGISTRY_SHA256)
+                        self.assertEqual(request_backend.implementation_entry(identity), entry)
+                    self.assertEqual(request_backend.load_registry(), implementation_registry.load_registry())
+                    with self.assertRaisesRegex(ValueError, "ambient registry"):
+                        with driver.fixed_registry():
+                            self.fail("nested selector admitted")
+                    frames = [json.loads(line) for line in raw.splitlines()]
+                    prepared = driver.prepare(all_requests[0])
+                    outer = driver.Observation(
+                        prepared.suite_sha256,
+                        prepared.implementation_sha256,
+                        item["outcome"]["runtime_provenance"],
+                        boundary_verified=True,
+                        fresh_environment=True,
+                        cleanup_confirmed=True,
+                        outer_observer_healthy=True,
+                        trusted_outer_completion=True,
+                        exit_code=0,
+                    )
+                    mutations = [
+                        lambda f: f[0].update(registry_sha256="0" * 64),
+                        lambda f: f[1].update(registry_sha256="0" * 64),
+                        lambda f: f[1].update(implementation_sha256="0" * 64),
+                        lambda f: f[1].update(public_functions=["other"]),
+                        lambda f: f[1].update(pytest_version="0.0.0"),
+                        lambda f: f[1]["reports"].pop(),
+                        lambda f: f[1].update(transcript="changed"),
+                        lambda f: f[1].update(pytest_exit_code=1),
+                        lambda f: f[1].update(suite_completed=False),
+                        lambda f: f[1].update(extra=True),
+                    ]
+                    for mutate in mutations:
+                        changed = copy.deepcopy(frames)
+                        mutate(changed)
+                        wire = ("\n".join(json.dumps(frame) for frame in changed) + "\n").encode()
+                        self.assertEqual(
+                            restricted_report.report_evidence(
+                                wire,
+                                all_requests[0],
+                                outer,
+                                transport_complete=True,
+                            ).status,
+                            "infrastructure_error",
+                        )
+                    for wire in (raw + b"{}\n", raw.splitlines()[1]):
+                        self.assertEqual(
+                            restricted_report.report_evidence(
+                                wire,
+                                all_requests[0],
+                                outer,
+                                transport_complete=True,
+                            ).status,
+                            "infrastructure_error",
+                        )
+                    self.assertEqual(
+                        restricted_report.report_evidence(
+                            raw,
+                            all_requests[0],
+                            replace(outer, cleanup_confirmed=False),
+                            transport_complete=True,
+                        ).status,
+                        "infrastructure_error",
+                    )
+                    raise RuntimeError("synthetic interruption")
+            self.assertEqual(implementation_registry.REGISTRY_PATH, default)
+            with driver.fixed_registry():
+                self.assertEqual(driver.adoption_replay(), replay)
+            self.assertEqual(implementation_registry.REGISTRY_PATH, default)
+            self.assertEqual(driver.original_attempt(), original)
+
+    def test_adoption_refuses_changed_custody_capture_boundary_and_source(self):
+        original = driver.original_attempt()
+        with batch.image_profile(), driver.fixed_registry():
+            for file, field, value in (
+                ("request-00.json", "cleanup_confirmed", False),
+                ("probe.json", "boundary_verified", False),
+                ("request-00.json", "output_sha256", "0" * 64),
+            ):
+                changed = copy.deepcopy(original)
+                changed[file][field] = value
+                with patch.object(driver, "original_attempt", return_value=changed):
+                    with self.assertRaises(ValueError):
+                        driver.adoption_replay()
+            changed = copy.deepcopy(original)
+            changed["request-00.json"]["capture"]["input_complete"] = False
+            with patch.object(driver, "original_attempt", return_value=changed):
+                with self.assertRaisesRegex(ValueError, "capture differs"):
+                    driver.adoption_replay()
+            ordinary = batch.read
+            for path in (
+                f"{driver.RECORDS}/attempt-01-custody.json",
+                f"{driver.RECORDS}/attempt-01/request-00.json",
+            ):
+                with patch.object(
+                    batch,
+                    "read",
+                    side_effect=lambda name, path=path: ordinary(name) + (b" " if name == path else b""),
+                ):
+                    with self.assertRaisesRegex(ValueError, "custody differs|artifact differs"):
+                        driver.adoption_replay()
+            with patch.object(driver, "source_snapshot", return_value={}):
+                with self.assertRaisesRegex(ValueError, "source, authority or denominator"):
+                    driver.adoption_replay()
+
+    def test_continuation_executes_only_remaining_indices_and_counts_both_probes(self):
+        plan, requests = driver.verified_plan()
+        self.assertFalse(plan["execution_authorized"])
+        self.assertEqual([row["request_index"] for row in plan["schedule"]], list(range(1, 30)))
+        original = driver.original_attempt()
+        seen: list[int] = []
+
+        @contextmanager
+        def synthetic_runtime(manifest):
+            yield object(), manifest["image_id"], {}, Path("unused"), {"synthetic": True}
+
+        def synthetic_run(control, image, profile, path, case, *, boundary_verified, request=None):
+            # Explicit synthetic outer fixtures test orchestration only; no candidate runs.
+            if case == "probe":
+                return {"boundary_verified": True, "cleanup_confirmed": True, "container_id": "fresh-probe"}
+            index = len(seen)
+            self.assertEqual(request, requests[index])
+            seen.append(plan["schedule"][index]["request_index"])
+            expected = plan["schedule"][index]["expected_outcome"]
+            prepared = driver.prepare(request)
+            return {
+                "boundary_verified": True,
+                "cleanup_confirmed": True,
+                "container_id": f"new-{index}",
+                "outcome": {
+                    "status": expected[0],
+                    "collected": expected[1],
+                    "passed": expected[2],
+                    "failed": expected[3],
+                    "suite_sha256": prepared.suite_sha256,
+                    "implementation_sha256": prepared.implementation_sha256,
+                },
+                "raw_output": "{}\n"
+                + json.dumps(
+                    {
+                        "transcript_complete": True,
+                        "transcript": "E   AssertionError\nFAILED test_suite.py::test_witness - AssertionError\n",
+                    }
+                )
+                + "\n",
+            }
+
+        with (
+            tempfile.TemporaryDirectory() as temporary,
+            patch.object(driver, "PRIVATE_RECORDS", Path(temporary).resolve()),
+            patch.object(
+                driver, "_verified_plan", return_value=({**plan, "execution_authorized": True}, requests)
+            ),
+            patch.object(driver, "verified_runtime", side_effect=synthetic_runtime),
+            patch.object(driver, "service_snapshot", return_value=[]),
+            patch.object(driver, "_run_one", side_effect=synthetic_run),
+            patch.object(subprocess, "Popen", side_effect=AssertionError("no processes")),
+        ):
+            result = driver.execute()
+            self.assertTrue(result["complete"], result)
+            self.assertEqual(seen, list(range(1, 30)))
+            self.assertEqual(result["confirmed_distinct_cleaned_containers"], 32)
+            self.assertEqual(result["started_requests"], 29)
+            self.assertEqual(result["adopted_prior_requests"], 1)
+        self.assertEqual(driver.original_attempt(), original)
+
     def test_runtime_envelope_preserves_build_and_refuses_coherent_extra_changes(self):
         with (
             patch.object(ast, "parse", side_effect=AssertionError("no host candidate parser")),
@@ -35,11 +234,11 @@ class RemainingDevelopmentTests(unittest.TestCase):
             runtime = driver.common.json_value(batch.read(plan["image_manifest_path"]))
             build_plan = driver.common.json_value(batch.read(f"{driver.RECORDS}/build-plan.json"))
             self.assertFalse(build_plan["execution_authorized"])
-            self.assertTrue(plan["execution_authorized"])
-            self.assertEqual(len(requests), 30)
-            self.assertEqual(plan["schedule"], build_plan["schedule"])
+            self.assertFalse(plan["execution_authorized"])
+            self.assertEqual(len(requests), 29)
+            self.assertEqual(plan["schedule"], build_plan["schedule"][1:])
             self.assertEqual(plan["resources"], build_plan["resources"])
-            self.assertEqual(plan["aggregate_bounds"], build_plan["aggregate_bounds"])
+            self.assertEqual(plan["aggregate_bounds"]["containers"], 30)
             self.assertEqual(len(runtime["inputs_sha256"]), 38)
             self.assertEqual(len(runtime["host_inputs_sha256"]), 26)
             self.assertEqual({key for key in runtime if runtime[key] != build[key]}, {"host_inputs_sha256"})
@@ -187,11 +386,13 @@ class RemainingDevelopmentTests(unittest.TestCase):
             self.assertEqual(driver.main(), 0)
             plan, _ = driver.verified_plan()
             self.assertEqual(output.getvalue().encode(), driver.common.encoded(plan))
-            self.assertEqual(output.getvalue().encode(), batch.read(f"{driver.RECORDS}/execution-plan.json"))
+            self.assertEqual(
+                output.getvalue().encode(), batch.read(f"{driver.RECORDS}/continuation-plan.json")
+            )
 
     def test_live_previous_helper_byte_change_fails_ordinary_manifest_verifier(self):
         name = "scripts/curation/development_small_batch01.py"
-        with batch.image_profile(), tempfile.TemporaryDirectory() as temporary:
+        with batch.image_profile(), driver.fixed_registry(), tempfile.TemporaryDirectory() as temporary:
             plan, _ = driver._inputs()
             self.assertEqual(plan["host_inputs_sha256"][name], hashlib.sha256(batch.read(name)).hexdigest())
             manifest = {key: copy.deepcopy(plan[key]) for key in driver.IMAGE_KEYS}
@@ -236,12 +437,12 @@ class RemainingDevelopmentTests(unittest.TestCase):
             patch.object(driver, "verified_runtime", side_effect=AssertionError("no runtime effects")),
         ):
             plan, requests = driver.verified_plan()
-            self.assertEqual(len(requests), 30)
-            self.assertEqual(plan["expected_distinct_cleaned_containers"], 31)
+            self.assertEqual(len(requests), 29)
+            self.assertEqual(plan["expected_distinct_cleaned_containers"], 32)
             self.assertEqual(plan["build_authorized"], driver.BUILD_AUTHORIZED)
             self.assertEqual(plan["execution_authorized"], driver.EXECUTION_AUTHORIZED)
             self.assertNotIn("Mbpp/429", {r["task_id"] for r in plan["schedule"]})
-            for index in range(0, 30, 2):
+            for index in range(1, 29, 2):
                 self.assertEqual(requests[index].suite, requests[index + 1].suite)
                 self.assertEqual(plan["schedule"][index]["expected_outcome"], ["passed", 1, 1, 0])
                 self.assertEqual(plan["schedule"][index + 1]["expected_outcome"], ["failed", 1, 0, 1])
@@ -302,7 +503,7 @@ class RemainingDevelopmentTests(unittest.TestCase):
         )
 
     def test_actual_strict_manifest_verifier_and_context_copy_remain_active(self):
-        with batch.image_profile():
+        with batch.image_profile(), driver.fixed_registry():
             plan, _ = driver._inputs()
             manifest = {key: copy.deepcopy(plan[key]) for key in driver.IMAGE_KEYS}
             manifest["image_id"] = "sha256:" + "a" * 64

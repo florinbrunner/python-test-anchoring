@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "evidence_type": "Runtime host binding only; no new image or execution evidence",
+  "build_source": "git:ba0d06ce75bd662b0ee1d3f50264bf94be66878c",
+  "build_plan": {
+    "path": "records/curation/development-materials-batch-02-validation/build-plan.json",
+    "sha256": "sha256:91c9f9c466d6f6c547fb2217edc5552f76d99c0832184e1fd607a4f1885bd5a7"
+  },
+  "build_operator_sha256": "sha256:7b2a77db809921440424e7f6a053cfc026008b882952478351dd032e0afa8473",
+  "raw_build_receipt": {
+    "path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T065/build-02/build-02.json",
+    "sha256": "sha256:8020f0a139f97e187ac078b604a1bf050e081d47afd382401a2720220dcbb0cc"
+  },
+  "build_image": {
+    "path": "records/curation/development-materials-batch-02-validation/build-image.json",
+    "sha256": "sha256:b3c3693c5fb28b35c2f249add8b153535ed6b839112d0c82bfe8f70dc9f3748c",
+    "encoding": "validate_mbpp4.encoded: sorted indent=2 JSON plus newline"
+  },
+  "build_custody": {
+    "path": "records/curation/development-materials-batch-02-validation/build-custody.json",
+    "sha256": "sha256:d144b65e67c5bfe296e948aef3bf48f666406329069a50959f91ab0090603e67"
+  },
+  "runtime_plan": {
+    "path": "records/curation/development-materials-batch-02-validation/continuation-plan.json",
+    "sha256": "sha256:28835fd3d7a4b9e19a54dc08329499f23e125c4a6e67bb031c5f96a3c5e2d1eb"
+  },
+  "runtime_image": {
+    "path": "records/curation/development-materials-batch-02-validation/continuation-image.json",
+    "sha256": "sha256:e832b8dd46bbde35c9496614937229e81cf41e1793783aee110f6c7868a8d242",
+    "image_id": "sha256:5df00268edffb167393ace48bfe4ac832b6e3d076dfa36bbb65a606215ff06eb"
+  },
+  "changed_host_inputs": {
+    "scripts/curation/validate_development_materials_batch02.py": {
+      "build_sha256": "0146364ed49ac6ec416e82413ef3eee7826ae0580cd65a25043ff5188c66c3d8",
+      "runtime_sha256": "5a04133e0ffa7e72949b6b52ddc8fbdac0b8f21f6e3fb4f0534919c19619cc98"
+    }
+  },
+  "unchanged_host_inputs": 25,
+  "unchanged_image_inputs": 38,
+  "runtime_verified": false,
+  "probe_verified": false,
+  "schema_verified": false,
+  "qualified": false,
+  "limitation": "Only the reviewed host driver phase changed. The exact image, all image inputs, other host inputs, dependency, source map and seccomp profile remain the accepted build values. Current strict input verification is not fresh runtime, probe, schema or material qualification proof; separate affirmative execution activation remains required."
+}
