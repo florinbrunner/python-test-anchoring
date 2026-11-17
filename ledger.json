@@ -115425,6 +115425,31 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794880667,
+      "command": {
+        "action": "claim",
+        "op": "cd00ef98-87ac-48da-8838-5acd72a4e319",
+        "session": "03368e37-f928-43ec-9832-e2555d2009e2",
+        "task": "T059"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794884267,
+          "progress": "claimed",
+          "session": "03368e37-f928-43ec-9832-e2555d2009e2",
+          "started_at": 1794880667
+        },
+        "op": "cd00ef98-87ac-48da-8838-5acd72a4e319",
+        "state": "leased",
+        "submission": null,
+        "task": "T059"
+      }
     }
   ],
   "intake": {
@@ -147235,6 +147260,24 @@
         "task_count": 24
       }
     },
+    "cd00ef98-87ac-48da-8838-5acd72a4e319": {
+      "fingerprint": "645dcc37218c20631398400edc40c1179ea13ed61a0d79b3a6a75b5488ef119c",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794884267,
+          "progress": "claimed",
+          "session": "03368e37-f928-43ec-9832-e2555d2009e2",
+          "started_at": 1794880667
+        },
+        "op": "cd00ef98-87ac-48da-8838-5acd72a4e319",
+        "state": "leased",
+        "submission": null,
+        "task": "T059"
+      }
+    },
     "cd269d5f-dc77-424c-8225-9d2fe7c0729e": {
       "fingerprint": "a2ce5a7ec05443264ee24ba353e25dd5d4b000aeb466d6569150fe2164f93187",
       "result": {
@@ -159291,19 +159334,25 @@
       "depends_on": [
         "T001"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T059",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794884267,
+        "progress": "claimed",
+        "session": "03368e37-f928-43ec-9832-e2555d2009e2",
+        "started_at": 1794880667
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "protocol-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Apply the owner-approved prospective human-review timing amendment"
     }
