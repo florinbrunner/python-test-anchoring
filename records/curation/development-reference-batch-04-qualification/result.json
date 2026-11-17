@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "task": "T057",
+  "evidence_type": "One completed engineering qualification; full 143-request validation unexecuted",
+  "qualification_plan_sha256": "sha256:65b58d00c5dd8aae65f916d85d339a681b1ccf8a006517207bc73defa76901e2",
+  "image_manifest_sha256": "sha256:80128032a453fd9f3446c197b540a65cadea567493a959b90579f3a4f35be2d2",
+  "driver_sha256": "sha256:36f86f08d3e0c06686153253145456c9c5a5a053028cfb33dd7ef152fc86694d",
+  "qualification": {
+    "global_request_index": 69,
+    "task_id": "Mbpp/389",
+    "entry_point": "find_lucas",
+    "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+    "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+    "request_index": 45,
+    "role": "separate_controls",
+    "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-045.py.txt",
+    "suite_sha256": "sha256:9e61a4fa1d547ace50c701411a47a290ee48dac9c0c2f71a41728329c46f434d",
+    "case_count": 1,
+    "input": [
+      33
+    ],
+    "recursive_calls": 11405773,
+    "depth_bound": 34,
+    "expected_outcome": [
+      "passed",
+      1,
+      1,
+      0
+    ]
+  },
+  "raw_receipts_sha256": {
+    "records/curation/development-reference-batch-04-qualification/attempt-01/probe.json": "sha256:2c0c42acb4481acbe075c9bc6eea7dbf4bba1e63717a2b40796a25393a6e5d23",
+    "records/curation/development-reference-batch-04-qualification/attempt-01/request-45.json": "sha256:fef4488c373792ddc911c1c72460cc03f1107df5576f70d33755159c217aa4bc",
+    "records/curation/development-reference-batch-04-qualification/attempt-01/runtime.json": "sha256:cd6515805bded633118b4a0cb2a82a687eb130b78dfee85407857ac417c861f6",
+    "records/curation/development-reference-batch-04-qualification/attempt-01/summary.json": "sha256:a0382d88fb3bbace9c6a43f7851588057ffa4d8aa2a455778785e3bbf3fa9a35"
+  },
+  "complete": true,
+  "research_approval": false,
+  "full_validation_authorized": false,
+  "human_scientific_reviews": "pending",
+  "repeated_exposure_disclosure": "A later full validation must disclose this prior execution of the unchanged Mbpp/389 local 45/global 69 control; the 143 original requests remain unexecuted.",
+  "private_evidence_directory": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T057/qualification-attempt-01"
+}
