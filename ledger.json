@@ -5651,6 +5651,33 @@
         "submission": null,
         "task": "T064"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794958676,
+      "command": {
+        "action": "renew",
+        "epoch": 2,
+        "note": "Original worker stopped at the usage limit. Lead took over the retained worktree and reproduced the archived image check failure. The verified pre-T064 runtime bytes restore the historical reconstruction in a scratch checkout. Live verification still refuses the old image before and after the QA context. No image build or candidate execution.",
+        "op": "46655cf6-ff1c-40b0-8b58-7942e4a0d756",
+        "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+        "task": "T064"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794962276,
+          "progress": "Original worker stopped at the usage limit. Lead took over the retained worktree and reproduced the archived image check failure. The verified pre-T064 runtime bytes restore the historical reconstruction in a scratch checkout. Live verification still refuses the old image before and after the QA context. No image build or candidate execution.",
+          "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+          "started_at": 1794953227
+        },
+        "op": "46655cf6-ff1c-40b0-8b58-7942e4a0d756",
+        "state": "leased",
+        "submission": null,
+        "task": "T064"
+      }
     }
   ],
   "intake": {
@@ -19275,6 +19302,24 @@
         "state": "leased",
         "submission": null,
         "task": "T031"
+      }
+    },
+    "46655cf6-ff1c-40b0-8b58-7942e4a0d756": {
+      "fingerprint": "48531f1963fab12c32b84f69553a4a47eb3fb0c17cc77437c5185ad09e7a4d4a",
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794962276,
+          "progress": "Original worker stopped at the usage limit. Lead took over the retained worktree and reproduced the archived image check failure. The verified pre-T064 runtime bytes restore the historical reconstruction in a scratch checkout. Live verification still refuses the old image before and after the QA context. No image build or candidate execution.",
+          "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+          "started_at": 1794953227
+        },
+        "op": "46655cf6-ff1c-40b0-8b58-7942e4a0d756",
+        "state": "leased",
+        "submission": null,
+        "task": "T064"
       }
     },
     "46c20220-5229-4163-b04e-f572e1a6827c": {
@@ -54546,8 +54591,8 @@
       "lane": "execution",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794961256,
-        "progress": "14 focused helper/driver/preparation tests pass; exact inner refusal signatures and complete outer raw-frame replay prevent unrelated infrastructure credit; immutable ROOT phase gates and canonical clock/expiry guards tested; final command manifest, control-proof replay and scanner regressions in progress, no build/candidate effects",
+        "expires_at": 1794962276,
+        "progress": "Original worker stopped at the usage limit. Lead took over the retained worktree and reproduced the archived image check failure. The verified pre-T064 runtime bytes restore the historical reconstruction in a scratch checkout. Live verification still refuses the old image before and after the QA context. No image build or candidate execution.",
         "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
         "started_at": 1794953227
       },
