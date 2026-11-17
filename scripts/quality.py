@@ -180,63 +180,144 @@ def remaining_development_dataset_record(name: str, root: Path) -> bytes | None:
 
 
 def verified_remaining_development_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
-    """Exact registry fields and recomputed fixed-plan source hashes, never path-wide."""
+    """Bind finite T065 checksum fields to strict replay or immutable original bytes."""
     from scripts.curation import development_materials_batch02 as batch
     from scripts.curation import validate_development_materials_batch02 as driver
 
     if root != ROOT or entry.get("type") != "Hex High Entropy String":
         return False
-    if name not in {
+    records = driver.RECORDS
+    registry_names = {
         f"{batch.RECORDS}/registry-before.json",
         f"{batch.RECORDS}/implementation-registry.json",
-        f"{driver.RECORDS}/execution-plan.json",
-        f"{driver.RECORDS}/build-plan.json",
-        f"{driver.RECORDS}/build-image.json",
-        f"{driver.RECORDS}/image.json",
-        f"{driver.RECORDS}/runtime-host-binding.json",
-    }:
+    }
+    phase_names = {
+        f"{records}/{item}"
+        for item in (
+            "execution-plan.json",
+            "build-plan.json",
+            "build-image.json",
+            "image.json",
+            "runtime-host-binding.json",
+            "continuation-plan.json",
+            "continuation-image.json",
+            "continuation-host-binding.json",
+            "adoption-replay.json",
+            "attempt-01-custody.json",
+        )
+    }
+    if name not in registry_names | phase_names | {driver.DRIVER} and not name.startswith(
+        f"{records}/attempt-01/"
+    ):
         return False
     try:
+        original = driver.original_attempt()
+        original_names = {
+            f"{records}/attempt-01/{item}" for item in original["custody"]["files"] if item.endswith(".json")
+        }
+        if name not in registry_names | phase_names | original_names | {driver.DRIVER}:
+            return False
         raw = batch.read(name)
         lines = raw.decode().splitlines()
         line = entry.get("line_number")
         if type(line) is not int or not 1 <= line <= len(lines):
             return False
-        match = re.fullmatch(r' *"([^"\n]+)": "([a-f0-9]{64})",?', lines[line - 1])
-        if match is None or entry.get("hashed_secret") != hashlib.sha1(match[2].encode()).hexdigest():
-            return False
-        if name.endswith("/registry-before.json"):
+        text = lines[line - 1]
+        if name == driver.DRIVER:
+            registry = batch.read(f"{batch.RECORDS}/implementation-registry.json")
+            digest = hashlib.sha256(registry).hexdigest()
+            source = original["custody"]["source_commit"]
+            permitted = {
+                f'IMAGE_REGISTRY_SHA256 = "{digest}"': digest,
+                f'        or original["custody"]["source_commit"] != "{source}"': source,
+            }
+            value = permitted.get(text)
             return (
-                "sha256:" + hashlib.sha256(raw).hexdigest() == batch.REGISTRY_BEFORE_SHA256
-                and match[1] == "implementation_sha256"
+                value is not None and entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
             )
-        if name.endswith("/implementation-registry.json"):
-            return raw == batch.enrolled_registry() and match[1] == "implementation_sha256"
+        match = re.fullmatch(r' *"([^"\n]+)": "([a-f0-9]{40}|[a-f0-9]{64})",?', text)
+        array = re.fullmatch(r'    "([a-f0-9]{64})",?', text)
+        if match is None and array is None:
+            return False
+        if match is not None:
+            key, value = match[1], match[2]
+        else:
+            assert array is not None
+            key, value = "original_container_ids", array[1]
+        if entry.get("hashed_secret") != hashlib.sha1(value.encode()).hexdigest():
+            return False
+        if name in registry_names:
+            expected = (
+                batch.REGISTRY_BEFORE_SHA256
+                if name.endswith("/registry-before.json")
+                else driver.common.digest(batch.enrolled_registry())
+            )
+            return driver.common.digest(raw) == expected and key == "implementation_sha256"
         artifact = Path(name).name
-        if artifact in {"build-plan.json", "build-image.json"}:
+        if name in original_names:
+            if driver.common.digest(raw) != original["custody"]["files"][artifact]:
+                return False
+            record = original[artifact]
+        elif artifact in {"build-plan.json", "build-image.json"}:
             if driver.common.digest(raw) != driver.BUILD_ARTIFACTS[artifact]:
                 return False
             record = driver.common.json_value(raw)
-            return match[1] in set(record["inputs_sha256"]) | set(record["host_inputs_sha256"]) | {
-                "profile_sha256"
-            }
-        if artifact in {"image.json", "runtime-host-binding.json"}:
-            with batch.image_profile():
-                plan, _ = driver._inputs()
-                binding = driver.runtime_host_binding(plan)
-            if artifact == "runtime-host-binding.json":
-                return raw == driver.common.encoded(binding) and match[1] in {
-                    "build_sha256",
-                    "runtime_sha256",
-                }
+        elif artifact in {"execution-plan.json", "image.json"}:
+            original_name = "plan.json" if artifact == "execution-plan.json" else "image.json"
+            if driver.common.digest(raw) != original["custody"]["files"][original_name]:
+                return False
+            record = original[original_name]
+        elif artifact == "runtime-host-binding.json":
+            if (
+                driver.common.digest(raw)
+                != "sha256:8bd7522a8494b1fb652b29e8f08c915120f954e98d8a479ea9154016a11e5521"
+            ):
+                return False
             record = driver.common.json_value(raw)
-            return match[1] in set(record["inputs_sha256"]) | set(record["host_inputs_sha256"]) | {
-                "profile_sha256"
+        elif artifact == "attempt-01-custody.json":
+            if driver.common.digest(raw) != driver.ATTEMPT_CUSTODY_SHA256:
+                return False
+            record = original["custody"]
+        else:
+            plan, _ = driver.verified_plan()
+            with batch.image_profile(), driver.fixed_registry():
+                expected_records = {
+                    "continuation-plan.json": plan,
+                    "continuation-image.json": driver.common.json_value(
+                        batch.read(plan["image_manifest_path"])
+                    ),
+                    "continuation-host-binding.json": driver.runtime_host_binding(plan),
+                    "adoption-replay.json": driver.adoption_replay(),
+                }
+            record = expected_records[artifact]
+            if raw != driver.common.encoded(record):
+                return False
+        # Whole-record verification precedes this finite field/line/fingerprint binding.
+        fields = (
+            set(record.get("inputs_sha256", {}))
+            | set(record.get("host_inputs_sha256", {}))
+            | {
+                "profile_sha256",
+                "build_sha256",
+                "runtime_sha256",
+                "source_commit",
+                "ledger_head",
+                "original_source",
+                "selected_registry_sha256",
+                "suite_sha256",
+                "implementation_sha256",
+                "container_id",
+                "output_sha256",
+                "original_container_ids",
             }
-        plan, _ = driver.inputs()
-        if raw != driver.common.encoded(plan):
+        )
+        if key == "output_sha256":
+            output = record["raw_output"].encode(record["raw_output_encoding"])
+            if hashlib.sha256(output).hexdigest() != value:
+                return False
+        if key == "original_container_ids" and value not in record.get("original_container_ids", []):
             return False
-        return match[1] in set(plan["inputs_sha256"]) | set(plan["host_inputs_sha256"]) | {"profile_sha256"}
+        return key in fields
     except (OSError, ValueError, KeyError, TypeError, UnicodeError, RecursionError):
         return False
 

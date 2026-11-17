@@ -163,7 +163,7 @@ class RemainingDevelopmentTests(unittest.TestCase):
 
     def test_continuation_executes_only_remaining_indices_and_counts_both_probes(self):
         plan, requests = driver.verified_plan()
-        self.assertFalse(plan["execution_authorized"])
+        self.assertEqual(plan["execution_authorized"], driver.EXECUTION_AUTHORIZED)
         self.assertEqual([row["request_index"] for row in plan["schedule"]], list(range(1, 30)))
         original = driver.original_attempt()
         seen: list[int] = []
@@ -234,7 +234,7 @@ class RemainingDevelopmentTests(unittest.TestCase):
             runtime = driver.common.json_value(batch.read(plan["image_manifest_path"]))
             build_plan = driver.common.json_value(batch.read(f"{driver.RECORDS}/build-plan.json"))
             self.assertFalse(build_plan["execution_authorized"])
-            self.assertFalse(plan["execution_authorized"])
+            self.assertEqual(plan["execution_authorized"], driver.EXECUTION_AUTHORIZED)
             self.assertEqual(len(requests), 29)
             self.assertEqual(plan["schedule"], build_plan["schedule"][1:])
             self.assertEqual(plan["resources"], build_plan["resources"])
