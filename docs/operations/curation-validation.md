@@ -905,3 +905,31 @@ and critical findings block that estimate; invalidations are unresolved eligibil
 never zero-scored removals.
 Scoring snapshots are for authorized analysts in existing output custody and must
 not be served to pending material reviewers.
+
+## Completed fourth-batch reference validation
+
+The sole T060 reference batch completed on November 17, 2026 (UTC). Independent
+raw replay accepted all 143 requests and 972 cases: 903 original inputs, comprising
+896 proposed-domain inputs and seven upstream-only Boolean diagnostics, plus
+69 separate controls. All 2,916 phase reports passed, with no failed, skipped or
+missing cases. The [aggregate result](../../records/curation/development-reference-batch-04-validation/result.json)
+retains the nine task counts, timing and planned/attempted denominators; its
+[custody bindings](../../records/curation/development-reference-batch-04-validation/custody.json)
+identify the executed source, frozen master, exact activated plan, private raw
+summary and independent review. The raw case bodies and service inspections remain
+in private custody.
+
+One fresh probe and 143 serial request containers were cleaned, and the eight
+shared service records were byte-identical before and after. A later global
+inventory at 04:30:49 UTC found the same ten containers: eight running services,
+two foreign stopped containers and no course containers. The command took
+48.319 seconds for this cached-image batch. Its timing does not estimate project
+hours or future runtime. The prior T057 Lucas control exposure was declared before the full batch.
+No source, suite, oracle, expected value, order or limit changed, and no retry ran.
+
+These are engineering reference results. Human material adoption and reviews,
+Mbpp/429's oracle-before-use gate, and the remaining reference, designated defect,
+witness and exposure closure for all 20 development tasks remain separate. This
+increment does not complete T060 or supply held-out or model evidence. Codex authored
+the operator and this record; humans must verify the contribution and substantially
+revise AI prose before coursework submission.
