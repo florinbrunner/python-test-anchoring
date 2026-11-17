@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "public": {
+    "task_id": "Mbpp/11",
+    "split": "development",
+    "specification": "Remove the first and last occurrences of character ch from s, preserving every other character in order. If there is exactly one occurrence, remove it once. If there is no occurrence, return s unchanged. Positions and the single-character argument use Python Unicode code points, not bytes or grapheme clusters. Return a string.",
+    "entry_point": "remove_Occ",
+    "signature": "remove_Occ(s: str, ch: str) -> str",
+    "imports": [
+      "from implementation import remove_Occ"
+    ],
+    "domain": {
+      "id": "remove_first_last_character_v1",
+      "description": "Two exact Python str arguments. s is nonempty and ch contains exactly one Unicode code point, matching the upstream domain. No implicit conversion or multi-character substring interpretation."
+    },
+    "output": "An exact Python string with the first and last character occurrences removed as specified."
+  },
+  "evaluator": {
+    "reference": "\ndef remove_Occ(s,ch): \n    s = s.replace(ch, '', 1)\n    s = s[::-1].replace(ch, '', 1)[::-1]\n    return s \n",
+    "designated_bug": {
+      "id": "Mbpp/11-boundary-development-v1",
+      "category": "boundary",
+      "source": "\ndef remove_Occ(s,ch): \n    s = s.replace(ch, '', 0)\n    s = s[::-1].replace(ch, '', 1)[::-1]\n    return s \n",
+      "faulty_rule": "Uses a zero-occurrence removal limit for the first endpoint, leaving the first occurrence present."
+    },
+    "witness": {
+      "args": [
+        "aba",
+        "a"
+      ],
+      "expected": "b",
+      "buggy_expected": "ab",
+      "independent_reason": "The first and last a in aba occupy the two endpoints, so removing both leaves b. With the first removal limit zero, only the later reversed-string removal deletes the last a; the surviving string is ab. These are authored expectations from the specification and displayed edit, not observed execution results."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP underlying data: CC-BY-4.0 per Google Research Datasets MBPP card (https://huggingface.co/datasets/google-research-datasets/mbpp). MBPP+ release repository: Apache-2.0, retained MBPPPlus-LICENSE.txt. Credit Austin et al., Program Synthesis with Large Language Models (2021), and Liu et al., EvalPlus (2023). Preserve both source notices and identify this project’s modifications; do not treat release metadata as relicensing original material.",
+      "changes": "Task Mbpp/11 only. Original reference, upstream source and all original inputs remain unchanged at the retained source paths. The existing T011 specification and domain proposal are preserved, including disclosed curated bounds and pending human clarifications. Codex authored one designated defect and independently derived in-domain witness after committing this batch's fixed roster. No generated suites, model outputs or scores were received. Source/schema and witness qualification remain unrun for this new material."
+    },
+    "rejected_ambiguities": [
+      "The inherited specification/domain remains a proposal requiring actual human scientific review; retained reference execution is engineering evidence only.",
+      "Original case types, proposed-domain membership and any upstream-only diagnostics remain retained in the source proposal and historical execution evidence.",
+      "Earlier preparation text placed defect authoring after reference-stage human verdicts; the reviewed prospective T059 timing amendment now permits independent technical preparation before verdicts, without supplying any human acceptance or launch authority."
+    ],
+    "exposure": [
+      "November 8, 2026 UTC: eleventh frozen-order candidate Mbpp/11 inspected by Aarnav Codex author; permanently excluded from evaluation. Disposition recorded before any subsequent inspection.",
+      "November 17, 2026: Florin Codex inspected this already exposed development reference/proposal and retained engineering outcomes before writing the designated defect and witness. No held-out source, generated suite, model output or score was used.",
+      "All thirty prior development-exposed identities remain excluded from evaluation. This record's exact original source/input bytes are referenced by the batch selection manifest rather than rewritten.",
+      "No stored candidate source was parsed, compiled, imported, collected or executed on the host. Actual isolated source/schema/defect/witness qualification and the two distinct-human verdicts remain pending."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/2",
+      "Mbpp/3",
+      "Mbpp/4",
+      "Mbpp/601",
+      "Mbpp/555",
+      "Mbpp/77",
+      "Mbpp/100",
+      "Mbpp/567",
+      "Mbpp/429",
+      "Mbpp/57",
+      "Mbpp/226",
+      "Mbpp/773",
+      "Mbpp/308",
+      "Mbpp/554",
+      "Mbpp/11",
+      "Mbpp/608",
+      "Mbpp/282",
+      "Mbpp/389",
+      "Mbpp/239",
+      "Mbpp/797",
+      "Mbpp/84",
+      "Mbpp/247",
+      "Mbpp/558",
+      "Mbpp/86",
+      "Mbpp/626",
+      "Mbpp/732",
+      "Mbpp/284",
+      "Mbpp/579",
+      "Mbpp/751",
+      "Mbpp/807"
+    ]
+  },
+  "reviews": []
+}

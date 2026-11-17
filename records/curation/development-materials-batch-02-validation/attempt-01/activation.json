@@ -1,0 +1,54 @@
+{
+  "recorded_at_utc": "2026-11-17T18:33:23.191964+00:00",
+  "operation_uuid": "eafac780-9c63-43df-855d-7cd8d9517834",
+  "task": "T065",
+  "actor": "florinbrunner",
+  "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+  "epoch": 2,
+  "ledger_head": "f702ef019c809d28a47c057755bd1d12cbbe878b",
+  "authority_server_time": 1794940399,
+  "expires_at": 1794943250,
+  "source_commit": "ef8f18755ecccc635da9842ec87c03cba1411fe3",
+  "independent_review_sha256": "sha256:557c848f5bbdc446591990f8f608203fac987ed9cb628d6df76cc09186f21c67",
+  "plan_sha256": "sha256:57c9bff337448b5a2cbcf0b8e9ae9cbeb0ee22c04c4a2eed7051ea1b4845447d",
+  "runtime_image_sha256": "sha256:5fd4e9ae7cec6a9d7bb802bb812ed6da5baba27b44d38b5b8a68735094484765",
+  "image_id": "sha256:5df00268edffb167393ace48bfe4ac832b6e3d076dfa36bbb65a606215ff06eb",
+  "capacity_observation_sha256": "sha256:ca24f9c4d466cfbf6b6575afc3e3b857afc57f32a0798dece4b951b41761571b",
+  "capacity_age_seconds": 143.091844,
+  "command": [
+    "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python3.12",
+    "-m",
+    "scripts.curation.validate_development_materials_batch02",
+    "--execute"
+  ],
+  "approved": true,
+  "maximum_runtime_attempts": 1,
+  "planned_probe": 1,
+  "planned_requests": 30,
+  "expected_containers": 31,
+  "resource_bounds": {
+    "wall_seconds_including_collection": 10,
+    "memory_bytes": 268435456,
+    "cpu_cores": 1,
+    "processes": 32,
+    "writable_disk_bytes": 16777216,
+    "combined_output_bytes": 65536,
+    "max_collected_cases": 10,
+    "input_bytes_per_file": 131072,
+    "parallel_requests": 1,
+    "automatic_retries": 0
+  },
+  "aggregate_bounds": {
+    "containers": 31,
+    "in_container_seconds": 310,
+    "max_active_containers": 1
+  },
+  "conditions": [
+    "Only one fresh boundary probe then the fixed fifteen reference PASS/designated bug AssertionError FAIL pairs",
+    "All parsing, compilation, import, collection and execution remain inside verified disposable isolation; unchanged no-network/no-credential/no-host-mount bounds",
+    "Retain all raw/partial evidence, source/image identities, denominators, shared services and unique-container cleanup; stop on any unexpected outcome or uncertainty, no retry or repair",
+    "No old reference/control/three-task rerun, Mbpp/429 use, extra build, model generation, GPU/paid/human approval or scientific readiness from this activation"
+  ],
+  "readiness_target": "2026-11-19",
+  "recovery_target": "2026-11-26"
+}

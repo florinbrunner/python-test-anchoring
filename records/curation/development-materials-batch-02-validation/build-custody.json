@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "evidence_type": "Accepted cached image build custody; no runtime or material qualification",
+  "build_source": "git:ba0d06ce75bd662b0ee1d3f50264bf94be66878c",
+  "build_plan": {
+    "path": "records/curation/development-materials-batch-02-validation/build-plan.json",
+    "sha256": "sha256:91c9f9c466d6f6c547fb2217edc5552f76d99c0832184e1fd607a4f1885bd5a7"
+  },
+  "build_operator_sha256": "sha256:7b2a77db809921440424e7f6a053cfc026008b882952478351dd032e0afa8473",
+  "raw_receipt": {
+    "path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T065/build-02/build-02.json",
+    "sha256": "sha256:8020f0a139f97e187ac078b604a1bf050e081d47afd382401a2720220dcbb0cc"
+  },
+  "activation": {
+    "path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T065/lead-build02-activation.json",
+    "sha256": "sha256:b57ae701b9975f9c6fa088b72ad4f8a8f1e67bbb7008605aaa5d3d7c94d9067a"
+  },
+  "outer_files_sha256": {
+    "build02-command-intent.json": "sha256:112b8181a4134a70afd99e52f174f9e8bc464ddcf69ca95dc57d1e0d335a9eec",
+    "build02-command-stdout.txt": "sha256:beb2e8758596e6cc1817d7af81be3f9b861d7df1315b999faff25a0ac280cc91",
+    "build02-command-stderr.txt": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build02-command-completion.json": "sha256:1ec905a51c420768d82bc2f70bd6790f8dd0ff5288a1a20f8f4773efec5ac74e"
+  },
+  "independent_build_review": {
+    "path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T065/actual-build02-review.json",
+    "sha256": "sha256:dba03b3b5386d8bb355f32972cb1ec1ad526385dbf397ad7bb9c516788e19f97",
+    "reviewer_session": "3bec00d7-b8f6-4088-a716-6ed5e84824db",
+    "verdict": "accept"
+  },
+  "build_image": {
+    "path": "records/curation/development-materials-batch-02-validation/build-image.json",
+    "sha256": "sha256:b3c3693c5fb28b35c2f249add8b153535ed6b839112d0c82bfe8f70dc9f3748c",
+    "encoding": "validate_mbpp4.encoded: sorted indent=2 JSON plus newline"
+  },
+  "image_id": "sha256:5df00268edffb167393ace48bfe4ac832b6e3d076dfa36bbb65a606215ff06eb",
+  "image_input_count": 38,
+  "host_input_count": 26,
+  "actual_daemon_builds": 1,
+  "candidate_executions": 0,
+  "shared_services_preserved": 8,
+  "remaining_course_containers": [],
+  "runtime_verified": false,
+  "probe_verified": false,
+  "schema_verified": false,
+  "qualified": false,
+  "limitation": "The raw receipt and exact canonical candidate preserve build-time host bindings. Successful COPY-only cached build and metadata verification establish no fresh runtime boundary, image-only schema execution, probe, material result or human scientific verdict. No second build is authorized."
+}

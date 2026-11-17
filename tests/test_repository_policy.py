@@ -1869,14 +1869,18 @@ class SmallBatchRuntimeScannerTests(unittest.TestCase):
         changed = dict(json.loads(raw), profile_sha256="0" * 64)
         altered = (json.dumps(changed, indent=2, sort_keys=True) + "\n").encode()
         read = batch.read
-        with patch.object(batch, "read", side_effect=lambda path: altered if path == name else read(path)):
+        with patch.object(
+            batch, "read", side_effect=lambda path, root=ROOT: altered if path == name else read(path, root)
+        ):
             self.assertFalse(verified_small_batch_runtime_finding(name, finding(altered)))
         # A matching caller-provided fingerprint and two coherently altered image
         # records still cannot replace the independently recomputed profile.
         with patch.object(
             batch,
             "read",
-            side_effect=lambda path: altered if path == name or path.endswith("/image.json") else read(path),
+            side_effect=lambda path, root=ROOT: (
+                altered if path == name or path.endswith("/image.json") else read(path, root)
+            ),
         ):
             self.assertFalse(verified_small_batch_runtime_finding(name, finding(altered)))
 

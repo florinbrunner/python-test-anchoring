@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "task": "T060",
+  "status": "Inactive qualification handoff; not an executable activation or execution evidence.",
+  "execution_authorized": false,
+  "build_authorized": false,
+  "whole_T060_complete": false,
+  "human_approval": false,
+  "materials_manifest": {
+    "path": "records/curation/development-materials-batch-02/materials.json",
+    "sha256": "sha256:0dfdb82cffb2fffd00cff409ce4e5b37f9cf7baa63eaadb4983550ba78b29f83"
+  },
+  "selected_task_ids": [
+    "Mbpp/567",
+    "Mbpp/57",
+    "Mbpp/226",
+    "Mbpp/308",
+    "Mbpp/554",
+    "Mbpp/11",
+    "Mbpp/608",
+    "Mbpp/282",
+    "Mbpp/389",
+    "Mbpp/239",
+    "Mbpp/797",
+    "Mbpp/732",
+    "Mbpp/284",
+    "Mbpp/751",
+    "Mbpp/807"
+  ],
+  "oracle_gated_task_ids": [
+    "Mbpp/429"
+  ],
+  "planned_new_requests": 30,
+  "planned_reference_witness_passes": 15,
+  "planned_designated_bug_assertion_failures": 15,
+  "planned_probe_count": 1,
+  "planned_distinct_serial_containers": 31,
+  "planned_original_reference_reruns": 0,
+  "actual_new_requests": 0,
+  "actual_new_isolated_qualification_passes": 0,
+  "actual_new_human_verdicts": 0,
+  "schedule": [
+    {
+      "request_index": 0,
+      "task_id": "Mbpp/567",
+      "role": "reference",
+      "material_sha256": "sha256:89765e4a3acf03bf2d07d0916ba282d9bb59d956be4b8735b0fd1b48c8d2fb7f",
+      "record_sha256": "sha256:a5da70c85f05b8ef38d93ccd38048c3ca4f1e993bc0e3c1f4afe050a2601f7e5",
+      "implementation_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "suite_sha256": "sha256:2d91dac9d497eb7556ab44d31568310b0bf3c22f5a9cd216c9ae65be7d436646",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 1,
+      "task_id": "Mbpp/567",
+      "role": "designated_bug",
+      "material_sha256": "sha256:89765e4a3acf03bf2d07d0916ba282d9bb59d956be4b8735b0fd1b48c8d2fb7f",
+      "record_sha256": "sha256:a5da70c85f05b8ef38d93ccd38048c3ca4f1e993bc0e3c1f4afe050a2601f7e5",
+      "implementation_sha256": "sha256:fd7ba35074ab6f8a42a8a18ae10559529eda6e94d0d3cfc5885ab2ec95ac8be3",
+      "suite_sha256": "sha256:2d91dac9d497eb7556ab44d31568310b0bf3c22f5a9cd216c9ae65be7d436646",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 2,
+      "task_id": "Mbpp/57",
+      "role": "reference",
+      "material_sha256": "sha256:5db0d4d9e99f9d1e215795fee77a3e9a9dad625232d4d5486d24ac66e650cf35",
+      "record_sha256": "sha256:d406d97bb30f4faa094d69ab05347b119faa51fa7f69be460936932159045fd6",
+      "implementation_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "suite_sha256": "sha256:5dc601499d3a41f5e16396e484cf6d4bb62ea869373a14e87a924b84004dc396",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 3,
+      "task_id": "Mbpp/57",
+      "role": "designated_bug",
+      "material_sha256": "sha256:5db0d4d9e99f9d1e215795fee77a3e9a9dad625232d4d5486d24ac66e650cf35",
+      "record_sha256": "sha256:d406d97bb30f4faa094d69ab05347b119faa51fa7f69be460936932159045fd6",
+      "implementation_sha256": "sha256:e486c7ad7d57d918803fe0c9a64f21e792f0317629b9758bcc00b9975694ed0e",
+      "suite_sha256": "sha256:5dc601499d3a41f5e16396e484cf6d4bb62ea869373a14e87a924b84004dc396",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 4,
+      "task_id": "Mbpp/226",
+      "role": "reference",
+      "material_sha256": "sha256:327085d3dd4a37db2491d3ed8dff06a15b3fe8015c311519f964e7c59715a9e6",
+      "record_sha256": "sha256:046f9e1d09fa1780e55914ddd349cfcb82ea31984ab364bc036aadc1e09c5524",
+      "implementation_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "suite_sha256": "sha256:52ef870fca8d1bbc10fe44364b9bd5e972d92410dc4e4ae188a72ebaf1a14db3",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 5,
+      "task_id": "Mbpp/226",
+      "role": "designated_bug",
+      "material_sha256": "sha256:327085d3dd4a37db2491d3ed8dff06a15b3fe8015c311519f964e7c59715a9e6",
+      "record_sha256": "sha256:046f9e1d09fa1780e55914ddd349cfcb82ea31984ab364bc036aadc1e09c5524",
+      "implementation_sha256": "sha256:47e42617284b512aa332a8ffc5fe321949bdb550e951948c0deb1c39e87eee7d",
+      "suite_sha256": "sha256:52ef870fca8d1bbc10fe44364b9bd5e972d92410dc4e4ae188a72ebaf1a14db3",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 6,
+      "task_id": "Mbpp/308",
+      "role": "reference",
+      "material_sha256": "sha256:24ca2b3b6dfaa43c0208ad4d14276ec622084ac8d96a337d20a89869b7b4e4cf",
+      "record_sha256": "sha256:4e0c8f0a9b953cc723395dc84182905ff4e4d3c562f25ff696d833c380e96cdd",
+      "implementation_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "suite_sha256": "sha256:daaa74eea335fd9654cb8d99cf1288709b56c8621f980de601995e0a8912a7a4",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 7,
+      "task_id": "Mbpp/308",
+      "role": "designated_bug",
+      "material_sha256": "sha256:24ca2b3b6dfaa43c0208ad4d14276ec622084ac8d96a337d20a89869b7b4e4cf",
+      "record_sha256": "sha256:4e0c8f0a9b953cc723395dc84182905ff4e4d3c562f25ff696d833c380e96cdd",
+      "implementation_sha256": "sha256:9839b5a07ad6a823c912a2b7c6b0cdc0a44d91b08c9e89d4440533240c1c566f",
+      "suite_sha256": "sha256:daaa74eea335fd9654cb8d99cf1288709b56c8621f980de601995e0a8912a7a4",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 8,
+      "task_id": "Mbpp/554",
+      "role": "reference",
+      "material_sha256": "sha256:8050252a0024143f87dc682d442d0153f18f892d6c353f4b15e55c0b714e1d43",
+      "record_sha256": "sha256:645be84d32176ace19542cdd2f0834a452dc76535ad9557d39c560cd11a130e6",
+      "implementation_sha256": "sha256:694501b134f23c6d7ed8fae21a1805529a3d20cb45438ce5f7f7baed96efcfda",
+      "suite_sha256": "sha256:9d68e75522491bf5c04b18fd1195552900e87a0ecb0c7b441d8de004f1810290",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 9,
+      "task_id": "Mbpp/554",
+      "role": "designated_bug",
+      "material_sha256": "sha256:8050252a0024143f87dc682d442d0153f18f892d6c353f4b15e55c0b714e1d43",
+      "record_sha256": "sha256:645be84d32176ace19542cdd2f0834a452dc76535ad9557d39c560cd11a130e6",
+      "implementation_sha256": "sha256:8633eac726c94ac2c45255bde324bc0b48f4b01e220acbdc7f96d734736d6eb9",
+      "suite_sha256": "sha256:9d68e75522491bf5c04b18fd1195552900e87a0ecb0c7b441d8de004f1810290",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 10,
+      "task_id": "Mbpp/11",
+      "role": "reference",
+      "material_sha256": "sha256:8349dde5024f9d83c171715213fa237a71b4a201b7679af9ab472178b0ca16bf",
+      "record_sha256": "sha256:8d4c6d28a0de45db88f879a8a030db082732fe058d6f70ff4e92e4c810f80991",
+      "implementation_sha256": "sha256:abc34b6c4975d4c5bd2350cd2c269dd5766f895885475e6e37a3821564157f19",
+      "suite_sha256": "sha256:8fa80dd2c4a2a5dfa1ddf25171f0183f7ff1476d0eef8974e0e7be73de13d6ec",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 11,
+      "task_id": "Mbpp/11",
+      "role": "designated_bug",
+      "material_sha256": "sha256:8349dde5024f9d83c171715213fa237a71b4a201b7679af9ab472178b0ca16bf",
+      "record_sha256": "sha256:8d4c6d28a0de45db88f879a8a030db082732fe058d6f70ff4e92e4c810f80991",
+      "implementation_sha256": "sha256:62e6cf9cfde00972e11121d2ebc635f0d706e0d4e9a2a04740a9754007d39796",
+      "suite_sha256": "sha256:8fa80dd2c4a2a5dfa1ddf25171f0183f7ff1476d0eef8974e0e7be73de13d6ec",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 12,
+      "task_id": "Mbpp/608",
+      "role": "reference",
+      "material_sha256": "sha256:9d5dfc03964f9e8f326f315018e00295dcf66d68c77e63cae90e4d5604696b7c",
+      "record_sha256": "sha256:4f5fe0d2d13d1eeb43d65489731082dcc7b6a2adf23fca0f034fb482a1ca86fc",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "suite_sha256": "sha256:838cd34ec9ce50a0e02ed664f3274b9c0106ccbb3ee7cf70e9573ef0ea9ee7ce",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 13,
+      "task_id": "Mbpp/608",
+      "role": "designated_bug",
+      "material_sha256": "sha256:9d5dfc03964f9e8f326f315018e00295dcf66d68c77e63cae90e4d5604696b7c",
+      "record_sha256": "sha256:4f5fe0d2d13d1eeb43d65489731082dcc7b6a2adf23fca0f034fb482a1ca86fc",
+      "implementation_sha256": "sha256:a49920fabcb194c95095dad4517e0f647141218233ec7084d9adaed00222f1f9",
+      "suite_sha256": "sha256:838cd34ec9ce50a0e02ed664f3274b9c0106ccbb3ee7cf70e9573ef0ea9ee7ce",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 14,
+      "task_id": "Mbpp/282",
+      "role": "reference",
+      "material_sha256": "sha256:78d0420d8b6bc9cdfaa59b9adb7fcffca38f39c4e31055dca6e799fc598e904f",
+      "record_sha256": "sha256:99646f083dc7f91dfe8f514e2450fd8f6335d8ebb71df0a1040788e48f5a093b",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "suite_sha256": "sha256:6fd1ed80f4dfab7f58974f48e4d92c39d92f454b13fe4f9ad7443c61ed1a9af1",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 15,
+      "task_id": "Mbpp/282",
+      "role": "designated_bug",
+      "material_sha256": "sha256:78d0420d8b6bc9cdfaa59b9adb7fcffca38f39c4e31055dca6e799fc598e904f",
+      "record_sha256": "sha256:99646f083dc7f91dfe8f514e2450fd8f6335d8ebb71df0a1040788e48f5a093b",
+      "implementation_sha256": "sha256:c71998b11b97101d6487f35a7c21175b2ef1998b7d13732f7484d2f2631eed0b",
+      "suite_sha256": "sha256:6fd1ed80f4dfab7f58974f48e4d92c39d92f454b13fe4f9ad7443c61ed1a9af1",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 16,
+      "task_id": "Mbpp/389",
+      "role": "reference",
+      "material_sha256": "sha256:958a9be20acc5469a0346394dd98fba41831ac9b7815b620cae1998627f51675",
+      "record_sha256": "sha256:c6a5fb198facfc05afc0df5cadde6d2ffc10cafd4c95d5d3956337e3b4ebc437",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "suite_sha256": "sha256:c8d85621f1d851f938a413fd44be001e77842508232f76dfd92d07442cee47bc",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 17,
+      "task_id": "Mbpp/389",
+      "role": "designated_bug",
+      "material_sha256": "sha256:958a9be20acc5469a0346394dd98fba41831ac9b7815b620cae1998627f51675",
+      "record_sha256": "sha256:c6a5fb198facfc05afc0df5cadde6d2ffc10cafd4c95d5d3956337e3b4ebc437",
+      "implementation_sha256": "sha256:91e8b33da55f72afdfc37ffc3d2b4312875dbce85a8470407d0b6267307b8ce2",
+      "suite_sha256": "sha256:c8d85621f1d851f938a413fd44be001e77842508232f76dfd92d07442cee47bc",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 18,
+      "task_id": "Mbpp/239",
+      "role": "reference",
+      "material_sha256": "sha256:892a15f5163985659db0247d23a1fa43af5adccbfd03d64e77367ad93a7a6f82",
+      "record_sha256": "sha256:d6f129e9497bcb658d2f4f1f1cf1b32ff18bdae8a78964220ddc877882bf6afd",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "suite_sha256": "sha256:fb587fabe33fd69fc866d51917da2a3ff861a1c2683075991d417d0d77ac7e21",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 19,
+      "task_id": "Mbpp/239",
+      "role": "designated_bug",
+      "material_sha256": "sha256:892a15f5163985659db0247d23a1fa43af5adccbfd03d64e77367ad93a7a6f82",
+      "record_sha256": "sha256:d6f129e9497bcb658d2f4f1f1cf1b32ff18bdae8a78964220ddc877882bf6afd",
+      "implementation_sha256": "sha256:c881ef48260cd4c90eb8c22331440425e44f403ee53b65e43a42d7c825256efc",
+      "suite_sha256": "sha256:fb587fabe33fd69fc866d51917da2a3ff861a1c2683075991d417d0d77ac7e21",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 20,
+      "task_id": "Mbpp/797",
+      "role": "reference",
+      "material_sha256": "sha256:ad60f74b6702c6a4144ebc4fb6efc671c7732f76c6ba5cfe79a5808f5eaa4145",
+      "record_sha256": "sha256:960fe7467bf363213e91555069121fb9ea6f37d3af5a8f05f154045f05f30729",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "suite_sha256": "sha256:b7ff9dc3f21b6dffeeac9fca90b7213f55d6ab2e7ecc6798fa88ba63a9be9c2e",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 21,
+      "task_id": "Mbpp/797",
+      "role": "designated_bug",
+      "material_sha256": "sha256:ad60f74b6702c6a4144ebc4fb6efc671c7732f76c6ba5cfe79a5808f5eaa4145",
+      "record_sha256": "sha256:960fe7467bf363213e91555069121fb9ea6f37d3af5a8f05f154045f05f30729",
+      "implementation_sha256": "sha256:4988c5e8d54553694401577266795e0d1d6e726980928bac04ffdfaac7c98305",
+      "suite_sha256": "sha256:b7ff9dc3f21b6dffeeac9fca90b7213f55d6ab2e7ecc6798fa88ba63a9be9c2e",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 22,
+      "task_id": "Mbpp/732",
+      "role": "reference",
+      "material_sha256": "sha256:1c8e50d1d6543b3af15d2ad33715883a2f7a711a4ac3d645da9c290ed7beae9a",
+      "record_sha256": "sha256:f4cfcd8f667d3d3b809f0807d360a6a598b68794b0850278f73311ac9a33f887",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "suite_sha256": "sha256:c0ab23246bfe2b3da91b9a24357e0b70ce5c3b95da1538ac571e92fc41890df0",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 23,
+      "task_id": "Mbpp/732",
+      "role": "designated_bug",
+      "material_sha256": "sha256:1c8e50d1d6543b3af15d2ad33715883a2f7a711a4ac3d645da9c290ed7beae9a",
+      "record_sha256": "sha256:f4cfcd8f667d3d3b809f0807d360a6a598b68794b0850278f73311ac9a33f887",
+      "implementation_sha256": "sha256:ddc225d6cb630f0e3cc62570c1888393d5b05b2bd02920d7211d7b70a6f6493f",
+      "suite_sha256": "sha256:c0ab23246bfe2b3da91b9a24357e0b70ce5c3b95da1538ac571e92fc41890df0",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 24,
+      "task_id": "Mbpp/284",
+      "role": "reference",
+      "material_sha256": "sha256:56d60918c7af813e9d3df915b346e2e4bd05dd40a2ef7ffcfdea74340cfa0e3d",
+      "record_sha256": "sha256:3255f1eb8aa643d58a8e44f366bb2509d426c487e3032083f30982b4b5c1bd2d",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "suite_sha256": "sha256:08f7aee2045756c38ec17d8002bd48e15db03d6b2cb5f0e4050bdce1f4d5a3d4",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 25,
+      "task_id": "Mbpp/284",
+      "role": "designated_bug",
+      "material_sha256": "sha256:56d60918c7af813e9d3df915b346e2e4bd05dd40a2ef7ffcfdea74340cfa0e3d",
+      "record_sha256": "sha256:3255f1eb8aa643d58a8e44f366bb2509d426c487e3032083f30982b4b5c1bd2d",
+      "implementation_sha256": "sha256:ea18f4ab47aded23dae9baaa54b0d38f678db218ab81b2a3cd204693eac11159",
+      "suite_sha256": "sha256:08f7aee2045756c38ec17d8002bd48e15db03d6b2cb5f0e4050bdce1f4d5a3d4",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 26,
+      "task_id": "Mbpp/751",
+      "role": "reference",
+      "material_sha256": "sha256:e36a49d4b4be9adf328cb4ce109a7d8aadf8c65c7bbb01b8c70d2e5c416652d1",
+      "record_sha256": "sha256:4d7cbdd9b0a071544f58b5e22eb86b43f12c66a15c259d63aced51d1cfe3db59",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "suite_sha256": "sha256:8b98751cd58d01dacf1337b182abad98a40057c23f383d824e3febbbacab1384",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 27,
+      "task_id": "Mbpp/751",
+      "role": "designated_bug",
+      "material_sha256": "sha256:e36a49d4b4be9adf328cb4ce109a7d8aadf8c65c7bbb01b8c70d2e5c416652d1",
+      "record_sha256": "sha256:4d7cbdd9b0a071544f58b5e22eb86b43f12c66a15c259d63aced51d1cfe3db59",
+      "implementation_sha256": "sha256:cbe3ec2337031fc75773a6da26867c256ab599df51ed44b1ac221937d796487d",
+      "suite_sha256": "sha256:8b98751cd58d01dacf1337b182abad98a40057c23f383d824e3febbbacab1384",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 28,
+      "task_id": "Mbpp/807",
+      "role": "reference",
+      "material_sha256": "sha256:f2910aa2a6e19ab82000767f6cb0d6e0342dedf5338a6c2f5c8b169ef04ab786",
+      "record_sha256": "sha256:5d988ba36ec81cbd82c7fe065544b36f99b5e9079bf15c7c9e78f384d2cea76c",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "suite_sha256": "sha256:7aba387b48bf991f2931a0bcdc960d1ca288ae1c0fc214224704b81549acbce4",
+      "expected_outcome": "pass",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    },
+    {
+      "request_index": 29,
+      "task_id": "Mbpp/807",
+      "role": "designated_bug",
+      "material_sha256": "sha256:f2910aa2a6e19ab82000767f6cb0d6e0342dedf5338a6c2f5c8b169ef04ab786",
+      "record_sha256": "sha256:5d988ba36ec81cbd82c7fe065544b36f99b5e9079bf15c7c9e78f384d2cea76c",
+      "implementation_sha256": "sha256:e7ad6cfa96b1fd512ddc614a27c247be7e5a5f14ec971f529aa993c39f08fd11",
+      "suite_sha256": "sha256:7aba387b48bf991f2931a0bcdc960d1ca288ae1c0fc214224704b81549acbce4",
+      "expected_outcome": "assertion_failure",
+      "expected_collected_cases": 1,
+      "execution_started": false
+    }
+  ],
+  "limits": {
+    "request_seconds_including_collection": 10,
+    "memory_bytes": 268435456,
+    "cpu_cores": 1,
+    "pids": 32,
+    "writable_bytes": 16777216,
+    "combined_output_bytes": 65536,
+    "parallel_requests": 1,
+    "automatic_retries": 0
+  },
+  "aggregate_bounds": {
+    "containers": 31,
+    "in_container_seconds": 310,
+    "max_active_containers": 1
+  },
+  "qualification_requirements": [
+    "A separately reviewed bounded task scope must cover necessary fixed registry/readonly material manifest, COPY-only local image derivative and existing runner integration; attempted T060 scope is not widened here.",
+    "Independently review exact material/source/schema/registry/image/build/ordered plan/commands and affirmatively activate before build or execution. Use only approved cached local dependencies, no pull, installer, download or shared-service changes.",
+    "Validate actual DataTask schema and stored source syntax only inside the verified image, before request receipt or collection. Use the same one-case witness suite for each reference/designated-bug pair. Reference must pass; designated bug must fail that assertion, never an infrastructure or import failure.",
+    "Keep credentials, network, host mounts and capabilities absent; verify spare resources and unchanged shared services. Use the existing exclusive resource, fresh serial containers, trusted outer report, full raw/partial receipts and verified cleanup.",
+    "Stop on ownership, infrastructure, resource, identity, boundary, schema, unexpected outcome or cleanup uncertainty. Preserve all outcomes and denominators; no automatic retry, repair, oracle change, candidate replacement or increased limits.",
+    "Adopt existing original/reference evidence without rerunning it. Preserve all source/input types and upstream-only diagnostics; this new schedule validates only the newly authored defect/witness materials."
+  ],
+  "inherited_reference_evidence": [
+    {
+      "path": "records/curation/development-reference-validation/attempt-01/summary.json",
+      "sha256": "sha256:36719acfa52e182d0b4211d81b132ed150bdbd340dfd39a0c68f3197994b8a58"
+    },
+    {
+      "path": "records/curation/development-reference-batch-02-validation/result.json",
+      "sha256": "sha256:e62cc064f4ef205a6c15a0b0da0ccb146d4716b0681d2fdf8754fd585dd46a2a"
+    },
+    {
+      "path": "records/curation/development-reference-batch-03-validation/result.json",
+      "sha256": "sha256:4254e67b02589fb1d6cc67291de69acabaa2cad68cce8cadf8e1e300ceec015b"
+    },
+    {
+      "path": "records/curation/development-reference-batch-04-validation/result.json",
+      "sha256": "sha256:86957b2912e768762277dfc2ebd225f670d96dc82f469ab10938176d6a55e71a"
+    }
+  ],
+  "scientific_boundaries": [
+    "This is authored engineering preparation only, not actual isolated qualification, complete T060, a whole-study freeze or scientific anchoring evidence.",
+    "T011 owns actual two-distinct-human acceptance of all twenty development tasks. Do not fabricate reviews or wait for them to finish independent engineering. Mbpp/429 remains separately gated on its actual human oracle-before-use evidence.",
+    "Preserve the fixed twenty-development/one-hundred-evaluation disjointness, tuning lock, model/prompt/policy/settings, all raw outcomes, batch quarantine and full primary/secondary obligations. No model generation, GPU launch, paid API, license, download or coursework submission authority."
+  ]
+}

@@ -122,6 +122,207 @@ def small_batch_dataset_record(name: str, root: Path) -> bytes | None:
         return None
 
 
+def remaining_development_dataset_record(name: str, root: Path) -> bytes | None:
+    """Bind exactly the fifteen immutable records and copies to the reviewed manifest."""
+    from scripts.curation import development_materials_batch02 as batch
+
+    names = [f"{batch.RECORDS}/mbpp-{task.split('/')[1]}-development.json" for task in batch.TASKS]
+    image_names = [f"{batch.RECORDS}/image-materials/" + Path(path).name for path in names]
+    if name not in names + image_names:
+        return None
+    try:
+
+        def read(relative: str) -> bytes:
+            path = root / relative
+            if (
+                any((root / part).is_symlink() for part in (Path(relative), *Path(relative).parents))
+                or not path.is_file()
+                or not path.resolve().is_relative_to(root.resolve())
+            ):
+                raise ValueError("ordinary finite material required")
+            with path.open("rb") as stream:
+                raw = stream.read(131073)
+            if len(raw) > 131072:
+                raise ValueError("material byte bound")
+            return raw
+
+        raw = read(f"{batch.RECORDS}/materials.json")
+        if "sha256:" + hashlib.sha256(raw).hexdigest() != batch.MATERIALS_SHA256:
+            return None
+        rows = json.loads(raw, object_pairs_hook=unique_json_object)["materials"]
+        if [row["task_id"] for row in rows] != list(batch.TASKS):
+            return None
+        selected = None
+        for row, path, image_path in zip(rows, names, image_names, strict=True):
+            if row["material_record"]["path"] != path:
+                return None
+            raw = read(path)
+            record = json.loads(raw, object_pairs_hook=unique_json_object)
+            material = json.dumps(
+                {k: v for k, v in record.items() if k != "reviews"},
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=False,
+                allow_nan=False,
+            ).encode()
+            if (
+                "sha256:" + hashlib.sha256(raw).hexdigest() != row["material_record"]["sha256"]
+                or "sha256:" + hashlib.sha256(material).hexdigest() != row["material_sha256"]
+                or record["public"]["task_id"] != row["task_id"]
+                or record["reviews"] != []
+                or read(image_path) != raw
+            ):
+                return None
+            if name in (path, image_path):
+                selected = raw
+        return selected
+    except (OSError, ValueError, KeyError, TypeError, UnicodeError, RecursionError):
+        return None
+
+
+def verified_remaining_development_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Bind finite T065 checksum fields to strict replay or immutable original bytes."""
+    from scripts.curation import development_materials_batch02 as batch
+    from scripts.curation import validate_development_materials_batch02 as driver
+
+    if root != ROOT or entry.get("type") != "Hex High Entropy String":
+        return False
+    records = driver.RECORDS
+    registry_names = {
+        f"{batch.RECORDS}/registry-before.json",
+        f"{batch.RECORDS}/implementation-registry.json",
+    }
+    phase_names = {
+        f"{records}/{item}"
+        for item in (
+            "execution-plan.json",
+            "build-plan.json",
+            "build-image.json",
+            "image.json",
+            "runtime-host-binding.json",
+            "continuation-plan.json",
+            "continuation-image.json",
+            "continuation-host-binding.json",
+            "adoption-replay.json",
+            "attempt-01-custody.json",
+        )
+    }
+    if name not in registry_names | phase_names | {driver.DRIVER} and not name.startswith(
+        f"{records}/attempt-01/"
+    ):
+        return False
+    try:
+        original = driver.original_attempt()
+        original_names = {
+            f"{records}/attempt-01/{item}" for item in original["custody"]["files"] if item.endswith(".json")
+        }
+        if name not in registry_names | phase_names | original_names | {driver.DRIVER}:
+            return False
+        raw = batch.read(name)
+        lines = raw.decode().splitlines()
+        line = entry.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        text = lines[line - 1]
+        if name == driver.DRIVER:
+            registry = batch.read(f"{batch.RECORDS}/implementation-registry.json")
+            digest = hashlib.sha256(registry).hexdigest()
+            source = original["custody"]["source_commit"]
+            permitted = {
+                f'IMAGE_REGISTRY_SHA256 = "{digest}"': digest,
+                f'        or original["custody"]["source_commit"] != "{source}"': source,
+            }
+            value = permitted.get(text)
+            return (
+                value is not None and entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
+            )
+        match = re.fullmatch(r' *"([^"\n]+)": "([a-f0-9]{40}|[a-f0-9]{64})",?', text)
+        array = re.fullmatch(r'    "([a-f0-9]{64})",?', text)
+        if match is None and array is None:
+            return False
+        if match is not None:
+            key, value = match[1], match[2]
+        else:
+            assert array is not None
+            key, value = "original_container_ids", array[1]
+        if entry.get("hashed_secret") != hashlib.sha1(value.encode()).hexdigest():
+            return False
+        if name in registry_names:
+            expected = (
+                batch.REGISTRY_BEFORE_SHA256
+                if name.endswith("/registry-before.json")
+                else driver.common.digest(batch.enrolled_registry())
+            )
+            return driver.common.digest(raw) == expected and key == "implementation_sha256"
+        artifact = Path(name).name
+        if name in original_names:
+            if driver.common.digest(raw) != original["custody"]["files"][artifact]:
+                return False
+            record = original[artifact]
+        elif artifact in {"build-plan.json", "build-image.json"}:
+            if driver.common.digest(raw) != driver.BUILD_ARTIFACTS[artifact]:
+                return False
+            record = driver.common.json_value(raw)
+        elif artifact in {"execution-plan.json", "image.json"}:
+            original_name = "plan.json" if artifact == "execution-plan.json" else "image.json"
+            if driver.common.digest(raw) != original["custody"]["files"][original_name]:
+                return False
+            record = original[original_name]
+        elif artifact == "runtime-host-binding.json":
+            if (
+                driver.common.digest(raw)
+                != "sha256:8bd7522a8494b1fb652b29e8f08c915120f954e98d8a479ea9154016a11e5521"
+            ):
+                return False
+            record = driver.common.json_value(raw)
+        elif artifact == "attempt-01-custody.json":
+            if driver.common.digest(raw) != driver.ATTEMPT_CUSTODY_SHA256:
+                return False
+            record = original["custody"]
+        else:
+            plan, _ = driver.verified_plan()
+            with batch.image_profile(), driver.fixed_registry():
+                expected_records = {
+                    "continuation-plan.json": plan,
+                    "continuation-image.json": driver.common.json_value(
+                        batch.read(plan["image_manifest_path"])
+                    ),
+                    "continuation-host-binding.json": driver.runtime_host_binding(plan),
+                    "adoption-replay.json": driver.adoption_replay(),
+                }
+            record = expected_records[artifact]
+            if raw != driver.common.encoded(record):
+                return False
+        # Whole-record verification precedes this finite field/line/fingerprint binding.
+        fields = (
+            set(record.get("inputs_sha256", {}))
+            | set(record.get("host_inputs_sha256", {}))
+            | {
+                "profile_sha256",
+                "build_sha256",
+                "runtime_sha256",
+                "source_commit",
+                "ledger_head",
+                "original_source",
+                "selected_registry_sha256",
+                "suite_sha256",
+                "implementation_sha256",
+                "container_id",
+                "output_sha256",
+                "original_container_ids",
+            }
+        )
+        if key == "output_sha256":
+            output = record["raw_output"].encode(record["raw_output_encoding"])
+            if hashlib.sha256(output).hexdigest() != value:
+                return False
+        if key == "original_container_ids" and value not in record.get("original_container_ids", []):
+            return False
+        return key in fields
+    except (OSError, ValueError, KeyError, TypeError, UnicodeError, RecursionError):
+        return False
+
+
 def verified_dataset_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
     """Recognize one verified public checksum at its exact provenance field and line."""
     if (
@@ -134,6 +335,8 @@ def verified_dataset_finding(name: str, entry: dict[str, Any], root: Path = ROOT
             text = (root / name).read_text()
         else:
             raw = small_batch_dataset_record(name, root)
+            if raw is None:
+                raw = remaining_development_dataset_record(name, root)
             if raw is None:
                 return False
             text = raw.decode("utf-8")
@@ -182,6 +385,19 @@ ENVELOPE_RECORDS = {
 
 
 def verified_small_batch_runtime_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Replay the exact archived T063 operator for historical metadata only."""
+    if (
+        root == ROOT
+        and (root / "records/curation/development-materials-batch-02/prior-build-supplement.py.txt").exists()
+    ):
+        from scripts.curation.development_materials_batch02 import historical_builder_verification
+
+        with historical_builder_verification():
+            return _verified_small_batch_runtime_finding(name, entry, root)
+    return _verified_small_batch_runtime_finding(name, entry, root)
+
+
+def _verified_small_batch_runtime_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
     """Finite recomputed registry/plan/image fields for the one fixed three-task batch."""
     from scripts.curation import development_small_batch01 as batch
     from scripts.curation import validate_development_small_batch01 as driver
@@ -1822,6 +2038,7 @@ def main() -> None:
             )
             and not verified_envelope_package_finding(name, entry, ROOT)
             and not verified_dataset_finding(name, entry, ROOT)
+            and not verified_remaining_development_finding(name, entry, ROOT)
             and not verified_small_batch_runtime_finding(name, entry, ROOT)
             and not verified_source_input_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)

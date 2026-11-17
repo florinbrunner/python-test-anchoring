@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "evidence_type": "Preserved T065 build-01 prebuild refusal; no daemon build or candidate execution",
+  "source_commit": "git:98e79585c065c4778e46ef205bf02a15cf297eea",
+  "operation_uuid": "039761f8-4c4a-4fb8-b767-baa0d7039382",
+  "raw_receipt": {
+    "path": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T065/build-01/build-01.json",
+    "sha256": "sha256:da83f640d87b83f274b178ec02c9a8561a65869e41f60732385002fc845109e6"
+  },
+  "outer_files_sha256": {
+    "build-command-intent.json": "sha256:25d71752ad81b571bdc0f314bbe6de4e4b599722319539dc729979846bbca56d",
+    "build-command-stdout.txt": "sha256:4e2016c7f0b17c75e64654a9d0d2e9f1ccd04b73e4b6f1f6695fe0147ace804e",
+    "build-command-stderr.txt": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-command-completion.json": "sha256:f94c89949e6c1e618b5bbc028324db0d7e3b39b3729fe2f7872dfc23158372c4"
+  },
+  "finished_at": "2026-11-17T16:11:20.328316+00:00",
+  "failure": "ValueError: reviewed cached dependency identity differs",
+  "build_started": false,
+  "daemon_build_state": "not launched",
+  "candidate_execution_count": 0,
+  "shared_services_preserved": 8,
+  "remaining_course_containers": [],
+  "diagnosis": "The -m entry point ran as __main__ while the fixed profile patched the separate canonical builder. Both running dependency identity and tag command retained the prior c49 values instead of the reviewed beddd values. The strict identity check refused before any image inspection, tag, daemon build or candidate execution.",
+  "resumption": "Both activation flags are disabled in the corrected plan. Preserve invocation01 and its outer files unchanged. Any distinct build-02 invocation needs fresh exact source/plan/command review, current ownership and affirmative lead activation; prior activation is not reusable. No retry has occurred and no future invocation is authorized by this record."
+}
