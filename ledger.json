@@ -131991,6 +131991,31 @@
         "task": "_catalog",
         "task_count": 65
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794929382,
+      "command": {
+        "action": "claim",
+        "op": "8eaf7f66-9b97-455d-8785-a34afeaf1c2f",
+        "session": "1bde53e3-b5d9-4dea-9362-38adcca296c7",
+        "task": "T065"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794932982,
+          "progress": "claimed",
+          "session": "1bde53e3-b5d9-4dea-9362-38adcca296c7",
+          "started_at": 1794929382
+        },
+        "op": "8eaf7f66-9b97-455d-8785-a34afeaf1c2f",
+        "state": "leased",
+        "submission": null,
+        "task": "T065"
+      }
     }
   ],
   "intake": {
@@ -156834,6 +156859,24 @@
         "task": "_intake"
       }
     },
+    "8eaf7f66-9b97-455d-8785-a34afeaf1c2f": {
+      "fingerprint": "c01d75fe67a3e9093e3cf602c914fa1fecfd0acfec19056a7731d9b604cc0281",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794932982,
+          "progress": "claimed",
+          "session": "1bde53e3-b5d9-4dea-9362-38adcca296c7",
+          "started_at": 1794929382
+        },
+        "op": "8eaf7f66-9b97-455d-8785-a34afeaf1c2f",
+        "state": "leased",
+        "submission": null,
+        "task": "T065"
+      }
+    },
     "8ec77d9c-8d39-4767-bab2-d7a196fe3b37": {
       "fingerprint": "76f041c81e96118ec7bc1e7456b18a0e4f637a4c4c5a32928678556d8f4590da",
       "result": {
@@ -178716,13 +178759,19 @@
       "depends_on": [
         "T063"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T065",
       "issue": null,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794932982,
+        "progress": "claimed",
+        "session": "1bde53e3-b5d9-4dea-9362-38adcca296c7",
+        "started_at": 1794929382
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
@@ -178730,7 +178779,7 @@
         "execution-contract",
         "curation-validation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Qualify the remaining fifteen independent development materials"
     }
