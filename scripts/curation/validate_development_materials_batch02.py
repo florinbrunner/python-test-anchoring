@@ -300,7 +300,7 @@ def execute() -> dict[str, Any]:
 
 def main() -> int:
     if sys.argv[1:] == ["--plan"]:
-        plan, _ = _verified_plan()
+        plan, _ = verified_plan()
         print(common.encoded(plan).decode(), end="")
         return 0
     if sys.argv[1:] != ["--execute"]:

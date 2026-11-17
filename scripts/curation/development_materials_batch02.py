@@ -235,6 +235,7 @@ def image_profile() -> Iterator[None]:
     restricted_image.SOURCE_MAP = source_map()
     restricted_image.HOST_INPUTS = _BASE_HOST_INPUTS | {
         "scripts/curation/development_materials_batch02.py",
+        "scripts/curation/development_small_batch01.py",
         "scripts/curation/validate_development_materials_batch02.py",
         "scripts/curation/build_supplement.py",
     }

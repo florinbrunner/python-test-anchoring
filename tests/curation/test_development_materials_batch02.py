@@ -3,7 +3,10 @@
 import ast
 import builtins
 import copy
+import hashlib
+import io
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -16,6 +19,41 @@ from src.test_anchoring.execution import restricted_image
 
 
 class RemainingDevelopmentTests(unittest.TestCase):
+    def test_cli_plan_equals_api_and_retained_bytes_without_effects(self):
+        with (
+            patch.object(ast, "parse", side_effect=AssertionError("no host candidate parser")),
+            patch.object(builtins, "compile", side_effect=AssertionError("no host candidate compiler")),
+            patch.object(builder, "capture", side_effect=AssertionError("no Docker effects")),
+            patch.object(driver, "verified_runtime", side_effect=AssertionError("no runtime effects")),
+            patch.object(sys, "argv", [driver.DRIVER, "--plan"]),
+            patch.object(sys, "stdout", new_callable=io.StringIO) as output,
+        ):
+            self.assertEqual(driver.main(), 0)
+            plan, _ = driver.verified_plan()
+            self.assertEqual(output.getvalue().encode(), driver.common.encoded(plan))
+            self.assertEqual(output.getvalue().encode(), batch.read(f"{driver.RECORDS}/execution-plan.json"))
+
+    def test_live_previous_helper_byte_change_fails_ordinary_manifest_verifier(self):
+        name = "scripts/curation/development_small_batch01.py"
+        with batch.image_profile(), tempfile.TemporaryDirectory() as temporary:
+            plan, _ = driver._inputs()
+            self.assertEqual(plan["host_inputs_sha256"][name], hashlib.sha256(batch.read(name)).hexdigest())
+            manifest = {key: copy.deepcopy(plan[key]) for key in driver.IMAGE_KEYS}
+            manifest["image_id"] = "sha256:" + "a" * 64
+            root = Path(temporary)
+            for path in (
+                set(plan["source_map"]) | set(plan["host_inputs_sha256"]) | {"config/sandbox/seccomp.json"}
+            ):
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(batch.read(path))
+            with patch.object(restricted_image, "ROOT", root):
+                self.assertEqual(restricted_image.verify_inputs(manifest), manifest["image_id"])
+                helper = root / name
+                helper.write_bytes(helper.read_bytes() + b"\n# synthetic changed helper\n")
+                with self.assertRaisesRegex(ValueError, "identity mismatch"):
+                    restricted_image.verify_inputs(manifest)
+
     def test_wrong_value_failure_is_distinct_from_source_exception(self):
         def evidence(transcript, complete=True):
             return {
@@ -44,21 +82,31 @@ class RemainingDevelopmentTests(unittest.TestCase):
             plan, requests = driver.verified_plan()
             self.assertEqual(len(requests), 30)
             self.assertEqual(plan["expected_distinct_cleaned_containers"], 31)
-            self.assertFalse(plan["build_authorized"])
-            self.assertFalse(plan["execution_authorized"])
+            self.assertEqual(plan["build_authorized"], driver.BUILD_AUTHORIZED)
+            self.assertEqual(plan["execution_authorized"], driver.EXECUTION_AUTHORIZED)
             self.assertNotIn("Mbpp/429", {r["task_id"] for r in plan["schedule"]})
             for index in range(0, 30, 2):
                 self.assertEqual(requests[index].suite, requests[index + 1].suite)
                 self.assertEqual(plan["schedule"][index]["expected_outcome"], ["passed", 1, 1, 0])
                 self.assertEqual(plan["schedule"][index + 1]["expected_outcome"], ["failed", 1, 0, 1])
-            with self.assertRaisesRegex(ValueError, "not authorized"):
-                driver.execute()
-            with self.assertRaisesRegex(ValueError, "not authorized"):
-                builder.build(
-                    plan["build_operator_sha256"],
-                    driver.common.digest(driver.common.encoded(plan)),
-                    target=batch.TARGET,
-                )
+            disabled = {**plan, "build_authorized": False, "execution_authorized": False}
+            with patch.object(driver, "_verified_plan", return_value=(disabled, requests)):
+                with self.assertRaisesRegex(ValueError, "not authorized"):
+                    driver.execute()
+            ordinary = builder.ordinary_bytes
+            with patch.object(
+                builder,
+                "ordinary_bytes",
+                side_effect=lambda path: (
+                    driver.common.encoded(disabled) if path.name == "execution-plan.json" else ordinary(path)
+                ),
+            ):
+                with self.assertRaisesRegex(ValueError, "not authorized"):
+                    builder.build(
+                        plan["build_operator_sha256"],
+                        driver.common.digest(driver.common.encoded(disabled)),
+                        target=batch.TARGET,
+                    )
 
     def test_fixed_profile_preserves_old_three_and_restores_on_failure(self):
         before = (
