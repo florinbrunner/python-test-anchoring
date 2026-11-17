@@ -14,6 +14,11 @@ from scripts.curation import validate_development_small_batch01 as driver
 
 
 class SmallBatchQualificationTests(unittest.TestCase):
+    def setUp(self):
+        from scripts.curation.development_materials_batch02 import historical_builder_verification
+
+        self.enterContext(historical_builder_verification())
+
     def synthetic_run(self, fault=None):
         plan, requests = driver.inputs()
         plan["execution_authorized"] = True
@@ -192,7 +197,7 @@ class SmallBatchQualificationTests(unittest.TestCase):
         ):
             with self.assertRaisesRegex(ValueError, "build is not authorized"):
                 driver.builder.build(
-                    plan["build_operator_sha256"],
+                    driver.common.digest(ordinary(Path(driver.builder.__file__))),
                     driver.common.digest(driver.common.encoded(disabled)),
                     target=plan["build_target"],
                 )

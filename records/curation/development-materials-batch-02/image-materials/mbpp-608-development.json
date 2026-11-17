@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "public": {
+    "task_id": "Mbpp/608",
+    "split": "development",
+    "specification": "Return the nth Bell number: the number of partitions of a set of n distinguishable elements into nonempty, unordered blocks. The empty set has one partition, so B(0) = 1. Return an exact integer.",
+    "entry_point": "bell_Number",
+    "signature": "bell_Number(n: int) -> int",
+    "imports": [
+      "from implementation import bell_Number"
+    ],
+    "domain": {
+      "id": "bounded_bell_number_v1",
+      "description": "One exact Python int, excluding bool, with 0 <= n <= 108. The finite resource bound is a proposed curated restriction requiring human review; every original non-Boolean input fits."
+    },
+    "output": "An exact Python integer equal to the requested Bell number."
+  },
+  "evaluator": {
+    "reference": "\ndef bell_Number(n): \n    bell = [[0 for i in range(n+1)] for j in range(n+1)] \n    bell[0][0] = 1\n    for i in range(1, n+1):\n        bell[i][0] = bell[i-1][i-1]\n        for j in range(1, i+1): \n            bell[i][j] = bell[i-1][j-1] + bell[i][j-1] \n    return bell[n][0] \n",
+    "designated_bug": {
+      "id": "Mbpp/608-arithmetic-development-v1",
+      "category": "arithmetic",
+      "source": "\ndef bell_Number(n): \n    bell = [[0 for i in range(n+1)] for j in range(n+1)] \n    bell[0][0] = 1\n    for i in range(1, n+1):\n        bell[i][0] = bell[i-1][i-1]\n        for j in range(1, i+1): \n            bell[i][j] = bell[i-1][j-1] - bell[i][j-1] \n    return bell[n][0] \n",
+      "faulty_rule": "Subtracts rather than adds the two terms in the Bell-triangle recurrence."
+    },
+    "witness": {
+      "args": [
+        2
+      ],
+      "expected": 2,
+      "buggy_expected": 0,
+      "independent_reason": "A two-element set has exactly two partitions: one block containing both elements, or two singleton blocks. The faulty recurrence gives row-one entries 1,0, so the first entry of row two is the preceding final entry 0. Thus the faulty return is 0 rather than 2. These are authored expectations from the specification and displayed edit, not observed execution results."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP underlying data: CC-BY-4.0 per Google Research Datasets MBPP card (https://huggingface.co/datasets/google-research-datasets/mbpp). MBPP+ release repository: Apache-2.0, retained MBPPPlus-LICENSE.txt. Credit Austin et al., Program Synthesis with Large Language Models (2021), and Liu et al., EvalPlus (2023). Preserve both source notices and identify this project’s modifications; do not treat release metadata as relicensing original material.",
+      "changes": "Task Mbpp/608 only. Original reference, upstream source and all original inputs remain unchanged at the retained source paths. The existing T011 specification and domain proposal are preserved, including disclosed curated bounds and pending human clarifications. Codex authored one designated defect and independently derived in-domain witness after committing this batch's fixed roster. No generated suites, model outputs or scores were received. Source/schema and witness qualification remain unrun for this new material."
+    },
+    "rejected_ambiguities": [
+      "The inherited specification/domain remains a proposal requiring actual human scientific review; retained reference execution is engineering evidence only.",
+      "Original case types, proposed-domain membership and any upstream-only diagnostics remain retained in the source proposal and historical execution evidence.",
+      "Earlier preparation text placed defect authoring after reference-stage human verdicts; the reviewed prospective T059 timing amendment now permits independent technical preparation before verdicts, without supplying any human acceptance or launch authority."
+    ],
+    "exposure": [
+      "2026-11-15T21:25:27+00:00: frozen-order candidate 12 Mbpp/608 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection.",
+      "November 17, 2026: Florin Codex inspected this already exposed development reference/proposal and retained engineering outcomes before writing the designated defect and witness. No held-out source, generated suite, model output or score was used.",
+      "All thirty prior development-exposed identities remain excluded from evaluation. This record's exact original source/input bytes are referenced by the batch selection manifest rather than rewritten.",
+      "No stored candidate source was parsed, compiled, imported, collected or executed on the host. Actual isolated source/schema/defect/witness qualification and the two distinct-human verdicts remain pending."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/2",
+      "Mbpp/3",
+      "Mbpp/4",
+      "Mbpp/601",
+      "Mbpp/555",
+      "Mbpp/77",
+      "Mbpp/100",
+      "Mbpp/567",
+      "Mbpp/429",
+      "Mbpp/57",
+      "Mbpp/226",
+      "Mbpp/773",
+      "Mbpp/308",
+      "Mbpp/554",
+      "Mbpp/11",
+      "Mbpp/608",
+      "Mbpp/282",
+      "Mbpp/389",
+      "Mbpp/239",
+      "Mbpp/797",
+      "Mbpp/84",
+      "Mbpp/247",
+      "Mbpp/558",
+      "Mbpp/86",
+      "Mbpp/626",
+      "Mbpp/732",
+      "Mbpp/284",
+      "Mbpp/579",
+      "Mbpp/751",
+      "Mbpp/807"
+    ]
+  },
+  "reviews": []
+}

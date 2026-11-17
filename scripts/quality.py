@@ -121,6 +121,101 @@ def small_batch_dataset_record(name: str, root: Path) -> bytes | None:
         return None
 
 
+def remaining_development_dataset_record(name: str, root: Path) -> bytes | None:
+    """Bind exactly the fifteen immutable records and copies to the reviewed manifest."""
+    from scripts.curation import development_materials_batch02 as batch
+
+    names = [f"{batch.RECORDS}/mbpp-{task.split('/')[1]}-development.json" for task in batch.TASKS]
+    image_names = [f"{batch.RECORDS}/image-materials/" + Path(path).name for path in names]
+    if name not in names + image_names:
+        return None
+    try:
+
+        def read(relative: str) -> bytes:
+            path = root / relative
+            if (
+                any((root / part).is_symlink() for part in (Path(relative), *Path(relative).parents))
+                or not path.is_file()
+                or not path.resolve().is_relative_to(root.resolve())
+            ):
+                raise ValueError("ordinary finite material required")
+            with path.open("rb") as stream:
+                raw = stream.read(131073)
+            if len(raw) > 131072:
+                raise ValueError("material byte bound")
+            return raw
+
+        raw = read(f"{batch.RECORDS}/materials.json")
+        if "sha256:" + hashlib.sha256(raw).hexdigest() != batch.MATERIALS_SHA256:
+            return None
+        rows = json.loads(raw, object_pairs_hook=unique_json_object)["materials"]
+        if [row["task_id"] for row in rows] != list(batch.TASKS):
+            return None
+        selected = None
+        for row, path, image_path in zip(rows, names, image_names, strict=True):
+            if row["material_record"]["path"] != path:
+                return None
+            raw = read(path)
+            record = json.loads(raw, object_pairs_hook=unique_json_object)
+            material = json.dumps(
+                {k: v for k, v in record.items() if k != "reviews"},
+                sort_keys=True,
+                separators=(",", ":"),
+                ensure_ascii=False,
+                allow_nan=False,
+            ).encode()
+            if (
+                "sha256:" + hashlib.sha256(raw).hexdigest() != row["material_record"]["sha256"]
+                or "sha256:" + hashlib.sha256(material).hexdigest() != row["material_sha256"]
+                or record["public"]["task_id"] != row["task_id"]
+                or record["reviews"] != []
+                or read(image_path) != raw
+            ):
+                return None
+            if name in (path, image_path):
+                selected = raw
+        return selected
+    except (OSError, ValueError, KeyError, TypeError, UnicodeError, RecursionError):
+        return None
+
+
+def verified_remaining_development_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Exact registry fields and recomputed fixed-plan source hashes, never path-wide."""
+    from scripts.curation import development_materials_batch02 as batch
+    from scripts.curation import validate_development_materials_batch02 as driver
+
+    if root != ROOT or entry.get("type") != "Hex High Entropy String":
+        return False
+    if name not in {
+        f"{batch.RECORDS}/registry-before.json",
+        f"{batch.RECORDS}/implementation-registry.json",
+        f"{driver.RECORDS}/execution-plan.json",
+    }:
+        return False
+    try:
+        raw = batch.read(name)
+        lines = raw.decode().splitlines()
+        line = entry.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        match = re.fullmatch(r' *"([^"\n]+)": "([a-f0-9]{64})",?', lines[line - 1])
+        if match is None or entry.get("hashed_secret") != hashlib.sha1(match[2].encode()).hexdigest():
+            return False
+        if name.endswith("/registry-before.json"):
+            return (
+                "sha256:" + hashlib.sha256(raw).hexdigest() == batch.REGISTRY_BEFORE_SHA256
+                and match[1] == "implementation_sha256"
+            )
+        if name.endswith("/implementation-registry.json"):
+            return raw == batch.enrolled_registry() and match[1] == "implementation_sha256"
+        plan, _ = driver.inputs()
+        if raw != driver.common.encoded(plan):
+            return False
+        return match[1] in set(plan["inputs_sha256"]) | set(plan["host_inputs_sha256"]) | {"profile_sha256"}
+    except (OSError, ValueError, KeyError, TypeError, UnicodeError, RecursionError):
+        return False
+
+
 def verified_dataset_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
     """Recognize one verified public checksum at its exact provenance field and line."""
     if (
@@ -133,6 +228,8 @@ def verified_dataset_finding(name: str, entry: dict[str, Any], root: Path = ROOT
             text = (root / name).read_text()
         else:
             raw = small_batch_dataset_record(name, root)
+            if raw is None:
+                raw = remaining_development_dataset_record(name, root)
             if raw is None:
                 return False
             text = raw.decode("utf-8")
@@ -181,6 +278,19 @@ ENVELOPE_RECORDS = {
 
 
 def verified_small_batch_runtime_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Replay the exact archived T063 operator for historical metadata only."""
+    if (
+        root == ROOT
+        and (root / "records/curation/development-materials-batch-02/prior-build-supplement.py.txt").exists()
+    ):
+        from scripts.curation.development_materials_batch02 import historical_builder_verification
+
+        with historical_builder_verification():
+            return _verified_small_batch_runtime_finding(name, entry, root)
+    return _verified_small_batch_runtime_finding(name, entry, root)
+
+
+def _verified_small_batch_runtime_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
     """Finite recomputed registry/plan/image fields for the one fixed three-task batch."""
     from scripts.curation import development_small_batch01 as batch
     from scripts.curation import validate_development_small_batch01 as driver
@@ -1821,6 +1931,7 @@ def main() -> None:
             )
             and not verified_envelope_package_finding(name, entry, ROOT)
             and not verified_dataset_finding(name, entry, ROOT)
+            and not verified_remaining_development_finding(name, entry, ROOT)
             and not verified_small_batch_runtime_finding(name, entry, ROOT)
             and not verified_source_input_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)

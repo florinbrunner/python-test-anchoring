@@ -49,6 +49,7 @@ TARGETS = (
     "reference-batch03",
     "reference-batch04-qualification",
     "development-small-batch01",
+    "development-materials-batch02",
 )
 DOCKER = "/usr/local/bin/docker"
 ENDPOINT = "unix:///Users/florinbrunner/.docker/run/docker.sock"
@@ -251,9 +252,12 @@ def prepare_cached_dependency(control: DockerControl, plan: dict[str, Any]) -> N
         plan["dependency_tag_command"] == SMALL_BATCH_TAG_COMMAND,
         "reviewed cached dependency tag command differs",
     )
-    qualified_raw = ordinary_bytes(
-        ROOT / "records/curation/development-reference-batch-04-qualification/image.json"
+    qualified_path = (
+        "records/curation/development-small-batch-01-validation/image.json"
+        if plan.get("build_target") == "development-materials-batch02"
+        else "records/curation/development-reference-batch-04-qualification/image.json"
     )
+    qualified_raw = ordinary_bytes(ROOT / qualified_path)
     require(
         digest(qualified_raw) == DEPENDENCY_BASE["qualification_manifest_sha256"],
         "qualified dependency manifest differs",
@@ -285,7 +289,7 @@ def prepare_cached_dependency(control: DockerControl, plan: dict[str, Any]) -> N
     )
 
 
-def build(
+def _build(
     reviewed_operator_sha256: str, reviewed_plan_sha256: str, *, target: str = "mbpp4-supplement"
 ) -> dict[str, Any]:
     """Build once from exact reviewed bytes; never update an image manifest or run Python in it."""
@@ -297,6 +301,7 @@ def build(
         "reference-batch03": BATCH03_RECORDS,
         "reference-batch04-qualification": BATCH04_RECORDS,
         "development-small-batch01": SMALL_BATCH_RECORDS,
+        "development-materials-batch02": "records/curation/development-materials-batch-02-validation",
     }[target]
     plan_name = "plan.json" if target == "mbpp4-supplement" else "execution-plan.json"
     operator = ordinary_bytes(Path(__file__))
@@ -313,9 +318,17 @@ def build(
         require(plan["build_target"] == target, "reviewed build target differs")
         require(plan["build_authorized"] is True, "development reference build is not authorized")
     require(plan["build_operator_sha256"] == digest(operator), "plan pins a different operator")
-    build_command = SMALL_BATCH_BUILD_COMMAND if target == "development-small-batch01" else BUILD_COMMAND
+    build_command = (
+        SMALL_BATCH_BUILD_COMMAND
+        if target in {"development-small-batch01", "development-materials-batch02"}
+        else BUILD_COMMAND
+    )
     require(plan["build_command"] == build_command, "build command differs from reviewed recipe")
     require(plan["base_image"] == BASE_IMAGE, "base differs from reviewed recipe")
+    if target == "development-materials-batch02":
+        from src.test_anchoring.execution.restricted_image import SOURCE_MAP
+
+        require(plan["source_map"] == SOURCE_MAP, "fixed source destination map differs")
     minimal_env = {"PATH": os.defpath, "HOME": str(ROOT / ".agent-state")}
     located = capture(
         ["/usr/bin/git", "-C", str(ROOT), "rev-parse", "--path-format=absolute", "--git-common-dir"],
@@ -329,12 +342,20 @@ def build(
     require(git_dir.is_absolute() and git_dir.is_dir(), "invalid common Git directory")
     with (git_dir / "team18-sandbox.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if target in {"reference-batch04-qualification", "development-small-batch01"}:
+        if target in {
+            "reference-batch04-qualification",
+            "development-small-batch01",
+            "development-materials-batch02",
+        }:
             private_build = (
                 BATCH04_PRIVATE_BUILD
                 if target == "reference-batch04-qualification"
                 else SMALL_BATCH_PRIVATE_BUILD
             )
+            if target == "development-materials-batch02":
+                private_build = Path(
+                    "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T065/build-01"
+                )
             require(
                 private_build.resolve() == private_build and private_build.parent.is_dir(),
                 "ordinary fixed private evidence parent required",
@@ -455,7 +476,7 @@ def build(
                     "insufficient observed spare capacity for one small cached build",
                 )
                 control.command(["buildx", "version"])
-                if target == "development-small-batch01":
+                if target in {"development-small-batch01", "development-materials-batch02"}:
                     require_local_builder(control.command(["buildx", "inspect", "default"]))
                     prepare_cached_dependency(control, plan)
                 else:
@@ -479,7 +500,7 @@ def build(
                     command_template=build_command,
                     timeout_semantics="Client termination does not establish daemon cancellation; no automatic retry.",
                     build_network="None; COPY-only derivative of exact verified installed dependency image, no RUN/install/download path."
-                    if target == "development-small-batch01"
+                    if target in {"development-small-batch01", "development-materials-batch02"}
                     else "Default only for unchanged hash-locked dependencies; no request runtime is launched.",
                 )
                 launched = True
@@ -495,7 +516,7 @@ def build(
                     key: plan[key]
                     for key in ("base_image", "inputs_sha256", "host_inputs_sha256", "profile_sha256")
                 }
-                if target == "development-small-batch01":
+                if target in {"development-small-batch01", "development-materials-batch02"}:
                     require(
                         control.metadata(
                             ["image", "inspect", "--format", IMAGE_FORMAT, DEPENDENCY_BASE["local_tag"]]
@@ -504,6 +525,8 @@ def build(
                         "dependency tag changed during build",
                     )
                     manifest["dependency_base"] = plan["dependency_base"]
+                if target == "development-materials-batch02":
+                    manifest["source_map"] = plan["source_map"]
                 manifest["image_id"] = image_id
                 verify_manifest(manifest, image)
                 require(
@@ -562,11 +585,24 @@ def build(
                 receipt.finish(complete=complete, failure=failure)
     return {
         "receipt": str(records / "build-01.json")
-        if target in {"reference-batch04-qualification", "development-small-batch01"}
+        if target
+        in {"reference-batch04-qualification", "development-small-batch01", "development-materials-batch02"}
         else f"{records_name}/build-01.json",
         "complete": complete,
         "failure": failure,
     }
+
+
+def build(
+    reviewed_operator_sha256: str, reviewed_plan_sha256: str, *, target: str = "mbpp4-supplement"
+) -> dict[str, Any]:
+    """Keep historical targets unchanged; use one fixed additional T065 profile."""
+    if target == "development-materials-batch02":
+        from scripts.curation import development_materials_batch02 as remaining
+
+        with remaining.image_profile():
+            return _build(reviewed_operator_sha256, reviewed_plan_sha256, target=target)
+    return _build(reviewed_operator_sha256, reviewed_plan_sha256, target=target)
 
 
 def main() -> int:

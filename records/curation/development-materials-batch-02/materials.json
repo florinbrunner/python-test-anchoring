@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "task": "T060",
+  "selection_freeze": {
+    "path": "records/curation/development-materials-batch-02/selection-freeze.json",
+    "sha256": "sha256:4eaccfc2ff3b4344d80bc6787e4b9d7968173a052aee200f30a1496b786ae24f"
+  },
+  "materials": [
+    {
+      "task_id": "Mbpp/567",
+      "category": "collection",
+      "source_record": {
+        "path": "records/curation/development-reference-validation/sources/mbpp-567-upstream.json",
+        "sha256": "sha256:5277cb933b9ebca2d3893a8dd9e13d14431acaf5af7deb8298d2260cb796e263"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-validation/sources/mbpp-567-reference-review.json",
+        "sha256": "sha256:bc37b8406985a599937821f11e5ee3b2d0500ee95ef4989a4aa8bbae48a039f4"
+      },
+      "reference_sha256": "sha256:2070fcc56491fd0e8eacef9e3ae6c7c59e78fd15d7197c11827b665a7f4b6369",
+      "public_proposal_sha256": "sha256:1ceae5dcf67c5e59b59990593035769c6e049e28ce82a2d334cea7c27ff12b78",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-567-development.json",
+        "sha256": "sha256:a5da70c85f05b8ef38d93ccd38048c3ca4f1e993bc0e3c1f4afe050a2601f7e5"
+      },
+      "material_sha256": "sha256:89765e4a3acf03bf2d07d0916ba282d9bb59d956be4b8735b0fd1b48c8d2fb7f",
+      "designated_bug_sha256": "sha256:fd7ba35074ab6f8a42a8a18ae10559529eda6e94d0d3cfc5885ab2ec95ac8be3",
+      "reference_original_cases": 108,
+      "witness_suite": "from implementation import issort_list\n\ndef test_witness():\n    assert issort_list([2, 1]) is False\n",
+      "witness_suite_sha256": "sha256:2d91dac9d497eb7556ab44d31568310b0bf3c22f5a9cd216c9ae65be7d436646",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/57",
+      "category": "collection",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-02/sources/mbpp-57-upstream.json",
+        "sha256": "sha256:c313c26b7e48c7e8c51eb0023df5c82dd9cc1d79c5b2800715b4577e4e41ff3e"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-02/sources/mbpp-57-reference-review.json",
+        "sha256": "sha256:b57c532dd3de0a515b6389f906b72eb43da08884d56f6b8682e91e82ba900340"
+      },
+      "reference_sha256": "sha256:d68de8a6eafb6d6ceef0b094f881a24431cb73f76dee096b80f1fb0a23d2c679",
+      "public_proposal_sha256": "sha256:3b03e6ebbae5fd7a7b818453037a0bf6be5677fe19e738e19c941158365943cf",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-57-development.json",
+        "sha256": "sha256:d406d97bb30f4faa094d69ab05347b119faa51fa7f69be460936932159045fd6"
+      },
+      "material_sha256": "sha256:5db0d4d9e99f9d1e215795fee77a3e9a9dad625232d4d5486d24ac66e650cf35",
+      "designated_bug_sha256": "sha256:e486c7ad7d57d918803fe0c9a64f21e792f0317629b9758bcc00b9975694ed0e",
+      "reference_original_cases": 105,
+      "witness_suite": "from implementation import find_Max_Num\n\ndef test_witness():\n    assert find_Max_Num([1, 2, 3]) == 321\n",
+      "witness_suite_sha256": "sha256:5dc601499d3a41f5e16396e484cf6d4bb62ea869373a14e87a924b84004dc396",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/226",
+      "category": "boundary",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-02/sources/mbpp-226-upstream.json",
+        "sha256": "sha256:c45b52b26f525538561f17097236ef20a9fa9b4fb190d6ce998b08e2ee9ab27d"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-02/sources/mbpp-226-reference-review.json",
+        "sha256": "sha256:e65bb90f860e295301d3326c4d328bc17c15a9b5dd95f9ee6dc8f539d4d21a68"
+      },
+      "reference_sha256": "sha256:94fe16712aed1f8cdf6bf68b41402750fe1ac5d48776b213686734239ffe331d",
+      "public_proposal_sha256": "sha256:4538d14660a92ed428beb60fb8cfefd0e3ce85d3b1d4e531da421609728badfb",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-226-development.json",
+        "sha256": "sha256:046f9e1d09fa1780e55914ddd349cfcb82ea31984ab364bc036aadc1e09c5524"
+      },
+      "material_sha256": "sha256:327085d3dd4a37db2491d3ed8dff06a15b3fe8015c311519f964e7c59715a9e6",
+      "designated_bug_sha256": "sha256:47e42617284b512aa332a8ffc5fe321949bdb550e951948c0deb1c39e87eee7d",
+      "reference_original_cases": 107,
+      "witness_suite": "from implementation import odd_values_string\n\ndef test_witness():\n    assert odd_values_string('ab') == 'a'\n",
+      "witness_suite_sha256": "sha256:52ef870fca8d1bbc10fe44364b9bd5e972d92410dc4e4ae188a72ebaf1a14db3",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/308",
+      "category": "arithmetic",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-02/sources/mbpp-308-upstream.json",
+        "sha256": "sha256:893954778e4e35460656091ac6fabf97dc39e8655ee865d902874c7660137a1a"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-02/sources/mbpp-308-reference-review.json",
+        "sha256": "sha256:a9ca61a156ea7be900473f6a569377a25119466fc2e4a3e9071c481ad38cff50"
+      },
+      "reference_sha256": "sha256:71ed75158c6f48bb01eea229894651ce00b70d62d64bc22e63af7f12839cbae7",
+      "public_proposal_sha256": "sha256:6cf65dc829f069b979bd51b75b880ca1ccc15bfd17b210e14460f65a3aa3f449",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-308-development.json",
+        "sha256": "sha256:4e0c8f0a9b953cc723395dc84182905ff4e4d3c562f25ff696d833c380e96cdd"
+      },
+      "material_sha256": "sha256:24ca2b3b6dfaa43c0208ad4d14276ec622084ac8d96a337d20a89869b7b4e4cf",
+      "designated_bug_sha256": "sha256:9839b5a07ad6a823c912a2b7c6b0cdc0a44d91b08c9e89d4440533240c1c566f",
+      "reference_original_cases": 104,
+      "witness_suite": "from implementation import large_product\n\ndef test_witness():\n    assert large_product([2], [3], 1) == [6]\n",
+      "witness_suite_sha256": "sha256:daaa74eea335fd9654cb8d99cf1288709b56c8621f980de601995e0a8912a7a4",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/554",
+      "category": "conditional",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-03/sources/mbpp-554-upstream.json",
+        "sha256": "sha256:0523cc88917e045e6329dbe3082883784935b9e88d72625a167e095191bddf3e"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-03/sources/mbpp-554-reference-review.json",
+        "sha256": "sha256:2be820fa7ec05cffdab2f60cb3f50f3e1d533385f033f14644a65c04bcbe918e"
+      },
+      "reference_sha256": "sha256:694501b134f23c6d7ed8fae21a1805529a3d20cb45438ce5f7f7baed96efcfda",
+      "public_proposal_sha256": "sha256:56b98497e62e46401278be8f8caf1c61b2c48d039e062ef4871e41cabe6482e4",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-554-development.json",
+        "sha256": "sha256:645be84d32176ace19542cdd2f0834a452dc76535ad9557d39c560cd11a130e6"
+      },
+      "material_sha256": "sha256:8050252a0024143f87dc682d442d0153f18f892d6c353f4b15e55c0b714e1d43",
+      "designated_bug_sha256": "sha256:8633eac726c94ac2c45255bde324bc0b48f4b01e220acbdc7f96d734736d6eb9",
+      "reference_original_cases": 107,
+      "witness_suite": "from implementation import Split\n\ndef test_witness():\n    assert Split([1, 2]) == [1]\n",
+      "witness_suite_sha256": "sha256:9d68e75522491bf5c04b18fd1195552900e87a0ecb0c7b441d8de004f1810290",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/11",
+      "category": "boundary",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-03/sources/mbpp-11-upstream.json",
+        "sha256": "sha256:c560faf32e6533c1cf11afd3834e0310f166bd8b192900cb36fef2bd70146072"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-03/sources/mbpp-11-reference-review.json",
+        "sha256": "sha256:3c743091b47d0de2f27bd0f8d50318ac31a1510747c6a6b856d2e8012d08066f"
+      },
+      "reference_sha256": "sha256:abc34b6c4975d4c5bd2350cd2c269dd5766f895885475e6e37a3821564157f19",
+      "public_proposal_sha256": "sha256:f997f016101a6fcb2bd0f9ab2c48b2d34e0dbe89051b4661600ed2934a232283",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-11-development.json",
+        "sha256": "sha256:8d4c6d28a0de45db88f879a8a030db082732fe058d6f70ff4e92e4c810f80991"
+      },
+      "material_sha256": "sha256:8349dde5024f9d83c171715213fa237a71b4a201b7679af9ab472178b0ca16bf",
+      "designated_bug_sha256": "sha256:62e6cf9cfde00972e11121d2ebc635f0d706e0d4e9a2a04740a9754007d39796",
+      "reference_original_cases": 106,
+      "witness_suite": "from implementation import remove_Occ\n\ndef test_witness():\n    assert remove_Occ('aba', 'a') == 'b'\n",
+      "witness_suite_sha256": "sha256:8fa80dd2c4a2a5dfa1ddf25171f0183f7ff1476d0eef8974e0e7be73de13d6ec",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/608",
+      "category": "arithmetic",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-608-upstream.json",
+        "sha256": "sha256:f312aab584e547b5368278705702e1819b3d2c06869f907f3ec3a6daaaa21d67"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-608-reference-review.json",
+        "sha256": "sha256:8635bf3da25bba35d14dd9226cc8f2155c844b25662e7b6f8ba579140994485b"
+      },
+      "reference_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "public_proposal_sha256": "sha256:5f6831d7f51f997b834cd4a2acd23fd9e96a0e59e2175443f619543af7889273",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-608-development.json",
+        "sha256": "sha256:4f5fe0d2d13d1eeb43d65489731082dcc7b6a2adf23fca0f034fb482a1ca86fc"
+      },
+      "material_sha256": "sha256:9d5dfc03964f9e8f326f315018e00295dcf66d68c77e63cae90e4d5604696b7c",
+      "designated_bug_sha256": "sha256:a49920fabcb194c95095dad4517e0f647141218233ec7084d9adaed00222f1f9",
+      "reference_original_cases": 108,
+      "witness_suite": "from implementation import bell_Number\n\ndef test_witness():\n    assert bell_Number(2) == 2\n",
+      "witness_suite_sha256": "sha256:838cd34ec9ce50a0e02ed664f3274b9c0106ccbb3ee7cf70e9573ef0ea9ee7ce",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/282",
+      "category": "arithmetic",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-282-upstream.json",
+        "sha256": "sha256:e98c3d017e4f9343c7dd1eddfc30794be20262eac6f08e5b0f85bcc79d0c6355"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-282-reference-review.json",
+        "sha256": "sha256:4a21f41e330238ace3d8ab91b6fcaf51051409e8459a0b371198ccab0671a33d"
+      },
+      "reference_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "public_proposal_sha256": "sha256:1264ef6e438263a48b5d87bfc68b24de67396009c0d854e0a3c28910c7ff2ae7",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-282-development.json",
+        "sha256": "sha256:99646f083dc7f91dfe8f514e2450fd8f6335d8ebb71df0a1040788e48f5a093b"
+      },
+      "material_sha256": "sha256:78d0420d8b6bc9cdfaa59b9adb7fcffca38f39c4e31055dca6e799fc598e904f",
+      "designated_bug_sha256": "sha256:c71998b11b97101d6487f35a7c21175b2ef1998b7d13732f7484d2f2631eed0b",
+      "reference_original_cases": 107,
+      "witness_suite": "from implementation import sub_list\n\ndef test_witness():\n    assert sub_list([3], [1]) == [2]\n",
+      "witness_suite_sha256": "sha256:6fd1ed80f4dfab7f58974f48e4d92c39d92f454b13fe4f9ad7443c61ed1a9af1",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/389",
+      "category": "arithmetic",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-389-upstream.json",
+        "sha256": "sha256:10deddaf202c4dbcde727763d0095b840ad0a52d3c01adb1a3775384eb555abb"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-389-reference-review.json",
+        "sha256": "sha256:f8e7d87a8cae5afdff7995b8052cb72e6fab5b76faebad6c9c26c9829448502b"
+      },
+      "reference_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "public_proposal_sha256": "sha256:5411e04de58b3434a4d8c8c281f75d587bfe10fc9b686cc756a871c81d661455",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-389-development.json",
+        "sha256": "sha256:c6a5fb198facfc05afc0df5cadde6d2ffc10cafd4c95d5d3956337e3b4ebc437"
+      },
+      "material_sha256": "sha256:958a9be20acc5469a0346394dd98fba41831ac9b7815b620cae1998627f51675",
+      "designated_bug_sha256": "sha256:91e8b33da55f72afdfc37ffc3d2b4312875dbce85a8470407d0b6267307b8ce2",
+      "reference_original_cases": 39,
+      "witness_suite": "from implementation import find_lucas\n\ndef test_witness():\n    assert find_lucas(2) == 3\n",
+      "witness_suite_sha256": "sha256:c8d85621f1d851f938a413fd44be001e77842508232f76dfd92d07442cee47bc",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/239",
+      "category": "boundary",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-239-upstream.json",
+        "sha256": "sha256:0ad73ce050c6ebed2773b1707598e1bc055e80cd0cc6b6ccfbeb2170aafd2068"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-239-reference-review.json",
+        "sha256": "sha256:a38f13426255e57fb0a7bf3fee19e2f0cc92597c8400cd4f720f38f0492368f5"
+      },
+      "reference_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "public_proposal_sha256": "sha256:fabd624bad18e92965cb138b8f31aee498ec66054f437bc837a135c4bdc5daae",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-239-development.json",
+        "sha256": "sha256:d6f129e9497bcb658d2f4f1f1cf1b32ff18bdae8a78964220ddc877882bf6afd"
+      },
+      "material_sha256": "sha256:892a15f5163985659db0247d23a1fa43af5adccbfd03d64e77367ad93a7a6f82",
+      "designated_bug_sha256": "sha256:c881ef48260cd4c90eb8c22331440425e44f403ee53b65e43a42d7c825256efc",
+      "reference_original_cases": 107,
+      "witness_suite": "from implementation import get_total_number_of_sequences\n\ndef test_witness():\n    assert get_total_number_of_sequences(2, 2) == 1\n",
+      "witness_suite_sha256": "sha256:fb587fabe33fd69fc866d51917da2a3ff861a1c2683075991d417d0d77ac7e21",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/797",
+      "category": "boundary",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-797-upstream.json",
+        "sha256": "sha256:c66cfaac3104668db3845fa859e6bbf50000ce7ed5ddfc78ca237c428ff71670"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-797-reference-review.json",
+        "sha256": "sha256:c58213a00f82709aa65a27966357eb50571a6f45e51f69599258089fb17687da"
+      },
+      "reference_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "public_proposal_sha256": "sha256:6fe7889ebd2da177f736df52603f90cfa72696e8f63b69b6d3c62194cc9c1dc1",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-797-development.json",
+        "sha256": "sha256:960fe7467bf363213e91555069121fb9ea6f37d3af5a8f05f154045f05f30729"
+      },
+      "material_sha256": "sha256:ad60f74b6702c6a4144ebc4fb6efc671c7732f76c6ba5cfe79a5808f5eaa4145",
+      "designated_bug_sha256": "sha256:4988c5e8d54553694401577266795e0d1d6e726980928bac04ffdfaac7c98305",
+      "reference_original_cases": 105,
+      "witness_suite": "from implementation import sum_in_range\n\ndef test_witness():\n    assert sum_in_range(3, 3) == 3\n",
+      "witness_suite_sha256": "sha256:b7ff9dc3f21b6dffeeac9fca90b7213f55d6ab2e7ecc6798fa88ba63a9be9c2e",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/732",
+      "category": "collection",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-732-upstream.json",
+        "sha256": "sha256:a7f0a7c9736e2bcab0c111463b190fdee5c0bb6bc9b82873ea2763041800580f"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-732-reference-review.json",
+        "sha256": "sha256:51877a9924776f6e3099aff9f544e4b39779a673c2a12792a8bfd6f95cf6f5c1"
+      },
+      "reference_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "public_proposal_sha256": "sha256:0e8233d2c3a94a4143253535e4a3bf1f0ffc312ec34bff3394863863ab10eca2",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-732-development.json",
+        "sha256": "sha256:f4cfcd8f667d3d3b809f0807d360a6a598b68794b0850278f73311ac9a33f887"
+      },
+      "material_sha256": "sha256:1c8e50d1d6543b3af15d2ad33715883a2f7a711a4ac3d645da9c290ed7beae9a",
+      "designated_bug_sha256": "sha256:ddc225d6cb630f0e3cc62570c1888393d5b05b2bd02920d7211d7b70a6f6493f",
+      "reference_original_cases": 115,
+      "witness_suite": "from implementation import replace_specialchar\n\ndef test_witness():\n    assert replace_specialchar('a.b') == 'a:b'\n",
+      "witness_suite_sha256": "sha256:c0ab23246bfe2b3da91b9a24357e0b70ce5c3b95da1538ac571e92fc41890df0",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/284",
+      "category": "conditional",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-284-upstream.json",
+        "sha256": "sha256:e1eb8a4ec16f793ee5e92866ea0ef93e05f2d92b76e1c6d9c0fc6a40565a0d18"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-284-reference-review.json",
+        "sha256": "sha256:056f10f3a51ce4e55cf974afe98983abee5b8f8caaa086522e6beed9962c743d"
+      },
+      "reference_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "public_proposal_sha256": "sha256:f3f14e3f2505dcea5046867d449d480df42d175458fe3cec1ec103ab8c40ce8c",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-284-development.json",
+        "sha256": "sha256:3255f1eb8aa643d58a8e44f366bb2509d426c487e3032083f30982b4b5c1bd2d"
+      },
+      "material_sha256": "sha256:56d60918c7af813e9d3df915b346e2e4bd05dd40a2ef7ffcfdea74340cfa0e3d",
+      "designated_bug_sha256": "sha256:ea18f4ab47aded23dae9baaa54b0d38f678db218ab81b2a3cd204693eac11159",
+      "reference_original_cases": 106,
+      "witness_suite": "from implementation import check_element\n\ndef test_witness():\n    assert check_element([1, 2], 1) is False\n",
+      "witness_suite_sha256": "sha256:08f7aee2045756c38ec17d8002bd48e15db03d6b2cb5f0e4050bdce1f4d5a3d4",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/751",
+      "category": "conditional",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-751-upstream.json",
+        "sha256": "sha256:e2725cd4c8854a77b0e398c82b848e3b3fd8f22b34f44b7fbfd210bdd5000286"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-751-reference-review.json",
+        "sha256": "sha256:ec4d2d7989a859310a9fad0d4116eddce9753c770e4e548afe9fbf4b96e78e90"
+      },
+      "reference_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "public_proposal_sha256": "sha256:b0c7e46cd16691465466c7bc4b71187a146d122619481018cdd12fc7abf80715",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-751-development.json",
+        "sha256": "sha256:4d7cbdd9b0a071544f58b5e22eb86b43f12c66a15c259d63aced51d1cfe3db59"
+      },
+      "material_sha256": "sha256:e36a49d4b4be9adf328cb4ce109a7d8aadf8c65c7bbb01b8c70d2e5c416652d1",
+      "designated_bug_sha256": "sha256:cbe3ec2337031fc75773a6da26867c256ab599df51ed44b1ac221937d796487d",
+      "reference_original_cases": 108,
+      "witness_suite": "from implementation import check_min_heap\n\ndef test_witness():\n    assert check_min_heap([2, 1]) is False\n",
+      "witness_suite_sha256": "sha256:8b98751cd58d01dacf1337b182abad98a40057c23f383d824e3febbbacab1384",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    },
+    {
+      "task_id": "Mbpp/807",
+      "category": "conditional",
+      "source_record": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-807-upstream.json",
+        "sha256": "sha256:2b330594a4e520bf9a3103b0699da5c54a96ee2d953b208a99420e24cb974e7d"
+      },
+      "reference_proposal": {
+        "path": "records/curation/development-reference-batch-04/sources/mbpp-807-reference-review.json",
+        "sha256": "sha256:3d897a41f831d5f6fb90f231ff12e47e340c49ec77fcf225164c99ed3e535c52"
+      },
+      "reference_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "public_proposal_sha256": "sha256:00cde5d39b1b404a2793961a94a78f5f68f14f6b93d98d75b35cb49f3498d80f",
+      "material_record": {
+        "path": "records/curation/development-materials-batch-02/mbpp-807-development.json",
+        "sha256": "sha256:5d988ba36ec81cbd82c7fe065544b36f99b5e9079bf15c7c9e78f384d2cea76c"
+      },
+      "material_sha256": "sha256:f2910aa2a6e19ab82000767f6cb0d6e0342dedf5338a6c2f5c8b169ef04ab786",
+      "designated_bug_sha256": "sha256:e7ad6cfa96b1fd512ddc614a27c247be7e5a5f14ec971f529aa993c39f08fd11",
+      "reference_original_cases": 108,
+      "witness_suite": "from implementation import first_odd\n\ndef test_witness():\n    assert first_odd([2, 1]) == 1\n",
+      "witness_suite_sha256": "sha256:7aba387b48bf991f2931a0bcdc960d1ca288ae1c0fc214224704b81549acbce4",
+      "technical_qualification_complete": false,
+      "human_reviews_complete": false
+    }
+  ],
+  "status": "Fifteen authored static development materials; isolated qualification and actual human reviews pending.",
+  "generation_authorized": false
+}
