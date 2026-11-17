@@ -117752,6 +117752,50 @@
         "submission": null,
         "task": "T058"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794885484,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "db489e4f-6d50-4645-85bc-37c8b5a214d1",
+          "base": "main",
+          "epoch": 1,
+          "head": "2ae696da517b8e6bfab3e675b3ce0d931fb35bfe",
+          "merge_commit": "889e432cfee27673b809a37141fee41305d53f18",
+          "merged": false,
+          "pr": 176,
+          "same_repository": true,
+          "state": "open",
+          "task": "T058"
+        },
+        "op": "4e55baf5-3125-4258-974b-d0f4214c3433",
+        "pr": 176,
+        "session": "db489e4f-6d50-4645-85bc-37c8b5a214d1",
+        "task": "T058"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794888156,
+          "progress": "One approved actual attempt complete with12outer/24cleanups, allrawv1/v2 evidence durably copied and gates parked; independent raw review accepted, inertv2 snapshot/scoring verified A0/3 B0/3; integrating bounded public evidence without runtime rerun",
+          "session": "db489e4f-6d50-4645-85bc-37c8b5a214d1",
+          "started_at": 1794881102
+        },
+        "op": "4e55baf5-3125-4258-974b-d0f4214c3433",
+        "state": "review",
+        "submission": {
+          "head": "2ae696da517b8e6bfab3e675b3ce0d931fb35bfe",
+          "pr": 176,
+          "submitted_at": 1794885484
+        },
+        "task": "T058"
+      }
     }
   ],
   "intake": {
@@ -131167,6 +131211,28 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "4e55baf5-3125-4258-974b-d0f4214c3433": {
+      "fingerprint": "694b7e8618a7cde82eadffe62d69efb150ae137691c1844bd74693815a6ac861",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794888156,
+          "progress": "One approved actual attempt complete with12outer/24cleanups, allrawv1/v2 evidence durably copied and gates parked; independent raw review accepted, inertv2 snapshot/scoring verified A0/3 B0/3; integrating bounded public evidence without runtime rerun",
+          "session": "db489e4f-6d50-4645-85bc-37c8b5a214d1",
+          "started_at": 1794881102
+        },
+        "op": "4e55baf5-3125-4258-974b-d0f4214c3433",
+        "state": "review",
+        "submission": {
+          "head": "2ae696da517b8e6bfab3e675b3ce0d931fb35bfe",
+          "pr": 176,
+          "submitted_at": 1794885484
+        },
+        "task": "T058"
       }
     },
     "4ef663cc-9804-4fed-9734-9c2b14f66e51": {
@@ -161845,8 +161911,12 @@
         "execution-contract",
         "pilot-assessment-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "2ae696da517b8e6bfab3e675b3ce0d931fb35bfe",
+        "pr": 176,
+        "submitted_at": 1794885484
+      },
       "title": "Admit and assess the prospective six-suite PACE pilot"
     },
     "T059": {
