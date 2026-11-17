@@ -23,7 +23,7 @@ DRIVER = "scripts/curation/validate_reference_batch04.py"
 PYTHON = "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python3.12"
 IMAGE_KEYS = qualification.IMAGE_KEYS
 # A separate reviewed activation commit is required before any Docker access.
-EXECUTION_AUTHORIZED = False
+EXECUTION_AUTHORIZED = True
 
 
 def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
