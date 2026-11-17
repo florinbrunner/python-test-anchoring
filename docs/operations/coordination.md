@@ -78,10 +78,38 @@ decision Issue. It cannot change research modules, generated results or research
 Ephemeral workers never self-authorize this route. Normal research work always uses
 a leased task. This prevents circular enrollment/catalog-update dependencies.
 
-The ledger reader uses the raw JSON media type so accumulated events do not hit
-GitHub Contents API's inline-base64 1 MB limit. Keep operation IDs/history intact;
-if the ledger approaches 5 MB, schedule reviewed archival/checkpoint work before
-scale grows further, preserving idempotency evidence. No automatic pruning occurs.
+The ledger reader resolves the immutable parent commit's ordinary `ledger.json`
+Git blob and verifies its size and identity. This avoids the Contents API's
+inline-base64 1 MB limit. If the ledger approaches 5 MB, schedule an explicit,
+reviewed event checkpoint before further growth makes reads unreliable:
+
+```sh
+python3 -m coordination.cli checkpoint-events --op CHECKPOINT_UUID \
+  --note 'Reviewed maintenance decision #N: checkpoint accumulated event history'
+```
+
+Only an enrolled maintainer can run this command. On every CAS attempt, the client
+binds the checkpoint to the actual immutable parent it just read. It appends an
+`event_checkpoints` record with that parent, `ledger.json` path, event count,
+earliest/latest event times and SHA256 of the event list serialized as UTF-8 JSON
+with sorted keys, ASCII escaping and compact separators (`(',', ':')`). The new
+active event list starts with the checkpoint operation's normal event. Earlier
+checkpoint records remain unchanged.
+
+The single-parent, non-force Git history retains the exact original ledger and
+event bytes. Read a segment with `git show PINNED_PARENT:ledger.json` after fetching
+the coordination history, using the `parent` recorded in its checkpoint. Each
+checkpoint covers only the active segment at that parent; follow earlier metadata
+to inspect earlier segments. Preserve this ancestry and its reachable objects;
+do not force-update, delete or prune the coordination history.
+
+All existing operation fingerprints/results and all other ledger state stay in
+the current ledger. Old claims, intake, reviews and catalog operations therefore
+replay without fetching historical events. Retry an uncertain checkpoint with the
+same `--op` and note: its recorded success replays without checkpointing again.
+The existing server-time, publication-window and CAS guards still apply. Older
+clients preserve the metadata when performing ordinary transitions. No automatic
+checkpoint, receipt pruning, history deletion or separate archive copy occurs.
 
 See [lead review and recovery](review-and-integration.md) for the two-round cap,
 minor-fix ownership, exact-head review command and session-health checks. Six pending
