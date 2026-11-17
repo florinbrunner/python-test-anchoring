@@ -17,9 +17,13 @@ from unittest.mock import patch
 from scripts.curation import validate_reference_batch03 as driver
 from src.test_anchoring.execution.framing import frame_request
 from src.test_anchoring.execution.restricted_image import verify_inputs
+from tests.curation.historical_inputs import retained_batch04_prior_inputs
 
 
 class Batch03ExecutionTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(retained_batch04_prior_inputs())
+
     def test_immutable_master_schedule_and_exact_registry_are_bound(self):
         master, _ = driver.baseline.verified_master()
         with patch(
@@ -310,7 +314,12 @@ class Batch03ExecutionTests(unittest.TestCase):
         plan, _ = driver.verified_plan()
         self.assertEqual(list(plan["host_inputs_sha256"]), sorted(plan["host_inputs_sha256"]))
         self.assertEqual(list(plan["inputs_sha256"]), sorted(plan["inputs_sha256"]))
-        code = "from scripts.curation.validate_reference_batch03 import verified_plan,common; print(common.digest(common.encoded(verified_plan()[0])))"
+        code = (
+            "from scripts.curation.validate_reference_batch03 import verified_plan,common; "
+            "from tests.curation.historical_inputs import retained_batch04_prior_inputs; "
+            "\nwith retained_batch04_prior_inputs():\n"
+            " print(common.digest(common.encoded(verified_plan()[0])))"
+        )
         observed = [
             subprocess.check_output(
                 [sys.executable, "-c", code], cwd=driver.ROOT, env=dict(os.environ, PYTHONHASHSEED=seed)

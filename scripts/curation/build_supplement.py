@@ -33,7 +33,17 @@ RECORDS = "records/curation/validation-mbpp4/supplement-01"
 DEVELOPMENT_RECORDS = "records/curation/development-reference-validation"
 BATCH02_RECORDS = "records/curation/development-reference-batch-02-validation"
 BATCH03_RECORDS = "records/curation/development-reference-batch-03-validation"
-TARGETS = ("mbpp4-supplement", "development-references", "reference-batch02-subset", "reference-batch03")
+BATCH04_RECORDS = "records/curation/development-reference-batch-04-qualification"
+BATCH04_PRIVATE_BUILD = Path(
+    "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T057/build-01"
+)
+TARGETS = (
+    "mbpp4-supplement",
+    "development-references",
+    "reference-batch02-subset",
+    "reference-batch03",
+    "reference-batch04-qualification",
+)
 DOCKER = "/usr/local/bin/docker"
 ENDPOINT = "unix:///Users/florinbrunner/.docker/run/docker.sock"
 PLUGIN_DIRECTORY = Path("/Applications/Docker.app/Contents/Resources/cli-plugins")
@@ -184,7 +194,10 @@ class BuildControl(DockerControl):
                 os.fsync(stream.fileno())
                 os.fchmod(stream.fileno(), 0o444)
             self.inspections += 1
-            output = {"raw_output_path": str(path.relative_to(ROOT)), "raw_output_encoding": "bytes"}
+            output = {
+                "raw_output_path": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+                "raw_output_encoding": "bytes",
+            }
         self.receipt.event(
             "command_finished",
             argv=argv,
@@ -214,6 +227,7 @@ def build(
         "development-references": DEVELOPMENT_RECORDS,
         "reference-batch02-subset": BATCH02_RECORDS,
         "reference-batch03": BATCH03_RECORDS,
+        "reference-batch04-qualification": BATCH04_RECORDS,
     }[target]
     plan_name = "plan.json" if target == "mbpp4-supplement" else "execution-plan.json"
     operator = ordinary_bytes(Path(__file__))
@@ -245,6 +259,14 @@ def build(
     require(git_dir.is_absolute() and git_dir.is_dir(), "invalid common Git directory")
     with (git_dir / "team18-sandbox.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if target == "reference-batch04-qualification":
+            require(
+                BATCH04_PRIVATE_BUILD.resolve() == BATCH04_PRIVATE_BUILD
+                and BATCH04_PRIVATE_BUILD.parent.is_dir(),
+                "ordinary fixed private evidence parent required",
+            )
+            BATCH04_PRIVATE_BUILD.mkdir(mode=0o700)
+            records = BATCH04_PRIVATE_BUILD
         with (records / "build-01.json").open("xb") as stream:
             receipt = Receipt(stream)
             receipt.event(
@@ -449,7 +471,13 @@ def build(
                             next_action="Lead reconciles daemon build state before removing this context or authorizing another attempt.",
                         )
                 receipt.finish(complete=complete, failure=failure)
-    return {"receipt": f"{records_name}/build-01.json", "complete": complete, "failure": failure}
+    return {
+        "receipt": str(records / "build-01.json")
+        if target == "reference-batch04-qualification"
+        else f"{records_name}/build-01.json",
+        "complete": complete,
+        "failure": failure,
+    }
 
 
 def main() -> int:

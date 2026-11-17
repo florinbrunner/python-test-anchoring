@@ -29,7 +29,7 @@ class SnapshotControl(DockerControl):
 class SupplementBuildTests(unittest.TestCase):
     def test_service_snapshot_retains_exact_bytes_and_refuses_changed_set(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             config = root / "config/sandbox"
             config.mkdir(parents=True)
             (config / "reusable-build-02.json").write_text(
@@ -55,7 +55,7 @@ class SupplementBuildTests(unittest.TestCase):
 
     def test_failed_command_is_retained_once_before_error(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             path = root / "build.json"
             with path.open("xb") as stream:
                 receipt = build.Receipt(stream)
@@ -77,7 +77,7 @@ class SupplementBuildTests(unittest.TestCase):
 
     def test_service_inspection_raw_bytes_go_to_exclusive_sidecar(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             raw = b'{"name":"/tid-a","mounts":[{"source":"/volumes/public-id"}]}\n'
             with (root / "build.json").open("xb") as stream:
                 receipt = build.Receipt(stream)
@@ -100,7 +100,7 @@ class SupplementBuildTests(unittest.TestCase):
                 build.build("sha256:wrong", "sha256:wrong")
             process.assert_not_called()
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             operator = root / "operator.py"
             operator.write_bytes(b"inert fixture, never executed")
             records = root / build.RECORDS
@@ -122,7 +122,7 @@ class SupplementBuildTests(unittest.TestCase):
                 build.build("unused", "unused", target="../../elsewhere")
             process.assert_not_called()
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             operator = root / "operator.py"
             operator.write_bytes(b"inert identity")
             old = root / build.RECORDS
@@ -168,16 +168,20 @@ class SupplementBuildTests(unittest.TestCase):
                 build.memory_bytes(invalid)
 
     def test_build_failure_keeps_owned_context_and_never_retries(self):
-        for target in ("mbpp4-supplement", "development-references"):
+        for target in ("mbpp4-supplement", "development-references", "reference-batch04-qualification"):
             with self.subTest(target=target):
                 self.build_failure(target)
 
     def build_failure(self, target):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             git_dir = root / ".git"
             git_dir.mkdir()
-            records_name = build.RECORDS if target == "mbpp4-supplement" else build.DEVELOPMENT_RECORDS
+            records_name = {
+                "mbpp4-supplement": build.RECORDS,
+                "development-references": build.DEVELOPMENT_RECORDS,
+                "reference-batch04-qualification": build.BATCH04_RECORDS,
+            }[target]
             records = root / records_name
             records.mkdir(parents=True)
             config = root / "config/sandbox"
@@ -240,6 +244,7 @@ class SupplementBuildTests(unittest.TestCase):
                 patch.object(build, "ROOT", root),
                 patch.object(build, "__file__", str(operator)),
                 patch.object(build, "PLUGIN_DIRECTORY", plugin_dir),
+                patch.object(build, "BATCH04_PRIVATE_BUILD", root / "private-build"),
                 patch.object(build, "capture", side_effect=git_capture),
                 patch.object(build, "BuildControl", InertBuildControl),
                 patch.object(build, "host_hashes", return_value={}),
@@ -255,9 +260,19 @@ class SupplementBuildTests(unittest.TestCase):
                 result = build.build(
                     build.digest(operator.read_bytes()), build.digest(plan_raw), target=target
                 )
-            self.assertEqual(result["receipt"], f"{records_name}/build-01.json")
+            receipt_path = (
+                root / "private-build/build-01.json"
+                if target == "reference-batch04-qualification"
+                else records / "build-01.json"
+            )
+            self.assertEqual(
+                result["receipt"],
+                str(receipt_path)
+                if target == "reference-batch04-qualification"
+                else f"{records_name}/build-01.json",
+            )
             self.assertFalse(result["complete"])
-            receipt = json.loads((records / "build-01.json").read_text())
+            receipt = json.loads(receipt_path.read_text())
             retained = [event for event in receipt["events"] if event["kind"] == "owned_context_retained"]
             self.assertEqual(len(retained), 1)
             self.assertTrue(Path(retained[0]["path"]).is_dir())

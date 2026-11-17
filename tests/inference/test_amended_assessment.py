@@ -15,6 +15,7 @@ from unittest.mock import patch
 from scripts.pilot import assess_amended as a
 from src.test_anchoring.inference.manifest import canonical, digest, make_manifest
 from src.test_anchoring.scoring.artifacts import collect
+from tests.curation.historical_inputs import batch04_prior_inputs
 from tests.inference.test_inference import fixtures
 from tests.scoring.test_records import execution
 
@@ -89,10 +90,11 @@ class AmendedFixture:
                 ],
             },
         )
+        historical = batch04_prior_inputs()
         for name in (*a.RUNTIME, "config/models.json"):
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes((a.ROOT / name).read_bytes())
+            path.write_bytes(historical[name] if name in historical else (a.ROOT / name).read_bytes())
         (root / a.GATE).mkdir(parents=True, exist_ok=True)
         for role, raw in self.implementations.items():
             (root / (role + ".txt")).write_bytes(raw)
