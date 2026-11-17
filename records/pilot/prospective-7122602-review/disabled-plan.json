@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "evidence_type": "disabled_prospective_assessment_plan",
+  "execution_authorized": false,
+  "scoring_authorized": false,
+  "run_id": "team18-pilot-82dce4c991b8",
+  "job_id": "7122602",
+  "evidence_kind": "one-task development engineering pilot",
+  "original_archive_bytes": 59071,
+  "archive_identity": "scripts/pilot/assess_prospective.py:ARCHIVE",
+  "source_identity": "scripts/pilot/assess_prospective.py:SOURCE",
+  "manifest_identity": "scripts/pilot/assess_prospective.py:MANIFEST",
+  "image_identity": "scripts/pilot/assess_prospective.py:IMAGE",
+  "source_package": "records/pilot/development-envelope-check/package.json",
+  "private_prepared": ".agent-state/T058/prospective-7122602-v2/prepared.json",
+  "private_pinned_scoring_plan": ".agent-state/T058/prospective-7122602-v2/scoring-plan.json",
+  "inventory": ".agent-state/T058/prospective-7122602-v2/inventory.json",
+  "runtime_paths": [
+    "config/sandbox/reusable-image.json",
+    "config/sandbox/implementation-registry.json",
+    "config/research.json"
+  ],
+  "all_hash_bindings": "The private v2 prepared record pins inventory, runtime, authority, canonical record-scope sidecars, BODY input index and version 2 scoring plan. The admissible backend prepared copy must be byte-identical. External review pins complete bytes; all private record-scope files are parked before quality checks.",
+  "expected_generation_cells": 6,
+  "accepted_envelopes": 6,
+  "planned_body_requests": 12,
+  "planned_fresh_probes": 12,
+  "maximum_distinct_containers": 24,
+  "maximum_concurrent_containers": 1,
+  "per_container": {
+    "seconds_including_collection": 10,
+    "memory_bytes": 268435456,
+    "cpus": 1,
+    "pids": 32,
+    "tmpfs_bytes": 16777216,
+    "output_bytes": 65536,
+    "network": false,
+    "host_mounts": false,
+    "capabilities": [],
+    "user": 65532,
+    "read_only_root": true
+  },
+  "aggregate_serial_bounds": {
+    "container_seconds": 240,
+    "maximum_concurrent_memory_bytes": 268435456,
+    "maximum_output_bytes": 1572864,
+    "note": "Container phase bounds only; Docker control/inspection/cleanup overhead is separately bounded by the unchanged runner. Stop on first infrastructure or cleanup uncertainty; no retry."
+  },
+  "cells": [
+    {
+      "ordinal": 0,
+      "condition": "A",
+      "seed": 11,
+      "request_id": "team18-pilot-82dce4c991b8/Mbpp/4/A/11",
+      "admission": "records/pilot/prospective-7122602-review/private-admissions/00000000/response-admission.json",
+      "disposition": "accepted",
+      "response_form": "python_fence",
+      "raw_bytes": 1100,
+      "body_start": 10,
+      "body_end": 1097,
+      "body": "records/pilot/prospective-7122602-review/private-admissions/00000000/executable-body.py",
+      "requests": [
+        {
+          "role": "reference",
+          "implementation": "records/pilot/execution-implementations/reference.py.txt",
+          "fresh_probe": true
+        },
+        {
+          "role": "defect",
+          "implementation": "records/pilot/execution-implementations/defect.py.txt",
+          "fresh_probe": true
+        }
+      ]
+    },
+    {
+      "ordinal": 1,
+      "condition": "A",
+      "seed": 22,
+      "request_id": "team18-pilot-82dce4c991b8/Mbpp/4/A/22",
+      "admission": "records/pilot/prospective-7122602-review/private-admissions/00000001/response-admission.json",
+      "disposition": "accepted",
+      "response_form": "python_fence",
+      "raw_bytes": 1204,
+      "body_start": 10,
+      "body_end": 1201,
+      "body": "records/pilot/prospective-7122602-review/private-admissions/00000001/executable-body.py",
+      "requests": [
+        {
+          "role": "reference",
+          "implementation": "records/pilot/execution-implementations/reference.py.txt",
+          "fresh_probe": true
+        },
+        {
+          "role": "defect",
+          "implementation": "records/pilot/execution-implementations/defect.py.txt",
+          "fresh_probe": true
+        }
+      ]
+    },
+    {
+      "ordinal": 2,
+      "condition": "A",
+      "seed": 33,
+      "request_id": "team18-pilot-82dce4c991b8/Mbpp/4/A/33",
+      "admission": "records/pilot/prospective-7122602-review/private-admissions/00000002/response-admission.json",
+      "disposition": "accepted",
+      "response_form": "python_fence",
+      "raw_bytes": 1225,
+      "body_start": 10,
+      "body_end": 1222,
+      "body": "records/pilot/prospective-7122602-review/private-admissions/00000002/executable-body.py",
+      "requests": [
+        {
+          "role": "reference",
+          "implementation": "records/pilot/execution-implementations/reference.py.txt",
+          "fresh_probe": true
+        },
+        {
+          "role": "defect",
+          "implementation": "records/pilot/execution-implementations/defect.py.txt",
+          "fresh_probe": true
+        }
+      ]
+    },
+    {
+      "ordinal": 3,
+      "condition": "B",
+      "seed": 11,
+      "request_id": "team18-pilot-82dce4c991b8/Mbpp/4/B/11",
+      "admission": "records/pilot/prospective-7122602-review/private-admissions/00000003/response-admission.json",
+      "disposition": "accepted",
+      "response_form": "python_fence",
+      "raw_bytes": 1008,
+      "body_start": 10,
+      "body_end": 1005,
+      "body": "records/pilot/prospective-7122602-review/private-admissions/00000003/executable-body.py",
+      "requests": [
+        {
+          "role": "reference",
+          "implementation": "records/pilot/execution-implementations/reference.py.txt",
+          "fresh_probe": true
+        },
+        {
+          "role": "defect",
+          "implementation": "records/pilot/execution-implementations/defect.py.txt",
+          "fresh_probe": true
+        }
+      ]
+    },
+    {
+      "ordinal": 4,
+      "condition": "B",
+      "seed": 22,
+      "request_id": "team18-pilot-82dce4c991b8/Mbpp/4/B/22",
+      "admission": "records/pilot/prospective-7122602-review/private-admissions/00000004/response-admission.json",
+      "disposition": "accepted",
+      "response_form": "python_fence",
+      "raw_bytes": 1273,
+      "body_start": 10,
+      "body_end": 1270,
+      "body": "records/pilot/prospective-7122602-review/private-admissions/00000004/executable-body.py",
+      "requests": [
+        {
+          "role": "reference",
+          "implementation": "records/pilot/execution-implementations/reference.py.txt",
+          "fresh_probe": true
+        },
+        {
+          "role": "defect",
+          "implementation": "records/pilot/execution-implementations/defect.py.txt",
+          "fresh_probe": true
+        }
+      ]
+    },
+    {
+      "ordinal": 5,
+      "condition": "B",
+      "seed": 33,
+      "request_id": "team18-pilot-82dce4c991b8/Mbpp/4/B/33",
+      "admission": "records/pilot/prospective-7122602-review/private-admissions/00000005/response-admission.json",
+      "disposition": "accepted",
+      "response_form": "python_fence",
+      "raw_bytes": 1175,
+      "body_start": 10,
+      "body_end": 1172,
+      "body": "records/pilot/prospective-7122602-review/private-admissions/00000005/executable-body.py",
+      "requests": [
+        {
+          "role": "reference",
+          "implementation": "records/pilot/execution-implementations/reference.py.txt",
+          "fresh_probe": true
+        },
+        {
+          "role": "defect",
+          "implementation": "records/pilot/execution-implementations/defect.py.txt",
+          "fresh_probe": true
+        }
+      ]
+    }
+  ],
+  "requires": [
+    "Independent exact-head source, authority, body-plan and runtime review",
+    "Distinct affirmative lead activation bound to private prepared digest and exact source head",
+    "Fresh trusted isolation probe before each fixed body request through unchanged run_request",
+    "Independent actual outer-receipt replay and attribution review before version 2 scoring"
+  ],
+  "historical_scores": "All twelve historical zero scores remain unchanged under their original protocols.",
+  "attribution": "AI-assisted engineering preparation; no human scientific verdict, valid-input attribution or anchoring inference.",
+  "private_backend_prepared": "records/pilot/prospective-7122602-review/private-prepared.json",
+  "preparation_revision": 2
+}

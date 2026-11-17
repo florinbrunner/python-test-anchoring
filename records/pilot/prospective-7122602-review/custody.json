@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "owner": "Florin",
+  "durable_root": "primary .agent-state/T058/durable-worker-root",
+  "original_transfer": "primary .agent-state/development-followup/T056/job7122602/received",
+  "original_owner_decision": "primary .agent-state/development-followup/T056/authorized",
+  "artifacts": {
+    "executed_source": {
+      "custody": "durable_root",
+      "path": "executed-source-ed55/identity.json",
+      "identity": "sha256:7fe865ba951d1613450db32744709081e548b904a5de4a4910eae855a20cfa36"
+    },
+    "prepared": {
+      "custody": "durable_root",
+      "path": ".agent-state/T058/prospective-7122602-v2/prepared.json",
+      "identity": "sha256:8280b19b06f760ccd18c50b220b48aaceba6687d43229f29e0c9a9326cf80d00"
+    },
+    "reviewed_index": {
+      "custody": "durable_root",
+      "path": ".agent-state/T058/prospective-7122602-v2/reviewed-assessment-index.json",
+      "identity": "sha256:ba1a9823802345d7573b9771ac06b89530916994f754e65c8bbf013746e1ed8d"
+    },
+    "raw_outer_index": {
+      "custody": "durable_root",
+      "path": ".agent-state/T058/prospective-7122602-v2/run-01/index.json",
+      "identity": "sha256:d842c2252c6fb1295431ba844c1668980d6ccaefa946f3c25a2e79b7c0f14ca3"
+    },
+    "snapshot": {
+      "custody": "durable_root",
+      "path": ".agent-state/T058/prospective-7122602-v2/snapshot-01.json",
+      "identity": "sha256:d1024ec0b5008543df68e643dd215756417dcba2ba480f21a062952bbc97fea2"
+    },
+    "scores": {
+      "custody": "durable_root",
+      "path": ".agent-state/T058/prospective-7122602-v2/scores-01.json",
+      "identity": "sha256:8ddcccc4126f280f7c912cb8e9c1b1222e93639ca3f131f9882997f55610d779"
+    },
+    "transfer_manifest": {
+      "custody": "durable_root",
+      "path": "transfer-manifest.json",
+      "identity": "sha256:dadc4f79b68f906bf44f402902b7ee36b55ef2de91bbafcd873019bf21c07910"
+    },
+    "raw_review": {
+      "custody": "primary_checkout",
+      "path": ".agent-state/T058/raw-assessment-review.json",
+      "identity": "sha256:cf13347588038dd444a686fc10400888986e783962448f466a2ad32c5e3368bd"
+    },
+    "scoring_plan": {
+      "custody": "durable_root",
+      "path": ".agent-state/T058/prospective-7122602-v2/scoring-plan.json",
+      "identity": "sha256:c756442dba13f97a7ebc2aee6970c0a5dc06a3f41973ae67dd31b4bf58001347"
+    },
+    "final_evidence_manifest": {
+      "custody": "durable_root",
+      "path": "final-evidence-manifest.json",
+      "identity": "sha256:d8af48537feac111c6deb44ef536503fdbed94f9e89c2a4129adc60b94697738"
+    },
+    "postrun_diagnostic": {
+      "custody": "durable_root",
+      "path": "diagnostics/diagnostic-source-reading.json",
+      "identity": "sha256:6f4a920aedebdcaf1f18109c3bb5897f76ff4fb74c4b51df7b8b66210e11d948"
+    }
+  },
+  "raw_outer_receipts": ".agent-state/T058/prospective-7122602-v2/run-01",
+  "reviewed_assessments": ".agent-state/T058/prospective-7122602-v2/reviewed-assessments",
+  "post_attempt_gate_custody": ".agent-state/T058/prospective-7122602-v2/post-attempt-custody.json",
+  "full_state": "All original raw attempts, outputs, suites, policy/authority and version 1/version 2 derived evidence remain retained. No raw BODY, runtime identifier or activation record is published here.",
+  "next_action": "Final exact-head engineering review, CI and lead integration; preserve durable evidence before any worktree cleanup.",
+  "retention": "Keep irreplaceable evidence through coursework/reproduction disposition and verified durable replacement; no automatic deletion or repeat-run authority."
+}

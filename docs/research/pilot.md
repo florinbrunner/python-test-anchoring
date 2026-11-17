@@ -94,3 +94,46 @@ and six forbidden zeros. The result does not activate held-out evaluation. Human
 dataset/defect validation, full-study freezes, audit requirements and any future
 compute authorization remain separate. November 19 readiness is off track;
 November 26 remains an unconfirmed recovery target before December 3.
+
+## Prospective-envelope follow-up: job 7122602
+
+The separately owner-approved prospective run completed all six Mbpp/4 A/B
+requests at seeds 11, 22 and 33. Its pre-output authorization included the frozen
+`raw-or-single-fence-v1` policy. All six responses passed byte-envelope admission,
+so their verified BODY bytes were assessed in isolation without editing the raw
+responses. This protocol remains separate from the original and amended pilots.
+
+The [reviewed assessment](../../records/pilot/prospective-7122602-review/actual-assessment.json)
+scores **A: 0/3 and B: 0/3**. Five suites pass the restricted grammar but fail on
+the reference. B at seed 11 is rejected by the restricted grammar before collection.
+All six cells remain scored and none was lost to infrastructure failure. Because
+no suite passes on the reference, the defect failures supply no valid-suite
+sensitivity. Valid-input/assertion attribution remains unresolved for the five
+reference-failing suites, so these scores do not establish anchoring.
+
+One reviewed local attempt produced twelve complete reference/defect receipts,
+with twelve fresh probes and twenty-four distinct containers whose boundaries and
+cleanup were verified. Existing shared containers were unchanged. Independent raw
+receipt review preceded the inert version 2 snapshot and scoring join. The
+[custody and replay record](../../records/pilot/prospective-7122602-review/README.md)
+binds the exact source, raw evidence, reviewed index, snapshot and scores while
+keeping raw suites and runtime identifiers private. This is engineering evidence
+for one development task, with no new human scientific verdict or held-out claim.
+
+The PACE generation allocation consumed 298 GPU seconds. The 412 initial seconds
+and 293 seconds for job 7076654 remain unchanged, giving 1,003 known seconds for
+these three logical development runs. This is not a whole-project usage total or
+remaining balance. All twelve historical zeros remain unchanged and separate from
+the six prospective zeros. No run, retry or regeneration is authorized by this result.
+
+A separate [post-run engineering diagnostic](../../records/pilot/prospective-7122602-review/diagnostic.json)
+explains fifteen failed reference tests: twelve expected exceptions outside the
+declared input domain, and three used wrong expected outputs on valid inputs.
+Correct values were derived from the frozen specification and reference source;
+they were not newly observed runtime outputs. Each executable suite also contains
+one valid duplicate-value assertion that passes on the reference and fails on the
+defect, but the other failures keep the whole-suite score at zero. The formal
+assessments and unresolved attribution remain unchanged. These observations do
+not indicate a reference/harness fix or justify repairing and rescoring suites.
+Integration and already-planned technical material preparation can proceed under
+their existing gates without requiring a positive pilot score.

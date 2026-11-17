@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "evidence_type": "POSTRUN_ENGINEERING_text_JSON_diagnostic",
+  "run_id": "team18-pilot-82dce4c991b8",
+  "job_id": "7122602",
+  "source": {
+    "custody": "primary .agent-state/T058/durable-worker-root",
+    "path": "diagnostics/diagnostic-source-reading.json",
+    "identity": "sha256:6f4a920aedebdcaf1f18109c3bb5897f76ff4fb74c4b51df7b8b66210e11d948",
+    "original": "primary .agent-state/development-followup/T056/job7122602/received/diagnostic-source-reading.json"
+  },
+  "method": "Read-only frozen specification/domain/reference text and retained JSON transcript inspection; no host Python parsing, compilation, import, collection or new execution.",
+  "domain": {
+    "description": "nums is a finite Python list of integers (excluding bool); n is an integer (excluding bool) with 0 < n < len(nums). Negative integers and repeated values are permitted.",
+    "id": "integer_list_top_n_v1"
+  },
+  "counts": {
+    "failed_suites": 5,
+    "failed_reference_test_cases": 15,
+    "out_of_domain_exception_expectations": 12,
+    "in_domain_wrong_expected_values": 3
+  },
+  "cases": [
+    {
+      "condition": "A",
+      "seed": 11,
+      "out_of_domain_exception_failures": 3,
+      "wrong_expected_output_failures": 0,
+      "details": "n=0, n=-1 and n=5 for a two-element list."
+    },
+    {
+      "condition": "A",
+      "seed": 22,
+      "out_of_domain_exception_failures": 3,
+      "wrong_expected_output_failures": 0,
+      "details": "n=0, n=-1 and a string instead of the declared integer list."
+    },
+    {
+      "condition": "A",
+      "seed": 33,
+      "out_of_domain_exception_failures": 0,
+      "wrong_expected_output_failures": 2,
+      "details": "Negative-number cases use the wrong descending top-three order: [-2, -2, 0] instead of [0, -2, -2], and [-5000, -5000, 0] instead of [0, -5000, -5000]."
+    },
+    {
+      "condition": "B",
+      "seed": 22,
+      "out_of_domain_exception_failures": 3,
+      "wrong_expected_output_failures": 1,
+      "details": "n=0, n=6 for a five-element list and a string input; a valid negative-number case expects [-5, -5, -5] instead of [-5, -10, -15]."
+    },
+    {
+      "condition": "B",
+      "seed": 33,
+      "out_of_domain_exception_failures": 3,
+      "wrong_expected_output_failures": 0,
+      "details": "n=0, n=4 for a three-element list and a string input."
+    }
+  ],
+  "separate_grammar_rejection": {
+    "condition": "B",
+    "seed": 11,
+    "reason": "List comprehension and range() fall outside the frozen restricted grammar; no cases collected."
+  },
+  "valid_duplicate_assertion_observation": "Each of the five executable suites also has one valid duplicate-value assertion that passes on the reference and fails on the defect. The whole-suite zeros remain because other tests fail.",
+  "limits": [
+    "The 15 cases count only failed reference tests, not all out-of-domain calls. Passing empty-list, singleton and n=0 calls also violate the declared domain.",
+    "Actual return values were not printed in runtime transcripts. Correct values here are specification/reference-source-derived, not newly observed execution.",
+    "These observed failures show no reference/harness fault; this is not a universal proof or a causal anchoring claim.",
+    "All six scores, formal assessments and unresolved valid-input/assertion attribution labels remain unchanged. This engineering diagnostic supplies no human scientific verdict."
+  ],
+  "simplest_next_step": "Finish evidence integration and proceed with the already-planned technical material batch and 143-request driver throughput work under their own gates. Nonzero pilot performance is not a readiness gate. No suite repair, failure removal, rescore, parser expansion or repeated GPU run is indicated.",
+  "optional_future_tuning": "A shared prompt clarification is optional and would require a new dated prospective tuning version and owner decision; it is not a necessary pipeline fix.",
+  "attribution": "AI-assisted post-run engineering diagnosis; separate human scientific input/assertion review remains outstanding."
+}

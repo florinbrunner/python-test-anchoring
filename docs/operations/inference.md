@@ -554,3 +554,49 @@ the lead verifies an explicit human decision. Reference qualification and its hu
 reviews are independent of this six-request Mbpp/4 package. Keep all twelve old
 zeros and original raw evidence unchanged. An uncertain submission requires
 reconciliation of the same intent and job; it never permits automatic resubmission.
+
+## Assessing the prospective six-suite collection
+
+The fixed `scripts/pilot/assess_prospective.py` adapter admits the exact retained
+59,071-byte archive from job `7122602;ice-slurm`. Its
+[disabled plan](../../records/pilot/prospective-7122602-review/disabled-plan.json)
+and [custody record](../../records/pilot/prospective-7122602-review/README.md)
+cover six A/B development cells. Original source, owner, prospective policy,
+manifest, attempts, backend outputs and raw suites retain their original paths.
+Host preparation reads only bounded bytes and JSON. Version 2 preparation places
+canonical private admission sidecars and BODY files within the existing `records/`
+evidence scope and supplies a byte-identical prepared-record copy in that scope.
+Park all such private files in hashed inactive custody before any quality or lint
+process; generated bodies must never enter host Python parsing. Restore original
+paths unchanged for byte verification or separately reviewed execution only.
+Accepted execution inputs bind the extracted BODY and verified admission sidecar;
+rejected envelopes have no
+execution request and retain their zero disposition under version 2 scoring.
+
+`prepare --archive PATH --inventory PATH --reviewed-inventory-sha256 SHA --reference PATH --defect PATH`
+publishes private write-once records and disabled plans. It invokes neither Docker
+nor generated-code collection. An independently reviewed exact head and private
+prepared digest are required before the separate
+`execute --prepared-sha256 SHA --decision PATH --reviewed-decision-sha256 SHA`
+command. The existing backend freshly probes each serial BODY request; no probe is
+shared or skipped. The fixed twelve-request schedule therefore has twelve probes
+and at most twenty-four cleaned containers. No image build or generation is needed.
+Stop on infrastructure or cleanup uncertainty; preserve partial receipts and do
+not retry, repair or regenerate. A separately reviewed version 2 assessment index
+feeds `snapshot --prepared-sha256 SHA --index PATH --reviewed-index-sha256 SHA`
+only after independent actual outer-receipt and attribution review. Byte admission
+supplies no Python validity or scientific inference. Historical protocols and their
+twelve zeros remain separate and unchanged.
+
+The prospective collection now has a separately reviewed completed assessment:
+[the six-cell result](../../records/pilot/prospective-7122602-review/actual-assessment.json)
+is A: 0/3 and B: 0/3, with five `reference_failed` cells and one restricted-grammar
+`forbidden` cell at B, seed 11. All twelve outer requests completed without
+infrastructure failure; all twenty-four probe/request containers had verified
+boundaries and cleanup. Input/assertion attribution remains unresolved for the
+five reference-failing suites. This result supplies no anchoring inference.
+The original disabled plan remains a historical preparation record, not live run
+authority. Canonical BODY and gate files are parked again; retained-artifact
+scoring reads the durable root without restoration or Docker. See the
+[custody and replay record](../../records/pilot/prospective-7122602-review/README.md)
+for exact artifact identities and the existing read-only scoring command.
