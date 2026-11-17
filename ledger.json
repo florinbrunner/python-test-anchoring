@@ -41,6 +41,33 @@
         "op": "f6dd1ea6-41a5-4a47-8055-396f3a78f03e",
         "task": "_events"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794939650,
+      "command": {
+        "action": "renew",
+        "epoch": 2,
+        "note": "Accepted build02 candidate and build-only plan preserved exactly; prepared driver-only runtime host envelope, explicit custody binding and EXEC phase. Eleven focused/adversarial tests, Ruff and mypy pass; no new build, Docker/runtime command or candidate execution. Preparing clean phase commit for independent review and separate lead activation.",
+        "op": "34053fe0-5ce6-49e9-991b-e6edc60c550b",
+        "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+        "task": "T065"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794943250,
+          "progress": "Accepted build02 candidate and build-only plan preserved exactly; prepared driver-only runtime host envelope, explicit custody binding and EXEC phase. Eleven focused/adversarial tests, Ruff and mypy pass; no new build, Docker/runtime command or candidate execution. Preparing clean phase commit for independent review and separate lead activation.",
+          "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+          "started_at": 1794936368
+        },
+        "op": "34053fe0-5ce6-49e9-991b-e6edc60c550b",
+        "state": "leased",
+        "submission": null,
+        "task": "T065"
+      }
     }
   ],
   "intake": {
@@ -9931,6 +9958,24 @@
           "submitted_at": 1794732672
         },
         "task": "T047"
+      }
+    },
+    "34053fe0-5ce6-49e9-991b-e6edc60c550b": {
+      "fingerprint": "d5f70c2a62af9c4299a0ccbe63ccf66cecb89a5b9000c386818177a04f23add2",
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794943250,
+          "progress": "Accepted build02 candidate and build-only plan preserved exactly; prepared driver-only runtime host envelope, explicit custody binding and EXEC phase. Eleven focused/adversarial tests, Ruff and mypy pass; no new build, Docker/runtime command or candidate execution. Preparing clean phase commit for independent review and separate lead activation.",
+          "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+          "started_at": 1794936368
+        },
+        "op": "34053fe0-5ce6-49e9-991b-e6edc60c550b",
+        "state": "leased",
+        "submission": null,
+        "task": "T065"
       }
     },
     "340a72c4-aa81-4193-9753-3edbe251abbe": {
@@ -47029,8 +47074,8 @@
       "lane": "execution",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794942209,
-        "progress": "Round-2 canonical CLI source accepted after independent actual-dispatch checks; all 577 tests pass. Root-owned build02-only phase independently accepted at ba0d06c. Failed invocation01 reconciled: no daemon build or candidate execution, all raw custody preserved. Preparing one newly reviewed cached build with current resource/source rechecks, no execution activation.",
+        "expires_at": 1794943250,
+        "progress": "Accepted build02 candidate and build-only plan preserved exactly; prepared driver-only runtime host envelope, explicit custody binding and EXEC phase. Eleven focused/adversarial tests, Ruff and mypy pass; no new build, Docker/runtime command or candidate execution. Preparing clean phase commit for independent review and separate lead activation.",
         "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
         "started_at": 1794936368
       },
