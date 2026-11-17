@@ -171,15 +171,23 @@ class DataTask:
         """Check actual runtime argument types against the selected finite family."""
         return accepts_input(self._record["public"]["domain"]["id"], args)
 
-    def generation_bundle(self, condition: str, *, preparation: bool = False) -> dict[str, Any]:
+    def generation_bundle(
+        self, condition: str, *, preparation: bool = False, prospective_freeze: Any = None
+    ) -> dict[str, Any]:
         """Allowlist A/B/C/D content. Preparation must never be used for model runs.
 
+        A prospective freeze changes only review timing; actual generation still
+        requires reviewed authorization, technical evidence and current dispositions.
         Critical instruction text belongs to the separately frozen prompt contract.
         A and C expose identical task data, as do B and D.
         """
         if condition not in {"A", "B", "C", "D"}:
             raise ValueError("Unknown primary condition")
-        if not preparation and not self.approved:
+        if prospective_freeze is not None:
+            from .review_timing import require_task
+
+            require_task(prospective_freeze, self)
+        elif not preparation and not self.approved:
             raise ValueError("Two human approvals required before generation")
         bundle = deepcopy(self._record["public"])
         if condition in {"B", "D"}:

@@ -230,3 +230,45 @@ Known prior usage is 412 + 293 = 705 GPU seconds, without a whole-project balanc
 claim or refund. No new outputs exist, and no tokenizer download, remote action,
 generation or execution occurred during local preparation. Codex prepared these
 engineering changes; the separate scientific human reviews remain required.
+
+## Prospective human review timing — November 16, 2026
+
+Author: Florin-authorized Codex implementation, T059. Florin approved the
+[unchanged six-clause proposal](../../records/curation/review-timing-amendment/proposal-v1.md)
+(3,759 bytes; SHA256
+`08b4ed3bd564f38c401243adf0184f4ca3967493ea3672a708d42d46d92274a4`).
+The [content-bound decision](../../records/curation/review-timing-amendment/owner-approval.json)
+retains the original native answer and source IDs. The lead directly verified the
+answer “Approve this exact timing amendment (Recommended)” in progress chat
+`01a1b51d-4859-7783-9bc7-5c9a02469e3c`, turn
+`01a1e70b-3a8f-7d91-aba0-f35de3f7b90a`, user item
+`01a1e70b-3ab3-7d52-9e90-25226b0dc3fe`, MCQ
+`call_423a916516084f73b33daed13902c3f3`, item 0. The decision record's
+`implementation_pending` field preserves the status when approval was recorded.
+Adoption takes effect through this task's normal reviewed integration, before any
+affected generation; the preserved original proposal and decision are not rewritten.
+
+This timing change allows future preparation and generation while the two actual
+human verdicts are pending, subject to the complete immutable technical freeze and
+batch outcome quarantine in the [current contract](protocol.md#prospective-human-review-timing).
+It supplies no missing materials, technical validation or human approvals. No actual
+candidate/evaluation bodies were inspected or prepared by T059. Full 143-reference
+validation remains unrun; development selection/material closure, held-out curation
+and the actual run freezes remain unfinished. No affected request IDs or activation
+records are created here; each future freeze must bind its complete manifest before
+its first output and disclose its own exposure history.
+
+Before this decision, both six-output Mbpp/4 development runs and all twelve
+forbidden-suite zeros were already observed. Their raw outputs, admission policies,
+denominators and scores remain immutable. Existing development candidate exposure
+registers remain in force and must be carried into the final disjoint split; this
+entry neither clears exposure nor retrospectively preregisters a historical run.
+No held-out outcome or new model call is claimed. Pending batches must not disclose
+outputs or scores to their required material reviewers, including through summaries.
+
+The exact critical/noncritical rule, all 120 independent two-human verdicts,
+BugsInPy and assertion-audit obligations, Mbpp/429 oracle-before-use gate, isolation,
+primary A–B decision rule, model settings and ordinary run/budget authority remain
+as stated in the six clauses. This amendment authorizes no GPU launch, extra budget,
+download, license, paid API or shared-infrastructure changes. Codex supplied engineering
+and prose; this attribution is not an actual human material verdict or submission.

@@ -46,8 +46,9 @@ def read_record(root: Path, relative: str, *, limit: int = LIMIT) -> tuple[Any, 
 def authorize(root: Path, purpose: str) -> tuple[dict[str, Any], dict[str, Any]]:
     """Hashes bind reviewed records, not human identity; activation is a lead action.
 
-    No activation records are shipped. T006/T013 must validate data with T001's
-    default approval gate, review all inputs and publish these records beforehand.
+    No activation records are shipped. T006/T013 must validate data with the
+    default approval gate or the prospectively frozen human-review timing policy,
+    review all inputs and publish these records beforehand.
     A completed preflight task or a no-go record cannot activate generation.
     """
     if purpose not in GATES:
@@ -97,6 +98,7 @@ def _authorize_records(
         raise ValueError("reviewed preflight and human/run evidence required")
     seen = set()
     preflights = []
+    timing = []
     for ref in references:
         keys(ref, {"path", "sha256"}, "evidence reference")
         if type(ref["path"]) is not str or not ref["path"].startswith(("records/", "config/freeze/")):
@@ -109,9 +111,22 @@ def _authorize_records(
             raise ValueError("reviewed evidence changed")
         if type(evidence) is dict and evidence.get("evidence_type") == "compute_preflight":
             preflights.append(evidence)
+        if type(evidence) is dict and evidence.get("evidence_type") == "review_timing_freeze":
+            timing.append(ref)
     if len(preflights) != 1 or preflights[0].get("launch_authorized") is not True:
         raise ValueError("exactly one reviewed affirmative compute preflight required")
+    timing_authority = {}
+    if timing:
+        from .review_timing import verify
+
+        if len(timing) != 1:
+            raise ValueError("exactly one prospective review timing freeze required")
+        statuses, _ = verify(root, manifest, timing[0])
+        if "invalidated" in statuses.values():
+            raise ValueError("critical finding stops all remaining affected task-version calls")
+        timing_authority = {"review_timing": {"freeze": timing[0]}}
     return manifest, {
+        **timing_authority,
         "authorization_sha256": approval_sha,
         "manifest_file_sha256": file_sha,
         "manifest_sha256": identity,

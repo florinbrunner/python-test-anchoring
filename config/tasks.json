@@ -290,13 +290,14 @@
   },
   {
     "id": "T012",
-    "title": "Curate 100 evaluation tasks and balanced two-variant panel",
+    "title": "Prepare 100 evaluation tasks and balanced two-variant panel",
     "lane": "data",
     "human_owner": "Aarnav",
     "priority": "P1",
     "depends_on": [
-      "T011",
-      "T009"
+      "T060",
+      "T009",
+      "T059"
     ],
     "allowed_paths": [
       "records/curation/**",
@@ -307,9 +308,9 @@
       "evaluation-curation"
     ],
     "acceptance": [
-      "100 held-out task specs/references/designated bugs, 20 dev disjoint, two human approvals each",
+      "Freeze 100 held-out task specifications/references/designated defects/witnesses with complete isolated technical evidence and the final 20 development tasks disjoint; actual two-human material acceptance remains mandatory under T061 before batch release and final analysis",
       "Freeze the actual 12 panel tasks, 3/category, with independently validated B2 defects, unrelated/neutral donor materials and assignments, counterbalanced variant order and replacements before outputs under T009's methods",
-      "Only approved generation fields leave evaluator bundle; agent accounts are not substitutes for two humans"
+      "Only allowlisted generation fields leave evaluator custody; retain all frozen versions/exposure and technical evidence before outputs, close development tuning before held-out generation, quarantine pending-batch outcomes, and preserve T061 independent human verdicts; agent accounts never supply human approval"
     ],
     "gate": null,
     "milestone": "M2",
@@ -347,7 +348,7 @@
       "protocol-freeze"
     ],
     "acceptance": [
-      "Lead approves frozen protocol and precise revisions/software/hardware/request shards; preserve required two-human data validation",
+      "Lead approves the complete pre-output technical protocol/material freeze and precise revisions/software/hardware/request shards; T059 permits pending MBPP verdicts only under its prospective freeze and batch quarantine, with T011/T061 actual human acceptance still required before release/final analysis",
       "Bind T012's actual panel and assignments, T009's versioned prompt contract and T027's reviewed integration to actual tokenizer revisions/files, chat template, fully rendered token counts, matching residuals and environment hashes; verify every prompt fits 8192 total context with 4096 output tokens before generation",
       "Record any observed development/evaluation data before changes; hash all artifacts",
       "Resolve over-limit collection, nondeterminism, attribution rules and inclusive budget before eval",
@@ -1854,6 +1855,69 @@
       "Unchanged frozen materials can release the original prospective generations after both authentic approvals and dispute resolution, without regeneration. Preserve the planned 100-task denominator and block final primary estimates while required reviews, eligibility or cells are unresolved. Preserve all historical outputs/policies/twelve zeros; no retrospective preregistration/promotion or primary decision-rule change. No GPU launch, extra budget, download, license or shared-infrastructure authority.",
       "If unstarted queue dependencies need a technical-readiness split to implement the approved timing, propose the smallest explicit catalogue follow-ups and validate a pure current-ledger transition. Preserve every attempted task spec and all real human-review obligations; never mark an incomplete human-review task complete. Do not build another coordinator or review system.",
       "Update current contracts/documentation and any existing timing checks actually necessary; inspect before editing and avoid speculative new APIs. Defaults and unrelated gates fail closed. Do not turn evaluation/generation enablement on or fabricate material/review records. No candidate/evaluation body inspection or actual defect preparation/generation in this task. Use synthetic tests for affected stage/eligibility/blinding/freeze refusals, required full make check/audit, fresh exact-head review and CI. Current gates remain in force until reviewed integration; substantive scope changes require owner decision."
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": null
+  },
+  {
+    "id": "T060",
+    "title": "Complete immutable development technical materials and exposure closure",
+    "lane": "data",
+    "human_owner": "Aarnav",
+    "priority": "P0",
+    "depends_on": [
+      "T054",
+      "T057",
+      "T059"
+    ],
+    "allowed_paths": [
+      "records/curation/**",
+      "src/test_anchoring/data/**",
+      "tests/data/**",
+      "docs/research/dataset.md",
+      "docs/operations/curation-validation.md",
+      "scripts/curation/**",
+      "tests/curation/**",
+      "config/sandbox/implementation-registry.json"
+    ],
+    "resources": [
+      "development-technical-closure",
+      "execution-contract"
+    ],
+    "acceptance": [
+      "Finish the already-prepared nine full reference-validation plans (143 requests) using the qualified T057 reusable image and immutable T054/T011 adopted inputs; source review and verified isolation precede collection/execution, serialize the execution resource with T058, retain all attempted/planned evidence and failures, and do not silently replace candidates",
+      "Complete technically validated reference/designated-defect/witness materials for all 20 development tasks with provenance, selection/exposure closure, generation allowlists and frozen material digests; full reference validation remains unrun at registration and Mbpp/429 human oracle-before-use remains required",
+      "Coordinate branch custody once with the T011 author/lead before reusing adopted material; never concurrently write PR154 or change its attempted task spec, human-review arrays, original candidate/source or retained evidence; use a separate owned follow-up branch and preserve versions",
+      "Completion supplies technical readiness only, never the actual two-distinct-human acceptance of all 20 tasks still owned by T011; keep pending batch outcomes quarantined under T059, no held-out inspection or generation/run/budget authority from completion, and run make check/make audit with fresh review"
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": null
+  },
+  {
+    "id": "T061",
+    "title": "Complete independent human acceptance of 100 frozen evaluation tasks",
+    "lane": "data",
+    "human_owner": "Aarnav",
+    "priority": "P1",
+    "depends_on": [
+      "T012",
+      "T059"
+    ],
+    "allowed_paths": [
+      "records/curation/**",
+      "records/secondary-panel/**",
+      "docs/research/dataset.md"
+    ],
+    "resources": [
+      "evaluation-human-review"
+    ],
+    "acceptance": [
+      "Two distinct actual humans independently review all 100 evaluation task specifications/domains, references, designated defects and witnesses bound to immutable T012 materials; agent engineering evidence never substitutes, preserve independent content-bound verdicts before adjudication, and retain every disagreement/exposure record",
+      "Withhold each pending batch generated suites, scores and outcome summaries through all material verdicts and disputes; record accidental exposure and reject an exposed person as a required blinded reviewer for the affected task, using existing review records and procedural custody",
+      "Release original prospective generations only after both authentic approvals of unchanged materials and resolved disputes; critical findings invalidate the entire affected material version across every paired condition/seed/model, stop remaining affected calls, preserve planned/attempted cells and the planned 100-task denominator, and require prospective new versions plus ordinary authority for any revisions",
+      "Keep T011 actual 20-task human acceptance, additional BugsInPy reviews and assertion audits mandatory; no final primary estimate with unresolved reviews/eligibility/expected cells, no quiet exclusion/replacement/repair/regeneration or historical promotion, and make check/make audit plus exact-head review"
     ],
     "gate": null,
     "milestone": "M2",
