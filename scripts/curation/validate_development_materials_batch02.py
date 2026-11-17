@@ -36,10 +36,18 @@ IMAGE_KEYS = (
     "source_map",
 )
 BUILD_AUTHORIZED = True
-EXECUTION_AUTHORIZED = False
+EXECUTION_AUTHORIZED = True
+BUILD_ARTIFACTS = {
+    "build-image.json": "sha256:b3c3693c5fb28b35c2f249add8b153535ed6b839112d0c82bfe8f70dc9f3748c",
+    "build-plan.json": "sha256:91c9f9c466d6f6c547fb2217edc5552f76d99c0832184e1fd607a4f1885bd5a7",
+    "build-custody.json": "sha256:d144b65e67c5bfe296e948aef3bf48f666406329069a50959f91ab0090603e67",
+}
 
 
 def _inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
+    for name, identity in BUILD_ARTIFACTS.items():
+        if common.digest(baseline.read(f"{RECORDS}/{name}")) != identity:
+            raise ValueError("accepted build artifact differs")
     manifest, _ = baseline.materials()
     if baseline.read(f"{baseline.RECORDS}/implementation-registry.json") != baseline.enrolled_registry():
         raise ValueError("fixed fifteen-bug enrollment differs")
@@ -95,9 +103,12 @@ def _inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         "profile_sha256": hashlib.sha256(baseline.read("config/sandbox/seccomp.json")).hexdigest(),
         "image_manifest_path": image_path,
         "image_manifest_sha256": image_digest,
-        "image_status": "Absent; no build or runtime proof claimed."
-        if image_digest is None
-        else "Cached-build candidate; fresh boundary proof remains required.",
+        "image_status": "Accepted cached build; fresh runtime boundary, probe, schema and material qualification remain pending.",
+        "preserved_build_artifacts": {
+            name: {"path": f"{RECORDS}/{name}", "sha256": identity}
+            for name, identity in BUILD_ARTIFACTS.items()
+        },
+        "runtime_host_binding_path": f"{RECORDS}/runtime-host-binding.json",
         "prior_build_refusal": {
             "path": f"{RECORDS}/build-01-refusal.json",
             "sha256": common.digest(baseline.read(f"{RECORDS}/build-01-refusal.json")),
@@ -127,7 +138,7 @@ def _inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         "retention": "One COPY-only cached dependency-image derivative build with --network=none/--pull=false, no installer/download path, and one separately activated serial qualification attempt. One fresh probe then identical witness assertions against each original reference and designated bug: reference PASS and bug assertion FAIL are predeclared expected outcomes. Preserve all raw/partial reports and denominators before interpretation. Stop unexpected outcomes, resource insufficiency, timeout, infrastructure, identity, boundary or cleanup uncertainty; no retry, repair, changed oracle or larger limits.",
         "exposure": "The fifteen specifications/references and inherited reference outcomes were exposed before fixed selection/material preparation. New defect/witness suites have not run. The prior 143-request batch and its repeated Lucas control remain retained and must never rerun here.",
         "scientific_limit": "Technical preparation only. Empty human reviews stay empty; authentic two-human domain/reference/defect/witness adoption and all-20 closure remain separate. Mbpp/429 stays excluded behind its oracle gate. No model, held-out, GPU, license, download, paid or launch authority.",
-        "next_action": "Build and execution are disabled after the preserved build-01 prebuild refusal. Independent exact corrected source/plan/command review and new affirmative lead activation are required before any distinct build-02 invocation; the prior activation cannot be reused. Actual image/capacity/boundary review and separate execution activation remain required before the one probe plus thirty requests.",
+        "next_action": "Build02 succeeded once and its reserved directory remains occupied; no second build. This runtime phase is prepared for independent exact source/envelope/plan/command review and separate affirmative lead execution activation after fresh ownership and image/capacity/service checks. No runtime, probe, image-only schema or material qualification result exists yet; no control command is authorized by phase preparation alone.",
     }
     return plan, requests
 
@@ -136,7 +147,62 @@ def _verified_plan() -> tuple[dict[str, Any], list[ExecutionRequest]]:
     plan, requests = _inputs()
     if baseline.read(f"{RECORDS}/execution-plan.json") != common.encoded(plan):
         raise ValueError("execution plan differs from fixed source, schedule or image inputs")
+    if baseline.read(plan["runtime_host_binding_path"]) != common.encoded(runtime_host_binding(plan)):
+        raise ValueError("runtime host binding differs from preserved build or current plan")
     return plan, requests
+
+
+def runtime_host_binding(plan: dict[str, Any]) -> dict[str, Any]:
+    """Link the reviewed build to one driver-only host rebind; never replace a verifier."""
+    for name, identity in BUILD_ARTIFACTS.items():
+        if common.digest(baseline.read(f"{RECORDS}/{name}")) != identity:
+            raise ValueError("accepted build artifact differs")
+    build = common.json_value(baseline.read(f"{RECORDS}/build-image.json"))
+    runtime_raw = baseline.read(plan["image_manifest_path"])
+    runtime = common.json_value(runtime_raw)
+    expected = {
+        **build,
+        "host_inputs_sha256": {
+            **build["host_inputs_sha256"],
+            DRIVER: plan["host_inputs_sha256"][DRIVER],
+        },
+    }
+    if runtime_raw != common.encoded(expected) or common.digest(runtime_raw) != plan["image_manifest_sha256"]:
+        raise ValueError("runtime envelope changes more than the reviewed driver host binding")
+    verify_inputs(runtime)
+    custody = common.json_value(baseline.read(f"{RECORDS}/build-custody.json"))
+    return {
+        "version": 1,
+        "evidence_type": "Runtime host binding only; no new image or execution evidence",
+        "build_source": custody["build_source"],
+        "build_plan": custody["build_plan"],
+        "build_operator_sha256": custody["build_operator_sha256"],
+        "raw_build_receipt": custody["raw_receipt"],
+        "build_image": custody["build_image"],
+        "build_custody": plan["preserved_build_artifacts"]["build-custody.json"],
+        "runtime_plan": {
+            "path": f"{RECORDS}/execution-plan.json",
+            "sha256": common.digest(common.encoded(plan)),
+        },
+        "runtime_image": {
+            "path": plan["image_manifest_path"],
+            "sha256": common.digest(runtime_raw),
+            "image_id": runtime["image_id"],
+        },
+        "changed_host_inputs": {
+            DRIVER: {
+                "build_sha256": build["host_inputs_sha256"][DRIVER],
+                "runtime_sha256": runtime["host_inputs_sha256"][DRIVER],
+            }
+        },
+        "unchanged_host_inputs": 25,
+        "unchanged_image_inputs": 38,
+        "runtime_verified": False,
+        "probe_verified": False,
+        "schema_verified": False,
+        "qualified": False,
+        "limitation": "Only the reviewed host driver phase changed. The exact image, all image inputs, other host inputs, dependency, source map and seccomp profile remain the accepted build values. Current strict input verification is not fresh runtime, probe, schema or material qualification proof; separate affirmative execution activation remains required.",
+    }
 
 
 def assertion_mismatch(item: dict[str, Any]) -> bool:

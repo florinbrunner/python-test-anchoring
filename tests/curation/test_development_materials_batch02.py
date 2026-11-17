@@ -23,10 +23,86 @@ from src.test_anchoring.execution.restricted_launcher import DockerControl
 
 
 class RemainingDevelopmentTests(unittest.TestCase):
+    def test_runtime_envelope_preserves_build_and_refuses_coherent_extra_changes(self):
+        with (
+            patch.object(ast, "parse", side_effect=AssertionError("no host candidate parser")),
+            patch.object(builtins, "compile", side_effect=AssertionError("no host candidate compiler")),
+            patch.object(subprocess, "Popen", side_effect=AssertionError("no processes permitted")),
+            patch.object(driver, "verified_runtime", side_effect=AssertionError("no runtime effects")),
+        ):
+            plan, requests = driver.verified_plan()
+            build = driver.common.json_value(batch.read(f"{driver.RECORDS}/build-image.json"))
+            runtime = driver.common.json_value(batch.read(plan["image_manifest_path"]))
+            build_plan = driver.common.json_value(batch.read(f"{driver.RECORDS}/build-plan.json"))
+            self.assertFalse(build_plan["execution_authorized"])
+            self.assertTrue(plan["execution_authorized"])
+            self.assertEqual(len(requests), 30)
+            self.assertEqual(plan["schedule"], build_plan["schedule"])
+            self.assertEqual(plan["resources"], build_plan["resources"])
+            self.assertEqual(plan["aggregate_bounds"], build_plan["aggregate_bounds"])
+            self.assertEqual(len(runtime["inputs_sha256"]), 38)
+            self.assertEqual(len(runtime["host_inputs_sha256"]), 26)
+            self.assertEqual({key for key in runtime if runtime[key] != build[key]}, {"host_inputs_sha256"})
+            self.assertEqual(
+                {
+                    key
+                    for key, value in runtime["host_inputs_sha256"].items()
+                    if value != build["host_inputs_sha256"][key]
+                },
+                {driver.DRIVER},
+            )
+            for flag in ("runtime_verified", "probe_verified", "qualified"):
+                self.assertNotIn(flag, runtime)
+            binding = driver.common.json_value(batch.read(plan["runtime_host_binding_path"]))
+            self.assertEqual(
+                binding["runtime_plan"]["sha256"], driver.common.digest(driver.common.encoded(plan))
+            )
+            ordinary = batch.read
+            altered = []
+            for field in ("image_id", "profile_sha256", "qualified"):
+                changed = copy.deepcopy(runtime)
+                changed[field] = True if field == "qualified" else "synthetic changed identity"
+                altered.append((changed, plan))
+            for field in ("inputs_sha256", "host_inputs_sha256", "source_map"):
+                changed = copy.deepcopy(runtime)
+                changed[field][next(key for key in changed[field] if key != driver.DRIVER)] = "changed"
+                altered.append((changed, plan))
+            changed = copy.deepcopy(runtime)
+            changed["host_inputs_sha256"][driver.DRIVER] = "0" * 64
+            coherent_plan = copy.deepcopy(plan)
+            coherent_plan["host_inputs_sha256"][driver.DRIVER] = "0" * 64
+            altered.append((changed, coherent_plan))
+            for changed, selected_plan in altered:
+                raw = driver.common.encoded(changed)
+                selected_plan = {**selected_plan, "image_manifest_sha256": driver.common.digest(raw)}
+                with (
+                    patch.object(
+                        batch,
+                        "read",
+                        side_effect=lambda path, raw=raw: (
+                            raw if path == plan["image_manifest_path"] else ordinary(path)
+                        ),
+                    ),
+                    batch.image_profile(),
+                    self.assertRaisesRegex(ValueError, "runtime envelope|identity mismatch"),
+                ):
+                    driver.runtime_host_binding(selected_plan)
+            for name in driver.BUILD_ARTIFACTS:
+                path = f"{driver.RECORDS}/{name}"
+                with patch.object(
+                    batch,
+                    "read",
+                    side_effect=lambda selected, path=path: (
+                        ordinary(selected) + b" " if selected == path else ordinary(selected)
+                    ),
+                ):
+                    with self.assertRaisesRegex(ValueError, "accepted build artifact differs"):
+                        driver.inputs()
+
     def test_module_cli_uses_profiled_canonical_builder_and_restores_on_refusal(self):
         plan, _ = driver.verified_plan()
-        self.assertFalse(plan["build_authorized"])
-        self.assertFalse(plan["execution_authorized"])
+        self.assertEqual(plan["build_authorized"], driver.BUILD_AUTHORIZED)
+        self.assertEqual(plan["execution_authorized"], driver.EXECUTION_AUTHORIZED)
         before = (
             copy.deepcopy(restricted_image.DEPENDENCY_BASE),
             copy.deepcopy(builder.DEPENDENCY_BASE),

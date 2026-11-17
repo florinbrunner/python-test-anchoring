@@ -190,6 +190,10 @@ def verified_remaining_development_finding(name: str, entry: dict[str, Any], roo
         f"{batch.RECORDS}/registry-before.json",
         f"{batch.RECORDS}/implementation-registry.json",
         f"{driver.RECORDS}/execution-plan.json",
+        f"{driver.RECORDS}/build-plan.json",
+        f"{driver.RECORDS}/build-image.json",
+        f"{driver.RECORDS}/image.json",
+        f"{driver.RECORDS}/runtime-host-binding.json",
     }:
         return False
     try:
@@ -208,6 +212,27 @@ def verified_remaining_development_finding(name: str, entry: dict[str, Any], roo
             )
         if name.endswith("/implementation-registry.json"):
             return raw == batch.enrolled_registry() and match[1] == "implementation_sha256"
+        artifact = Path(name).name
+        if artifact in {"build-plan.json", "build-image.json"}:
+            if driver.common.digest(raw) != driver.BUILD_ARTIFACTS[artifact]:
+                return False
+            record = driver.common.json_value(raw)
+            return match[1] in set(record["inputs_sha256"]) | set(record["host_inputs_sha256"]) | {
+                "profile_sha256"
+            }
+        if artifact in {"image.json", "runtime-host-binding.json"}:
+            with batch.image_profile():
+                plan, _ = driver._inputs()
+                binding = driver.runtime_host_binding(plan)
+            if artifact == "runtime-host-binding.json":
+                return raw == driver.common.encoded(binding) and match[1] in {
+                    "build_sha256",
+                    "runtime_sha256",
+                }
+            record = driver.common.json_value(raw)
+            return match[1] in set(record["inputs_sha256"]) | set(record["host_inputs_sha256"]) | {
+                "profile_sha256"
+            }
         plan, _ = driver.inputs()
         if raw != driver.common.encoded(plan):
             return False

@@ -10,11 +10,52 @@ from unittest.mock import patch
 
 from scripts import quality
 from scripts.curation import development_materials_batch02 as batch
+from scripts.curation import validate_development_materials_batch02 as driver
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class RemainingChecksumPolicyTests(unittest.TestCase):
+    def test_build_runtime_and_binding_findings_require_exact_finite_artifacts(self):
+        ordinary = batch.read
+        for artifact in (
+            "build-plan.json",
+            "build-image.json",
+            "image.json",
+            "runtime-host-binding.json",
+            "execution-plan.json",
+        ):
+            name = f"{driver.RECORDS}/{artifact}"
+            raw = ordinary(name)
+            line, identity = next(
+                (i, match[2])
+                for i, text in enumerate(raw.decode().splitlines(), 1)
+                if (match := quality.re.fullmatch(r' *"([^"\n]+)": "([a-f0-9]{64})",?', text))
+            )
+            finding = dict(
+                type="Hex High Entropy String",
+                line_number=line,
+                hashed_secret=hashlib.sha1(identity.encode()).hexdigest(),
+            )
+            with patch.object(ast, "parse", side_effect=AssertionError("stored source stays inert")):
+                self.assertTrue(quality.verified_remaining_development_finding(name, finding))
+            for changed in (
+                {"line_number": True},
+                {"line_number": line + 1},
+                {"type": "AWS Access Key"},
+                {"hashed_secret": hashlib.sha1(b"unknown").hexdigest()},
+            ):
+                self.assertFalse(quality.verified_remaining_development_finding(name, {**finding, **changed}))
+            self.assertFalse(quality.verified_remaining_development_finding(f"foreign/{artifact}", finding))
+            with patch.object(
+                batch,
+                "read",
+                side_effect=lambda selected, name=name, raw=raw: (
+                    raw + b" " if selected == name else ordinary(selected)
+                ),
+            ):
+                self.assertFalse(quality.verified_remaining_development_finding(name, finding))
+
     def test_official_provenance_is_bound_to_all_fifteen_records_and_copies(self):
         names = [f"{batch.RECORDS}/mbpp-{task.split('/')[1]}-development.json" for task in batch.TASKS]
         copies = [f"{batch.RECORDS}/image-materials/" + Path(name).name for name in names]
