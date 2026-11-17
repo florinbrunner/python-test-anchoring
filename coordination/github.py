@@ -118,7 +118,11 @@ class GitHub:
         for attempt in range(6):
             head, state, now = self.read()
             policy, now = self.read_file("config/coordination.json", "main")
-            updated, result = transition(state, command, actor["login"], now, policy)
+            observed_command = command
+            if command["action"] == "checkpoint-events":
+                # Bind each CAS attempt to the actual immutable state read, never caller evidence.
+                observed_command = dict(command, evidence={"ledger_parent": head})
+            updated, result = transition(state, observed_command, actor["login"], now, policy)
             if result.get("replayed"):
                 # A historical success is not fresh authority. Caller must check current lease.
                 return dict(

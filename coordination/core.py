@@ -109,6 +109,34 @@ def transition(
     state = copy.deepcopy(original)
     key, action = command["task"], command["action"]
     owner = actor in policy["maintainers"]
+    if action == "checkpoint-events":
+        require(owner, "Only maintainers checkpoint event history")
+        require(len(command.get("note", "").strip()) >= 10, "Record the checkpoint decision and reason")
+        parent = command.get("evidence", {}).get("ledger_parent", "")
+        require(bool(re.fullmatch(r"[0-9a-f]{40}", parent)), "Checkpoint needs an immutable ledger parent")
+        events = state["events"]
+        require(bool(events), "No active events to checkpoint")
+        # The parent retains the original ledger bytes; this digest identifies its event values.
+        checkpoint = {
+            "parent": parent,
+            "path": "ledger.json",
+            "event_count": len(events),
+            "events_sha256": hashlib.sha256(
+                json.dumps(events, sort_keys=True, separators=(",", ":")).encode()
+            ).hexdigest(),
+            "earliest_at": min(event["at"] for event in events),
+            "latest_at": max(event["at"] for event in events),
+            "at": now,
+            "actor": actor,
+            "op": op,
+        }
+        state.setdefault("event_checkpoints", []).append(checkpoint)
+        result = {"task": key, "action": action, "op": op, "checkpoint": copy.deepcopy(checkpoint)}
+        state["events"] = [
+            {"at": now, "actor": actor, "command": copy.deepcopy(command), "result": copy.deepcopy(result)}
+        ]
+        state["operations"][op] = {"fingerprint": fingerprint, "result": copy.deepcopy(result)}
+        return state, result
     if action.startswith("intake-"):
         require(owner, "Only the lead integration principal processes intake")
         records = state.setdefault("intake", {})

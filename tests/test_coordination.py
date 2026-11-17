@@ -297,6 +297,277 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(result["current_task"]["state"], "leased")
 
 
+class EventCheckpointTests(unittest.TestCase):
+    def command(self, **changes):
+        return {
+            "action": "checkpoint-events",
+            "task": "_events",
+            "op": "checkpoint-operation01",
+            "note": "Reviewed event checkpoint under maintenance decision",
+            "evidence": {"ledger_parent": "a" * 40},
+            **changes,
+        }
+
+    def history(self):
+        state = initial(catalog(2))
+        commands: list[dict[str, Any]] = [
+            dict(action="claim", task="T000", session="historical-session01"),
+            dict(
+                action="release",
+                task="T000",
+                session="historical-session01",
+                epoch=1,
+                note="Completed setup λ; released for the next worker",
+            ),
+            dict(
+                action="intake-claim",
+                task="_intake",
+                issue=24,
+                version="b" * 64,
+                session="historical-intake01",
+                evidence={"issue": 24, "version": "b" * 64},
+            ),
+            dict(
+                action="intake-ack",
+                task="_intake",
+                issue=24,
+                version="b" * 64,
+                session="historical-intake01",
+                epoch=1,
+                disposition="waiting",
+                note="Waiting for the owner's remaining decision",
+                evidence={"issue": 24, "version": "b" * 64},
+            ),
+            dict(action="sync-catalog", task="_catalog", evidence={"catalog": catalog(2)}),
+            dict(
+                action="review",
+                task="_review",
+                pr=7,
+                head="c" * 40,
+                session="historical-review01",
+                verdict="accept",
+                note="Checked the scoped diff and regression evidence",
+                evidence={
+                    "pr": 7,
+                    "head": "c" * 40,
+                    "base": "main",
+                    "state": "open",
+                    "same_repository": True,
+                    "task": "ADMIN",
+                    "author": "alice",
+                    "author_session": "historical-author01",
+                },
+            ),
+        ]
+        for index, command in enumerate(commands):
+            command["op"] = f"historical-operation-{index:04}"
+            state, _ = transition(state, command, "alice", 100 + index, POLICY)
+        return state, commands
+
+    def test_preserves_state_and_957_receipts_with_exact_segment_digest(self):
+        state, commands = self.history()
+        # Trusted history fixture: more equivalent catalog receipts, without quadratic setup.
+        template = state["events"][4]
+        for index in range(len(state["events"]), 957):
+            event = copy.deepcopy(template)
+            command = event["command"]
+            command["op"] = f"historical-operation-{index:04}"
+            event["at"] = 100 + index
+            event["result"]["op"] = command["op"]
+            state["events"].append(event)
+            state["operations"][command["op"]] = {
+                "fingerprint": hashlib.sha256(
+                    json.dumps(
+                        ["alice", {k: v for k, v in command.items() if k != "evidence"}], sort_keys=True
+                    ).encode()
+                ).hexdigest(),
+                "result": copy.deepcopy(event["result"]),
+            }
+        state["future_metadata"] = {"preserve": ["Unicode λ", {"value": None}]}
+        state["tasks"]["T001"].update(
+            state="review",
+            epoch=23,
+            gate="Human scientific decision remains pending",
+            lease={"actor": "bob", "session": "reserved-session001", "expires_at": 4000},
+            submission={"pr": 8, "head": "d" * 40, "submitted_at": 999},
+        )
+        original = copy.deepcopy(state)
+        updated, result = transition(state, self.command(), "alice", 2000, POLICY)
+        self.assertEqual(state, original)
+        self.assertEqual(
+            {k: v for k, v in updated.items() if k not in {"events", "operations", "event_checkpoints"}},
+            {k: v for k, v in original.items() if k not in {"events", "operations"}},
+        )
+        self.assertEqual(
+            {k: v for k, v in updated["operations"].items() if k != self.command()["op"]},
+            original["operations"],
+        )
+        checkpoint = result["checkpoint"]
+        self.assertEqual(checkpoint, updated["event_checkpoints"][0])
+        self.assertEqual(checkpoint["parent"], "a" * 40)
+        self.assertEqual(checkpoint["path"], "ledger.json")
+        self.assertEqual(checkpoint["event_count"], 957)
+        self.assertEqual((checkpoint["earliest_at"], checkpoint["latest_at"]), (100, 1056))
+        expected_bytes = json.dumps(original["events"], sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(checkpoint["events_sha256"], hashlib.sha256(expected_bytes).hexdigest())
+        self.assertEqual(
+            updated["events"], [{"at": 2000, "actor": "alice", "command": self.command(), "result": result}]
+        )
+        # Every historical action keeps its original receipt, including the now-stale claim.
+        for command in commands + [state["events"][-1]["command"]]:
+            replayed, receipt = transition(updated, command, "alice", 3000, POLICY)
+            self.assertEqual(replayed, updated)
+            self.assertEqual(receipt, dict(original["operations"][command["op"]]["result"], replayed=True))
+
+    def test_rejects_nonmaintainer_missing_anchor_empty_segment_and_short_note(self):
+        state, _ = self.history()
+        for actor, command, original in (
+            ("bob", self.command(), state),
+            ("alice", self.command(evidence={}), state),
+            ("alice", self.command(evidence={"ledger_parent": "coordination"}), state),
+            ("alice", self.command(note="short"), state),
+            ("alice", self.command(), initial(catalog(1))),
+        ):
+            with self.subTest(actor=actor, command=command), self.assertRaises(Rejected):
+                transition(original, command, actor, 2000, POLICY)
+
+    def test_checkpoint_replay_and_fingerprints_keep_existing_guards(self):
+        state, commands = self.history()
+        command = self.command()
+        updated, receipt = transition(state, command, "alice", 2000, POLICY)
+        repeated, replay = transition(
+            updated, dict(command, evidence={"ledger_parent": "b" * 40}), "alice", 3000, POLICY
+        )
+        self.assertEqual(repeated, updated)
+        self.assertEqual(replay, dict(receipt, replayed=True))
+        for changed, actor in (
+            (dict(command, note="A different maintenance decision"), "alice"),
+            (command, "bob"),
+            (dict(commands[0], task="T001"), "alice"),
+            (commands[0], "bob"),
+        ):
+            with self.subTest(command=changed, actor=actor), self.assertRaises(Rejected):
+                transition(updated, changed, actor, 3000, POLICY)
+        with self.assertRaisesRegex(Rejected, "Lease belongs"):
+            transition(
+                updated,
+                dict(
+                    action="renew",
+                    task="T000",
+                    session="historical-session01",
+                    epoch=1,
+                    op="stale-worker-renew01",
+                    note="Attempted renewal after release",
+                ),
+                "alice",
+                3000,
+                POLICY,
+            )
+
+    def test_ordinary_transitions_preserve_metadata_and_next_checkpoint_appends(self):
+        state, _ = self.history()
+        state, _ = transition(state, self.command(), "alice", 2000, POLICY)
+        previous = copy.deepcopy(state["event_checkpoints"])
+        # Ordinary protocol-1 clients deep-copy unknown fields, as before this addition.
+        state, _ = transition(
+            state,
+            dict(action="claim", task="T000", session="replacement-session01", op="replacement-claim01"),
+            "bob",
+            2001,
+            POLICY,
+        )
+        self.assertEqual(state["event_checkpoints"], previous)
+        old_events = copy.deepcopy(state["events"])
+        state, result = transition(
+            state,
+            self.command(op="second-checkpoint01", evidence={"ledger_parent": "d" * 40}),
+            "alice",
+            2002,
+            POLICY,
+        )
+        self.assertEqual(state["event_checkpoints"][:-1], previous)
+        self.assertEqual(result["checkpoint"]["event_count"], len(old_events))
+        self.assertEqual(len(state["events"]), 1)
+
+
+class EventCheckpointTransportTests(unittest.TestCase):
+    def remote(self):
+        remote = MemoryRemote()
+        remote.head = "a" * 40
+        remote.state, _ = EventCheckpointTests().history()
+        return remote
+
+    def test_uncertain_success_replays_without_another_checkpoint(self):
+        remote = self.remote()
+        command = EventCheckpointTests().command()
+        original = copy.deepcopy(command)
+        with patch("coordination.github.time.sleep"):
+            result = remote.transact(command)
+        self.assertTrue(result["replayed"])
+        self.assertEqual(remote.attempts, 1)
+        self.assertEqual(len(remote.state["event_checkpoints"]), 1)
+        self.assertEqual(command, original)
+
+    def test_cas_race_rebinds_parent_and_includes_racing_event(self):
+        remote = self.remote()
+        published: list[bool] = []
+
+        def commit(parent, state, message, valid_before):
+            self.assertEqual(valid_before, 220)
+            if not published:
+                remote.head = "b" * 40
+                remote.state, _ = transition(
+                    remote.state,
+                    dict(action="claim", task="T001", session="racing-session0001", op="racing-claim00001"),
+                    "bob",
+                    100,
+                    POLICY,
+                )
+                published.append(False)
+                raise RuntimeError("Ref changed")
+            self.assertEqual(parent, "b" * 40)
+            self.assertEqual(state["event_checkpoints"][-1]["parent"], parent)
+            self.assertEqual(state["event_checkpoints"][-1]["event_count"], 7)
+            remote.state = state
+            remote.head = "c" * 40
+            return remote.head
+
+        command = EventCheckpointTests().command(evidence={"ledger_parent": "f" * 40})
+        with patch.object(remote, "commit", side_effect=commit), patch("coordination.github.time.sleep"):
+            result = remote.transact(command)
+        self.assertEqual(result["checkpoint"]["parent"], "b" * 40)
+        self.assertEqual(len(remote.state["event_checkpoints"]), 1)
+        self.assertEqual(remote.state["tasks"]["T001"]["lease"]["actor"], "bob")
+
+    def test_checkpoint_still_uses_single_parent_nonforce_and_publication_window(self):
+        remote = GitHub("x/y")
+        parent = "a" * 40
+        for observed_parent, server_now, publish in (
+            (parent, 189, True),
+            (parent, 190, False),
+            ("b" * 40, 100, False),
+        ):
+            responses = [
+                ({"tree": {"sha": "tree"}}, 100),
+                ({"sha": "new-tree"}, 100),
+                ({"sha": "c" * 40}, 100),
+                ({"object": {"sha": observed_parent}}, server_now),
+                ({}, server_now),
+            ]
+            with self.subTest(parent=observed_parent, server_now=server_now):
+                with patch.object(remote, "api", side_effect=responses) as api:
+                    if publish:
+                        remote.commit(parent, {}, "checkpoint-events", 220)
+                    else:
+                        with self.assertRaisesRegex(RuntimeError, "publication window"):
+                            remote.commit(parent, {}, "checkpoint-events", 220)
+                    self.assertEqual(api.call_args_list[2].args[2]["parents"], [parent])
+                    if publish:
+                        self.assertEqual(api.call_args.args[1:], ("PATCH", {"sha": "c" * 40, "force": False}))
+                    else:
+                        self.assertFalse(any(call.args[1:2] == ("PATCH",) for call in api.call_args_list))
+
+
 class CatalogTests(unittest.TestCase):
     def test_primary_freeze_does_not_unlock_unfrozen_secondary_artifacts(self):
         specs = json.loads((Path(__file__).resolve().parents[1] / "config/tasks.json").read_text())
