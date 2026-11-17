@@ -132124,6 +132124,31 @@
         "submission": null,
         "task": "T012"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794935727,
+      "command": {
+        "action": "claim",
+        "op": "1acd753d-7a16-4941-b404-e686b325745d",
+        "session": "449d91ee-c4f5-488e-b7ca-ca0553da1301",
+        "task": "T012"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 3,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794939327,
+          "progress": "claimed",
+          "session": "449d91ee-c4f5-488e-b7ca-ca0553da1301",
+          "started_at": 1794935727
+        },
+        "op": "1acd753d-7a16-4941-b404-e686b325745d",
+        "state": "leased",
+        "submission": null,
+        "task": "T012"
+      }
     }
   ],
   "intake": {
@@ -137104,6 +137129,24 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "1acd753d-7a16-4941-b404-e686b325745d": {
+      "fingerprint": "9370b74fb15b47fc1c0b1d65e3924825712c62379056581c9b1a43473d01da74",
+      "result": {
+        "action": "claim",
+        "epoch": 3,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794939327,
+          "progress": "claimed",
+          "session": "449d91ee-c4f5-488e-b7ca-ca0553da1301",
+          "started_at": 1794935727
+        },
+        "op": "1acd753d-7a16-4941-b404-e686b325745d",
+        "state": "leased",
+        "submission": null,
+        "task": "T012"
       }
     },
     "1aceefa4-6fac-4132-a7e9-d2c0cf331e5d": {
@@ -176519,7 +176562,7 @@
         "T009",
         "T059"
       ],
-      "epoch": 2,
+      "epoch": 3,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T012",
@@ -176527,10 +176570,10 @@
       "lane": "data",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794934972,
-        "progress": "Reached exact100 static materials at48c9fb6,196 prefix/96 rejects/153 unopened. Authored12 actual distinct B2 records and provisional panel candidate order, preserving Mbpp127 primary membership but excluding it from panel for no second eligible fault. Generated inert100-material inventory:10798 originals,10354 domain/444 preserved diagnostics, explicit tuple restoration;13 focused custody/schema/scanner tests pass, no source parsing/execution or human/tokenizer feasibility claim. Completing concrete T064 resource handoff and donor materials.",
-        "session": "9759cf60-bda1-4b2e-934a-c2f690351356",
-        "started_at": 1794928003
+        "expires_at": 1794939327,
+        "progress": "claimed",
+        "session": "449d91ee-c4f5-488e-b7ca-ca0553da1301",
+        "started_at": 1794935727
       },
       "milestone": "M2",
       "priority": "P1",
