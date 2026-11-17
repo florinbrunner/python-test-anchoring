@@ -129210,6 +129210,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794928495,
+      "command": {
+        "action": "release",
+        "epoch": 2,
+        "note": "Bounded preparation clean at62d89ac:15 authored development defect/witness records,1540 original inputs preserved,30 inactive requests; inert checks pass, no new execution or human verdict. T060 incomplete:429 oracle and actual qualification remain. Lead adopts under reviewed T065 scope; Issue11 five-line handoff recorded.",
+        "op": "1c46414a-7a77-49d1-8c8c-6b74ffab2da7",
+        "session": "2dec9054-8ed5-484b-92b0-461393168fe6",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 2,
+        "lease": null,
+        "op": "1c46414a-7a77-49d1-8c8c-6b74ffab2da7",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -134645,6 +134666,18 @@
         },
         "op": "1c190168-4848-4da9-9c0a-066cdc8fcdd5",
         "task": "_intake"
+      }
+    },
+    "1c46414a-7a77-49d1-8c8c-6b74ffab2da7": {
+      "fingerprint": "1e938d3f8eb143c1e78966e2c09a2a884ea1197c3dfed646944316b225aefc7d",
+      "result": {
+        "action": "release",
+        "epoch": 2,
+        "lease": null,
+        "op": "1c46414a-7a77-49d1-8c8c-6b74ffab2da7",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
       }
     },
     "1cf91282-a722-4dd0-b7d7-d08e674c5184": {
@@ -175333,20 +175366,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794931659,
-        "progress": "claimed",
-        "session": "2dec9054-8ed5-484b-92b0-461393168fe6",
-        "started_at": 1794928059
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
