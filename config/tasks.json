@@ -295,22 +295,34 @@
     "human_owner": "Aarnav",
     "priority": "P1",
     "depends_on": [
-      "T060",
       "T009",
       "T059"
     ],
     "allowed_paths": [
       "records/curation/**",
+      "records/secondary-panel/**",
+      "records/freeze/**",
+      "src/test_anchoring/data/**",
+      "scripts/curation/**",
+      "tests/data/**",
+      "tests/curation/**",
+      "tests/test_repository_policy.py",
+      "scripts/quality.py",
       "docs/research/dataset.md",
-      "records/secondary-panel/**"
+      "docs/research/data-contract.md",
+      "docs/research/amendments.md",
+      "docs/operations/curation-validation.md"
     ],
     "resources": [
       "evaluation-curation"
     ],
     "acceptance": [
-      "Freeze 100 held-out task specifications/references/designated defects/witnesses with complete isolated technical evidence and the final 20 development tasks disjoint; actual two-human material acceptance remains mandatory under T061 before batch release and final analysis",
-      "Freeze the actual 12 panel tasks, 3/category, with independently validated B2 defects, unrelated/neutral donor materials and assignments, counterbalanced variant order and replacements before outputs under T009's methods",
-      "Only allowlisted generation fields leave evaluator custody; retain all frozen versions/exposure and technical evidence before outputs, close development tuning before held-out generation, quarantine pending-batch outcomes, and preserve T061 independent human verdicts; agent accounts never supply human approval"
+      "Before inspecting any new candidate body, record and independently review the prospective sampling, eligibility, deterministic ordering and replacement methods, source provenance, complete prior-exposure exclusions and fixed 20-development/100-evaluation disjointness. The lead must approve and commit that exact preinspection record before any body is opened. Florin already chose Freeze current choices; prepare in parallel (Recommended), native turn 01a1e800-375f-77c0-a300-3c63be1cfddd, user item 01a1e800-3786-7150-bfb7-1e8d67e4baa3, MCQ call_ca6a90b6cce34432a567df6a9ee52783 item 0, mirrored in Issue 11 comment 6939477889. Preserve the content-bound decision and exact existing scientific choices, including model revision, prompt, response policy, Python grammar, settings, seeds and score rule; no later pilot-guided retuning after held-out preparation begins. This choice supplies no sampling algorithm, materials, complete study freeze or launch authority.",
+      "Author and freeze exactly 100 held-out task specifications, explicit proposed domains, original references, executable designated defects and independently derived in-domain witnesses, preserving source/license provenance, all source bytes, exclusions, versions and the final 20-development-task disjointness. Preparation may proceed while T060/T063 engineering continues; Aarnav retains scientific data custody. This completion is authored immutable materials, not a claim that static packets have passed isolation or that all 20 development tasks are technically complete.",
+      "Author and freeze the actual 12 panel tasks, three per category, B2 defects, unrelated and neutral donor materials, assignments, counterbalanced variant order, matching criteria and replacements under T009 methods. Bind the actual artifacts and exact reuse identities before the earliest original A/B output reused in the panel. Do not claim B2/reference/witness or donor technical qualification from static preparation: all applicable isolated qualification belongs to T064.",
+      "Deliver a complete immutable T064 qualification handoff: exact task/material/source/input digests and interfaces, proposed domains, fixed original/reference cases and separate controls, independent witnesses and expected reference/defect outcomes, panel B2 and donor checks as applicable, all planned denominators and qualification requirements. T064 supplies all automated isolated reference/designated-defect/witness and actual-panel evidence before primary readiness; qualification failures remain visible and require prospective, reviewed disposition rather than silent repair, replacement or simulated pass.",
+      "Only allowlisted generation fields leave evaluator custody. Preserve actual two-distinct-human verdicts under unchanged T011/T061, batch output quarantine, all-120 final acceptance, Mbpp/429 oracle-before-use, full pre-output freeze and every primary/secondary analysis. No model generation, GPU launch, download, license, paid API, shared-service change or host parsing/compilation/import/collection/execution of stored candidate Python. Use inert data preparation and trusted helper fixtures, preserving unchanged historical human-reviewed fixture coverage.",
+      "Use existing curation/data/domain helpers, not another framework. Any necessary scanner support must recompute exact public provenance/material fields with adversarial bindings, never blanket-exempt paths or hashes. Coordinate any shared documentation/helper writes with the active development author. Run meaningful inert checks, make check and make audit, obtain fresh exact-head review and required CI. Completion authorizes no technical-readiness or human-acceptance shortcut; T013 still requires T060 and T064."
     ],
     "gate": null,
     "milestone": "M2",
@@ -333,7 +345,9 @@
       "T012",
       "T027",
       "T040",
-      "T041"
+      "T041",
+      "T060",
+      "T064"
     ],
     "allowed_paths": [
       "config/research.json",
@@ -348,6 +362,7 @@
     ],
     "acceptance": [
       "Lead approves the complete pre-output technical protocol/material freeze and precise revisions/software/hardware/request shards; T059 permits pending MBPP verdicts only under its prospective freeze and batch quarantine, with T011/T061 actual human acceptance still required before release/final analysis",
+      "Require complete T060 automated technical evidence for all 20 development tasks and T064 isolated qualification of all 100 evaluation tasks and applicable actual-panel B2/donor materials; T012 static authorship and immutable handoff alone supply neither qualification nor human verdicts",
       "Bind T012's actual panel and assignments, T009's versioned prompt contract and T027's reviewed integration to actual tokenizer revisions/files, chat template, fully rendered token counts, matching residuals and environment hashes; verify every prompt fits 8192 total context with 4096 output tokens before generation; actual panel tasks, B2 materials, donors, assignments, counterbalanced order, matching criteria and exact reuse identities must freeze before the earliest original A/B output reused by that panel",
       "Before the first primary output, freeze secondary methods, scientifically justified targets and caps, deterministic selection, mutation operators, eligibility and exclusions for all promised secondary work; actual hidden-mutant and BugsInPy artifact bytes may follow under the approved staged-freeze quarantine, without reducing scientific scope",
       "Record any observed development/evaluation data before changes; hash all artifacts",
@@ -2007,6 +2022,44 @@
     ],
     "gate": null,
     "milestone": "M3",
+    "issue": null
+  },
+  {
+    "id": "T064",
+    "title": "Qualify the frozen evaluation and actual panel materials in one isolated batch",
+    "lane": "execution",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T012",
+      "T063"
+    ],
+    "allowed_paths": [
+      "records/curation/evaluation-qualification/**",
+      "records/freeze/evaluation-qualification/**",
+      "scripts/curation/**",
+      "src/test_anchoring/data/**",
+      "src/test_anchoring/execution/**",
+      "config/sandbox/**",
+      "scripts/quality.py",
+      "tests/**",
+      "docs/operations/curation-validation.md",
+      "docs/research/dataset.md"
+    ],
+    "resources": [
+      "execution-contract",
+      "curation-validation"
+    ],
+    "acceptance": [
+      "Consume only the complete immutable, reviewed T012 handoff for exactly 100 evaluation tasks plus the actual 12-task panel, B2 defects and donor materials as applicable. Verify exact source, interface, domain, task/material/input identities and all planned denominators before effects. Preserve original supplied sources and frozen versions; no new candidate selection, scientific tuning, favorable filtering, silent replacement or edits to frozen T012 materials.",
+      "Reuse the qualified T063 curation pipeline and builder for one coherent registration/image update and a fixed predeclared ordered qualification schedule, not per-task registrations, image builds or a new framework. Scope includes all required automated original/reference/control checks, reference/designated-defect witness outcomes, in-domain nonequivalence, and applicable actual panel B2/donor checks. Prospectively declare counts, expected outcomes, resource bounds and failure handling before execution; no claimed pass from authored static records or simulation.",
+      "Obtain independent exact source/registry/build/plan/schedule/command review and affirmative lead activation before any cached local image build or isolated qualification. Use approved local base/dependency layers only, no pull, download, dependency or license changes, and measured spare capacity with unchanged shared services. Preserve historical registry/image/evidence bytes needed for prior reproduction; any necessary finite scanner bindings must recompute exact structured public values and retain adversarial refusal tests.",
+      "Run all candidate Python, including parsing, compilation, import and collection, only inside fresh verified disposable isolation. Keep credentials, network, host mounts and capabilities absent; preserve existing ten-second request limit including collection, 256 MiB memory, one CPU, 32 pids, 16 MiB writable space and 65,536 output bytes. Use serial unique owned containers, existing exclusive lock, trusted outer reports, raw/partial receipts, exact runtime/image/source identity and verified cleanup. Stop on infrastructure/resource/ownership/boundary/cleanup uncertainty; no host fallback, automatic retry, repair or increased limits.",
+      "Independently reconcile every planned and attempted qualification outcome, preserving assertion mismatches, missing or invalid evidence, counts and unresolved cases. Completion requires full real automated reference/designated-defect/witness and applicable panel qualification evidence, including independently accepted custody and cleanup. Failure does not silently validate, drop or replace a task; any material correction needs a prospective version and explicit scientific disposition under existing rules.",
+      "Supply engineering qualification only: T011/T061 still own actual two-distinct-human acceptance of all 120 tasks, with BugsInPy and assertion-audit obligations separate. Preserve pending-batch outcome quarantine, Mbpp/429 oracle-before-use, complete primary and secondary freezes, earliest reused A/B panel boundary, planned denominators and the primary A-B decision rule. No model generation, GPU/PACE launch, paid API, new budget, download, shared infrastructure or coursework submission authority. Run meaningful inert/behavioral checks, make check and make audit, fresh exact-head review and required CI."
+    ],
+    "gate": null,
+    "milestone": "M2",
     "issue": null
   }
 ]
