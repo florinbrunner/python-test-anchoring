@@ -120928,6 +120928,50 @@
         "submission": null,
         "task": "T063"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794892855,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "52a85f48-0839-4415-ac80-4730b6bb4a21",
+          "base": "main",
+          "epoch": 1,
+          "head": "42fe662ab476802c18fda1458b69dbba6e54ccfc",
+          "merge_commit": "20fc01bfdfca8ae6798b4359f9689c7890fe4cd0",
+          "merged": false,
+          "pr": 179,
+          "same_repository": true,
+          "state": "open",
+          "task": "T062"
+        },
+        "op": "a2a7a87d-b34b-4dc3-a28a-efd9382928e3",
+        "pr": 179,
+        "session": "52a85f48-0839-4415-ac80-4730b6bb4a21",
+        "task": "T062"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794895935,
+          "progress": "claimed",
+          "session": "52a85f48-0839-4415-ac80-4730b6bb4a21",
+          "started_at": 1794892335
+        },
+        "op": "a2a7a87d-b34b-4dc3-a28a-efd9382928e3",
+        "state": "review",
+        "submission": {
+          "head": "42fe662ab476802c18fda1458b69dbba6e54ccfc",
+          "pr": 179,
+          "submitted_at": 1794892855
+        },
+        "task": "T062"
+      }
     }
   ],
   "intake": {
@@ -148062,6 +148106,28 @@
         "task": "_intake"
       }
     },
+    "a2a7a87d-b34b-4dc3-a28a-efd9382928e3": {
+      "fingerprint": "ceb0263f405e709d2b45f5de2f4f0ce02df6cf349bde809e234c8705aa7d6a49",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794895935,
+          "progress": "claimed",
+          "session": "52a85f48-0839-4415-ac80-4730b6bb4a21",
+          "started_at": 1794892335
+        },
+        "op": "a2a7a87d-b34b-4dc3-a28a-efd9382928e3",
+        "state": "review",
+        "submission": {
+          "head": "42fe662ab476802c18fda1458b69dbba6e54ccfc",
+          "pr": 179,
+          "submitted_at": 1794892855
+        },
+        "task": "T062"
+      }
+    },
     "a2d6a884-69be-4529-84bf-2fda65d8c8cc": {
       "fingerprint": "bd429b6d7b7671fc46c759dcec02a6ca821236f1495b82c80c6b2ebb1a340f6e",
       "result": {
@@ -165869,8 +165935,12 @@
       "resources": [
         "staged-freeze-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "42fe662ab476802c18fda1458b69dbba6e54ccfc",
+        "pr": 179,
+        "submitted_at": 1794892855
+      },
       "title": "Apply the owner-approved staged primary and secondary freeze amendment"
     },
     "T063": {
