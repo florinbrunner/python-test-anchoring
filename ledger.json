@@ -117928,6 +117928,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794887950,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "db489e4f-6d50-4645-85bc-37c8b5a214d1",
+          "base": "main",
+          "epoch": 1,
+          "head": "5bf198113bf27c0868af5d026494699d902eb842",
+          "merge_commit": "2d474bdcfcb79a9514734a033b3c4ea0683725f1",
+          "merged": true,
+          "pr": 176,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T058"
+        },
+        "op": "56a1090c-a0ea-4a9d-91ae-48fc7624516b",
+        "pr": 176,
+        "task": "T058"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794888156,
+          "progress": "One approved actual attempt complete with12outer/24cleanups, allrawv1/v2 evidence durably copied and gates parked; independent raw review accepted, inertv2 snapshot/scoring verified A0/3 B0/3; integrating bounded public evidence without runtime rerun",
+          "session": "db489e4f-6d50-4645-85bc-37c8b5a214d1",
+          "started_at": 1794881102
+        },
+        "op": "56a1090c-a0ea-4a9d-91ae-48fc7624516b",
+        "state": "done",
+        "submission": {
+          "head": "5bf198113bf27c0868af5d026494699d902eb842",
+          "pr": 176,
+          "submitted_at": 1794885484
+        },
+        "task": "T058"
+      }
     }
   ],
   "intake": {
@@ -132676,6 +132718,28 @@
         "state": "leased",
         "submission": null,
         "task": "T023"
+      }
+    },
+    "56a1090c-a0ea-4a9d-91ae-48fc7624516b": {
+      "fingerprint": "adaf447323831dd2b54a7f6f3740b09c3dd02c11ac36824accd29453d2ddb4da",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794888156,
+          "progress": "One approved actual attempt complete with12outer/24cleanups, allrawv1/v2 evidence durably copied and gates parked; independent raw review accepted, inertv2 snapshot/scoring verified A0/3 B0/3; integrating bounded public evidence without runtime rerun",
+          "session": "db489e4f-6d50-4645-85bc-37c8b5a214d1",
+          "started_at": 1794881102
+        },
+        "op": "56a1090c-a0ea-4a9d-91ae-48fc7624516b",
+        "state": "done",
+        "submission": {
+          "head": "5bf198113bf27c0868af5d026494699d902eb842",
+          "pr": 176,
+          "submitted_at": 1794885484
+        },
+        "task": "T058"
       }
     },
     "56a43df8-5d6c-41be-93b5-35bfc8809d81": {
@@ -162121,13 +162185,14 @@
         "session": "db489e4f-6d50-4645-85bc-37c8b5a214d1",
         "started_at": 1794881102
       },
+      "merge_commit": "2d474bdcfcb79a9514734a033b3c4ea0683725f1",
       "milestone": "M3",
       "priority": "P0",
       "resources": [
         "execution-contract",
         "pilot-assessment-contract"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "5bf198113bf27c0868af5d026494699d902eb842",
         "pr": 176,
