@@ -1841,6 +1841,71 @@ class Batch04ScannerTests(unittest.TestCase):
 
 
 class Batch04AdmissionScannerTests(unittest.TestCase):
+    def test_archived_qualification_replays_without_python_parsing_or_execution(self):
+        from unittest.mock import patch
+
+        from scripts.curation import qualify_reference_batch04 as q
+        from scripts.quality import ROOT, batch04_qualification_expected
+
+        with (
+            patch("ast.parse", side_effect=AssertionError("research parsing forbidden")),
+            patch("subprocess.run", side_effect=AssertionError("runtime forbidden")),
+            patch("subprocess.Popen", side_effect=AssertionError("runtime forbidden")),
+        ):
+            expected = batch04_qualification_expected()
+        self.assertEqual(len(expected), 5)
+        for name, raw in expected.items():
+            self.assertEqual((ROOT / name).read_bytes(), raw)
+        result = json.loads(expected[f"{q.RECORDS}/result.json"])
+        self.assertIs(result["complete"], True)
+        self.assertIs(result["research_approval"], False)
+        self.assertIs(result["full_validation_authorized"], False)
+        self.assertEqual(result["qualification"]["expected_outcome"], ["passed", 1, 1, 0])
+
+    def test_archived_qualification_rejects_receipt_tamper_and_symlinks(self):
+        from scripts.curation import qualify_reference_batch04 as q
+        from scripts.quality import ROOT, batch04_qualification_expected
+
+        expected = batch04_qualification_expected()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name, raw in expected.items():
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(raw)
+            # Copy only inert suite/reference bytes needed for strict report replay.
+            result = json.loads(expected[f"{q.RECORDS}/result.json"])
+            for key in ("suite_path", "reference_path"):
+                name = result["qualification"][key]
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / name).read_bytes())
+            self.assertEqual(batch04_qualification_expected(root), expected)
+            for name, raw in expected.items():
+                if name.endswith("/result.json"):
+                    continue
+                target = root / name
+                for altered in (
+                    raw + b" ",
+                    json.dumps(dict(json.loads(raw), unexpected=True)).encode(),
+                    raw + b'\n{"extra": 1}\n',
+                ):
+                    target.write_bytes(altered)
+                    with self.assertRaises(ValueError):
+                        batch04_qualification_expected(root)
+                target.unlink()
+                target.symlink_to(ROOT / name)
+                with self.assertRaises(ValueError):
+                    batch04_qualification_expected(root)
+                target.unlink()
+                target.write_bytes(raw)
+            parent = root / q.RECORDS / "attempt-01"
+            retained = parent.with_name("retained")
+            parent.rename(retained)
+            parent.symlink_to(retained, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                batch04_qualification_expected(root)
+
     def test_exact_empty_gpg_key_build_warning_finding_is_bound_to_literal_log(self):
         from scripts.curation import qualify_reference_batch04 as q
         from scripts.quality import ROOT, batch04_admission_expected, verified_batch04_admission_finding
@@ -1897,6 +1962,8 @@ class Batch04AdmissionScannerTests(unittest.TestCase):
             "config/sandbox/implementation-registry.json",
             f"{a.RECORDS}/plan.json",
             f"{q.RECORDS}/execution-plan.json",
+            f"{q.RECORDS}/result.json",
+            *(f"{q.RECORDS}/attempt-01/{name}" for name in ("probe.json", "request-45.json", "runtime.json")),
             *(
                 f"{q.RECORDS}/{path}"
                 for path in ("build-plan.json", "build-01.json", "build-output.txt", "image.json")

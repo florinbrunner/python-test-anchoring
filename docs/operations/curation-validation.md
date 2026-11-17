@@ -753,17 +753,16 @@ python3 -m scripts.curation.prepare_reference_batch04 --plan
 
 This command only recomputes and verifies the retained deterministic plans and
 artifacts. It never parses, compiles, imports, collects or executes retained Python.
-The current checker, registry and reusable image do not authorize these source/suite
-pairs. A future task must review finite admission, registry enrollment, exact build
-inputs and image, and verify isolation before execution, including collection.
-Every build, execution and research approval flag remains false; no affirmative
-runtime or result record exists.
+The retained T054 preparation keeps its build, execution and research approval
+flags false. T057 separately reviewed finite admission, registry enrollment, exact
+build inputs and image, then verified isolation for the single engineering
+qualification recorded below. The full validation remains unexecuted.
 
 The proposed limits retain ten seconds including collection, 256 MiB memory, one
 CPU, 32 processes, 16 MiB writable space and 65,536 output bytes per serial request.
 Lucas n = 33 entails 11,405,773 unchanged recursive source calls and a conservative
-depth bound of 34. Actual budget sufficiency is unmeasured and blocks execution
-until qualified under those unchanged limits. No host benchmark, memoization,
+depth bound of 34. T057 qualified this one separate control under those unchanged
+limits; resource safety for every other suite remains unmeasured. No host benchmark, memoization,
 repair, costly-input removal, automatic retry or budget increase is authorized.
 
 Real two-human specification/reference verdicts, domain adoption, defect/witness
@@ -791,8 +790,9 @@ preceding exact float type assertion on the same path. The ordinary grammar and
 batch01/02/03 authorization tables retain their existing meanings.
 
 The [qualification plan](../../records/curation/development-reference-batch-04-qualification/execution-plan.json)
-starts with build and execution disabled. It enrolls only the nine reference
-identities and binds one unchanged Mbpp/389 control: local request 45, concatenated
+was initially disabled, then separately activated for the one completed build and
+qualification. It enrolls only the nine reference identities and binds one
+unchanged Mbpp/389 control: local request 45, concatenated
 global request 69, `n = 33`. Its source-derived cost is 11,405,773 recursive calls
 and depth bound 34. One fresh boundary probe and this one control are the complete
 qualification schedule. The original 143 validation requests remain unexecuted;
@@ -833,3 +833,22 @@ match before and after. A passing control establishes only this engineering
 qualification, not resource safety for every suite. Human reference/domain and
 defect/witness reviews remain pending, and Mbpp/429 retains its human
 oracle-before-use gate.
+
+On November 16, T057 completed the single approved cached image build, one fresh
+boundary probe and the unchanged Mbpp/389 control. The control passed its one
+collected case with no failures in 0.512 seconds; the probe took 0.114 seconds.
+The reviewed outer receipts confirm two distinct serial containers, complete
+442-byte request delivery, verified cleanup and eight unchanged shared services.
+The [archived result](../../records/curation/development-reference-batch-04-qualification/result.json)
+reconciles the four public outer receipts through inert JSON verification. The
+full twelve-file raw attempt remains in the task's private evidence directory.
+The reusable image manifest now identifies this qualified image; prior image,
+registry and module bytes remain preserved in the admission archive.
+
+This is one engineering qualification. All 143 original validation requests remain
+unexecuted, with 903 originals (896 proposed-domain inputs and seven Boolean
+diagnostics) and 69 separate controls unchanged. A later full validation needs its
+own reviewed activation and must disclose the prior execution of this control.
+One passing control does not establish resource safety for every suite, research
+approval or a human scientific verdict. Two-person scientific reviews and final
+freezes remain pending, and Mbpp/429 remains excluded behind its oracle gate.

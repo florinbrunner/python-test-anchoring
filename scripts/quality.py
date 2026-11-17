@@ -752,6 +752,229 @@ def verified_batch04_finding(
         return False
 
 
+# Exact outer receipts independently reconciled by reviewer session b245445d.
+# These bind the one retained attempt, never caller-provided runtime identities.
+BATCH04_QUALIFICATION_RECEIPTS = {
+    "probe.json": "2c0c42acb4481acbe075c9bc6eea7dbf4bba1e63717a2b40796a25393a6e5d23",  # pragma: allowlist secret
+    "request-45.json": "fef4488c373792ddc911c1c72460cc03f1107df5576f70d33755159c217aa4bc",  # pragma: allowlist secret
+    "runtime.json": "cd6515805bded633118b4a0cb2a82a687eb130b78dfee85407857ac417c861f6",  # pragma: allowlist secret
+    "summary.json": "a0382d88fb3bbace9c6a43f7851588057ffa4d8aa2a455778785e3bbf3fa9a35",  # pragma: allowlist secret
+}
+
+
+def batch04_qualification_expected(root: Path = ROOT) -> dict[str, bytes]:
+    """Reconcile fixed archived receipts as inert data, without launching or parsing Python."""
+    from datetime import datetime
+
+    from scripts.curation import qualify_reference_batch04 as q
+    from src.test_anchoring.execution.contract import Observation
+    from src.test_anchoring.execution.docker_probe import verify_probe
+    from src.test_anchoring.execution.framing import frame_request
+    from src.test_anchoring.execution.preparation import ExecutionRequest
+    from src.test_anchoring.execution.restricted_report import report_evidence
+
+    def read(name: str) -> bytes:
+        relative = Path(name)
+        if any((root / part).is_symlink() for part in (relative, *relative.parents)):
+            raise ValueError("qualification archive contains a symlink")
+        return batch02_bytes(root, name)
+
+    directory = f"{q.RECORDS}/attempt-01"
+    if not (root / directory).exists():
+        return {}
+    plan, _ = q.verified_plan()
+    manifest = json.loads(q.verified_build()[f"{q.RECORDS}/image.json"])
+    names = tuple(BATCH04_QUALIFICATION_RECEIPTS)
+    files = {f"{directory}/{name}": read(f"{directory}/{name}") for name in names}
+    if any(
+        hashlib.sha256(files[f"{directory}/{name}"]).hexdigest() != identity
+        for name, identity in BATCH04_QUALIFICATION_RECEIPTS.items()
+    ):
+        raise ValueError("qualification archive differs from independently reviewed receipts")
+    probe, receipt, runtime, summary = (
+        json.loads(files[f"{directory}/{name}"], object_pairs_hook=unique_json_object) for name in names
+    )
+    request = ExecutionRequest(
+        read(plan["qualification"]["suite_path"]),
+        read(plan["qualification"]["reference_path"]),
+    )
+    keys = {
+        "case",
+        "execution_enabled",
+        "boundary_verified",
+        "cleanup_confirmed",
+        "image_id",
+        "container_name",
+        "run_id",
+        "container_id",
+        "configuration_verified",
+        "elapsed_seconds",
+        "outer_state",
+        "capture",
+        "raw_output",
+        "raw_output_encoding",
+        "output_sha256",
+        "active_at_stop",
+        "removal_response_uncertain",
+    }
+    endpoints = []
+    for row, is_request in ((probe, False), (receipt, True)):
+        if set(row) != keys | ({"outcome"} if is_request else set()):
+            raise ValueError("qualification receipt fields differ")
+        size = len(frame_request(request)) if is_request else 0
+        expected_capture = dict(
+            returncode=0,
+            timed_out=False,
+            overflow=False,
+            input_requested=size,
+            input_written=size,
+            input_complete=True,
+            input_error=None,
+            client_reaped=True,
+        )
+        if row["capture"] != expected_capture or any(
+            type(row["capture"][k]) is not type(v) for k, v in expected_capture.items()
+        ):
+            raise ValueError("qualification capture is incomplete")
+        if (
+            any(
+                row[key] is not True
+                for key in ("boundary_verified", "cleanup_confirmed", "configuration_verified")
+            )
+            or row["active_at_stop"] is not False
+            or row["removal_response_uncertain"] is not False
+        ):
+            raise ValueError("qualification containment or cleanup unresolved")
+        if (
+            row["execution_enabled"] is not is_request
+            or row["case"] != ("request" if is_request else "probe")
+            or row["image_id"] != manifest["image_id"]
+        ):
+            raise ValueError("qualification case or image differs")
+        if (
+            not re.fullmatch(r"[0-9a-f]{64}", row["container_id"])
+            or not re.fullmatch(r"[0-9a-f]{32}", row["run_id"])
+            or row["container_name"] != "course-t002-" + row["run_id"]
+        ):
+            raise ValueError("qualification container identity differs")
+        elapsed, state = row["elapsed_seconds"], row["outer_state"]
+        expected_state = dict(
+            Status="exited",
+            Running=False,
+            Paused=False,
+            Restarting=False,
+            OOMKilled=False,
+            Dead=False,
+            Pid=0,
+            ExitCode=0,
+            Error="",
+        )
+        if set(state) != set(expected_state) | {"StartedAt", "FinishedAt"} or any(
+            type(state[k]) is not type(v) or state[k] != v for k, v in expected_state.items()
+        ):
+            raise ValueError("qualification daemon completion differs")
+        started, finished = (datetime.fromisoformat(state[key]) for key in ("StartedAt", "FinishedAt"))
+        if (
+            type(elapsed) not in (int, float)
+            or not 0 <= elapsed <= 10
+            or not 0 <= (finished - started).total_seconds() <= 10
+        ):
+            raise ValueError("qualification deadline differs")
+        endpoints.append((started, finished))
+        output = row["raw_output"].encode("latin-1")
+        if (
+            row["raw_output_encoding"] != "latin-1"
+            or len(output) > 65536
+            or hashlib.sha256(output).hexdigest() != row["output_sha256"]
+        ):
+            raise ValueError("qualification raw output differs")
+    if (
+        probe["container_id"] == receipt["container_id"]
+        or probe["run_id"] == receipt["run_id"]
+        or endpoints[0][1] > endpoints[1][0]
+    ):
+        raise ValueError("qualification was not serial and distinct")
+    verify_probe(json.loads(probe["raw_output"], object_pairs_hook=unique_json_object))
+    provenance = dict(
+        backend="authorized restricted request",
+        image_id=manifest["image_id"],
+        profile_sha256=manifest["profile_sha256"],
+        container_id=receipt["container_id"],
+    )
+    outer = Observation(
+        hashlib.sha256(request.suite).hexdigest(),
+        hashlib.sha256(request.implementation).hexdigest(),
+        provenance,
+        boundary_verified=True,
+        fresh_environment=True,
+        cleanup_confirmed=True,
+        outer_observer_healthy=True,
+        trusted_outer_completion=True,
+        exit_code=0,
+    )
+    observed = report_evidence(
+        receipt["raw_output"].encode("latin-1"), request, outer, transport_complete=True
+    )
+    if observed.to_dict() != receipt["outcome"] or not q.common.matched(
+        receipt, request, ["passed", 1, 1, 0], {probe["container_id"]}
+    ):
+        raise ValueError("qualification outcome or strict report differs")
+    expected_runtime = {
+        key: manifest[key] for key in ("image_id", "inputs_sha256", "host_inputs_sha256", "profile_sha256")
+    }
+    if (
+        set(runtime) != set(expected_runtime) | {"server_engine"}
+        or any(runtime[key] != value for key, value in expected_runtime.items())
+        or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", runtime["server_engine"])
+    ):
+        raise ValueError("qualification runtime differs")
+    expected_summary = dict(
+        evidence_type="one engineering resource qualification; full validation unexecuted",
+        full_validation_denominators=plan["future_validation_denominators"],
+        research_approval=False,
+        complete=True,
+        planned_original_inputs=0,
+        planned_proposed_domain_inputs=0,
+        planned_upstream_only_inputs=0,
+        planned_separate_controls=1,
+        planned_requests=1,
+        planned_distinct_cleaned_containers=2,
+        confirmed_distinct_cleaned_containers=2,
+        probe_started=True,
+        probe_retained=True,
+        retained_requests=1,
+        started_requests=1,
+        unstarted_requests=0,
+        unretained_requests=0,
+        shared_services_unchanged=True,
+        prepared_evidence_unchanged=True,
+        reason=None,
+    )
+    if files[f"{directory}/summary.json"] != q.common.encoded(expected_summary):
+        raise ValueError("qualification summary or denominators differ")
+    for name, value in zip(names, (probe, receipt, runtime, summary), strict=True):
+        if files[f"{directory}/{name}"] != q.common.encoded(value):
+            raise ValueError("qualification archive is not canonical")
+    result = dict(
+        version=1,
+        task="T057",
+        evidence_type="One completed engineering qualification; full 143-request validation unexecuted",
+        qualification_plan_sha256=q.common.digest(q.baseline.read(f"{q.RECORDS}/execution-plan.json")),
+        image_manifest_sha256=q.common.digest(q.baseline.read(f"{q.RECORDS}/image.json")),
+        driver_sha256=plan["driver_sha256"],
+        qualification=plan["qualification"],
+        raw_receipts_sha256={name: q.common.digest(raw) for name, raw in files.items()},
+        complete=True,
+        research_approval=False,
+        full_validation_authorized=False,
+        human_scientific_reviews="pending",
+        repeated_exposure_disclosure="A later full validation must disclose this prior execution of the unchanged Mbpp/389 local 45/global 69 control; the 143 original requests remain unexecuted.",
+        private_evidence_directory=str(q.PRIVATE_RECORDS / "qualification-attempt-01"),
+    )
+    files[f"{q.RECORDS}/result.json"] = q.common.encoded(result)
+    return files
+
+
 def batch04_admission_expected(root: Path = ROOT) -> dict[str, bytes]:
     """Recompute T057's fixed byte/data plans and independently bound history."""
     from scripts.curation import qualify_reference_batch04 as qualification
@@ -769,6 +992,10 @@ def batch04_admission_expected(root: Path = ROOT) -> dict[str, bytes]:
         qualification.inputs()[0]
     )
     expected.update(qualification.verified_build())
+    qualified = batch04_qualification_expected(root)
+    expected.update(qualified)
+    if qualified:
+        expected["config/sandbox/reusable-image.json"] = expected[f"{qualification.RECORDS}/image.json"]
     return expected
 
 
@@ -802,6 +1029,8 @@ def verified_batch04_admission_finding(
         ),
         f"{admission.RECORDS}/plan.json",
         f"{qualification.RECORDS}/execution-plan.json",
+        f"{qualification.RECORDS}/result.json",
+        *(f"{qualification.RECORDS}/attempt-01/{name}" for name in BATCH04_QUALIFICATION_RECEIPTS),
         *(
             f"{qualification.RECORDS}/{path}"
             for path in ("build-plan.json", "build-01.json", "build-output.txt", "image.json")
@@ -816,6 +1045,9 @@ def verified_batch04_admission_finding(
     try:
         expected = batch04_admission_expected(root) if expected is None else expected
         if not expected:
+            return False
+        relative = Path(name)
+        if any((root / part).is_symlink() for part in (relative, *relative.parents)):
             return False
         raw = batch02_bytes(root, name)
         lines = raw.decode().splitlines()
@@ -993,6 +1225,10 @@ def verified_batch04_admission_finding(
                     "plan_sha256",
                     "source_commit",
                     "build_plan_sha256",
+                    "qualification_plan_sha256",
+                    "container_id",
+                    "run_id",
+                    "output_sha256",
                     "build_output_sha256",
                     "Id",
                 }
@@ -1005,6 +1241,7 @@ def verified_batch04_admission_finding(
                                 "files",
                                 "inputs_sha256",
                                 "host_inputs_sha256",
+                                "raw_receipts_sha256",
                             }:
                                 if type(child) is str and re.fullmatch(
                                     r"(?:sha256:|git:)?(?:[0-9a-f]{40}|[0-9a-f]{64})", child
