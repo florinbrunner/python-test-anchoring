@@ -129734,6 +129734,76 @@
         "op": "4da6ef01-31eb-4235-9796-644ae32c5a7a",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794928868,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 12,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "1da1345aa2b7443f201e9bc976e2f5bdea4916c7bef77eb53bcf42c23bcba4da",
+              "id": "issue:12",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/12"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "6fb7815307fa9f9e16230649c34f536d887aeaa3333bbb3c3298fda8e7edd3d8",
+              "id": 6940596924,
+              "updated_at": "2026-11-17T15:08:31Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/12#issuecomment-6940596924"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/12",
+          "version": "b4c502e22d4e323095a894ce1f9d057155733014150dcdaf4b051fc1f4a6dc72"
+        },
+        "issue": 12,
+        "op": "38df1607-8231-444f-9a17-ad354e182654",
+        "session": "fc20a899-e3c7-495c-8380-1ec9c7b2385e",
+        "task": "_intake",
+        "version": "b4c502e22d4e323095a894ce1f9d057155733014150dcdaf4b051fc1f4a6dc72"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794929768,
+            "session": "fc20a899-e3c7-495c-8380-1ec9c7b2385e",
+            "version": "b4c502e22d4e323095a894ce1f9d057155733014150dcdaf4b051fc1f4a6dc72"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794927961,
+            "disposition": "handled",
+            "issue": 12,
+            "note": "Read reviewed PR180 managed scope and agent handoff comment6940596924; neither is a human scientific verdict. T063 now merged/completed. Lead resumes preserved T012 authoring from expired epoch into fresh authority; Aarnav retains scientific custody, T064 isolated qualification and T011/T061 actual human gates remain.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "1da1345aa2b7443f201e9bc976e2f5bdea4916c7bef77eb53bcf42c23bcba4da",
+                "id": "issue:12",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/12"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "dad4fc16544aa23c1147fca9d1b79a8fb8f24ff27815129a6dad94bf77fb6938",
+                "id": 6940596924,
+                "updated_at": "2026-11-17T06:26:55Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/12#issuecomment-6940596924"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/12",
+            "version": "6468002f751c2ea434d5fb6a255816de53b27d84ecf3098013077d6ba2930e49"
+          }
+        },
+        "op": "38df1607-8231-444f-9a17-ad354e182654",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -130032,8 +130102,13 @@
       }
     },
     "12": {
-      "epoch": 2,
-      "lease": null,
+      "epoch": 3,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794929768,
+        "session": "fc20a899-e3c7-495c-8380-1ec9c7b2385e",
+        "version": "b4c502e22d4e323095a894ce1f9d057155733014150dcdaf4b051fc1f4a6dc72"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794927961,
@@ -140213,6 +140288,47 @@
           }
         },
         "op": "37ddfa8c-4dcb-470d-bf61-f766aef50a64",
+        "task": "_intake"
+      }
+    },
+    "38df1607-8231-444f-9a17-ad354e182654": {
+      "fingerprint": "508d689fb4e512eb0cac68dae6f9903cd1a24ead92fc1c0ae82522211968076c",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794929768,
+            "session": "fc20a899-e3c7-495c-8380-1ec9c7b2385e",
+            "version": "b4c502e22d4e323095a894ce1f9d057155733014150dcdaf4b051fc1f4a6dc72"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794927961,
+            "disposition": "handled",
+            "issue": 12,
+            "note": "Read reviewed PR180 managed scope and agent handoff comment6940596924; neither is a human scientific verdict. T063 now merged/completed. Lead resumes preserved T012 authoring from expired epoch into fresh authority; Aarnav retains scientific custody, T064 isolated qualification and T011/T061 actual human gates remain.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "1da1345aa2b7443f201e9bc976e2f5bdea4916c7bef77eb53bcf42c23bcba4da",
+                "id": "issue:12",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/12"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "dad4fc16544aa23c1147fca9d1b79a8fb8f24ff27815129a6dad94bf77fb6938",
+                "id": 6940596924,
+                "updated_at": "2026-11-17T06:26:55Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/12#issuecomment-6940596924"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/12",
+            "version": "6468002f751c2ea434d5fb6a255816de53b27d84ecf3098013077d6ba2930e49"
+          }
+        },
+        "op": "38df1607-8231-444f-9a17-ad354e182654",
         "task": "_intake"
       }
     },
