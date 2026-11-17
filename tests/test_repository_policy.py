@@ -1959,7 +1959,8 @@ class Batch04AdmissionScannerTests(unittest.TestCase):
             "src/test_anchoring/execution/curation_types.py",
             "scripts/curation/reference_batch04_admission.py",
             q.DRIVER,
-            "config/sandbox/implementation-registry.json",
+            # The current registry now belongs to the fixed three-task verifier;
+            # this historical rule still binds its exact archived enrollment.
             f"{a.RECORDS}/plan.json",
             f"{q.RECORDS}/execution-plan.json",
             f"{q.RECORDS}/result.json",

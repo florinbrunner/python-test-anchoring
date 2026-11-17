@@ -73,7 +73,7 @@ def batch02_snapshot() -> dict[str, bytes]:
         "current_source_inputs_sha256"
     ]:
         raise ValueError("historical source snapshot differs")
-    return values
+    return {name: values[name] for name in pending["current_source_inputs_sha256"]}
 
 
 @contextmanager
@@ -81,6 +81,9 @@ def retained_inputs() -> Iterator[None]:
     fixed = baseline_inputs()
     with ExitStack() as stack:
         stack.enter_context(small.historical_verification())
+        for module in (early, later, execution, batch02_execution):
+            if hasattr(module, "host_hashes"):
+                stack.enter_context(patch.object(module, "host_hashes", side_effect=small.prior_host_hashes))
         for module in (early, later):
             original = module.read
             stack.enter_context(
@@ -133,7 +136,7 @@ def preparation03_snapshot() -> dict[str, bytes]:
         "current_source_inputs_sha256"
     ]:
         raise ValueError("historical batch03 preparation source snapshot differs")
-    return values
+    return {name: values[name] for name in pending["current_source_inputs_sha256"]}
 
 
 @contextmanager
@@ -141,6 +144,8 @@ def retained_batch03_inputs() -> Iterator[None]:
     fixed = batch03_prior_inputs()
     with ExitStack() as stack:
         stack.enter_context(small.historical_verification())
+        for module in (batch03, batch02_execution, batch03_execution):
+            stack.enter_context(patch.object(module, "host_hashes", side_effect=small.prior_host_hashes))
         for module in (batch03, baseline):
             original = module.read
             stack.enter_context(
@@ -191,6 +196,9 @@ def retained_batch04_prior_inputs() -> Iterator[None]:
     original = batch03_baseline.read
     with ExitStack() as stack:
         stack.enter_context(small.historical_verification())
+        stack.enter_context(
+            patch.object(batch03_execution, "host_hashes", side_effect=small.prior_host_hashes)
+        )
         ordinary = batch03_execution.builder.ordinary_bytes
         stack.enter_context(
             patch.object(

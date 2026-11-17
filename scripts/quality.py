@@ -873,7 +873,7 @@ def batch04_qualification_expected(root: Path = ROOT) -> dict[str, bytes]:
     """Keep completed qualification identities bound to their exact archived tooling."""
     from scripts.curation import development_small_batch01 as small
 
-    if root == ROOT and (root / small.RECORDS / "prior-tooling.tar.gz").exists():
+    if (ROOT / small.RECORDS / "prior-tooling.tar.gz").exists():
         with small.historical_verification():
             return _batch04_qualification_expected(root)
     return _batch04_qualification_expected(root)

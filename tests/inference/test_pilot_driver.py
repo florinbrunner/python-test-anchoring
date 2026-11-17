@@ -735,6 +735,7 @@ class AmendedDevelopmentTests(unittest.TestCase):
                 {
                     "run_id": self.inputs["run_id"],
                     "archive_sha256": "a" * 64,
+                    "scope": {"task_ids": ["Mbpp/4"]},
                 },
             )
         )

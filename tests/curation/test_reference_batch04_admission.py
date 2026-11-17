@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from scripts.curation import development_small_batch01 as small
 from scripts.curation import reference_batch04_admission as admission
 from src.test_anchoring.execution import curation_types
 from src.test_anchoring.execution.restricted_image import verify_inputs
@@ -45,7 +46,8 @@ class Batch04AdmissionTests(unittest.TestCase):
         current = admission.value(admission.enrolled_registry())
         self.assertEqual(current["entries"][:-9], before["entries"])
         self.assertEqual(
-            admission.read("config/sandbox/implementation-registry.json"), admission.enrolled_registry()
+            small.prior_tooling()["config/sandbox/implementation-registry.json"],
+            admission.enrolled_registry(),
         )
         self.assertEqual(len(current["entries"]), len(before["entries"]) + 9)
         with self.assertRaisesRegex(ValueError, "image/source identity mismatch"):
