@@ -117970,6 +117970,31 @@
         },
         "task": "T058"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794888001,
+      "command": {
+        "action": "claim",
+        "op": "db7a72e8-e3dd-4483-944f-f1448c91219a",
+        "session": "1cb8e25f-5bb5-4477-a92f-5bb00736d2dc",
+        "task": "T060"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794891601,
+          "progress": "claimed",
+          "session": "1cb8e25f-5bb5-4477-a92f-5bb00736d2dc",
+          "started_at": 1794888001
+        },
+        "op": "db7a72e8-e3dd-4483-944f-f1448c91219a",
+        "state": "leased",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -151778,6 +151803,24 @@
         "task": "_intake"
       }
     },
+    "db7a72e8-e3dd-4483-944f-f1448c91219a": {
+      "fingerprint": "f5a20b9fd758b8aa412a98e8f80630f57a4372af69b78a767e3d8ebea3a902ff",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794891601,
+          "progress": "claimed",
+          "session": "1cb8e25f-5bb5-4477-a92f-5bb00736d2dc",
+          "started_at": 1794888001
+        },
+        "op": "db7a72e8-e3dd-4483-944f-f1448c91219a",
+        "state": "leased",
+        "submission": null,
+        "task": "T060"
+      }
+    },
     "dbf1d790-6ad2-465b-9cf5-0a094c561d71": {
       "fingerprint": "7dc7cc3536b6d2726b74539e4a9da45ccd9cf96abbc1d0741181272dd59dd5de",
       "result": {
@@ -162277,20 +162320,26 @@
         "T057",
         "T059"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794891601,
+        "progress": "claimed",
+        "session": "1cb8e25f-5bb5-4477-a92f-5bb00736d2dc",
+        "started_at": 1794888001
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
