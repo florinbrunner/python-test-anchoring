@@ -407,3 +407,98 @@ class ProspectiveArtifactTests(unittest.TestCase):
         self.f.snapshot["plan_sha256"] = self.f.plan_sha
         with self.assertRaisesRegex(ValueError, "primary prospective"):
             self.f.collect()
+
+
+class ReviewTimingArtifactTests(unittest.TestCase):
+    def setUp(self):
+        from tests.data.test_review_timing import TimingFixture
+        from tests.inference.test_response_envelope import EnvelopeFixture
+
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.timing = TimingFixture(self.root)
+        self.f = ArtifactsFixture(self.root, self.timing.manifest)
+        self.envelope = EnvelopeFixture(self.root, self.f.manifest)
+        auth = json.loads((self.root / "records/pilot/generation-authorization.json").read_text())
+        auth["evidence"].append(self.timing.freeze_ref)
+        self.envelope.context["authorization"] = record(
+            self.root, "records/pilot/generation-authorization.json", auth
+        )
+        self.f.plan.update(
+            version=3,
+            manifest=self.envelope.context["manifest"],
+            response_context=self.envelope.context,
+            primary_response_context=None,
+            review_timing={"freeze": self.timing.freeze_ref, "state": self.timing.state_ref},
+        )
+        self.save_plan()
+
+    def save_plan(self):
+        self.f.plan["review_timing"]["state"] = self.timing.save()
+        self.f.plan_sha = record(self.root, "plan.json", self.f.plan)["sha256"]
+        self.f.snapshot["plan_sha256"] = self.f.plan_sha
+
+    def add(self, ordinal, **kwargs):
+        fixture: Any = self
+        ProspectiveArtifactTests.add(fixture, ordinal, **kwargs)
+
+    def test_pending_quarantine_then_original_output_release(self):
+        from tests.data.test_review_timing import approvals
+
+        for ordinal in range(6):
+            self.add(ordinal)
+        before = [
+            (self.root / r["directory"] / "suite.py").read_bytes() for r in self.f.snapshot["generations"]
+        ]
+        pending = self.f.collect()
+        self.assertEqual(
+            (pending["expected_cells"], pending["attempted_cells"], pending["scored_cells"]), (6, 6, 0)
+        )
+        self.assertTrue(
+            all(c["status"] == "validation_pending" and c["score"] is None for c in pending["cells"])
+        )
+        self.assertEqual(pending["records"], [])
+        with self.assertRaises(IncompleteAnalysis):
+            self.f.estimate()
+        self.timing.task_record["reviews"] = approvals(self.timing.task)
+        self.timing.row["disputes_resolved"] = True
+        self.save_plan()
+        released = self.f.collect()
+        self.assertEqual(released["scored_cells"], 6)
+        after = [
+            (self.root / r["directory"] / "suite.py").read_bytes() for r in self.f.snapshot["generations"]
+        ]
+        self.assertEqual(before, after)
+
+    def test_critical_invalidates_all_paired_cells_preserving_planned_and_attempted(self):
+        for ordinal in (0, 3):
+            self.add(ordinal)
+        self.timing.row["critical_reason"] = "Witness invalid under frozen domain."
+        self.save_plan()
+        result = self.f.collect()
+        self.assertEqual(
+            (result["expected_cells"], result["attempted_cells"], result["scored_cells"]), (6, 2, 0)
+        )
+        self.assertEqual([c["status"] for c in result["cells"]].count("invalidated"), 6)
+        with self.assertRaises(IncompleteAnalysis):
+            self.f.estimate()
+
+    def test_legacy_plan_cannot_release_prospective_attempts(self):
+        self.add(0)
+        self.f.plan.pop("review_timing")
+        self.f.plan["version"] = 2
+        self.f.plan_sha = record(self.root, "plan.json", self.f.plan)["sha256"]
+        self.f.snapshot["plan_sha256"] = self.f.plan_sha
+        with self.assertRaisesRegex(ValueError, "prospective timing"):
+            self.f.collect()
+
+    def test_historical_attempt_cannot_be_promoted_by_new_plan(self):
+        self.add(0)
+        row = self.f.snapshot["generations"][0]
+        attempt_path = f"{row['directory']}/attempt.json"
+        attempt = json.loads((self.root / attempt_path).read_text())
+        attempt["authority"].pop("review_timing")
+        row["attempt_sha256"] = record(self.root, attempt_path, attempt)["sha256"]
+        with self.assertRaisesRegex(ValueError, "prospective timing"):
+            self.f.collect()

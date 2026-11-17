@@ -777,3 +777,51 @@ prose under Florin. Austin et al. MBPP and Liu et al. EvalPlus attribution, unde
 CC-BY-4.0 terms and the retained release Apache-2.0 notice remain preserved. Humans
 must verify contributions and substantially revise AI prose before coursework
 submission.
+
+## Prospective timing after November 16, 2026
+
+Historical entries above describe the gates in force at those attempts and remain
+unchanged. For future preparation, the owner-approved
+[review-timing contract](../research/protocol.md#prospective-human-review-timing)
+permits reference/defect/witness preparation before final human material verdicts.
+Technical validation, complete immutable materials and the pre-output freeze remain
+required. Mbpp/429's separate human oracle-before-use requirement still applies.
+The amendment supplies no actual 143-reference validation or missing defect evidence.
+
+The existing `DataTask` default still requires two approvals for a generation bundle.
+The explicit `prospective_freeze` route validates the complete 20/100 material map and
+binds the selected task; `preparation=True` remains preparation only. Actual generation
+must also pass the existing reviewed authorization. Its optional `review_timing_freeze`
+evidence binds the complete manifest, exact approved proposal, eight frozen evidence
+references and the existing review-state custody path. No active record is shipped.
+The evidence groups are `materials`, `technical_validation`, `generation_bundles`,
+`prompts_response_policy`, `model_tokenizer_environment`, `schedule_seeds`,
+`scoring_eligibility` and `exposure_amendment`. Lead review must verify their complete
+contents, successful technical evidence, pre-output provenance, material-exposure
+exclusions and Mbpp/429's separate oracle decision; hashes alone prove none of these.
+
+Use existing immutable task records and their `reviews` arrays for actual human
+attestations. A small disposition snapshot links each expected task record and its
+material digest, critical reason, dispute resolution and outcome-exposed humans.
+It supplies no new review form or human verdict. Retain successive snapshots and
+reasons in the existing curation records; preserve each prior version. The fixed
+live disposition path is a current view of an independently retained immutable
+snapshot. A scoring snapshot must match that current view, so an older approval
+cannot conceal a later critical finding or reopened dispute. Keep model
+outputs/scores outside reviewer access procedurally until the whole batch resolves.
+Update the live disposition before any further affected call after a finding;
+authorization rechecks it for every new call and a critical finding stops the active shard.
+A critical reason invalidates every paired cell for the material version, across
+all model manifests; operators must stop affected jobs and update every affected
+run's record. The code cannot revoke an already executing remote call.
+
+Scoring plan version 3 adds `review_timing: {freeze, state}` to the existing version 2
+response-envelope plan. Both references are pinned; the original generation attempt
+must already carry the same prospective freeze. Version 1/2 plans cannot promote
+such attempts, and version 3 cannot promote historical attempts. Pending or invalidated
+batch cells retain raw artifacts, expected/attempted counts and no released scores.
+Only unchanged materials with two unexposed humans and resolved disputes release the
+original outputs. A final estimate still requires every expected cell and all 100
+held-out tasks; invalidations are unresolved eligibility, never zero-scored removals.
+Scoring snapshots are for authorized analysts in existing output custody and must
+not be served to pending material reviewers.

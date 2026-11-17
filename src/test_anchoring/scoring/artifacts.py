@@ -116,10 +116,12 @@ def collect(
     plan, _ = pinned(root, {"path": plan_path, "sha256": plan_sha256})
     version = plan.get("version") if type(plan) is dict else None
     fields = {"version", "evidence_kind", "manifest", "implementations"}
-    if version == 2:
+    if version in {2, 3}:
         fields |= {"response_context", "primary_response_context"}
+    if version == 3:
+        fields.add("review_timing")
     keys(plan, fields, "scoring plan")
-    if type(version) is not int or version not in {1, 2}:
+    if type(version) is not int or version not in {1, 2, 3}:
         raise ValueError("unsupported scoring plan version")
     if plan["evidence_kind"] not in {"fixture", "development", "heldout"}:
         raise ValueError("unrecognized evidence kind")
@@ -139,7 +141,7 @@ def collect(
         (plan["evidence_kind"] == "development") != (manifest["purpose"] == "pilot")
     ):
         raise ValueError("evidence label differs from manifest purpose")
-    if version == 2 and plan["response_context"]["manifest"] != plan["manifest"]:
+    if version in {2, 3} and plan["response_context"]["manifest"] != plan["manifest"]:
         raise ValueError("response policy differs from scoring manifest")
     manifest_sha = digest(manifest)
     requests = {r["request_id"]: r for r in manifest["requests"]}
@@ -161,6 +163,12 @@ def collect(
         or snapshot["plan_sha256"] != plan_sha256
     ):
         raise ValueError("snapshot is not bound to this plan")
+    statuses: dict[str, str] = {}
+    if version == 3:
+        from ..inference.review_timing import verify
+
+        keys(plan["review_timing"], {"freeze", "state"}, "scoring review timing")
+        statuses, _ = verify(root, manifest, plan["review_timing"]["freeze"], plan["review_timing"]["state"])
     generations = _index(snapshot["generations"], "request_id", set(requests))
     assessments = _index(snapshot["assessments"], "request_id", set(requests))
     if not set(assessments) <= set(generations):
@@ -175,7 +183,9 @@ def collect(
             "task_id": request["task_id"],
             "condition": request["condition"],
             "seed": request["seed"],
-            "status": "generation_missing",
+            "status": "invalidated"
+            if statuses.get(request["task_id"]) == "invalidated"
+            else "generation_missing",
             "score": None,
         }
         cells.append(cell)
@@ -183,7 +193,7 @@ def collect(
             continue
         row = generations[request_id]
         generation_fields = {"request_id", "directory", "receipt_sha256"}
-        if version == 2:
+        if version in {2, 3}:
             generation_fields |= {"attempt_sha256", "admission"}
         keys(row, generation_fields, "generation artifact")
         source_request, source_manifest_sha = request, manifest_sha
@@ -212,13 +222,28 @@ def collect(
             if receipt["status"] != "completed"
             else "assessment_missing",
         )
+        attempt, _ = (
+            pinned(root, {"path": f"{row['directory']}/attempt.json", "sha256": row["attempt_sha256"]})
+            if version in {2, 3}
+            else (json.loads((directory / "attempt.json").read_text()), "")
+        )
+        timing = attempt.get("authority", {}).get("review_timing")
+        if (
+            version == 3
+            and (type(timing) is not dict or timing.get("freeze") != plan["review_timing"]["freeze"])
+        ) or (version != 3 and timing is not None):
+            raise ValueError("prospective timing must bind original attempt and scoring plan")
+        if version == 3 and any(status != "released" for status in statuses.values()):
+            status = statuses[request["task_id"]]
+            cell.update(status="validation_pending" if status == "released" else status, score=None)
+            continue
         if receipt["status"] != "completed":
             if request_id in assessments:
                 raise ValueError("infrastructure generation cannot have a model assessment")
             continue
         suite = receipt["suite_sha256"]
         admission = None
-        if version == 2:
+        if version in {2, 3}:
             cell.update(
                 raw_suite_sha256=suite,
                 response_context=plan["response_context"],
@@ -287,14 +312,14 @@ def collect(
                 "defect",
                 "attribution",
             }
-            if version == 2:
+            if version in {2, 3}:
                 assessment_fields.add("admission")
             keys(assessment, assessment_fields, "assessment")
-            if version == 2 and assessment["admission"] != row["admission"]:
+            if version in {2, 3} and assessment["admission"] != row["admission"]:
                 raise ValueError("assessment admission mismatch")
             if (
                 type(assessment["version"]) is not int
-                or assessment["version"] != version
+                or assessment["version"] != (2 if version == 3 else version)
                 or assessment["request_id"] != request_id
                 or assessment["manifest_sha256"] != manifest_sha
                 or assessment["suite_sha256"] != suite
@@ -349,6 +374,9 @@ def collect(
         "expected_cells": len(cells),
         "scored_cells": sum(c["status"] == "scored" for c in cells),
         "complete": all(c["status"] == "scored" for c in cells),
+        "review_timing": plan.get("review_timing"),
+        "planned_tasks": len(tasks),
+        "attempted_cells": len(generations),
         "cells": cells,
         "records": records,
     }

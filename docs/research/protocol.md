@@ -46,3 +46,47 @@ The evaluated code is untrusted. Full pytest collection and execution must occur
 inside a verified disposable environment. AST screening is protocol triage, not a
 sandbox. Record trusted outer completion status; a zero process exit alone is not
 proof that tests ran. Exact failure attribution rules belong in T002/T005.
+
+## Prospective human review timing
+
+The November 16, 2026 [amendment](amendments.md#prospective-human-review-timing--november-16-2026)
+changes when final material verdicts are required for future runs. The
+[exact owner-approved six clauses](../../records/curation/review-timing-amendment/proposal-v1.md)
+remain authoritative; its “inactive proposal” header records the original document's
+status at approval, rather than its status after reviewed integration.
+
+Reference, defect and witness preparation and generation may precede final verdicts.
+Before the first affected output, freeze all 20 development and 100 disjoint
+held-out task identities and exact materials, automated reference/witness evidence,
+generation bundles, prompts and response policy, model/tokenizer/environment,
+schedule/seeds, scoring/eligibility and exposure/amendment records. Close development
+tuning and exposure before held-out generation. Missing technical evidence or materials
+still block the freeze. Mbpp/429's human oracle-before-use gate remains separate.
+
+Two different actual humans independently review each of the 120 frozen tasks,
+including specification/domain, reference, designated defect and witness. Use the
+existing material records, linked human evidence and review app; engineering reviews
+cannot provide these verdicts. Reviewers receive frozen materials and technical
+evidence. Keep their batch's generated suites, scores and outcome summaries in
+separate existing run-output custody until every material verdict and dispute in
+that batch is resolved. Avoid cross-batch summaries that reveal pending outcomes.
+Record accidental exposure; an outcome-exposed reviewer cannot count as a required
+blinded reviewer for that task. Blinding is batch-specific, not study-wide.
+
+A critical finding changes eligibility, specification/interface/domain meaning,
+reference correctness, defect or witness validity, allowed generation context,
+scoring or exposure integrity. It invalidates that entire task material version
+across every condition, seed and model. Stop remaining affected calls and retain
+all planned/attempted cells, artifacts and an outcome-independent reason. No silent
+exclusion, replacement, repair or regeneration is permitted. A new material or run
+version needs a prospective freeze, explicit analysis treatment and ordinary compute
+authority. Noncritical review annotations stay outside frozen experimental bytes
+and cannot change their meaning or scientific interpretation.
+
+Original prospective generations can be released without regeneration once both
+humans approve unchanged materials and disputes are resolved. Keep the planned
+100-task denominator visible and refuse a final primary estimate with unresolved
+reviews, eligibility or expected cells. Report timing and invalidations. BugsInPy
+reviews, independent assertion audits, primary A–B and its decision rule, isolation
+and individual run/budget authority remain required. All twelve historical zeros
+and their original policies remain unchanged.
