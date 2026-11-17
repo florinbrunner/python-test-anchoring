@@ -28,6 +28,56 @@ CACHE = Path(
 PRIOR_ATTEMPT = "records/pilot/prior-attempt-6996949.json"
 
 
+def scope_layout(inputs: dict[str, Any]) -> tuple[list[str], list[tuple[str, str]], int]:
+    """Explicit finite opt-in; legacy six-request Mbpp/4 scope remains the default."""
+    marker = inputs.get("material_batch")
+    if marker is None:
+        tasks = ["Mbpp/4"]
+    elif marker == "development-small-batch-01" and inputs.get("review_route") == "default_two_humans":
+        tasks = ["Mbpp/100", "Mbpp/555", "Mbpp/77"]
+    else:
+        raise ValueError("Unknown or unapproved fixed development scope")
+    return tasks, [(condition, task) for task in tasks for condition in ("A", "B")], 6 * len(tasks)
+
+
+def require_small_batch_reviews(inputs: dict[str, Any]) -> None:
+    """Content-bound attestations still need the lead's authentic human intake check."""
+    tasks, pairs, count = scope_layout(inputs)
+    if tasks == ["Mbpp/4"]:
+        return
+    approvals = inputs["data_approval"]["materials"]
+    if [row["task_id"] for row in approvals] != tasks:
+        raise ValueError("Fixed small batch requires all three material review records")
+    for row in approvals:
+        reviews = row["reviews"]
+        if type(reviews) is not list or len(reviews) < 2:
+            raise ValueError("Two authentic human material verdicts required for each of three tasks")
+        seen = set()
+        for review in reviews:
+            if (
+                set(review) != {"human", "material_sha256", "specification", "witness", "evidence_url"}
+                or review["human"] not in {"AarnavSawant", "clinder2", "florinbrunner"}
+                or review["human"] in seen
+                or review["material_sha256"] != row["material_sha256"]
+                or review["specification"] is not True
+                or review["witness"] is not True
+                or not isinstance(review["evidence_url"], str)
+                or not review["evidence_url"].startswith(
+                    "https://github.com/florinbrunner/python-test-anchoring/"
+                )
+            ):
+                raise ValueError("Missing distinct content-bound authentic human material verdicts")
+            seen.add(review["human"])
+        bundles = [b for b in inputs["bundles"] if b["bundle"]["task_id"] == row["task_id"]]
+        if len(bundles) != 2 or any(b["material_sha256"] != row["material_sha256"] for b in bundles):
+            raise ValueError("Reviewed material differs from fixed public bundles")
+    if (
+        inputs["expected_requests"] != count
+        or [(b["condition"], b["bundle"]["task_id"]) for b in inputs["bundles"]] != pairs
+    ):
+        raise ValueError("Fixed review/request schedule differs")
+
+
 def sha_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -63,17 +113,79 @@ def prepare(
     *,
     response_envelope: bool = False,
     run_id: str | None = None,
+    fixed_small_batch: bool = False,
 ) -> dict[str, Any]:
     """The evaluator is read on the Mac; only allowlisted bundles leave this step."""
-    from src.test_anchoring.data.contracts import load_task
+    bundles: list[dict[str, Any]]
+    data_approval: dict[str, Any]
+    if fixed_small_batch:
+        if not response_envelope:
+            raise ValueError("Fixed small batch requires the frozen prospective response policy")
+        from scripts.curation.development_small_batch01 import materials
 
-    task = load_task(root / "records/curation/mbpp-4-development.json")
-    bundles = [
-        {"condition": c, "material_sha256": task.material_sha256, "bundle": task.generation_bundle(c)}
-        for c in ("A", "B")
-    ]
+        _, selected = materials()
+        bundles = []
+        rows: list[dict[str, Any]] = []
+        from src.test_anchoring.data.contracts import digest as material_digest
+        from src.test_anchoring.inference.manifest import public_bundle
+
+        for record in sorted(selected, key=lambda item: item["public"]["task_id"]):
+            material = material_digest({key: value for key, value in record.items() if key != "reviews"})
+            rows.append(
+                {
+                    "task_id": record["public"]["task_id"],
+                    "material_sha256": material,
+                    "reviews": record["reviews"],
+                }
+            )
+            for condition in ("A", "B"):
+                bundle = dict(record["public"])
+                if condition == "B":
+                    bundle["implementation"] = record["evaluator"]["designated_bug"]["source"]
+                bundles.append(
+                    {
+                        "condition": condition,
+                        "material_sha256": material,
+                        "bundle": public_bundle(bundle, condition, "pilot"),
+                    }
+                )
+        data_approval = {"task_ids": [row["task_id"] for row in rows], "materials": rows}
+    else:
+        from src.test_anchoring.data.contracts import load_task
+
+        task = load_task(root / "records/curation/mbpp-4-development.json")
+        bundles = [
+            {"condition": c, "material_sha256": task.material_sha256, "bundle": task.generation_bundle(c)}
+            for c in ("A", "B")
+        ]
+        data_approval = {
+            "task_id": "Mbpp/4",
+            "material_sha256": task.material_sha256,
+            "reviews": [
+                {"human": r["human"], "evidence_url": r["evidence_url"]}
+                for r in task.evaluator_bundle()["reviews"]
+            ],
+        }
     revision = json.loads((root / "config/models.json").read_text())["approved_models"][MODEL]
     metadata = json.loads(upstream.read_text())
+    retained_metadata = fixed_small_batch and metadata.get("evidence_type") == "retained_checkpoint_metadata"
+    if retained_metadata:
+        if metadata["model"] != MODEL or metadata["revision"] != revision:
+            raise ValueError("Retained checkpoint model/revision differs")
+        siblings = []
+        for filename, item in metadata["upstream_files"].items():
+            row: dict[str, Any] = {"rfilename": filename, "size": item["bytes"]}
+            oid = item["upstream_oid"].removeprefix("sha256:").removeprefix("git-blob:")
+            if item["kind"] == "lfs":
+                row["lfs"] = {"sha256": oid, "size": item["bytes"]}
+            else:
+                row["blobId"] = oid
+            siblings.append(row)
+        upstream_map = upstream_files({"id": MODEL, "sha": revision, "siblings": siblings}, revision)
+        upstream_sha = metadata["upstream_metadata_sha256"].removeprefix("sha256:")
+    else:
+        upstream_map = upstream_files(metadata, revision)
+        upstream_sha = sha_file(upstream)
     env = json.loads(environment.read_text())
     if env["platform"] != "Linux" or env["machine"] != "x86_64" or env["python"] != "3.11.9":
         raise ValueError("Unexpected installed target environment")
@@ -92,24 +204,48 @@ def prepare(
         "revision": revision,
         "snapshot": str(CACHE / "snapshots" / revision),
         "upstream_revision_url": f"https://huggingface.co/{MODEL}/tree/{revision}",
-        "upstream_files": upstream_files(metadata, revision),
-        "upstream_metadata_sha256": sha_file(upstream),
+        "upstream_files": upstream_map,
+        "upstream_metadata_sha256": upstream_sha,
         "environment_sha256": sha_file(environment),
         "environment_source": str(Path(env["prefix"]).parent / "environment.json"),
         "bundles": bundles,
-        "data_approval": {
-            "task_id": "Mbpp/4",
-            "material_sha256": task.material_sha256,
-            "reviews": [
-                {"human": r["human"], "evidence_url": r["evidence_url"]}
-                for r in task.evaluator_bundle()["reviews"]
-            ],
-        },
+        "data_approval": data_approval,
         "instructions": json.loads((root / "prompts/standard-v1.json").read_text()),
         "expected_requests": 6,
         "gpu_budget_seconds": 3600,
         "approval": "Future preparation under the November 14, 2026 shared-prompt amendment after observed development outputs; no new run or evaluation authorization",
     }
+    if fixed_small_batch:
+        inputs.update(
+            material_batch="development-small-batch-01",
+            review_route="default_two_humans",
+            expected_requests=18,
+            approval="Inactive fixed three-task development preparation; six authentic material verdicts and an explicit additional owner run/budget decision remain required. No launch authority.",
+        )
+    if fixed_small_batch:
+        if not retained_metadata or not re.fullmatch(
+            r"[a-f0-9]{64}", metadata["chat_template_sha256"].removeprefix("sha256:")
+        ):
+            raise ValueError("Fixed batch requires retained pinned tokenizer template evidence")
+        inputs["chat_template_sha256"] = metadata["chat_template_sha256"].removeprefix("sha256:")
+        inputs["upstream_evidence_sha256"] = sha_file(upstream)
+        from src.test_anchoring.inference.manifest import SEEDS, request_identity
+
+        inputs["request_schedule"] = [
+            {
+                "ordinal": index,
+                "request_id": request_identity(inputs["run_id"], task_id, condition, seed),
+                "task_id": task_id,
+                "condition": condition,
+                "seed": seed,
+            }
+            for index, (task_id, condition, seed) in enumerate(
+                (task_id, condition, seed)
+                for task_id in ("Mbpp/100", "Mbpp/555", "Mbpp/77")
+                for condition in ("A", "B")
+                for seed in SEEDS
+            )
+        ]
     if not re.fullmatch(r"team18-pilot-[a-f0-9]{12}", inputs["run_id"]):
         raise ValueError("Invalid fresh run identity")
     if response_envelope:
@@ -163,14 +299,17 @@ def device_check() -> dict[str, Any]:
 
 
 def freeze_requests(inputs: dict[str, Any], tokenizer: Any) -> dict[str, Any]:
-    if [(row["condition"], row["bundle"]["task_id"]) for row in inputs["bundles"]] != [
-        ("A", "Mbpp/4"),
-        ("B", "Mbpp/4"),
-    ]:
-        raise ValueError("Only the approved Mbpp/4 A/B bundles are permitted")
+    task_ids, pairs, expected_requests = scope_layout(inputs)
+    if [(row["condition"], row["bundle"]["task_id"]) for row in inputs["bundles"]] != pairs:
+        raise ValueError("Only the exact approved fixed task/condition scope is permitted")
     template = tokenizer.chat_template
     if type(template) is not str:
         raise ValueError("Expected the pinned tokenizer's concrete chat template")
+    if (
+        inputs.get("material_batch") == "development-small-batch-01"
+        and sha_text(template) != inputs["chat_template_sha256"]
+    ):
+        raise ValueError("Pinned small-batch tokenizer template differs")
     model = {
         "id": MODEL,
         "revision": inputs["revision"],
@@ -185,10 +324,19 @@ def freeze_requests(inputs: dict[str, Any], tokenizer: Any) -> dict[str, Any]:
         bundles=inputs["bundles"],
         instructions=inputs["instructions"],
         tokenizer=ChatTokenizer(tokenizer, model["chat_template_sha256"]),
-        shard_size=6,
+        shard_size=expected_requests,
     )
-    if len(value["requests"]) != 6 or {r["task_id"] for r in value["requests"]} != {"Mbpp/4"}:
-        raise ValueError("Pilot must retain exactly six approved Mbpp/4 requests")
+    if len(value["requests"]) != expected_requests or {r["task_id"] for r in value["requests"]} != set(
+        task_ids
+    ):
+        raise ValueError("Pilot must retain the complete exact fixed request schedule")
+    if inputs.get("material_batch") == "development-small-batch-01":
+        actual = [
+            {key: row[key] for key in ("ordinal", "request_id", "task_id", "condition", "seed")}
+            for row in value["requests"]
+        ]
+        if actual != inputs["request_schedule"]:
+            raise ValueError("Rendered manifest differs from the frozen eighteen-request schedule")
     return value
 
 
@@ -378,6 +526,8 @@ def _run(
     previous_alarm = None
     try:
         inputs, _ = read_record(input_dir, "inputs.json")
+        _, _, expected_requests = scope_layout(inputs)
+        outcome["expected_requests"] = expected_requests
         expected_intent = launch_intent(
             root, input_dir, inputs, continuation=continuation, development=development
         )
@@ -398,7 +548,7 @@ def _run(
                     "job_id": os.environ.get("SLURM_JOB_ID"),
                     "cluster": os.environ.get("SLURM_CLUSTER_NAME"),
                     "started_at_unix": time.time(),
-                    "expected_requests": 6,
+                    "expected_requests": expected_requests,
                     "gpu_budget_seconds": 3600,
                     "prior_gpu_seconds": intent.get("prior_gpu_seconds", 0),
                     "reserved_gpu_seconds": intent["reserved_gpu_seconds"],
@@ -483,7 +633,7 @@ def _run(
         preflight = {
             "evidence_type": "compute_preflight",
             "launch_authorized": True,
-            "purpose": "single-task development pilot only",
+            "purpose": "exact fixed development pilot scope",
             "capability": capability,
             "scheduler": job,
             "environment_sha256": inputs["environment_sha256"],
@@ -493,7 +643,7 @@ def _run(
         approval = dict(
             inputs["data_approval"],
             gpu_budget_seconds=3600,
-            expected_requests=6,
+            expected_requests=expected_requests,
             instructions=inputs["instructions"],
             freeze_approval=inputs["approval"],
         )
@@ -560,7 +710,7 @@ def _run(
         receipts = pilot.execute(root, startup_lock=startup_lock) if development else pilot.execute(root)
         outcome.update(
             status="completed"
-            if len(receipts) == 6 and all(r["status"] == "completed" for r in receipts)
+            if len(receipts) == expected_requests and all(r["status"] == "completed" for r in receipts)
             else "incomplete",
             completed_requests=sum(r["status"] == "completed" for r in receipts),
             receipts=receipts,

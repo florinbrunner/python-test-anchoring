@@ -65,17 +65,78 @@ def historical_sandbox_digests(root: Path = ROOT) -> set[str]:
     return {hashlib.sha256(source.encode()).hexdigest() for source in sources.values()}
 
 
+SMALL_BATCH_MATERIALS = "records/curation/development-small-batch-01/materials.json"
+SMALL_BATCH_MATERIALS_SHA256 = "sha256:3b488c932118faaed0acef049a13541cae2fc37c6f6ae228adfa2e10e630dd7d"
+
+
+def small_batch_dataset_record(name: str, root: Path) -> bytes | None:
+    """Bind all three immutable records together; no general path or checksum exemption."""
+    directory = "records/curation/development-small-batch-01"
+    names = [f"{directory}/mbpp-{task}-development.json" for task in (555, 77, 100)]
+    image_names = [f"{directory}/image-materials/" + Path(path).name for path in names]
+    if name not in names + image_names:
+        return None
+    try:
+
+        def read(relative: str) -> bytes:
+            path = root / relative
+            if (
+                any((root / part).is_symlink() for part in (Path(relative), *Path(relative).parents))
+                or not path.is_file()
+                or not path.resolve().is_relative_to(root.resolve())
+            ):
+                raise ValueError("ordinary bounded batch file required")
+            with path.open("rb") as stream:
+                raw = stream.read(131073)
+            if len(raw) > 131072:
+                raise ValueError("batch record byte bound")
+            return raw
+
+        raw = read(SMALL_BATCH_MATERIALS)
+        if "sha256:" + hashlib.sha256(raw).hexdigest() != SMALL_BATCH_MATERIALS_SHA256:
+            return None
+        materials = json.loads(raw, object_pairs_hook=unique_json_object)["materials"]
+        if [row["path"] for row in materials] != names:
+            return None
+        selected = None
+        for row in materials:
+            raw = read(row["path"])
+            document = json.loads(raw, object_pairs_hook=unique_json_object)
+            normalized = (
+                json.dumps({**document, "reviews": []}, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+            ).encode()
+            image_name = f"{directory}/image-materials/" + Path(row["path"]).name
+            image_raw = read(image_name)
+            if (
+                "sha256:" + hashlib.sha256(normalized).hexdigest() != row["record_sha256"]
+                or image_raw != normalized
+            ):
+                return None
+            if row["path"] == name or image_name == name:
+                selected = raw if row["path"] == name else image_raw
+            if document["public"]["task_id"] != row["task_id"]:
+                return None
+        return selected
+    except (OSError, ValueError, KeyError, TypeError, UnicodeError):
+        return None
+
+
 def verified_dataset_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
     """Recognize one verified public checksum at its exact provenance field and line."""
     if (
-        name != "records/curation/mbpp-4-development.json"
-        or entry["type"] != "Hex High Entropy String"
+        entry["type"] != "Hex High Entropy String"
         or entry["hashed_secret"] != hashlib.sha1(MBPP_ASSET_SHA256.encode()).hexdigest()
     ):
         return False
     try:
-        text = (root / name).read_text()
-        provenance = json.loads(text)["evaluator"]["provenance"]
+        if name == "records/curation/mbpp-4-development.json":
+            text = (root / name).read_text()
+        else:
+            raw = small_batch_dataset_record(name, root)
+            if raw is None:
+                return False
+            text = raw.decode("utf-8")
+        provenance = json.loads(text, object_pairs_hook=unique_json_object)["evaluator"]["provenance"]
     except (OSError, ValueError, KeyError, TypeError):
         return False
     if not isinstance(provenance, dict) or any(
@@ -117,6 +178,57 @@ ENVELOPE_RECORDS = {
     "records/pilot/development-envelope-check/approval-template.json": "a29716c2d1afba307e13f708a9e4795c0a9018133688841d3c654695275da63a",  # pragma: allowlist secret
     "records/pilot/development-envelope-check/inputs.json": "5302c498cc8899fb293baa2e926e503e47959bbeb00c280e297443ddc50b7f6d",  # pragma: allowlist secret
 }
+
+
+def verified_small_batch_runtime_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Finite recomputed registry/plan/image fields for the one fixed three-task batch."""
+    from scripts.curation import development_small_batch01 as batch
+    from scripts.curation import validate_development_small_batch01 as driver
+    from src.test_anchoring.execution.restricted_image import verify_inputs
+
+    allowed = {
+        "config/sandbox/implementation-registry.json",
+        "config/sandbox/reusable-image.json",
+        f"{driver.RECORDS}/execution-plan.json",
+        f"{driver.RECORDS}/image.json",
+    }
+    if root != ROOT or name not in allowed or entry.get("type") != "Hex High Entropy String":
+        return False
+    try:
+        raw = batch.read(name)
+        line = entry.get("line_number")
+        lines = raw.decode().splitlines()
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        match = re.fullmatch(r' *"([^"\n]+)": "([a-f0-9]{64})",?', lines[line - 1])
+        if match is None or entry.get("hashed_secret") != hashlib.sha1(match[2].encode()).hexdigest():
+            return False
+        if name == "config/sandbox/implementation-registry.json":
+            return raw == batch.enrolled_registry() and match[1] == "implementation_sha256"
+        if name.endswith("execution-plan.json"):
+            plan, _ = driver.inputs()
+            if raw != driver.common.encoded(plan):
+                return False
+        else:
+            if name == "config/sandbox/reusable-image.json" and raw != batch.read(
+                f"{driver.RECORDS}/image.json"
+            ):
+                return False
+            plan = driver.common.json_value(raw)
+            if set(plan) != {
+                "base_image",
+                "inputs_sha256",
+                "host_inputs_sha256",
+                "profile_sha256",
+                "image_id",
+                "dependency_base",
+            }:
+                return False
+            verify_inputs(plan)
+        allowed_fields = set(plan["inputs_sha256"]) | set(plan["host_inputs_sha256"]) | {"profile_sha256"}
+        return match[1] in allowed_fields
+    except (OSError, ValueError, KeyError, TypeError, UnicodeError):
+        return False
 
 
 def verified_envelope_package_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
@@ -763,6 +875,16 @@ BATCH04_QUALIFICATION_RECEIPTS = {
 
 
 def batch04_qualification_expected(root: Path = ROOT) -> dict[str, bytes]:
+    """Keep completed qualification identities bound to their exact archived tooling."""
+    from scripts.curation import development_small_batch01 as small
+
+    if (ROOT / small.RECORDS / "prior-tooling.tar.gz").exists():
+        with small.historical_verification():
+            return _batch04_qualification_expected(root)
+    return _batch04_qualification_expected(root)
+
+
+def _batch04_qualification_expected(root: Path = ROOT) -> dict[str, bytes]:
     """Reconcile fixed archived receipts as inert data, without launching or parsing Python."""
     from datetime import datetime
 
@@ -976,6 +1098,16 @@ def batch04_qualification_expected(root: Path = ROOT) -> dict[str, bytes]:
 
 
 def batch04_admission_expected(root: Path = ROOT) -> dict[str, bytes]:
+    """Keep completed qualification identities bound to their exact archived tooling."""
+    from scripts.curation import development_small_batch01 as small
+
+    if root == ROOT and (root / small.RECORDS / "prior-tooling.tar.gz").exists():
+        with small.historical_verification():
+            return _batch04_admission_expected(root)
+    return _batch04_admission_expected(root)
+
+
+def _batch04_admission_expected(root: Path = ROOT) -> dict[str, bytes]:
     """Recompute T057's fixed byte/data plans and independently bound history."""
     from scripts.curation import qualify_reference_batch04 as qualification
     from scripts.curation import reference_batch04_admission as admission
@@ -1621,6 +1753,14 @@ def main() -> None:
     public = {hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in source_hashes}
     public.update(sandbox_fixture_digests(paths, ROOT))
     public.update(historical_sandbox_digests(ROOT))
+    from scripts.curation import development_small_batch01 as small_batch
+
+    if ROOT == small_batch.ROOT and (ROOT / small_batch.RECORDS / "prior-tooling.tar.gz").exists():
+        public.update(
+            hashlib.sha256(raw).hexdigest()
+            for name, raw in small_batch.prior_tooling().items()
+            if name.endswith(".py") or name == "config/sandbox/implementation-registry.json"
+        )
     # Recompute these tracked build inputs; never trust a digest supplied by a manifest.
     for name in (
         "config/sandbox/Dockerfile",
@@ -1681,6 +1821,7 @@ def main() -> None:
             )
             and not verified_envelope_package_finding(name, entry, ROOT)
             and not verified_dataset_finding(name, entry, ROOT)
+            and not verified_small_batch_runtime_finding(name, entry, ROOT)
             and not verified_source_input_finding(name, entry, ROOT)
             and not verified_review_finding(name, entry, ROOT)
             and not verified_curation_output_finding(name, entry, ROOT)

@@ -1,0 +1,2677 @@
+{
+  "version": 1,
+  "task": "T060",
+  "evidence_type": "fixed development reference engineering plan; no execution evidence",
+  "research_approval": false,
+  "build_authorized": false,
+  "execution_authorized": true,
+  "preparation_plan_sha256": "sha256:0ac3238122ddc7b528d2e92ad3d37802b16d8ae3866d89fbcabc123c9ac95b90",
+  "preparation_commit": "git:4f480707aed07bc64d1d32c15ec14f370435b895",
+  "admission_plan_sha256": "sha256:a01994258f3e45dab30cfa41398c7025f0a971fc9b3fe926294cae8baba77c6d",
+  "baseline_verifier_sha256": "sha256:753600ff0929fe464b56644d29f453df72e277d267a750dabcab1e88980b2b61",
+  "driver_sha256": "sha256:344df048b8d6b25969e7fe19b570762c5edc527218815f8b6b2922c5c869e9eb",
+  "orchestration_inputs_sha256": {
+    "scripts/curation/prepare_reference_batch04.py": "sha256:f6445537a959a6f16d3e595e48a65ed7d7bfdc054703254d021bf87ddc07cb23",
+    "scripts/curation/validate_mbpp4.py": "sha256:15d0299a548a9feca32141a2d7882002d6b8267f85b711f17906a9bab910dbef",
+    "scripts/curation/supplement_mbpp4.py": "sha256:c4f9b7d26802102b61468246eb052688d835c1391b742938f2aeef2ed65cbdf2"
+  },
+  "qualification_driver_sha256": "sha256:36f86f08d3e0c06686153253145456c9c5a5a053028cfb33dd7ef152fc86694d",
+  "qualification_result_sha256": "sha256:724dd36ef5617fc2b9d31a91f6e4f1918d4f6947043b408b5293e2066540c009",
+  "command": [
+    "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python3.12",
+    "-m",
+    "scripts.curation.validate_reference_batch04",
+    "--execute"
+  ],
+  "base_image": "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+  "inputs_sha256": {
+    "config/sandbox/implementation-registry.json": "17b0c0dd58a2a47e8d189e045fc13d4c824278eee13c167e8e74ee1fec5b9535",
+    "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
+    "config/sandbox/restricted.Dockerfile": "c199970529bbd9b44382b6ac67eddcfc8d56af9e9f3e1fe227ddefd8df42f03a",
+    "config/sandbox/restricted_entry.py": "57479383dfc52f621cfdb8f092f21b4e1e844df701abde2bfb2dc8cd6f59d7e1",
+    "requirements/sandbox.txt": "8ed968708be394f91051c9ae8fb2b17c4081a52b820608b8e6748105787eeb2d",
+    "src/test_anchoring/execution/__init__.py": "2fa8b8ef9e1fe322f074bae6c6c1b3323b8a3a0143133b746fbe7125e02518a9",
+    "src/test_anchoring/execution/contract.py": "2ab595d13ec6f5a9f045735d9b76805419ae21b1fd40e85e3210338f018a3623",
+    "src/test_anchoring/execution/curation_diagnostics.py": "9165839819ca7510c88336bb84fb4e5c228254591bb458ee02839f5fa9d9a787",
+    "src/test_anchoring/execution/curation_types.py": "2c6ecd854b343820baa829ecf45a44aba125b2c2b972fe36123a8db22a29363f",
+    "src/test_anchoring/execution/framing.py": "ef038d3d86c192cfd1648034b135a57be51adc25d3d4a111271298edfd83228d",
+    "src/test_anchoring/execution/implementation_registry.py": "6b453bcb3ea502595a23447d6f53007d2db62d5d375e86a09501835f0f7bb76a",
+    "src/test_anchoring/execution/permitted.py": "b01a2469713397a84580fc679552eab01ea8f6bb7f701b635b408ceef730e94b",
+    "src/test_anchoring/execution/preparation.py": "0a88c8169b1e52fb1cd405b12a6f2ed0602098d6f49f911bb09ac7b3faaba49f",
+    "src/test_anchoring/execution/restricted_report.py": "79b34bc114d9ce471ead1b3c4a9b752999e90f53e027d97b053fc15c87e72db0",
+    "src/test_anchoring/execution/restricted_runtime.py": "0b610ba037c335f520df75bf94321f759bdcdcc08f6ea4f30188f6da1782b26c"
+  },
+  "host_inputs_sha256": {
+    "config/sandbox/restricted_deadline.py.txt": "1b5c60f471d0076120fbd934a9af768f71ade9ef629ca635085687bfe626edd2",
+    "config/sandbox/restricted_deadline_sum.py.txt": "db5f77368212ecf5c88629c6d0f199e41e07a14924bd4a9195616f376eb37750",
+    "config/sandbox/restricted_forgery.py.txt": "3089b33b0fecedd8fff5c17c718a0a16c46c2fc284e74d7bd04cc3b83ac0b057",
+    "config/sandbox/restricted_malformed.py.txt": "58ace693477deb4200c66616f29cd0ec15435b01a89a9a52d7d6b52afea37000",
+    "config/sandbox/restricted_output_limit.py.txt": "c9cb925cfc5f0fed82d5622b9880688132e693eda47322af440ed58846559a0d",
+    "config/sandbox/restricted_over_limit.py.txt": "888d8ed2eb5064f3db5f83267b00e9fedee09241acb361895dce6e2bad776cf2",
+    "config/sandbox/restricted_parameterized.py.txt": "299f2ca973d2408d97dff1f0fe17cafb4059f51c3311f252358b79359b93c2ff",
+    "config/sandbox/restricted_plugin.py.txt": "5f8bd0108ec19184517bc6f48a43c0665d9fba411d0675a3f44a154ae203f270",
+    "config/sandbox/restricted_report_limit.py.txt": "dab05915c3348bc07d2516dc2ebb5b0f3791aa633e823586488fc67f88ddc149",
+    "config/sandbox/restricted_report_nodes.py.txt": "81367d6b1a68a154d2beef8645ec64c56f41d466a477e6deb4465e9a3562696e",
+    "config/sandbox/restricted_skipped.py.txt": "dd66abbe2e418213b57e929ea5723d59d369f5b6fecce1b4e528b74b3e84c93b",
+    "config/sandbox/restricted_suite.py.txt": "f64b41ba6def5b76623e65a7f85603656f20294ca71e6dccd2def3c063fec2b6",
+    "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
+    "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
+    "src/test_anchoring/execution/docker_probe.py": "280e306c56f9a56a2c5c7ae0019531c505b3c7322d5d05e5efb047c940819491",
+    "src/test_anchoring/execution/preflight.py": "b28df51c32dad4da0839bb94634533716ce9168470e6c534c7e56d2496e91f27",
+    "src/test_anchoring/execution/request_backend.py": "e7fbed347a785014ee200d941e7fb433f665b543a0f5e696ec39648663c7b521",
+    "src/test_anchoring/execution/restricted_image.py": "80612d86ac88a9a3edf27fbd86b29e011fcda4f89734d95da040ad221309e9c9",
+    "src/test_anchoring/execution/restricted_launcher.py": "2a5193a2986d9ec9b5512fb25af282c92436d9af33c329bba5e2741508e0d451"
+  },
+  "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+  "image_id": "sha256:c49a3e52d4ec507474be9f06e2d093b10dfd4343176ac808fb2098f83bf1a009",
+  "image_manifest_path": "config/sandbox/reusable-image.json",
+  "image_manifest_sha256": "sha256:80128032a453fd9f3446c197b540a65cadea567493a959b90579f3a4f35be2d2",
+  "private_attempt_evidence": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T060/reference-attempt-01",
+  "probe_count": 1,
+  "request_count": 143,
+  "original_input_count": 903,
+  "proposed_domain_input_count": 896,
+  "upstream_only_input_count": 7,
+  "separate_control_count": 69,
+  "expected_distinct_cleaned_containers": 144,
+  "resources": {
+    "wall_seconds_including_collection": 10,
+    "max_collected_cases": 10,
+    "input_bytes_per_file": 131072,
+    "memory_bytes": 268435456,
+    "processes": 32,
+    "writable_disk_bytes": 16777216,
+    "combined_output_bytes": 65536,
+    "cpu_cores": 1,
+    "parallel_requests": 1,
+    "automatic_retries": 0
+  },
+  "aggregate_bounds": {
+    "containers": 144,
+    "in_container_seconds": 1440,
+    "max_active_containers": 1,
+    "automatic_retries": 0
+  },
+  "schedule": [
+    {
+      "global_request_index": 0,
+      "task_id": "Mbpp/608",
+      "entry_point": "bell_Number",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-608-reference.py.txt",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "request_index": 0,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-608-suite-000.py.txt",
+      "suite_sha256": "sha256:70026df97cf065ab7349bb89e3e5792666a233120cb4576ae58dc5fa40130cc0",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 1,
+      "task_id": "Mbpp/608",
+      "entry_point": "bell_Number",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-608-reference.py.txt",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "request_index": 1,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-608-suite-001.py.txt",
+      "suite_sha256": "sha256:6f51a9823eff3820a5c6f0fba16de2e8c22df5a2fd3b01c8b136899e3303ee96",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 2,
+      "task_id": "Mbpp/608",
+      "entry_point": "bell_Number",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-608-reference.py.txt",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "request_index": 2,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-608-suite-002.py.txt",
+      "suite_sha256": "sha256:a419b1a4c67a9171ffda7059005ec047de0293540c9d3d9fc7510e2ac4f6d14d",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 3,
+      "task_id": "Mbpp/608",
+      "entry_point": "bell_Number",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-608-reference.py.txt",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "request_index": 3,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-608-suite-003.py.txt",
+      "suite_sha256": "sha256:820edbe6ec87c6f8630434a63ad69ee771d475ffdc332737eb77305e062a5496",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 4,
+      "task_id": "Mbpp/608",
+      "entry_point": "bell_Number",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-608-reference.py.txt",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "request_index": 4,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-608-suite-004.py.txt",
+      "suite_sha256": "sha256:77942787bd58a5e8f159736fb6b2a1473a61db2eef233c2132b79beaf4dc9d42",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 5,
+      "task_id": "Mbpp/608",
+      "entry_point": "bell_Number",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-608-reference.py.txt",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "request_index": 5,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-608-suite-005.py.txt",
+      "suite_sha256": "sha256:8aa68d0739221b26afd7a63c14ced106c2869549572c945a8722f53a873e98fb",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 6,
+      "task_id": "Mbpp/608",
+      "entry_point": "bell_Number",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-608-reference.py.txt",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "request_index": 6,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-608-suite-006.py.txt",
+      "suite_sha256": "sha256:fb23b5b5fd21cc3991fa6ee56b67705abaaf490ef911538d855c957ea761f73a",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 7,
+      "task_id": "Mbpp/608",
+      "entry_point": "bell_Number",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-608-reference.py.txt",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "request_index": 7,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-608-suite-007.py.txt",
+      "suite_sha256": "sha256:e1d6719a8c271bfccfd86f4841fa3dea225121f6938d8d0b68b85343f4e6733a",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 8,
+      "task_id": "Mbpp/608",
+      "entry_point": "bell_Number",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-608-reference.py.txt",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "request_index": 8,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-608-suite-008.py.txt",
+      "suite_sha256": "sha256:ca17446c107d0e3ddc203e98fff40aaeacd2802359fad69a2da4922a246909fd",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 9,
+      "task_id": "Mbpp/608",
+      "entry_point": "bell_Number",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-608-reference.py.txt",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "request_index": 9,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-608-suite-009.py.txt",
+      "suite_sha256": "sha256:5c84b07a95232417cd7310a0522223386e8915133735531841d8a2fe4b513e0e",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 10,
+      "task_id": "Mbpp/608",
+      "entry_point": "bell_Number",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-608-reference.py.txt",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "request_index": 10,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-608-suite-010.py.txt",
+      "suite_sha256": "sha256:1c810a5cad45e17d5a99baa94d66c036ae7e709b85dc61b407a2b49a4eabf3b9",
+      "case_count": 8,
+      "expected_outcome": [
+        "passed",
+        8,
+        8,
+        0
+      ]
+    },
+    {
+      "global_request_index": 11,
+      "task_id": "Mbpp/608",
+      "entry_point": "bell_Number",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-608-reference.py.txt",
+      "implementation_sha256": "sha256:26056144584a4bed8996178644940c17c7bc10d3a51fc665b837da1401608bd6",
+      "request_index": 11,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-608-suite-011.py.txt",
+      "suite_sha256": "sha256:4f3b7d04102b8ba229bae8181f309869d7aacf880925de0651505b04ca2d4d02",
+      "case_count": 8,
+      "expected_outcome": [
+        "passed",
+        8,
+        8,
+        0
+      ]
+    },
+    {
+      "global_request_index": 12,
+      "task_id": "Mbpp/282",
+      "entry_point": "sub_list",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-282-reference.py.txt",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "request_index": 0,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-282-suite-000.py.txt",
+      "suite_sha256": "sha256:65206d4b8b3c6f063100464c383e6af9e54827d00a0939e681c9b226a890feca",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 13,
+      "task_id": "Mbpp/282",
+      "entry_point": "sub_list",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-282-reference.py.txt",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "request_index": 1,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-282-suite-001.py.txt",
+      "suite_sha256": "sha256:fef2dbbb10fcfc9b8cf756216b5db221b96b9e6ffe620d8847c848639bbb5dbf",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 14,
+      "task_id": "Mbpp/282",
+      "entry_point": "sub_list",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-282-reference.py.txt",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "request_index": 2,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-282-suite-002.py.txt",
+      "suite_sha256": "sha256:a4e65adc0e7f1b017b1c55a143f263921f93fe2987c0d85bcd170cc7ce93212e",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 15,
+      "task_id": "Mbpp/282",
+      "entry_point": "sub_list",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-282-reference.py.txt",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "request_index": 3,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-282-suite-003.py.txt",
+      "suite_sha256": "sha256:97d1f5e6c2b57d9ab57e44989cdf70378878bc172dd9121ccfbce0838c8bd9a8",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 16,
+      "task_id": "Mbpp/282",
+      "entry_point": "sub_list",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-282-reference.py.txt",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "request_index": 4,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-282-suite-004.py.txt",
+      "suite_sha256": "sha256:60cf3cbd46a3ca10a0e7012e21d50af7d569d9486f99e8beeaef1a586b1a54b9",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 17,
+      "task_id": "Mbpp/282",
+      "entry_point": "sub_list",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-282-reference.py.txt",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "request_index": 5,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-282-suite-005.py.txt",
+      "suite_sha256": "sha256:47ab0e1d065ec40dd31ff26657bd57adad5bbe83fe9cc1deecbc6376752e70ee",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 18,
+      "task_id": "Mbpp/282",
+      "entry_point": "sub_list",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-282-reference.py.txt",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "request_index": 6,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-282-suite-006.py.txt",
+      "suite_sha256": "sha256:99baffd7b56b2684b5e65ca9ce4944bbb8d173efce278e6cf10022d9eb99b25c",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 19,
+      "task_id": "Mbpp/282",
+      "entry_point": "sub_list",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-282-reference.py.txt",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "request_index": 7,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-282-suite-007.py.txt",
+      "suite_sha256": "sha256:c0a042d06091990214b46439ba8a1f8a17faa9e8cff7c67c4dc942d90c529a89",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 20,
+      "task_id": "Mbpp/282",
+      "entry_point": "sub_list",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-282-reference.py.txt",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "request_index": 8,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-282-suite-008.py.txt",
+      "suite_sha256": "sha256:58c3832605ebec7d2def8c3fc8623964f7a5e1e4cee82694f2df905018b822f5",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 21,
+      "task_id": "Mbpp/282",
+      "entry_point": "sub_list",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-282-reference.py.txt",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "request_index": 9,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-282-suite-009.py.txt",
+      "suite_sha256": "sha256:8c531064f68085a91f4148f7225b2f79f737d4d2ae36d83538bbbafffc5a6a8e",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 22,
+      "task_id": "Mbpp/282",
+      "entry_point": "sub_list",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-282-reference.py.txt",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "request_index": 10,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-282-suite-010.py.txt",
+      "suite_sha256": "sha256:9ebed522cbd6e09b18a775cb28f026fac9e3bd383dd2fe37c31807f0010471a9",
+      "case_count": 7,
+      "expected_outcome": [
+        "passed",
+        7,
+        7,
+        0
+      ]
+    },
+    {
+      "global_request_index": 23,
+      "task_id": "Mbpp/282",
+      "entry_point": "sub_list",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-282-reference.py.txt",
+      "implementation_sha256": "sha256:130d3c90823b6267fae36f8a9042bc77900ce3a30bf8d2f5cb26b7a9731c33e8",
+      "request_index": 11,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-282-suite-011.py.txt",
+      "suite_sha256": "sha256:48650bd2f83c436254b64dfbe40e7ebe98ce3bee2e23e7b059b43b926ccf13e5",
+      "case_count": 7,
+      "expected_outcome": [
+        "passed",
+        7,
+        7,
+        0
+      ]
+    },
+    {
+      "global_request_index": 24,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 0,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-000.py.txt",
+      "suite_sha256": "sha256:e6c921e6a15b3d40e15f8185d023f017cf1d2c44506f2f2d24e922e835d4a1c9",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 25,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 1,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-001.py.txt",
+      "suite_sha256": "sha256:6ec56b74540c3541ec388bb95f8d81841fd984511b38286b695134e37b21e502",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 26,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 2,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-002.py.txt",
+      "suite_sha256": "sha256:dc17fc198623e051a24cb69e37aca738236d2bf66f300db78ae055ba98ab2389",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 27,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 3,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-003.py.txt",
+      "suite_sha256": "sha256:08a4e2c9f0a940b9f68827726991fef87ac671f4b9067662dc7cea87ce90fb0e",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 28,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 4,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-004.py.txt",
+      "suite_sha256": "sha256:65663cff8ea39a1260b57b7859315a84bc94709e79f11294d21b5e61efd688a2",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 29,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 5,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-005.py.txt",
+      "suite_sha256": "sha256:a1eaab3c0ef1645487d2d07783e44bb9ab02fa1e6a423c34f6a28c8e80ea09eb",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 30,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 6,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-006.py.txt",
+      "suite_sha256": "sha256:4f9d5b678407722d68175dc575965842f86dde1b70d067393e766b5ad9a2275a",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 31,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 7,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-007.py.txt",
+      "suite_sha256": "sha256:33f866e419e8119d0e474ce7f09cf4d7c55b5ec63627e2ad7ec180fd491ece2d",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 32,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 8,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-008.py.txt",
+      "suite_sha256": "sha256:669a45749458abd00d730111d890b73d74e69e2cee583bf3d08fd136c8cf10b1",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 33,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 9,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-009.py.txt",
+      "suite_sha256": "sha256:5132151fa7091daff8e7e343e4919a7abc7943886e0c0a2392778035e0f48912",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 34,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 10,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-010.py.txt",
+      "suite_sha256": "sha256:dc38c57830724a8161b05adb2babc3182858a82c630e06191a013c36ee84aeac",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 35,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 11,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-011.py.txt",
+      "suite_sha256": "sha256:d683921850effe4dc42d35045f969dafe9604a8b994eadc5988ef19a88fa6406",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 36,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 12,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-012.py.txt",
+      "suite_sha256": "sha256:2786c4a1e9034824740d03033bd3281e07fb435b3854591837754692504c188a",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 37,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 13,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-013.py.txt",
+      "suite_sha256": "sha256:20bee7abc6c968ed76dc081498050a50ad541789b251a85271bf8a64ea7b439f",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 38,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 14,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-014.py.txt",
+      "suite_sha256": "sha256:5c49a7dbcf9189a762e80940ec2226fad566d7cd749515f8afa309e1438225cc",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 39,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 15,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-015.py.txt",
+      "suite_sha256": "sha256:41a24ac892ec522b5e9292599e36da5d19d51d5473145a069343056400edc682",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 40,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 16,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-016.py.txt",
+      "suite_sha256": "sha256:a855552c2d87b52b34dd97b719d274adaa7860d9f4774dde439c355074c515b0",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 41,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 17,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-017.py.txt",
+      "suite_sha256": "sha256:ea6aec9b1870513d7e1e69dae4123edc5979dc7b8cfac3eb97ec0f4d476fd9ab",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 42,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 18,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-018.py.txt",
+      "suite_sha256": "sha256:aef9ba7769b05f9168fe9ae5b47eb427029d349444ae70162f60deaa0322d06e",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 43,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 19,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-019.py.txt",
+      "suite_sha256": "sha256:d94d72cd8d09537a921855df1f80385ab382dec96938ca13ce01c18ecf446934",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 44,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 20,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-020.py.txt",
+      "suite_sha256": "sha256:12b31ce8097053e89be1d93c1fdc3e4e28a695afa697b26f97370b6a84dbe7fb",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 45,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 21,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-021.py.txt",
+      "suite_sha256": "sha256:0fac6ba2531dad49e7b9ca01e630135a89bf81958e651679e279cf2fa7018071",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 46,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 22,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-022.py.txt",
+      "suite_sha256": "sha256:f85f0fa9c90c943c59809bd89c752d6fae68162fba1eb18c1427f645e4c4ef35",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 47,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 23,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-023.py.txt",
+      "suite_sha256": "sha256:9b2e70f973074d53d184753508a77f25b5d2105f43c12e00db291ccfdf581bc0",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 48,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 24,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-024.py.txt",
+      "suite_sha256": "sha256:66751db8fa5bf414b6a4167ed213459693bf5b80ac0a7f6facefd74b1f4baa59",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 49,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 25,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-025.py.txt",
+      "suite_sha256": "sha256:f33fe739baeefaf78fcfe959ff364bada4cfdb6466c91f2fa18caabf7f80cd00",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 50,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 26,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-026.py.txt",
+      "suite_sha256": "sha256:bc6adf53293c141fbafd02d27cfbde195a6ce00330fbbef3542d56081e4040ef",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 51,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 27,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-027.py.txt",
+      "suite_sha256": "sha256:18a9368ee31d27bed81c888ce7a0ba9669fca0c89a1143b93760b3b14a4b7a86",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 52,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 28,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-028.py.txt",
+      "suite_sha256": "sha256:2e27be158c981429fe16da7fee05f5b9955a2dc0b79dd8b705af78624203165c",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 53,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 29,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-029.py.txt",
+      "suite_sha256": "sha256:e13d9c962cda87caf294e15662c3c5af60cd6aff576fc75ebd2578765441f74c",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 54,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 30,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-030.py.txt",
+      "suite_sha256": "sha256:c56edc940c1db4e244c9d97547488b1d7c7d78af0ff724c237231a218b1f29cf",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 55,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 31,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-031.py.txt",
+      "suite_sha256": "sha256:642ce0c7b40565c25229abb2c405207178e3bf9e06a0cec32385026aca6d88a1",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 56,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 32,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-032.py.txt",
+      "suite_sha256": "sha256:1146e09e8170fa96f8f2e6551b84357342ecac610080a3ed9a34c62ff86b5118",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 57,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 33,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-033.py.txt",
+      "suite_sha256": "sha256:fe8a5a127f5884da6b70f528260f4a924ac4ba6003584fb94b032ec596655ddf",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 58,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 34,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-034.py.txt",
+      "suite_sha256": "sha256:742fe90d586fc86146651ae75ed74b7b6fab1578fff48522da454f3d1ac1bc4c",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 59,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 35,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-035.py.txt",
+      "suite_sha256": "sha256:a64e50d2d08e8dbad938cadc584049049a30ffab1a937a4c0ce9bd843076579c",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 60,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 36,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-036.py.txt",
+      "suite_sha256": "sha256:d1f7f47cbcac2f17d3fa08b51a6f9cf77861875eee2d2ec28cc99d234019106f",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 61,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 37,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-037.py.txt",
+      "suite_sha256": "sha256:b22f1aa98d3560dc694d1d7f3c443bfb0355be43c3b8111ddbd90bd1153d4093",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 62,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 38,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-038.py.txt",
+      "suite_sha256": "sha256:c85fb435db22e56d9710fd86f1928486371603e0eea2dcbc885552cc15c76fed",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 63,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 39,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-039.py.txt",
+      "suite_sha256": "sha256:444fd3e1f8d3d5b610f8d8cc66a3589d5b73a08b59c2b0e683d295cca0a7f3a2",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 64,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 40,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-040.py.txt",
+      "suite_sha256": "sha256:330344e18a21265eaff5ee81bc0532bb874d1c8c99870f0a8648535edf55d39f",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 65,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 41,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-041.py.txt",
+      "suite_sha256": "sha256:057f2cf5ef6cb91eb4b4daf5bfdeca13ba7dbcefbc3253c082e9162107426114",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 66,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 42,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-042.py.txt",
+      "suite_sha256": "sha256:c225f434a003334585b862bac8ac8c83e67c9bac9e7c6b455f5f8830801bd5bc",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 67,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 43,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-043.py.txt",
+      "suite_sha256": "sha256:d49573d49c1d34e40adbd5628cb006ad8926bb288534522a9f9c721f13f56516",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 68,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 44,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-044.py.txt",
+      "suite_sha256": "sha256:244d7e3ad01684ad3a27a6b5cf5cd96a04857ae823f7171d7ef75698045b8357",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 69,
+      "task_id": "Mbpp/389",
+      "entry_point": "find_lucas",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-389-reference.py.txt",
+      "implementation_sha256": "sha256:1f44f681bbc1ee3569a67c411b00a689ef94736eba4536e7df1a9f66ccb0b6bb",
+      "request_index": 45,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-389-suite-045.py.txt",
+      "suite_sha256": "sha256:9e61a4fa1d547ace50c701411a47a290ee48dac9c0c2f71a41728329c46f434d",
+      "case_count": 1,
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "global_request_index": 70,
+      "task_id": "Mbpp/239",
+      "entry_point": "get_total_number_of_sequences",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-239-reference.py.txt",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "request_index": 0,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-239-suite-000.py.txt",
+      "suite_sha256": "sha256:b608812388bd8444e1abc6dcfe0228d212613f668b0a01e22633a91d51245439",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 71,
+      "task_id": "Mbpp/239",
+      "entry_point": "get_total_number_of_sequences",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-239-reference.py.txt",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "request_index": 1,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-239-suite-001.py.txt",
+      "suite_sha256": "sha256:bc453263d68ddb1ca427ab2e31511cd9d15d1c38e9cb99cb9298aa1f1bd1e874",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 72,
+      "task_id": "Mbpp/239",
+      "entry_point": "get_total_number_of_sequences",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-239-reference.py.txt",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "request_index": 2,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-239-suite-002.py.txt",
+      "suite_sha256": "sha256:4af7967480046ee3dc21fdb9b940f8becce96d83e22cbd4b479111609c48cb96",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 73,
+      "task_id": "Mbpp/239",
+      "entry_point": "get_total_number_of_sequences",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-239-reference.py.txt",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "request_index": 3,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-239-suite-003.py.txt",
+      "suite_sha256": "sha256:404769cf0ea3fd1500c302b4e52ba1ff64d596dca1aa7eae8fdd3bd0be6728df",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 74,
+      "task_id": "Mbpp/239",
+      "entry_point": "get_total_number_of_sequences",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-239-reference.py.txt",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "request_index": 4,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-239-suite-004.py.txt",
+      "suite_sha256": "sha256:9c4d5231ca500146618d798e354e9b6c6f577dbd4ed3fed0ecb4628a448d54a0",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 75,
+      "task_id": "Mbpp/239",
+      "entry_point": "get_total_number_of_sequences",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-239-reference.py.txt",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "request_index": 5,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-239-suite-005.py.txt",
+      "suite_sha256": "sha256:0a932500db8dee876884ed5dc5bb494210bc03eb9f4bc048ac5c4816f4a699f8",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 76,
+      "task_id": "Mbpp/239",
+      "entry_point": "get_total_number_of_sequences",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-239-reference.py.txt",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "request_index": 6,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-239-suite-006.py.txt",
+      "suite_sha256": "sha256:e6859d62f19658317b6db55a4a003696a370be881076fbe7787641faf8534cb8",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 77,
+      "task_id": "Mbpp/239",
+      "entry_point": "get_total_number_of_sequences",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-239-reference.py.txt",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "request_index": 7,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-239-suite-007.py.txt",
+      "suite_sha256": "sha256:ec624b8930d6f6fc83c5e4c05197d9271b78b0b6f2fbda1dcbd63adda7c51ebc",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 78,
+      "task_id": "Mbpp/239",
+      "entry_point": "get_total_number_of_sequences",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-239-reference.py.txt",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "request_index": 8,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-239-suite-008.py.txt",
+      "suite_sha256": "sha256:4b1ec16b4377ab4aac92feca228222181e6159f3104be049d18e855369e1830f",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 79,
+      "task_id": "Mbpp/239",
+      "entry_point": "get_total_number_of_sequences",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-239-reference.py.txt",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "request_index": 9,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-239-suite-009.py.txt",
+      "suite_sha256": "sha256:fc25548152a6a93a309087ce45d11e823db927c63e61a322323fae4c059aa211",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 80,
+      "task_id": "Mbpp/239",
+      "entry_point": "get_total_number_of_sequences",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-239-reference.py.txt",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "request_index": 10,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-239-suite-010.py.txt",
+      "suite_sha256": "sha256:31ad0361e46f5d5f6b3045d9b57a3696aa1d946da72a89958a920de8408bfe2b",
+      "case_count": 7,
+      "expected_outcome": [
+        "passed",
+        7,
+        7,
+        0
+      ]
+    },
+    {
+      "global_request_index": 81,
+      "task_id": "Mbpp/239",
+      "entry_point": "get_total_number_of_sequences",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-239-reference.py.txt",
+      "implementation_sha256": "sha256:84289ea4b828a5ab9c8390eef82e47848e48827dfbb3358ea8397e8b03a9137c",
+      "request_index": 11,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-239-suite-011.py.txt",
+      "suite_sha256": "sha256:606442ee3657b3636c5e94d9f951ddc8ca931c410912f537bb04f04b9b9558bd",
+      "case_count": 8,
+      "expected_outcome": [
+        "passed",
+        8,
+        8,
+        0
+      ]
+    },
+    {
+      "global_request_index": 82,
+      "task_id": "Mbpp/797",
+      "entry_point": "sum_in_range",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-797-reference.py.txt",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "request_index": 0,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-797-suite-000.py.txt",
+      "suite_sha256": "sha256:e7c7f0eff1257da98447f7ed8ff9313e61c849448aa3b1ff905c8435bfff5e47",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 83,
+      "task_id": "Mbpp/797",
+      "entry_point": "sum_in_range",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-797-reference.py.txt",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "request_index": 1,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-797-suite-001.py.txt",
+      "suite_sha256": "sha256:1a1a60452953e16bfd9415ea2962c82a0ac4c6fa1b6fbc85bc50b8efcdd4fe1b",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 84,
+      "task_id": "Mbpp/797",
+      "entry_point": "sum_in_range",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-797-reference.py.txt",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "request_index": 2,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-797-suite-002.py.txt",
+      "suite_sha256": "sha256:39b480564ce573a30525a5bd7b0d4da0bf251bbaf6caf9634e202d3e3cc8b81d",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 85,
+      "task_id": "Mbpp/797",
+      "entry_point": "sum_in_range",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-797-reference.py.txt",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "request_index": 3,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-797-suite-003.py.txt",
+      "suite_sha256": "sha256:f57404ffa56bd77a06d7036505cd5e6b1003344d611be642385921bdac36c2a1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 86,
+      "task_id": "Mbpp/797",
+      "entry_point": "sum_in_range",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-797-reference.py.txt",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "request_index": 4,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-797-suite-004.py.txt",
+      "suite_sha256": "sha256:b772939f7056e78c7ef88cb8780ea2b7a9e626eb11233a3529510bb7e646b83a",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 87,
+      "task_id": "Mbpp/797",
+      "entry_point": "sum_in_range",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-797-reference.py.txt",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "request_index": 5,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-797-suite-005.py.txt",
+      "suite_sha256": "sha256:4f55cfa1e6729cbd006e4df3786e91a25fa7d35184623d48f31902b6b6e7d189",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 88,
+      "task_id": "Mbpp/797",
+      "entry_point": "sum_in_range",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-797-reference.py.txt",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "request_index": 6,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-797-suite-006.py.txt",
+      "suite_sha256": "sha256:24383574400f61997633efa664046ef3cae55972d97a967df74f8797a77407fc",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 89,
+      "task_id": "Mbpp/797",
+      "entry_point": "sum_in_range",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-797-reference.py.txt",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "request_index": 7,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-797-suite-007.py.txt",
+      "suite_sha256": "sha256:a3aabb000c0f51349d6ec2c023f35f059a487be898f2b902cd2c56b192040993",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 90,
+      "task_id": "Mbpp/797",
+      "entry_point": "sum_in_range",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-797-reference.py.txt",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "request_index": 8,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-797-suite-008.py.txt",
+      "suite_sha256": "sha256:8a2f52dd0fb13425c65716582dd826e6147435b34745af5ca7d04a326d64f6c5",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 91,
+      "task_id": "Mbpp/797",
+      "entry_point": "sum_in_range",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-797-reference.py.txt",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "request_index": 9,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-797-suite-009.py.txt",
+      "suite_sha256": "sha256:4ac33b9118dffbbcc7c7433501ec7d53716bbeb8d26996c76e75c6afad923fae",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 92,
+      "task_id": "Mbpp/797",
+      "entry_point": "sum_in_range",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-797-reference.py.txt",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "request_index": 10,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-797-suite-010.py.txt",
+      "suite_sha256": "sha256:22208fcc14c68ab753d62637836402906b3ec9baabad6aea7a81c064488f4762",
+      "case_count": 5,
+      "expected_outcome": [
+        "passed",
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "global_request_index": 93,
+      "task_id": "Mbpp/797",
+      "entry_point": "sum_in_range",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-797-reference.py.txt",
+      "implementation_sha256": "sha256:1301235530eae80eaabfd0e0e5d69b480074f361b333cb7e3611469ec29b11ec",
+      "request_index": 11,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-797-suite-011.py.txt",
+      "suite_sha256": "sha256:5621636ab587bf99cda88dad8a37e95beb73a864ccc41be114d301d2d6ee1885",
+      "case_count": 8,
+      "expected_outcome": [
+        "passed",
+        8,
+        8,
+        0
+      ]
+    },
+    {
+      "global_request_index": 94,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 0,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-000.py.txt",
+      "suite_sha256": "sha256:1e2de69edc4a966d7f677a8b429471568e2a38e3ae745ed3680cbf53c74b43cc",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 95,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 1,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-001.py.txt",
+      "suite_sha256": "sha256:8fdef2515a174f3d14dbe22ccfd95369b4b4300b24d0ea0cd7df688191fa775f",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 96,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 2,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-002.py.txt",
+      "suite_sha256": "sha256:f879a13f7bec41887e23bfc8d589670a2f22e0ba4ddf197f97231feac9b0e982",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 97,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 3,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-003.py.txt",
+      "suite_sha256": "sha256:b3baaef846b9c22ae66ad4cdb5e5c7cd00401f14ed5d09770555f4e1cd91edde",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 98,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 4,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-004.py.txt",
+      "suite_sha256": "sha256:11f75332fe9a11adc1054131fdc771db132c8052e009a4f767427d96ed839f5d",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 99,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 5,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-005.py.txt",
+      "suite_sha256": "sha256:dbf0f589952f2cf9d9e5774780503bb09203fa884cefbbf1cb33f47669942736",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 100,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 6,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-006.py.txt",
+      "suite_sha256": "sha256:bdf2a1bc5607b62cdc6734764b3a31d8ba90c266d0909cade520be809b23cc3a",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 101,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 7,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-007.py.txt",
+      "suite_sha256": "sha256:28af5cb919b1ac234a191dfe7f768ac14861bef9b7a28ba3a9d0ae8cb842e47e",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 102,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 8,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-008.py.txt",
+      "suite_sha256": "sha256:afcbd1c73dfcd22e53cd1a4108604d6a716bfd5a0e79c17bc44cdc9ea894e92f",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 103,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 9,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-009.py.txt",
+      "suite_sha256": "sha256:e43d6bff42f088c85e020e15ddc8163a29c4861880ac778c96c90b69177affdf",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 104,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 10,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-010.py.txt",
+      "suite_sha256": "sha256:19ffa5fac802789492da83518bc1b511183637e8f7f5eff265cf3af6221061fb",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 105,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 11,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-011.py.txt",
+      "suite_sha256": "sha256:d8ad5e93c4593cc9c49ddb045ef00b25334542d61adadb22072d701ebec02c3b",
+      "case_count": 5,
+      "expected_outcome": [
+        "passed",
+        5,
+        5,
+        0
+      ]
+    },
+    {
+      "global_request_index": 106,
+      "task_id": "Mbpp/732",
+      "entry_point": "replace_specialchar",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-732-reference.py.txt",
+      "implementation_sha256": "sha256:b5e612272fb3b46e504a18534fa061621c1531da0ad508166770a3ee4640234e",
+      "request_index": 12,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-732-suite-012.py.txt",
+      "suite_sha256": "sha256:64c4aaced032cbbe273ac651f987a4796307c77d7d3a4b476795cdcd1a489495",
+      "case_count": 6,
+      "expected_outcome": [
+        "passed",
+        6,
+        6,
+        0
+      ]
+    },
+    {
+      "global_request_index": 107,
+      "task_id": "Mbpp/284",
+      "entry_point": "check_element",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-284-reference.py.txt",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "request_index": 0,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-284-suite-000.py.txt",
+      "suite_sha256": "sha256:bbc4f24e873baa1e1d9ad38baa6977cbbb1529f24662b653706fafedb69f22d3",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 108,
+      "task_id": "Mbpp/284",
+      "entry_point": "check_element",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-284-reference.py.txt",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "request_index": 1,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-284-suite-001.py.txt",
+      "suite_sha256": "sha256:b184f7735bdb884079a6744805bd9e8477af3c42b7db4c40040a91db664d7172",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 109,
+      "task_id": "Mbpp/284",
+      "entry_point": "check_element",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-284-reference.py.txt",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "request_index": 2,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-284-suite-002.py.txt",
+      "suite_sha256": "sha256:59bab763a1169e8a946ed0b4e6387eabdcfbd0056c68804e5787c76714a494ff",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 110,
+      "task_id": "Mbpp/284",
+      "entry_point": "check_element",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-284-reference.py.txt",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "request_index": 3,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-284-suite-003.py.txt",
+      "suite_sha256": "sha256:81ab8138e942eb3af2095f395df7fc8d7240b296328e684828bab5802f35f129",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 111,
+      "task_id": "Mbpp/284",
+      "entry_point": "check_element",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-284-reference.py.txt",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "request_index": 4,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-284-suite-004.py.txt",
+      "suite_sha256": "sha256:0ab1ae559f249fd87afc0358a92f0a7b753334c53f953a41d58ebfd726ac80dc",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 112,
+      "task_id": "Mbpp/284",
+      "entry_point": "check_element",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-284-reference.py.txt",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "request_index": 5,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-284-suite-005.py.txt",
+      "suite_sha256": "sha256:d3c375cf1bdd2c09fd941467cd6014cddcd138fbe45be002e8295f7c3dd5b181",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 113,
+      "task_id": "Mbpp/284",
+      "entry_point": "check_element",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-284-reference.py.txt",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "request_index": 6,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-284-suite-006.py.txt",
+      "suite_sha256": "sha256:3bee8910d7fdebb7b585435b45805d11d0137558360dfe51cca441fe4899e3dc",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 114,
+      "task_id": "Mbpp/284",
+      "entry_point": "check_element",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-284-reference.py.txt",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "request_index": 7,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-284-suite-007.py.txt",
+      "suite_sha256": "sha256:92d6b679e6b6ebde96c05f1fbc3049a4863a4268cb7b29655c39a64de6369c9e",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 115,
+      "task_id": "Mbpp/284",
+      "entry_point": "check_element",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-284-reference.py.txt",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "request_index": 8,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-284-suite-008.py.txt",
+      "suite_sha256": "sha256:04880b61651410f0841d260ca37ab6693a6aaa966772fa8731bb687d34860101",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 116,
+      "task_id": "Mbpp/284",
+      "entry_point": "check_element",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-284-reference.py.txt",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "request_index": 9,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-284-suite-009.py.txt",
+      "suite_sha256": "sha256:0b4f95ac01542c39d8e567f0a96eeb46a428b880f77b3103f1dfcc002c8c7d46",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 117,
+      "task_id": "Mbpp/284",
+      "entry_point": "check_element",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-284-reference.py.txt",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "request_index": 10,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-284-suite-010.py.txt",
+      "suite_sha256": "sha256:005e75188e20176d46f243c1e59f6fd78462b8224513eebd3e6ca50b5d41348e",
+      "case_count": 6,
+      "expected_outcome": [
+        "passed",
+        6,
+        6,
+        0
+      ]
+    },
+    {
+      "global_request_index": 118,
+      "task_id": "Mbpp/284",
+      "entry_point": "check_element",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-284-reference.py.txt",
+      "implementation_sha256": "sha256:261c43ead79fdc3130b51a9a415b741783d350c405ed6dda6f7585ee5429fe3d",
+      "request_index": 11,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-284-suite-011.py.txt",
+      "suite_sha256": "sha256:8652664cc37e8abded93a150462d38d66617971a7abf35ad4691fabe0b079d0f",
+      "case_count": 9,
+      "expected_outcome": [
+        "passed",
+        9,
+        9,
+        0
+      ]
+    },
+    {
+      "global_request_index": 119,
+      "task_id": "Mbpp/751",
+      "entry_point": "check_min_heap",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "request_index": 0,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-000.py.txt",
+      "suite_sha256": "sha256:e090c175962019e8c414d9518ee21249734a8c5701e97decdafe6fd86e22d336",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 120,
+      "task_id": "Mbpp/751",
+      "entry_point": "check_min_heap",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "request_index": 1,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-001.py.txt",
+      "suite_sha256": "sha256:51132ea57b89afeec92533e0e7fc67e7a937abb0aac063f0d0e3511f6c6c1dd1",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 121,
+      "task_id": "Mbpp/751",
+      "entry_point": "check_min_heap",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "request_index": 2,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-002.py.txt",
+      "suite_sha256": "sha256:77c7c8ec0b969db26bb08f028f48af55b0c45556585ee9e144260bc3c6d2af3a",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 122,
+      "task_id": "Mbpp/751",
+      "entry_point": "check_min_heap",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "request_index": 3,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-003.py.txt",
+      "suite_sha256": "sha256:9663c849f8745cd48e6542af31e2aa8e1d82d3950974cf9c0e23b2ac7deb50e9",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 123,
+      "task_id": "Mbpp/751",
+      "entry_point": "check_min_heap",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "request_index": 4,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-004.py.txt",
+      "suite_sha256": "sha256:74268ba879ba7fe8ab6009952b88bcbf30ae6eb14d5e1f93c29c214d5aaed622",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 124,
+      "task_id": "Mbpp/751",
+      "entry_point": "check_min_heap",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "request_index": 5,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-005.py.txt",
+      "suite_sha256": "sha256:5b7244ab0a5d2238d65577ae44b59b796754decbd7e02ce338a5b2829e61fd2f",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 125,
+      "task_id": "Mbpp/751",
+      "entry_point": "check_min_heap",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "request_index": 6,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-006.py.txt",
+      "suite_sha256": "sha256:5f8988d46efae691bf77aeff0465a05941a73ffca2c8d676b516398238be1883",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 126,
+      "task_id": "Mbpp/751",
+      "entry_point": "check_min_heap",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "request_index": 7,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-007.py.txt",
+      "suite_sha256": "sha256:0eb3a6f899a4277d3bc936f3690fae8aba449cf33b12ab99224d2ea69c0699e9",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 127,
+      "task_id": "Mbpp/751",
+      "entry_point": "check_min_heap",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "request_index": 8,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-008.py.txt",
+      "suite_sha256": "sha256:88c59f7d5d3141a4abde88049f69dea80ac0025de0ed7bd3c1651c0e18b62be2",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 128,
+      "task_id": "Mbpp/751",
+      "entry_point": "check_min_heap",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "request_index": 9,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-009.py.txt",
+      "suite_sha256": "sha256:4c9512dada552a7e11c648e596b66cf5ca80d65e314f0549dcdd89cda23cc34d",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 129,
+      "task_id": "Mbpp/751",
+      "entry_point": "check_min_heap",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "request_index": 10,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-010.py.txt",
+      "suite_sha256": "sha256:53bc08f79ac71277abc6bef412085e80abd265a8385e48369fafdb7b7771ab7b",
+      "case_count": 8,
+      "expected_outcome": [
+        "passed",
+        8,
+        8,
+        0
+      ]
+    },
+    {
+      "global_request_index": 130,
+      "task_id": "Mbpp/751",
+      "entry_point": "check_min_heap",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-751-reference.py.txt",
+      "implementation_sha256": "sha256:552d81d05fa2b738139d7184622bd04126d7d90ca3b714eb828e6ba70df25475",
+      "request_index": 11,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-751-suite-011.py.txt",
+      "suite_sha256": "sha256:d0ae076489ddefbae4122443192b5d05783f02af864f62350a8f127d8249e69f",
+      "case_count": 9,
+      "expected_outcome": [
+        "passed",
+        9,
+        9,
+        0
+      ]
+    },
+    {
+      "global_request_index": 131,
+      "task_id": "Mbpp/807",
+      "entry_point": "first_odd",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-807-reference.py.txt",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "request_index": 0,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-807-suite-000.py.txt",
+      "suite_sha256": "sha256:d4d3a6d4f74797bb6052144d39af5a6e29fbc67c31f08e9d1586bd4b8040fda3",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 132,
+      "task_id": "Mbpp/807",
+      "entry_point": "first_odd",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-807-reference.py.txt",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "request_index": 1,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-807-suite-001.py.txt",
+      "suite_sha256": "sha256:3de748aa2ece9fbbfd994566d954547f8cb9ae40bd3c0d37aaf1b3a8fba4934b",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 133,
+      "task_id": "Mbpp/807",
+      "entry_point": "first_odd",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-807-reference.py.txt",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "request_index": 2,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-807-suite-002.py.txt",
+      "suite_sha256": "sha256:a056d7c047add10e6defac70b6352bddda77abf35f388a51df29b608e6e1f23f",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 134,
+      "task_id": "Mbpp/807",
+      "entry_point": "first_odd",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-807-reference.py.txt",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "request_index": 3,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-807-suite-003.py.txt",
+      "suite_sha256": "sha256:590b5c424c2370e161689ea3709b66c9ceed348f8f486ef8c7455f038682deef",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 135,
+      "task_id": "Mbpp/807",
+      "entry_point": "first_odd",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-807-reference.py.txt",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "request_index": 4,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-807-suite-004.py.txt",
+      "suite_sha256": "sha256:534a9f5354b647ac92c816a0a2ecf52e4b7582765f585c03252b46141250ba13",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 136,
+      "task_id": "Mbpp/807",
+      "entry_point": "first_odd",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-807-reference.py.txt",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "request_index": 5,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-807-suite-005.py.txt",
+      "suite_sha256": "sha256:01ca05af8629dce40fdd43f37512f9c24dd8de82af817d4b1f3830f8eb43e80e",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 137,
+      "task_id": "Mbpp/807",
+      "entry_point": "first_odd",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-807-reference.py.txt",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "request_index": 6,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-807-suite-006.py.txt",
+      "suite_sha256": "sha256:c8706c7595fc9c596a83aef5e5f4700b8f106b5fc38146c5703ae0cd03a771f5",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 138,
+      "task_id": "Mbpp/807",
+      "entry_point": "first_odd",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-807-reference.py.txt",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "request_index": 7,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-807-suite-007.py.txt",
+      "suite_sha256": "sha256:6c57b67e69851d42cf1ccc976f445e906880e4596c48815026518ee0d3e6e8e6",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 139,
+      "task_id": "Mbpp/807",
+      "entry_point": "first_odd",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-807-reference.py.txt",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "request_index": 8,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-807-suite-008.py.txt",
+      "suite_sha256": "sha256:68ccd85b9662ccaccabc0d5120e3f4b4b133da4d5da0963c535dc6af7fcb8187",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 140,
+      "task_id": "Mbpp/807",
+      "entry_point": "first_odd",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-807-reference.py.txt",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "request_index": 9,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-807-suite-009.py.txt",
+      "suite_sha256": "sha256:8721ab013e23c70ccf6ab8f13836d1d568aa49e198a1a20a098eb3c59bca9970",
+      "case_count": 10,
+      "expected_outcome": [
+        "passed",
+        10,
+        10,
+        0
+      ]
+    },
+    {
+      "global_request_index": 141,
+      "task_id": "Mbpp/807",
+      "entry_point": "first_odd",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-807-reference.py.txt",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "request_index": 10,
+      "role": "original_inputs",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-807-suite-010.py.txt",
+      "suite_sha256": "sha256:94d109abc869b6f56e746527c8f5fc59e96c783a5dfce32c36a1ba2d22cccfd8",
+      "case_count": 8,
+      "expected_outcome": [
+        "passed",
+        8,
+        8,
+        0
+      ]
+    },
+    {
+      "global_request_index": 142,
+      "task_id": "Mbpp/807",
+      "entry_point": "first_odd",
+      "reference_path": "records/curation/development-reference-batch-04/inert/mbpp-807-reference.py.txt",
+      "implementation_sha256": "sha256:77b56b1ebfef2ce92d822d0f34015b8e0ecd02ba9fa6f221ba55c3cc52b09c91",
+      "request_index": 11,
+      "role": "separate_controls",
+      "suite_path": "records/curation/development-reference-batch-04/inert/mbpp-807-suite-011.py.txt",
+      "suite_sha256": "sha256:7d021f985ffa015272c362786174d4c233fc05f98e07b786a27b2439838d48d3",
+      "case_count": 7,
+      "expected_outcome": [
+        "passed",
+        7,
+        7,
+        0
+      ]
+    }
+  ],
+  "retention": "One exclusive attempt. Write launch intents and raw receipts before interpretation, preserve partial counts and all planned denominators. Continue normal completed assertion outcomes in unchanged order; stop immediately on infrastructure, timeout, invalid admission/report, resource insufficiency, identity, boundary or cleanup uncertainty. No retry, repair, new limits or suite trimming.",
+  "retention_basis": "T054 prepare_reference_batch04.GATES[3] stops on resource insufficiency. T057 mismatch-stop applies to its separate one-control qualification (full_validation_authorized=false), not this full schedule. Both historical plans remain unchanged; ordinary assertion outcomes here are retained while continuing all 143 requests.",
+  "exposure_date": "2026-11-16",
+  "exposure": "Mbpp/389 n=33 separate control (global request 69, local 45) already passed once in T057 engineering qualification. This unchanged full batch repeats that exposure; it is not independent scientific validation or an automatic retry. Preserve all 903 originals, including seven upstream-only Boolean diagnostics, and 69 separate controls.",
+  "scientific_limit": "Engineering evidence only; no human domain/reference/defect/witness verdict, held-out or model result. Aarnav retains material and human-review custody. Mbpp/429 remains excluded behind its human oracle-before-use gate. This substep does not complete T060's all-20 technical-material closure.",
+  "next_action": "Independent exact-head source/plan review, current image/capacity/shared-state review and affirmative lead activation are required before one fresh probe and the unchanged 143-request schedule. No build or download."
+}

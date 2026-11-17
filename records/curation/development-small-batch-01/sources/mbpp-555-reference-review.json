@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/555",
+  "stage": "isolated reference evidence linked; two human specification/reference verdicts pending; no designated defect introduced",
+  "split": "development",
+  "category_plan": "arithmetic",
+  "source_record": "mbpp-555-upstream.json",
+  "source_provenance_record": "../../mbpp-4-development.json",
+  "public_proposal": {
+    "specification": "For a nonnegative integer n, return the sum of k cubed minus the sum of k for all integers k from 1 through n, inclusive. Both sums are zero when n is zero. Return an exact integer.",
+    "entry_point": "difference",
+    "signature": "difference(n: int) -> int",
+    "imports": [
+      "from implementation import difference"
+    ],
+    "domain": "One exact Python integer n >= 0; bool is excluded. No upper mathematical bound; execution limits remain separate."
+  },
+  "reference_reasoning": "Let S = n(n+1)/2, the sum of 1 through n. The sum of cubes is S squared, so the requested difference is S squared minus S = S(S-1), as in the original reference. This is source-based mathematical reasoning, not an execution result.",
+  "hand_derived_checks": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        2
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        3
+      ],
+      "expected": 30
+    },
+    {
+      "args": [
+        5
+      ],
+      "expected": 210
+    }
+  ],
+  "upstream_inputs": {
+    "base_count": 3,
+    "plus_count": 103,
+    "total": 106,
+    "curated_in_domain": 104,
+    "outside_curated_domain": [
+      {
+        "position": 14,
+        "origin": "plus input index 11",
+        "args": [
+          true
+        ],
+        "reason": "Boolean is accepted incidentally by the upstream isinstance(int) contract but excluded by the explicit curated exact-integer domain."
+      },
+      {
+        "position": 15,
+        "origin": "plus input index 12",
+        "args": [
+          false
+        ],
+        "reason": "Boolean is accepted incidentally by the upstream isinstance(int) contract but excluded by the explicit curated exact-integer domain."
+      }
+    ],
+    "positions": "Zero-based combined base then plus input order; original 106 inputs remain unchanged, including both booleans. No outcome-based filtering."
+  },
+  "validation_plan": "After reviewed source/plan registration, check all 106 original reference inputs in verified isolation against an independently reviewed bounded sum-of-cubes-minus-sum oracle; separately report the 104 curated-domain cases and two upstream-only boolean cases. Preserve raw receipts and failures. No host fallback, automatic retries, candidate code execution or live validation is performed by this packet.",
+  "defect_plan": "After two humans approve the specification/reference evidence, introduce one arithmetic operator/operand defect and independently derive an in-domain witness. No faulty source or defect witness is introduced in this reference-stage packet.",
+  "human_reference_reviews": [],
+  "execution_evidence": [
+    {
+      "task": "T032",
+      "pr_url": "https://github.com/florinbrunner/python-test-anchoring/pull/103",
+      "validation_account_url": "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/docs/operations/curation-validation.md",
+      "summary_url": "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/summary.json",
+      "retained_plan_url": "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/plan.json",
+      "request_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "receipt_urls": [
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-00.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-01.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-02.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-03.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-04.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-05.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-06.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-07.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-08.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-09.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-10.json",
+        "https://github.com/florinbrunner/python-test-anchoring/blob/3b28e19bbaf78643ecb404a2b6ef3ee0a4580399/records/curation/development-reference-validation/attempt-01/request-11.json"
+      ],
+      "proposed_domain_original_cases": 104,
+      "upstream_only_original_cases": 2,
+      "separate_controls": 5,
+      "passed_authored_test_cases": 111,
+      "status": "All fixed authored cases passed in retained verified isolation; evidence produced by the lead, not rerun by this author.",
+      "limitations": "No generic same-call actual-return diagnostics; passing authored checks do not establish correctness on every possible domain input. No human approval, model result, held-out evidence or run authorization."
+    }
+  ],
+  "approval": false,
+  "exposure": "November 7, 2026: first frozen-order candidate body Mbpp/555 inspected by Aarnav Codex author. Permanent development exposure regardless of eventual outcome.",
+  "attribution": "Original reference and inputs retained from MBPP/MBPP+; Austin et al. and Liu et al. Preserve CC-BY-4.0 attribution and the retained release Apache-2.0 notice. Proposed wording, domain clarification and review plan prepared with Codex."
+}

@@ -8,6 +8,7 @@ from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
+from scripts.curation import development_small_batch01 as small
 from scripts.curation import prepare_development_references as early
 from scripts.curation import prepare_reference_batch02 as later
 from scripts.curation import prepare_reference_batch03 as batch03
@@ -18,7 +19,6 @@ from scripts.curation import validate_development_references as execution
 from scripts.curation import validate_reference_batch02 as batch02_execution
 from scripts.curation import validate_reference_batch03 as batch03_execution
 from src.test_anchoring.execution import restricted_image
-from src.test_anchoring.execution.restricted_image import source_snapshot
 
 ARCHIVE = "records/curation/development-reference-batch-02-validation"
 BATCH03_HISTORY = "records/curation/development-reference-batch-03/historical-sources.json"
@@ -73,13 +73,17 @@ def batch02_snapshot() -> dict[str, bytes]:
         "current_source_inputs_sha256"
     ]:
         raise ValueError("historical source snapshot differs")
-    return values
+    return {name: values[name] for name in pending["current_source_inputs_sha256"]}
 
 
 @contextmanager
 def retained_inputs() -> Iterator[None]:
     fixed = baseline_inputs()
     with ExitStack() as stack:
+        stack.enter_context(small.historical_verification())
+        for module in (early, later, execution, batch02_execution):
+            if hasattr(module, "host_hashes"):
+                stack.enter_context(patch.object(module, "host_hashes", side_effect=small.prior_host_hashes))
         for module in (early, later):
             original = module.read
             stack.enter_context(
@@ -120,7 +124,7 @@ def batch03_prior_inputs() -> dict[str, bytes]:
 
 def preparation03_snapshot() -> dict[str, bytes]:
     """Reconstruct all T037 source inputs, checking every entry against its fixed manifest."""
-    values = source_snapshot()
+    values = small.prior_source_snapshot()
     values["src/test_anchoring/execution/curation_types.py"] = batch04_prior_inputs()[
         "src/test_anchoring/execution/curation_types.py"
     ]
@@ -132,13 +136,16 @@ def preparation03_snapshot() -> dict[str, bytes]:
         "current_source_inputs_sha256"
     ]:
         raise ValueError("historical batch03 preparation source snapshot differs")
-    return values
+    return {name: values[name] for name in pending["current_source_inputs_sha256"]}
 
 
 @contextmanager
 def retained_batch03_inputs() -> Iterator[None]:
     fixed = batch03_prior_inputs()
     with ExitStack() as stack:
+        stack.enter_context(small.historical_verification())
+        for module in (batch03, batch02_execution, batch03_execution):
+            stack.enter_context(patch.object(module, "host_hashes", side_effect=small.prior_host_hashes))
         for module in (batch03, baseline):
             original = module.read
             stack.enter_context(
@@ -173,7 +180,7 @@ def batch04_prior_inputs() -> dict[str, bytes]:
 
 
 def batch04_prior_snapshot() -> dict[str, bytes]:
-    values = source_snapshot()
+    values = small.prior_source_snapshot()
     fixed = batch04_prior_inputs()
     values.update({name: raw for name, raw in fixed.items() if name in values})
     image = batch04_baseline.value(fixed["config/sandbox/reusable-image.json"])
@@ -188,6 +195,10 @@ def retained_batch04_prior_inputs() -> Iterator[None]:
     fixed = batch04_prior_inputs()
     original = batch03_baseline.read
     with ExitStack() as stack:
+        stack.enter_context(small.historical_verification())
+        stack.enter_context(
+            patch.object(batch03_execution, "host_hashes", side_effect=small.prior_host_hashes)
+        )
         ordinary = batch03_execution.builder.ordinary_bytes
         stack.enter_context(
             patch.object(

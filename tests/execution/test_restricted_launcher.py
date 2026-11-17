@@ -17,6 +17,7 @@ from src.test_anchoring.execution.framing import frame_request
 from src.test_anchoring.execution.permitted import SuiteRejected, admit_suite
 from src.test_anchoring.execution.restricted_image import (
     BASE_IMAGE,
+    DEPENDENCY_BASE,
     SOURCE_MAP,
     host_hashes,
     prepare_context,
@@ -169,6 +170,7 @@ class RestrictedLauncherTests(unittest.TestCase):
         manifest = {
             "image_id": IMAGE,
             "base_image": BASE_IMAGE,
+            "dependency_base": DEPENDENCY_BASE,
             "inputs_sha256": {p: hashlib.sha256(b).hexdigest() for p, b in source_snapshot().items()},
             "host_inputs_sha256": host_hashes(),
             "profile_sha256": hashlib.sha256((CONFIG / "seccomp.json").read_bytes()).hexdigest(),
@@ -184,6 +186,7 @@ class RestrictedLauncherTests(unittest.TestCase):
             ("host_inputs_sha256", {}),
             ("profile_sha256", "wrong"),
             ("base_image", "mutable"),
+            ("dependency_base", {}),
         ):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 verify_manifest({**manifest, key: value}, image)

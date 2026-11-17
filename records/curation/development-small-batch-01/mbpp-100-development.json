@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "public": {
+    "task_id": "Mbpp/100",
+    "split": "development",
+    "specification": "Return the smallest integer strictly greater than num whose base-ten digit representation reads the same forward and backward. A number already palindromic must advance to the next palindrome. Zero is permitted.",
+    "entry_point": "next_smallest_palindrome",
+    "signature": "next_smallest_palindrome(num: int) -> int",
+    "imports": [
+      "from implementation import next_smallest_palindrome"
+    ],
+    "domain": {
+      "id": "next_palindrome_v1",
+      "description": "One exact Python integer 0 <= num < 10**100; bool is excluded. Return an exact integer."
+    },
+    "output": "An exact Python integer: the least decimal palindrome strictly greater than num."
+  },
+  "evaluator": {
+    "reference": "\ndef next_smallest_palindrome(num):\n    if all(digit == '9' for digit in str(num)):\n        return num + 2\n    else:\n        num = [int(digit) for digit in str(num)]\n        n = len(num)\n        mid = n // 2\n        left_smaller = False\n        # if n is odd, ignore the middle digit at first\n        i = mid - 1\n        j = mid + 1 if n % 2 else mid\n        while i >= 0 and num[i] == num[j]:\n            i -= 1\n            j += 1\n        # stop if traverse end or difference found\n        if i < 0 or num[i] < num[j]:\n            left_smaller = True\n        # copy left to right\n        while i >= 0:\n            num[j] = num[i]\n            j += 1\n            i -= 1\n        # the middle digit must be incremented\n        if left_smaller:\n            carry = 1\n            i = mid - 1\n            if n % 2:\n                num[mid] += carry\n                carry = num[mid] // 10\n                num[mid] %= 10\n                j = mid + 1\n            else:\n                j = mid\n            while i >= 0:\n                num[i] += carry\n                carry = num[i] // 10\n                num[i] %= 10\n                num[j] = num[i]\n                j += 1\n                i -= 1\n    return int(\"\".join(map(str, num)))\n",
+    "designated_bug": {
+      "id": "Mbpp/100-boundary-inclusive-palindrome-v1",
+      "category": "boundary",
+      "source": "\ndef next_smallest_palindrome(num):\n    if str(num) == str(num)[::-1]:\n        return num\n    if all(digit == '9' for digit in str(num)):\n        return num + 2\n    else:\n        num = [int(digit) for digit in str(num)]\n        n = len(num)\n        mid = n // 2\n        left_smaller = False\n        i = mid - 1\n        j = mid + 1 if n % 2 else mid\n        while i >= 0 and num[i] == num[j]:\n            i -= 1\n            j += 1\n        if i < 0 or num[i] < num[j]:\n            left_smaller = True\n        while i >= 0:\n            num[j] = num[i]\n            j += 1\n            i -= 1\n        if left_smaller:\n            carry = 1\n            i = mid - 1\n            if n % 2:\n                num[mid] += carry\n                carry = num[mid] // 10\n                num[mid] %= 10\n                j = mid + 1\n            else:\n                j = mid\n            while i >= 0:\n                num[i] += carry\n                carry = num[i] // 10\n                num[i] %= 10\n                num[j] = num[i]\n                j += 1\n                i -= 1\n    return int(\"\".join(map(str, num)))\n",
+      "faulty_rule": "Allows equality at the strict-successor boundary by returning an already palindromic input unchanged."
+    },
+    "witness": {
+      "args": [
+        1221
+      ],
+      "expected": 1331,
+      "buggy_expected": 1221,
+      "independent_reason": "1221 is itself a palindrome, so strict increase excludes it. A four-digit palindrome has the form abba: prefix 12 gives 1221, while the next prefix 13 gives 1331; no palindrome lies strictly between them. Thus 1331 is the least allowed successor. The defective equality branch returns the original 1221. Both values were derived without executing stored source."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP underlying data: CC-BY-4.0 per Google Research Datasets MBPP card (https://huggingface.co/datasets/google-research-datasets/mbpp). MBPP+ release repository: Apache-2.0, retained MBPPPlus-LICENSE.txt. Credit Austin et al., Program Synthesis with Large Language Models (2021), and Liu et al., EvalPlus (2023). Preserve both source notices and identify this project’s modifications; do not treat release metadata as relicensing original material.",
+      "changes": "Task Mbpp/100 only. Original reference and upstream source bytes are retained unchanged from the fixed T011 candidate packet and inherited isolated reference evidence. Public specification/domain remain the existing proposal, with no human adoption implied. One boundary designated defect and independent in-domain witness were authored with Codex assistance after the fixed three-task selection freeze; no generated suites, model outputs or scores were used. This material has not yet undergone isolated defect/witness qualification. For displayed context only, the original comment-only lines are removed as required by the existing DataTask contract; the sole behavioral change is the inserted guard permitting equality for already-palindromic inputs."
+    },
+    "rejected_ambiguities": [
+      "The original public proposal is retained as a proposal; passing reference checks and this preparation do not establish human scientific adoption.",
+      "Boolean inputs are excluded by the registered exact-integer domain, even where the upstream isinstance(int) contract accepts them.",
+      "The proposed 100-decimal-digit input bound is retained explicitly and remains subject to human review; an already-palindromic input must strictly advance.",
+      "Displayed implementations cannot contain comments under the existing contract. Removing only original comment-only lines is recorded separately from the single strict/inclusive boundary defect; original reference bytes remain exact."
+    ],
+    "exposure": [
+      "November 7, 2026: third frozen-order candidate Mbpp/100 body inspected by Aarnav Codex author; permanently excluded from evaluation.",
+      "November 17, 2026: the fixed selected specification, original source and inherited engineering reference outcomes were inspected by Florin Codex before this designated defect and witness were authored. No generated suites, model outputs or scores were received.",
+      "The existing Mbpp/4 template and prior listed Mbpp/2, Mbpp/3 and Mbpp/601 exposure remain recorded. An inherited aggregate-plan read additionally displayed Mbpp/567 evaluator inputs; that task is not selected in this batch.",
+      "No stored candidate source was parsed, compiled, imported, collected or executed on the host during this preparation. Isolated source/schema and defect/witness checks, authentic human verdicts and any launch authority remain pending."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/2",
+      "Mbpp/3",
+      "Mbpp/4",
+      "Mbpp/601",
+      "Mbpp/555",
+      "Mbpp/77",
+      "Mbpp/100",
+      "Mbpp/567"
+    ]
+  },
+  "reviews": []
+}

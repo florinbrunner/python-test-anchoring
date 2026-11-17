@@ -10,6 +10,12 @@ from typing import Any
 from .docker_probe import ROOT
 
 BASE_IMAGE = "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd"
+CACHED_DOCKERFILE = "config/sandbox/development-small-batch01.Dockerfile"
+DEPENDENCY_BASE = {
+    "image_id": "sha256:c49a3e52d4ec507474be9f06e2d093b10dfd4343176ac808fb2098f83bf1a009",
+    "local_tag": "team18-development-small-batch01-dependencies:c49a3e52d4ec5074",
+    "qualification_manifest_sha256": "sha256:80128032a453fd9f3446c197b540a65cadea567493a959b90579f3a4f35be2d2",
+}
 MODULES = (
     "__init__",
     "contract",
@@ -23,11 +29,24 @@ MODULES = (
     "restricted_runtime",
 )
 SOURCE_MAP = {
-    "config/sandbox/restricted.Dockerfile": "Dockerfile",
+    CACHED_DOCKERFILE: "Dockerfile",
     "config/sandbox/restricted_entry.py": "restricted_entry.py",
     "config/sandbox/probe.py": "probe.py",
     "requirements/sandbox.txt": "requirements.txt",
     "config/sandbox/implementation-registry.json": "config/sandbox/implementation-registry.json",
+    **{
+        f"src/test_anchoring/data/{name}.py": f"src/test_anchoring/data/{name}.py"
+        for name in ("__init__", "contracts", "domains")
+    },
+    **{
+        name: name.replace("records/curation/", "config/")
+        for name in (
+            "records/curation/development-small-batch-01/schema-materials.json",
+            "records/curation/development-small-batch-01/image-materials/mbpp-555-development.json",
+            "records/curation/development-small-batch-01/image-materials/mbpp-77-development.json",
+            "records/curation/development-small-batch-01/image-materials/mbpp-100-development.json",
+        )
+    },
     **{
         f"src/test_anchoring/execution/{name}.py": f"src/test_anchoring/execution/{name}.py"
         for name in MODULES
@@ -36,6 +55,9 @@ SOURCE_MAP = {
 
 
 HOST_INPUTS = {
+    "scripts/curation/validate_mbpp4.py",
+    "scripts/curation/supplement_mbpp4.py",
+    "config/sandbox/reusable-build-02.json",
     "src/test_anchoring/execution/restricted_launcher.py",
     "src/test_anchoring/execution/restricted_image.py",
     "src/test_anchoring/execution/docker_probe.py",
@@ -89,6 +111,10 @@ def prepare_context(destination: Path) -> dict[str, str]:
 def verify_inputs(manifest: dict[str, Any]) -> str:
     """Pin source, base, profile and local image; not a runtime proof by itself."""
     expected = {path: hashlib.sha256(raw).hexdigest() for path, raw in source_snapshot().items()}
+    if CACHED_DOCKERFILE in expected and manifest.get("dependency_base") != DEPENDENCY_BASE:
+        raise ValueError(
+            "restricted image/source identity mismatch: qualified cached dependency base differs"
+        )
     identity = manifest["image_id"]
     if (
         type(identity) is not str

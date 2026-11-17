@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "task": "T060",
+  "stage": "inactive fixed three-task development material preparation",
+  "selection_freeze_commit": "git:d3eac47b7ebe18cb7701e2ab8ee9b576fbb649df",
+  "selection_freeze_path": "records/curation/development-small-batch-01/selection-freeze.json",
+  "selection_freeze_sha256": "sha256:21e6090eba40b8c53033d40eefcbfadced38d502d2dbd0afc253654df12a7552",
+  "selection_order": [
+    "Mbpp/555",
+    "Mbpp/77",
+    "Mbpp/100"
+  ],
+  "future_manifest_order": [
+    "Mbpp/100",
+    "Mbpp/555",
+    "Mbpp/77"
+  ],
+  "materials": [
+    {
+      "task_id": "Mbpp/555",
+      "category": "arithmetic",
+      "path": "records/curation/development-small-batch-01/mbpp-555-development.json",
+      "record_sha256": "sha256:f2a94f062a366c046b9e7f9e66c4e8d755f1875791dfac1d201815310dffe199",
+      "material_sha256": "sha256:6aa61ea6866927f911ab01a229e87ceb6ba4558ab3b1812c763ad3c52025e6ce",
+      "reference_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "designated_bug_sha256": "sha256:45c7d4a2ebfffc72dc2e56a14138bb15a13c89eba0748b56eef4e1fcc0457c0b",
+      "witness_sha256": "sha256:cc84a425d4e0ced21d786647ffc5eaab9b4879844f4c1223dac51638507ea0cd",
+      "source_validation": "pending isolated parsing/compilation and defect/witness execution; host checks are inert only",
+      "human_reviews": 0,
+      "generation_ready": false,
+      "display_normalization": "None; preserve original source bytes apart from the declared single behavioral change."
+    },
+    {
+      "task_id": "Mbpp/77",
+      "category": "conditional",
+      "path": "records/curation/development-small-batch-01/mbpp-77-development.json",
+      "record_sha256": "sha256:9bcc0f8261e4c7464b404d1e3e69f96b169082094530b33a0b2866b1e89aaa61",
+      "material_sha256": "sha256:87dbe5dfba5fbd64dddf0cc255cec2f54c37b85793d293442abae96b271f54bd",
+      "reference_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "designated_bug_sha256": "sha256:2a4f78186b30b90bfbd879cbe06a7fc63e6d8fbfd20001b504c1cfaa1970fec5",
+      "witness_sha256": "sha256:ec1054cad52fa58741802377f1c8667f1a89490b930929ca184ae76aa006faf9",
+      "source_validation": "pending isolated parsing/compilation and defect/witness execution; host checks are inert only",
+      "human_reviews": 0,
+      "generation_ready": false,
+      "display_normalization": "None; preserve original source bytes apart from the declared single behavioral change."
+    },
+    {
+      "task_id": "Mbpp/100",
+      "category": "boundary",
+      "path": "records/curation/development-small-batch-01/mbpp-100-development.json",
+      "record_sha256": "sha256:3aa4db6002aa59942d7b2e122c13b3cb339ea162263c6247d1b951e5157f6aaa",
+      "material_sha256": "sha256:d3c9d746096e4e93d256e7a8c356d2fff03c035692e900cfba98c508ba2f68f7",
+      "reference_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "designated_bug_sha256": "sha256:c310c3c6de9ca223095f3468e152ffa633fc427bd56708327d0f5a5325a754f8",
+      "witness_sha256": "sha256:a37e5de36214b0c1fe93c80c2a7ecded7069f965a4a8cae5800daaacfde9114b",
+      "source_validation": "pending isolated parsing/compilation and defect/witness execution; host checks are inert only",
+      "human_reviews": 0,
+      "generation_ready": false,
+      "display_normalization": "Remove original comment-only lines to satisfy the existing displayed-context rule; otherwise preserve source bytes apart from the declared single behavioral change."
+    }
+  ],
+  "research_approval": false,
+  "human_domain_adoption": false,
+  "build_authorized": false,
+  "execution_authorized": false,
+  "generation_authorized": false,
+  "whole_T060_complete": false,
+  "human_reviews": "Empty in every material; two authentic, content-bound human verdicts per task remain required for the default pilot route. Preparation supplies no approvals.",
+  "generation_boundary": "Existing DataTask public keys only for A/C; the same public keys plus designated implementation only for B/D. Reference, witness, provenance, exposures, human-review data and inherited test bodies remain evaluator-only. preparation=True is inert preparation, never launch permission.",
+  "qualification_pending": "Reviewed isolation must validate actual DataTask source/schema parsing, unchanged reference behavior on each new witness and the designated bug mismatch. This increment performs no source execution, Docker, build, registry/image edit, model call or package launch.",
+  "attribution": "Codex authored the three designated defects, independent witnesses and material records under Florin. Original MBPP/EvalPlus source bytes, provenance and license notices are preserved. Humans must verify contributions and substantially revise AI prose before coursework submission."
+}
