@@ -15,6 +15,11 @@ from src.test_anchoring.execution.contract import ExecutionEvidence
 
 
 class QualificationTests(unittest.TestCase):
+    def setUp(self):
+        from scripts.curation.development_small_batch01 import historical_verification
+
+        self.enterContext(historical_verification())
+
     def test_runtime_passed_status_matches_both_planned_outcomes(self):
         plan, requests = driver.verified_plan()
         request = requests[0]

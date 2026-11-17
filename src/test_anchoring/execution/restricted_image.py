@@ -29,6 +29,19 @@ SOURCE_MAP = {
     "requirements/sandbox.txt": "requirements.txt",
     "config/sandbox/implementation-registry.json": "config/sandbox/implementation-registry.json",
     **{
+        f"src/test_anchoring/data/{name}.py": f"src/test_anchoring/data/{name}.py"
+        for name in ("__init__", "contracts", "domains")
+    },
+    **{
+        name: name.replace("records/curation/", "config/")
+        for name in (
+            "records/curation/development-small-batch-01/schema-materials.json",
+            "records/curation/development-small-batch-01/image-materials/mbpp-555-development.json",
+            "records/curation/development-small-batch-01/image-materials/mbpp-77-development.json",
+            "records/curation/development-small-batch-01/image-materials/mbpp-100-development.json",
+        )
+    },
+    **{
         f"src/test_anchoring/execution/{name}.py": f"src/test_anchoring/execution/{name}.py"
         for name in MODULES
     },

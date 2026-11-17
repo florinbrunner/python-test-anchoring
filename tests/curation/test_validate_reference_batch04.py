@@ -14,6 +14,11 @@ from scripts.curation import validate_reference_batch04 as driver
 
 
 class FullBatchTests(unittest.TestCase):
+    def setUp(self):
+        from scripts.curation.development_small_batch01 import historical_verification
+
+        self.enterContext(historical_verification())
+
     def test_frozen_membership_order_bytes_and_no_host_parser(self):
         with patch("ast.parse", side_effect=AssertionError("no candidate host parser")):
             plan, requests = driver.verified_plan()

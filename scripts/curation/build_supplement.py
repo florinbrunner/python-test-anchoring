@@ -34,6 +34,10 @@ DEVELOPMENT_RECORDS = "records/curation/development-reference-validation"
 BATCH02_RECORDS = "records/curation/development-reference-batch-02-validation"
 BATCH03_RECORDS = "records/curation/development-reference-batch-03-validation"
 BATCH04_RECORDS = "records/curation/development-reference-batch-04-qualification"
+SMALL_BATCH_RECORDS = "records/curation/development-small-batch-01-validation"
+SMALL_BATCH_PRIVATE_BUILD = Path(
+    "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T063/build-01"
+)
 BATCH04_PRIVATE_BUILD = Path(
     "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T057/build-01"
 )
@@ -43,6 +47,7 @@ TARGETS = (
     "reference-batch02-subset",
     "reference-batch03",
     "reference-batch04-qualification",
+    "development-small-batch01",
 )
 DOCKER = "/usr/local/bin/docker"
 ENDPOINT = "unix:///Users/florinbrunner/.docker/run/docker.sock"
@@ -228,6 +233,7 @@ def build(
         "reference-batch02-subset": BATCH02_RECORDS,
         "reference-batch03": BATCH03_RECORDS,
         "reference-batch04-qualification": BATCH04_RECORDS,
+        "development-small-batch01": SMALL_BATCH_RECORDS,
     }[target]
     plan_name = "plan.json" if target == "mbpp4-supplement" else "execution-plan.json"
     operator = ordinary_bytes(Path(__file__))
@@ -259,14 +265,18 @@ def build(
     require(git_dir.is_absolute() and git_dir.is_dir(), "invalid common Git directory")
     with (git_dir / "team18-sandbox.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if target == "reference-batch04-qualification":
+        if target in {"reference-batch04-qualification", "development-small-batch01"}:
+            private_build = (
+                BATCH04_PRIVATE_BUILD
+                if target == "reference-batch04-qualification"
+                else SMALL_BATCH_PRIVATE_BUILD
+            )
             require(
-                BATCH04_PRIVATE_BUILD.resolve() == BATCH04_PRIVATE_BUILD
-                and BATCH04_PRIVATE_BUILD.parent.is_dir(),
+                private_build.resolve() == private_build and private_build.parent.is_dir(),
                 "ordinary fixed private evidence parent required",
             )
-            BATCH04_PRIVATE_BUILD.mkdir(mode=0o700)
-            records = BATCH04_PRIVATE_BUILD
+            private_build.mkdir(mode=0o700)
+            records = private_build
         with (records / "build-01.json").open("xb") as stream:
             receipt = Receipt(stream)
             receipt.event(

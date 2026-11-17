@@ -8,6 +8,7 @@ from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
+from scripts.curation import development_small_batch01 as small
 from scripts.curation import prepare_development_references as early
 from scripts.curation import prepare_reference_batch02 as later
 from scripts.curation import prepare_reference_batch03 as batch03
@@ -18,7 +19,6 @@ from scripts.curation import validate_development_references as execution
 from scripts.curation import validate_reference_batch02 as batch02_execution
 from scripts.curation import validate_reference_batch03 as batch03_execution
 from src.test_anchoring.execution import restricted_image
-from src.test_anchoring.execution.restricted_image import source_snapshot
 
 ARCHIVE = "records/curation/development-reference-batch-02-validation"
 BATCH03_HISTORY = "records/curation/development-reference-batch-03/historical-sources.json"
@@ -120,7 +120,7 @@ def batch03_prior_inputs() -> dict[str, bytes]:
 
 def preparation03_snapshot() -> dict[str, bytes]:
     """Reconstruct all T037 source inputs, checking every entry against its fixed manifest."""
-    values = source_snapshot()
+    values = small.prior_source_snapshot()
     values["src/test_anchoring/execution/curation_types.py"] = batch04_prior_inputs()[
         "src/test_anchoring/execution/curation_types.py"
     ]
@@ -173,7 +173,7 @@ def batch04_prior_inputs() -> dict[str, bytes]:
 
 
 def batch04_prior_snapshot() -> dict[str, bytes]:
-    values = source_snapshot()
+    values = small.prior_source_snapshot()
     fixed = batch04_prior_inputs()
     values.update({name: raw for name, raw in fixed.items() if name in values})
     image = batch04_baseline.value(fixed["config/sandbox/reusable-image.json"])

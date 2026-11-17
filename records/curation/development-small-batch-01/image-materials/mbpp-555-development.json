@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "public": {
+    "task_id": "Mbpp/555",
+    "split": "development",
+    "specification": "For a nonnegative integer n, return the sum of k cubed minus the sum of k for all integers k from 1 through n, inclusive. Both sums are zero when n is zero. Return an exact integer.",
+    "entry_point": "difference",
+    "signature": "difference(n: int) -> int",
+    "imports": [
+      "from implementation import difference"
+    ],
+    "domain": {
+      "id": "natural_cubes_difference_v1",
+      "description": "One exact Python integer n >= 0; bool is excluded. No upper mathematical bound; execution limits remain separate."
+    },
+    "output": "An exact Python integer equal to the requested sum of cubes minus sum."
+  },
+  "evaluator": {
+    "reference": "\ndef difference(n) :  \n    S = (n*(n + 1))//2;  \n    res = S*(S-1);  \n    return res;  \n",
+    "designated_bug": {
+      "id": "Mbpp/555-arithmetic-plus-instead-minus-v1",
+      "category": "arithmetic",
+      "source": "\ndef difference(n) :  \n    S = (n*(n + 1))//2;  \n    res = S*(S+1);  \n    return res;  \n",
+      "faulty_rule": "Uses S*(S+1) instead of S*(S-1), adding rather than subtracting the arithmetic sum from the sum of cubes."
+    },
+    "witness": {
+      "args": [
+        2
+      ],
+      "expected": 6,
+      "buggy_expected": 12,
+      "independent_reason": "For n=2, the requested sums are 1 cubed + 2 cubed = 9 and 1 + 2 = 3, giving 6. The defective expression uses S=3 and computes 3*(3+1)=12. These values follow from finite arithmetic on the written specification and the stated single operator change; neither source was executed."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP underlying data: CC-BY-4.0 per Google Research Datasets MBPP card (https://huggingface.co/datasets/google-research-datasets/mbpp). MBPP+ release repository: Apache-2.0, retained MBPPPlus-LICENSE.txt. Credit Austin et al., Program Synthesis with Large Language Models (2021), and Liu et al., EvalPlus (2023). Preserve both source notices and identify this project’s modifications; do not treat release metadata as relicensing original material.",
+      "changes": "Task Mbpp/555 only. Original reference and upstream source bytes are retained unchanged from the fixed T011 candidate packet and inherited isolated reference evidence. Public specification/domain remain the existing proposal, with no human adoption implied. One arithmetic designated defect and independent in-domain witness were authored with Codex assistance after the fixed three-task selection freeze; no generated suites, model outputs or scores were used. This material has not yet undergone isolated defect/witness qualification."
+    },
+    "rejected_ambiguities": [
+      "The original public proposal is retained as a proposal; passing reference checks and this preparation do not establish human scientific adoption.",
+      "Boolean inputs are excluded by the registered exact-integer domain, even where the upstream isinstance(int) contract accepts them."
+    ],
+    "exposure": [
+      "November 7, 2026: first frozen-order candidate body Mbpp/555 inspected by Aarnav Codex author. Permanent development exposure regardless of eventual outcome.",
+      "November 17, 2026: the fixed selected specification, original source and inherited engineering reference outcomes were inspected by Florin Codex before this designated defect and witness were authored. No generated suites, model outputs or scores were received.",
+      "The existing Mbpp/4 template and prior listed Mbpp/2, Mbpp/3 and Mbpp/601 exposure remain recorded. An inherited aggregate-plan read additionally displayed Mbpp/567 evaluator inputs; that task is not selected in this batch.",
+      "No stored candidate source was parsed, compiled, imported, collected or executed on the host during this preparation. Isolated source/schema and defect/witness checks, authentic human verdicts and any launch authority remain pending."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/2",
+      "Mbpp/3",
+      "Mbpp/4",
+      "Mbpp/601",
+      "Mbpp/555",
+      "Mbpp/77",
+      "Mbpp/100",
+      "Mbpp/567"
+    ]
+  },
+  "reviews": []
+}
