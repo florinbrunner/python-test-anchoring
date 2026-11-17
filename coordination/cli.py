@@ -36,6 +36,9 @@ def main() -> None:
     review.add_argument("--op", required=True)
     sync = sub.add_parser("sync-catalog")
     sync.add_argument("--op", required=True)
+    checkpoint = sub.add_parser("checkpoint-events", help="Maintainer-only explicit event checkpoint")
+    checkpoint.add_argument("--note", required=True)
+    checkpoint.add_argument("--op", required=True, help="Reuse this UUID for uncertain retries")
     sub.add_parser("uuid")
     a = vars(p.parse_args())
     if a["action"] == "uuid":
@@ -78,6 +81,8 @@ def main() -> None:
         return
     if a["action"] == "review":
         a["task"] = "_review"
+    if a["action"] == "checkpoint-events":
+        a["task"] = "_events"
     if a["action"] == "sync-catalog":
         catalog, _ = github.read_file("config/tasks.json", "main")
         a["task"] = "_catalog"
