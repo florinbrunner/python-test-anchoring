@@ -554,3 +554,30 @@ the lead verifies an explicit human decision. Reference qualification and its hu
 reviews are independent of this six-request Mbpp/4 package. Keep all twelve old
 zeros and original raw evidence unchanged. An uncertain submission requires
 reconciliation of the same intent and job; it never permits automatic resubmission.
+
+## Assessing the prospective six-suite collection
+
+The fixed `scripts/pilot/assess_prospective.py` adapter admits the exact retained
+59,071-byte archive from job `7122602;ice-slurm`. Its
+[disabled plan](../../records/pilot/prospective-7122602-review/disabled-plan.json)
+and [custody record](../../records/pilot/prospective-7122602-review/README.md)
+cover six A/B development cells. Original source, owner, prospective policy,
+manifest, attempts, backend outputs and raw suites retain their original paths.
+Host preparation reads only bounded bytes and JSON. Accepted execution inputs bind
+the extracted BODY and verified admission sidecar; rejected envelopes have no
+execution request and retain their zero disposition under version 2 scoring.
+
+`prepare --archive PATH --inventory PATH --reviewed-inventory-sha256 SHA --reference PATH --defect PATH`
+publishes private write-once records and disabled plans. It invokes neither Docker
+nor generated-code collection. An independently reviewed exact head and private
+prepared digest are required before the separate
+`execute --prepared-sha256 SHA --decision PATH --reviewed-decision-sha256 SHA`
+command. The existing backend freshly probes each serial BODY request; no probe is
+shared or skipped. The fixed twelve-request schedule therefore has twelve probes
+and at most twenty-four cleaned containers. No image build or generation is needed.
+Stop on infrastructure or cleanup uncertainty; preserve partial receipts and do
+not retry, repair or regenerate. A separately reviewed version 2 assessment index
+feeds `snapshot --prepared-sha256 SHA --index PATH --reviewed-index-sha256 SHA`
+only after independent actual outer-receipt and attribution review. Byte admission
+supplies no Python validity or scientific inference. Historical protocols and their
+twelve zeros remain separate and unchanged.
