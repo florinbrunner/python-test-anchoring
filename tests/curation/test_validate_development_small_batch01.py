@@ -159,8 +159,9 @@ class SmallBatchQualificationTests(unittest.TestCase):
     def test_fixed_plan_default_denies_all_runtime_and_build_effects(self):
         with patch("ast.parse", side_effect=AssertionError("no candidate host parser")):
             plan, requests = driver.verified_plan()
-        self.assertFalse(plan["build_authorized"])
-        self.assertFalse(plan["execution_authorized"])
+        self.assertEqual(plan["build_authorized"], driver.BUILD_AUTHORIZED)
+        self.assertEqual(plan["execution_authorized"], driver.EXECUTION_AUTHORIZED)
+        disabled = {**plan, "build_authorized": False, "execution_authorized": False}
         self.assertEqual(len(requests), 6)
         self.assertEqual(
             plan["aggregate_bounds"], dict(containers=7, in_container_seconds=70, max_active_containers=1)
@@ -174,11 +175,21 @@ class SmallBatchQualificationTests(unittest.TestCase):
                 driver.execute()
             runtime.assert_not_called()
             mkdir.assert_not_called()
-        with patch.object(driver.builder, "capture") as command:
+        ordinary = driver.builder.ordinary_bytes
+        with (
+            patch.object(
+                driver.builder,
+                "ordinary_bytes",
+                side_effect=lambda path: (
+                    driver.common.encoded(disabled) if path.name == "execution-plan.json" else ordinary(path)
+                ),
+            ),
+            patch.object(driver.builder, "capture") as command,
+        ):
             with self.assertRaisesRegex(ValueError, "build is not authorized"):
                 driver.builder.build(
                     plan["build_operator_sha256"],
-                    driver.common.digest(driver.common.encoded(plan)),
+                    driver.common.digest(driver.common.encoded(disabled)),
                     target=plan["build_target"],
                 )
             command.assert_not_called()

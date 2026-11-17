@@ -58,6 +58,9 @@ def response_policy() -> dict[str, str]:
 def scope(root: Path, input_dir: Path) -> dict[str, Any]:
     """Validate actual prepared bytes; this establishes binding, not human authorship."""
     inputs, inputs_sha = read_record(input_dir, "inputs.json")
+    from .one_task import scope_layout
+
+    task_ids, pairs, expected_requests = scope_layout(inputs)
     if input_dir.resolve() != root.resolve() / "public-inputs":
         raise ValueError("Follow-up inputs must be in the bound source package")
     inventory, inventory_sha = read_record(root, "source-files.json")
@@ -78,11 +81,10 @@ def scope(root: Path, input_dir: Path) -> dict[str, Any]:
     if (
         prompt_sha != PROMPT_SHA
         or inputs["instructions"] != prompt
-        or inputs["expected_requests"] != 6
+        or inputs["expected_requests"] != expected_requests
         or inputs["gpu_budget_seconds"] != 3600
         or not re.fullmatch(r"team18-pilot-[a-f0-9]{12}", inputs["run_id"])
-        or [(b["condition"], b["bundle"]["task_id"]) for b in inputs["bundles"]]
-        != [("A", "Mbpp/4"), ("B", "Mbpp/4")]
+        or [(b["condition"], b["bundle"]["task_id"]) for b in inputs["bundles"]] != pairs
     ):
         raise ValueError("Follow-up differs from the reviewed amended-prompt development scope")
     expected = {
@@ -97,10 +99,10 @@ def scope(root: Path, input_dir: Path) -> dict[str, Any]:
         "prompt_sha256": PROMPT_SHA,
         "gpu_budget_seconds": 3600,
         "historical_gpu_seconds": 412,
-        "task_ids": ["Mbpp/4"],
+        "task_ids": task_ids,
         "conditions": ["A", "B"],
         "seeds": [11, 22, 33],
-        "expected_requests": 6,
+        "expected_requests": expected_requests,
     }
     if prospective:
         expected.update(
@@ -111,11 +113,27 @@ def scope(root: Path, input_dir: Path) -> dict[str, Any]:
             historical_usage={"initial": 412, "job_7076654": 293},
             budget_basis="additional inclusive reservation; no refund or whole-project balance claim",
         )
+    if inputs.get("material_batch") == "development-small-batch-01":
+        if not prospective:
+            raise ValueError("Fixed batch requires the prospective response policy")
+        expected.update(
+            purpose="fixed-small-batch-development",
+            material_batch="development-small-batch-01",
+            review_route="default_two_humans",
+            budget_basis="One proposed additional inclusive 3600-GPU-second allocation; charge setup, idle time and failures in full. No owner budget approval or whole-project balance claim.",
+        )
+        expected.pop("historical_gpu_seconds", None)
+        expected.pop("historical_usage", None)
     return expected
 
 
 def approved_scope(root: Path, input_dir: Path) -> dict[str, Any]:
     expected = scope(root, input_dir)
+    if expected.get("material_batch") == "development-small-batch-01":
+        from .one_task import require_small_batch_reviews
+
+        inputs, _ = read_record(input_dir, "inputs.json")
+        require_small_batch_reviews(inputs)
     approval, _ = read_record(root, APPROVAL)
     source = approval.get("decision_source") if isinstance(approval, dict) else None
     if not isinstance(source, str) or not source.startswith(("https://github.com/", "codex://threads/")):
@@ -139,6 +157,7 @@ def prepare_package(
     *,
     response_envelope: bool = False,
     run_id: str | None = None,
+    fixed_small_batch: bool = False,
 ) -> dict[str, Any]:
     """Committed source and public bundles only; outputs contain no activation record."""
     from .one_task import prepare
@@ -165,6 +184,7 @@ def prepare_package(
         staged / "public-inputs",
         response_envelope=response_envelope,
         run_id=run_id,
+        fixed_small_batch=fixed_small_batch,
     )
     pending = scope(staged, staged / "public-inputs")
     write_once(output / "approval-template.json", canonical(pending))
@@ -180,7 +200,9 @@ def prepare_package(
     raw_archive = archive.getvalue()
     write_once(output / "source.tar.gz", raw_archive)
     manifest = {
-        "status": "prepared; human run approval pending; no remote execution",
+        "status": "prepared inactive; six authentic material verdicts, exact owner run/budget approval and manual PACE preflight pending"
+        if fixed_small_batch
+        else "prepared; human run approval pending; no remote execution",
         "source_commit": commit,
         "run_id": inputs["run_id"],
         "archive_sha256": sha(raw_archive),
@@ -199,6 +221,11 @@ def manual_command(archive: bytes, manifest: dict[str, Any]) -> str:
     run_id = manifest["run_id"]
     source = str(pilot.COURSE / ("development-" + run_id))
     encoded = base64.encodebytes(archive).decode()
+    notice = (
+        "Submitting six fresh Mbpp/4 requests; waiting for this same job. Keep this terminal open."
+        if manifest["scope"]["task_ids"] == ["Mbpp/4"]
+        else "Submitting 18 fixed three-task development requests in one allocation; waiting for this same job. Keep this terminal open."
+    )
     return f"""bash -s -- "${{TEAM18_OWNER_APPROVAL_BASE64:?Set the exact lead-verified owner approval after the explicit source/input/policy and additional budget decision}}" <<'TEAM18_AMENDED_DEVELOPMENT'
 set -euo pipefail
 umask 077
@@ -218,7 +245,7 @@ mv -- "$source/owner-approval.transfer.json" "$source/records/pilot/owner-run-ap
 cd -- "$source"
 # Approval and actual source/input bytes are checked before the immutable intent and sbatch.
 env -i PATH=/usr/bin:/bin LC_ALL=C TZ=UTC "$inference_python" -s -m scripts.pilot.one_task intent --root "$source" --inputs "$source/public-inputs" --development > "$source/launch-intent.json"
-printf 'Submitting six fresh Mbpp/4 requests; waiting for this same job. Keep this terminal open.\\n'
+printf '{notice}\\n'
 if env -i PATH=/opt/slurm/current/bin:/usr/bin:/bin LC_ALL=C TZ=UTC \\
  /opt/slurm/current/bin/sbatch --clusters=ice-slurm --parsable --wait --chdir="$source" \\
  --job-name='{run_id}' --account=coc --qos=coc-ice --partition=coc-gpu \\
@@ -268,6 +295,7 @@ def main() -> None:
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--response-envelope", action="store_true")
     parser.add_argument("--run-id")
+    parser.add_argument("--fixed-small-batch", action="store_true")
     args = parser.parse_args()
     result = prepare_package(
         args.root.resolve(),
@@ -276,6 +304,7 @@ def main() -> None:
         args.output,
         response_envelope=args.response_envelope,
         run_id=args.run_id,
+        fixed_small_batch=args.fixed_small_batch,
     )
     print(json.dumps({k: result[k] for k in ("status", "run_id", "archive_sha256", "source_commit")}))
 
