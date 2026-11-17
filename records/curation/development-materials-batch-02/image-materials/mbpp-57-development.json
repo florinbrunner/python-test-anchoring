@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "public": {
+    "task_id": "Mbpp/57",
+    "split": "development",
+    "specification": "Return the largest base-ten nonnegative integer obtainable by arranging all supplied digits, using every occurrence exactly once. Repeated digits remain repeated. An all-zero list returns integer zero. The function may reorder arr in place; input-order preservation is not required.",
+    "entry_point": "find_Max_Num",
+    "signature": "find_Max_Num(arr: list) -> int",
+    "imports": [
+      "from implementation import find_Max_Num"
+    ],
+    "domain": {
+      "id": "digit_list_maximum_v1",
+      "description": "One exact Python list containing between 1 and 100 exact integer digits 0 through 9, inclusive. Boolean values are excluded."
+    },
+    "output": "An exact nonnegative Python integer using all input digits."
+  },
+  "evaluator": {
+    "reference": "\ndef find_Max_Num(arr) : \n    arr.sort(reverse = True)\n    return int(\"\".join(map(str,arr)))\n",
+    "designated_bug": {
+      "id": "Mbpp/57-collection-development-v1",
+      "category": "collection",
+      "source": "\ndef find_Max_Num(arr) : \n    arr.sort(reverse = False)\n    return int(\"\".join(map(str,arr)))\n",
+      "faulty_rule": "Sorts digits in ascending order rather than descending order before decimal assembly."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": 321,
+      "buggy_expected": 123,
+      "independent_reason": "The greatest arrangement of the distinct digits 1,2,3 is 321 by place value. Ascending order gives the digit string 123 and therefore integer 123. Every occurrence remains present; only collection order is wrong. These are authored expectations from the specification and displayed edit, not observed execution results."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP underlying data: CC-BY-4.0 per Google Research Datasets MBPP card (https://huggingface.co/datasets/google-research-datasets/mbpp). MBPP+ release repository: Apache-2.0, retained MBPPPlus-LICENSE.txt. Credit Austin et al., Program Synthesis with Large Language Models (2021), and Liu et al., EvalPlus (2023). Preserve both source notices and identify this project’s modifications; do not treat release metadata as relicensing original material.",
+      "changes": "Task Mbpp/57 only. Original reference, upstream source and all original inputs remain unchanged at the retained source paths. The existing T011 specification and domain proposal are preserved, including disclosed curated bounds and pending human clarifications. Codex authored one designated defect and independently derived in-domain witness after committing this batch's fixed roster. No generated suites, model outputs or scores were received. Source/schema and witness qualification remain unrun for this new material."
+    },
+    "rejected_ambiguities": [
+      "The inherited specification/domain remains a proposal requiring actual human scientific review; retained reference execution is engineering evidence only.",
+      "The upstream element contract permits an empty list and incidental Boolean integers, while the retained reference cannot convert an empty string to int. The proposal explicitly restricts nonempty lists and at most 100 digits to avoid runtime conversion limits; all 105 retained cases satisfy it. Human review must approve this domain clarification; no empty case was present or removed.",
+      "Earlier preparation text placed defect authoring after reference-stage human verdicts; the reviewed prospective T059 timing amendment now permits independent technical preparation before verdicts, without supplying any human acceptance or launch authority."
+    ],
+    "exposure": [
+      "November 7, 2026: sixth frozen-order candidate Mbpp/57 body inspected by Aarnav Codex author; permanently excluded from evaluation.",
+      "November 17, 2026: Florin Codex inspected this already exposed development reference/proposal and retained engineering outcomes before writing the designated defect and witness. No held-out source, generated suite, model output or score was used.",
+      "All thirty prior development-exposed identities remain excluded from evaluation. This record's exact original source/input bytes are referenced by the batch selection manifest rather than rewritten.",
+      "No stored candidate source was parsed, compiled, imported, collected or executed on the host. Actual isolated source/schema/defect/witness qualification and the two distinct-human verdicts remain pending."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/2",
+      "Mbpp/3",
+      "Mbpp/4",
+      "Mbpp/601",
+      "Mbpp/555",
+      "Mbpp/77",
+      "Mbpp/100",
+      "Mbpp/567",
+      "Mbpp/429",
+      "Mbpp/57",
+      "Mbpp/226",
+      "Mbpp/773",
+      "Mbpp/308",
+      "Mbpp/554",
+      "Mbpp/11",
+      "Mbpp/608",
+      "Mbpp/282",
+      "Mbpp/389",
+      "Mbpp/239",
+      "Mbpp/797",
+      "Mbpp/84",
+      "Mbpp/247",
+      "Mbpp/558",
+      "Mbpp/86",
+      "Mbpp/626",
+      "Mbpp/732",
+      "Mbpp/284",
+      "Mbpp/579",
+      "Mbpp/751",
+      "Mbpp/807"
+    ]
+  },
+  "reviews": []
+}

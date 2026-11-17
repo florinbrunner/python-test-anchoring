@@ -181,6 +181,19 @@ ENVELOPE_RECORDS = {
 
 
 def verified_small_batch_runtime_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
+    """Replay the exact archived T063 operator for historical metadata only."""
+    if (
+        root == ROOT
+        and (root / "records/curation/development-materials-batch-02/prior-build-supplement.py.txt").exists()
+    ):
+        from scripts.curation.development_materials_batch02 import historical_builder_verification
+
+        with historical_builder_verification():
+            return _verified_small_batch_runtime_finding(name, entry, root)
+    return _verified_small_batch_runtime_finding(name, entry, root)
+
+
+def _verified_small_batch_runtime_finding(name: str, entry: dict[str, Any], root: Path = ROOT) -> bool:
     """Finite recomputed registry/plan/image fields for the one fixed three-task batch."""
     from scripts.curation import development_small_batch01 as batch
     from scripts.curation import validate_development_small_batch01 as driver
