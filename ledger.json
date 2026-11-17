@@ -128996,6 +128996,31 @@
         "op": "989ea755-ca58-4e79-aff0-596c3bff3bbd",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794928003,
+      "command": {
+        "action": "claim",
+        "op": "df1a75fc-c8b7-4f18-9bae-30c6150b1a7e",
+        "session": "9759cf60-bda1-4b2e-934a-c2f690351356",
+        "task": "T012"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794931603,
+          "progress": "claimed",
+          "session": "9759cf60-bda1-4b2e-934a-c2f690351356",
+          "started_at": 1794928003
+        },
+        "op": "df1a75fc-c8b7-4f18-9bae-30c6150b1a7e",
+        "state": "leased",
+        "submission": null,
+        "task": "T012"
+      }
     }
   ],
   "intake": {
@@ -164879,6 +164904,24 @@
         "task": "T002"
       }
     },
+    "df1a75fc-c8b7-4f18-9bae-30c6150b1a7e": {
+      "fingerprint": "2330a3c483935f756bb3b29be794c9eac7e400db6de3cb8308ec52c4abb3f4ad",
+      "result": {
+        "action": "claim",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794931603,
+          "progress": "claimed",
+          "session": "9759cf60-bda1-4b2e-934a-c2f690351356",
+          "started_at": 1794928003
+        },
+        "op": "df1a75fc-c8b7-4f18-9bae-30c6150b1a7e",
+        "state": "leased",
+        "submission": null,
+        "task": "T012"
+      }
+    },
     "df53ae00-fa5e-4c94-ae53-913f8b1adcae": {
       "fingerprint": "ea2d1993c9e7a46dd604ab30a7dad3fdd8fb917371b70b44754ca9547b3bcada",
       "result": {
@@ -172799,7 +172842,7 @@
         "T009",
         "T059"
       ],
-      "epoch": 1,
+      "epoch": 2,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T012",
@@ -172807,10 +172850,10 @@
       "lane": "data",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794907545,
-        "progress": "Clean0402976:103 fixed-order source dispositions,64 static retains and39 rejects. Preserved and rejected unsupported numeric ceilings with concrete unchanged-reference failures; all old drafts/hashes and originals retained. Restored source-supported domains for workload-only271/256/568. Continuing normal material QA and sequential authoring; data-only checks remain separate from qualification and human reviews.",
-        "session": "80caba8c-1ba1-444f-9a05-310bb3d0639e",
-        "started_at": 1794896291
+        "expires_at": 1794931603,
+        "progress": "claimed",
+        "session": "9759cf60-bda1-4b2e-934a-c2f690351356",
+        "started_at": 1794928003
       },
       "milestone": "M2",
       "priority": "P1",
