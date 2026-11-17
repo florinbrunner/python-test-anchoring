@@ -563,8 +563,14 @@ The fixed `scripts/pilot/assess_prospective.py` adapter admits the exact retaine
 and [custody record](../../records/pilot/prospective-7122602-review/README.md)
 cover six A/B development cells. Original source, owner, prospective policy,
 manifest, attempts, backend outputs and raw suites retain their original paths.
-Host preparation reads only bounded bytes and JSON. Accepted execution inputs bind
-the extracted BODY and verified admission sidecar; rejected envelopes have no
+Host preparation reads only bounded bytes and JSON. Version 2 preparation places
+canonical private admission sidecars and BODY files within the existing `records/`
+evidence scope and supplies a byte-identical prepared-record copy in that scope.
+Park all such private files in hashed inactive custody before any quality or lint
+process; generated bodies must never enter host Python parsing. Restore original
+paths unchanged for byte verification or separately reviewed execution only.
+Accepted execution inputs bind the extracted BODY and verified admission sidecar;
+rejected envelopes have no
 execution request and retain their zero disposition under version 2 scoring.
 
 `prepare --archive PATH --inventory PATH --reviewed-inventory-sha256 SHA --reference PATH --defect PATH`

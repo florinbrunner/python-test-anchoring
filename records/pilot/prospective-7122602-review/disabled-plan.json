@@ -12,15 +12,15 @@
   "manifest_identity": "scripts/pilot/assess_prospective.py:MANIFEST",
   "image_identity": "scripts/pilot/assess_prospective.py:IMAGE",
   "source_package": "records/pilot/development-envelope-check/package.json",
-  "private_prepared": ".agent-state/T058/prospective-7122602/prepared.json",
-  "private_pinned_scoring_plan": ".agent-state/T058/prospective-7122602/scoring-plan.json",
-  "inventory": ".agent-state/T058/prospective-7122602/inventory.json",
+  "private_prepared": ".agent-state/T058/prospective-7122602-v2/prepared.json",
+  "private_pinned_scoring_plan": ".agent-state/T058/prospective-7122602-v2/scoring-plan.json",
+  "inventory": ".agent-state/T058/prospective-7122602-v2/inventory.json",
   "runtime_paths": [
     "config/sandbox/reusable-image.json",
     "config/sandbox/implementation-registry.json",
     "config/research.json"
   ],
-  "all_hash_bindings": "The exact-head private prepared record pins inventory, runtime, authority, sidecars, body input index and version 2 scoring plan. External review must independently pin its complete bytes.",
+  "all_hash_bindings": "The private v2 prepared record pins inventory, runtime, authority, canonical record-scope sidecars, BODY input index and version 2 scoring plan. The admissible backend prepared copy must be byte-identical. External review pins complete bytes; all private record-scope files are parked before quality checks.",
   "expected_generation_cells": 6,
   "accepted_envelopes": 6,
   "planned_body_requests": 12,
@@ -52,13 +52,13 @@
       "condition": "A",
       "seed": 11,
       "request_id": "team18-pilot-82dce4c991b8/Mbpp/4/A/11",
-      "admission": ".agent-state/T058/prospective-7122602/admissions/00000000/response-admission.json",
+      "admission": "records/pilot/prospective-7122602-review/private-admissions/00000000/response-admission.json",
       "disposition": "accepted",
       "response_form": "python_fence",
       "raw_bytes": 1100,
       "body_start": 10,
       "body_end": 1097,
-      "body": ".agent-state/T058/prospective-7122602/admissions/00000000/executable-body.py",
+      "body": "records/pilot/prospective-7122602-review/private-admissions/00000000/executable-body.py",
       "requests": [
         {
           "role": "reference",
@@ -77,13 +77,13 @@
       "condition": "A",
       "seed": 22,
       "request_id": "team18-pilot-82dce4c991b8/Mbpp/4/A/22",
-      "admission": ".agent-state/T058/prospective-7122602/admissions/00000001/response-admission.json",
+      "admission": "records/pilot/prospective-7122602-review/private-admissions/00000001/response-admission.json",
       "disposition": "accepted",
       "response_form": "python_fence",
       "raw_bytes": 1204,
       "body_start": 10,
       "body_end": 1201,
-      "body": ".agent-state/T058/prospective-7122602/admissions/00000001/executable-body.py",
+      "body": "records/pilot/prospective-7122602-review/private-admissions/00000001/executable-body.py",
       "requests": [
         {
           "role": "reference",
@@ -102,13 +102,13 @@
       "condition": "A",
       "seed": 33,
       "request_id": "team18-pilot-82dce4c991b8/Mbpp/4/A/33",
-      "admission": ".agent-state/T058/prospective-7122602/admissions/00000002/response-admission.json",
+      "admission": "records/pilot/prospective-7122602-review/private-admissions/00000002/response-admission.json",
       "disposition": "accepted",
       "response_form": "python_fence",
       "raw_bytes": 1225,
       "body_start": 10,
       "body_end": 1222,
-      "body": ".agent-state/T058/prospective-7122602/admissions/00000002/executable-body.py",
+      "body": "records/pilot/prospective-7122602-review/private-admissions/00000002/executable-body.py",
       "requests": [
         {
           "role": "reference",
@@ -127,13 +127,13 @@
       "condition": "B",
       "seed": 11,
       "request_id": "team18-pilot-82dce4c991b8/Mbpp/4/B/11",
-      "admission": ".agent-state/T058/prospective-7122602/admissions/00000003/response-admission.json",
+      "admission": "records/pilot/prospective-7122602-review/private-admissions/00000003/response-admission.json",
       "disposition": "accepted",
       "response_form": "python_fence",
       "raw_bytes": 1008,
       "body_start": 10,
       "body_end": 1005,
-      "body": ".agent-state/T058/prospective-7122602/admissions/00000003/executable-body.py",
+      "body": "records/pilot/prospective-7122602-review/private-admissions/00000003/executable-body.py",
       "requests": [
         {
           "role": "reference",
@@ -152,13 +152,13 @@
       "condition": "B",
       "seed": 22,
       "request_id": "team18-pilot-82dce4c991b8/Mbpp/4/B/22",
-      "admission": ".agent-state/T058/prospective-7122602/admissions/00000004/response-admission.json",
+      "admission": "records/pilot/prospective-7122602-review/private-admissions/00000004/response-admission.json",
       "disposition": "accepted",
       "response_form": "python_fence",
       "raw_bytes": 1273,
       "body_start": 10,
       "body_end": 1270,
-      "body": ".agent-state/T058/prospective-7122602/admissions/00000004/executable-body.py",
+      "body": "records/pilot/prospective-7122602-review/private-admissions/00000004/executable-body.py",
       "requests": [
         {
           "role": "reference",
@@ -177,13 +177,13 @@
       "condition": "B",
       "seed": 33,
       "request_id": "team18-pilot-82dce4c991b8/Mbpp/4/B/33",
-      "admission": ".agent-state/T058/prospective-7122602/admissions/00000005/response-admission.json",
+      "admission": "records/pilot/prospective-7122602-review/private-admissions/00000005/response-admission.json",
       "disposition": "accepted",
       "response_form": "python_fence",
       "raw_bytes": 1175,
       "body_start": 10,
       "body_end": 1172,
-      "body": ".agent-state/T058/prospective-7122602/admissions/00000005/executable-body.py",
+      "body": "records/pilot/prospective-7122602-review/private-admissions/00000005/executable-body.py",
       "requests": [
         {
           "role": "reference",
@@ -205,5 +205,7 @@
     "Independent actual outer-receipt replay and attribution review before version 2 scoring"
   ],
   "historical_scores": "All twelve historical zero scores remain unchanged under their original protocols.",
-  "attribution": "AI-assisted engineering preparation; no human scientific verdict, valid-input attribution or anchoring inference."
+  "attribution": "AI-assisted engineering preparation; no human scientific verdict, valid-input attribution or anchoring inference.",
+  "private_backend_prepared": "records/pilot/prospective-7122602-review/private-prepared.json",
+  "preparation_revision": 2
 }

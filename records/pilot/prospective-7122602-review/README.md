@@ -18,12 +18,19 @@ allocation, 298 allocated GPU seconds, completed accounting and all six original
 receipts. Hash agreement with an older run supplies no scoring evidence.
 
 Private write-once custody in the T058 implementation worktree is
-`.agent-state/T058/prospective-7122602/`. Its `prepared.json` pins the complete
+`.agent-state/T058/prospective-7122602-v2/`. Its `prepared.json` pins the complete
 inventory, original authority, admission sidecars, BODY input index, qualified
 runtime and version 2 scoring plan. Original gate and generation paths are preserved
 under `records/pilot/`; original raw suites are never overwritten. No private raw
 suite, attempt, backend output, source package or execution activation is committed.
 The public plan names each private artifact for independent exact-head review.
+Canonical admissions and bodies use `private-admissions/` within this record
+subtree, and `private-prepared.json` is a byte-identical copy of the private
+prepared record. These paths satisfy the unchanged backend evidence scopes. They
+remain private staging: park every body and sidecar in hashed inactive custody
+before any quality process, and never stage them in Git. Restore unchanged paths
+only for byte verification or reviewed execution. The earlier disabled v1 prepared
+identity and all original raw evidence remain retained and unchanged.
 
 All six envelopes were accepted by the frozen byte rule. This establishes only
 byte admission, with six planned denominators retained. Python grammar, reference

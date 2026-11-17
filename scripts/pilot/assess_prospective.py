@@ -29,8 +29,10 @@ from src.test_anchoring.inference.manifest import digest, keys, validate_manifes
 from src.test_anchoring.scoring.artifacts import collect, ordinary, pinned
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = ".agent-state/T058/prospective-7122602"
+BASE = ".agent-state/T058/prospective-7122602-v2"
 PUBLIC = "records/pilot/prospective-7122602-review"
+ADMISSIONS = PUBLIC + "/private-admissions"
+PREPARED_EVIDENCE = PUBLIC + "/private-prepared.json"
 RUN = "team18-pilot-82dce4c991b8"
 # Nonsecret identities independently recomputed from retained source and transfer.
 ARCHIVE = "389363d147f51fdd96f3d255c75891487fd95918d0614a3b279bb5e6526d69ea"  # pragma: allowlist secret
@@ -177,7 +179,7 @@ def admission_rows(
     root: Path, manifest: dict[str, Any], context: dict[str, Any], *, prepare: bool
 ) -> tuple[list[Any], list[Any]]:
     generations, inputs = [], []
-    parent = f"{BASE}/admissions"
+    parent = ADMISSIONS
     if prepare:
         (root / parent).mkdir()
     for request in manifest["requests"]:
@@ -266,6 +268,7 @@ def prepare(
             publish(stage, name, bounded(root / name))
         generation_authorize(stage, "pilot")
         (stage / BASE).mkdir(parents=True)
+        (stage / PUBLIC).mkdir(parents=True)
         admission_rows(stage, manifest, context, prepare=True)
     future = [
         f"{GATE}/{name}"
@@ -277,6 +280,7 @@ def prepare(
             "sandbox-image.json",
         )
     ]
+    future += [ADMISSIONS, PREPARED_EVIDENCE]
     future += list(selected) + [f"{GATE}/execution-implementations/{role}.py.txt" for role in implementations]
     if any((root / name).exists() or (root / name).is_symlink() for name in future):
         raise ValueError("existing evidence/gates cannot be overwritten")
@@ -348,11 +352,16 @@ def prepare(
         },
     )
     record(root, BASE + "/prepared.json", result)
+    # Admissible backend evidence is an exact byte copy, never an activation.
+    publish(root, PREPARED_EVIDENCE, bounded(root / BASE / "prepared.json"))
     return result
 
 
 def prepared(root: Path, expected: str) -> dict[str, Any]:
     value, _ = pinned(root, {"path": BASE + "/prepared.json", "sha256": expected})
+    pinned(root, {"path": PREPARED_EVIDENCE, "sha256": expected})
+    if bounded(ordinary(root, PREPARED_EVIDENCE)) != bounded(root / BASE / "prepared.json"):
+        raise ValueError("prepared backend evidence copy changed")
     if value["execution_authorized"] is not False or value["run_id"] != RUN or value["expected_cells"] != 6:
         raise ValueError("prepared binding mismatch")
     for name, expected_hash in value["runtime"].items():
@@ -439,7 +448,7 @@ def execute(root: Path, prepared_sha256: str, decision_path: Path, reviewed_deci
             "schedule_sha256": value["schedule"]["sha256"],
             "evidence": [
                 decision_ref,
-                {"path": BASE + "/prepared.json", "sha256": prepared_sha256},
+                {"path": PREPARED_EVIDENCE, "sha256": prepared_sha256},
                 value["response_context"]["authorization"],
             ],
         },

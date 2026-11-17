@@ -8,6 +8,7 @@ import tarfile
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 
 from scripts.pilot import assess_prospective as a
@@ -32,6 +33,7 @@ class ProspectiveTests(unittest.TestCase):
                 else b"```other\nrejected inert bytes\n```\n",
             )
         (self.root / a.BASE).mkdir(parents=True)
+        (self.root / a.PUBLIC).mkdir(parents=True)
 
     def admit(self):
         return a.admission_rows(self.root, self.manifest, self.fixture.context, prepare=True)
@@ -79,7 +81,7 @@ class ProspectiveTests(unittest.TestCase):
         authorization.write_bytes(canonical(value))
         with self.assertRaises(ValueError):
             self.admit()
-        self.assertFalse((self.root / a.BASE / "admissions/00000000").exists())
+        self.assertFalse((self.root / a.ADMISSIONS / "00000000").exists())
 
     def test_body_raw_attempt_and_sidecar_tampering_refused(self):
         rows, _ = self.admit()
@@ -87,7 +89,7 @@ class ProspectiveTests(unittest.TestCase):
             rows[0]["directory"] + "/suite.py",
             rows[0]["directory"] + "/attempt.json",
             rows[0]["admission"]["path"],
-            a.BASE + "/admissions/00000000/executable-body.py",
+            a.ADMISSIONS + "/00000000/executable-body.py",
         ):
             path = self.root / name
             original = path.read_bytes()
@@ -194,3 +196,104 @@ class ProspectiveTests(unittest.TestCase):
             )
             with self.assertRaises(FileExistsError):
                 a.execute(self.root, "3" * 64, path, a.identity(path.read_bytes()))
+
+    def test_real_backend_authorizes_twelve_and_refuses_old_paths(self):
+        """Real evidence/registry/image guards; runtime is never entered."""
+        from src.test_anchoring.execution import request_backend as backend
+        from src.test_anchoring.execution.preparation import ExecutionRequest
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture = EnvelopeFixture(root)
+            manifest = fixture.manifest
+            (root / a.BASE).mkdir(parents=True)
+            (root / a.PUBLIC).mkdir(parents=True)
+            for request in manifest["requests"]:
+                fixture.generation(
+                    request["ordinal"],
+                    name=f"{a.GATE}/generations/{digest(manifest)}/{request['ordinal']:08d}",
+                    raw=f"```python\ninert authored cell {request['ordinal']}\n```\n".encode(),
+                )
+            generations, inputs = a.admission_rows(root, manifest, fixture.context, prepare=True)
+            implementations = {
+                role: (a.ROOT / f"config/sandbox/toy_{name}.py.txt").read_bytes()
+                for role, name in (("reference", "reference"), ("defect", "bug"))
+            }
+            identities = [a.identity(raw) for raw in implementations.values()]
+            image = (a.ROOT / "config/sandbox/reusable-image.json").read_bytes()
+            a.publish(root, f"{a.GATE}/sandbox-image.json", image)
+            a.record(root, f"{a.GATE}/execution-inputs.json", {"version": 1, "inputs": inputs})
+            schedule = a.record(
+                root,
+                f"{a.GATE}/execution-schedule.json",
+                {
+                    "version": 1,
+                    "requests": [
+                        {"request_id": row["request_id"], "implementation_sha256s": identities}
+                        for row in generations
+                    ],
+                },
+            )
+            pending = canonical(
+                {"execution_authorized": False, "evidence_type": "synthetic pending preparation"}
+            )
+            original = a.publish(root, a.BASE + "/prepared.json", pending)
+            evidence = a.publish(root, a.PREPARED_EVIDENCE, pending)
+            authorization: dict[str, Any] = {
+                "version": 1,
+                "purpose": "pilot",
+                "image_manifest_sha256": a.identity(image),
+                "registry_sha256": a.identity(
+                    (a.ROOT / "config/sandbox/implementation-registry.json").read_bytes()
+                ),
+                "research_sha256": a.identity((root / "config/research.json").read_bytes()),
+                "schedule_sha256": schedule["sha256"],
+                "evidence": [evidence, fixture.context["authorization"]],
+            }
+            # Only the record root is replaced. No prefix, registry, source/image
+            # binding or BODY evidence checks are mocked.
+            with (
+                patch.object(backend, "ROOT", root),
+                patch.object(backend, "verified_runtime", side_effect=AssertionError("runtime forbidden")),
+                patch.object(
+                    backend.subprocess, "Popen", side_effect=AssertionError("Docker/process forbidden")
+                ),
+            ):
+                for row in generations:
+                    sidecar = a.decode(a.bounded(root / row["admission"]["path"]))
+                    body = a.bounded(root / sidecar["body"]["path"])
+                    for implementation in implementations.values():
+                        a_path = root / a.GATE / "execution-authorization.json"
+                        a_path.write_bytes(canonical(authorization))
+                        _, authority = backend.authorize(ExecutionRequest(body, implementation), "pilot")
+                        self.assertEqual(authority["authorized_request_ids"], [row["request_id"]])
+                authorization["evidence"][0] = original
+                a_path.write_bytes(canonical(authorization))
+                with self.assertRaisesRegex(ValueError, "outside record scopes"):
+                    backend.authorize(ExecutionRequest(body, implementation), "pilot")
+                authorization["evidence"][0] = evidence
+                a_path.write_bytes(canonical(authorization))
+                first = inputs[0]
+                private_sidecar = a.publish(
+                    root,
+                    a.BASE + "/old-admission.json",
+                    a.bounded(root / first["generation_receipt"]["path"]),
+                )
+                first["generation_receipt"] = private_sidecar
+                (root / a.GATE / "execution-inputs.json").write_bytes(
+                    canonical({"version": 1, "inputs": inputs})
+                )
+                with self.assertRaisesRegex(ValueError, "outside record scopes"):
+                    backend.authorize(ExecutionRequest(body, implementation), "pilot")
+                first["generation_receipt"] = generations[0]["admission"]
+                (root / a.GATE / "execution-inputs.json").write_bytes(
+                    canonical({"version": 1, "inputs": inputs})
+                )
+                with self.assertRaisesRegex(ValueError, "exact request bytes absent"):
+                    backend.authorize(
+                        ExecutionRequest(a.bounded(root / row["directory"] / "suite.py"), implementation),
+                        "pilot",
+                    )
+                (root / a.PREPARED_EVIDENCE).write_bytes(pending + b" ")
+                with self.assertRaisesRegex(ValueError, "evidence identity mismatch"):
+                    backend.authorize(ExecutionRequest(body, implementation), "pilot")
