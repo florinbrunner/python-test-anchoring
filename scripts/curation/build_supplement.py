@@ -233,6 +233,17 @@ class BuildControl(DockerControl):
         return result.output
 
 
+def require_local_builder(raw: bytes) -> None:
+    """Read the stable header of installed Buildx's bounded plain-text inspection."""
+    header = raw.decode("utf-8").partition("\nNodes:")[0]
+    names = re.findall(r"(?m)^Name:[ \t]*(\S+)[ \t]*$", header)
+    drivers = re.findall(r"(?m)^Driver:[ \t]*(\S+)[ \t]*$", header)
+    require(
+        names == ["default"] and drivers == ["docker"],
+        "only the existing default local image-store builder is permitted",
+    )
+
+
 def prepare_cached_dependency(control: DockerControl, plan: dict[str, Any]) -> None:
     """New fixed target only: verified installed dependencies, no installer or download path."""
     require(plan["dependency_base"] == DEPENDENCY_BASE, "reviewed cached dependency identity differs")
@@ -445,11 +456,7 @@ def build(
                 )
                 control.command(["buildx", "version"])
                 if target == "development-small-batch01":
-                    require(
-                        control.metadata(["buildx", "inspect", "default", "--format", "{{json .Driver}}"])
-                        == "docker",
-                        "only the existing local image-store builder is permitted",
-                    )
+                    require_local_builder(control.command(["buildx", "inspect", "default"]))
                     prepare_cached_dependency(control, plan)
                 else:
                     cache = [

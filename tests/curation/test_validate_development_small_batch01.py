@@ -301,3 +301,17 @@ class SmallBatchQualificationTests(unittest.TestCase):
             self.assertFalse(
                 any(command[:2] in (["image", "tag"], ["image", "pull"]) for command in control.commands)
             )
+
+    def test_installed_plain_builder_inspection_requires_unambiguous_local_driver(self):
+        driver.builder.require_local_builder(
+            b"Name: default\nDriver: docker\n\nNodes:\nName: default\nEndpoint: unix:///synthetic\n"
+        )
+        for raw in (
+            b"Name: default\nDriver: docker-container\n",
+            b"Name: remote\nDriver: docker\n",
+            b"Name: default\nDriver: docker\nDriver: docker-container\n",
+            b"Name: default\nDriver:\n",
+            b"unknown flag: --format\n",
+        ):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                driver.builder.require_local_builder(raw)
