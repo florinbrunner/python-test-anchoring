@@ -132176,6 +132176,31 @@
         "submission": null,
         "task": "T012"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794936368,
+      "command": {
+        "action": "claim",
+        "op": "efb32334-d2fa-4d2d-a076-06300c4c1db6",
+        "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+        "task": "T065"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794939968,
+          "progress": "claimed",
+          "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+          "started_at": 1794936368
+        },
+        "op": "efb32334-d2fa-4d2d-a076-06300c4c1db6",
+        "state": "leased",
+        "submission": null,
+        "task": "T065"
+      }
     }
   ],
   "intake": {
@@ -171929,6 +171954,24 @@
         "task": "T006"
       }
     },
+    "efb32334-d2fa-4d2d-a076-06300c4c1db6": {
+      "fingerprint": "46ed890d2b54b97fb07e6190f426926ec0571f098bb008df9d04c44446cc8189",
+      "result": {
+        "action": "claim",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794939968,
+          "progress": "claimed",
+          "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+          "started_at": 1794936368
+        },
+        "op": "efb32334-d2fa-4d2d-a076-06300c4c1db6",
+        "state": "leased",
+        "submission": null,
+        "task": "T065"
+      }
+    },
     "efb8ae58-22c9-44d2-8fcd-e0fcdbe56bde": {
       "fingerprint": "9dc143e17e98134e449709225d8468956ab2bd2c993177e2aa0f00f517cace02",
       "result": {
@@ -179027,7 +179070,7 @@
       "depends_on": [
         "T063"
       ],
-      "epoch": 1,
+      "epoch": 2,
       "gate": null,
       "human_owner": "Florin",
       "id": "T065",
@@ -179035,10 +179078,10 @@
       "lane": "execution",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794934496,
-        "progress": "Reviewable fixed sourcec2b07d0 and disabled02fbplan ready;11 focused profile/historical/gate tests and mypy pass, read-only11command source/image/capacity evidence retained. Added finite15-record provenance and exact registry/plan scanner bindings with adversarial refusals; stable full check now running. No build/runtime activation or effects.",
-        "session": "1bde53e3-b5d9-4dea-9362-38adcca296c7",
-        "started_at": 1794929382
+        "expires_at": 1794939968,
+        "progress": "claimed",
+        "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+        "started_at": 1794936368
       },
       "milestone": "M2",
       "priority": "P0",
