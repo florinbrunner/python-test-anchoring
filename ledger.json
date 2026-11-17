@@ -112985,6 +112985,31 @@
         "submission": null,
         "task": "T057"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794873614,
+      "command": {
+        "action": "claim",
+        "op": "19a9ed7b-a905-4d1e-9bc8-7b31c9ee96ea",
+        "session": "0aef5442-6ef3-45b5-9dd5-6c9ca07a2fe6",
+        "task": "T057"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794877214,
+          "progress": "claimed",
+          "session": "0aef5442-6ef3-45b5-9dd5-6c9ca07a2fe6",
+          "started_at": 1794873614
+        },
+        "op": "19a9ed7b-a905-4d1e-9bc8-7b31c9ee96ea",
+        "state": "leased",
+        "submission": null,
+        "task": "T057"
+      }
     }
   ],
   "intake": {
@@ -117459,6 +117484,24 @@
           "submitted_at": 1794732672
         },
         "task": "T047"
+      }
+    },
+    "19a9ed7b-a905-4d1e-9bc8-7b31c9ee96ea": {
+      "fingerprint": "7e15c1012ca4c977c9ddca6cf206d9f235963b0957b630995ac4bc798bbba2f3",
+      "result": {
+        "action": "claim",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794877214,
+          "progress": "claimed",
+          "session": "0aef5442-6ef3-45b5-9dd5-6c9ca07a2fe6",
+          "started_at": 1794873614
+        },
+        "op": "19a9ed7b-a905-4d1e-9bc8-7b31c9ee96ea",
+        "state": "leased",
+        "submission": null,
+        "task": "T057"
       }
     },
     "19c326ec-683a-4a9f-a8e4-7c647ac34c7d": {
@@ -156433,7 +156476,7 @@
       "depends_on": [
         "T054"
       ],
-      "epoch": 1,
+      "epoch": 2,
       "gate": null,
       "human_owner": "Florin",
       "id": "T057",
@@ -156441,10 +156484,10 @@
       "lane": "execution",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794873176,
-        "progress": "One authorized cached build completed at fedef997 with exact dependency CACHED proof, unchanged eight services and owned context cleanup. Preparing candidate image, sanitized build evidence and separately reviewed execution plan. Correcting pass/passed contract finding with independently typed synthetic evidence regression. No probe, qualification request or promotion executed.",
-        "session": "9da2c442-b214-4224-a1a5-e3d36d593bad",
-        "started_at": 1794867726
+        "expires_at": 1794877214,
+        "progress": "claimed",
+        "session": "0aef5442-6ef3-45b5-9dd5-6c9ca07a2fe6",
+        "started_at": 1794873614
       },
       "milestone": "M2",
       "priority": "P0",
