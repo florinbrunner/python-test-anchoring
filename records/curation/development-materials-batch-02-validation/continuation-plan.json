@@ -11,7 +11,7 @@
     "preserved": "Original outcomes and denominators, materials, suites, oracles, implementations, registry bytes, image inputs, limits and scientific gates."
   },
   "build_authorized": false,
-  "execution_authorized": false,
+  "execution_authorized": true,
   "build_target": "development-materials-batch02",
   "materials_manifest_sha256": "sha256:0dfdb82cffb2fffd00cff409ce4e5b37f9cf7baa63eaadb4983550ba78b29f83",
   "qualification_handoff_sha256": "sha256:6c17e683f3f7f4ee71853f14eedfde42a193a0b03258b3be83de2bd82c35b984",
@@ -38,7 +38,7 @@
   "adopted_nine_reference_executed_source": "git:692d73a3c454f1b752781d4aa43c0a02f3ab08bd",
   "retained_prior_image_sha256": "sha256:225a794f615d85a6c1e758d28fd8a0e8755789612c803ad6193929e1e5c88630",
   "baseline_verifier_sha256": "sha256:4d39b2d50da7aeff9236a47a47d21da1d43ebd4af171f3aef5d1e088112cc126",
-  "driver_sha256": "sha256:5a04133e0ffa7e72949b6b52ddc8fbdac0b8f21f6e3fb4f0534919c19619cc98",
+  "driver_sha256": "sha256:26e0949d0e6ae9d19cc1b0549de8dc7295d69cfa967c19f5a96ee934fbc74bbd",
   "build_operator_sha256": "sha256:7b2a77db809921440424e7f6a053cfc026008b882952478351dd032e0afa8473",
   "build_operator_command": [
     "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python3.12",
@@ -192,7 +192,7 @@
     "scripts/curation/development_materials_batch02.py": "4d39b2d50da7aeff9236a47a47d21da1d43ebd4af171f3aef5d1e088112cc126",
     "scripts/curation/development_small_batch01.py": "916df97b93ea3307b3a40f8d13713a638a7811a0568c32d280244ec0ee97045a",
     "scripts/curation/supplement_mbpp4.py": "c4f9b7d26802102b61468246eb052688d835c1391b742938f2aeef2ed65cbdf2",
-    "scripts/curation/validate_development_materials_batch02.py": "5a04133e0ffa7e72949b6b52ddc8fbdac0b8f21f6e3fb4f0534919c19619cc98",
+    "scripts/curation/validate_development_materials_batch02.py": "26e0949d0e6ae9d19cc1b0549de8dc7295d69cfa967c19f5a96ee934fbc74bbd",
     "scripts/curation/validate_mbpp4.py": "15d0299a548a9feca32141a2d7882002d6b8267f85b711f17906a9bab910dbef",
     "src/test_anchoring/execution/docker_probe.py": "280e306c56f9a56a2c5c7ae0019531c505b3c7322d5d05e5efb047c940819491",
     "src/test_anchoring/execution/preflight.py": "b28df51c32dad4da0839bb94634533716ce9168470e6c534c7e56d2496e91f27",
@@ -202,7 +202,7 @@
   },
   "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
   "image_manifest_path": "records/curation/development-materials-batch-02-validation/continuation-image.json",
-  "image_manifest_sha256": "sha256:e832b8dd46bbde35c9496614937229e81cf41e1793783aee110f6c7868a8d242",
+  "image_manifest_sha256": "sha256:d02cb80aa1fb819b0dd1a8ec8648b8e04bb26ce3f8a1807cf36609138aed45bd",
   "image_status": "Accepted cached build and retained request-0 replay; the remaining fresh probe and 29 request outcomes are pending.",
   "preserved_build_artifacts": {
     "build-image.json": {
@@ -244,7 +244,7 @@
     "containers": 32
   },
   "adoption_receipt_path": "records/curation/development-materials-batch-02-validation/adoption-replay.json",
-  "adoption_receipt_sha256": "sha256:25f7177acbd31af04cff65682b2db74130437182d3dcb25ee260b99a99f40be0",
+  "adoption_receipt_sha256": "sha256:50bcf7b58f9ae33a20cf7e5ffb695867b4dca74b9bc73d13c386a0d5947254a8",
   "resources": {
     "wall_seconds_including_collection": 10,
     "memory_bytes": 268435456,
