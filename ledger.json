@@ -120903,6 +120903,31 @@
         "submission": null,
         "task": "T062"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794892382,
+      "command": {
+        "action": "claim",
+        "op": "f074aa58-d04b-4b77-9d19-04814a914a9a",
+        "session": "00e7c8b9-cd2a-4ec1-8943-1965dc518909",
+        "task": "T063"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794895982,
+          "progress": "claimed",
+          "session": "00e7c8b9-cd2a-4ec1-8943-1965dc518909",
+          "started_at": 1794892382
+        },
+        "op": "f074aa58-d04b-4b77-9d19-04814a914a9a",
+        "state": "leased",
+        "submission": null,
+        "task": "T063"
+      }
     }
   ],
   "intake": {
@@ -159254,6 +159279,24 @@
         "task": "_intake"
       }
     },
+    "f074aa58-d04b-4b77-9d19-04814a914a9a": {
+      "fingerprint": "32da65d8b4f9c0ee3fcaba15a97c619baed265ec11b0cd033e5a29af9892b36d",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794895982,
+          "progress": "claimed",
+          "session": "00e7c8b9-cd2a-4ec1-8943-1965dc518909",
+          "started_at": 1794892382
+        },
+        "op": "f074aa58-d04b-4b77-9d19-04814a914a9a",
+        "state": "leased",
+        "submission": null,
+        "task": "T063"
+      }
+    },
     "f07a1ec7-7d9b-47a0-95b3-8d630b62dc1b": {
       "fingerprint": "2153a92f6a332fd519b7163ede044f4902b547cfd6880a901789e8403eaffdc5",
       "result": {
@@ -165865,13 +165908,19 @@
         "T058",
         "T059"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T063",
       "issue": null,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794895982,
+        "progress": "claimed",
+        "session": "00e7c8b9-cd2a-4ec1-8943-1965dc518909",
+        "started_at": 1794892382
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [
@@ -165879,7 +165928,7 @@
         "execution-contract",
         "pilot-run"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Integrate nine-reference evidence and finish a fixed three-task development package"
     }
