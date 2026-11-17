@@ -126362,6 +126362,50 @@
         "submission": null,
         "task": "T063"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794902030,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "00e7c8b9-cd2a-4ec1-8943-1965dc518909",
+          "base": "main",
+          "epoch": 1,
+          "head": "4cf753af8df1289fb17c226a11cae7cba3e55996",
+          "merge_commit": "e49b6eb437efd16d009e96b3297115eba8a9e1ee",
+          "merged": false,
+          "pr": 181,
+          "same_repository": true,
+          "state": "open",
+          "task": "T063"
+        },
+        "op": "221927a3-887e-4cc4-8fe6-1865dc667bb2",
+        "pr": 181,
+        "session": "00e7c8b9-cd2a-4ec1-8943-1965dc518909",
+        "task": "T063"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794905452,
+          "progress": "Final clean source 4cf753a passed all 568 tests and repository quality; all four dependency audits passed. Three-task actual qualification and inactive 18-request package independently accepted, exact image promoted, public result/custody complete. Preparing owned branch push and T063 PR submission; T060/T011 broader and actual human gates remain incomplete.",
+          "session": "00e7c8b9-cd2a-4ec1-8943-1965dc518909",
+          "started_at": 1794892382
+        },
+        "op": "221927a3-887e-4cc4-8fe6-1865dc667bb2",
+        "state": "review",
+        "submission": {
+          "head": "4cf753af8df1289fb17c226a11cae7cba3e55996",
+          "pr": 181,
+          "submitted_at": 1794902030
+        },
+        "task": "T063"
+      }
     }
   ],
   "intake": {
@@ -132633,6 +132677,28 @@
           "submitted_at": 1794090496
         },
         "task": "T011"
+      }
+    },
+    "221927a3-887e-4cc4-8fe6-1865dc667bb2": {
+      "fingerprint": "abfe9bc60b0eb69a8a43136f875ae33e6bb03e0a9bae50e3cf1cb6371b300c6f",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794905452,
+          "progress": "Final clean source 4cf753a passed all 568 tests and repository quality; all four dependency audits passed. Three-task actual qualification and inactive 18-request package independently accepted, exact image promoted, public result/custody complete. Preparing owned branch push and T063 PR submission; T060/T011 broader and actual human gates remain incomplete.",
+          "session": "00e7c8b9-cd2a-4ec1-8943-1965dc518909",
+          "started_at": 1794892382
+        },
+        "op": "221927a3-887e-4cc4-8fe6-1865dc667bb2",
+        "state": "review",
+        "submission": {
+          "head": "4cf753af8df1289fb17c226a11cae7cba3e55996",
+          "pr": 181,
+          "submitted_at": 1794902030
+        },
+        "task": "T063"
       }
     },
     "222cc027-3e4b-4bbc-a6f1-adc77267b59e": {
@@ -172173,8 +172239,12 @@
         "execution-contract",
         "pilot-run"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "4cf753af8df1289fb17c226a11cae7cba3e55996",
+        "pr": 181,
+        "submitted_at": 1794902030
+      },
       "title": "Integrate nine-reference evidence and finish a fixed three-task development package"
     },
     "T064": {
