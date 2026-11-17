@@ -3328,6 +3328,50 @@
         "submission": null,
         "task": "T065"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794944433,
+      "command": {
+        "action": "submit",
+        "epoch": 2,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+          "base": "main",
+          "epoch": 2,
+          "head": "af8ef4f20bf3fad8d89322301cbe9bd48cd81486",
+          "merge_commit": "5a99d0e6994433b6a17f4768d0bd1558bf87835d",
+          "merged": false,
+          "pr": 186,
+          "same_repository": true,
+          "state": "open",
+          "task": "T065"
+        },
+        "op": "8db8b1f0-64d9-4a5f-96fa-38f9bfc05878",
+        "pr": 186,
+        "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+        "task": "T065"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794947335,
+          "progress": "Explicitly activated unchanged remaining 29 requests completed in10.799s; all30 total witnesses independently accepted (15reference passes,15designated AssertionError detections),32unique containers cleaned and8services unchanged. Original infrastructure receipt preserved with separately approved strict request0 adoption. Full590 tests and4audits pass. Public compact result/custody prepared; raw77files238216bytes retained. Waiting only shared QA185 requiredCI before strict-main publication, then final exact-head review/submission.",
+          "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+          "started_at": 1794936368
+        },
+        "op": "8db8b1f0-64d9-4a5f-96fa-38f9bfc05878",
+        "state": "review",
+        "submission": {
+          "head": "af8ef4f20bf3fad8d89322301cbe9bd48cd81486",
+          "pr": 186,
+          "submitted_at": 1794944433
+        },
+        "task": "T065"
+      }
     }
   ],
   "intake": {
@@ -28286,6 +28330,28 @@
         "task": "T008"
       }
     },
+    "8db8b1f0-64d9-4a5f-96fa-38f9bfc05878": {
+      "fingerprint": "3d6c531dcb970d4b0de04ea3543fb637e9ff5f28e137414c52a2b5e35d291a32",
+      "result": {
+        "action": "submit",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794947335,
+          "progress": "Explicitly activated unchanged remaining 29 requests completed in10.799s; all30 total witnesses independently accepted (15reference passes,15designated AssertionError detections),32unique containers cleaned and8services unchanged. Original infrastructure receipt preserved with separately approved strict request0 adoption. Full590 tests and4audits pass. Public compact result/custody prepared; raw77files238216bytes retained. Waiting only shared QA185 requiredCI before strict-main publication, then final exact-head review/submission.",
+          "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+          "started_at": 1794936368
+        },
+        "op": "8db8b1f0-64d9-4a5f-96fa-38f9bfc05878",
+        "state": "review",
+        "submission": {
+          "head": "af8ef4f20bf3fad8d89322301cbe9bd48cd81486",
+          "pr": 186,
+          "submitted_at": 1794944433
+        },
+        "task": "T065"
+      }
+    },
     "8deb15f5-1872-4427-b1ff-562d0e0af6a6": {
       "fingerprint": "4aa60ed1c3e53320fa5d043f428f7d96e4d6dc30c4f85606533ddbc281ea6ada",
       "result": {
@@ -50995,8 +51061,12 @@
         "execution-contract",
         "curation-validation"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "af8ef4f20bf3fad8d89322301cbe9bd48cd81486",
+        "pr": 186,
+        "submitted_at": 1794944433
+      },
       "title": "Qualify the remaining fifteen independent development materials"
     },
     "T066": {
