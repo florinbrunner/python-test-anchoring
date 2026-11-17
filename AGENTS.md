@@ -45,7 +45,10 @@ does not establish editorial quality. Preserve machine identifiers and quoted so
 
 - Preserve supplied source files. Record dated protocol amendments and exposure
   history before affected runs. The lead approves routine freezes; teammates must
-  understand the work. Required dataset/defect validation still uses two humans.
+  understand the work. Required dataset/defect validation still uses two humans. The prospective
+  [review-timing amendment](docs/research/protocol.md#prospective-human-review-timing)
+  permits preparation and generation before final verdicts only with the complete
+  pre-output freeze and technical evidence; pending batch outcomes stay quarantined.
 - Keep 20 development and 100 evaluation tasks disjoint; freeze selection, prompts,
   model/tokenizer revisions, environment, request schedule and scoring before evaluation.
 - Generation receives only its allowed specification/interface/context bundle:

@@ -5,6 +5,10 @@ patches, merging and queue reconciliation. A fresh review agent may do the inspe
 the lead remains accountable. Workers implement; they do not merge their own work.
 Human scientific responsibilities remain at the relevant dataset/protocol/deliverable
 checks, rather than becoming a separate approval ceremony on every engineering PR.
+The [prospective material-review timing](../research/protocol.md#prospective-human-review-timing)
+permits final verdicts after generation only with the approved pre-output freeze,
+technical evidence and batch outcome quarantine; engineering acceptance supplies
+none of the required actual human verdicts.
 
 ## One short review loop
 
