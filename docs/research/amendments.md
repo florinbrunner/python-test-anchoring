@@ -272,3 +272,49 @@ primary A–B decision rule, model settings and ordinary run/budget authority re
 as stated in the six clauses. This amendment authorizes no GPU launch, extra budget,
 download, license, paid API or shared-infrastructure changes. Codex supplied engineering
 and prose; this attribution is not an actual human material verdict or submission.
+
+## Staged primary and secondary freezes — November 17, 2026
+
+Author: Florin-authorized Codex implementation, T062. Florin approved the
+[unchanged four-clause proposal](../../records/curation/staged-freeze-amendment/proposal-v1.md)
+(3,553 bytes; SHA256
+`d1ba255ecf83af24fba99bad1e562c3782b98fd7fe4e43714c1264b087f785ca`).
+The [content-bound decision](../../records/curation/staged-freeze-amendment/owner-approval.json)
+retains the original native answer and source IDs. The lead directly verified
+“Approve this exact staged-freeze amendment (Recommended)” in progress chat
+`01a1b51d-4859-7783-9bc7-5c9a02469e3c`, turn
+`01a1e7ca-4294-7931-9e76-13120575276d`, user item
+`01a1e7ca-42c1-7633-8040-5052665263bc`, MCQ
+`call_849a6f8922884a469a6aa232f4208758`, item 0. The original proposal and
+`implementation_pending` decision field preserve their status when recorded.
+Adoption takes effect only through this task's reviewed integration, before any
+affected output; this entry is not another approval request.
+
+The [current staged-freeze contract](protocol.md#staged-primary-and-secondary-freezes)
+removes only the requirement that actual hidden-mutant and BugsInPy artifact bytes
+precede primary generation. Their methods, concrete targets and caps, deterministic
+selection, operators, eligibility and exclusions still freeze before the first
+primary output. Actual matched-panel artifacts freeze before the earliest original
+A/B outputs they reuse. T013 drops T017 as a prerequisite; T016 gains a direct T017
+prerequisite so BugsInPy cannot accidentally become ungated; T018 retains T017.
+Only those unstarted task specifications change. All attempted task specifications,
+gates and runtime records remain intact.
+
+Before this implementation, the three six-output Mbpp/4 development collections
+and their raw outputs/outcomes had already been observed by the lead: the twelve
+historical forbidden-suite zeros and the separate prospective six-suite assessment.
+The nine-reference engineering batch also completed 143 requests and 972 cases;
+that evidence is not model output or human scientific acceptance. Existing candidate
+exposure history remains in force. T062 inspects no actual candidate or held-out
+bodies, creates no secondary artifacts or affected request IDs, and does not declare
+development tuning, the 20/100 materials or any study freeze complete. Required
+secondary curator blindness must be established for each future set; an agent's
+prior access is not erased by adopting this amendment.
+
+Preserve every promised analysis, actual human review, independent assertion audit,
+primary A–B decision rule, all planned and attempted cells, Mbpp/429 oracle gate and
+historical policy. There is no output-informed repair, retrospective preregistration,
+new generation, GPU launch, additional budget, download, license or shared-service
+authority. Codex supplied engineering and prose; actual humans still verify and
+understand their contributions and revise submission-facing prose before coursework
+submission. November 19 readiness and November 26 recovery remain targets.

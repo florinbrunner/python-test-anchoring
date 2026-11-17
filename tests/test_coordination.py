@@ -3,6 +3,7 @@ import copy
 import hashlib
 import json
 import unittest
+from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
@@ -297,6 +298,39 @@ class TransportTests(unittest.TestCase):
 
 
 class CatalogTests(unittest.TestCase):
+    def test_primary_freeze_does_not_unlock_unfrozen_secondary_artifacts(self):
+        specs = json.loads((Path(__file__).resolve().parents[1] / "config/tasks.json").read_text())
+        state = initial(specs)
+        for task in state["tasks"].values():
+            task["state"] = "done"
+        for name in ("T013", "T014", "T016", "T017", "T018"):
+            state["tasks"][name]["state"] = "ready"
+            state["tasks"][name]["gate"] = None
+        claim = {
+            "action": "claim",
+            "task": "T013",
+            "op": "staged-freeze-claim01",
+            "session": "staged-freeze-session01",
+        }
+        # Primary freezing can proceed while secondary artifacts remain unready.
+        state, _ = transition(state, claim, "alice", 100, POLICY)
+        self.assertEqual(state["tasks"]["T013"]["state"], "leased")
+        state["tasks"]["T013"]["state"] = "done"
+        state["tasks"]["T014"]["state"] = "done"
+        # Even after primary generation, BugsInPy and final analysis remain gated.
+        for name in ("T016", "T018"):
+            isolated = copy.deepcopy(state)
+            for dependency in isolated["tasks"][name]["depends_on"]:
+                if dependency != "T017":
+                    isolated["tasks"][dependency]["state"] = "done"
+            with self.subTest(task=name), self.assertRaisesRegex(Rejected, "incomplete dependencies"):
+                transition(
+                    isolated, dict(claim, task=name, op=f"staged-{name}-claim01"), "alice", 100, POLICY
+                )
+        state["tasks"]["T017"]["state"] = "done"
+        state, _ = transition(state, dict(claim, task="T016", op="staged-T016-claim02"), "alice", 100, POLICY)
+        self.assertEqual(state["tasks"]["T016"]["state"], "leased")
+
     def test_pending_gate_description_refreshes_without_opening_it(self):
         specs = catalog(1)
         specs[0]["gate"] = "Old approval description"

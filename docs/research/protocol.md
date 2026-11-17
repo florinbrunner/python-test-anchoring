@@ -90,3 +90,51 @@ reviews, eligibility or expected cells. Report timing and invalidations. BugsInP
 reviews, independent assertion audits, primary A–B and its decision rule, isolation
 and individual run/budget authority remain required. All twelve historical zeros
 and their original policies remain unchanged.
+
+## Staged primary and secondary freezes
+
+The November 17, 2026 [amendment](amendments.md#staged-primary-and-secondary-freezes--november-17-2026)
+changes the timing of hidden-mutant and BugsInPy artifact preparation. The
+[exact owner-approved four clauses](../../records/curation/staged-freeze-amendment/proposal-v1.md)
+remain authoritative; the original proposal's inactive header is retained as history.
+This change supplies no missing materials, human verdicts or run authorization.
+
+Before the first primary output, freeze the complete 20/100 technical materials,
+automated reference and witness evidence, development tuning and exposure closure,
+allowed contexts, exact model/tokenizer/environment, prompts, response policy,
+settings, seeds, schedule, scoring, eligibility and primary A–B decision rule.
+Freeze the actual matched-panel tasks, B2 materials, donors, assignments,
+counterbalanced order, matching criteria and exact reuse identities before the
+earliest original A/B output that the panel will reuse. Later reuse does not move
+this freeze boundary past the original output.
+
+Also freeze the methods, scientifically justified target counts and caps,
+deterministic selection, mutation operators, eligibility and exclusion rules for
+hidden mutants, BugsInPy, second-model work and all promised secondary analyses
+before the first primary output. The existing caps alone are insufficient: the
+concrete targets and exclusions must be explicit and replayable without outputs.
+No smaller count, analysis reduction or deferral is chosen by this amendment.
+
+Primary generation need not wait for the actual hidden-mutant or BugsInPy bytes
+once those pre-output freezes hold. People and agents selecting or preparing each
+secondary set must remain blind to all relevant suites, model outputs, scores and
+outcome summaries until that set's actual artifacts freeze. Use existing records
+and procedural custody with dated exposure declarations; indirect summaries also
+count as exposure. Accidental exposure blocks the affected set pending explicit
+scientific disposition. Never use outcomes to select, repair or replace artifacts,
+or to label a retrospective record as a prospective freeze.
+
+Freeze each secondary artifact, applicable model/tokenizer/environment, request
+schedule and scoring input before its own affected generation or scoring. Preserve
+in-domain nonequivalence witnesses, equivalent/invalid-mutant exclusions, real-defect
+human reviews and separate reporting. T016 retains a direct T017 prerequisite for
+its BugsInPy work; T018 retains T017 before final analysis. These dependencies do
+not require hidden-mutant or BugsInPy bytes before T013's primary freeze.
+
+The approved human-review timing policy, all 120 actual two-human material reviews,
+matched controls, independent assertion audits, raw artifacts and planned/attempted
+denominators remain required. Mbpp/429's oracle-before-use gate, historical policies
+and outputs, source preservation and ordinary budget/launch permissions are unchanged.
+No additional GPU, download, license, paid service or shared infrastructure authority
+is granted. Existing run admission still requires reviewed, hash-bound freeze
+records and affirmative compute evidence; this amendment creates no active freeze.
