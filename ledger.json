@@ -115740,6 +115740,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794883485,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "03368e37-f928-43ec-9832-e2555d2009e2",
+          "base": "main",
+          "epoch": 1,
+          "head": "8828c328ae56a235afa6f5ab91007399e9ab938e",
+          "merge_commit": "30be741d953013cc512e54057d5ce55a0c064920",
+          "merged": true,
+          "pr": 175,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T059"
+        },
+        "op": "561d9e19-51c0-45ff-91ca-6b0c1b3b5ef0",
+        "pr": 175,
+        "task": "T059"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794886307,
+          "progress": "Final head 8828c328 fixes consolidated review finding: current all-120 human release required before final primary estimate; twelve targeted regressions pass, four audits pass; final full check finishing; exact immutable proposal and all attempted specs retained, no activation/material inspection",
+          "session": "03368e37-f928-43ec-9832-e2555d2009e2",
+          "started_at": 1794880667
+        },
+        "op": "561d9e19-51c0-45ff-91ca-6b0c1b3b5ef0",
+        "state": "done",
+        "submission": {
+          "head": "8828c328ae56a235afa6f5ab91007399e9ab938e",
+          "pr": 175,
+          "submitted_at": 1794882819
+        },
+        "task": "T059"
+      }
     }
   ],
   "intake": {
@@ -130370,6 +130412,28 @@
           "submitted_at": 1794018504
         },
         "task": "T007"
+      }
+    },
+    "561d9e19-51c0-45ff-91ca-6b0c1b3b5ef0": {
+      "fingerprint": "4cd44d735d9121dd8e77fd1e7412f02dac2e5c284528d57a7bb0f0359758c121",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794886307,
+          "progress": "Final head 8828c328 fixes consolidated review finding: current all-120 human release required before final primary estimate; twelve targeted regressions pass, four audits pass; final full check finishing; exact immutable proposal and all attempted specs retained, no activation/material inspection",
+          "session": "03368e37-f928-43ec-9832-e2555d2009e2",
+          "started_at": 1794880667
+        },
+        "op": "561d9e19-51c0-45ff-91ca-6b0c1b3b5ef0",
+        "state": "done",
+        "submission": {
+          "head": "8828c328ae56a235afa6f5ab91007399e9ab938e",
+          "pr": 175,
+          "submitted_at": 1794882819
+        },
+        "task": "T059"
       }
     },
     "5632d5c2-08bf-40c4-bc35-b7467a9b3ef4": {
@@ -159828,12 +159892,13 @@
         "session": "03368e37-f928-43ec-9832-e2555d2009e2",
         "started_at": 1794880667
       },
+      "merge_commit": "30be741d953013cc512e54057d5ce55a0c064920",
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "protocol-contract"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "8828c328ae56a235afa6f5ab91007399e9ab938e",
         "pr": 175,
