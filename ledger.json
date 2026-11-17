@@ -3280,6 +3280,27 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794943723,
+      "command": {
+        "action": "release",
+        "epoch": 4,
+        "note": "Exact reviewed 100-task/12-B2 packet adopted unchanged; narrow CPU-only tokenizer bridge implemented with existing rendering/allowlists, approved snapshot Git-blob/environment identity and offline tokenizer-only loading. Four focused inert/refusal tests,598-test discovery and quality gate pass. Actual CLI refuses inaccessible approved PACE cache before tokenizer import; no authenticated course socket, zero actual token counts/donor search/generation. Final panel, human suitability, tokenizer matching/assignments/reuse freeze remain incomplete; parent lead owns next authenticated CPU preflight and T064 adoption.",
+        "op": "d2fa7e96-eaea-4de8-bff3-0e6177ca5e34",
+        "session": "b0ca7ad4-c5ec-4192-8a5a-8910543b1fcb",
+        "task": "T012"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 4,
+        "lease": null,
+        "op": "d2fa7e96-eaea-4de8-bff3-0e6177ca5e34",
+        "state": "ready",
+        "submission": null,
+        "task": "T012"
+      }
     }
   ],
   "intake": {
@@ -38418,6 +38439,18 @@
         "task": "T041"
       }
     },
+    "d2fa7e96-eaea-4de8-bff3-0e6177ca5e34": {
+      "fingerprint": "274bea6a8acaac1d7c9ec99092534535d1dd0387c692135ea7d3139b43b4060e",
+      "result": {
+        "action": "release",
+        "epoch": 4,
+        "lease": null,
+        "op": "d2fa7e96-eaea-4de8-bff3-0e6177ca5e34",
+        "state": "ready",
+        "submission": null,
+        "task": "T012"
+      }
+    },
     "d3065d83-f45c-4208-9be2-86cb236b360f": {
       "fingerprint": "27ab9f6ed72bb74e7d588ccf2fff50558de8ea014374613bfa0b932d257f31d1",
       "result": {
@@ -48484,19 +48517,13 @@
       "id": "T012",
       "issue": 12,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794946430,
-        "progress": "claimed",
-        "session": "b0ca7ad4-c5ec-4192-8a5a-8910543b1fcb",
-        "started_at": 1794942830
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P1",
       "resources": [
         "evaluation-curation"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare 100 evaluation tasks and balanced two-variant panel"
     },
