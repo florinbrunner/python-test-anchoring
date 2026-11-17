@@ -113370,6 +113370,50 @@
         "submission": null,
         "task": "T057"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794874677,
+      "command": {
+        "action": "submit",
+        "epoch": 2,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "0aef5442-6ef3-45b5-9dd5-6c9ca07a2fe6",
+          "base": "main",
+          "epoch": 2,
+          "head": "a50bdbd225ab40da8fadcbe9f3985dfd650cebee",
+          "merge_commit": "777f765838f338c94522d47678b80ca595907a7d",
+          "merged": false,
+          "pr": 173,
+          "same_repository": true,
+          "state": "open",
+          "task": "T057"
+        },
+        "op": "bcd7e82b-6913-4082-a398-5545af953134",
+        "pr": 173,
+        "session": "0aef5442-6ef3-45b5-9dd5-6c9ca07a2fe6",
+        "task": "T057"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794878211,
+          "progress": "Final archive/replay/promotion delta committed a50bdbd; full make check passed 530 tests, final quality scan and all four audit locks passed; preparing exact-head PR submission.",
+          "session": "0aef5442-6ef3-45b5-9dd5-6c9ca07a2fe6",
+          "started_at": 1794873614
+        },
+        "op": "bcd7e82b-6913-4082-a398-5545af953134",
+        "state": "review",
+        "submission": {
+          "head": "a50bdbd225ab40da8fadcbe9f3985dfd650cebee",
+          "pr": 173,
+          "submitted_at": 1794874677
+        },
+        "task": "T057"
+      }
     }
   ],
   "intake": {
@@ -143396,6 +143440,28 @@
         "task": "T056"
       }
     },
+    "bcd7e82b-6913-4082-a398-5545af953134": {
+      "fingerprint": "5bd6e61ce39646599c3eb21c6c6377b17a168fddab2142176f7a74b0245e1642",
+      "result": {
+        "action": "submit",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794878211,
+          "progress": "Final archive/replay/promotion delta committed a50bdbd; full make check passed 530 tests, final quality scan and all four audit locks passed; preparing exact-head PR submission.",
+          "session": "0aef5442-6ef3-45b5-9dd5-6c9ca07a2fe6",
+          "started_at": 1794873614
+        },
+        "op": "bcd7e82b-6913-4082-a398-5545af953134",
+        "state": "review",
+        "submission": {
+          "head": "a50bdbd225ab40da8fadcbe9f3985dfd650cebee",
+          "pr": 173,
+          "submitted_at": 1794874677
+        },
+        "task": "T057"
+      }
+    },
     "bd08a1d6-16ea-42bc-97a6-b125ad6e1934": {
       "fingerprint": "3225455454804de17814ed063b501b9115dff8a8d977a8f8bc4e5ce265e0a2c6",
       "result": {
@@ -157047,8 +157113,12 @@
         "execution-contract",
         "curation-validation"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "a50bdbd225ab40da8fadcbe9f3985dfd650cebee",
+        "pr": 173,
+        "submitted_at": 1794874677
+      },
       "title": "Finish nine-reference admission and one-control resource qualification"
     }
   }
