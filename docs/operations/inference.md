@@ -587,3 +587,16 @@ feeds `snapshot --prepared-sha256 SHA --index PATH --reviewed-index-sha256 SHA`
 only after independent actual outer-receipt and attribution review. Byte admission
 supplies no Python validity or scientific inference. Historical protocols and their
 twelve zeros remain separate and unchanged.
+
+The prospective collection now has a separately reviewed completed assessment:
+[the six-cell result](../../records/pilot/prospective-7122602-review/actual-assessment.json)
+is A: 0/3 and B: 0/3, with five `reference_failed` cells and one restricted-grammar
+`forbidden` cell at B, seed 11. All twelve outer requests completed without
+infrastructure failure; all twenty-four probe/request containers had verified
+boundaries and cleanup. Input/assertion attribution remains unresolved for the
+five reference-failing suites. This result supplies no anchoring inference.
+The original disabled plan remains a historical preparation record, not live run
+authority. Canonical BODY and gate files are parked again; retained-artifact
+scoring reads the durable root without restoration or Docker. See the
+[custody and replay record](../../records/pilot/prospective-7122602-review/README.md)
+for exact artifact identities and the existing read-only scoring command.

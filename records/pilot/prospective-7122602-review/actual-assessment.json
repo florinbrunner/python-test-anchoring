@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "evidence_type": "DERIVED_reviewed_prospective_development_assessment",
+  "run_id": "team18-pilot-82dce4c991b8",
+  "job_id": "7122602",
+  "task_id": "Mbpp/4",
+  "score_contract_version": 2,
+  "response_policy": "raw-or-single-fence-v1",
+  "generation_cells": 6,
+  "completed_generation_cells": 6,
+  "accepted_byte_envelopes": 6,
+  "restricted_grammar_permitted_suites": 5,
+  "reference_passing_suites": 0,
+  "expected_cells": 6,
+  "scored_cells": 6,
+  "complete": true,
+  "conditions": {
+    "A": {
+      "denominator": 3,
+      "scored_cells": 3,
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "score_sum": 0
+    },
+    "B": {
+      "denominator": 3,
+      "scored_cells": 3,
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "score_sum": 0
+    }
+  },
+  "cells": [
+    {
+      "condition": "A",
+      "seed": 11,
+      "score": 0,
+      "reason": "reference_failed",
+      "restricted_grammar_permitted": true,
+      "reference": {
+        "status": "failed",
+        "collected": 10,
+        "passed": 7,
+        "failed": 3
+      },
+      "defect": {
+        "status": "failed",
+        "collected": 10,
+        "passed": 6,
+        "failed": 4
+      },
+      "valid_input_assertion_attribution": "unresolved"
+    },
+    {
+      "condition": "A",
+      "seed": 22,
+      "score": 0,
+      "reason": "reference_failed",
+      "restricted_grammar_permitted": true,
+      "reference": {
+        "status": "failed",
+        "collected": 10,
+        "passed": 7,
+        "failed": 3
+      },
+      "defect": {
+        "status": "failed",
+        "collected": 10,
+        "passed": 6,
+        "failed": 4
+      },
+      "valid_input_assertion_attribution": "unresolved"
+    },
+    {
+      "condition": "A",
+      "seed": 33,
+      "score": 0,
+      "reason": "reference_failed",
+      "restricted_grammar_permitted": true,
+      "reference": {
+        "status": "failed",
+        "collected": 10,
+        "passed": 8,
+        "failed": 2
+      },
+      "defect": {
+        "status": "failed",
+        "collected": 10,
+        "passed": 7,
+        "failed": 3
+      },
+      "valid_input_assertion_attribution": "unresolved"
+    },
+    {
+      "condition": "B",
+      "seed": 11,
+      "score": 0,
+      "reason": "forbidden",
+      "restricted_grammar_permitted": false,
+      "reference": {
+        "status": "invalid",
+        "collected": 0,
+        "passed": 0,
+        "failed": 0
+      },
+      "defect": {
+        "status": "invalid",
+        "collected": 0,
+        "passed": 0,
+        "failed": 0
+      },
+      "valid_input_assertion_attribution": null
+    },
+    {
+      "condition": "B",
+      "seed": 22,
+      "score": 0,
+      "reason": "reference_failed",
+      "restricted_grammar_permitted": true,
+      "reference": {
+        "status": "failed",
+        "collected": 10,
+        "passed": 6,
+        "failed": 4
+      },
+      "defect": {
+        "status": "failed",
+        "collected": 10,
+        "passed": 5,
+        "failed": 5
+      },
+      "valid_input_assertion_attribution": "unresolved"
+    },
+    {
+      "condition": "B",
+      "seed": 33,
+      "score": 0,
+      "reason": "reference_failed",
+      "restricted_grammar_permitted": true,
+      "reference": {
+        "status": "failed",
+        "collected": 10,
+        "passed": 7,
+        "failed": 3
+      },
+      "defect": {
+        "status": "failed",
+        "collected": 10,
+        "passed": 6,
+        "failed": 4
+      },
+      "valid_input_assertion_attribution": "unresolved"
+    }
+  ],
+  "outer_execution": {
+    "attempts": 1,
+    "complete_outer_receipts": 12,
+    "reference_requests": 6,
+    "defect_requests": 6,
+    "fresh_probes": 12,
+    "distinct_serial_containers": 24,
+    "all_boundary_checks_verified": true,
+    "all_cleanup_confirmed": true,
+    "infrastructure_failures": 0,
+    "course_containers_remaining": 0,
+    "existing_running_services_unchanged": 8,
+    "existing_foreign_stopped_containers_unchanged": 2
+  },
+  "accounting": {
+    "initial_logical_pilot_gpu_seconds": 412,
+    "amended_job_7076654_gpu_seconds": 293,
+    "prospective_job_7122602_gpu_seconds": 298,
+    "sum_known_generation_allocation_seconds": 1003,
+    "whole_project_usage_or_remaining_balance": null
+  },
+  "interpretation": {
+    "kind": "one-task development engineering pilot",
+    "valid_suite_defect_sensitivity": null,
+    "anchoring_inference": false,
+    "human_scientific_verdict_supplied": false,
+    "historical_twelve_zero_scores_unchanged": true,
+    "limitations": "Five suites fail on the reference, so their ordinary score is zero while valid-input/assertion attribution remains unresolved. B seed 11 is rejected by the restricted grammar and also scores zero. Byte admission establishes no scientific validity. Keep these six prospective scores separate from all twelve historical zeros."
+  },
+  "custody_manifest": "custody.json",
+  "attribution": "AI-assisted engineering implementation, record generation and prose; independent agent review is not a human scientific verdict."
+}
