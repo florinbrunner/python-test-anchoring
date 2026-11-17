@@ -6,9 +6,12 @@ import copy
 import hashlib
 import io
 import json
+import runpy
+import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
 from pathlib import Path
 from unittest.mock import patch
 
@@ -16,9 +19,86 @@ from scripts.curation import build_supplement as builder
 from scripts.curation import development_materials_batch02 as batch
 from scripts.curation import validate_development_materials_batch02 as driver
 from src.test_anchoring.execution import restricted_image
+from src.test_anchoring.execution.restricted_launcher import DockerControl
 
 
 class RemainingDevelopmentTests(unittest.TestCase):
+    def test_module_cli_uses_profiled_canonical_builder_and_restores_on_refusal(self):
+        plan, _ = driver.verified_plan()
+        self.assertFalse(plan["build_authorized"])
+        self.assertFalse(plan["execution_authorized"])
+        before = (
+            copy.deepcopy(restricted_image.DEPENDENCY_BASE),
+            copy.deepcopy(builder.DEPENDENCY_BASE),
+            list(builder.SMALL_BATCH_TAG_COMMAND),
+        )
+        metadata_calls = []
+
+        class MetadataBoundary(Exception):
+            pass
+
+        class InertControl(DockerControl):
+            def __init__(self):
+                super().__init__(["unused"], {})
+
+            def metadata(self, arguments, *, seconds=10):
+                metadata_calls.append(arguments)
+                raise MetadataBoundary("inert metadata boundary; no Docker")
+
+            def command(self, arguments, *, seconds=10):
+                raise AssertionError("no Docker command permitted")
+
+        def inspect_dispatch(operator, reviewed_plan, *, target):
+            self.assertEqual(operator, plan["build_operator_sha256"])
+            self.assertEqual(reviewed_plan, driver.common.digest(driver.common.encoded(plan)))
+            self.assertEqual(target, batch.TARGET)
+            self.assertEqual(builder.DEPENDENCY_BASE, plan["dependency_base"])
+            self.assertEqual(builder.SMALL_BATCH_TAG_COMMAND, plan["dependency_tag_command"])
+            self.assertEqual(restricted_image.DEPENDENCY_BASE, plan["dependency_base"])
+            with (
+                patch.object(ast, "parse", side_effect=AssertionError("no host candidate parser")),
+                patch.object(builtins, "compile", side_effect=AssertionError("no host candidate compiler")),
+            ):
+                control = InertControl()
+                with self.assertRaisesRegex(MetadataBoundary, "inert metadata boundary"):
+                    builder.prepare_cached_dependency(control, plan)
+                self.assertEqual(metadata_calls[-1][-1], batch.DEPENDENCY_BASE["image_id"])
+                for field, message in (
+                    ("dependency_base", "cached dependency identity differs"),
+                    ("dependency_tag_command", "cached dependency tag command differs"),
+                ):
+                    changed = {**plan, field: "synthetic changed value"}
+                    with self.assertRaisesRegex(ValueError, message):
+                        builder.prepare_cached_dependency(control, changed)
+                self.assertEqual(len(metadata_calls), 1)
+            raise RuntimeError("synthetic interruption before build body")
+
+        argv = [
+            driver.common.digest(driver.common.encoded(plan)) if part == "$PLAN_SHA256" else part
+            for part in plan["build_operator_command"][2:]
+        ]
+        with (
+            warnings.catch_warnings(),
+            patch.object(sys, "argv", argv),
+            patch.object(subprocess, "Popen", side_effect=AssertionError("no processes permitted")),
+            patch.object(builder, "capture", side_effect=AssertionError("no Docker effects")),
+            patch.object(builder, "_build", side_effect=inspect_dispatch) as dispatch,
+        ):
+            # runpy warns because the test also imports the canonical API for interception.
+            warnings.filterwarnings("ignore", category=RuntimeWarning, module="runpy")
+            with self.assertRaisesRegex(RuntimeError, "synthetic interruption before build body"):
+                runpy.run_module("scripts.curation.build_supplement", run_name="__main__", alter_sys=True)
+            dispatch.assert_called_once()
+        self.assertFalse(batch._ACTIVE)
+        self.assertEqual(
+            before,
+            (
+                restricted_image.DEPENDENCY_BASE,
+                builder.DEPENDENCY_BASE,
+                builder.SMALL_BATCH_TAG_COMMAND,
+            ),
+        )
+
     def test_cli_plan_equals_api_and_retained_bytes_without_effects(self):
         with (
             patch.object(ast, "parse", side_effect=AssertionError("no host candidate parser")),

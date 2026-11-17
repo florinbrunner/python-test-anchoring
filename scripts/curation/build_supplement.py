@@ -304,6 +304,7 @@ def _build(
         "development-materials-batch02": "records/curation/development-materials-batch-02-validation",
     }[target]
     plan_name = "plan.json" if target == "mbpp4-supplement" else "execution-plan.json"
+    receipt_name = "build-02.json" if target == "development-materials-batch02" else "build-01.json"
     operator = ordinary_bytes(Path(__file__))
     require(digest(operator) == reviewed_operator_sha256, "operator differs from reviewed bytes")
     records = ROOT / records_name
@@ -354,7 +355,7 @@ def _build(
             )
             if target == "development-materials-batch02":
                 private_build = Path(
-                    "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T065/build-01"
+                    "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T065/build-02"
                 )
             require(
                 private_build.resolve() == private_build and private_build.parent.is_dir(),
@@ -362,7 +363,7 @@ def _build(
             )
             private_build.mkdir(mode=0o700)
             records = private_build
-        with (records / "build-01.json").open("xb") as stream:
+        with (records / receipt_name).open("xb") as stream:
             receipt = Receipt(stream)
             receipt.event(
                 "reservation",
@@ -584,7 +585,7 @@ def _build(
                         )
                 receipt.finish(complete=complete, failure=failure)
     return {
-        "receipt": str(records / "build-01.json")
+        "receipt": str(records / receipt_name)
         if target
         in {"reference-batch04-qualification", "development-small-batch01", "development-materials-batch02"}
         else f"{records_name}/build-01.json",
@@ -617,4 +618,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    from scripts.curation import build_supplement as canonical_builder
+
+    raise SystemExit(canonical_builder.main())

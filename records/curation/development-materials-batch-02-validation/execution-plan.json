@@ -4,7 +4,7 @@
   "evidence_type": "fixed fifteen-task material engineering plan; no new execution evidence",
   "research_approval": false,
   "whole_T060_complete": false,
-  "build_authorized": true,
+  "build_authorized": false,
   "execution_authorized": false,
   "build_target": "development-materials-batch02",
   "materials_manifest_sha256": "sha256:0dfdb82cffb2fffd00cff409ce4e5b37f9cf7baa63eaadb4983550ba78b29f83",
@@ -32,8 +32,8 @@
   "adopted_nine_reference_executed_source": "git:692d73a3c454f1b752781d4aa43c0a02f3ab08bd",
   "retained_prior_image_sha256": "sha256:225a794f615d85a6c1e758d28fd8a0e8755789612c803ad6193929e1e5c88630",
   "baseline_verifier_sha256": "sha256:4d39b2d50da7aeff9236a47a47d21da1d43ebd4af171f3aef5d1e088112cc126",
-  "driver_sha256": "sha256:615a6c24e9b02ee9143ed3320ea6ce657282e7b1febb64b25eb6537f796301e3",
-  "build_operator_sha256": "sha256:60dc7287d55e11e970f190d9b0a8dd6fb576104dcef39e9e434f8c9929ed84fa",
+  "driver_sha256": "sha256:0fb49438f4cdef4e65d04545918acf4e19433f2086d76be2c2fb60be850bb7a4",
+  "build_operator_sha256": "sha256:7b2a77db809921440424e7f6a053cfc026008b882952478351dd032e0afa8473",
   "build_operator_command": [
     "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python3.12",
     "-m",
@@ -41,7 +41,7 @@
     "--target",
     "development-materials-batch02",
     "--reviewed-operator-sha256",
-    "sha256:60dc7287d55e11e970f190d9b0a8dd6fb576104dcef39e9e434f8c9929ed84fa",
+    "sha256:7b2a77db809921440424e7f6a053cfc026008b882952478351dd032e0afa8473",
     "--reviewed-plan-sha256",
     "$PLAN_SHA256"
   ],
@@ -182,11 +182,11 @@
     "config/sandbox/reusable-build-02.json": "5838e0fbb287d47a2cda992a0a8d4f8747cf664c913b2189e05d0fa8e53b064c",
     "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
     "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
-    "scripts/curation/build_supplement.py": "60dc7287d55e11e970f190d9b0a8dd6fb576104dcef39e9e434f8c9929ed84fa",
+    "scripts/curation/build_supplement.py": "7b2a77db809921440424e7f6a053cfc026008b882952478351dd032e0afa8473",
     "scripts/curation/development_materials_batch02.py": "4d39b2d50da7aeff9236a47a47d21da1d43ebd4af171f3aef5d1e088112cc126",
     "scripts/curation/development_small_batch01.py": "916df97b93ea3307b3a40f8d13713a638a7811a0568c32d280244ec0ee97045a",
     "scripts/curation/supplement_mbpp4.py": "c4f9b7d26802102b61468246eb052688d835c1391b742938f2aeef2ed65cbdf2",
-    "scripts/curation/validate_development_materials_batch02.py": "615a6c24e9b02ee9143ed3320ea6ce657282e7b1febb64b25eb6537f796301e3",
+    "scripts/curation/validate_development_materials_batch02.py": "0fb49438f4cdef4e65d04545918acf4e19433f2086d76be2c2fb60be850bb7a4",
     "scripts/curation/validate_mbpp4.py": "15d0299a548a9feca32141a2d7882002d6b8267f85b711f17906a9bab910dbef",
     "src/test_anchoring/execution/docker_probe.py": "280e306c56f9a56a2c5c7ae0019531c505b3c7322d5d05e5efb047c940819491",
     "src/test_anchoring/execution/preflight.py": "b28df51c32dad4da0839bb94634533716ce9168470e6c534c7e56d2496e91f27",
@@ -198,7 +198,11 @@
   "image_manifest_path": "records/curation/development-materials-batch-02-validation/image.json",
   "image_manifest_sha256": null,
   "image_status": "Absent; no build or runtime proof claimed.",
-  "private_build_evidence": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T065/build-01",
+  "prior_build_refusal": {
+    "path": "records/curation/development-materials-batch-02-validation/build-01-refusal.json",
+    "sha256": "sha256:713814b3902ee04c841b8eb421f1ec41b5128c0ac222a855648aca5ab1720a6d"
+  },
+  "private_build_evidence": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T065/build-02",
   "private_attempt_evidence": "/Users/florinbrunner/Documents/CSE 8803/course-project/.agent-state/T065/material-attempt-01",
   "probe_count": 1,
   "request_count": 30,
@@ -708,5 +712,5 @@
   "retention": "One COPY-only cached dependency-image derivative build with --network=none/--pull=false, no installer/download path, and one separately activated serial qualification attempt. One fresh probe then identical witness assertions against each original reference and designated bug: reference PASS and bug assertion FAIL are predeclared expected outcomes. Preserve all raw/partial reports and denominators before interpretation. Stop unexpected outcomes, resource insufficiency, timeout, infrastructure, identity, boundary or cleanup uncertainty; no retry, repair, changed oracle or larger limits.",
   "exposure": "The fifteen specifications/references and inherited reference outcomes were exposed before fixed selection/material preparation. New defect/witness suites have not run. The prior 143-request batch and its repeated Lucas control remain retained and must never rerun here.",
   "scientific_limit": "Technical preparation only. Empty human reviews stay empty; authentic two-human domain/reference/defect/witness adoption and all-20 closure remain separate. Mbpp/429 stays excluded behind its oracle gate. No model, held-out, GPU, license, download, paid or launch authority.",
-  "next_action": "Independent exact source/plan/command review and affirmative lead activation before one cache-only build; actual image/capacity/boundary review and separate execution activation before the one probe plus thirty requests."
+  "next_action": "Build and execution are disabled after the preserved build-01 prebuild refusal. Independent exact corrected source/plan/command review and new affirmative lead activation are required before any distinct build-02 invocation; the prior activation cannot be reused. Actual image/capacity/boundary review and separate execution activation remain required before the one probe plus thirty requests."
 }

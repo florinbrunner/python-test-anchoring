@@ -35,7 +35,7 @@ IMAGE_KEYS = (
     "dependency_base",
     "source_map",
 )
-BUILD_AUTHORIZED = True
+BUILD_AUTHORIZED = False
 EXECUTION_AUTHORIZED = False
 
 
@@ -98,7 +98,11 @@ def _inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         "image_status": "Absent; no build or runtime proof claimed."
         if image_digest is None
         else "Cached-build candidate; fresh boundary proof remains required.",
-        "private_build_evidence": str(PRIVATE_RECORDS / "build-01"),
+        "prior_build_refusal": {
+            "path": f"{RECORDS}/build-01-refusal.json",
+            "sha256": common.digest(baseline.read(f"{RECORDS}/build-01-refusal.json")),
+        },
+        "private_build_evidence": str(PRIVATE_RECORDS / "build-02"),
         "private_attempt_evidence": str(PRIVATE_RECORDS / "material-attempt-01"),
         "probe_count": 1,
         "request_count": 30,
@@ -123,7 +127,7 @@ def _inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         "retention": "One COPY-only cached dependency-image derivative build with --network=none/--pull=false, no installer/download path, and one separately activated serial qualification attempt. One fresh probe then identical witness assertions against each original reference and designated bug: reference PASS and bug assertion FAIL are predeclared expected outcomes. Preserve all raw/partial reports and denominators before interpretation. Stop unexpected outcomes, resource insufficiency, timeout, infrastructure, identity, boundary or cleanup uncertainty; no retry, repair, changed oracle or larger limits.",
         "exposure": "The fifteen specifications/references and inherited reference outcomes were exposed before fixed selection/material preparation. New defect/witness suites have not run. The prior 143-request batch and its repeated Lucas control remain retained and must never rerun here.",
         "scientific_limit": "Technical preparation only. Empty human reviews stay empty; authentic two-human domain/reference/defect/witness adoption and all-20 closure remain separate. Mbpp/429 stays excluded behind its oracle gate. No model, held-out, GPU, license, download, paid or launch authority.",
-        "next_action": "Independent exact source/plan/command review and affirmative lead activation before one cache-only build; actual image/capacity/boundary review and separate execution activation before the one probe plus thirty requests.",
+        "next_action": "Build and execution are disabled after the preserved build-01 prebuild refusal. Independent exact corrected source/plan/command review and new affirmative lead activation are required before any distinct build-02 invocation; the prior activation cannot be reused. Actual image/capacity/boundary review and separate execution activation remain required before the one probe plus thirty requests.",
     }
     return plan, requests
 
