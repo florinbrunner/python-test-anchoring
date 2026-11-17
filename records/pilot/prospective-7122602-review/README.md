@@ -79,3 +79,29 @@ newer readers may add metadata without changing these legacy version 2 decisions
 The fixed source, record generation and prose are AI-assisted contributions.
 Humans must still verify and understand their contributions and substantially
 revise AI prose before coursework submission.
+
+## Post-run explanation of the reference failures
+
+The separate [text/JSON diagnostic](diagnostic.json) accounts for fifteen failed
+reference tests: twelve invent exception behavior outside the declared domain,
+and three use wrong expected outputs on valid inputs. The domain requires a list
+of integers excluding Boolean values and an integer n with `0 < n < len(nums)`.
+The invalid exception tests use zero, negative or oversized n values, or a string
+input. Two valid negative-number cases expect the wrong descending order, and a
+third invents repeated output values. Correct outputs in the diagnostic come from
+the specification and reference source; the runtime did not print return values.
+These counts concern failed cases only, not every out-of-domain call in the suites.
+
+Each executable suite also contains one valid duplicate-value assertion that passes
+on the reference and fails on the defect. We still retain the whole-suite zeros
+because other tests fail. B at seed 11 has a separate restricted-grammar rejection.
+This explains the observed failures without evidence of a reference/harness fault;
+it does not prove universal correctness, resolve formal scientific attribution or
+establish anchoring. No generated test, policy or score changed.
+
+The simplest next step is to finish integration and proceed with the already-planned
+technical material batch and 143-request driver throughput work under their existing
+gates. A nonzero pilot result is not a pipeline readiness requirement. A future
+prompt clarification is optional and needs a new dated prospective tuning version
+and owner decision; these failures do not require a parser expansion, reference
+change, suite repair or repeated GPU run.

@@ -125,3 +125,15 @@ and 293 seconds for job 7076654 remain unchanged, giving 1,003 known seconds for
 these three logical development runs. This is not a whole-project usage total or
 remaining balance. All twelve historical zeros remain unchanged and separate from
 the six prospective zeros. No run, retry or regeneration is authorized by this result.
+
+A separate [post-run engineering diagnostic](../../records/pilot/prospective-7122602-review/diagnostic.json)
+explains fifteen failed reference tests: twelve expected exceptions outside the
+declared input domain, and three used wrong expected outputs on valid inputs.
+Correct values were derived from the frozen specification and reference source;
+they were not newly observed runtime outputs. Each executable suite also contains
+one valid duplicate-value assertion that passes on the reference and fails on the
+defect, but the other failures keep the whole-suite score at zero. The formal
+assessments and unresolved attribution remain unchanged. These observations do
+not indicate a reference/harness fix or justify repairing and rescoring suites.
+Integration and already-planned technical material preparation can proceed under
+their existing gates without requiring a positive pilot score.
