@@ -1,0 +1,238 @@
+{
+  "activation_gates": {
+    "actual_runtime_or_tokenizer_loaded": false,
+    "authentic_human_verdicts_provided": 0,
+    "authentic_human_verdicts_required": 6,
+    "budget_basis": "One proposed additional inclusive 3600-GPU-second allocation; charge setup, idle time and failures in full. No owner budget approval or whole-project balance claim.",
+    "manual_command_executed": false,
+    "owner_run_budget_approved": false,
+    "proposed_inclusive_gpu_seconds": 3600,
+    "rendered_token_checks": "Pending existing manual PACE checkpoint/environment/tokenizer preflight; synthetic unit rendering is not actual feasibility evidence.",
+    "review_route": "default_two_humans"
+  },
+  "archive": {
+    "bytes": 235758,
+    "member_count": 20,
+    "members_sha256": {
+      "SOURCE_COMMIT": "sha256:fa56aa062432c6922e4e1f0e5c86b05e153a27b1f84a1a7c3ba851ce9f7b1b6f",
+      "config/models.json": "sha256:c0f1beb60e1a91ca412305a85617e05467354de3b96d15febdb0fc9028b0c859",
+      "config/research.json": "sha256:ef974e656b106329a0f51778ac5b8a3783a8c005f811770873d0322d921b67d3",
+      "prompts/standard-v1.json": "sha256:d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d",
+      "public-inputs/environment.json": "sha256:91a3f0018cd061107711bf5a1e96d3a5af31554e0c78ab5e91c140cc044dafd0",
+      "public-inputs/inputs.json": "sha256:95f312d04525c04f8ddc1472ea1761f5db4e6ef3c2f746ac2b223794584d26b3",
+      "requirements/inference.txt": "sha256:070d99017cdd6a47317d663a034844bc5660ca3a49d5435301ca97731ae017f2",
+      "scripts/pilot/__init__.py": "sha256:4b8ec6bb0ff7959d044c305f605a8367758379ddfef6d791231792482712b621",
+      "scripts/pilot/followup.py": "sha256:0b407812009eb8d7d8b90bf712d92db43b203f061b0c1eae6bc40bdc9c2d6702",
+      "scripts/pilot/one_task.py": "sha256:476f630821e3aa32024bd75850051eee3b30d06e6b8d5098daf2957f6efe074c",
+      "scripts/pilot/one_task.sbatch": "sha256:905d39afadb64ba205f732699399743fbb489e19b77ff3767c9fd7558a91cb39",
+      "scripts/slurm/__init__.py": "sha256:6a7ca03136846c29b51dd1c7edb78a969ec787aba150725005b7b5b5135d007f",
+      "scripts/slurm/pilot.py": "sha256:f8b2dbbfae524d5c63dee243644d1c46ee7bbc9e84d4a8ac33b1d322a97a5094",
+      "source-files.json": "sha256:e2e2e48d75efb0243e90a6572717cff2b744bf4705b711ab3308a65b4b8a4c38",
+      "src/test_anchoring/inference/__init__.py": "sha256:f0316c954c1b277cd749a93244517ba7b8c720734d75beef8a0b34846c1454d7",
+      "src/test_anchoring/inference/adapter.py": "sha256:27c7e79279f5edd5c55075f99b9dabef491d0e3a7e13e761253dcf65b6758292",
+      "src/test_anchoring/inference/manifest.py": "sha256:30250150a1279b056fc9d4d0ac70e7dfbcb96192f839268aa702776c414aeeed",
+      "src/test_anchoring/inference/response_envelope.py": "sha256:1089c72961ed2bad1bf6331143696def423e1b5ee009a947984ec353f9570242",
+      "src/test_anchoring/inference/secondary.py": "sha256:ca9e768e221cbe2c66ec46c5be42c1432335a4c71e1cc3ee63715ce32985f618",
+      "src/test_anchoring/inference/vllm_backend.py": "sha256:02257756ab851555bbcde809ff8880d4a3c3ba308868da43de9ef5334c686d7d"
+    },
+    "path": "source.tar.gz",
+    "sha256": "sha256:e88aca174dde0a7e0176cf261ecc918d482aaa070380ce3538c3aa15cdd44906",
+    "source_member_count": 16
+  },
+  "canonical_task_order": [
+    "Mbpp/100",
+    "Mbpp/555",
+    "Mbpp/77"
+  ],
+  "conditions": [
+    "A",
+    "B"
+  ],
+  "environment": {
+    "checkpoint_evidence": "records/compute/development-small-batch-01/checkpoint-evidence.json",
+    "sha256": "sha256:91a3f0018cd061107711bf5a1e96d3a5af31554e0c78ab5e91c140cc044dafd0",
+    "source": "/home/hice1/fbrunner3/python-test-anchoring/setup-43838b0c-e985-46aa-a423-e0c4e4b83b94/environment.json"
+  },
+  "evidence_type": "Inactive fixed three-task development generation package",
+  "generation_boundary": {
+    "image_schema_curation_evaluator_records_in_archive": false,
+    "inventory": "source-files.json",
+    "public_inputs": "public-inputs/inputs.json",
+    "reference_or_witness_data_in_public_bundles": false
+  },
+  "model": {
+    "chat_template_sha256": "sha256:e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+    "name": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "tokenizer_revision": "0e9e39f249a16976918f6564b8830bc894c89659"
+  },
+  "package_custody": ".agent-state/T063/pace-package-01",
+  "planned_allocations": 1,
+  "planned_backend_instances": 1,
+  "planned_requests": 18,
+  "planned_shards": 1,
+  "private_evidence_sha256": {
+    "approval-template.json": "sha256:8f560eca7adb9a38144c852ead52042890114887bbea9fab937547d19814bb2d",
+    "boundary-audit.json": "sha256:61f2db216b21bb9377609500359052cf21137249af48b16c730b1db11a1a3b8c",
+    "package.json": "sha256:e30a2f768a5257f0acf904e4d539b023442a2027f5aa59c7112f16834beff90c",
+    "paste-in-pace.sh": "sha256:7f8cba41b464793fc075a7f2d9475447ae987801a76a88f5f87553326aad8790"
+  },
+  "prompt": {
+    "path": "prompts/standard-v1.json",
+    "sha256": "sha256:d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d"
+  },
+  "request_schedule": [
+    {
+      "condition": "A",
+      "ordinal": 0,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/100/A/11",
+      "seed": 11,
+      "task_id": "Mbpp/100"
+    },
+    {
+      "condition": "A",
+      "ordinal": 1,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/100/A/22",
+      "seed": 22,
+      "task_id": "Mbpp/100"
+    },
+    {
+      "condition": "A",
+      "ordinal": 2,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/100/A/33",
+      "seed": 33,
+      "task_id": "Mbpp/100"
+    },
+    {
+      "condition": "B",
+      "ordinal": 3,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/100/B/11",
+      "seed": 11,
+      "task_id": "Mbpp/100"
+    },
+    {
+      "condition": "B",
+      "ordinal": 4,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/100/B/22",
+      "seed": 22,
+      "task_id": "Mbpp/100"
+    },
+    {
+      "condition": "B",
+      "ordinal": 5,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/100/B/33",
+      "seed": 33,
+      "task_id": "Mbpp/100"
+    },
+    {
+      "condition": "A",
+      "ordinal": 6,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/555/A/11",
+      "seed": 11,
+      "task_id": "Mbpp/555"
+    },
+    {
+      "condition": "A",
+      "ordinal": 7,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/555/A/22",
+      "seed": 22,
+      "task_id": "Mbpp/555"
+    },
+    {
+      "condition": "A",
+      "ordinal": 8,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/555/A/33",
+      "seed": 33,
+      "task_id": "Mbpp/555"
+    },
+    {
+      "condition": "B",
+      "ordinal": 9,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/555/B/11",
+      "seed": 11,
+      "task_id": "Mbpp/555"
+    },
+    {
+      "condition": "B",
+      "ordinal": 10,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/555/B/22",
+      "seed": 22,
+      "task_id": "Mbpp/555"
+    },
+    {
+      "condition": "B",
+      "ordinal": 11,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/555/B/33",
+      "seed": 33,
+      "task_id": "Mbpp/555"
+    },
+    {
+      "condition": "A",
+      "ordinal": 12,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/77/A/11",
+      "seed": 11,
+      "task_id": "Mbpp/77"
+    },
+    {
+      "condition": "A",
+      "ordinal": 13,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/77/A/22",
+      "seed": 22,
+      "task_id": "Mbpp/77"
+    },
+    {
+      "condition": "A",
+      "ordinal": 14,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/77/A/33",
+      "seed": 33,
+      "task_id": "Mbpp/77"
+    },
+    {
+      "condition": "B",
+      "ordinal": 15,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/77/B/11",
+      "seed": 11,
+      "task_id": "Mbpp/77"
+    },
+    {
+      "condition": "B",
+      "ordinal": 16,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/77/B/22",
+      "seed": 22,
+      "task_id": "Mbpp/77"
+    },
+    {
+      "condition": "B",
+      "ordinal": 17,
+      "request_id": "team18-pilot-57fb301f4fcf/Mbpp/77/B/33",
+      "seed": 33,
+      "task_id": "Mbpp/77"
+    }
+  ],
+  "response_policy": {
+    "policy_id": "raw-or-single-fence-v1",
+    "proposal_sha256": "sha256:adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb",
+    "scope": "all_requests_conditions_seeds_models"
+  },
+  "run_id": "team18-pilot-57fb301f4fcf",
+  "scientific_status": "Development preparation only. No generated output, model result, human material approval or held-out claim. The T059 full 20/100 pending-review route is unchanged.",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "selection_order": [
+    "Mbpp/555",
+    "Mbpp/77",
+    "Mbpp/100"
+  ],
+  "settings": {
+    "max_context_tokens": 8192,
+    "max_tokens": 4096,
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "source_commit": "git:37407d7762d7030b65099c426d65f65b797d8311",
+  "status": "prepared_inactive",
+  "version": 1
+}

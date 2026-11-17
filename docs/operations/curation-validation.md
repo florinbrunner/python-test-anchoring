@@ -933,3 +933,21 @@ witness and exposure closure for all 20 development tasks remain separate. This
 increment does not complete T060 or supply held-out or model evidence. Codex authored
 the operator and this record; humans must verify the contribution and substantially
 revise AI prose before coursework submission.
+
+## Fixed three-task development preparation
+
+T063 retains the first three candidates in the original development selection
+order: Mbpp/555, Mbpp/77, and Mbpp/100. Their
+[selection freeze](../../records/curation/development-small-batch-01/selection-freeze.json)
+precedes defect authoring, and the
+[material manifest](../../records/curation/development-small-batch-01/materials.json)
+binds the unchanged references, designated defects, and independently derived
+witnesses. Authentic human review arrays remain empty; engineering review supplies
+none of those verdicts.
+
+The [inactive PACE package](../../records/pilot/development-small-batch-01/README.md)
+binds 18 canonical A/B requests with seeds 11, 22, and 33, using the existing
+generation tooling. Its archive excludes evaluator and local qualification data.
+Human material verdicts, exact owner run/budget approval, and actual manual PACE
+environment/tokenizer/rendered-token preflight remain required. Preparation does
+not authorize a GPU launch or complete the broader 20-task material closure.
