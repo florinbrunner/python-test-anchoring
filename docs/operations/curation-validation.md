@@ -934,7 +934,7 @@ increment does not complete T060 or supply held-out or model evidence. Codex aut
 the operator and this record; humans must verify the contribution and substantially
 revise AI prose before coursework submission.
 
-## Fixed three-task development preparation
+## Fixed three-task engineering qualification
 
 T063 retains the first three candidates in the original development selection
 order: Mbpp/555, Mbpp/77, and Mbpp/100. Their
@@ -944,6 +944,15 @@ precedes defect authoring, and the
 binds the unchanged references, designated defects, and independently derived
 witnesses. Authentic human review arrays remain empty; engineering review supplies
 none of those verdicts.
+
+The [completed qualification](../../records/curation/development-small-batch-01-validation/README.md)
+retains three reference witness passes and three expected designated bug assertion
+failures, independently replayed from all six strict reports. One probe and six
+serial request containers were cleaned; current service records were unchanged.
+The immutable DataTask validation guard completed inside the verified image. This
+closes these three engineering packets; including the separate legacy Mbpp/4 packet
+gives four of 20 development tasks with technical materials, while authentic human
+adoption and the remaining broader closure are still pending.
 
 The [inactive PACE package](../../records/pilot/development-small-batch-01/README.md)
 binds 18 canonical A/B requests with seeds 11, 22, and 33, using the existing

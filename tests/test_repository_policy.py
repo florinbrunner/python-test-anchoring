@@ -1840,6 +1840,47 @@ class Batch04ScannerTests(unittest.TestCase):
             self.assertFalse(verified_batch04_finding(name, entry, root))
 
 
+class SmallBatchRuntimeScannerTests(unittest.TestCase):
+    def test_global_image_fields_require_exact_promoted_candidate_and_current_sources(self):
+        from unittest.mock import patch
+
+        from scripts.curation import development_small_batch01 as batch
+        from scripts.quality import ROOT, verified_small_batch_runtime_finding
+
+        name = "config/sandbox/reusable-image.json"
+        raw = batch.read(name)
+
+        def finding(body):
+            lines = body.decode().splitlines()
+            line = next(i for i, text in enumerate(lines, 1) if '"profile_sha256"' in text)
+            value = json.loads(body)["profile_sha256"]
+            return dict(
+                type="Hex High Entropy String",
+                line_number=line,
+                hashed_secret=hashlib.sha1(value.encode()).hexdigest(),
+            )
+
+        entry = finding(raw)
+        self.assertTrue(verified_small_batch_runtime_finding(name, entry))
+        for changes in ({"line_number": True}, {"hashed_secret": "0" * 40}, {"type": "other"}):
+            self.assertFalse(verified_small_batch_runtime_finding(name, dict(entry, **changes)))
+        self.assertFalse(verified_small_batch_runtime_finding("records/unbound.json", entry))
+        self.assertFalse(verified_small_batch_runtime_finding(name, entry, ROOT / "unbound"))
+        changed = dict(json.loads(raw), profile_sha256="0" * 64)
+        altered = (json.dumps(changed, indent=2, sort_keys=True) + "\n").encode()
+        read = batch.read
+        with patch.object(batch, "read", side_effect=lambda path: altered if path == name else read(path)):
+            self.assertFalse(verified_small_batch_runtime_finding(name, finding(altered)))
+        # A matching caller-provided fingerprint and two coherently altered image
+        # records still cannot replace the independently recomputed profile.
+        with patch.object(
+            batch,
+            "read",
+            side_effect=lambda path: altered if path == name or path.endswith("/image.json") else read(path),
+        ):
+            self.assertFalse(verified_small_batch_runtime_finding(name, finding(altered)))
+
+
 class Batch04AdmissionScannerTests(unittest.TestCase):
     def test_archived_qualification_replays_without_python_parsing_or_execution(self):
         from unittest.mock import patch
@@ -1973,7 +2014,6 @@ class Batch04AdmissionScannerTests(unittest.TestCase):
             f"{a.RECORDS}/registry-before.json",
             f"{a.RECORDS}/reusable-image-before.json",
             f"{a.RECORDS}/historical-records.json",
-            "config/sandbox/reusable-image.json",
             "scripts/pilot/assess_amended.py",
             *(
                 f"records/curation/development-reference-batch-03-validation/{path}"

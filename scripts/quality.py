@@ -188,6 +188,7 @@ def verified_small_batch_runtime_finding(name: str, entry: dict[str, Any], root:
 
     allowed = {
         "config/sandbox/implementation-registry.json",
+        "config/sandbox/reusable-image.json",
         f"{driver.RECORDS}/execution-plan.json",
         f"{driver.RECORDS}/image.json",
     }
@@ -209,6 +210,10 @@ def verified_small_batch_runtime_finding(name: str, entry: dict[str, Any], root:
             if raw != driver.common.encoded(plan):
                 return False
         else:
+            if name == "config/sandbox/reusable-image.json" and raw != batch.read(
+                f"{driver.RECORDS}/image.json"
+            ):
+                return False
             plan = driver.common.json_value(raw)
             if set(plan) != {
                 "base_image",

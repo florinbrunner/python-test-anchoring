@@ -1,0 +1,159 @@
+{
+  "adopted_nine_reference_result": {
+    "path": "records/curation/development-reference-batch-04-validation/result.json",
+    "rerun": false,
+    "sha256": "sha256:86957b2912e768762277dfc2ebd225f670d96dc82f469ab10938176d6a55e71a"
+  },
+  "attribution": "Codex assisted engineering and this record; humans must verify contributions and substantially revise AI prose before coursework submission.",
+  "completed_at_utc": "2026-11-17T07:29:43.138536+00:00",
+  "counts": {
+    "bug_assertion_failures": 3,
+    "collected": 6,
+    "custody_bytes": 64847,
+    "custody_files": 26,
+    "failed": 3,
+    "passed": 3,
+    "probes": 1,
+    "reference_passes": 3,
+    "requests_retained": 6,
+    "requests_started": 6,
+    "requests_unretained": 0,
+    "requests_unstarted": 0,
+    "skipped": 0,
+    "unique_cleaned_containers": 7
+  },
+  "evidence_type": "Accepted three-task engineering material qualification; not human or model evidence",
+  "executed_source": "git:1c84503b700379ed31438552b1f072837d9b2bcc",
+  "image_id": "sha256:beddd96a366cef615aff2eca9c3397ad28257cee925a88cad9a6279a24add77f",
+  "image_manifest_sha256": "sha256:225a794f615d85a6c1e758d28fd8a0e8755789612c803ad6193929e1e5c88630",
+  "independent_raw_review_sha256": "sha256:13fe7f374ee3054cfe88e31cf265830e07402be70388546292a637f5c35c66fd",
+  "independent_reviewer_session": "81e11d05-28ff-4bf4-88d2-09fd7506a16d",
+  "inherited_reference_evidence": {
+    "cases": 350,
+    "original_inputs": 330,
+    "proposed_domain_inputs": 326,
+    "requests": 37,
+    "separate_controls": 20,
+    "status": "Existing unchanged T032 evidence, not rerun here; separate denominators",
+    "upstream_only_inputs": 4
+  },
+  "limits": {
+    "aggregate_in_container_seconds_bound": 70,
+    "cpu_cores": 1,
+    "input_bytes_per_file": 131072,
+    "max_active_containers": 1,
+    "max_collected_cases": 10,
+    "memory_bytes": 268435456,
+    "output_bytes": 65536,
+    "pids": 32,
+    "tmp_bytes": 16777216,
+    "wall_seconds_per_container": 10
+  },
+  "materials_manifest_sha256": "sha256:3b488c932118faaed0acef049a13541cae2fc37c6f6ae228adfa2e10e630dd7d",
+  "per_task": [
+    {
+      "expected_bug_assertion_failures": 1,
+      "reference_witness_passes": 1,
+      "requests": 2,
+      "shared_in_domain_witnesses": 1,
+      "task_id": "Mbpp/555"
+    },
+    {
+      "expected_bug_assertion_failures": 1,
+      "reference_witness_passes": 1,
+      "requests": 2,
+      "shared_in_domain_witnesses": 1,
+      "task_id": "Mbpp/77"
+    },
+    {
+      "expected_bug_assertion_failures": 1,
+      "reference_witness_passes": 1,
+      "requests": 2,
+      "shared_in_domain_witnesses": 1,
+      "task_id": "Mbpp/100"
+    }
+  ],
+  "plan_sha256": "sha256:7831bac1a7fc75428e8d16d0c9ed5ded7694472902bc4f4d42019468d8dd90fe",
+  "preservation": {
+    "automatic_retry": false,
+    "course_containers_after": 0,
+    "foreign_stopped_containers": 2,
+    "global_postflight_same_ids_names_states_images": true,
+    "historical_T060_service_identity": false,
+    "historical_comparison_note": "An external service StartedAt change preceded this task build. The accepted current prospective baseline is retained separately; no historical continuity is claimed.",
+    "running_services": 8,
+    "services_byte_identical_before_after": true,
+    "source_plan_materials_unchanged": true
+  },
+  "requests": [
+    {
+      "implementation_sha256": "sha256:4705bfce24cea5cfd0c76d4fae469ddd85f574228d608c73691adb0e245cfacd",
+      "request_index": 0,
+      "role": "reference_witness",
+      "status": "passed",
+      "suite_sha256": "sha256:e19249d10a5f5557bcd538e0f25efb824093faa6ef049f8939cca71d897204b8",
+      "task_id": "Mbpp/555"
+    },
+    {
+      "implementation_sha256": "sha256:45c7d4a2ebfffc72dc2e56a14138bb15a13c89eba0748b56eef4e1fcc0457c0b",
+      "request_index": 1,
+      "role": "designated_bug_witness",
+      "status": "failed",
+      "suite_sha256": "sha256:e19249d10a5f5557bcd538e0f25efb824093faa6ef049f8939cca71d897204b8",
+      "task_id": "Mbpp/555"
+    },
+    {
+      "implementation_sha256": "sha256:8c691e73ed69d043d27f272815caa31ee7718334c2d00d53f248676a8acbe610",
+      "request_index": 2,
+      "role": "reference_witness",
+      "status": "passed",
+      "suite_sha256": "sha256:8cd0afbd8bfe26d3875ab3a61b502fbe6e944f7d0605e0d7f161b5c16270d2db",
+      "task_id": "Mbpp/77"
+    },
+    {
+      "implementation_sha256": "sha256:2a4f78186b30b90bfbd879cbe06a7fc63e6d8fbfd20001b504c1cfaa1970fec5",
+      "request_index": 3,
+      "role": "designated_bug_witness",
+      "status": "failed",
+      "suite_sha256": "sha256:8cd0afbd8bfe26d3875ab3a61b502fbe6e944f7d0605e0d7f161b5c16270d2db",
+      "task_id": "Mbpp/77"
+    },
+    {
+      "implementation_sha256": "sha256:bf348c640fbbef54d97623b98c00ffe866ddfc742f28b1c364953ec35dda8584",
+      "request_index": 4,
+      "role": "reference_witness",
+      "status": "passed",
+      "suite_sha256": "sha256:b098de39069414a77478254ce75b9fb3e5a36aef2b60f74a007c279807f2050f",
+      "task_id": "Mbpp/100"
+    },
+    {
+      "implementation_sha256": "sha256:c310c3c6de9ca223095f3468e152ffa633fc427bd56708327d0f5a5325a754f8",
+      "request_index": 5,
+      "role": "designated_bug_witness",
+      "status": "failed",
+      "suite_sha256": "sha256:b098de39069414a77478254ce75b9fb3e5a36aef2b60f74a007c279807f2050f",
+      "task_id": "Mbpp/100"
+    }
+  ],
+  "research_approval": false,
+  "schema_evidence": "Verified image entrypoint executes immutable three-record manifest+DataTask validation before restricted_runtime.main and input receipt/collection. Six valid completed receipts imply that guard completed in those containers. This is engineering schema evidence, not an actual human verdict.",
+  "schema_materials_sha256": "sha256:c3fa55201a527d4bdfd8141f2c374355b8e8c315fd10188c084c5c89ae4a7a69",
+  "scientific_status": {
+    "all_120_material_freeze_complete": false,
+    "authentic_human_verdicts_supplied_for_this_batch": 0,
+    "completed_tasks_in_this_qualification": 3,
+    "default_generation_human_verdicts_required": 6,
+    "development_tasks_total": 20,
+    "development_technical_materials_including_prior_Mbpp4": 4,
+    "gpu_or_model_generation_authorized": false,
+    "model_or_heldout_result": false,
+    "prior_Mbpp4_engineering_task_separate": true,
+    "whole_T060_complete": false
+  },
+  "selection_freeze_sha256": "sha256:21e6090eba40b8c53033d40eefcbfadced38d502d2dbd0afc253654df12a7552",
+  "status": "accepted_engineering_qualification",
+  "task": "T063",
+  "timing_scope": "Observed cached local qualification only; no project-hour or future-runtime guarantee.",
+  "version": 1,
+  "wall_seconds": 2.367541125000571
+}
