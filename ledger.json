@@ -5678,6 +5678,33 @@
         "submission": null,
         "task": "T064"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794959583,
+      "command": {
+        "action": "renew",
+        "epoch": 2,
+        "note": "Inactive checkpoint 62e015b7de3f615692426090884a965e1cd31cc3 pushed. Restored historical replay with verified archive bytes, repaired scanner fixture line positions and disabled-builder test. All 634 tests and four audits passed. Frozen packet and accepted oracles unchanged, plan reproduced byte for byte. Independent source review started. No image build or candidate execution.",
+        "op": "cb3e477f-e868-4b87-8967-aa763f0566cc",
+        "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+        "task": "T064"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794963183,
+          "progress": "Inactive checkpoint 62e015b7de3f615692426090884a965e1cd31cc3 pushed. Restored historical replay with verified archive bytes, repaired scanner fixture line positions and disabled-builder test. All 634 tests and four audits passed. Frozen packet and accepted oracles unchanged, plan reproduced byte for byte. Independent source review started. No image build or candidate execution.",
+          "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+          "started_at": 1794953227
+        },
+        "op": "cb3e477f-e868-4b87-8967-aa763f0566cc",
+        "state": "leased",
+        "submission": null,
+        "task": "T064"
+      }
     }
   ],
   "intake": {
@@ -41068,6 +41095,24 @@
         "task": "T001"
       }
     },
+    "cb3e477f-e868-4b87-8967-aa763f0566cc": {
+      "fingerprint": "aba5223e93de830a76ad59d74e630c5c4d735c4b0870281cc68ce26e3e719790",
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794963183,
+          "progress": "Inactive checkpoint 62e015b7de3f615692426090884a965e1cd31cc3 pushed. Restored historical replay with verified archive bytes, repaired scanner fixture line positions and disabled-builder test. All 634 tests and four audits passed. Frozen packet and accepted oracles unchanged, plan reproduced byte for byte. Independent source review started. No image build or candidate execution.",
+          "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+          "started_at": 1794953227
+        },
+        "op": "cb3e477f-e868-4b87-8967-aa763f0566cc",
+        "state": "leased",
+        "submission": null,
+        "task": "T064"
+      }
+    },
     "cb41ee8e-d5b2-4072-8821-d19b15dd4d47": {
       "fingerprint": "756a1d689570cb2913cb1a12bd0f801fd85ae1a669af3ebc40f0e45fa7a82665",
       "result": {
@@ -54591,8 +54636,8 @@
       "lane": "execution",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794962276,
-        "progress": "Original worker stopped at the usage limit. Lead took over the retained worktree and reproduced the archived image check failure. The verified pre-T064 runtime bytes restore the historical reconstruction in a scratch checkout. Live verification still refuses the old image before and after the QA context. No image build or candidate execution.",
+        "expires_at": 1794963183,
+        "progress": "Inactive checkpoint 62e015b7de3f615692426090884a965e1cd31cc3 pushed. Restored historical replay with verified archive bytes, repaired scanner fixture line positions and disabled-builder test. All 634 tests and four audits passed. Frozen packet and accepted oracles unchanged, plan reproduced byte for byte. Independent source review started. No image build or candidate execution.",
         "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
         "started_at": 1794953227
       },
