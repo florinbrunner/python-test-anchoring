@@ -132320,6 +132320,33 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794938609,
+      "command": {
+        "action": "renew",
+        "epoch": 2,
+        "note": "Round-2 canonical CLI source accepted after independent actual-dispatch checks; all 577 tests pass. Root-owned build02-only phase independently accepted at ba0d06c. Failed invocation01 reconciled: no daemon build or candidate execution, all raw custody preserved. Preparing one newly reviewed cached build with current resource/source rechecks, no execution activation.",
+        "op": "8940871c-7668-4475-bb50-8e3b53d79a43",
+        "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+        "task": "T065"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794942209,
+          "progress": "Round-2 canonical CLI source accepted after independent actual-dispatch checks; all 577 tests pass. Root-owned build02-only phase independently accepted at ba0d06c. Failed invocation01 reconciled: no daemon build or candidate execution, all raw custody preserved. Preparing one newly reviewed cached build with current resource/source rechecks, no execution activation.",
+          "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+          "started_at": 1794936368
+        },
+        "op": "8940871c-7668-4475-bb50-8e3b53d79a43",
+        "state": "leased",
+        "submission": null,
+        "task": "T065"
+      }
     }
   ],
   "intake": {
@@ -156343,6 +156370,24 @@
         "task": "T055"
       }
     },
+    "8940871c-7668-4475-bb50-8e3b53d79a43": {
+      "fingerprint": "7c673a6d182d576f5ce7b20eac676c7cdb64c8e8db87597f16434092652777d7",
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794942209,
+          "progress": "Round-2 canonical CLI source accepted after independent actual-dispatch checks; all 577 tests pass. Root-owned build02-only phase independently accepted at ba0d06c. Failed invocation01 reconciled: no daemon build or candidate execution, all raw custody preserved. Preparing one newly reviewed cached build with current resource/source rechecks, no execution activation.",
+          "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+          "started_at": 1794936368
+        },
+        "op": "8940871c-7668-4475-bb50-8e3b53d79a43",
+        "state": "leased",
+        "submission": null,
+        "task": "T065"
+      }
+    },
     "8980f5ac-0142-4816-9a1c-53d9881fa60e": {
       "fingerprint": "afb567ee09f90d90ce3f43a96e0dc85481226bd30a66c827f8584f02c2edcfe1",
       "result": {
@@ -179271,8 +179316,8 @@
       "lane": "execution",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794940661,
-        "progress": "Round 2 canonical CLI dispatch and inert parser/profile regression pass; both activations disabled, build-01 lineage preserved, stable full checks rerunning after inherited fixture signature correction; no Docker or candidate effects.",
+        "expires_at": 1794942209,
+        "progress": "Round-2 canonical CLI source accepted after independent actual-dispatch checks; all 577 tests pass. Root-owned build02-only phase independently accepted at ba0d06c. Failed invocation01 reconciled: no daemon build or candidate execution, all raw custody preserved. Preparing one newly reviewed cached build with current resource/source rechecks, no execution activation.",
         "session": "c17277e6-e392-4381-80c5-86accbc75a0d",
         "started_at": 1794936368
       },
