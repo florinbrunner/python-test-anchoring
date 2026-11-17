@@ -35,7 +35,7 @@ IMAGE_KEYS = (
     "dependency_base",
     "source_map",
 )
-BUILD_AUTHORIZED = False
+BUILD_AUTHORIZED = True
 EXECUTION_AUTHORIZED = False
 
 
