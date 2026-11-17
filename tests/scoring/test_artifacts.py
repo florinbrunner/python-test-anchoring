@@ -411,22 +411,25 @@ class ProspectiveArtifactTests(unittest.TestCase):
 
 class ReviewTimingArtifactTests(unittest.TestCase):
     def setUp(self):
-        from tests.data.test_review_timing import TimingFixture
-        from tests.inference.test_response_envelope import EnvelopeFixture
-
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
-        self.timing = TimingFixture(self.root)
+        self.configure()
+
+    def configure(self, split="development"):
+        from tests.data.test_review_timing import TimingFixture
+        from tests.inference.test_response_envelope import EnvelopeFixture
+
+        self.timing = TimingFixture(self.root, split=split)
         self.f = ArtifactsFixture(self.root, self.timing.manifest)
         self.envelope = EnvelopeFixture(self.root, self.f.manifest)
-        auth = json.loads((self.root / "records/pilot/generation-authorization.json").read_text())
+        authorization_path = f"{self.envelope.gate}/generation-authorization.json"
+        auth = json.loads((self.root / authorization_path).read_text())
         auth["evidence"].append(self.timing.freeze_ref)
-        self.envelope.context["authorization"] = record(
-            self.root, "records/pilot/generation-authorization.json", auth
-        )
+        self.envelope.context["authorization"] = record(self.root, authorization_path, auth)
         self.f.plan.update(
             version=3,
+            evidence_kind="heldout" if split == "evaluation" else "fixture",
             manifest=self.envelope.context["manifest"],
             response_context=self.envelope.context,
             primary_response_context=None,
@@ -502,3 +505,16 @@ class ReviewTimingArtifactTests(unittest.TestCase):
         row["attempt_sha256"] = record(self.root, attempt_path, attempt)["sha256"]
         with self.assertRaisesRegex(ValueError, "prospective timing"):
             self.f.collect()
+
+    def test_final_heldout_estimate_refuses_missing_development_review_closure(self):
+        from tests.data.test_review_timing import approvals
+
+        self.configure("evaluation")
+        for ordinal in range(6):
+            self.add(ordinal)
+        self.timing.task_record["reviews"] = approvals(self.timing.task)
+        self.timing.row["disputes_resolved"] = True
+        self.save_plan()
+        self.assertEqual(self.f.collect()["scored_cells"], 6)
+        with self.assertRaisesRegex(ValueError, "all 120"):
+            self.f.estimate()

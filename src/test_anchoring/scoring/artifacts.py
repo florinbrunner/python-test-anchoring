@@ -169,6 +169,7 @@ def collect(
 
         keys(plan["review_timing"], {"freeze", "state"}, "scoring review timing")
         statuses, _ = verify(root, manifest, plan["review_timing"]["freeze"], plan["review_timing"]["state"])
+        statuses = {task_id: status for task_id, status in statuses.items() if task_id in tasks}
     generations = _index(snapshot["generations"], "request_id", set(requests))
     assessments = _index(snapshot["assessments"], "request_id", set(requests))
     if not set(assessments) <= set(generations):
@@ -218,6 +219,7 @@ def collect(
         cell.update(
             generation_request_id=source_request["request_id"],
             generation_receipt=row,
+            generation_status=receipt["status"],
             status="generation_infrastructure_error"
             if receipt["status"] != "completed"
             else "assessment_missing",
@@ -394,6 +396,10 @@ def primary_estimate(
     manifest, _ = pinned(root, plan["manifest"], limit=MANIFEST_LIMIT)
     if "method_id" in manifest:
         raise ValueError("secondary panel is not a primary estimate")
+    if plan["version"] == 3 and plan["evidence_kind"] == "heldout":
+        from ..inference.review_timing import verify
+
+        verify(root, manifest, plan["review_timing"]["freeze"], plan["review_timing"]["state"], final=True)
     evidence_kind = "heldout_primary" if result["evidence_kind"] == "heldout" else result["evidence_kind"]
     analysis = AnalysisManifest(
         manifest["run_id"],

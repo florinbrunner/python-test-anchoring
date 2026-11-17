@@ -79,6 +79,7 @@ class TimingFixture:
         args = fixtures(purpose="pilot" if split == "development" else "evaluation")
         for row in args["bundles"]:
             row["material_sha256"] = self.task.material_sha256
+            row["bundle"] = self.task.generation_bundle(row["condition"], preparation=True)
         self.manifest = make_manifest(**args)
         activate_fixture(root, self.manifest)
         self.freeze: dict[str, Any] = {
@@ -198,3 +199,68 @@ class ReviewTimingTests(unittest.TestCase):
         output = self.root / "records/pilot/generations" / digest(self.f.manifest)
         self.assertEqual(len(list(output.glob("*/attempt.json"))), 1)
         self.assertEqual(len(self.f.manifest["requests"]), 6)
+
+    def test_matching_material_label_cannot_hide_changed_generation_context(self):
+        args = fixtures()
+        for row in args["bundles"]:
+            row["material_sha256"] = self.f.task.material_sha256
+        altered = make_manifest(**args)
+        self.f.freeze["manifest_sha256"] = digest(altered)
+        self.f.freeze_ref = record(self.root, "records/curation/timing-freeze.json", self.f.freeze)
+        self.f.save()
+        with self.assertRaisesRegex(ValueError, "generation context"):
+            verify(self.root, altered, self.f.freeze_ref)
+
+    def test_final_primary_requires_current_120_material_reviews(self):
+        f = TimingFixture(self.root, split="evaluation")
+        rows = []
+        for split in ("development", "evaluation"):
+            for task_id in f.freeze[split]:
+                task_record = material(task_id, split)
+                task = DataTask(task_record)
+                f.freeze[split][task_id] = task.material_sha256
+                task_record["reviews"] = approvals(task)
+                rows.append(
+                    {
+                        "task_id": task_id,
+                        "material_sha256": task.material_sha256,
+                        "task": record(self.root, f"records/materials/{task_id}.json", task_record),
+                        "critical_reason": "",
+                        "disputes_resolved": True,
+                        "outcome_exposed_humans": [],
+                    }
+                )
+        f.freeze_ref = record(self.root, "records/curation/timing-freeze.json", f.freeze)
+        state = {"version": 1, "freeze": f.freeze_ref, "tasks": rows}
+        live = f.freeze["review_state_path"]
+        record(self.root, live, state)
+        approved_snapshot = record(self.root, "records/curation/approved-snapshot.json", state)
+        statuses, _ = verify(self.root, f.manifest, f.freeze_ref, approved_snapshot, final=True)
+        self.assertEqual(len(statuses), 120)
+        state["tasks"] = rows[20:]
+        record(self.root, live, state)
+        # Evaluation batch review can close while development verdicts remain pending.
+        self.assertEqual(set(verify(self.root, f.manifest, f.freeze_ref)[0].values()), {"released"})
+        with self.assertRaisesRegex(ValueError, "all 120"):
+            verify(self.root, f.manifest, f.freeze_ref, final=True)
+        with self.assertRaisesRegex(ValueError, "not current"):
+            verify(self.root, f.manifest, f.freeze_ref, approved_snapshot, final=True)
+        state["tasks"] = rows
+        for field, value in (
+            ("critical_reason", "Independent development witness finding."),
+            ("outcome_exposed_humans", ["AarnavSawant"]),
+            ("disputes_resolved", False),
+        ):
+            changed = deepcopy(state)
+            changed["tasks"][0][field] = value
+            record(self.root, live, changed)
+            with self.assertRaisesRegex(ValueError, "all 120"):
+                verify(self.root, f.manifest, f.freeze_ref, final=True)
+        record(self.root, live, state)
+        stale_record = material(rows[0]["task_id"])
+        stale_record["reviews"] = approvals(DataTask(stale_record))
+        stale_record["public"]["specification"] += " Changed meaning."
+        state["tasks"][0]["task"] = record(self.root, "records/materials/stale.json", stale_record)
+        record(self.root, live, state)
+        with self.assertRaisesRegex(ValueError, "stale"):
+            verify(self.root, f.manifest, f.freeze_ref, final=True)

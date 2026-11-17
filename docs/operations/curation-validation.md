@@ -896,7 +896,12 @@ must already carry the same prospective freeze. Version 1/2 plans cannot promote
 such attempts, and version 3 cannot promote historical attempts. Pending or invalidated
 batch cells retain raw artifacts, expected/attempted counts and no released scores.
 Only unchanged materials with two unexposed humans and resolved disputes release the
-original outputs. A final estimate still requires every expected cell and all 100
-held-out tasks; invalidations are unresolved eligibility, never zero-scored removals.
+original outputs. A disposition snapshot may include development reviews alongside
+its evaluation batch; batch scoring depends on its own task verdicts. A final held-out
+primary estimate additionally requires current content-bound release of every one of
+the 20 development and 100 evaluation materials, every expected cell and all 100
+held-out tasks. Missing development verdicts, stale snapshots, exposure, disagreements
+and critical findings block that estimate; invalidations are unresolved eligibility,
+never zero-scored removals.
 Scoring snapshots are for authorized analysts in existing output custody and must
 not be served to pending material reviewers.
