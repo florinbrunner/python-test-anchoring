@@ -132255,6 +132255,27 @@
         "submission": null,
         "task": "T012"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794938283,
+      "command": {
+        "action": "release",
+        "epoch": 3,
+        "note": "INCOMPLETE: clean immutable source handoff cacce74b8feffba72c2bc8412e839903b40938fc, Issue 12 comment 6956400700. Fixed 100 IDs and original bytes preserved; 19 material and 23 legacy inert checks plus quality and four audits pass. Full check at 3814 ran 579 tests with two failures and two errors; scoped fixes address three, remaining historical backend fixture is outside T012 paths. Fresh T064 authority after catalog review must adopt packet, fix fixture, run full check and obtain changed-head review. Actual panel, donors, tokenizer matching, assignments, human and qualification gates remain outstanding; no completion or generation claimed.",
+        "op": "27f86930-8401-4a03-b7be-81e6f9022e54",
+        "session": "449d91ee-c4f5-488e-b7ca-ca0553da1301",
+        "task": "T012"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 3,
+        "lease": null,
+        "op": "27f86930-8401-4a03-b7be-81e6f9022e54",
+        "state": "ready",
+        "submission": null,
+        "task": "T012"
+      }
     }
   ],
   "intake": {
@@ -139814,6 +139835,18 @@
           "submitted_at": 1794785727
         },
         "task": "T049"
+      }
+    },
+    "27f86930-8401-4a03-b7be-81e6f9022e54": {
+      "fingerprint": "ee3c94fa6d74a82f11c66d04f51ef53c4bf7e03149afff95626f68a448f5ccf3",
+      "result": {
+        "action": "release",
+        "epoch": 3,
+        "lease": null,
+        "op": "27f86930-8401-4a03-b7be-81e6f9022e54",
+        "state": "ready",
+        "submission": null,
+        "task": "T012"
       }
     },
     "280227a1-be9b-41ff-bbc0-907824f15b19": {
@@ -176746,19 +176779,13 @@
       "id": "T012",
       "issue": 12,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794940864,
-        "progress": "Preserved old static versions at7a14f62 after consolidated review; F1-F4 source/material corrections authored with same100IDs, originalbytes and method; rebinding10355in-domain/443diagnostics and corrected provisional panel before focused checks; prior fullcheck interrupted, four audits retained",
-        "session": "449d91ee-c4f5-488e-b7ca-ca0553da1301",
-        "started_at": 1794935727
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P1",
       "resources": [
         "evaluation-curation"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare 100 evaluation tasks and balanced two-variant panel"
     },
