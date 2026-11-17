@@ -15,6 +15,7 @@ from scripts.curation.supplement_mbpp4 import service_snapshot
 from src.test_anchoring.execution.preparation import ExecutionRequest
 from src.test_anchoring.execution.restricted_image import (
     BASE_IMAGE,
+    DEPENDENCY_BASE,
     host_hashes,
     source_snapshot,
     verify_inputs,
@@ -27,7 +28,7 @@ PRIVATE_RECORDS = Path("/Users/florinbrunner/Documents/CSE 8803/course-project/.
 DRIVER = "scripts/curation/validate_development_small_batch01.py"
 BUILDER = "scripts/curation/build_supplement.py"
 PYTHON = "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python3.12"
-IMAGE_KEYS = ("base_image", "inputs_sha256", "host_inputs_sha256", "profile_sha256")
+IMAGE_KEYS = ("base_image", "inputs_sha256", "host_inputs_sha256", "profile_sha256", "dependency_base")
 BUILD_AUTHORIZED = False
 EXECUTION_AUTHORIZED = False
 
@@ -71,9 +72,11 @@ def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
             "--reviewed-plan-sha256",
             "$PLAN_SHA256",
         ],
-        "build_command": builder.BUILD_COMMAND,
+        "build_command": builder.SMALL_BATCH_BUILD_COMMAND,
         "command": [PYTHON, "-m", "scripts.curation.validate_development_small_batch01", "--execute"],
         "base_image": BASE_IMAGE,
+        "dependency_base": DEPENDENCY_BASE,
+        "dependency_tag_command": builder.SMALL_BATCH_TAG_COMMAND,
         "inputs_sha256": {
             name: hashlib.sha256(raw).hexdigest() for name, raw in sorted(source_snapshot().items())
         },
@@ -106,7 +109,7 @@ def inputs() -> tuple[dict[str, Any], list[ExecutionRequest]]:
         "aggregate_bounds": {"containers": 7, "in_container_seconds": 70, "max_active_containers": 1},
         "schedule": schedule,
         "schema_preflight": "The fixed image entrypoint first verifies the exact readonly three-record manifest/hash set and runs actual DataTask parsing/schema/domain validation inside every request container, before any input receipt or collection. It cannot be bypassed by request bytes; failure is infrastructure/refusal, never an expected witness failure. Six containers repeat this fixed schema check; this is not independent scientific validation.",
-        "retention": "One cached build and one separately activated serial qualification attempt. One fresh probe then identical witness assertions against each original reference and designated bug: reference PASS and bug assertion FAIL are predeclared expected outcomes. Preserve all raw/partial reports and denominators before interpretation. Stop unexpected outcomes, resource insufficiency, timeout, infrastructure, identity, boundary or cleanup uncertainty; no retry, repair, changed oracle or larger limits.",
+        "retention": "One COPY-only cached dependency-image derivative build with --network=none/--pull=false, no installer/download path, and one separately activated serial qualification attempt. One fresh probe then identical witness assertions against each original reference and designated bug: reference PASS and bug assertion FAIL are predeclared expected outcomes. Preserve all raw/partial reports and denominators before interpretation. Stop unexpected outcomes, resource insufficiency, timeout, infrastructure, identity, boundary or cleanup uncertainty; no retry, repair, changed oracle or larger limits.",
         "exposure": "The three specifications/references and inherited reference outcomes were exposed before fixed selection/material preparation. New defect/witness suites have not run. The prior 143-request batch and its repeated Lucas control remain retained and must never rerun here.",
         "scientific_limit": "Technical preparation only. Empty human reviews stay empty; authentic two-human domain/reference/defect/witness adoption and all-20 closure remain separate. Mbpp/429 stays excluded behind its oracle gate. No model, held-out, GPU, license, download, paid or launch authority.",
         "next_action": "Independent exact source/plan/command review and affirmative lead activation before one cache-only build; actual image/capacity/boundary review and separate execution activation before the one probe plus six requests.",

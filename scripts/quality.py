@@ -216,6 +216,7 @@ def verified_small_batch_runtime_finding(name: str, entry: dict[str, Any], root:
                 "host_inputs_sha256",
                 "profile_sha256",
                 "image_id",
+                "dependency_base",
             }:
                 return False
             verify_inputs(plan)

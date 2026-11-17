@@ -13,8 +13,8 @@
   "adopted_nine_reference_executed_source": "git:692d73a3c454f1b752781d4aa43c0a02f3ab08bd",
   "historical_tooling_archive_sha256": "sha256:af8bf3799ab6c0796849bab4163547391edeb2ed9992507e715feb170ef1373f",
   "baseline_verifier_sha256": "sha256:916df97b93ea3307b3a40f8d13713a638a7811a0568c32d280244ec0ee97045a",
-  "driver_sha256": "sha256:031fccbdf07fc244417f426bdbb25d4cd856823865a93848410e415e77a1b214",
-  "build_operator_sha256": "sha256:0bc1848094310ac71f90318412b3b9a2515c6acf1f8e821d785e5da3185afa4f",
+  "driver_sha256": "sha256:79451ddd989c359a6e7146b25002921cd84a1ac0d6425beae5f73323b8ab71cb",
+  "build_operator_sha256": "sha256:8bb211d35bb761c6c8372e681caaceadc2504253e066f94156294bfa463d4986",
   "build_operator_command": [
     "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python3.12",
     "-m",
@@ -22,7 +22,7 @@
     "--target",
     "development-small-batch01",
     "--reviewed-operator-sha256",
-    "sha256:0bc1848094310ac71f90318412b3b9a2515c6acf1f8e821d785e5da3185afa4f",
+    "sha256:8bb211d35bb761c6c8372e681caaceadc2504253e066f94156294bfa463d4986",
     "--reviewed-plan-sha256",
     "$PLAN_SHA256"
   ],
@@ -38,7 +38,7 @@
     "default",
     "--load",
     "--pull=false",
-    "--network=default",
+    "--network=none",
     "--progress=plain",
     "--iidfile",
     "$BUILD/image-id",
@@ -51,10 +51,26 @@
     "--execute"
   ],
   "base_image": "python:3.12.16-slim@sha256:c61cffc3bacb94ed026ff8b45d5114b7693dd0420baca0a1ace0e3d0ce9035fd",
+  "dependency_base": {
+    "image_id": "sha256:c49a3e52d4ec507474be9f06e2d093b10dfd4343176ac808fb2098f83bf1a009",
+    "local_tag": "team18-development-small-batch01-dependencies:c49a3e52d4ec5074",
+    "qualification_manifest_sha256": "sha256:80128032a453fd9f3446c197b540a65cadea567493a959b90579f3a4f35be2d2"
+  },
+  "dependency_tag_command": [
+    "/usr/local/bin/docker",
+    "--config",
+    "$BUILD/client",
+    "--host",
+    "unix:///Users/florinbrunner/.docker/run/docker.sock",
+    "image",
+    "tag",
+    "sha256:c49a3e52d4ec507474be9f06e2d093b10dfd4343176ac808fb2098f83bf1a009",
+    "team18-development-small-batch01-dependencies:c49a3e52d4ec5074"
+  ],
   "inputs_sha256": {
+    "config/sandbox/development-small-batch01.Dockerfile": "152199ba6ec1b3f26909e5e8b222223a5edf5e5c474785c91264fca2a259a286",
     "config/sandbox/implementation-registry.json": "18db2ec3234160235ef57bbd501ba53a3a87152c98660ad7f560a3c928e72b95",
     "config/sandbox/probe.py": "e75bfa1411ebca7d4af57e74f69e68700cf53acc5108902e336d43857cd4fd63",
-    "config/sandbox/restricted.Dockerfile": "c199970529bbd9b44382b6ac67eddcfc8d56af9e9f3e1fe227ddefd8df42f03a",
     "config/sandbox/restricted_entry.py": "63e78d96923d7f7680133b0e3fbc0e55e6bbcb51e783f36a23177dd9d0be0d1d",
     "records/curation/development-small-batch-01/image-materials/mbpp-100-development.json": "3aa4db6002aa59942d7b2e122c13b3cb339ea162263c6247d1b951e5157f6aaa",
     "records/curation/development-small-batch-01/image-materials/mbpp-555-development.json": "f2a94f062a366c046b9e7f9e66c4e8d755f1875791dfac1d201815310dffe199",
@@ -88,12 +104,15 @@
     "config/sandbox/restricted_report_nodes.py.txt": "81367d6b1a68a154d2beef8645ec64c56f41d466a477e6deb4465e9a3562696e",
     "config/sandbox/restricted_skipped.py.txt": "dd66abbe2e418213b57e929ea5723d59d369f5b6fecce1b4e528b74b3e84c93b",
     "config/sandbox/restricted_suite.py.txt": "f64b41ba6def5b76623e65a7f85603656f20294ca71e6dccd2def3c063fec2b6",
+    "config/sandbox/reusable-build-02.json": "5838e0fbb287d47a2cda992a0a8d4f8747cf664c913b2189e05d0fa8e53b064c",
     "config/sandbox/toy_bug.py.txt": "4ee27a9c75c47a894a1c26d9d810ebe0af873ea2cdac88d79cc9c944eeb1c072",
     "config/sandbox/toy_reference.py.txt": "5d815d4788c0ba51040544cc21d771ab00cadc3d6fe377f15466f553e6e27ce3",
+    "scripts/curation/supplement_mbpp4.py": "c4f9b7d26802102b61468246eb052688d835c1391b742938f2aeef2ed65cbdf2",
+    "scripts/curation/validate_mbpp4.py": "15d0299a548a9feca32141a2d7882002d6b8267f85b711f17906a9bab910dbef",
     "src/test_anchoring/execution/docker_probe.py": "280e306c56f9a56a2c5c7ae0019531c505b3c7322d5d05e5efb047c940819491",
     "src/test_anchoring/execution/preflight.py": "b28df51c32dad4da0839bb94634533716ce9168470e6c534c7e56d2496e91f27",
     "src/test_anchoring/execution/request_backend.py": "e7fbed347a785014ee200d941e7fb433f665b543a0f5e696ec39648663c7b521",
-    "src/test_anchoring/execution/restricted_image.py": "033220862bada89017f6d9947f12676619ed08574d9d5fdc57cc5446a1dfa1bf",
+    "src/test_anchoring/execution/restricted_image.py": "95f2504c5fc1ef2f5f6502edd4d238e3ad5cf216be4fbadfd689b0a52f7bdb0b",
     "src/test_anchoring/execution/restricted_launcher.py": "2a5193a2986d9ec9b5512fb25af282c92436d9af33c329bba5e2741508e0d451"
   },
   "profile_sha256": "c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
@@ -223,7 +242,7 @@
     }
   ],
   "schema_preflight": "The fixed image entrypoint first verifies the exact readonly three-record manifest/hash set and runs actual DataTask parsing/schema/domain validation inside every request container, before any input receipt or collection. It cannot be bypassed by request bytes; failure is infrastructure/refusal, never an expected witness failure. Six containers repeat this fixed schema check; this is not independent scientific validation.",
-  "retention": "One cached build and one separately activated serial qualification attempt. One fresh probe then identical witness assertions against each original reference and designated bug: reference PASS and bug assertion FAIL are predeclared expected outcomes. Preserve all raw/partial reports and denominators before interpretation. Stop unexpected outcomes, resource insufficiency, timeout, infrastructure, identity, boundary or cleanup uncertainty; no retry, repair, changed oracle or larger limits.",
+  "retention": "One COPY-only cached dependency-image derivative build with --network=none/--pull=false, no installer/download path, and one separately activated serial qualification attempt. One fresh probe then identical witness assertions against each original reference and designated bug: reference PASS and bug assertion FAIL are predeclared expected outcomes. Preserve all raw/partial reports and denominators before interpretation. Stop unexpected outcomes, resource insufficiency, timeout, infrastructure, identity, boundary or cleanup uncertainty; no retry, repair, changed oracle or larger limits.",
   "exposure": "The three specifications/references and inherited reference outcomes were exposed before fixed selection/material preparation. New defect/witness suites have not run. The prior 143-request batch and its repeated Lucas control remain retained and must never rerun here.",
   "scientific_limit": "Technical preparation only. Empty human reviews stay empty; authentic two-human domain/reference/defect/witness adoption and all-20 closure remain separate. Mbpp/429 stays excluded behind its oracle gate. No model, held-out, GPU, license, download, paid or launch authority.",
   "next_action": "Independent exact source/plan/command review and affirmative lead activation before one cache-only build; actual image/capacity/boundary review and separate execution activation before the one probe plus six requests."

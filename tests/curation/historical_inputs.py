@@ -80,6 +80,7 @@ def batch02_snapshot() -> dict[str, bytes]:
 def retained_inputs() -> Iterator[None]:
     fixed = baseline_inputs()
     with ExitStack() as stack:
+        stack.enter_context(small.historical_verification())
         for module in (early, later):
             original = module.read
             stack.enter_context(
@@ -139,6 +140,7 @@ def preparation03_snapshot() -> dict[str, bytes]:
 def retained_batch03_inputs() -> Iterator[None]:
     fixed = batch03_prior_inputs()
     with ExitStack() as stack:
+        stack.enter_context(small.historical_verification())
         for module in (batch03, baseline):
             original = module.read
             stack.enter_context(
@@ -188,6 +190,7 @@ def retained_batch04_prior_inputs() -> Iterator[None]:
     fixed = batch04_prior_inputs()
     original = batch03_baseline.read
     with ExitStack() as stack:
+        stack.enter_context(small.historical_verification())
         ordinary = batch03_execution.builder.ordinary_bytes
         stack.enter_context(
             patch.object(

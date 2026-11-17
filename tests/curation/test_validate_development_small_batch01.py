@@ -213,3 +213,80 @@ class SmallBatchQualificationTests(unittest.TestCase):
             record["public"]["specification"] += " changed material"
             with self.assertRaises(ValueError):
                 driver.baseline.materials()
+
+    def test_transitive_acceptance_and_service_input_tampering_is_refused(self):
+        from src.test_anchoring.execution import restricted_image
+
+        plan, _ = driver.verified_plan()
+        for name in (
+            "scripts/curation/validate_mbpp4.py",
+            "scripts/curation/supplement_mbpp4.py",
+            "config/sandbox/reusable-build-02.json",
+        ):
+            self.assertIn(name, plan["host_inputs_sha256"])
+            changed = dict(plan["host_inputs_sha256"], **{name: "0" * 64})
+            with self.subTest(name=name), patch.object(driver, "host_hashes", return_value=changed):
+                with self.assertRaisesRegex(ValueError, "execution plan differs"):
+                    driver.verified_plan()
+            manifest = {key: plan[key] for key in driver.IMAGE_KEYS}
+            manifest["image_id"] = "sha256:" + "a" * 64
+            with patch.object(restricted_image, "host_hashes", return_value=changed):
+                with self.assertRaisesRegex(ValueError, "identity mismatch"):
+                    restricted_image.verify_inputs(manifest)
+
+    def test_copy_only_dependency_base_never_installs_downloads_or_overwrites_foreign_tag(self):
+        plan, _ = driver.verified_plan()
+        self.assertIn("--network=none", plan["build_command"])
+        self.assertIn("--pull=false", plan["build_command"])
+        self.assertNotIn("--network=default", plan["build_command"])
+        recipe = (
+            driver.baseline.read("config/sandbox/development-small-batch01.Dockerfile").decode().splitlines()
+        )
+        self.assertEqual(recipe[0], "FROM " + plan["dependency_base"]["local_tag"])
+        self.assertEqual({line.split()[0] for line in recipe}, {"FROM", "COPY"})
+
+        class SyntheticControl(driver.builder.DockerControl):
+            def __init__(self, fault=None):
+                self.fault = fault
+                self.commands: list[list[str]] = []
+
+            def metadata(self, arguments: list[str], *, seconds: float = 10) -> Any:
+                if self.fault == "missing_base":
+                    raise OSError("synthetic missing dependency image")
+                identity = (
+                    "wrong foreign image"
+                    if self.fault == "foreign_tag" and arguments[-1] == plan["dependency_base"]["local_tag"]
+                    else plan["dependency_base"]["image_id"]
+                )
+                return dict(
+                    Id=identity,
+                    Architecture="arm64",
+                    Config=dict(
+                        Labels={"org.gatech.team18.task": "T002"},
+                        User="65532:65532",
+                        WorkingDir="/tmp",
+                        Entrypoint=["/usr/bin/env"],
+                    ),
+                )
+
+            def command(self, arguments: list[str], *, seconds: float = 10) -> bytes:
+                self.commands.append(arguments)
+                return (
+                    (plan["dependency_base"]["local_tag"] + "\n").encode()
+                    if self.fault == "foreign_tag"
+                    else b""
+                )
+
+        good = SyntheticControl()
+        driver.builder.prepare_cached_dependency(good, plan)
+        self.assertEqual(
+            good.commands[-1],
+            ["image", "tag", plan["dependency_base"]["image_id"], plan["dependency_base"]["local_tag"]],
+        )
+        for fault in ("missing_base", "foreign_tag"):
+            control = SyntheticControl(fault)
+            with self.subTest(fault=fault), self.assertRaises((OSError, ValueError)):
+                driver.builder.prepare_cached_dependency(control, plan)
+            self.assertFalse(
+                any(command[:2] in (["image", "tag"], ["image", "pull"]) for command in control.commands)
+            )

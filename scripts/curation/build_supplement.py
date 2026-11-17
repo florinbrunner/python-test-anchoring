@@ -22,6 +22,7 @@ from src.test_anchoring.execution.implementation_registry import unique_object
 from src.test_anchoring.execution.preflight import assess
 from src.test_anchoring.execution.restricted_image import (
     BASE_IMAGE,
+    DEPENDENCY_BASE,
     host_hashes,
     prepare_context,
     verify_manifest,
@@ -69,6 +70,16 @@ BUILD_COMMAND = [
     "--iidfile",
     "$BUILD/image-id",
     "$BUILD/context",
+]
+SMALL_BATCH_BUILD_COMMAND = [
+    "--network=none" if part == "--network=default" else part for part in BUILD_COMMAND
+]
+SMALL_BATCH_TAG_COMMAND = [
+    *BUILD_COMMAND[:5],
+    "image",
+    "tag",
+    DEPENDENCY_BASE["image_id"],
+    DEPENDENCY_BASE["local_tag"],
 ]
 TID_FORMAT = (
     '{"name":{{json .Name}},"id":"docker-container:{{.Id}}",'
@@ -222,6 +233,47 @@ class BuildControl(DockerControl):
         return result.output
 
 
+def prepare_cached_dependency(control: DockerControl, plan: dict[str, Any]) -> None:
+    """New fixed target only: verified installed dependencies, no installer or download path."""
+    require(plan["dependency_base"] == DEPENDENCY_BASE, "reviewed cached dependency identity differs")
+    require(
+        plan["dependency_tag_command"] == SMALL_BATCH_TAG_COMMAND,
+        "reviewed cached dependency tag command differs",
+    )
+    qualified_raw = ordinary_bytes(
+        ROOT / "records/curation/development-reference-batch-04-qualification/image.json"
+    )
+    require(
+        digest(qualified_raw) == DEPENDENCY_BASE["qualification_manifest_sha256"],
+        "qualified dependency manifest differs",
+    )
+    qualified = json.loads(qualified_raw, object_pairs_hook=unique_object)
+    require(
+        qualified["image_id"] == DEPENDENCY_BASE["image_id"]
+        and plan["inputs_sha256"]["requirements/sandbox.txt"]
+        == qualified["inputs_sha256"]["requirements/sandbox.txt"],
+        "cached dependency lock differs; no install fallback",
+    )
+    identity, tag = DEPENDENCY_BASE["image_id"], DEPENDENCY_BASE["local_tag"]
+    observed = control.metadata(["image", "inspect", "--format", IMAGE_FORMAT, identity])
+    require(
+        observed["Id"] == identity
+        and observed["Architecture"] == "arm64"
+        and observed["Config"]["Labels"].get("org.gatech.team18.task") == "T002"
+        and observed["Config"]["User"] == "65532:65532"
+        and observed["Config"]["WorkingDir"] == "/tmp"
+        and observed["Config"]["Entrypoint"] == ["/usr/bin/env"],
+        "qualified local dependency image missing or changed",
+    )
+    tags = control.command(["image", "ls", "--format", "{{.Repository}}:{{.Tag}}"]).decode().splitlines()
+    if tag not in tags:
+        control.command(["image", "tag", identity, tag])
+    require(
+        control.metadata(["image", "inspect", "--format", IMAGE_FORMAT, tag])["Id"] == identity,
+        "owned dependency tag differs; never overwrite another image",
+    )
+
+
 def build(
     reviewed_operator_sha256: str, reviewed_plan_sha256: str, *, target: str = "mbpp4-supplement"
 ) -> dict[str, Any]:
@@ -250,7 +302,8 @@ def build(
         require(plan["build_target"] == target, "reviewed build target differs")
         require(plan["build_authorized"] is True, "development reference build is not authorized")
     require(plan["build_operator_sha256"] == digest(operator), "plan pins a different operator")
-    require(plan["build_command"] == BUILD_COMMAND, "build command differs from reviewed recipe")
+    build_command = SMALL_BATCH_BUILD_COMMAND if target == "development-small-batch01" else BUILD_COMMAND
+    require(plan["build_command"] == build_command, "build command differs from reviewed recipe")
     require(plan["base_image"] == BASE_IMAGE, "base differs from reviewed recipe")
     minimal_env = {"PATH": os.defpath, "HOME": str(ROOT / ".agent-state")}
     located = capture(
@@ -391,26 +444,36 @@ def build(
                     "insufficient observed spare capacity for one small cached build",
                 )
                 control.command(["buildx", "version"])
-                cache = [
-                    json.loads(line)
-                    for line in control.command(
-                        ["buildx", "du", "--builder", "default", "--format", "json"]
-                    ).splitlines()
-                ]
-                require(
-                    any(
-                        row.get("Description") == "pulled from docker.io/library/" + BASE_IMAGE
-                        and row.get("Mutable") is False
-                        for row in cache
-                    ),
-                    "exact pinned base absent from current BuildKit cache",
-                )
-                arguments = [part.replace("$BUILD", str(context_root)) for part in BUILD_COMMAND[5:]]
+                if target == "development-small-batch01":
+                    require(
+                        control.metadata(["buildx", "inspect", "default", "--format", "{{json .Driver}}"])
+                        == "docker",
+                        "only the existing local image-store builder is permitted",
+                    )
+                    prepare_cached_dependency(control, plan)
+                else:
+                    cache = [
+                        json.loads(line)
+                        for line in control.command(
+                            ["buildx", "du", "--builder", "default", "--format", "json"]
+                        ).splitlines()
+                    ]
+                    require(
+                        any(
+                            row.get("Description") == "pulled from docker.io/library/" + BASE_IMAGE
+                            and row.get("Mutable") is False
+                            for row in cache
+                        ),
+                        "exact pinned base absent from current BuildKit cache",
+                    )
+                arguments = [part.replace("$BUILD", str(context_root)) for part in build_command[5:]]
                 receipt.event(
                     "build_intent",
-                    command_template=BUILD_COMMAND,
+                    command_template=build_command,
                     timeout_semantics="Client termination does not establish daemon cancellation; no automatic retry.",
-                    build_network="Default only for unchanged hash-locked dependencies; no request runtime is launched.",
+                    build_network="None; COPY-only derivative of exact verified installed dependency image, no RUN/install/download path."
+                    if target == "development-small-batch01"
+                    else "Default only for unchanged hash-locked dependencies; no request runtime is launched.",
                 )
                 launched = True
                 control.command(arguments)
@@ -425,6 +488,15 @@ def build(
                     key: plan[key]
                     for key in ("base_image", "inputs_sha256", "host_inputs_sha256", "profile_sha256")
                 }
+                if target == "development-small-batch01":
+                    require(
+                        control.metadata(
+                            ["image", "inspect", "--format", IMAGE_FORMAT, DEPENDENCY_BASE["local_tag"]]
+                        )["Id"]
+                        == DEPENDENCY_BASE["image_id"],
+                        "dependency tag changed during build",
+                    )
+                    manifest["dependency_base"] = plan["dependency_base"]
                 manifest["image_id"] = image_id
                 verify_manifest(manifest, image)
                 require(
@@ -483,7 +555,7 @@ def build(
                 receipt.finish(complete=complete, failure=failure)
     return {
         "receipt": str(records / "build-01.json")
-        if target == "reference-batch04-qualification"
+        if target in {"reference-batch04-qualification", "development-small-batch01"}
         else f"{records_name}/build-01.json",
         "complete": complete,
         "failure": failure,
