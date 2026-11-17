@@ -3460,6 +3460,50 @@
         },
         "task": "T065"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794945177,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c17277e6-e392-4381-80c5-86accbc75a0d",
+          "base": "main",
+          "epoch": 2,
+          "head": "e9d123806e676b7bdcf6101c9cb9519b9aa17f5f",
+          "merge_commit": "68d3426fd43df967790d9149c6aeb8017168745b",
+          "merged": false,
+          "pr": 186,
+          "same_repository": true,
+          "state": "open",
+          "task": "T065"
+        },
+        "head": "e9d123806e676b7bdcf6101c9cb9519b9aa17f5f",
+        "note": "Fresh final publication audit accepts exact H1-only correction, all 79 scoped registered paths, 60 canonical schedule digests and all 77 private artifacts (238216 bytes). Runtime pins and accepted 30-request/32-container evidence unchanged. Local tracked quality/contracts pass; prior production-equivalent CI tests590 and dependencies passed. Current-head required CI remains a merge gate; technical15-task increment only, no all20/human/GPU closure.",
+        "op": "bdfb1911-7cc7-479b-9c8c-5ba4583eea51",
+        "pr": 186,
+        "session": "19125ea1-c1e6-46fd-82aa-90c86ce48b27",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "bdfb1911-7cc7-479b-9c8c-5ba4583eea51",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794945177,
+          "fix_rounds": 0,
+          "head": "e9d123806e676b7bdcf6101c9cb9519b9aa17f5f",
+          "note": "Fresh final publication audit accepts exact H1-only correction, all 79 scoped registered paths, 60 canonical schedule digests and all 77 private artifacts (238216 bytes). Runtime pins and accepted 30-request/32-container evidence unchanged. Local tracked quality/contracts pass; prior production-equivalent CI tests590 and dependencies passed. Current-head required CI remains a merge gate; technical15-task increment only, no all20/human/GPU closure.",
+          "pr": 186,
+          "recoveries": 0,
+          "session": "19125ea1-c1e6-46fd-82aa-90c86ce48b27",
+          "task": "T065",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -35889,6 +35933,26 @@
         "task": "_intake"
       }
     },
+    "bdfb1911-7cc7-479b-9c8c-5ba4583eea51": {
+      "fingerprint": "cd82be6e54d4216500f27f036dad22fb07d341d15c05ff14a404e3b069a93860",
+      "result": {
+        "action": "review",
+        "op": "bdfb1911-7cc7-479b-9c8c-5ba4583eea51",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1794945177,
+          "fix_rounds": 0,
+          "head": "e9d123806e676b7bdcf6101c9cb9519b9aa17f5f",
+          "note": "Fresh final publication audit accepts exact H1-only correction, all 79 scoped registered paths, 60 canonical schedule digests and all 77 private artifacts (238216 bytes). Runtime pins and accepted 30-request/32-container evidence unchanged. Local tracked quality/contracts pass; prior production-equivalent CI tests590 and dependencies passed. Current-head required CI remains a merge gate; technical15-task increment only, no all20/human/GPU closure.",
+          "pr": 186,
+          "recoveries": 0,
+          "session": "19125ea1-c1e6-46fd-82aa-90c86ce48b27",
+          "task": "T065",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "be3b6b56-f71d-4ee9-a2c5-6ab6138e9209": {
       "fingerprint": "372bf6dfaae25f03c046a71e86e7e400dd02f81674c9c6bc8a47be95303f8fab",
       "result": {
@@ -47660,13 +47724,13 @@
     },
     "186": {
       "actor": "florinbrunner",
-      "at": 1794944450,
+      "at": 1794945177,
       "fix_rounds": 0,
-      "head": "af8ef4f20bf3fad8d89322301cbe9bd48cd81486",
-      "note": "Fresh exact-head source/public/raw review accepts all15 material pairs:30actual witness executions,15reference passes,15designated AssertionError detections,32unique clean containers and8unchanged services. Original infra receipt preserved with explicitly approved strict prior-report adoption, remaining29 run once. All77private files/hashes and all30public rows verified;590full tests/4audits/currentquality pass. Shared QA prerequisite185 merged; no all20 closure, human verdict or GPU/model authority.",
+      "head": "e9d123806e676b7bdcf6101c9cb9519b9aa17f5f",
+      "note": "Fresh final publication audit accepts exact H1-only correction, all 79 scoped registered paths, 60 canonical schedule digests and all 77 private artifacts (238216 bytes). Runtime pins and accepted 30-request/32-container evidence unchanged. Local tracked quality/contracts pass; prior production-equivalent CI tests590 and dependencies passed. Current-head required CI remains a merge gate; technical15-task increment only, no all20/human/GPU closure.",
       "pr": 186,
       "recoveries": 0,
-      "session": "aa8f0b89-1ec2-4a47-b8a3-72c65e14815b",
+      "session": "19125ea1-c1e6-46fd-82aa-90c86ce48b27",
       "task": "T065",
       "verdict": "accept"
     },
@@ -51205,7 +51269,7 @@
       ],
       "state": "review",
       "submission": {
-        "head": "af8ef4f20bf3fad8d89322301cbe9bd48cd81486",
+        "head": "e9d123806e676b7bdcf6101c9cb9519b9aa17f5f",
         "pr": 186,
         "submitted_at": 1794945160
       },
