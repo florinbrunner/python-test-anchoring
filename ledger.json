@@ -4541,6 +4541,31 @@
         "op": "b273b851-fab6-40ae-99d5-b1b6c229ac04",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794948071,
+      "command": {
+        "action": "claim",
+        "op": "15376112-3788-4ebf-84c2-ce620e719ebd",
+        "session": "d4e47864-616b-41ee-93ee-04d5edef0395",
+        "task": "T064"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794951671,
+          "progress": "claimed",
+          "session": "d4e47864-616b-41ee-93ee-04d5edef0395",
+          "started_at": 1794948071
+        },
+        "op": "15376112-3788-4ebf-84c2-ce620e719ebd",
+        "state": "leased",
+        "submission": null,
+        "task": "T064"
+      }
     }
   ],
   "intake": {
@@ -8975,6 +9000,24 @@
         },
         "op": "14bc7de9-aa32-49bf-bb14-e8cccbc576da",
         "task": "_intake"
+      }
+    },
+    "15376112-3788-4ebf-84c2-ce620e719ebd": {
+      "fingerprint": "0683f8e5782ee25e6301d66cc8dcb3a92d5caaee5bd1570a8be26fc81f75d8ea",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794951671,
+          "progress": "claimed",
+          "session": "d4e47864-616b-41ee-93ee-04d5edef0395",
+          "started_at": 1794948071
+        },
+        "op": "15376112-3788-4ebf-84c2-ce620e719ebd",
+        "state": "leased",
+        "submission": null,
+        "task": "T064"
       }
     },
     "1549d560-75a9-408b-b338-65acc73f0ded": {
@@ -52804,13 +52847,19 @@
       "depends_on": [
         "T063"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T064",
       "issue": null,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794951671,
+        "progress": "claimed",
+        "session": "d4e47864-616b-41ee-93ee-04d5edef0395",
+        "started_at": 1794948071
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
@@ -52818,7 +52867,7 @@
         "execution-contract",
         "curation-validation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Adopt and qualify the frozen primary evaluation technical packet"
     },
