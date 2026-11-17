@@ -120878,6 +120878,31 @@
         "task": "_catalog",
         "task_count": 63
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794892335,
+      "command": {
+        "action": "claim",
+        "op": "e14d7d00-dbaf-4a2b-b14b-84f4a583490e",
+        "session": "52a85f48-0839-4415-ac80-4730b6bb4a21",
+        "task": "T062"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794895935,
+          "progress": "claimed",
+          "session": "52a85f48-0839-4415-ac80-4730b6bb4a21",
+          "started_at": 1794892335
+        },
+        "op": "e14d7d00-dbaf-4a2b-b14b-84f4a583490e",
+        "state": "leased",
+        "submission": null,
+        "task": "T062"
+      }
     }
   ],
   "intake": {
@@ -156406,6 +156431,24 @@
         "task": "T030"
       }
     },
+    "e14d7d00-dbaf-4a2b-b14b-84f4a583490e": {
+      "fingerprint": "f35c796afe6316a27874642e2571bc130d9d326a17ff26dc5d383be127f4dbaf",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794895935,
+          "progress": "claimed",
+          "session": "52a85f48-0839-4415-ac80-4730b6bb4a21",
+          "started_at": 1794892335
+        },
+        "op": "e14d7d00-dbaf-4a2b-b14b-84f4a583490e",
+        "state": "leased",
+        "submission": null,
+        "task": "T062"
+      }
+    },
     "e17be2a8-21e6-46be-9c27-67c37e45c865": {
       "fingerprint": "6bb82b0119c50d2e1276b22bf415d4bd79aeb1d3e8393eca3725ef91f3d2451a",
       "result": {
@@ -165765,19 +165808,25 @@
       "depends_on": [
         "T059"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T062",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794895935,
+        "progress": "claimed",
+        "session": "52a85f48-0839-4415-ac80-4730b6bb4a21",
+        "started_at": 1794892335
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "staged-freeze-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Apply the owner-approved staged primary and secondary freeze amendment"
     },
