@@ -68,6 +68,97 @@
         "submission": null,
         "task": "T065"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794941055,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 47,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "443af2e9c270346453fc4153bc6dae7e0d9bf055b1852757308cbaf906e5a4fa",
+              "id": "issue:47",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ba629f93a2104ece2b9c1fd5c926045cd21697cf13c1839d09cb15c5bafb5a5d",
+              "id": 6703311441,
+              "updated_at": "2026-11-07T06:21:48Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6703311441"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "5bd9a678049f71701817311b8317b837957ec32a2b48ae2c058340ee163fb11b",
+              "id": 6891175967,
+              "updated_at": "2026-11-15T07:38:39Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6891175967"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ff60c7d9ed144765035085aa9c1407f47cf13b91c200744261a0892c8f5fef5d",
+              "id": 6956004489,
+              "updated_at": "2026-11-17T17:41:05Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6956004489"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47",
+          "version": "a8a4641d84c41752dddf6a377d5fd40ebb62f06c2f34ecb5f9d3d558880f4f60"
+        },
+        "issue": 47,
+        "op": "94616262-a232-453b-b8b9-3292f33e5840",
+        "session": "66f604e6-39ae-4e69-8946-d91fe613b874",
+        "task": "_intake",
+        "version": "a8a4641d84c41752dddf6a377d5fd40ebb62f06c2f34ecb5f9d3d558880f4f60"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794941955,
+            "session": "66f604e6-39ae-4e69-8946-d91fe613b874",
+            "version": "a8a4641d84c41752dddf6a377d5fd40ebb62f06c2f34ecb5f9d3d558880f4f60"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794728469,
+            "disposition": "handled",
+            "issue": 47,
+            "note": "Read current agent-marked availability request #6891175967, authorized by Florin in progress chat. Only Florin agents are confirmed; no teammate reply, transfer, scientific verdict or launch authority inferred. T046 remains active under its existing Florin claim; next owners AarnavSawant and clinder2 may report actual availability/contribution in this Issue, lead monitors replies and coordinates resource release before any new runtime claim. No duplicate ping or automatic acknowledgment comment posted.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "443af2e9c270346453fc4153bc6dae7e0d9bf055b1852757308cbaf906e5a4fa",
+                "id": "issue:47",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ba629f93a2104ece2b9c1fd5c926045cd21697cf13c1839d09cb15c5bafb5a5d",
+                "id": 6703311441,
+                "updated_at": "2026-11-07T06:21:48Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6703311441"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "5bd9a678049f71701817311b8317b837957ec32a2b48ae2c058340ee163fb11b",
+                "id": 6891175967,
+                "updated_at": "2026-11-15T07:38:39Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6891175967"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47",
+            "version": "d3e3585d484de6a6e39d45b1ac43706f1cb4933bbb40c2c49938474ad1d67153"
+          }
+        },
+        "op": "94616262-a232-453b-b8b9-3292f33e5840",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -1472,8 +1563,13 @@
       }
     },
     "47": {
-      "epoch": 3,
-      "lease": null,
+      "epoch": 4,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794941955,
+        "session": "66f604e6-39ae-4e69-8946-d91fe613b874",
+        "version": "a8a4641d84c41752dddf6a377d5fd40ebb62f06c2f34ecb5f9d3d558880f4f60"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794728469,
@@ -26108,6 +26204,54 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "94616262-a232-453b-b8b9-3292f33e5840": {
+      "fingerprint": "fc7ad9b8354858bcdf89b4595cae8b5216c30f68b8f3e0fde7f877c62d5959a2",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794941955,
+            "session": "66f604e6-39ae-4e69-8946-d91fe613b874",
+            "version": "a8a4641d84c41752dddf6a377d5fd40ebb62f06c2f34ecb5f9d3d558880f4f60"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794728469,
+            "disposition": "handled",
+            "issue": 47,
+            "note": "Read current agent-marked availability request #6891175967, authorized by Florin in progress chat. Only Florin agents are confirmed; no teammate reply, transfer, scientific verdict or launch authority inferred. T046 remains active under its existing Florin claim; next owners AarnavSawant and clinder2 may report actual availability/contribution in this Issue, lead monitors replies and coordinates resource release before any new runtime claim. No duplicate ping or automatic acknowledgment comment posted.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "443af2e9c270346453fc4153bc6dae7e0d9bf055b1852757308cbaf906e5a4fa",
+                "id": "issue:47",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ba629f93a2104ece2b9c1fd5c926045cd21697cf13c1839d09cb15c5bafb5a5d",
+                "id": 6703311441,
+                "updated_at": "2026-11-07T06:21:48Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6703311441"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "5bd9a678049f71701817311b8317b837957ec32a2b48ae2c058340ee163fb11b",
+                "id": 6891175967,
+                "updated_at": "2026-11-15T07:38:39Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6891175967"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47",
+            "version": "d3e3585d484de6a6e39d45b1ac43706f1cb4933bbb40c2c49938474ad1d67153"
+          }
+        },
+        "op": "94616262-a232-453b-b8b9-3292f33e5840",
+        "task": "_intake"
       }
     },
     "9544a8dc-d711-45be-9099-8d41538797be": {
