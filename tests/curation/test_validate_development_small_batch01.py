@@ -170,7 +170,11 @@ class SmallBatchQualificationTests(unittest.TestCase):
             self.assertEqual(requests[index].suite, requests[index + 1].suite)
             self.assertEqual(plan["schedule"][index]["expected_outcome"], ["passed", 1, 1, 0])
             self.assertEqual(plan["schedule"][index + 1]["expected_outcome"], ["failed", 1, 0, 1])
-        with patch.object(driver, "verified_runtime") as runtime, patch.object(Path, "mkdir") as mkdir:
+        with (
+            patch.object(driver, "verified_plan", return_value=(disabled, requests)),
+            patch.object(driver, "verified_runtime") as runtime,
+            patch.object(Path, "mkdir") as mkdir,
+        ):
             with self.assertRaisesRegex(ValueError, "not authorized"):
                 driver.execute()
             runtime.assert_not_called()
