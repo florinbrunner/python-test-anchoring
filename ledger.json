@@ -128830,6 +128830,62 @@
         "op": "eec134eb-2eaa-474f-aebe-eaebddcaac78",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794927971,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 13,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "64bbcc0c9914acac090ca0168898aae8d10bf744ed92deff670a705ea4a3cba2",
+              "id": "issue:13",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+          "version": "4182c21cdca303097de8e9bcab33e9ee2eed7bb8312299d110e9c88d09fd55a0"
+        },
+        "issue": 13,
+        "op": "41fffc79-51fd-4659-b181-3f90e1edd808",
+        "session": "6a6de0b7-029b-4d4e-85d2-1ae3408a37c6",
+        "task": "_intake",
+        "version": "4182c21cdca303097de8e9bcab33e9ee2eed7bb8312299d110e9c88d09fd55a0"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794928871,
+            "session": "6a6de0b7-029b-4d4e-85d2-1ae3408a37c6",
+            "version": "4182c21cdca303097de8e9bcab33e9ee2eed7bb8312299d110e9c88d09fd55a0"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794026356,
+            "disposition": "handled",
+            "issue": 13,
+            "note": "Reconciled lead-authored managed Issue view after PR 64 at a75d641 and authoritative catalog sync: only implementation-registry.json added to T013 paths. No new human comment or approval. Florin/T013 later registers reviewed evaluation implementations within the existing protocol freeze and human-data gates; execution remains disabled pending approved activation evidence.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "9b33b3db81c44ce642d8a6a041ac70f44718d62b1047cd083eafe963827938b5",
+                "id": "issue:13",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+            "version": "def3136c2301b42f43c8c039692ead5612740ca459dfbde93f640dfa356eefb7"
+          }
+        },
+        "op": "41fffc79-51fd-4659-b181-3f90e1edd808",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -129233,8 +129289,13 @@
       }
     },
     "13": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794928871,
+        "session": "6a6de0b7-029b-4d4e-85d2-1ae3408a37c6",
+        "version": "4182c21cdca303097de8e9bcab33e9ee2eed7bb8312299d110e9c88d09fd55a0"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794026356,
@@ -140906,6 +140967,40 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "41fffc79-51fd-4659-b181-3f90e1edd808": {
+      "fingerprint": "c85d8da997939c02bf4194cbd63a915612200e89c1e94ac6f6e99ce66bb3c931",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794928871,
+            "session": "6a6de0b7-029b-4d4e-85d2-1ae3408a37c6",
+            "version": "4182c21cdca303097de8e9bcab33e9ee2eed7bb8312299d110e9c88d09fd55a0"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794026356,
+            "disposition": "handled",
+            "issue": 13,
+            "note": "Reconciled lead-authored managed Issue view after PR 64 at a75d641 and authoritative catalog sync: only implementation-registry.json added to T013 paths. No new human comment or approval. Florin/T013 later registers reviewed evaluation implementations within the existing protocol freeze and human-data gates; execution remains disabled pending approved activation evidence.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "9b33b3db81c44ce642d8a6a041ac70f44718d62b1047cd083eafe963827938b5",
+                "id": "issue:13",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+            "version": "def3136c2301b42f43c8c039692ead5612740ca459dfbde93f640dfa356eefb7"
+          }
+        },
+        "op": "41fffc79-51fd-4659-b181-3f90e1edd808",
+        "task": "_intake"
       }
     },
     "423c45e9-c09b-439d-b8e5-605ae473bcb4": {
