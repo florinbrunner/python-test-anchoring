@@ -29,7 +29,7 @@ DRIVER = "scripts/curation/validate_development_small_batch01.py"
 BUILDER = "scripts/curation/build_supplement.py"
 PYTHON = "/Users/florinbrunner/Documents/CSE 8803/course-project/.venv/bin/python3.12"
 IMAGE_KEYS = ("base_image", "inputs_sha256", "host_inputs_sha256", "profile_sha256", "dependency_base")
-BUILD_AUTHORIZED = False
+BUILD_AUTHORIZED = True
 EXECUTION_AUTHORIZED = False
 
 
