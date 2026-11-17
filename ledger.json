@@ -115519,6 +115519,31 @@
         },
         "task": "T057"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794881102,
+      "command": {
+        "action": "claim",
+        "op": "74018a27-736d-446b-a89b-6532494c9b70",
+        "session": "db489e4f-6d50-4645-85bc-37c8b5a214d1",
+        "task": "T058"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794884702,
+          "progress": "claimed",
+          "session": "db489e4f-6d50-4645-85bc-37c8b5a214d1",
+          "started_at": 1794881102
+        },
+        "op": "74018a27-736d-446b-a89b-6532494c9b70",
+        "state": "leased",
+        "submission": null,
+        "task": "T058"
+      }
     }
   ],
   "intake": {
@@ -135279,6 +135304,24 @@
         },
         "op": "73d641f9-8427-464e-b838-67b1b3b5892c",
         "task": "_intake"
+      }
+    },
+    "74018a27-736d-446b-a89b-6532494c9b70": {
+      "fingerprint": "66d4dba41d4be1a0b7fc44a4ca3b07c7402dbc72b7c773356bf43acf0b2f69d9",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794884702,
+          "progress": "claimed",
+          "session": "db489e4f-6d50-4645-85bc-37c8b5a214d1",
+          "started_at": 1794881102
+        },
+        "op": "74018a27-736d-446b-a89b-6532494c9b70",
+        "state": "leased",
+        "submission": null,
+        "task": "T058"
       }
     },
     "74336d91-3ccb-4ebf-ab85-374150397f65": {
@@ -159399,20 +159442,26 @@
       "depends_on": [
         "T056"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T058",
       "issue": null,
       "lane": "metrics",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794884702,
+        "progress": "claimed",
+        "session": "db489e4f-6d50-4645-85bc-37c8b5a214d1",
+        "started_at": 1794881102
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [
         "execution-contract",
         "pilot-assessment-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Admit and assess the prospective six-suite PACE pilot"
     },
