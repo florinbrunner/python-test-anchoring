@@ -4326,6 +4326,111 @@
         "op": "65011cde-4801-4288-8829-2808ded1d4df",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794947527,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 47,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "443af2e9c270346453fc4153bc6dae7e0d9bf055b1852757308cbaf906e5a4fa",
+              "id": "issue:47",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ba629f93a2104ece2b9c1fd5c926045cd21697cf13c1839d09cb15c5bafb5a5d",
+              "id": 6703311441,
+              "updated_at": "2026-11-07T06:21:48Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6703311441"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "5bd9a678049f71701817311b8317b837957ec32a2b48ae2c058340ee163fb11b",
+              "id": 6891175967,
+              "updated_at": "2026-11-15T07:38:39Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6891175967"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "ff60c7d9ed144765035085aa9c1407f47cf13b91c200744261a0892c8f5fef5d",
+              "id": 6956004489,
+              "updated_at": "2026-11-17T17:41:05Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6956004489"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "d42e1c30fb3b28494b4361296944f82057bbc29008d1f8d082d08ce59e112122",
+              "id": 6958126629,
+              "updated_at": "2026-11-17T19:10:17Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6958126629"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47",
+          "version": "a90baa76f564c84efb62381da1f2ee6df1731df33f6a2a0d51af739222c4a5ca"
+        },
+        "issue": 47,
+        "op": "67ed6e99-26a4-4d83-a003-d0d11336c425",
+        "session": "a094b1e5-3655-455d-a753-f78327663312",
+        "task": "_intake",
+        "version": "a90baa76f564c84efb62381da1f2ee6df1731df33f6a2a0d51af739222c4a5ca"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 5,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794948427,
+            "session": "a094b1e5-3655-455d-a753-f78327663312",
+            "version": "a90baa76f564c84efb62381da1f2ee6df1731df33f6a2a0d51af739222c4a5ca"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794941136,
+            "disposition": "handled",
+            "issue": 47,
+            "note": "Read agent proposal https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6956004489. PR183 merged; canonical checkpoint c770f4b losslessly anchored961 events and preserved all961operation receipts and exact task/intake state, verified in checkpoint-verification.json. Ledger9.735MB to2.404MB. No new human reply or authority inferred; lead continues current engineering and useful monitoring.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "443af2e9c270346453fc4153bc6dae7e0d9bf055b1852757308cbaf906e5a4fa",
+                "id": "issue:47",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ba629f93a2104ece2b9c1fd5c926045cd21697cf13c1839d09cb15c5bafb5a5d",
+                "id": 6703311441,
+                "updated_at": "2026-11-07T06:21:48Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6703311441"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "5bd9a678049f71701817311b8317b837957ec32a2b48ae2c058340ee163fb11b",
+                "id": 6891175967,
+                "updated_at": "2026-11-15T07:38:39Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6891175967"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ff60c7d9ed144765035085aa9c1407f47cf13b91c200744261a0892c8f5fef5d",
+                "id": 6956004489,
+                "updated_at": "2026-11-17T17:41:05Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6956004489"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47",
+            "version": "a8a4641d84c41752dddf6a377d5fd40ebb62f06c2f34ecb5f9d3d558880f4f60"
+          }
+        },
+        "op": "67ed6e99-26a4-4d83-a003-d0d11336c425",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -5786,8 +5891,13 @@
       }
     },
     "47": {
-      "epoch": 4,
-      "lease": null,
+      "epoch": 5,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1794948427,
+        "session": "a094b1e5-3655-455d-a753-f78327663312",
+        "version": "a90baa76f564c84efb62381da1f2ee6df1731df33f6a2a0d51af739222c4a5ca"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794941136,
@@ -23512,6 +23622,61 @@
           "submitted_at": 1794044451
         },
         "task": "T029"
+      }
+    },
+    "67ed6e99-26a4-4d83-a003-d0d11336c425": {
+      "fingerprint": "f97f034fd569973d1fedf377233c51dccce50558670aa8bed0b8c1eaa46c2acf",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 5,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1794948427,
+            "session": "a094b1e5-3655-455d-a753-f78327663312",
+            "version": "a90baa76f564c84efb62381da1f2ee6df1731df33f6a2a0d51af739222c4a5ca"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794941136,
+            "disposition": "handled",
+            "issue": 47,
+            "note": "Read agent proposal https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6956004489. PR183 merged; canonical checkpoint c770f4b losslessly anchored961 events and preserved all961operation receipts and exact task/intake state, verified in checkpoint-verification.json. Ledger9.735MB to2.404MB. No new human reply or authority inferred; lead continues current engineering and useful monitoring.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "443af2e9c270346453fc4153bc6dae7e0d9bf055b1852757308cbaf906e5a4fa",
+                "id": "issue:47",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ba629f93a2104ece2b9c1fd5c926045cd21697cf13c1839d09cb15c5bafb5a5d",
+                "id": 6703311441,
+                "updated_at": "2026-11-07T06:21:48Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6703311441"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "5bd9a678049f71701817311b8317b837957ec32a2b48ae2c058340ee163fb11b",
+                "id": 6891175967,
+                "updated_at": "2026-11-15T07:38:39Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6891175967"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "ff60c7d9ed144765035085aa9c1407f47cf13b91c200744261a0892c8f5fef5d",
+                "id": 6956004489,
+                "updated_at": "2026-11-17T17:41:05Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47#issuecomment-6956004489"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/47",
+            "version": "a8a4641d84c41752dddf6a377d5fd40ebb62f06c2f34ecb5f9d3d558880f4f60"
+          }
+        },
+        "op": "67ed6e99-26a4-4d83-a003-d0d11336c425",
+        "task": "_intake"
       }
     },
     "683f3c9e-f43d-4d82-928b-a28647954112": {
