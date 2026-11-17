@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "public": {
+    "task_id": "Mbpp/284",
+    "split": "development",
+    "specification": "Return True exactly when every item in list1 equals element under ordinary Python built-in value equality; otherwise return False. An empty list returns True. Leave both arguments unchanged. Return an exact bool, without converting element or testing its truthiness.",
+    "entry_point": "check_element",
+    "signature": "check_element(list1: list, element: object) -> bool",
+    "imports": [
+      "from implementation import check_element"
+    ],
+    "domain": {
+      "id": "bounded_builtin_equality_v1",
+      "description": "list1 is an exact Python list of at most 100 items. Each item has the same exact built-in type as element. Values are finite acyclic trees of exact lists, strings, ints, floats, bools and None: nesting depth at most 8, at most 1000 total nodes across both arguments, each string at most 4096 code points, and numeric magnitude at most 1000000 with all floats finite. Empty list1 admits any element within those value bounds. No custom equality, subclasses, mappings or NaN. Bounds and built-in restriction require human review; all originals are included."
+    },
+    "output": "An exact bool for universal ordinary built-in equality with element."
+  },
+  "evaluator": {
+    "reference": "\ndef check_element(list1, element):\n  return all(v == element for v in list1)\n",
+    "designated_bug": {
+      "id": "Mbpp/284-conditional-development-v1",
+      "category": "conditional",
+      "source": "\ndef check_element(list1, element):\n  return any(v == element for v in list1)\n",
+      "faulty_rule": "Uses existential rather than universal quantification of the unchanged equality predicate."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        1
+      ],
+      "expected": false,
+      "buggy_expected": true,
+      "independent_reason": "For list [1,2] and element 1, the second item is unequal, so not every item equals the element and the required result is False. The first item does equal 1, so the existential predicate returns True. All arguments satisfy the existing exact built-in equality domain. These are authored expectations from the specification and displayed edit, not observed execution results."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP underlying data: CC-BY-4.0 per Google Research Datasets MBPP card (https://huggingface.co/datasets/google-research-datasets/mbpp). MBPP+ release repository: Apache-2.0, retained MBPPPlus-LICENSE.txt. Credit Austin et al., Program Synthesis with Large Language Models (2021), and Liu et al., EvalPlus (2023). Preserve both source notices and identify this project’s modifications; do not treat release metadata as relicensing original material.",
+      "changes": "Task Mbpp/284 only. Original reference, upstream source and all original inputs remain unchanged at the retained source paths. The existing T011 specification and domain proposal are preserved, including disclosed curated bounds and pending human clarifications. Codex authored one designated defect and independently derived in-domain witness after committing this batch's fixed roster. No generated suites, model outputs or scores were received. Source/schema and witness qualification remain unrun for this new material."
+    },
+    "rejected_ambiguities": [
+      "The inherited specification/domain remains a proposal requiring actual human scientific review; retained reference execution is engineering evidence only.",
+      "Original case types, proposed-domain membership and any upstream-only diagnostics remain retained in the source proposal and historical execution evidence.",
+      "Earlier preparation text placed defect authoring after reference-stage human verdicts; the reviewed prospective T059 timing amendment now permits independent technical preparation before verdicts, without supplying any human acceptance or launch authority."
+    ],
+    "exposure": [
+      "2026-11-15T21:30:01+00:00: frozen-order candidate 23 Mbpp/284 inspected as inert text by Florin Codex continuation. Permanently excluded from evaluation; disposition and exact original packet committed before the next inspection.",
+      "November 17, 2026: Florin Codex inspected this already exposed development reference/proposal and retained engineering outcomes before writing the designated defect and witness. No held-out source, generated suite, model output or score was used.",
+      "All thirty prior development-exposed identities remain excluded from evaluation. This record's exact original source/input bytes are referenced by the batch selection manifest rather than rewritten.",
+      "No stored candidate source was parsed, compiled, imported, collected or executed on the host. Actual isolated source/schema/defect/witness qualification and the two distinct-human verdicts remain pending."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/2",
+      "Mbpp/3",
+      "Mbpp/4",
+      "Mbpp/601",
+      "Mbpp/555",
+      "Mbpp/77",
+      "Mbpp/100",
+      "Mbpp/567",
+      "Mbpp/429",
+      "Mbpp/57",
+      "Mbpp/226",
+      "Mbpp/773",
+      "Mbpp/308",
+      "Mbpp/554",
+      "Mbpp/11",
+      "Mbpp/608",
+      "Mbpp/282",
+      "Mbpp/389",
+      "Mbpp/239",
+      "Mbpp/797",
+      "Mbpp/84",
+      "Mbpp/247",
+      "Mbpp/558",
+      "Mbpp/86",
+      "Mbpp/626",
+      "Mbpp/732",
+      "Mbpp/284",
+      "Mbpp/579",
+      "Mbpp/751",
+      "Mbpp/807"
+    ]
+  },
+  "reviews": []
+}

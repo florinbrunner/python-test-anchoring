@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "public": {
+    "task_id": "Mbpp/308",
+    "split": "development",
+    "specification": "Form one product for every pair of positions, one from each input list. Return the N largest products in descending order, retaining repeated products from distinct pairs. N=0 returns an empty list. Use Python numeric multiplication and ordering, including Boolean numeric values 0 and 1. Do not mutate either input list.",
+    "entry_point": "large_product",
+    "signature": "large_product(nums1: list, nums2: list, N: int) -> list",
+    "imports": [
+      "from implementation import large_product"
+    ],
+    "domain": {
+      "id": "bounded_pair_products_v1",
+      "description": "Two exact lists of at most 100 elements each; elements have exact type bool, int or float and absolute value at most 1000000, with floats finite. N has exact type int or bool and 0 <= N <= len(nums1)*len(nums2). Boolean elements and Boolean N intentionally retain upstream numeric semantics. These curated size/magnitude bounds and Boolean interpretation are proposals requiring human review."
+    },
+    "output": "A Python list of the N largest numeric pair products, in descending order."
+  },
+  "evaluator": {
+    "reference": "\ndef large_product(nums1, nums2, N):\n    result = sorted([x*y for x in nums1 for y in nums2], reverse=True)[:N]\n    return result\n",
+    "designated_bug": {
+      "id": "Mbpp/308-arithmetic-development-v1",
+      "category": "arithmetic",
+      "source": "\ndef large_product(nums1, nums2, N):\n    result = sorted([x+y for x in nums1 for y in nums2], reverse=True)[:N]\n    return result\n",
+      "faulty_rule": "Adds the two selected numeric values rather than multiplying them."
+    },
+    "witness": {
+      "args": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        1
+      ],
+      "expected": [
+        6
+      ],
+      "buggy_expected": [
+        5
+      ],
+      "independent_reason": "There is exactly one positional pair, (2,3), whose product is 6. The single arithmetic replacement adds 2+3=5 instead. With N=1 there is no ordering, truncation or multiplicity ambiguity. These are authored expectations from the specification and displayed edit, not observed execution results."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP underlying data: CC-BY-4.0 per Google Research Datasets MBPP card (https://huggingface.co/datasets/google-research-datasets/mbpp). MBPP+ release repository: Apache-2.0, retained MBPPPlus-LICENSE.txt. Credit Austin et al., Program Synthesis with Large Language Models (2021), and Liu et al., EvalPlus (2023). Preserve both source notices and identify this project’s modifications; do not treat release metadata as relicensing original material.",
+      "changes": "Task Mbpp/308 only. Original reference, upstream source and all original inputs remain unchanged at the retained source paths. The existing T011 specification and domain proposal are preserved, including disclosed curated bounds and pending human clarifications. Codex authored one designated defect and independently derived in-domain witness after committing this batch's fixed roster. No generated suites, model outputs or scores were received. Source/schema and witness qualification remain unrun for this new material."
+    },
+    "rejected_ambiguities": [
+      "The inherited specification/domain remains a proposal requiring actual human scientific review; retained reference execution is engineering evidence only.",
+      "Original case types, proposed-domain membership and any upstream-only diagnostics remain retained in the source proposal and historical execution evidence.",
+      "Earlier preparation text placed defect authoring after reference-stage human verdicts; the reviewed prospective T059 timing amendment now permits independent technical preparation before verdicts, without supplying any human acceptance or launch authority."
+    ],
+    "exposure": [
+      "November 8, 2026 UTC: ninth frozen-order candidate body inspected during the interrupted author pass beginning 03:13 UTC; source retained then, disposition completed on recovery. Permanently excluded from evaluation. No later candidate body inspected.",
+      "November 17, 2026: Florin Codex inspected this already exposed development reference/proposal and retained engineering outcomes before writing the designated defect and witness. No held-out source, generated suite, model output or score was used.",
+      "All thirty prior development-exposed identities remain excluded from evaluation. This record's exact original source/input bytes are referenced by the batch selection manifest rather than rewritten.",
+      "No stored candidate source was parsed, compiled, imported, collected or executed on the host. Actual isolated source/schema/defect/witness qualification and the two distinct-human verdicts remain pending."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/2",
+      "Mbpp/3",
+      "Mbpp/4",
+      "Mbpp/601",
+      "Mbpp/555",
+      "Mbpp/77",
+      "Mbpp/100",
+      "Mbpp/567",
+      "Mbpp/429",
+      "Mbpp/57",
+      "Mbpp/226",
+      "Mbpp/773",
+      "Mbpp/308",
+      "Mbpp/554",
+      "Mbpp/11",
+      "Mbpp/608",
+      "Mbpp/282",
+      "Mbpp/389",
+      "Mbpp/239",
+      "Mbpp/797",
+      "Mbpp/84",
+      "Mbpp/247",
+      "Mbpp/558",
+      "Mbpp/86",
+      "Mbpp/626",
+      "Mbpp/732",
+      "Mbpp/284",
+      "Mbpp/579",
+      "Mbpp/751",
+      "Mbpp/807"
+    ]
+  },
+  "reviews": []
+}
