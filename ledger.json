@@ -118474,6 +118474,27 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794892062,
+      "command": {
+        "action": "release",
+        "epoch": 1,
+        "note": "Stopped owned worker; retain local f1e84ae984026eca41b5f49c803a666a61280e0d and pushed public 4ae2faa. Independent 143-request/972-case/144-cleanup evidence accepted; three defect/witness records and four inert tests prepared. Actual three-task isolation, checksum policy binding and inactive PACE package remain. Root adopts this bounded increment through registered T063 after review; T060 all-20 materials and T011 actual human acceptance remain incomplete. No more side effects under this released session.",
+        "op": "eb8e30bb-e6a7-4246-a2f5-8328b9d33316",
+        "session": "1cb8e25f-5bb5-4477-a92f-5bb00736d2dc",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 1,
+        "lease": null,
+        "op": "eb8e30bb-e6a7-4246-a2f5-8328b9d33316",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -155849,6 +155870,18 @@
         "task": "T006"
       }
     },
+    "eb8e30bb-e6a7-4246-a2f5-8328b9d33316": {
+      "fingerprint": "df5e085a623606cb3ba952099cad14ad6950cd963e2346fdc954e6924c573808",
+      "result": {
+        "action": "release",
+        "epoch": 1,
+        "lease": null,
+        "op": "eb8e30bb-e6a7-4246-a2f5-8328b9d33316",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
+    },
     "ebc07619-38e5-4bba-8d7e-cac2bff32a48": {
       "fingerprint": "f940fa7991527ee88c86b9599beabbaca95df0b2292eecd04c394ab3d5fe5c2f",
       "result": {
@@ -163084,20 +163117,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794895061,
-        "progress": "Ownerfixedfirst3developmentcandidates555/77/100inspected; matchingregistered domains/referenceevidenceidentified. Freezing source/order/categorycustody before actualdefect/witnessrecords; nohostcandidateparseorexecution, noDocker/build",
-        "session": "1cb8e25f-5bb5-4477-a92f-5bb00736d2dc",
-        "started_at": 1794888001
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
