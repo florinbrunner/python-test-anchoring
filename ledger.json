@@ -5813,6 +5813,27 @@
         "submission": null,
         "task": "T064"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794963023,
+      "command": {
+        "action": "release",
+        "epoch": 2,
+        "note": "Released incomplete. Reviewed ed1cfce and all 1579 request receipts retained; shared test container restart failed final preservation. No retry, merge or completion. Florin decides separate reviewed recovery; lead records custody and reconciles service change. https://github.com/florinbrunner/python-test-anchoring/issues/12#issuecomment-6965546178",
+        "op": "56a21626-078a-4095-8009-3c8fb8b9e893",
+        "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+        "task": "T064"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 2,
+        "lease": null,
+        "op": "56a21626-078a-4095-8009-3c8fb8b9e893",
+        "state": "ready",
+        "submission": null,
+        "task": "T064"
+      }
     }
   ],
   "intake": {
@@ -22220,6 +22241,18 @@
           "submitted_at": 1794885484
         },
         "task": "T058"
+      }
+    },
+    "56a21626-078a-4095-8009-3c8fb8b9e893": {
+      "fingerprint": "e64c4cfe815cd4cc58d5261fddd6258b4d486dab00b248077cbaf03148cd9c74",
+      "result": {
+        "action": "release",
+        "epoch": 2,
+        "lease": null,
+        "op": "56a21626-078a-4095-8009-3c8fb8b9e893",
+        "state": "ready",
+        "submission": null,
+        "task": "T064"
       }
     },
     "56a43df8-5d6c-41be-93b5-35bfc8809d81": {
@@ -54814,13 +54847,7 @@
       "id": "T064",
       "issue": null,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794966335,
-        "progress": "Primary run retained all 1579 requests; strict replay confirms 11022 classified calls, 1580 distinct cleaned containers and zero material mismatches. Original completion refused because one shared test PostgreSQL container restarted after a direct named Docker API restart call not used by T064. Raw summaries and service snapshots retained. Independent postflight reconciliation underway; no rerun or completion.",
-        "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
-        "started_at": 1794953227
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
@@ -54828,7 +54855,7 @@
         "execution-contract",
         "curation-validation"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Adopt and qualify the frozen primary evaluation technical packet"
     },
