@@ -5759,6 +5759,33 @@
         "submission": null,
         "task": "T064"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794961769,
+      "command": {
+        "action": "renew",
+        "epoch": 2,
+        "note": "Accepted exact ed1cfce source and one cached offline build. Independent reviewer 19a2c5c9 verified build receipt and actual synthetic proof: all 20 expected outcomes, 27 calls, 21 distinct cleaned containers and unchanged services. Activating the fixed 1579-request serial qualification with no retry, no model or GPU work and no selection or oracle changes.",
+        "op": "360f0c88-7bfc-4474-9635-048c5cd9a371",
+        "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+        "task": "T064"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794965369,
+          "progress": "Accepted exact ed1cfce source and one cached offline build. Independent reviewer 19a2c5c9 verified build receipt and actual synthetic proof: all 20 expected outcomes, 27 calls, 21 distinct cleaned containers and unchanged services. Activating the fixed 1579-request serial qualification with no retry, no model or GPU work and no selection or oracle changes.",
+          "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+          "started_at": 1794953227
+        },
+        "op": "360f0c88-7bfc-4474-9635-048c5cd9a371",
+        "state": "leased",
+        "submission": null,
+        "task": "T064"
+      }
     }
   ],
   "intake": {
@@ -16923,6 +16950,24 @@
         },
         "op": "35fa26bd-8f66-42f6-9e9e-8adcbf9187b7",
         "task": "_intake"
+      }
+    },
+    "360f0c88-7bfc-4474-9635-048c5cd9a371": {
+      "fingerprint": "7b4a268cb49b0a64741a1f1befca3ce22c9861251899b1b0eeb3122315c13936",
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794965369,
+          "progress": "Accepted exact ed1cfce source and one cached offline build. Independent reviewer 19a2c5c9 verified build receipt and actual synthetic proof: all 20 expected outcomes, 27 calls, 21 distinct cleaned containers and unchanged services. Activating the fixed 1579-request serial qualification with no retry, no model or GPU work and no selection or oracle changes.",
+          "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+          "started_at": 1794953227
+        },
+        "op": "360f0c88-7bfc-4474-9635-048c5cd9a371",
+        "state": "leased",
+        "submission": null,
+        "task": "T064"
       }
     },
     "3646e53f-7358-48f2-8bd2-0e100d92d62d": {
@@ -54726,8 +54771,8 @@
       "lane": "execution",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794964682,
-        "progress": "Independent reviewer 19a2c5c9 accepted ed1cfce; 637 tests and unchanged audited dependencies, fixed materials and primary bindings verified. Starting one explicitly approved cached COPY-only T064 build. No probe or candidate execution with this activation.",
+        "expires_at": 1794965369,
+        "progress": "Accepted exact ed1cfce source and one cached offline build. Independent reviewer 19a2c5c9 verified build receipt and actual synthetic proof: all 20 expected outcomes, 27 calls, 21 distinct cleaned containers and unchanged services. Activating the fixed 1579-request serial qualification with no retry, no model or GPU work and no selection or oracle changes.",
         "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
         "started_at": 1794953227
       },
