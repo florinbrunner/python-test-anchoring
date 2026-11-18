@@ -5786,6 +5786,33 @@
         "submission": null,
         "task": "T064"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794962735,
+      "command": {
+        "action": "renew",
+        "epoch": 2,
+        "note": "Primary run retained all 1579 requests; strict replay confirms 11022 classified calls, 1580 distinct cleaned containers and zero material mismatches. Original completion refused because one shared test PostgreSQL container restarted after a direct named Docker API restart call not used by T064. Raw summaries and service snapshots retained. Independent postflight reconciliation underway; no rerun or completion.",
+        "op": "7bafd749-7a5d-4c58-b94c-736b872d9fec",
+        "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+        "task": "T064"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794966335,
+          "progress": "Primary run retained all 1579 requests; strict replay confirms 11022 classified calls, 1580 distinct cleaned containers and zero material mismatches. Original completion refused because one shared test PostgreSQL container restarted after a direct named Docker API restart call not used by T064. Raw summaries and service snapshots retained. Independent postflight reconciliation underway; no rerun or completion.",
+          "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+          "started_at": 1794953227
+        },
+        "op": "7bafd749-7a5d-4c58-b94c-736b872d9fec",
+        "state": "leased",
+        "submission": null,
+        "task": "T064"
+      }
     }
   ],
   "intake": {
@@ -28832,6 +28859,24 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "7bafd749-7a5d-4c58-b94c-736b872d9fec": {
+      "fingerprint": "cfe420ec515c251f7f4dae9503fcb140ffc4ad8d5e9acf9f4e8ae2449c1dd8b6",
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794966335,
+          "progress": "Primary run retained all 1579 requests; strict replay confirms 11022 classified calls, 1580 distinct cleaned containers and zero material mismatches. Original completion refused because one shared test PostgreSQL container restarted after a direct named Docker API restart call not used by T064. Raw summaries and service snapshots retained. Independent postflight reconciliation underway; no rerun or completion.",
+          "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+          "started_at": 1794953227
+        },
+        "op": "7bafd749-7a5d-4c58-b94c-736b872d9fec",
+        "state": "leased",
+        "submission": null,
+        "task": "T064"
       }
     },
     "7bbde102-821a-4f5d-9df7-e5c94ac6c68f": {
@@ -54771,8 +54816,8 @@
       "lane": "execution",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794965369,
-        "progress": "Accepted exact ed1cfce source and one cached offline build. Independent reviewer 19a2c5c9 verified build receipt and actual synthetic proof: all 20 expected outcomes, 27 calls, 21 distinct cleaned containers and unchanged services. Activating the fixed 1579-request serial qualification with no retry, no model or GPU work and no selection or oracle changes.",
+        "expires_at": 1794966335,
+        "progress": "Primary run retained all 1579 requests; strict replay confirms 11022 classified calls, 1580 distinct cleaned containers and zero material mismatches. Original completion refused because one shared test PostgreSQL container restarted after a direct named Docker API restart call not used by T064. Raw summaries and service snapshots retained. Independent postflight reconciliation underway; no rerun or completion.",
         "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
         "started_at": 1794953227
       },
