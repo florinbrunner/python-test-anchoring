@@ -5705,6 +5705,33 @@
         "submission": null,
         "task": "T064"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1794960439,
+      "command": {
+        "action": "renew",
+        "epoch": 2,
+        "note": "Independent review of 62e015b found three blockers. Fixed cached dependency manifest routing, retained probe/control digest replay with one activated image snapshot, and exact synthetic case facts. Nineteen focused tests pass, plan regenerated and primary bindings identical. Full check running. Exact approved cached image present from read-only inspection. No build or candidate execution.",
+        "op": "e50963c5-d3d7-4729-a2bb-43167586b68f",
+        "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+        "task": "T064"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794964039,
+          "progress": "Independent review of 62e015b found three blockers. Fixed cached dependency manifest routing, retained probe/control digest replay with one activated image snapshot, and exact synthetic case facts. Nineteen focused tests pass, plan regenerated and primary bindings identical. Full check running. Exact approved cached image present from read-only inspection. No build or candidate execution.",
+          "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+          "started_at": 1794953227
+        },
+        "op": "e50963c5-d3d7-4729-a2bb-43167586b68f",
+        "state": "leased",
+        "submission": null,
+        "task": "T064"
+      }
     }
   ],
   "intake": {
@@ -45190,6 +45217,24 @@
         "task": "_intake"
       }
     },
+    "e50963c5-d3d7-4729-a2bb-43167586b68f": {
+      "fingerprint": "0a607f7d762c3a1b10d42d4df7a1b61863d9b11d67f0f790002fe0a55451ed4f",
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794964039,
+          "progress": "Independent review of 62e015b found three blockers. Fixed cached dependency manifest routing, retained probe/control digest replay with one activated image snapshot, and exact synthetic case facts. Nineteen focused tests pass, plan regenerated and primary bindings identical. Full check running. Exact approved cached image present from read-only inspection. No build or candidate execution.",
+          "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
+          "started_at": 1794953227
+        },
+        "op": "e50963c5-d3d7-4729-a2bb-43167586b68f",
+        "state": "leased",
+        "submission": null,
+        "task": "T064"
+      }
+    },
     "e543e709-3646-45f2-99d0-2d76ba7a7cfa": {
       "fingerprint": "94c4a643f5c08ab30bdfa3e83b6d15449bc5d53c4d53b1beb7a39968a72e10b7",
       "result": {
@@ -54636,8 +54681,8 @@
       "lane": "execution",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1794963183,
-        "progress": "Inactive checkpoint 62e015b7de3f615692426090884a965e1cd31cc3 pushed. Restored historical replay with verified archive bytes, repaired scanner fixture line positions and disabled-builder test. All 634 tests and four audits passed. Frozen packet and accepted oracles unchanged, plan reproduced byte for byte. Independent source review started. No image build or candidate execution.",
+        "expires_at": 1794964039,
+        "progress": "Independent review of 62e015b found three blockers. Fixed cached dependency manifest routing, retained probe/control digest replay with one activated image snapshot, and exact synthetic case facts. Nineteen focused tests pass, plan regenerated and primary bindings identical. Full check running. Exact approved cached image present from read-only inspection. No build or candidate execution.",
         "session": "d9d88c15-96d5-430e-b390-767b1ee18ee6",
         "started_at": 1794953227
       },
