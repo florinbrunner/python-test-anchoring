@@ -8517,6 +8517,31 @@
         "task": "_catalog",
         "task_count": 67
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795204308,
+      "command": {
+        "action": "claim",
+        "op": "6d44e7b2-2c08-4034-a6ca-63f7ca7454db",
+        "session": "df819360-194f-494d-b36e-4ec69ba5042f",
+        "task": "T067"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795207908,
+          "progress": "claimed",
+          "session": "df819360-194f-494d-b36e-4ec69ba5042f",
+          "started_at": 1795204308
+        },
+        "op": "6d44e7b2-2c08-4034-a6ca-63f7ca7454db",
+        "state": "leased",
+        "submission": null,
+        "task": "T067"
+      }
     }
   ],
   "intake": {
@@ -29173,6 +29198,24 @@
         "state": "leased",
         "submission": null,
         "task": "T054"
+      }
+    },
+    "6d44e7b2-2c08-4034-a6ca-63f7ca7454db": {
+      "fingerprint": "ecb9c1db78bafde4a22c3ad3cb2d5f256dd3cf83b36b077982fc59e334dffe49",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795207908,
+          "progress": "claimed",
+          "session": "df819360-194f-494d-b36e-4ec69ba5042f",
+          "started_at": 1795204308
+        },
+        "op": "6d44e7b2-2c08-4034-a6ca-63f7ca7454db",
+        "state": "leased",
+        "submission": null,
+        "task": "T067"
       }
     },
     "6d568f23-c0e9-444d-ac39-12fde8ee76f6": {
@@ -57949,20 +57992,26 @@
       "depends_on": [
         "T063"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T067",
       "issue": 187,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795207908,
+        "progress": "claimed",
+        "session": "df819360-194f-494d-b36e-4ec69ba5042f",
+        "started_at": 1795204308
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "execution-contract",
         "curation-validation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Reconcile the retained T064 qualification evidence and failed postflight"
     }
