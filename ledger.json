@@ -13872,6 +13872,60 @@
         "op": "1d473154-23b7-4bdb-ad30-8e353a65f7c9",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795217925,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "waiting",
+        "epoch": 1,
+        "evidence": {
+          "issue": 194,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "b357d7771a465291655422f3edd878b088b00b154b8844ffe65e36b3875a86aa",
+              "id": "issue:194",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+          "version": "3dec4d39c2e3b66002a56bd1e35d78450b9acf7477ce33a2608d4b1a604733b4"
+        },
+        "issue": 194,
+        "note": "Agent-authored opening records the pending decision only. Florin chooses whether to plan preserved-service recovery or defer it. Lead holds T068 runtime effects and continues independent panel and PACE preparation pending an exact owner reply.",
+        "op": "5dac3854-376a-4b2f-b0b5-e8f01970e45c",
+        "session": "a7d20364-2a42-45a9-8507-497994ae8938",
+        "task": "_intake",
+        "version": "3dec4d39c2e3b66002a56bd1e35d78450b9acf7477ce33a2608d4b1a604733b4"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795217925,
+            "disposition": "waiting",
+            "issue": 194,
+            "note": "Agent-authored opening records the pending decision only. Florin chooses whether to plan preserved-service recovery or defer it. Lead holds T068 runtime effects and continues independent panel and PACE preparation pending an exact owner reply.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "b357d7771a465291655422f3edd878b088b00b154b8844ffe65e36b3875a86aa",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "3dec4d39c2e3b66002a56bd1e35d78450b9acf7477ce33a2608d4b1a604733b4"
+          }
+        },
+        "op": "5dac3854-376a-4b2f-b0b5-e8f01970e45c",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -14612,13 +14666,24 @@
     },
     "194": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1795218771,
-        "session": "a7d20364-2a42-45a9-8507-497994ae8938",
+        "at": 1795217925,
+        "disposition": "waiting",
+        "issue": 194,
+        "note": "Agent-authored opening records the pending decision only. Florin chooses whether to plan preserved-service recovery or defer it. Lead holds T068 runtime effects and continues independent panel and PACE preparation pending an exact owner reply.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "b357d7771a465291655422f3edd878b088b00b154b8844ffe65e36b3875a86aa",
+            "id": "issue:194",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
         "version": "3dec4d39c2e3b66002a56bd1e35d78450b9acf7477ce33a2608d4b1a604733b4"
-      },
-      "receipt": null
+      }
     },
     "2": {
       "epoch": 7,
@@ -31852,6 +31917,35 @@
           }
         },
         "op": "5da000cb-cb2f-41ad-9b3f-07d55459f076",
+        "task": "_intake"
+      }
+    },
+    "5dac3854-376a-4b2f-b0b5-e8f01970e45c": {
+      "fingerprint": "092087f04f5eca45162ed19dbcc4391088085e8ad4448aa851de1ce918ea4aa3",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795217925,
+            "disposition": "waiting",
+            "issue": 194,
+            "note": "Agent-authored opening records the pending decision only. Florin chooses whether to plan preserved-service recovery or defer it. Lead holds T068 runtime effects and continues independent panel and PACE preparation pending an exact owner reply.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "b357d7771a465291655422f3edd878b088b00b154b8844ffe65e36b3875a86aa",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "3dec4d39c2e3b66002a56bd1e35d78450b9acf7477ce33a2608d4b1a604733b4"
+          }
+        },
+        "op": "5dac3854-376a-4b2f-b0b5-e8f01970e45c",
         "task": "_intake"
       }
     },
