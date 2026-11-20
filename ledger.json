@@ -13811,6 +13811,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795216767,
+      "command": {
+        "action": "release",
+        "epoch": 8,
+        "note": "Execution preflight safely stopped before Docker invocation: approved local client digest drifted. Lead independently found tool byte drift and signature failure. Both activations false at 1a4115d39984b076d2671c935fad1c023f2cbf90; immutable build custody retained, no execution root. Await trusted-tool reconciliation; no rebuild or retry.",
+        "op": "173ea14b-04b4-48e9-a63e-73c04fc1148d",
+        "session": "541abca1-7168-40b0-a803-b5532797f034",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 8,
+        "lease": null,
+        "op": "173ea14b-04b4-48e9-a63e-73c04fc1148d",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -18882,6 +18903,18 @@
         },
         "op": "1720f293-2db5-4f65-86aa-10cfe63ec9d7",
         "task": "_intake"
+      }
+    },
+    "173ea14b-04b4-48e9-a63e-73c04fc1148d": {
+      "fingerprint": "0a36f51ab63d5ad55e45688a3bf34fbf7b6d960a40299b6efb5e4563f9295e97",
+      "result": {
+        "action": "release",
+        "epoch": 8,
+        "lease": null,
+        "op": "173ea14b-04b4-48e9-a63e-73c04fc1148d",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
       }
     },
     "174254f1-0134-4bf7-a822-0b19fb61a84c": {
@@ -63883,20 +63916,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795220177,
-        "progress": "claimed",
-        "session": "541abca1-7168-40b0-a803-b5532797f034",
-        "started_at": 1795216577
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     }
