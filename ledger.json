@@ -13673,6 +13673,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795214562,
+      "command": {
+        "action": "release",
+        "epoch": 5,
+        "note": "Postflight drift correction and inert fixed serial-process projection retained at local 3fb6c558598ffdf2ee909c93b18521ca0caa9708. Fourteen focused tests and all 72 scanner findings verified. Exact review, private complete build custody and guarded serial path remain; both flags false.",
+        "op": "863f35e9-ea46-498d-9e71-2080fd87c8a7",
+        "session": "f6ee1ee8-944b-4210-a0c8-0d26067e2438",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 5,
+        "lease": null,
+        "op": "863f35e9-ea46-498d-9e71-2080fd87c8a7",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -38516,6 +38537,18 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "863f35e9-ea46-498d-9e71-2080fd87c8a7": {
+      "fingerprint": "eb12ad355374195a5d407ee3099352c7b73ddce02ff2015e57ed088745dc726d",
+      "result": {
+        "action": "release",
+        "epoch": 5,
+        "lease": null,
+        "op": "863f35e9-ea46-498d-9e71-2080fd87c8a7",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
       }
     },
     "86a4b1ce-dacc-4f46-a7a2-9ecd7d86560d": {
@@ -63655,20 +63688,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795217661,
-        "progress": "claimed",
-        "session": "f6ee1ee8-944b-4210-a0c8-0d26067e2438",
-        "started_at": 1795214061
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     }
