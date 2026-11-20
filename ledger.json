@@ -8630,6 +8630,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795206079,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "df819360-194f-494d-b36e-4ec69ba5042f",
+          "base": "main",
+          "epoch": 1,
+          "head": "f090b8bb71409555fbe3397dcc0f92f50c2c9456",
+          "merge_commit": "db71d9ab63ee8e5450187273083c59ee91145031",
+          "merged": true,
+          "pr": 189,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T067"
+        },
+        "op": "b263b7d9-482f-47f2-a714-88a53a4eea59",
+        "pr": 189,
+        "task": "T067"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795207908,
+          "progress": "claimed",
+          "session": "df819360-194f-494d-b36e-4ec69ba5042f",
+          "started_at": 1795204308
+        },
+        "op": "b263b7d9-482f-47f2-a714-88a53a4eea59",
+        "state": "done",
+        "submission": {
+          "head": "f090b8bb71409555fbe3397dcc0f92f50c2c9456",
+          "pr": 189,
+          "submitted_at": 1795205040
+        },
+        "task": "T067"
+      }
     }
   ],
   "intake": {
@@ -41115,6 +41157,28 @@
         "task": "T048"
       }
     },
+    "b263b7d9-482f-47f2-a714-88a53a4eea59": {
+      "fingerprint": "3fb2bcb2debf8a7f68904cfe4b14fcc130935599c3f66434e917977f2250ed05",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795207908,
+          "progress": "claimed",
+          "session": "df819360-194f-494d-b36e-4ec69ba5042f",
+          "started_at": 1795204308
+        },
+        "op": "b263b7d9-482f-47f2-a714-88a53a4eea59",
+        "state": "done",
+        "submission": {
+          "head": "f090b8bb71409555fbe3397dcc0f92f50c2c9456",
+          "pr": 189,
+          "submitted_at": 1795205040
+        },
+        "task": "T067"
+      }
+    },
     "b273b851-fab6-40ae-99d5-b1b6c229ac04": {
       "fingerprint": "7aae81a5c62745328173a1eceb6c8c66b575f62aa80525f74456b86f19fc41f0",
       "result": {
@@ -58147,13 +58211,14 @@
         "session": "df819360-194f-494d-b36e-4ec69ba5042f",
         "started_at": 1795204308
       },
+      "merge_commit": "db71d9ab63ee8e5450187273083c59ee91145031",
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "execution-contract",
         "curation-validation"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "f090b8bb71409555fbe3397dcc0f92f50c2c9456",
         "pr": 189,
