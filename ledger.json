@@ -13581,6 +13581,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795213236,
+      "command": {
+        "action": "release",
+        "epoch": 3,
+        "note": "Exact finite T068 scanner bindings at local commit 7e269d829db2c45af33af545c1a6e9c579580f2f. All 72 actual findings and seven focused tests verified. Task-local cached operator, guarded projected runtime verification and full checks remain. Both activation flags false.",
+        "op": "e6f77881-dade-4823-98db-c29c126d45c3",
+        "session": "6d655175-dd63-4018-9ba5-30111f5fc724",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 3,
+        "lease": null,
+        "op": "e6f77881-dade-4823-98db-c29c126d45c3",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -54244,6 +54265,18 @@
         "task": "_review"
       }
     },
+    "e6f77881-dade-4823-98db-c29c126d45c3": {
+      "fingerprint": "a12a287875b721ad57fe80223f1652bb01b8675487a9d12d94b8f5b33487025c",
+      "result": {
+        "action": "release",
+        "epoch": 3,
+        "lease": null,
+        "op": "e6f77881-dade-4823-98db-c29c126d45c3",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
+    },
     "e70e300c-6882-4365-8344-fb6bd234c8be": {
       "fingerprint": "405d226655bcb48f5ff7f158605127c8c5e2a9507a8edfd61c7bffa4001c8f92",
       "result": {
@@ -63503,20 +63536,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795215961,
-        "progress": "claimed",
-        "session": "6d655175-dd63-4018-9ba5-30111f5fc724",
-        "started_at": 1795212361
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     }
