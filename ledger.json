@@ -13489,6 +13489,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795211586,
+      "command": {
+        "action": "release",
+        "epoch": 1,
+        "note": "Inert exact Mbpp/429 preflight retained locally at 9feafbed7a50dd7396bd7f3daf6b0df358a2fb3b. Verified native custody and 13 immutable pairs, 114/2/4 expected cases, two focused tests. Next claimed pass reviews a task-local network-none projected-context adapter; no build or execution authority.",
+        "op": "cbc19437-5a67-40ee-a060-61139c888df6",
+        "session": "c42c37b4-b884-4cf1-a1d3-d0cf9b8a105b",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 1,
+        "lease": null,
+        "op": "cbc19437-5a67-40ee-a060-61139c888df6",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -49529,6 +49550,18 @@
         "task_count": 24
       }
     },
+    "cbc19437-5a67-40ee-a060-61139c888df6": {
+      "fingerprint": "b23387505df89d58b4d1b2ed9ef77332a9874c866cc868c0bfd364bf7915835f",
+      "result": {
+        "action": "release",
+        "epoch": 1,
+        "lease": null,
+        "op": "cbc19437-5a67-40ee-a060-61139c888df6",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
+    },
     "cbc66f72-6ee2-4f7c-a1a7-9cca591ce8e6": {
       "fingerprint": "969bae4f94ea1518bc4312d0fe7e67b438f63bb6af9cbac1fc1feb5fd2ac4673",
       "result": {
@@ -63351,20 +63384,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795214921,
-        "progress": "claimed",
-        "session": "c42c37b4-b884-4cf1-a1d3-d0cf9b8a105b",
-        "started_at": 1795211321
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     }
