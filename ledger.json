@@ -8542,6 +8542,50 @@
         "submission": null,
         "task": "T067"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795205040,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "df819360-194f-494d-b36e-4ec69ba5042f",
+          "base": "main",
+          "epoch": 1,
+          "head": "f090b8bb71409555fbe3397dcc0f92f50c2c9456",
+          "merge_commit": "800d5116021ad7b4d67778cb8ec62a9a455b017e",
+          "merged": false,
+          "pr": 189,
+          "same_repository": true,
+          "state": "open",
+          "task": "T067"
+        },
+        "op": "1ae23917-6715-4d78-9376-2ce6d762493d",
+        "pr": 189,
+        "session": "df819360-194f-494d-b36e-4ec69ba5042f",
+        "task": "T067"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795207908,
+          "progress": "claimed",
+          "session": "df819360-194f-494d-b36e-4ec69ba5042f",
+          "started_at": 1795204308
+        },
+        "op": "1ae23917-6715-4d78-9376-2ce6d762493d",
+        "state": "review",
+        "submission": {
+          "head": "f090b8bb71409555fbe3397dcc0f92f50c2c9456",
+          "pr": 189,
+          "submitted_at": 1795205040
+        },
+        "task": "T067"
+      }
     }
   ],
   "intake": {
@@ -14400,6 +14444,28 @@
         },
         "op": "1aceefa4-6fac-4132-a7e9-d2c0cf331e5d",
         "task": "_intake"
+      }
+    },
+    "1ae23917-6715-4d78-9376-2ce6d762493d": {
+      "fingerprint": "c41e2ff8267bf82537e1e2462945cb31c8f11cfbd385e69330037914992d373d",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795207908,
+          "progress": "claimed",
+          "session": "df819360-194f-494d-b36e-4ec69ba5042f",
+          "started_at": 1795204308
+        },
+        "op": "1ae23917-6715-4d78-9376-2ce6d762493d",
+        "state": "review",
+        "submission": {
+          "head": "f090b8bb71409555fbe3397dcc0f92f50c2c9456",
+          "pr": 189,
+          "submitted_at": 1795205040
+        },
+        "task": "T067"
       }
     },
     "1ae93af7-1aae-46a2-9739-e6c62bc42c56": {
@@ -58011,8 +58077,12 @@
         "execution-contract",
         "curation-validation"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "f090b8bb71409555fbe3397dcc0f92f50c2c9456",
+        "pr": 189,
+        "submitted_at": 1795205040
+      },
       "title": "Reconcile the retained T064 qualification evidence and failed postflight"
     }
   }
