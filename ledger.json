@@ -13627,6 +13627,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795213929,
+      "command": {
+        "action": "release",
+        "epoch": 4,
+        "note": "Disabled task-local cached operator retained at local 01f9058320d4ac1331a4452f99e86c310db2e2b1. Eleven focused tests, finite actual scanner replay and four locked dependency audits pass. Independent review and projected runtime selector remain; both activation flags false.",
+        "op": "f10f3055-84ca-4dd8-bc14-e93e4fad3149",
+        "session": "b378018e-a553-4e58-93f9-11de398eda87",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 4,
+        "lease": null,
+        "op": "f10f3055-84ca-4dd8-bc14-e93e4fad3149",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -56412,6 +56433,18 @@
         "task": "_intake"
       }
     },
+    "f10f3055-84ca-4dd8-bc14-e93e4fad3149": {
+      "fingerprint": "d7db5c01ed9a1ea6a36bbd436bb34cf234d36aff03b1c0bb01da9f3eb366406f",
+      "result": {
+        "action": "release",
+        "epoch": 4,
+        "lease": null,
+        "op": "f10f3055-84ca-4dd8-bc14-e93e4fad3149",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
+    },
     "f179f12f-f7db-4c70-b2e9-1f7ee615e824": {
       "fingerprint": "0dbc65fc95b66aa48e9e56a667cea738b5f6b85da1f63add3c3140f925b8f3f3",
       "result": {
@@ -63579,20 +63612,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795217031,
-        "progress": "claimed",
-        "session": "b378018e-a553-4e58-93f9-11de398eda87",
-        "started_at": 1795213431
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     }
