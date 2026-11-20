@@ -8716,6 +8716,62 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795206664,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 187,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "99cfdea3e27b62ec89476eca39b686e65241812e55581e9f741915e3a205eca0",
+              "id": "issue:187",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187",
+          "version": "59f9ce6a0006343368bad0d1d6be9a0402aeeb0f509f258627037c3690bce289"
+        },
+        "issue": 187,
+        "op": "c56104e5-9e14-4800-8ebd-5f645fa1a187",
+        "session": "75fcf8dd-024a-492f-b704-289efa53bfec",
+        "task": "_intake",
+        "version": "59f9ce6a0006343368bad0d1d6be9a0402aeeb0f509f258627037c3690bce289"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795207564,
+            "session": "75fcf8dd-024a-492f-b704-289efa53bfec",
+            "version": "59f9ce6a0006343368bad0d1d6be9a0402aeeb0f509f258627037c3690bce289"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795204113,
+            "disposition": "handled",
+            "issue": 187,
+            "note": "Agent-authored record of the direct native approval; catalog PR #188 is open and exact-head accepted. Florin lead reruns governance after the test job, merges and syncs on required CI, then claims T067 for evidence review. T064 remains incomplete; no adoption or launch.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "6d5c6190b763d1045deea21b52bdee51bd461edb79bf69e0987726f4c5b32398",
+                "id": "issue:187",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187",
+            "version": "893c8ab71124c40f9f4e5a27604fa25d79f98e398b82d24c0396223dfb02799b"
+          }
+        },
+        "op": "c56104e5-9e14-4800-8ebd-5f645fa1a187",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -9392,8 +9448,13 @@
       }
     },
     "187": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795207564,
+        "session": "75fcf8dd-024a-492f-b704-289efa53bfec",
+        "version": "59f9ce6a0006343368bad0d1d6be9a0402aeeb0f509f258627037c3690bce289"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1795204113,
@@ -43517,6 +43578,40 @@
           "submitted_at": 1794799477
         },
         "task": "T050"
+      }
+    },
+    "c56104e5-9e14-4800-8ebd-5f645fa1a187": {
+      "fingerprint": "b89c687c62c426ecc64565ae87faff6a38037709d5f1a9c9a49a75113f6a587a",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795207564,
+            "session": "75fcf8dd-024a-492f-b704-289efa53bfec",
+            "version": "59f9ce6a0006343368bad0d1d6be9a0402aeeb0f509f258627037c3690bce289"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795204113,
+            "disposition": "handled",
+            "issue": 187,
+            "note": "Agent-authored record of the direct native approval; catalog PR #188 is open and exact-head accepted. Florin lead reruns governance after the test job, merges and syncs on required CI, then claims T067 for evidence review. T064 remains incomplete; no adoption or launch.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "6d5c6190b763d1045deea21b52bdee51bd461edb79bf69e0987726f4c5b32398",
+                "id": "issue:187",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187",
+            "version": "893c8ab71124c40f9f4e5a27604fa25d79f98e398b82d24c0396223dfb02799b"
+          }
+        },
+        "op": "c56104e5-9e14-4800-8ebd-5f645fa1a187",
+        "task": "_intake"
       }
     },
     "c5642742-969c-4669-99d6-a3f9e7e7b55f": {
