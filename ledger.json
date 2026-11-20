@@ -13719,6 +13719,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795215221,
+      "command": {
+        "action": "release",
+        "epoch": 6,
+        "note": "One authorized cached COPY-only build completed at 17d735ddc558fd9a15d5d8b99b84682aa2edc224. Projected image sha256:3ee27ca25966380dbc9e276ca4f0be593366ab74ab5d36b374742f67f764e4fe; unchanged services, no remaining project containers, exact private receipt and custody retained. Do not rebuild. No execution or probe authority.",
+        "op": "d58ba0bb-1d44-4881-9832-b923e85df397",
+        "session": "5255f0a0-cc4b-485a-b2e7-5f0021e58146",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 6,
+        "lease": null,
+        "op": "d58ba0bb-1d44-4881-9832-b923e85df397",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -51252,6 +51273,18 @@
         "task": "T044"
       }
     },
+    "d58ba0bb-1d44-4881-9832-b923e85df397": {
+      "fingerprint": "d3bedc9aea4c01ddde2ad7c34930f957e72797dc873320bba1391ca8da3f6218",
+      "result": {
+        "action": "release",
+        "epoch": 6,
+        "lease": null,
+        "op": "d58ba0bb-1d44-4881-9832-b923e85df397",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
+    },
     "d5acdcae-91de-42e5-8148-04a5eb77a9f8": {
       "fingerprint": "06d9563e53198284f6fee3bc0e0103d08b3453e68d512b40cda66fce51cc8ff0",
       "result": {
@@ -63731,20 +63764,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795218424,
-        "progress": "claimed",
-        "session": "5255f0a0-cc4b-485a-b2e7-5f0021e58146",
-        "started_at": 1795214824
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     }
