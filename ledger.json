@@ -13535,6 +13535,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795212158,
+      "command": {
+        "action": "release",
+        "epoch": 2,
+        "note": "Inert verified COPY-only projected context retained locally at 0dffd968df52b33f4bc55369c3476416155c4ce8. Five focused tests, Ruff and mypy pass. Exact cached build operation, projected runtime verification, finite scanner bindings and full checks remain. Both activation flags remain false.",
+        "op": "9f0b4b22-a9ac-4ec7-b0da-298946e5948e",
+        "session": "93fcedf9-670d-4512-8065-23c2c4ef213e",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 2,
+        "lease": null,
+        "op": "9f0b4b22-a9ac-4ec7-b0da-298946e5948e",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -42922,6 +42943,18 @@
         "task": "_intake"
       }
     },
+    "9f0b4b22-a9ac-4ec7-b0da-298946e5948e": {
+      "fingerprint": "162aacdd5e2c3b79c237feab447fade5bce433476bb0d4b27206edd613c6162d",
+      "result": {
+        "action": "release",
+        "epoch": 2,
+        "lease": null,
+        "op": "9f0b4b22-a9ac-4ec7-b0da-298946e5948e",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
+    },
     "9f1ef204-1dc6-4c9c-a61c-67463914cdef": {
       "fingerprint": "3cdc208f21cfbc8100b75436f0097d941b8d73c64e88cb90ca5e547af153a07d",
       "result": {
@@ -63427,20 +63460,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795215382,
-        "progress": "claimed",
-        "session": "93fcedf9-670d-4512-8065-23c2c4ef213e",
-        "started_at": 1795211782
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     }
