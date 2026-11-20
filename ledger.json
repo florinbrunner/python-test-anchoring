@@ -13765,6 +13765,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795216153,
+      "command": {
+        "action": "release",
+        "epoch": 7,
+        "note": "Disabled fixed serial wrapper and exact build custody prepared at 6f46f52185a98cd237f2e6c91c3e1110702890bc. Seventeen focused tests and all 72 scanner findings pass. Fresh independent execution review and separate authority remain. No build/probe/candidate execution.",
+        "op": "2b5c6c50-fdca-43b3-be98-5a993c261de8",
+        "session": "bbf73fdb-fcda-4905-b0f3-7ad01f609cd6",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 7,
+        "lease": null,
+        "op": "2b5c6c50-fdca-43b3-be98-5a993c261de8",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -23701,6 +23722,18 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "2b5c6c50-fdca-43b3-be98-5a993c261de8": {
+      "fingerprint": "70799dddf322cae3366a176f33a6ceaead84c432d2330067746143e9f4285c40",
+      "result": {
+        "action": "release",
+        "epoch": 7,
+        "lease": null,
+        "op": "2b5c6c50-fdca-43b3-be98-5a993c261de8",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
       }
     },
     "2c4c34c4-eb27-422c-9302-f8e415d08764": {
@@ -63807,20 +63840,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795219217,
-        "progress": "claimed",
-        "session": "bbf73fdb-fcda-4905-b0f3-7ad01f609cd6",
-        "started_at": 1795215617
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     }
