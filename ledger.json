@@ -11198,6 +11198,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795210522,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "25c986a2-f5ff-40ee-b328-2a7120961205",
+          "base": "main",
+          "epoch": null,
+          "head": "5041480e84aa7442abeb1618f2b98ea0bfcbe582",
+          "merge_commit": "cc16f3b49d31bf89ccd0d942a3201dccdecc5b41",
+          "merged": false,
+          "pr": 192,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "5041480e84aa7442abeb1618f2b98ea0bfcbe582",
+        "note": "Fresh review verified both parents and the byte-identical accepted catalog diff. Updated main changes only the hosted unit timeout. All 13 request bindings, append-only registration, and separate build and execution gates remain. Exact-head hosted CI still required.",
+        "op": "ed56c599-c926-4a3f-acdc-7ded52c0f8b8",
+        "pr": 192,
+        "session": "58fffae3-4058-4654-9f05-16f0c5e1ce62",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "ed56c599-c926-4a3f-acdc-7ded52c0f8b8",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795210522,
+          "fix_rounds": 0,
+          "head": "5041480e84aa7442abeb1618f2b98ea0bfcbe582",
+          "note": "Fresh review verified both parents and the byte-identical accepted catalog diff. Updated main changes only the hosted unit timeout. All 13 request bindings, append-only registration, and separate build and execution gates remain. Exact-head hosted CI still required.",
+          "pr": 192,
+          "recoveries": 0,
+          "session": "58fffae3-4058-4654-9f05-16f0c5e1ce62",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -53116,6 +53160,26 @@
         "task": "_intake"
       }
     },
+    "ed56c599-c926-4a3f-acdc-7ded52c0f8b8": {
+      "fingerprint": "a855682dad70d8f03398d95bc3370e180c37e62a1358acaf807a29ad538bda91",
+      "result": {
+        "action": "review",
+        "op": "ed56c599-c926-4a3f-acdc-7ded52c0f8b8",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795210522,
+          "fix_rounds": 0,
+          "head": "5041480e84aa7442abeb1618f2b98ea0bfcbe582",
+          "note": "Fresh review verified both parents and the byte-identical accepted catalog diff. Updated main changes only the hosted unit timeout. All 13 request bindings, append-only registration, and separate build and execution gates remain. Exact-head hosted CI still required.",
+          "pr": 192,
+          "recoveries": 0,
+          "session": "58fffae3-4058-4654-9f05-16f0c5e1ce62",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "ed5aa39c-bc21-4f61-91bc-cfc206d263ea": {
       "fingerprint": "08e7b916e7c921208281523a570e6c52442d2aeb7b34dd3fee0b0824fffe994c",
       "result": {
@@ -57339,13 +57403,13 @@
     },
     "192": {
       "actor": "florinbrunner",
-      "at": 1795207685,
+      "at": 1795210522,
       "fix_rounds": 0,
-      "head": "7ad66aa4633f565c43aafbcb86a29f5a0632991a",
-      "note": "Fresh exact-head review verified all 13 frozen requests and counts, native oracle-only scope and append-only current-ledger transition. Existing tasks and gates remain unchanged. Local 590 tests and four audits passed. Required CI before merge; no build or run authority.",
+      "head": "5041480e84aa7442abeb1618f2b98ea0bfcbe582",
+      "note": "Fresh review verified both parents and the byte-identical accepted catalog diff. Updated main changes only the hosted unit timeout. All 13 request bindings, append-only registration, and separate build and execution gates remain. Exact-head hosted CI still required.",
       "pr": 192,
       "recoveries": 0,
-      "session": "a40b09ee-2f03-401d-9b09-cf77af824d46",
+      "session": "58fffae3-4058-4654-9f05-16f0c5e1ce62",
       "task": "ADMIN",
       "verdict": "accept"
     },
