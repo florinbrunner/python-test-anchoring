@@ -2169,5 +2169,37 @@
     "gate": null,
     "milestone": "M2",
     "issue": 187
+  },
+  {
+    "id": "T068",
+    "title": "Validate the exact approved Mbpp/429 reference cases in isolation",
+    "lane": "execution",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T035",
+      "T036"
+    ],
+    "allowed_paths": [
+      "records/curation/development-reference-mbpp429-validation/**",
+      "scripts/curation/validate_mbpp429_reference.py",
+      "tests/curation/test_validate_mbpp429_reference.py",
+      "scripts/quality.py",
+      "tests/test_repository_policy.py",
+      "docs/operations/curation-validation.md"
+    ],
+    "resources": [
+      "curation-validation",
+      "execution-contract"
+    ],
+    "acceptance": [
+      "Verify and bind Florin's November 20 native oracle-only approval, source commit e98b99fbf04144438420fba5119ffa9f8cc9e8b4, builder SHA-256 76b6376926299a7ef0a5c6343bd0be89dfd90023c3ae61a819f44b079943f5f5 and exact 49-request master plan SHA-256 3cf876e34760255b1ae8589db9bd4684ec9dc92e932479c62d7b0988e2249e0b. Keep private verdict bytes in existing custody. Validate only master indices 0–12: 114 proposed-domain originals, two outside-domain upstream Boolean originals and four separate controls. Preserve exact original inputs, duplicates, order, tuple adaptation, typed expectations, suite/reference bytes and historical T035/T036 outcomes.",
+      "Reuse the existing restricted runtime, finite pair-admission and cached image path; restrict this task to the 13 original pairs with the same type grammar. Use a task-local prospective registry/image manifest and never rewrite historical/global activation or image records. Pin exact plan, source, registry, inputs, commands and image evidence. Obtain fresh independent exact-source/plan/build review and affirmative lead build activation before any build; separately verify resulting image, resource window and exact serial command before affirmative lead execution activation. No pull, network install, download or shared-service change.",
+      "Use one verified fresh probe plus the 13 serial, unique owned disposable request containers. Preserve existing ten-second ceiling including collection, at most ten cases, 256 MiB, one CPU, 32 pids, 16 MiB writable, and 65,536 output bytes. No credentials, network, host mounts, host parsing/compilation/import/collection or execution, fallback or automatic retry. Reconcile the entire original schedule, exact typed outcomes, complete transport, resource limits, raw/partial receipts, unchanged shared services and verified cleanup. Stop on any uncertainty or failure; retain every denominator and failed outcome.",
+      "Publish only bounded digest/custody and technical disposition evidence. Any scanner support must recompute exact structured public digests and reject altered or misplaced values; no generic exemption. T036 remains complete only for its 36-request subset. T060 receives the exact eligible reference result without any change to its contract or custody; no domain, reference scientific review, defect, witness, whole-development closure, human sign-off, evaluation freeze, PACE/GPU or coursework action. Make check/audit, fresh exact-head review and required CI before integration."
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 191
   }
 ]
