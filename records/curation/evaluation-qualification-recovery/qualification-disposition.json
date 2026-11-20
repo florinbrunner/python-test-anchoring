@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "task": "T067",
+  "authority": {
+    "decision": "https://github.com/florinbrunner/python-test-anchoring/issues/187",
+    "immutable_catalog": "https://github.com/florinbrunner/python-test-anchoring/blob/c85400104af31df869ccb955702727e600d67768/config/tasks.json",
+    "scope": "November 20 owner-approved recovery of retained request evidence only"
+  },
+  "original_attempt": {
+    "task": "T064",
+    "executed_source": "https://github.com/florinbrunner/python-test-anchoring/commit/ed1cfce66ec71c1fa9a291f1cece3fde1bfd0851",
+    "complete": false,
+    "postflight": "failed: shared service baseline changed",
+    "shared_services_unchanged": false,
+    "retained_artifacts": 3171
+  },
+  "verified_request_outcomes": {
+    "planned_started_and_reconciled_requests": 1579,
+    "primary_tasks": 100,
+    "calls_by_role": {
+      "reference_original": 10355,
+      "outside_domain_diagnostic": 443,
+      "reference_witness": 100,
+      "B1_witness": 100,
+      "B2_reference_witness": 12,
+      "B2_witness": 12
+    },
+    "calls_total": 11022,
+    "qualifying_cases": 10579,
+    "diagnostic_calls_with_no_credit": 443,
+    "verified_exact_source_inputs": 307,
+    "distinct_owned_cleanups_including_probe": 1580,
+    "unexpected_request_outcomes": [],
+    "declared_resources": {
+      "seconds_including_collection": 10,
+      "memory_bytes": 268435456,
+      "cpus": 1,
+      "pids": 32,
+      "writable_bytes": 16777216,
+      "output_bytes": 65536,
+      "serial": true,
+      "network": false,
+      "host_mounts": false,
+      "max_collected_cases": 10,
+      "parallel_requests": 1,
+      "automatic_retries": 0
+    }
+  },
+  "restart_reconciliation": {
+    "observation": "Only the start time of the shared PostgreSQL test container differed between the retained service snapshots.",
+    "contemporaneous_restart_window_utc": [
+      "2026-11-18T00:42:18.125199513Z",
+      "2026-11-18T00:42:18.290600429Z"
+    ],
+    "caller_verified": false,
+    "original_daemon_log_lines_independently_available": false,
+    "isolation_and_launcher_boundary": "The executed launcher used read-only service inspection and did not target the named service with mutating operations. Course containers were networkless with no host mounts or Docker socket and had no database dependency.",
+    "overlapping_request": {
+      "index": 1520,
+      "outer_started_at": "2026-11-18T00:42:18.066306638Z",
+      "outer_finished_at": "2026-11-18T00:42:18.37888668Z",
+      "exit_code": 0,
+      "cleanup_verified": true,
+      "outcome": "Ten exact reference calls and 30 phase reports passed; input delivery, configured limits, outer exit and unique cleanup verified."
+    },
+    "limits": "The before/after snapshots and original request receipts were independently verified. The restart window comes from the contemporaneous record; the original daemon log lines and caller could not be independently verified. No measured semantic, transport, resource or cleanup fault was found. This does not establish zero shared-daemon timing influence."
+  },
+  "verification_and_custody": {
+    "technical_review": "Independent replay and fresh boundary review of the executed T064 source and original receipts, November 20, 2026; not human scientific validation.",
+    "review_identity": "review_t064_recovery_boundary",
+    "custodian": "Florin",
+    "private_manifest": ".agent-state/T064/qualification-recovery-T067-e1/request-evidence.json",
+    "private_integrity_receipt": ".agent-state/T064/qualification-recovery-T067-e1/request-evidence.sha256",
+    "reuse_precondition": "Before using this evidence, verify the retained manifest checksum, then recompute applicable source, material, domain, input, plan, runtime, activation and request receipt bindings against original custody. If exact verification is unavailable or differs, do not adopt the affected outcomes."
+  },
+  "disposition": "Accept the verified 10,579 request-level qualifying calls only for the exact retained primary and prepared B2 inputs. The remaining 443 diagnostics confer zero qualification credit. This disposition takes effect only after exact-head review, merge and T067 ledger completion.",
+  "original_attempt_status_changed": false,
+  "downstream_gates_changed": false,
+  "final_panel_or_human_acceptance": false,
+  "generation_or_rerun_authorized": false,
+  "safeguards": "T064 remains incomplete. Keep the unchanged-service condition and stop on uncertainty for future runs. T013 and T066 still depend on T064. Preserve Mbpp/429, donor and final-panel qualification, human review, quarantine and complete freeze requirements.",
+  "attribution": "Codex prepared the aggregate record and performed an additional inert ledger/receipt consistency check. Existing technical replay and fresh boundary review are cited as engineering evidence, not human scientific validation."
+}
