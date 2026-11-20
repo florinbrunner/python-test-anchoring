@@ -11100,6 +11100,60 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795207768,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 191,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "23b80f9d8d68704912e1bba1fa7dd60735cefb2ed24bd430410ada9dc54c3fe9",
+              "id": "issue:191",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/191"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/191",
+          "version": "71fe1ebbf3b5e34e22e900ecdae3ffbcac5ab9313c6ea02523e0a1bf2571cb80"
+        },
+        "issue": 191,
+        "note": "Agent-authored record of the verified oracle-only native verdict. Exact-head reviewed catalog PR #192 awaits required CI; lead merges and syncs before claiming T068 and preparing the separate reviewed execution plan. No build or run active.",
+        "op": "e504825c-34a8-41f7-8a4b-4c71335eaa9c",
+        "session": "d043d6fc-b5e6-4ba2-99e4-23c6d9abb91d",
+        "task": "_intake",
+        "version": "71fe1ebbf3b5e34e22e900ecdae3ffbcac5ab9313c6ea02523e0a1bf2571cb80"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795207768,
+            "disposition": "handled",
+            "issue": 191,
+            "note": "Agent-authored record of the verified oracle-only native verdict. Exact-head reviewed catalog PR #192 awaits required CI; lead merges and syncs before claiming T068 and preparing the separate reviewed execution plan. No build or run active.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "23b80f9d8d68704912e1bba1fa7dd60735cefb2ed24bd430410ada9dc54c3fe9",
+                "id": "issue:191",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/191"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/191",
+            "version": "71fe1ebbf3b5e34e22e900ecdae3ffbcac5ab9313c6ea02523e0a1bf2571cb80"
+          }
+        },
+        "op": "e504825c-34a8-41f7-8a4b-4c71335eaa9c",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -11819,13 +11873,24 @@
     },
     "191": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1795208504,
-        "session": "d043d6fc-b5e6-4ba2-99e4-23c6d9abb91d",
+        "at": 1795207768,
+        "disposition": "handled",
+        "issue": 191,
+        "note": "Agent-authored record of the verified oracle-only native verdict. Exact-head reviewed catalog PR #192 awaits required CI; lead merges and syncs before claiming T068 and preparing the separate reviewed execution plan. No build or run active.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "23b80f9d8d68704912e1bba1fa7dd60735cefb2ed24bd430410ada9dc54c3fe9",
+            "id": "issue:191",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/191"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/191",
         "version": "71fe1ebbf3b5e34e22e900ecdae3ffbcac5ab9313c6ea02523e0a1bf2571cb80"
-      },
-      "receipt": null
+      }
     },
     "2": {
       "epoch": 7,
@@ -51147,6 +51212,35 @@
           }
         },
         "op": "e4f46cf5-21b3-430c-b292-ddeda8b6fe7c",
+        "task": "_intake"
+      }
+    },
+    "e504825c-34a8-41f7-8a4b-4c71335eaa9c": {
+      "fingerprint": "89e21b38051315fa2b8fb1f6337c416559288517e536693334271b3a721e63e5",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795207768,
+            "disposition": "handled",
+            "issue": 191,
+            "note": "Agent-authored record of the verified oracle-only native verdict. Exact-head reviewed catalog PR #192 awaits required CI; lead merges and syncs before claiming T068 and preparing the separate reviewed execution plan. No build or run active.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "23b80f9d8d68704912e1bba1fa7dd60735cefb2ed24bd430410ada9dc54c3fe9",
+                "id": "issue:191",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/191"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/191",
+            "version": "71fe1ebbf3b5e34e22e900ecdae3ffbcac5ab9313c6ea02523e0a1bf2571cb80"
+          }
+        },
+        "op": "e504825c-34a8-41f7-8a4b-4c71335eaa9c",
         "task": "_intake"
       }
     },
