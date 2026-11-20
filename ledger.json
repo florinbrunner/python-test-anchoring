@@ -8772,6 +8772,60 @@
         "op": "c56104e5-9e14-4800-8ebd-5f645fa1a187",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795206692,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 187,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "99cfdea3e27b62ec89476eca39b686e65241812e55581e9f741915e3a205eca0",
+              "id": "issue:187",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187",
+          "version": "59f9ce6a0006343368bad0d1d6be9a0402aeeb0f509f258627037c3690bce289"
+        },
+        "issue": 187,
+        "note": "Closure is the existing state:done view of T067, verified after merged PR #189; no new owner instruction. Lead finishes separate PR #190 on current accepted head and CI before syncing any dependency change.",
+        "op": "58c50ff1-c4b2-4dfb-9891-3b463f6b32cc",
+        "session": "75fcf8dd-024a-492f-b704-289efa53bfec",
+        "task": "_intake",
+        "version": "59f9ce6a0006343368bad0d1d6be9a0402aeeb0f509f258627037c3690bce289"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795206692,
+            "disposition": "handled",
+            "issue": 187,
+            "note": "Closure is the existing state:done view of T067, verified after merged PR #189; no new owner instruction. Lead finishes separate PR #190 on current accepted head and CI before syncing any dependency change.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "99cfdea3e27b62ec89476eca39b686e65241812e55581e9f741915e3a205eca0",
+                "id": "issue:187",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187",
+            "version": "59f9ce6a0006343368bad0d1d6be9a0402aeeb0f509f258627037c3690bce289"
+          }
+        },
+        "op": "58c50ff1-c4b2-4dfb-9891-3b463f6b32cc",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -9449,28 +9503,23 @@
     },
     "187": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795207564,
-        "session": "75fcf8dd-024a-492f-b704-289efa53bfec",
-        "version": "59f9ce6a0006343368bad0d1d6be9a0402aeeb0f509f258627037c3690bce289"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1795204113,
+        "at": 1795206692,
         "disposition": "handled",
         "issue": 187,
-        "note": "Agent-authored record of the direct native approval; catalog PR #188 is open and exact-head accepted. Florin lead reruns governance after the test job, merges and syncs on required CI, then claims T067 for evidence review. T064 remains incomplete; no adoption or launch.",
+        "note": "Closure is the existing state:done view of T067, verified after merged PR #189; no new owner instruction. Lead finishes separate PR #190 on current accepted head and CI before syncing any dependency change.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "6d5c6190b763d1045deea21b52bdee51bd461edb79bf69e0987726f4c5b32398",
+            "hash": "99cfdea3e27b62ec89476eca39b686e65241812e55581e9f741915e3a205eca0",
             "id": "issue:187",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187",
-        "version": "893c8ab71124c40f9f4e5a27604fa25d79f98e398b82d24c0396223dfb02799b"
+        "version": "59f9ce6a0006343368bad0d1d6be9a0402aeeb0f509f258627037c3690bce289"
       }
     },
     "19": {
@@ -26073,6 +26122,35 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "58c50ff1-c4b2-4dfb-9891-3b463f6b32cc": {
+      "fingerprint": "5be035558a89e8d90fac415810f26616e6767020cb94950ca5384ad0c51ad298",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795206692,
+            "disposition": "handled",
+            "issue": 187,
+            "note": "Closure is the existing state:done view of T067, verified after merged PR #189; no new owner instruction. Lead finishes separate PR #190 on current accepted head and CI before syncing any dependency change.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "99cfdea3e27b62ec89476eca39b686e65241812e55581e9f741915e3a205eca0",
+                "id": "issue:187",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/187",
+            "version": "59f9ce6a0006343368bad0d1d6be9a0402aeeb0f509f258627037c3690bce289"
+          }
+        },
+        "op": "58c50ff1-c4b2-4dfb-9891-3b463f6b32cc",
+        "task": "_intake"
       }
     },
     "592b950d-2b78-4837-ac54-890a5c6af604": {
