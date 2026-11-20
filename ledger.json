@@ -6189,6 +6189,50 @@
         "op": "2a6ff42b-7e95-4661-9dd6-6b0870d50f0b",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795203618,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "40de73cd-4afe-4011-8d3f-8d1feca3fc47",
+          "base": "main",
+          "epoch": null,
+          "head": "8a2c85cbef25a8bbb9d5982cb734b4fb52f0dd44",
+          "merge_commit": "f05322782c56d906d26d9094895e1967aafe8502",
+          "merged": false,
+          "pr": 188,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "8a2c85cbef25a8bbb9d5982cb734b4fb52f0dd44",
+        "note": "Fresh exact-head reviewer verified the sole catalog addition, approval digest, scope and pure ledger transition. T064 unchanged and T013/T066 remain blocked. Require CI before merge.",
+        "op": "bb17be08-bd5e-45be-b701-86be3968ee09",
+        "pr": 188,
+        "session": "3fb3a5cc-5332-485f-b0f1-acb23fac6a5e",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "bb17be08-bd5e-45be-b701-86be3968ee09",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795203618,
+          "fix_rounds": 0,
+          "head": "8a2c85cbef25a8bbb9d5982cb734b4fb52f0dd44",
+          "note": "Fresh exact-head reviewer verified the sole catalog addition, approval digest, scope and pure ledger transition. T064 unchanged and T013/T066 remain blocked. Require CI before merge.",
+          "pr": 188,
+          "recoveries": 0,
+          "session": "3fb3a5cc-5332-485f-b0f1-acb23fac6a5e",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -39516,6 +39560,26 @@
         "task": "_review"
       }
     },
+    "bb17be08-bd5e-45be-b701-86be3968ee09": {
+      "fingerprint": "f9bae45551d5f713d3f9f31a2b9c48754d976ef6a6106ee67605a57edde4dff7",
+      "result": {
+        "action": "review",
+        "op": "bb17be08-bd5e-45be-b701-86be3968ee09",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795203618,
+          "fix_rounds": 0,
+          "head": "8a2c85cbef25a8bbb9d5982cb734b4fb52f0dd44",
+          "note": "Fresh exact-head reviewer verified the sole catalog addition, approval digest, scope and pure ledger transition. T064 unchanged and T013/T066 remain blocked. Require CI before merge.",
+          "pr": 188,
+          "recoveries": 0,
+          "session": "3fb3a5cc-5332-485f-b0f1-acb23fac6a5e",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "bb363404-984c-43cf-8197-cc989c6e88f0": {
       "fingerprint": "2ee911380ef4c51c3bf5f3df087c98484eadedcd848e7b5375f67bc4ba7affb3",
       "result": {
@@ -51911,6 +51975,18 @@
       "recoveries": 0,
       "session": "19125ea1-c1e6-46fd-82aa-90c86ce48b27",
       "task": "T065",
+      "verdict": "accept"
+    },
+    "188": {
+      "actor": "florinbrunner",
+      "at": 1795203618,
+      "fix_rounds": 0,
+      "head": "8a2c85cbef25a8bbb9d5982cb734b4fb52f0dd44",
+      "note": "Fresh exact-head reviewer verified the sole catalog addition, approval digest, scope and pure ledger transition. T064 unchanged and T013/T066 remain blocked. Require CI before merge.",
+      "pr": 188,
+      "recoveries": 0,
+      "session": "3fb3a5cc-5332-485f-b0f1-acb23fac6a5e",
+      "task": "ADMIN",
       "verdict": "accept"
     },
     "32": {
