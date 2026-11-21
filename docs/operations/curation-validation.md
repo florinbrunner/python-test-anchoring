@@ -960,3 +960,21 @@ generation tooling. Its archive excludes evaluator and local qualification data.
 Human material verdicts, exact owner run/budget approval, and actual manual PACE
 environment/tokenizer/rendered-token preflight remain required. Preparation does
 not authorize a GPU launch or complete the broader 20-task material closure.
+
+## Mbpp/429 typed witness preparation
+
+T069 preserves the exact prospective Mbpp/429 material, handoff and pair
+projection from T060. The preparation helper returns a disabled COPY-only image
+context. It derives two registry entries and one image-only schema record from
+the pinned projection. The tracked registry and historical 49-pair Batch02 table
+stay unchanged.
+
+The dedicated image entrypoint validates the readonly material inside the image
+and admits only the exact reference and designated-defect frames. Its scoped host
+report verifier checks the same registry digest and pair identity with the existing
+Batch02 report kind. The scanner verifies the original public provenance hash and
+the two exact derived registry fields.
+
+This preparation contains no paired witness observations. T060 retains custody of
+the eventual paired run and accepted T068 reference evidence. Separate exact-image,
+platform and launch review are required before any probe or isolated request.

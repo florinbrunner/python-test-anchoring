@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "task": "T060",
+  "material_task_id": "Mbpp/429",
+  "status": "Prospective exact-byte witness preparation. Both paired observations and final human material verdicts are pending.",
+  "generation_authorized": false,
+  "build_authorized": false,
+  "execution_authorized": false,
+  "automatic_retry": false,
+  "source_head": "git:530299cfe6f33a37b74dd2fe745765f7bff72be2",
+  "selection_freeze": {
+    "path": "records/curation/development-materials-batch-02/selection-freeze.json",
+    "sha256": "sha256:4eaccfc2ff3b4344d80bc6787e4b9d7968173a052aee200f30a1496b786ae24f"
+  },
+  "source_records": [
+    {
+      "t011_path": "records/curation/development-v1/candidates/mbpp-429-upstream.json",
+      "path": "records/curation/development-reference-batch-02/sources/mbpp-429-upstream.json",
+      "sha256": "sha256:d8b64c9b39b3cbd868283f2992cbcc7fb0a4f88ea1ebdf9949162741041541ac"
+    },
+    {
+      "t011_path": "records/curation/development-v1/candidates/mbpp-429-reference-review.json",
+      "path": "records/curation/development-reference-batch-02/sources/mbpp-429-reference-review.json",
+      "sha256": "sha256:b6b32acafd3f350d9c1daa8711bdaac0371351199c08b8f443ce84eab32ef021"
+    }
+  ],
+  "material_record": {
+    "path": "records/curation/development-materials-mbpp429/mbpp-429-development.json",
+    "sha256": "sha256:7d94042c7b3fdf866df7dc802f9b1658ccb4e2c7e1bba38ccc93fe63c40d0d50"
+  },
+  "material_sha256": "sha256:da19e0279651551c4e4ff227d803ba3cbbbc1c13ee3c1c7cd46c63a04f78f5e2",
+  "prior_reference_validation": {
+    "task": "T068",
+    "custody": ".agent-state/T068/reference-execution-02",
+    "plan_sha256": "sha256:de374258b895f6e6269a3ff48e14ec15313efe05ed7b6ca7fbcc37f69bf4a2ea",
+    "summary_sha256": "sha256:d4816b0f0cff298af08c9a54111924dac6f2c7e46e1305bffd8b87b93d486413",
+    "reference_only_control_receipt_sha256": "sha256:86293fcbf07f4ef02c8d90db5a442f0fb1d1e893a38700294eacc3886a49b114",
+    "reference_image_id": "sha256:44e2ebdbd5d83dffea8439503ea93c813ecd81e6357b42404cf568361f1a0370",
+    "reference_requests_matched": 13,
+    "case_counts": {
+      "proposed_domain": 114,
+      "upstream_only": 2,
+      "separate_control": 4
+    },
+    "control_with_same_witness": {
+      "request_index": 12,
+      "test": "test_control_001"
+    }
+  },
+  "witness_suite": "from implementation import and_tuples\n\n\ndef test_witness():\n    actual = and_tuples((10, 7), (5, 3))\n    assert type(actual) is tuple\n    assert len(actual) == 2\n    element_0 = actual[0]\n    assert type(element_0) is int\n    element_1 = actual[1]\n    assert type(element_1) is int\n    assert actual == (0, 3)\n",
+  "witness_suite_sha256": "sha256:bc807da59141a8c4c4b3bc753f644b33f9dcc8cd3d457c4dd3fb71c7912dc602",
+  "requests": [
+    {
+      "request_index": 0,
+      "role": "reference_witness",
+      "implementation_sha256": "sha256:186c7488301550217261a31b57abc0691764660f6e691c9b595c541368fcce24",
+      "suite_sha256": "sha256:bc807da59141a8c4c4b3bc753f644b33f9dcc8cd3d457c4dd3fb71c7912dc602",
+      "expected_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ],
+      "observation": null
+    },
+    {
+      "request_index": 1,
+      "role": "designated_bug_witness",
+      "implementation_sha256": "sha256:f803b2a0d12645d99d0d2acdd1e3bee0f97a9077f4355d295c3574d135832901",
+      "suite_sha256": "sha256:bc807da59141a8c4c4b3bc753f644b33f9dcc8cd3d457c4dd3fb71c7912dc602",
+      "expected_outcome": [
+        "failed",
+        1,
+        0,
+        1
+      ],
+      "observation": null
+    }
+  ],
+  "required_before_execution": "Independently review the exact material, typed suite grammar and restricted registry bindings. Bind a reviewed image and schedule, obtain scoped lead activation, verify a fresh probe, and run the two requests in separate fresh containers. A retained assertion mismatch is required on the designated bug. Keep the T068 receipts and historic fifteen-task plan separate."
+}

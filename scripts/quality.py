@@ -2030,6 +2030,56 @@ def run(args: list[str]) -> None:
     subprocess.run(args, cwd=ROOT, check=True)
 
 
+def verified_mbpp429_witness_finding(name: str, finding: dict[str, Any], root: Path = ROOT) -> bool:
+    """Recognize only exact Mbpp/429 asset and implementation digest fields."""
+    from config.sandbox import mbpp429_witness_entry as witness_entry
+    from scripts.curation import prepare_mbpp429_witness as witness
+
+    if name not in {witness.MATERIAL, witness.PROJECTION} or finding.get("type") != "Hex High Entropy String":
+        return False
+    try:
+        _, projection, material, _ = witness.verified_records(root)
+        if name == witness.MATERIAL:
+            document = material
+            marked = copy.deepcopy(document)
+            provenance = document["evaluator"]["provenance"]
+            if (provenance["asset_sha256"], provenance["source_url"], provenance["version"]) != (
+                MBPP_ASSET_SHA256,
+                MBPP_ASSET_URL,
+                MBPP_ASSET_VERSION,
+            ):
+                return False
+            marked["evaluator"]["provenance"]["asset_sha256"] = None
+            markers = [(MBPP_ASSET_SHA256, marked)]
+        else:
+            document = projection
+            evaluator = material["evaluator"]
+            candidates = (evaluator["reference"], evaluator["designated_bug"]["source"])
+            entries = document["registry"]["payload"]["entries"]
+            markers = []
+            for index, (candidate, entry) in enumerate(zip(candidates, entries, strict=True)):
+                identity = hashlib.sha256(candidate.encode()).hexdigest()
+                if entry["implementation_sha256"] != identity:
+                    return False
+                marked = copy.deepcopy(document)
+                marked["registry"]["payload"]["entries"][index]["implementation_sha256"] = None
+                markers.append((identity, marked))
+        canonical = witness_entry.encoded(document)
+        if canonical != witness_entry.read(root, name):
+            return False
+        lines = canonical.splitlines()
+        line = finding.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        return any(
+            finding.get("hashed_secret") == hashlib.sha1(identity.encode()).hexdigest()
+            and lines[line - 1] != witness_entry.encoded(marked).splitlines()[line - 1]
+            for identity, marked in markers
+        )
+    except (OSError, UnicodeError, ValueError, TypeError, KeyError, RecursionError):
+        return False
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["check", "format", "audit"])
@@ -2193,6 +2243,7 @@ def main() -> None:
             and not verified_batch03_history_finding(name, entry, ROOT)
             and not verified_batch04_finding(name, entry, ROOT, batch04_expected)
             and not verified_batch04_admission_finding(name, entry, ROOT, batch04_admission_artifacts)
+            and not verified_mbpp429_witness_finding(name, entry, ROOT)
         ]
         for name, entries in findings.items()
         if name not in mbpp429_remaining
