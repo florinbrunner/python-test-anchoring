@@ -14184,6 +14184,60 @@
         "op": "ab1a75e8-0339-4d14-9e0d-cb67f8fc2228",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795233790,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "waiting",
+        "epoch": 3,
+        "evidence": {
+          "issue": 194,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "e8d096d2b1ceb241070a282acd0b3f6e3dcce2a1f347d88521109c65a979d22e",
+              "id": "issue:194",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+          "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
+        },
+        "issue": 194,
+        "note": "The authorized probe stopped on image file permissions before all 13 requests. Cleaned up, gates disabled, lease released. Florin owns the replacement-build and one new probe decision in the lead chat. If granted, the lead reviews the exact packaging and local build before separately reviewing execution.",
+        "op": "f0343aee-0a93-4114-b7ca-57db180de43f",
+        "session": "9018ac2d-cefa-4017-849e-e7dd3161d765",
+        "task": "_intake",
+        "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795233790,
+            "disposition": "waiting",
+            "issue": 194,
+            "note": "The authorized probe stopped on image file permissions before all 13 requests. Cleaned up, gates disabled, lease released. Florin owns the replacement-build and one new probe decision in the lead chat. If granted, the lead reviews the exact packaging and local build before separately reviewing execution.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "e8d096d2b1ceb241070a282acd0b3f6e3dcce2a1f347d88521109c65a979d22e",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
+          }
+        },
+        "op": "f0343aee-0a93-4114-b7ca-57db180de43f",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -14924,28 +14978,23 @@
     },
     "194": {
       "epoch": 3,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795234671,
-        "session": "9018ac2d-cefa-4017-849e-e7dd3161d765",
-        "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1795230198,
+        "at": 1795233790,
         "disposition": "waiting",
         "issue": 194,
-        "note": "Docker and exact retained image reverified. Florin owns explicit authorization in the lead chat for the private one-attempt T068 execution flag and plan commit. If authorized, the lead reclaims T068 and independently reviews the exact activation before the probe and 13 requests.",
+        "note": "The authorized probe stopped on image file permissions before all 13 requests. Cleaned up, gates disabled, lease released. Florin owns the replacement-build and one new probe decision in the lead chat. If granted, the lead reviews the exact packaging and local build before separately reviewing execution.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "6f308cea9e4bfba2241eb31c18222c417da1f594be2fc5ddfa860c8b7d0eb4ec",
+            "hash": "e8d096d2b1ceb241070a282acd0b3f6e3dcce2a1f347d88521109c65a979d22e",
             "id": "issue:194",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
-        "version": "94dd7f7568e68c6cbc3a8820e36e438eeac0fe0d723bedb27cebff901a583111"
+        "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
       }
     },
     "2": {
@@ -57056,6 +57105,35 @@
           "submitted_at": 1794100285
         },
         "task": "T007"
+      }
+    },
+    "f0343aee-0a93-4114-b7ca-57db180de43f": {
+      "fingerprint": "9f3b033295b02150f1405978445aa3e7a6c34ddd0f09b91bebfa0e214ddcdad9",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795233790,
+            "disposition": "waiting",
+            "issue": 194,
+            "note": "The authorized probe stopped on image file permissions before all 13 requests. Cleaned up, gates disabled, lease released. Florin owns the replacement-build and one new probe decision in the lead chat. If granted, the lead reviews the exact packaging and local build before separately reviewing execution.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "e8d096d2b1ceb241070a282acd0b3f6e3dcce2a1f347d88521109c65a979d22e",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
+          }
+        },
+        "op": "f0343aee-0a93-4114-b7ca-57db180de43f",
+        "task": "_intake"
       }
     },
     "f047292e-de3c-4e66-bf09-6250e23d8bc9": {
