@@ -21221,6 +21221,50 @@
         },
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795260316,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "48aa78b7-04b2-4f1f-8488-c3494ac9e196",
+          "base": "main",
+          "epoch": 21,
+          "head": "71425ed658a3035df2009f6b87493f194c36a87e",
+          "merge_commit": "c52167ec63428c5210e7928a6307e4c4abf93182",
+          "merged": false,
+          "pr": 202,
+          "same_repository": true,
+          "state": "open",
+          "task": "T060"
+        },
+        "head": "71425ed658a3035df2009f6b87493f194c36a87e",
+        "note": "Exact two digest-only T060 records. Verified 20 material identities and 80 canonical bundle digests, 17 evidence pins, retained T012 zero-overlap and preinspection exposure metadata, and both sealed Mbpp/429 witness receipts with cleanups. Isolated exact-head make check passed 615 tests with unchanged services. All four dependency audits passed. Require five current-head CI jobs before merge. Human, held-out and run gates remain separate.",
+        "op": "588fb437-7d7a-4413-9279-83a89617fd15",
+        "pr": 202,
+        "session": "f90dda37-32fa-484f-9370-4bc852fdc68f",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "588fb437-7d7a-4413-9279-83a89617fd15",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795260316,
+          "fix_rounds": 0,
+          "head": "71425ed658a3035df2009f6b87493f194c36a87e",
+          "note": "Exact two digest-only T060 records. Verified 20 material identities and 80 canonical bundle digests, 17 evidence pins, retained T012 zero-overlap and preinspection exposure metadata, and both sealed Mbpp/429 witness receipts with cleanups. Isolated exact-head make check passed 615 tests with unchanged services. All four dependency audits passed. Require five current-head CI jobs before merge. Human, held-out and run gates remain separate.",
+          "pr": 202,
+          "recoveries": 0,
+          "session": "f90dda37-32fa-484f-9370-4bc852fdc68f",
+          "task": "T060",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -39171,6 +39215,26 @@
           "recoveries": 0,
           "session": "bb288c42-517e-48df-bb53-b7be6d54ed5f",
           "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
+    "588fb437-7d7a-4413-9279-83a89617fd15": {
+      "fingerprint": "d0a3a916cf844a5159228b29ba674aacff29f93769775b57c5b95aaab71da16f",
+      "result": {
+        "action": "review",
+        "op": "588fb437-7d7a-4413-9279-83a89617fd15",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795260316,
+          "fix_rounds": 0,
+          "head": "71425ed658a3035df2009f6b87493f194c36a87e",
+          "note": "Exact two digest-only T060 records. Verified 20 material identities and 80 canonical bundle digests, 17 evidence pins, retained T012 zero-overlap and preinspection exposure metadata, and both sealed Mbpp/429 witness receipts with cleanups. Isolated exact-head make check passed 615 tests with unchanged services. All four dependency audits passed. Require five current-head CI jobs before merge. Human, held-out and run gates remain separate.",
+          "pr": 202,
+          "recoveries": 0,
+          "session": "f90dda37-32fa-484f-9370-4bc852fdc68f",
+          "task": "T060",
           "verdict": "accept"
         },
         "task": "_review"
@@ -69468,6 +69532,18 @@
       "recoveries": 0,
       "session": "0804b039-3926-43ed-a9fb-e7114185c1f3",
       "task": "T069",
+      "verdict": "accept"
+    },
+    "202": {
+      "actor": "florinbrunner",
+      "at": 1795260316,
+      "fix_rounds": 0,
+      "head": "71425ed658a3035df2009f6b87493f194c36a87e",
+      "note": "Exact two digest-only T060 records. Verified 20 material identities and 80 canonical bundle digests, 17 evidence pins, retained T012 zero-overlap and preinspection exposure metadata, and both sealed Mbpp/429 witness receipts with cleanups. Isolated exact-head make check passed 615 tests with unchanged services. All four dependency audits passed. Require five current-head CI jobs before merge. Human, held-out and run gates remain separate.",
+      "pr": 202,
+      "recoveries": 0,
+      "session": "f90dda37-32fa-484f-9370-4bc852fdc68f",
+      "task": "T060",
       "verdict": "accept"
     },
     "32": {
