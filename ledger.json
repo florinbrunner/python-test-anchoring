@@ -21177,6 +21177,50 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795260245,
+      "command": {
+        "action": "submit",
+        "epoch": 21,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "48aa78b7-04b2-4f1f-8488-c3494ac9e196",
+          "base": "main",
+          "epoch": 21,
+          "head": "71425ed658a3035df2009f6b87493f194c36a87e",
+          "merge_commit": "c52167ec63428c5210e7928a6307e4c4abf93182",
+          "merged": false,
+          "pr": 202,
+          "same_repository": true,
+          "state": "open",
+          "task": "T060"
+        },
+        "op": "836334e4-598f-48da-9af8-3e7459ae5337",
+        "pr": 202,
+        "session": "48aa78b7-04b2-4f1f-8488-c3494ac9e196",
+        "task": "T060"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 21,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795263107,
+          "progress": "claimed",
+          "session": "48aa78b7-04b2-4f1f-8488-c3494ac9e196",
+          "started_at": 1795259507
+        },
+        "op": "836334e4-598f-48da-9af8-3e7459ae5337",
+        "state": "review",
+        "submission": {
+          "head": "71425ed658a3035df2009f6b87493f194c36a87e",
+          "pr": 202,
+          "submitted_at": 1795260245
+        },
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -46739,6 +46783,28 @@
         },
         "op": "8241797a-3641-4c9b-997a-12545233fae1",
         "task": "_intake"
+      }
+    },
+    "836334e4-598f-48da-9af8-3e7459ae5337": {
+      "fingerprint": "a6ddabd89efb6feb955a6db0b1dfca9f7d04b134da792d51c56677d5e924a74c",
+      "result": {
+        "action": "submit",
+        "epoch": 21,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795263107,
+          "progress": "claimed",
+          "session": "48aa78b7-04b2-4f1f-8488-c3494ac9e196",
+          "started_at": 1795259507
+        },
+        "op": "836334e4-598f-48da-9af8-3e7459ae5337",
+        "state": "review",
+        "submission": {
+          "head": "71425ed658a3035df2009f6b87493f194c36a87e",
+          "pr": 202,
+          "submitted_at": 1795260245
+        },
+        "task": "T060"
       }
     },
     "839572f8-f3d4-437c-acc7-4c9b5c73cf0d": {
@@ -72703,8 +72769,12 @@
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "71425ed658a3035df2009f6b87493f194c36a87e",
+        "pr": 202,
+        "submitted_at": 1795260245
+      },
       "title": "Complete immutable development technical materials and exposure closure"
     },
     "T061": {
