@@ -31,6 +31,99 @@ from scripts.quality import main as quality_main
 from scripts.repository_policy import check_branch, owner_for
 
 
+class Mbpp429ScannerTests(unittest.TestCase):
+    def test_exact_projection_and_scanner_fingerprints(self):
+        from scripts.quality import (
+            MBPP429_DRIVER,
+            MBPP429_PREFLIGHT,
+            MBPP429_REGISTRY,
+            mbpp429_reference_findings,
+            verified_mbpp429_reference_finding,
+        )
+
+        expected = mbpp429_reference_findings()
+        self.assertEqual(
+            {name: len(fingerprints) for name, fingerprints in expected.items()},
+            {MBPP429_PREFLIGHT: 45, MBPP429_REGISTRY: 26, MBPP429_DRIVER: 1},
+        )
+        for name, fingerprints in expected.items():
+            for line, fingerprint in fingerprints.items():
+                entry = dict(
+                    filename=name,
+                    line_number=line,
+                    type="Hex High Entropy String",
+                    hashed_secret=fingerprint,
+                )
+                self.assertTrue(verified_mbpp429_reference_finding(name, entry, expected))
+                for changes in (
+                    {"filename": "unapproved-copy.json"},
+                    {"line_number": 1},
+                    {"line_number": True},
+                    {"type": "Base64 High Entropy String"},
+                    {"hashed_secret": hashlib.sha1(b"unknown").hexdigest()},
+                ):
+                    self.assertFalse(
+                        verified_mbpp429_reference_finding(name, dict(entry, **changes), expected)
+                    )
+                self.assertFalse(verified_mbpp429_reference_finding("unapproved-copy.json", entry, expected))
+
+    def test_changed_moved_and_extra_identifiers_fail_closed(self):
+        from scripts.curation import reference_batch02_baseline as baseline
+        from scripts.quality import (
+            MBPP429_DRIVER,
+            MBPP429_PREFLIGHT,
+            MBPP429_REGISTRY,
+            MBPP429_T036_SPLIT,
+            ROOT,
+            mbpp429_reference_findings,
+        )
+        from src.test_anchoring.execution.restricted_image import HOST_INPUTS, SOURCE_MAP
+
+        master = json.loads((ROOT / baseline.RECORDS / "plan.json").read_bytes())
+        names = (
+            set(HOST_INPUTS)
+            | set(SOURCE_MAP)
+            | {
+                f"{baseline.RECORDS}/plan.json",
+                f"{baseline.RECORDS}/proposed-registry.json",
+                MBPP429_T036_SPLIT,
+                MBPP429_DRIVER,
+                MBPP429_PREFLIGHT,
+                MBPP429_REGISTRY,
+                *(row[key] for row in master["schedule"][:13] for key in ("suite_path", "reference_path")),
+            }
+        )
+        source_commit = json.loads((ROOT / MBPP429_PREFLIGHT).read_bytes())["source_commit"].encode()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name in names:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / name).read_bytes())
+            expected = mbpp429_reference_findings(ROOT)
+            self.assertEqual(mbpp429_reference_findings(root), expected)
+            for name, original, replacement in (
+                (MBPP429_PREFLIGHT, b'"source_commit"', b'"unapproved_label"'),
+                (MBPP429_PREFLIGHT, source_commit, b"f" * 40),
+                (MBPP429_REGISTRY, b'"implementation_sha256"', b'"unapproved_label"'),
+                (MBPP429_DRIVER, b"SOURCE_COMMIT = ", b"UNREVIEWED_COMMIT = "),
+            ):
+                target = root / name
+                raw = target.read_bytes()
+                target.write_bytes(raw.replace(original, replacement, 1))
+                self.assertEqual(mbpp429_reference_findings(root), {}, name)
+                target.write_bytes(raw)
+            driver = root / MBPP429_DRIVER
+            raw = driver.read_bytes()
+            for altered in (b"\n" + raw, raw + b'\nextra = "' + source_commit + b'"\n'):
+                driver.write_bytes(altered)
+                self.assertEqual(mbpp429_reference_findings(root), {})
+            driver.write_bytes(raw)
+            suite = root / master["schedule"][0]["suite_path"]
+            suite.write_bytes(suite.read_bytes() + b" ")
+            self.assertEqual(mbpp429_reference_findings(root), {})
+
+
 class EnvelopePackageScannerTests(unittest.TestCase):
     def test_exact_fields_and_fail_closed_record_bindings(self):
         import re

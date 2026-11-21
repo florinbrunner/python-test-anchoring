@@ -775,6 +775,138 @@ def batch02_expected_artifacts(root: Path = ROOT) -> dict[str, bytes]:
     return expected
 
 
+MBPP429_RECORDS = "records/curation/development-reference-mbpp429-validation"
+MBPP429_PREFLIGHT = f"{MBPP429_RECORDS}/preflight.json"
+MBPP429_REGISTRY = f"{MBPP429_RECORDS}/prospective-registry.json"
+MBPP429_DRIVER = "scripts/curation/validate_mbpp429_reference.py"
+MBPP429_REGISTRY_BEFORE = "config/sandbox/implementation-registry.json"
+MBPP429_T036_SPLIT = "records/curation/development-reference-batch-02-validation/split.json"
+
+
+def mbpp429_reference_findings(root: Path = ROOT) -> dict[str, dict[int, str]]:
+    """Reconstruct only the independently reviewed T068 scanner bindings."""
+    if not (root / MBPP429_PREFLIGHT).exists():
+        return {}
+    try:
+        from scripts.curation import reference_batch02_baseline as baseline
+        from src.test_anchoring.execution.restricted_image import HOST_INPUTS, SOURCE_MAP
+
+        def read(name: str) -> bytes:
+            if (root / name).resolve() != root.resolve() / name:
+                raise ValueError("Mbpp/429 scanner input aliases another path")
+            return batch02_bytes(root, name)
+
+        def pinned(name: str, sha256: str) -> bytes:
+            raw = read(name)
+            if "sha256:" + hashlib.sha256(raw).hexdigest() != sha256:
+                raise ValueError("Mbpp/429 scanner input identity differs")
+            return raw
+
+        def decode(raw: bytes) -> dict[str, Any]:
+            return json.loads(raw, object_pairs_hook=unique_json_object)
+
+        master = decode(pinned(f"{baseline.RECORDS}/plan.json", baseline.MASTER))
+        proposal = decode(
+            pinned(f"{baseline.RECORDS}/proposed-registry.json", master["proposed_registry_sha256"])
+        )
+        rows = master["schedule"][:13]
+        reference = rows[0]["implementation_sha256"]
+        for index, row in enumerate(rows):
+            if (
+                row["request_index"] != index
+                or row["task_id"] != "Mbpp/429"
+                or row["implementation_sha256"] != reference
+            ):
+                return {}
+            pinned(row["suite_path"], row["suite_sha256"])
+            pinned(row["reference_path"], reference)
+        entries = [
+            entry
+            for entry in proposal["entries"]
+            if entry["implementation_sha256"] == reference.removeprefix("sha256:")
+        ]
+        if len(entries) != 1 or entries[0]["public_functions"] != ["and_tuples"]:
+            return {}
+        registry = decode(
+            pinned(
+                MBPP429_REGISTRY_BEFORE,
+                "sha256:18db2ec3234160235ef57bbd501ba53a3a87152c98660ad7f560a3c928e72b95",
+            )
+        )
+        registry["entries"].extend(entries)
+        registry_raw = (json.dumps(registry, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode()
+        if read(MBPP429_REGISTRY) != registry_raw:
+            return {}
+
+        split = decode(
+            pinned(
+                MBPP429_T036_SPLIT,
+                "sha256:4dd0469b60e6e00d6e266ab8c3ee8c2c700757866bf9974d1873ee786f4b72dd",
+            )
+        )
+        source_commit = split["preparation_commit"].removeprefix("git:")
+        preflight_raw = pinned(
+            MBPP429_PREFLIGHT,
+            "sha256:e6ef446f0b0f845fedb15fd409b68f7e2e2bd81580f97139cc1cf855f38a8458",
+        )
+        preflight = decode(preflight_raw)
+        image = {
+            name: hashlib.sha256(registry_raw if name == MBPP429_REGISTRY_BEFORE else read(name)).hexdigest()
+            for name in SOURCE_MAP
+        }
+        host = {name: hashlib.sha256(read(name)).hexdigest() for name in HOST_INPUTS}
+        if (
+            preflight["source_commit"] != source_commit
+            or preflight["master_plan_sha256"] != baseline.MASTER
+            or preflight["prospective_image_inputs_sha256"] != image
+            or preflight["host_inputs_sha256"] != host
+        ):
+            return {}
+
+        driver_raw = read(MBPP429_DRIVER)
+        driver_line = 51
+        if (
+            driver_raw.count(source_commit.encode()) != 1
+            or driver_raw.decode().splitlines()[driver_line - 1] != f'SOURCE_COMMIT = "{source_commit}"'
+        ):
+            return {}
+
+        fingerprints: dict[str, dict[int, str]] = {
+            MBPP429_PREFLIGHT: {},
+            MBPP429_REGISTRY: {},
+            MBPP429_DRIVER: {driver_line: hashlib.sha1(source_commit.encode()).hexdigest()},
+        }
+        expected_fields = image | host
+        for line, text in enumerate(preflight_raw.decode().splitlines(), 1):
+            match = re.fullmatch(r'    "([^"]+)": "([0-9a-f]{64})",?', text)
+            if match and expected_fields.get(match[1]) == match[2]:
+                fingerprints[MBPP429_PREFLIGHT][line] = hashlib.sha1(match[2].encode()).hexdigest()
+            elif text == f'  "source_commit": "{source_commit}",':
+                fingerprints[MBPP429_PREFLIGHT][line] = hashlib.sha1(source_commit.encode()).hexdigest()
+        registry_ids = {entry["implementation_sha256"] for entry in registry["entries"]}
+        for line, text in enumerate(registry_raw.decode().splitlines(), 1):
+            match = re.fullmatch(r'      "implementation_sha256": "([0-9a-f]{64})",?', text)
+            if match and match[1] in registry_ids:
+                fingerprints[MBPP429_REGISTRY][line] = hashlib.sha1(match[1].encode()).hexdigest()
+        return fingerprints
+    except (OSError, ValueError, KeyError, IndexError, TypeError, RecursionError):
+        return {}
+
+
+def verified_mbpp429_reference_finding(
+    name: str, entry: dict[str, Any], expected: dict[str, dict[int, str]]
+) -> bool:
+    line = entry.get("line_number")
+    fingerprint = entry.get("hashed_secret")
+    return (
+        entry.get("type") == "Hex High Entropy String"
+        and entry.get("filename") == name
+        and type(line) is int
+        and isinstance(fingerprint, str)
+        and expected.get(name, {}).get(line) == fingerprint
+    )
+
+
 def verified_batch02_finding(
     name: str,
     entry: dict[str, Any],
@@ -2029,6 +2161,18 @@ def main() -> None:
     batch03_expected = batch03_expected_artifacts(ROOT)
     batch04_expected = batch04_expected_artifacts(ROOT)
     batch04_admission_artifacts = batch04_admission_expected(ROOT)
+    mbpp429_expected = mbpp429_reference_findings(ROOT)
+    # A T068 finding must satisfy its own exact path/line binding, even when
+    # another project's record globally recognizes the same public digest.
+    mbpp429_remaining = {
+        name: [
+            entry
+            for entry in entries
+            if not verified_mbpp429_reference_finding(name, entry, mbpp429_expected)
+        ]
+        for name, entries in findings.items()
+        if name == MBPP429_DRIVER or name.startswith(f"{MBPP429_RECORDS}/")
+    }
     findings = {
         name: [
             entry
@@ -2051,7 +2195,9 @@ def main() -> None:
             and not verified_batch04_admission_finding(name, entry, ROOT, batch04_admission_artifacts)
         ]
         for name, entries in findings.items()
+        if name not in mbpp429_remaining
     }
+    findings.update(mbpp429_remaining)
     findings = {name: entries for name, entries in findings.items() if entries}
     if findings:
         print("Secret scanner findings (review, never blindly baseline):", file=sys.stderr)
