@@ -19646,6 +19646,50 @@
         "submission": null,
         "task": "T070"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795248449,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "2de2d484-ac51-4936-a686-b46405804637",
+          "base": "main",
+          "epoch": 1,
+          "head": "7fd954991fd0b7cbd62147969e183c620d187133",
+          "merge_commit": "324d3841d126dddec7242cf3f63691f697cc77f9",
+          "merged": false,
+          "pr": 199,
+          "same_repository": true,
+          "state": "open",
+          "task": "T070"
+        },
+        "op": "596765a8-e249-49fa-8221-cbf7f6b841ff",
+        "pr": 199,
+        "session": "2de2d484-ac51-4936-a686-b46405804637",
+        "task": "T070"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795251472,
+          "progress": "claimed",
+          "session": "2de2d484-ac51-4936-a686-b46405804637",
+          "started_at": 1795247872
+        },
+        "op": "596765a8-e249-49fa-8221-cbf7f6b841ff",
+        "state": "review",
+        "submission": {
+          "head": "7fd954991fd0b7cbd62147969e183c620d187133",
+          "pr": 199,
+          "submitted_at": 1795248449
+        },
+        "task": "T070"
+      }
     }
   ],
   "intake": {
@@ -37466,6 +37510,28 @@
           "submitted_at": 1794097453
         },
         "task": "T032"
+      }
+    },
+    "596765a8-e249-49fa-8221-cbf7f6b841ff": {
+      "fingerprint": "ed99e5bc5ced3244dab81ea49bd393397bfb5f9443aaa5697d77f05d5a31fa4d",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795251472,
+          "progress": "claimed",
+          "session": "2de2d484-ac51-4936-a686-b46405804637",
+          "started_at": 1795247872
+        },
+        "op": "596765a8-e249-49fa-8221-cbf7f6b841ff",
+        "state": "review",
+        "submission": {
+          "head": "7fd954991fd0b7cbd62147969e183c620d187133",
+          "pr": 199,
+          "submitted_at": 1795248449
+        },
+        "task": "T070"
       }
     },
     "598428d6-7e30-441d-8730-57c243349c27": {
@@ -70654,8 +70720,12 @@
       "resources": [
         "inference-runtime"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "7fd954991fd0b7cbd62147969e183c620d187133",
+        "pr": 199,
+        "submitted_at": 1795248449
+      },
       "title": "Make the native-cache link replacement fixture deterministic"
     }
   }
