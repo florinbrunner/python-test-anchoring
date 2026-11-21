@@ -17181,6 +17181,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795246565,
+      "command": {
+        "action": "release",
+        "epoch": 13,
+        "note": "Exact disabled head 8c1fc4f retained. Isolated IPC-corrected make check completed quality and 611 tests with one inherited unchanged symlink fixture failure; log 057d3db9, clean removal and unchanged shared services. No publication or retry. Lead will integrate distinct deterministic fixture-only correction, then fresh T068 proof and exact check.",
+        "op": "7df242d7-4e93-499d-a95c-6e30e3d580f5",
+        "session": "82da6c95-a8fa-46c2-863c-3dde6ae6e6e5",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 13,
+        "lease": null,
+        "op": "7df242d7-4e93-499d-a95c-6e30e3d580f5",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -41753,6 +41774,18 @@
         },
         "op": "7d4d376f-0d95-4acf-b19a-e6d99daf6dce",
         "task": "_intake"
+      }
+    },
+    "7df242d7-4e93-499d-a95c-6e30e3d580f5": {
+      "fingerprint": "59fee5c260b451e4de16f7136b34932d580f46a82f6cf39c55fd6dc83a98b227",
+      "result": {
+        "action": "release",
+        "epoch": 13,
+        "lease": null,
+        "op": "7df242d7-4e93-499d-a95c-6e30e3d580f5",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
       }
     },
     "7e0e7096-8dba-4fac-b3d8-54592038eff8": {
@@ -67970,20 +68003,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795249443,
-        "progress": "claimed",
-        "session": "82da6c95-a8fa-46c2-863c-3dde6ae6e6e5",
-        "started_at": 1795245843
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     },
