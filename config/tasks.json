@@ -2236,5 +2236,29 @@
     "gate": null,
     "milestone": "M2",
     "issue": 195
+  },
+  {
+    "id": "T070",
+    "title": "Make the native-cache link replacement fixture deterministic",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T047"
+    ],
+    "allowed_paths": [
+      "tests/inference/test_evaluation_runtime.py"
+    ],
+    "resources": [
+      "inference-runtime"
+    ],
+    "acceptance": [
+      "Repair only the existing synthetic changed-link test. Prepare a same-target replacement symlink outside snapshot membership on the same filesystem while the original still exists, and atomically replace the original only when fstat observes the selected shard descriptor after the verifier captures its baseline. Assert that the replacement occurred. Preserve the existing successful, corruption, escape and changed-link assertions; do not depend on recycled inodes or timestamp precision.",
+      "Preserve every production verifier, runtime, test boundary, protocol, source, artifact, model and PACE path. Make no dependency, CI, activation, study, budget or authorization changes.",
+      "Run the exact focused test and full make check in verified isolation with make audit, independent exact-head engineering review and required CI. Keep the failed isolated engineering log distinct from T068's completed reference validation."
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 197
   }
 ]
