@@ -13951,6 +13951,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795228701,
+      "command": {
+        "action": "release",
+        "epoch": 9,
+        "note": "Trusted independently verified client and unchanged image bound at disabled 59a7803. Eighteen focused checks pass. Automatic approval review rejected the local execution-flag persistence without explicit authorization for that change; both flags remain false. No Docker or candidate actions. Await explicit scoped user decision.",
+        "op": "248a204f-a983-4ed9-ba73-9a401f55eeee",
+        "session": "529a9f04-92fa-41a6-95c2-6b5722183243",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 9,
+        "lease": null,
+        "op": "248a204f-a983-4ed9-ba73-9a401f55eeee",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -21834,6 +21855,18 @@
         },
         "op": "2475617f-60c6-4322-8f72-ac7a2b326873",
         "task": "_intake"
+      }
+    },
+    "248a204f-a983-4ed9-ba73-9a401f55eeee": {
+      "fingerprint": "9073225c0b749aec8ef3a9aea0a3b7bdbf3cae791e452719720ada16007f53f6",
+      "result": {
+        "action": "release",
+        "epoch": 9,
+        "lease": null,
+        "op": "248a204f-a983-4ed9-ba73-9a401f55eeee",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
       }
     },
     "25491f0e-3184-4bac-98da-e724051e3c46": {
@@ -64121,20 +64154,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795231894,
-        "progress": "claimed",
-        "session": "529a9f04-92fa-41a6-95c2-6b5722183243",
-        "started_at": 1795228294
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     }
