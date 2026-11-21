@@ -20331,6 +20331,62 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795252828,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 195,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "304e931e41d1d9060f21fa4f20fbacafc601f0bd2a805b5199bdc21760c4df50",
+              "id": "issue:195",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195",
+          "version": "771ca244a861362ec8a4762b9868ed46255f117673ac480244eacddad13c035e"
+        },
+        "issue": 195,
+        "op": "b82aeede-e0c7-44af-9693-a5ff14d42e2e",
+        "session": "3eaa2617-6f65-443a-88af-7154272bf085",
+        "task": "_intake",
+        "version": "771ca244a861362ec8a4762b9868ed46255f117673ac480244eacddad13c035e"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795253728,
+            "session": "3eaa2617-6f65-443a-88af-7154272bf085",
+            "version": "771ca244a861362ec8a4762b9868ed46255f117673ac480244eacddad13c035e"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795243653,
+            "disposition": "handled",
+            "issue": 195,
+            "note": "Bounded preparation scope recorded in independently reviewed ADMIN PR #196. Lead owns required CI, exact-head integration and catalog sync. T060 keeps the paired run under its existing gates.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "636672edd2fe9478b27de453173eab19ee7a7b5c7bf7b387dea4a80c18e65406",
+                "id": "issue:195",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195",
+            "version": "bf8a1834a2aeaeb5276c5f48f82501d8af818cda0aa72950ccbc9dda83fc101d"
+          }
+        },
+        "op": "b82aeede-e0c7-44af-9693-a5ff14d42e2e",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -21091,8 +21147,13 @@
       }
     },
     "195": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795253728,
+        "session": "3eaa2617-6f65-443a-88af-7154272bf085",
+        "version": "771ca244a861362ec8a4762b9868ed46255f117673ac480244eacddad13c035e"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1795243653,
@@ -54566,6 +54627,40 @@
           "submitted_at": 1794011656
         },
         "task": "T002"
+      }
+    },
+    "b82aeede-e0c7-44af-9693-a5ff14d42e2e": {
+      "fingerprint": "c8d49997067e59c9bef09b72d4e6892015828904e1cc04d67118be2f123873e9",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795253728,
+            "session": "3eaa2617-6f65-443a-88af-7154272bf085",
+            "version": "771ca244a861362ec8a4762b9868ed46255f117673ac480244eacddad13c035e"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795243653,
+            "disposition": "handled",
+            "issue": 195,
+            "note": "Bounded preparation scope recorded in independently reviewed ADMIN PR #196. Lead owns required CI, exact-head integration and catalog sync. T060 keeps the paired run under its existing gates.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "636672edd2fe9478b27de453173eab19ee7a7b5c7bf7b387dea4a80c18e65406",
+                "id": "issue:195",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195",
+            "version": "bf8a1834a2aeaeb5276c5f48f82501d8af818cda0aa72950ccbc9dda83fc101d"
+          }
+        },
+        "op": "b82aeede-e0c7-44af-9693-a5ff14d42e2e",
+        "task": "_intake"
       }
     },
     "b8e4ac0e-cd25-4c51-ae32-f6ba49ed3a39": {
