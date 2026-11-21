@@ -17135,6 +17135,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795245704,
+      "command": {
+        "action": "release",
+        "epoch": 12,
+        "note": "Exact disabled integration head 8c1fc4f checked for focused behavior and unchanged audits, bundle verified. Two reviewed offline preflights failed before marker, zero source transferred, both containers cleaned and existing services unchanged. Full make check not run. Private credential guard correction tested inertly and deferred for fresh exact review/authority; no retry or publish.",
+        "op": "dd67ff43-9c41-4be1-9cab-b5cba81a194c",
+        "session": "36be4d27-1346-4dac-a110-148d480bbc2c",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 12,
+        "lease": null,
+        "op": "dd67ff43-9c41-4be1-9cab-b5cba81a194c",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -56372,6 +56393,18 @@
         "task": "T036"
       }
     },
+    "dd67ff43-9c41-4be1-9cab-b5cba81a194c": {
+      "fingerprint": "bfd1990269c4c3e24e3e16acc8189f8d6d22761b35ef6884e1a91cfa28be3abc",
+      "result": {
+        "action": "release",
+        "epoch": 12,
+        "lease": null,
+        "op": "dd67ff43-9c41-4be1-9cab-b5cba81a194c",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
+    },
     "ddc58a5d-d4e6-4e14-a182-2767ed18c32c": {
       "fingerprint": "abaf5c036394849bb827b66bca17e9cca3a702174514bcd777ad1c49a0c76a25",
       "result": {
@@ -67894,20 +67927,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795248546,
-        "progress": "claimed",
-        "session": "36be4d27-1346-4dac-a110-148d480bbc2c",
-        "started_at": 1795244946
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     },
