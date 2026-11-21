@@ -14107,6 +14107,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795232168,
+      "command": {
+        "action": "release",
+        "epoch": 10,
+        "note": "Authorized one attempt spent: newly created probe stopped EACCES at /opt/team18/probe.py. 0/13 requests started; exact cleanup confirmed, zero course containers, byte-identical services. Original build payload files 0600 and child dirs 0700 retained. Both gates restored disabled at 83bef604. No retry/rebuild authorized.",
+        "op": "1bab8817-8bbb-4a43-8831-ec46849dd75c",
+        "session": "91fa53d3-827a-4ec3-a425-a65e059a08ff",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 10,
+        "lease": null,
+        "op": "1bab8817-8bbb-4a43-8831-ec46849dd75c",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -20209,6 +20230,18 @@
         "state": "leased",
         "submission": null,
         "task": "T039"
+      }
+    },
+    "1bab8817-8bbb-4a43-8831-ec46849dd75c": {
+      "fingerprint": "353361344034ae0682cb65dc5adb65fbdb73c8649969a2cd54cfaa87d624e9c1",
+      "result": {
+        "action": "release",
+        "epoch": 10,
+        "lease": null,
+        "op": "1bab8817-8bbb-4a43-8831-ec46849dd75c",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
       }
     },
     "1bcfc1a2-6188-4d88-9be1-3dbff3fca31c": {
@@ -64370,20 +64403,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795235271,
-        "progress": "claimed",
-        "session": "91fa53d3-827a-4ec3-a425-a65e059a08ff",
-        "started_at": 1795231671
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     }
