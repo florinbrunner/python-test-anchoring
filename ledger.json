@@ -14319,6 +14319,60 @@
         "op": "89c8932d-4416-467c-a8ea-40dae02aa4ec",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795240481,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 4,
+        "evidence": {
+          "issue": 194,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "0f8987f5e4f1cb1acf5ded42b951ac4dcd71903d41a2f0dc07ccb1d695cc34ed",
+              "id": "issue:194",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+          "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
+        },
+        "issue": 194,
+        "note": "Corrected the agent-authored wording after Florin asked why routine fixes required authorization. The lead is implementing the packaging correction under standing authority and owns exact build and execution review. No owner action is pending on the code fix.",
+        "op": "bb509e77-4614-4d69-b6ca-d64ecde4c81f",
+        "session": "a63003b7-1019-473a-8e13-8771889d370e",
+        "task": "_intake",
+        "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 4,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795240481,
+            "disposition": "handled",
+            "issue": 194,
+            "note": "Corrected the agent-authored wording after Florin asked why routine fixes required authorization. The lead is implementing the packaging correction under standing authority and owns exact build and execution review. No owner action is pending on the code fix.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "0f8987f5e4f1cb1acf5ded42b951ac4dcd71903d41a2f0dc07ccb1d695cc34ed",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
+          }
+        },
+        "op": "bb509e77-4614-4d69-b6ca-d64ecde4c81f",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -15059,28 +15113,23 @@
     },
     "194": {
       "epoch": 4,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795241361,
-        "session": "a63003b7-1019-473a-8e13-8771889d370e",
-        "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1795233790,
-        "disposition": "waiting",
+        "at": 1795240481,
+        "disposition": "handled",
         "issue": 194,
-        "note": "The authorized probe stopped on image file permissions before all 13 requests. Cleaned up, gates disabled, lease released. Florin owns the replacement-build and one new probe decision in the lead chat. If granted, the lead reviews the exact packaging and local build before separately reviewing execution.",
+        "note": "Corrected the agent-authored wording after Florin asked why routine fixes required authorization. The lead is implementing the packaging correction under standing authority and owns exact build and execution review. No owner action is pending on the code fix.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "e8d096d2b1ceb241070a282acd0b3f6e3dcce2a1f347d88521109c65a979d22e",
+            "hash": "0f8987f5e4f1cb1acf5ded42b951ac4dcd71903d41a2f0dc07ccb1d695cc34ed",
             "id": "issue:194",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
-        "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
+        "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
       }
     },
     "2": {
@@ -48602,6 +48651,35 @@
           }
         },
         "op": "bb363404-984c-43cf-8197-cc989c6e88f0",
+        "task": "_intake"
+      }
+    },
+    "bb509e77-4614-4d69-b6ca-d64ecde4c81f": {
+      "fingerprint": "738f2b7ff94c3fff809a7bd08a749e5de7fdbde7e79b5e9ba8326ec7534b979a",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 4,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795240481,
+            "disposition": "handled",
+            "issue": 194,
+            "note": "Corrected the agent-authored wording after Florin asked why routine fixes required authorization. The lead is implementing the packaging correction under standing authority and owns exact build and execution review. No owner action is pending on the code fix.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "0f8987f5e4f1cb1acf5ded42b951ac4dcd71903d41a2f0dc07ccb1d695cc34ed",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
+          }
+        },
+        "op": "bb509e77-4614-4d69-b6ca-d64ecde4c81f",
         "task": "_intake"
       }
     },
