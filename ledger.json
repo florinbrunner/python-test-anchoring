@@ -19801,6 +19801,62 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795249347,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 197,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "22d3c5ec6a4f1eca9ed4f101cd15cd2707e3812ad7b22dacccd9f545e15458ee",
+              "id": "issue:197",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197",
+          "version": "e5dcd87a4b6a97fb01b8544ed9433a0df1468d408d1e63a6d522e723f4664154"
+        },
+        "issue": 197,
+        "op": "4168dc00-79d1-470a-8f89-e59dd0ae150c",
+        "session": "ab65c60f-8dfd-453e-803f-4b1dae1aa7a1",
+        "task": "_intake",
+        "version": "e5dcd87a4b6a97fb01b8544ed9433a0df1468d408d1e63a6d522e723f4664154"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795250247,
+            "session": "ab65c60f-8dfd-453e-803f-4b1dae1aa7a1",
+            "version": "e5dcd87a4b6a97fb01b8544ed9433a0df1468d408d1e63a6d522e723f4664154"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795247094,
+            "disposition": "handled",
+            "issue": 197,
+            "note": "The agent-authored fixture-only follow-up is in administrative PR #198 at 2bfedc42d25a480b6f5d8def926c6a13a60b8988. Florin's lead owns required CI and catalog sync after merge, then an isolated T070 claim and exact verification. T068 evidence remains in custody.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "9d88c968b15d0f37d41c470522ff4ddf8f2b264ca96c16a6ebdf1ea5e1b00457",
+                "id": "issue:197",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197",
+            "version": "2387d811ccb2d77aab7a5b20d2bd0eb122732b0cce8f43db9c9992f126f3aaa5"
+          }
+        },
+        "op": "4168dc00-79d1-470a-8f89-e59dd0ae150c",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -20582,8 +20638,13 @@
       }
     },
     "197": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795250247,
+        "session": "ab65c60f-8dfd-453e-803f-4b1dae1aa7a1",
+        "version": "e5dcd87a4b6a97fb01b8544ed9433a0df1468d408d1e63a6d522e723f4664154"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1795247094,
@@ -33451,6 +33512,40 @@
         "state": "leased",
         "submission": null,
         "task": "T064"
+      }
+    },
+    "4168dc00-79d1-470a-8f89-e59dd0ae150c": {
+      "fingerprint": "8d7f5cd907efdc8c5f117673e5ac7c4a724b266be994ea6f9c9af77e73406180",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795250247,
+            "session": "ab65c60f-8dfd-453e-803f-4b1dae1aa7a1",
+            "version": "e5dcd87a4b6a97fb01b8544ed9433a0df1468d408d1e63a6d522e723f4664154"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795247094,
+            "disposition": "handled",
+            "issue": 197,
+            "note": "The agent-authored fixture-only follow-up is in administrative PR #198 at 2bfedc42d25a480b6f5d8def926c6a13a60b8988. Florin's lead owns required CI and catalog sync after merge, then an isolated T070 claim and exact verification. T068 evidence remains in custody.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "9d88c968b15d0f37d41c470522ff4ddf8f2b264ca96c16a6ebdf1ea5e1b00457",
+                "id": "issue:197",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197",
+            "version": "2387d811ccb2d77aab7a5b20d2bd0eb122732b0cce8f43db9c9992f126f3aaa5"
+          }
+        },
+        "op": "4168dc00-79d1-470a-8f89-e59dd0ae150c",
+        "task": "_intake"
       }
     },
     "41749cc5-b7fe-4ff0-9225-3c453b22bcbd": {
