@@ -17156,6 +17156,31 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795245843,
+      "command": {
+        "action": "claim",
+        "op": "657746ab-e25a-4d8f-8f48-2b0e49642bc3",
+        "session": "82da6c95-a8fa-46c2-863c-3dde6ae6e6e5",
+        "task": "T068"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 13,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795249443,
+          "progress": "claimed",
+          "session": "82da6c95-a8fa-46c2-863c-3dde6ae6e6e5",
+          "started_at": 1795245843
+        },
+        "op": "657746ab-e25a-4d8f-8f48-2b0e49642bc3",
+        "state": "leased",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -37293,6 +37318,24 @@
         },
         "op": "65011cde-4801-4288-8829-2808ded1d4df",
         "task": "_intake"
+      }
+    },
+    "657746ab-e25a-4d8f-8f48-2b0e49642bc3": {
+      "fingerprint": "89a2d61a32d89a53ae70e57ee78dedd71c54c4bf196d2589b2c47871bef44c0c",
+      "result": {
+        "action": "claim",
+        "epoch": 13,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795249443,
+          "progress": "claimed",
+          "session": "82da6c95-a8fa-46c2-863c-3dde6ae6e6e5",
+          "started_at": 1795245843
+        },
+        "op": "657746ab-e25a-4d8f-8f48-2b0e49642bc3",
+        "state": "leased",
+        "submission": null,
+        "task": "T068"
       }
     },
     "657c3556-035f-4f80-a502-e7186c335d4c": {
@@ -67921,20 +67964,26 @@
         "T035",
         "T036"
       ],
-      "epoch": 12,
+      "epoch": 13,
       "gate": null,
       "human_owner": "Florin",
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795249443,
+        "progress": "claimed",
+        "session": "82da6c95-a8fa-46c2-863c-3dde6ae6e6e5",
+        "started_at": 1795245843
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     },
