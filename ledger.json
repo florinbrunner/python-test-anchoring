@@ -20671,6 +20671,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795255651,
+      "command": {
+        "action": "release",
+        "epoch": 10,
+        "note": "Disabled native witness build adapter and exact inert activation packet sealed at 545db02; 24 inert tests, lint, types and scoped scanner passed. Native activation/build not authorized or performed. Next fresh exact engineering review.",
+        "op": "b3c4ee57-427e-4569-b035-062525215236",
+        "session": "33a1b5f2-d9fd-4e24-8a9b-d6eb155a6791",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 10,
+        "lease": null,
+        "op": "b3c4ee57-427e-4569-b035-062525215236",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -54708,6 +54729,18 @@
         "task": "_intake"
       }
     },
+    "b3c4ee57-427e-4569-b035-062525215236": {
+      "fingerprint": "436ab437056a15ff7dd802cef255d9e171d3470d3a4f1da6f4b13a3a44450b26",
+      "result": {
+        "action": "release",
+        "epoch": 10,
+        "lease": null,
+        "op": "b3c4ee57-427e-4569-b035-062525215236",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
+    },
     "b55dc3ad-94ac-468f-a7a4-b3c6d223538f": {
       "fingerprint": "3309d1107f1fbe53bf7ead4f97ad7f6a01cabdf620e82d2888f2c230bd50ece9",
       "result": {
@@ -71854,20 +71887,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795258725,
-        "progress": "claimed",
-        "session": "33a1b5f2-d9fd-4e24-8a9b-d6eb155a6791",
-        "started_at": 1795255125
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
