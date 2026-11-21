@@ -19621,6 +19621,31 @@
         "task": "_catalog",
         "task_count": 70
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795247872,
+      "command": {
+        "action": "claim",
+        "op": "94b74386-6406-42ae-96d7-4b27a6cc202d",
+        "session": "2de2d484-ac51-4936-a686-b46405804637",
+        "task": "T070"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795251472,
+          "progress": "claimed",
+          "session": "2de2d484-ac51-4936-a686-b46405804637",
+          "started_at": 1795247872
+        },
+        "op": "94b74386-6406-42ae-96d7-4b27a6cc202d",
+        "state": "leased",
+        "submission": null,
+        "task": "T070"
+      }
     }
   ],
   "intake": {
@@ -48166,6 +48191,24 @@
         "task": "_intake"
       }
     },
+    "94b74386-6406-42ae-96d7-4b27a6cc202d": {
+      "fingerprint": "0c41625b0074cdc53ef74bbdf9224c787c6c7755eb9fb7427752398e8a6a0283",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795251472,
+          "progress": "claimed",
+          "session": "2de2d484-ac51-4936-a686-b46405804637",
+          "started_at": 1795247872
+        },
+        "op": "94b74386-6406-42ae-96d7-4b27a6cc202d",
+        "state": "leased",
+        "submission": null,
+        "task": "T070"
+      }
+    },
     "9544a8dc-d711-45be-9099-8d41538797be": {
       "fingerprint": "5c479fbf66bdbeedaa3fe9dd2931459e3aeefb538d388ece13404a329691f0f4",
       "result": {
@@ -70593,19 +70636,25 @@
       "depends_on": [
         "T047"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T070",
       "issue": 197,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795251472,
+        "progress": "claimed",
+        "session": "2de2d484-ac51-4936-a686-b46405804637",
+        "started_at": 1795247872
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "inference-runtime"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Make the native-cache link replacement fixture deterministic"
     }
