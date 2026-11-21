@@ -17064,6 +17064,31 @@
         "task": "_catalog",
         "task_count": 69
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795244293,
+      "command": {
+        "action": "claim",
+        "op": "e37ea3b8-32d0-4be0-b713-3b417bf1e642",
+        "session": "80568ad2-7cc6-45cf-9810-f8a6c9a8a7d9",
+        "task": "T069"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795247893,
+          "progress": "claimed",
+          "session": "80568ad2-7cc6-45cf-9810-f8a6c9a8a7d9",
+          "started_at": 1795244293
+        },
+        "op": "e37ea3b8-32d0-4be0-b713-3b417bf1e642",
+        "state": "leased",
+        "submission": null,
+        "task": "T069"
+      }
     }
   ],
   "intake": {
@@ -57508,6 +57533,24 @@
         "task": "T030"
       }
     },
+    "e37ea3b8-32d0-4be0-b713-3b417bf1e642": {
+      "fingerprint": "d4f61d43919a57dd32c5d25c647843ac59f676e223291c5cbe02bba8d28812b9",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795247893,
+          "progress": "claimed",
+          "session": "80568ad2-7cc6-45cf-9810-f8a6c9a8a7d9",
+          "started_at": 1795244293
+        },
+        "op": "e37ea3b8-32d0-4be0-b713-3b417bf1e642",
+        "state": "leased",
+        "submission": null,
+        "task": "T069"
+      }
+    },
     "e38ac9fc-1359-41b6-b713-922a969d75bc": {
       "fingerprint": "f09f32680979008331238f4f75182f88fb9d0f2271259c4c328457277222d9ee",
       "result": {
@@ -67808,20 +67851,26 @@
         "T035",
         "T065"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T069",
       "issue": 195,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795247893,
+        "progress": "claimed",
+        "session": "80568ad2-7cc6-45cf-9810-f8a6c9a8a7d9",
+        "started_at": 1795244293
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare the exact Mbpp/429 typed witness pair"
     }
