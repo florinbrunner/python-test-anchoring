@@ -14419,6 +14419,33 @@
         "submission": null,
         "task": "T012"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795241344,
+      "command": {
+        "action": "renew",
+        "epoch": 11,
+        "note": "Single reviewed offline build-02 complete with exact image 44e2ebdb and unchanged shared services; both gates restored at 80829c3. Sealing raw custody and preparing disabled execution binding for a separate review. No candidate execution.",
+        "op": "773eada9-3c03-4a66-b201-1952d0461817",
+        "session": "5dad0157-b542-4833-8945-e6cee18b4e17",
+        "task": "T068"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 11,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795244944,
+          "progress": "Single reviewed offline build-02 complete with exact image 44e2ebdb and unchanged shared services; both gates restored at 80829c3. Sealing raw custody and preparing disabled execution binding for a separate review. No candidate execution.",
+          "session": "5dad0157-b542-4833-8945-e6cee18b4e17",
+          "started_at": 1795240389
+        },
+        "op": "773eada9-3c03-4a66-b201-1952d0461817",
+        "state": "leased",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -37924,6 +37951,24 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "773eada9-3c03-4a66-b201-1952d0461817": {
+      "fingerprint": "49eb7f4bf734313b12a472f55dbaa578e812272d080fd7741788c93fabd98f0b",
+      "result": {
+        "action": "renew",
+        "epoch": 11,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795244944,
+          "progress": "Single reviewed offline build-02 complete with exact image 44e2ebdb and unchanged shared services; both gates restored at 80829c3. Sealing raw custody and preparing disabled execution binding for a separate review. No candidate execution.",
+          "session": "5dad0157-b542-4833-8945-e6cee18b4e17",
+          "started_at": 1795240389
+        },
+        "op": "773eada9-3c03-4a66-b201-1952d0461817",
+        "state": "leased",
+        "submission": null,
+        "task": "T068"
       }
     },
     "77556523-b62f-47a8-b15c-10910d62bc52": {
@@ -64870,8 +64915,8 @@
       "lane": "execution",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1795243989,
-        "progress": "claimed",
+        "expires_at": 1795244944,
+        "progress": "Single reviewed offline build-02 complete with exact image 44e2ebdb and unchanged shared services; both gates restored at 80829c3. Sealing raw custody and preparing disabled execution binding for a separate review. No candidate execution.",
         "session": "5dad0157-b542-4833-8945-e6cee18b4e17",
         "started_at": 1795240389
       },
