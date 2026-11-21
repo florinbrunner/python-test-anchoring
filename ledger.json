@@ -14263,6 +14263,62 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795240461,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 194,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "0f8987f5e4f1cb1acf5ded42b951ac4dcd71903d41a2f0dc07ccb1d695cc34ed",
+              "id": "issue:194",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+          "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
+        },
+        "issue": 194,
+        "op": "89c8932d-4416-467c-a8ea-40dae02aa4ec",
+        "session": "a63003b7-1019-473a-8e13-8771889d370e",
+        "task": "_intake",
+        "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795241361,
+            "session": "a63003b7-1019-473a-8e13-8771889d370e",
+            "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795233790,
+            "disposition": "waiting",
+            "issue": 194,
+            "note": "The authorized probe stopped on image file permissions before all 13 requests. Cleaned up, gates disabled, lease released. Florin owns the replacement-build and one new probe decision in the lead chat. If granted, the lead reviews the exact packaging and local build before separately reviewing execution.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "e8d096d2b1ceb241070a282acd0b3f6e3dcce2a1f347d88521109c65a979d22e",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
+          }
+        },
+        "op": "89c8932d-4416-467c-a8ea-40dae02aa4ec",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -15002,8 +15058,13 @@
       }
     },
     "194": {
-      "epoch": 3,
-      "lease": null,
+      "epoch": 4,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795241361,
+        "session": "a63003b7-1019-473a-8e13-8771889d370e",
+        "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1795233790,
@@ -40434,6 +40495,40 @@
           "submitted_at": 1794096901
         },
         "task": "T032"
+      }
+    },
+    "89c8932d-4416-467c-a8ea-40dae02aa4ec": {
+      "fingerprint": "315f7ca2f68b2e19b9cdbc9a600fdfb1a6cb2647bad4e2101164fc532e6f0204",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795241361,
+            "session": "a63003b7-1019-473a-8e13-8771889d370e",
+            "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795233790,
+            "disposition": "waiting",
+            "issue": 194,
+            "note": "The authorized probe stopped on image file permissions before all 13 requests. Cleaned up, gates disabled, lease released. Florin owns the replacement-build and one new probe decision in the lead chat. If granted, the lead reviews the exact packaging and local build before separately reviewing execution.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "e8d096d2b1ceb241070a282acd0b3f6e3dcce2a1f347d88521109c65a979d22e",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
+          }
+        },
+        "op": "89c8932d-4416-467c-a8ea-40dae02aa4ec",
+        "task": "_intake"
       }
     },
     "89d4f43c-cba1-428d-9499-f502195dc722": {
