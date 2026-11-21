@@ -14602,6 +14602,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795242334,
+      "command": {
+        "action": "release",
+        "epoch": 3,
+        "note": "Exact local commit 11c4120b98b230f509784fb322be2ee3b38e781b preserves inert Mbpp/429 record and paired witness plan; identity, tuple transport and no-launch checks pass. Lead review and authorized paired isolation remain; no publication or measured witness result.",
+        "op": "73b1575e-ca42-46d9-a992-282cf6aed89e",
+        "session": "5adc29b9-4334-4313-b861-ad44d294ffed",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 3,
+        "lease": null,
+        "op": "73b1575e-ca42-46d9-a992-282cf6aed89e",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -37073,6 +37094,18 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "73b1575e-ca42-46d9-a992-282cf6aed89e": {
+      "fingerprint": "6b154b93348d3184cd50a6234817e9754e50b36e11954b98df4891d1474564ff",
+      "result": {
+        "action": "release",
+        "epoch": 3,
+        "lease": null,
+        "op": "73b1575e-ca42-46d9-a992-282cf6aed89e",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
       }
     },
     "73b5dff3-fcc0-434c-b4cf-6feff26a9530": {
@@ -64796,20 +64829,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795245659,
-        "progress": "claimed",
-        "session": "5adc29b9-4334-4313-b861-ad44d294ffed",
-        "started_at": 1795242059
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
