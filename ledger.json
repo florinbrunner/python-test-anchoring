@@ -17089,6 +17089,27 @@
         "submission": null,
         "task": "T069"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795244767,
+      "command": {
+        "action": "release",
+        "epoch": 1,
+        "note": "Exact disabled nine-path local head 5bdc6f853e5300409714de4c33c90cab09ef7489; focused inert checks, quality and four audits passed. Await independent review and isolated full checks; no push or launch.",
+        "op": "20dd8903-efc4-40af-9b34-6f0f56c797f4",
+        "session": "80568ad2-7cc6-45cf-9810-f8a6c9a8a7d9",
+        "task": "T069"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 1,
+        "lease": null,
+        "op": "20dd8903-efc4-40af-9b34-6f0f56c797f4",
+        "state": "ready",
+        "submission": null,
+        "task": "T069"
+      }
     }
   ],
   "intake": {
@@ -24115,6 +24136,18 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "20dd8903-efc4-40af-9b34-6f0f56c797f4": {
+      "fingerprint": "c6f89ec6c29bc77ce86b36d60b44995ac595d70b65d108ab18aedd156e112695",
+      "result": {
+        "action": "release",
+        "epoch": 1,
+        "lease": null,
+        "op": "20dd8903-efc4-40af-9b34-6f0f56c797f4",
+        "state": "ready",
+        "submission": null,
+        "task": "T069"
       }
     },
     "20f0d622-2c9a-4738-9f73-4b92680324a8": {
@@ -67857,20 +67890,14 @@
       "id": "T069",
       "issue": 195,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795247893,
-        "progress": "claimed",
-        "session": "80568ad2-7cc6-45cf-9810-f8a6c9a8a7d9",
-        "started_at": 1795244293
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare the exact Mbpp/429 typed witness pair"
     }
