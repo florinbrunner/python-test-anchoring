@@ -20993,6 +20993,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795258163,
+      "command": {
+        "action": "release",
+        "epoch": 17,
+        "note": "Sealed exact disabled detached probe gateway at 4f1a51d and inert one-line proposal. Five focused tests and scoped quality passed. No Docker, probe, activation, candidate handling or publication.",
+        "op": "a3c5ed04-c10f-40a3-9f51-d30d0614fd15",
+        "session": "f327aefb-f1af-495c-82c7-869618197396",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 17,
+        "lease": null,
+        "op": "a3c5ed04-c10f-40a3-9f51-d30d0614fd15",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -52460,6 +52481,18 @@
         "task": "_review"
       }
     },
+    "a3c5ed04-c10f-40a3-9f51-d30d0614fd15": {
+      "fingerprint": "e68ecf136f8e0cf5d66fbf04808addd8ec97abd2b334e0c5467bc368265d2e97",
+      "result": {
+        "action": "release",
+        "epoch": 17,
+        "lease": null,
+        "op": "a3c5ed04-c10f-40a3-9f51-d30d0614fd15",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
+    },
     "a3fb93df-a96d-4b6b-932a-b944997332e1": {
       "fingerprint": "43078a8afc8ebe5562344a7c9ebb1d4bb7bbff36aa4774d28e6b452f04d25950",
       "result": {
@@ -72386,20 +72419,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795261609,
-        "progress": "claimed",
-        "session": "f327aefb-f1af-495c-82c7-869618197396",
-        "started_at": 1795258009
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
