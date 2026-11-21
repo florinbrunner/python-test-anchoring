@@ -20176,6 +20176,50 @@
         "op": "d2b6b234-7d73-478f-970b-904666809453",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795251167,
+      "command": {
+        "action": "submit",
+        "epoch": 2,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "066521d7-cfa2-4551-b736-521a3676c1fe",
+          "base": "main",
+          "epoch": 2,
+          "head": "a468c2dad0585387d63def9d478fbb4bc712741f",
+          "merge_commit": "8671eb04f7e0a387e70b9d84273a0045efea6a26",
+          "merged": false,
+          "pr": 201,
+          "same_repository": true,
+          "state": "open",
+          "task": "T069"
+        },
+        "op": "7aafe054-c310-4f54-b5cb-a7d5891508f2",
+        "pr": 201,
+        "session": "066521d7-cfa2-4551-b736-521a3676c1fe",
+        "task": "T069"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795254121,
+          "progress": "claimed",
+          "session": "066521d7-cfa2-4551-b736-521a3676c1fe",
+          "started_at": 1795250521
+        },
+        "op": "7aafe054-c310-4f54-b5cb-a7d5891508f2",
+        "state": "review",
+        "submission": {
+          "head": "a468c2dad0585387d63def9d478fbb4bc712741f",
+          "pr": 201,
+          "submitted_at": 1795251167
+        },
+        "task": "T069"
+      }
     }
   ],
   "intake": {
@@ -44251,6 +44295,28 @@
         },
         "op": "7aaaded7-1e1f-460d-93c9-cc5f1df991f8",
         "task": "_intake"
+      }
+    },
+    "7aafe054-c310-4f54-b5cb-a7d5891508f2": {
+      "fingerprint": "1669a94224a3ea7a447666658f72418420a4dd91c81c7b62a53e4b3a68ceea0d",
+      "result": {
+        "action": "submit",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795254121,
+          "progress": "claimed",
+          "session": "066521d7-cfa2-4551-b736-521a3676c1fe",
+          "started_at": 1795250521
+        },
+        "op": "7aafe054-c310-4f54-b5cb-a7d5891508f2",
+        "state": "review",
+        "submission": {
+          "head": "a468c2dad0585387d63def9d478fbb4bc712741f",
+          "pr": 201,
+          "submitted_at": 1795251167
+        },
+        "task": "T069"
       }
     },
     "7ace19b9-a738-46cb-a3f6-bb8f05ac2fe7": {
@@ -71481,8 +71547,12 @@
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "a468c2dad0585387d63def9d478fbb4bc712741f",
+        "pr": 201,
+        "submitted_at": 1795251167
+      },
       "title": "Prepare the exact Mbpp/429 typed witness pair"
     },
     "T070": {
