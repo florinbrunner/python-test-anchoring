@@ -20579,6 +20579,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795254667,
+      "command": {
+        "action": "release",
+        "epoch": 8,
+        "note": "Sealed hard-disabled guarded cached-build producer at 7cb0335; 17 inert tests, lint, types and scoped scanner passed; next fresh exact independent review. No native Docker, witness execution or PR.",
+        "op": "0670aa7d-7e7f-46dc-ad90-7b1ceb95337b",
+        "session": "4ce0a7a3-2ae1-4383-97f3-e51e45b0076b",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 8,
+        "lease": null,
+        "op": "0670aa7d-7e7f-46dc-ad90-7b1ceb95337b",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -23786,6 +23807,18 @@
         },
         "op": "06446310-bea2-4ddc-94ca-c4b17235903a",
         "task": "_intake"
+      }
+    },
+    "0670aa7d-7e7f-46dc-ad90-7b1ceb95337b": {
+      "fingerprint": "2169753b9b4cfb66997b44d0b3e819a2aa914543676c33b1c91fbd12b8dd5d19",
+      "result": {
+        "action": "release",
+        "epoch": 8,
+        "lease": null,
+        "op": "0670aa7d-7e7f-46dc-ad90-7b1ceb95337b",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
       }
     },
     "067575b8-e34d-42ec-b2a1-a1868280c4ec": {
@@ -71702,20 +71735,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795257896,
-        "progress": "claimed",
-        "session": "4ce0a7a3-2ae1-4383-97f3-e51e45b0076b",
-        "started_at": 1795254296
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
