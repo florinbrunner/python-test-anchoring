@@ -20901,6 +20901,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795257540,
+      "command": {
+        "action": "release",
+        "epoch": 15,
+        "note": "Sealed inert scoped witness-image verifier at 22f2fec; 13 focused tests, quality and read-only exact e14 custody/aliases replay passed. No launch/qualification/publication.",
+        "op": "a0b525c9-c541-4962-8fea-56d559b88338",
+        "session": "99c63f2c-6264-49f9-b7da-68accaf5d726",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 15,
+        "lease": null,
+        "op": "a0b525c9-c541-4962-8fea-56d559b88338",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -51861,6 +51882,18 @@
         "task": "_review"
       }
     },
+    "a0b525c9-c541-4962-8fea-56d559b88338": {
+      "fingerprint": "1517cc8065d268ffe81b2adac69f78727134a8b38fa1ba2af1aae5847756647d",
+      "result": {
+        "action": "release",
+        "epoch": 15,
+        "lease": null,
+        "op": "a0b525c9-c541-4962-8fea-56d559b88338",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
+    },
     "a0be7315-719f-464c-b128-67c1072aa2db": {
       "fingerprint": "97301c45d04a23492ef143c844a17d34e1cd4faaaf94b4422225577f58930217",
       "result": {
@@ -72234,20 +72267,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795260962,
-        "progress": "claimed",
-        "session": "99c63f2c-6264-49f9-b7da-68accaf5d726",
-        "started_at": 1795257362
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
