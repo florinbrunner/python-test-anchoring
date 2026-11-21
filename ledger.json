@@ -17286,6 +17286,60 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795247094,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 197,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "9d88c968b15d0f37d41c470522ff4ddf8f2b264ca96c16a6ebdf1ea5e1b00457",
+              "id": "issue:197",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197",
+          "version": "2387d811ccb2d77aab7a5b20d2bd0eb122732b0cce8f43db9c9992f126f3aaa5"
+        },
+        "issue": 197,
+        "note": "The agent-authored fixture-only follow-up is in administrative PR #198 at 2bfedc42d25a480b6f5d8def926c6a13a60b8988. Florin's lead owns required CI and catalog sync after merge, then an isolated T070 claim and exact verification. T068 evidence remains in custody.",
+        "op": "e3535152-746e-48e9-ae77-952af6ac8e37",
+        "session": "381a4def-92e5-49c5-8e95-6a99b6b441e7",
+        "task": "_intake",
+        "version": "2387d811ccb2d77aab7a5b20d2bd0eb122732b0cce8f43db9c9992f126f3aaa5"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795247094,
+            "disposition": "handled",
+            "issue": 197,
+            "note": "The agent-authored fixture-only follow-up is in administrative PR #198 at 2bfedc42d25a480b6f5d8def926c6a13a60b8988. Florin's lead owns required CI and catalog sync after merge, then an isolated T070 claim and exact verification. T068 evidence remains in custody.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "9d88c968b15d0f37d41c470522ff4ddf8f2b264ca96c16a6ebdf1ea5e1b00457",
+                "id": "issue:197",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197",
+            "version": "2387d811ccb2d77aab7a5b20d2bd0eb122732b0cce8f43db9c9992f126f3aaa5"
+          }
+        },
+        "op": "e3535152-746e-48e9-ae77-952af6ac8e37",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -18068,13 +18122,24 @@
     },
     "197": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1795247741,
-        "session": "381a4def-92e5-49c5-8e95-6a99b6b441e7",
+        "at": 1795247094,
+        "disposition": "handled",
+        "issue": 197,
+        "note": "The agent-authored fixture-only follow-up is in administrative PR #198 at 2bfedc42d25a480b6f5d8def926c6a13a60b8988. Florin's lead owns required CI and catalog sync after merge, then an isolated T070 claim and exact verification. T068 evidence remains in custody.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "9d88c968b15d0f37d41c470522ff4ddf8f2b264ca96c16a6ebdf1ea5e1b00457",
+            "id": "issue:197",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197",
         "version": "2387d811ccb2d77aab7a5b20d2bd0eb122732b0cce8f43db9c9992f126f3aaa5"
-      },
-      "receipt": null
+      }
     },
     "2": {
       "epoch": 7,
@@ -57830,6 +57895,35 @@
           "submitted_at": 1794005153
         },
         "task": "T024"
+      }
+    },
+    "e3535152-746e-48e9-ae77-952af6ac8e37": {
+      "fingerprint": "6e1b023570ed543eb025a901741f37dcb8d38396c8964d2abcfe5fccbd14b946",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795247094,
+            "disposition": "handled",
+            "issue": 197,
+            "note": "The agent-authored fixture-only follow-up is in administrative PR #198 at 2bfedc42d25a480b6f5d8def926c6a13a60b8988. Florin's lead owns required CI and catalog sync after merge, then an isolated T070 claim and exact verification. T068 evidence remains in custody.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "9d88c968b15d0f37d41c470522ff4ddf8f2b264ca96c16a6ebdf1ea5e1b00457",
+                "id": "issue:197",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197",
+            "version": "2387d811ccb2d77aab7a5b20d2bd0eb122732b0cce8f43db9c9992f126f3aaa5"
+          }
+        },
+        "op": "e3535152-746e-48e9-ae77-952af6ac8e37",
+        "task": "_intake"
       }
     },
     "e35ba9fa-da45-4207-9a48-d2d5389f5a1d": {
