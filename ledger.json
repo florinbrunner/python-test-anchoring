@@ -14648,6 +14648,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795242955,
+      "command": {
+        "action": "release",
+        "epoch": 4,
+        "note": "Retained exact inert pair projection ddeee60486d5e1e68a62b4aa84038857a9ab9758. Two registry entries, bound typed grammar and one schema row verified without parsing or launch. Await scoped image/host binding review; no publication or witness observations.",
+        "op": "8dfc14b5-1596-4870-b08f-bde3b7d63dae",
+        "session": "ef8f3f54-05c0-4b32-857e-21369f3a9d4c",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 4,
+        "lease": null,
+        "op": "8dfc14b5-1596-4870-b08f-bde3b7d63dae",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -41687,6 +41708,18 @@
         "task": "_intake"
       }
     },
+    "8dfc14b5-1596-4870-b08f-bde3b7d63dae": {
+      "fingerprint": "1e1e132c39668ce46a7f05756ace5e30a896d3a894987af6dc81c9261f6c81d1",
+      "result": {
+        "action": "release",
+        "epoch": 4,
+        "lease": null,
+        "op": "8dfc14b5-1596-4870-b08f-bde3b7d63dae",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
+    },
     "8e12ed0d-e2c0-4796-b40b-a537150627e0": {
       "fingerprint": "fe1be9b087515f573c52de7918c73b84f1c6eb9fe5c0d24ee495a0ab077754cc",
       "result": {
@@ -64872,20 +64905,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795246371,
-        "progress": "claimed",
-        "session": "ef8f3f54-05c0-4b32-857e-21369f3a9d4c",
-        "started_at": 1795242771
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
