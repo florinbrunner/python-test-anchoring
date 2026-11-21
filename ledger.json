@@ -20809,6 +20809,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795256971,
+      "command": {
+        "action": "release",
+        "epoch": 13,
+        "note": "Disabled macOS environment pin and unused witness-build-02 proposal at 0ffae9c; 27 inert tests and scoped checks passed. E12 custody preserved, no Docker, execution, grant staging or PR.",
+        "op": "76e5ed57-c281-4139-a0e1-6143d09a807a",
+        "session": "c98c11dc-8cab-4761-92cb-7754c376e6ad",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 13,
+        "lease": null,
+        "op": "76e5ed57-c281-4139-a0e1-6143d09a807a",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -44723,6 +44744,18 @@
         },
         "op": "76ad2b98-2516-432d-80b8-07dd897cbbf7",
         "task": "_intake"
+      }
+    },
+    "76e5ed57-c281-4139-a0e1-6143d09a807a": {
+      "fingerprint": "a4edc26ee42a2a8f99fb750fe670b39367fd4a7f7ae6620a192501b22a854141",
+      "result": {
+        "action": "release",
+        "epoch": 13,
+        "lease": null,
+        "op": "76e5ed57-c281-4139-a0e1-6143d09a807a",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
       }
     },
     "7702302b-4f5b-4219-8cf7-a4f82dacf8f7": {
@@ -72082,20 +72115,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795260385,
-        "progress": "claimed",
-        "session": "c98c11dc-8cab-4761-92cb-7754c376e6ad",
-        "started_at": 1795256785
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
