@@ -21039,6 +21039,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795258465,
+      "command": {
+        "action": "release",
+        "epoch": 18,
+        "note": "One exact no-input boundary probe passed for image 9124db5e, with verified transport, one exact container cleanup, byte-identical shared services and fresh lease at all three checkpoints. Zero candidate bytes and zero witnesses. Replay retained; separately approve exact witness pair before any request.",
+        "op": "a683598f-6c89-48fb-bac6-fb1546d61aeb",
+        "session": "37cb2337-2654-4ef1-af06-6534d99fb668",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 18,
+        "lease": null,
+        "op": "a683598f-6c89-48fb-bac6-fb1546d61aeb",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -52915,6 +52936,18 @@
         "task": "T065"
       }
     },
+    "a683598f-6c89-48fb-bac6-fb1546d61aeb": {
+      "fingerprint": "dce77c2e7c679023bf5531e2a2e3503d32503345bd945d2243b1416a34305520",
+      "result": {
+        "action": "release",
+        "epoch": 18,
+        "lease": null,
+        "op": "a683598f-6c89-48fb-bac6-fb1546d61aeb",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
+    },
     "a68d7707-4555-4cca-b770-8d918f21da4f": {
       "fingerprint": "fc83c60602add23a98e3181fb0f359f1917b109f64b2ca73bb92d09a8e688d6e",
       "result": {
@@ -72462,20 +72495,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795261854,
-        "progress": "claimed",
-        "session": "37cb2337-2654-4ef1-af06-6534d99fb668",
-        "started_at": 1795258254
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
