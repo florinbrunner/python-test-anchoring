@@ -19857,6 +19857,60 @@
         "op": "4168dc00-79d1-470a-8f89-e59dd0ae150c",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795249366,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 2,
+        "evidence": {
+          "issue": 197,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "22d3c5ec6a4f1eca9ed4f101cd15cd2707e3812ad7b22dacccd9f545e15458ee",
+              "id": "issue:197",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197",
+          "version": "e5dcd87a4b6a97fb01b8544ed9433a0df1468d408d1e63a6d522e723f4664154"
+        },
+        "issue": 197,
+        "note": "The unchanged agent-authored issue is closed because exact PR #199 merged at af72dc1 after all required checks and T070 is done in the ledger. No owner action. Florin lead resumes the existing T068 integration from that main.",
+        "op": "76ad2b98-2516-432d-80b8-07dd897cbbf7",
+        "session": "ab65c60f-8dfd-453e-803f-4b1dae1aa7a1",
+        "task": "_intake",
+        "version": "e5dcd87a4b6a97fb01b8544ed9433a0df1468d408d1e63a6d522e723f4664154"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795249366,
+            "disposition": "handled",
+            "issue": 197,
+            "note": "The unchanged agent-authored issue is closed because exact PR #199 merged at af72dc1 after all required checks and T070 is done in the ledger. No owner action. Florin lead resumes the existing T068 integration from that main.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "22d3c5ec6a4f1eca9ed4f101cd15cd2707e3812ad7b22dacccd9f545e15458ee",
+                "id": "issue:197",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197",
+            "version": "e5dcd87a4b6a97fb01b8544ed9433a0df1468d408d1e63a6d522e723f4664154"
+          }
+        },
+        "op": "76ad2b98-2516-432d-80b8-07dd897cbbf7",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -20639,28 +20693,23 @@
     },
     "197": {
       "epoch": 2,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795250247,
-        "session": "ab65c60f-8dfd-453e-803f-4b1dae1aa7a1",
-        "version": "e5dcd87a4b6a97fb01b8544ed9433a0df1468d408d1e63a6d522e723f4664154"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1795247094,
+        "at": 1795249366,
         "disposition": "handled",
         "issue": 197,
-        "note": "The agent-authored fixture-only follow-up is in administrative PR #198 at 2bfedc42d25a480b6f5d8def926c6a13a60b8988. Florin's lead owns required CI and catalog sync after merge, then an isolated T070 claim and exact verification. T068 evidence remains in custody.",
+        "note": "The unchanged agent-authored issue is closed because exact PR #199 merged at af72dc1 after all required checks and T070 is done in the ledger. No owner action. Florin lead resumes the existing T068 integration from that main.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "9d88c968b15d0f37d41c470522ff4ddf8f2b264ca96c16a6ebdf1ea5e1b00457",
+            "hash": "22d3c5ec6a4f1eca9ed4f101cd15cd2707e3812ad7b22dacccd9f545e15458ee",
             "id": "issue:197",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197",
-        "version": "2387d811ccb2d77aab7a5b20d2bd0eb122732b0cce8f43db9c9992f126f3aaa5"
+        "version": "e5dcd87a4b6a97fb01b8544ed9433a0df1468d408d1e63a6d522e723f4664154"
       }
     },
     "2": {
@@ -43560,6 +43609,35 @@
           }
         },
         "op": "76595d82-6437-427f-9a50-a05d3db0a376",
+        "task": "_intake"
+      }
+    },
+    "76ad2b98-2516-432d-80b8-07dd897cbbf7": {
+      "fingerprint": "a489774b6db1095a8aa9390c0111ee5cbcf20883c463f94fb173a83cd3400f5c",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 2,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795249366,
+            "disposition": "handled",
+            "issue": 197,
+            "note": "The unchanged agent-authored issue is closed because exact PR #199 merged at af72dc1 after all required checks and T070 is done in the ledger. No owner action. Florin lead resumes the existing T068 integration from that main.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "22d3c5ec6a4f1eca9ed4f101cd15cd2707e3812ad7b22dacccd9f545e15458ee",
+                "id": "issue:197",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/197",
+            "version": "e5dcd87a4b6a97fb01b8544ed9433a0df1468d408d1e63a6d522e723f4664154"
+          }
+        },
+        "op": "76ad2b98-2516-432d-80b8-07dd897cbbf7",
         "task": "_intake"
       }
     },
