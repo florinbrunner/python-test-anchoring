@@ -14467,6 +14467,62 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795242016,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 194,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "f5811956629366c2307e9b8cbf7c74dff310527dedf53076ac643cd8b05c26f6",
+              "id": "issue:194",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+          "version": "ab56db9fa1f49a0d7e5a5891f5012c802718319ceb9c59569dbf42a2c5ebe7be"
+        },
+        "issue": 194,
+        "op": "7f81681c-e4c9-4e5a-a0a7-72f110f71870",
+        "session": "d67fae16-6314-4275-a293-6fdc776b1f52",
+        "task": "_intake",
+        "version": "ab56db9fa1f49a0d7e5a5891f5012c802718319ceb9c59569dbf42a2c5ebe7be"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 5,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795242916,
+            "session": "d67fae16-6314-4275-a293-6fdc776b1f52",
+            "version": "ab56db9fa1f49a0d7e5a5891f5012c802718319ceb9c59569dbf42a2c5ebe7be"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795240481,
+            "disposition": "handled",
+            "issue": 194,
+            "note": "Corrected the agent-authored wording after Florin asked why routine fixes required authorization. The lead is implementing the packaging correction under standing authority and owns exact build and execution review. No owner action is pending on the code fix.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "0f8987f5e4f1cb1acf5ded42b951ac4dcd71903d41a2f0dc07ccb1d695cc34ed",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
+          }
+        },
+        "op": "7f81681c-e4c9-4e5a-a0a7-72f110f71870",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -15206,8 +15262,13 @@
       }
     },
     "194": {
-      "epoch": 4,
-      "lease": null,
+      "epoch": 5,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795242916,
+        "session": "d67fae16-6314-4275-a293-6fdc776b1f52",
+        "version": "ab56db9fa1f49a0d7e5a5891f5012c802718319ceb9c59569dbf42a2c5ebe7be"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1795240481,
@@ -39041,6 +39102,40 @@
           }
         },
         "op": "7f0bc84a-de1f-47da-8124-b75a92ee42ee",
+        "task": "_intake"
+      }
+    },
+    "7f81681c-e4c9-4e5a-a0a7-72f110f71870": {
+      "fingerprint": "17494f680b69f8443a5271f2d947fc855f65b6eb34480d5cda7c5212e293a8c0",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 5,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795242916,
+            "session": "d67fae16-6314-4275-a293-6fdc776b1f52",
+            "version": "ab56db9fa1f49a0d7e5a5891f5012c802718319ceb9c59569dbf42a2c5ebe7be"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795240481,
+            "disposition": "handled",
+            "issue": 194,
+            "note": "Corrected the agent-authored wording after Florin asked why routine fixes required authorization. The lead is implementing the packaging correction under standing authority and owns exact build and execution review. No owner action is pending on the code fix.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "0f8987f5e4f1cb1acf5ded42b951ac4dcd71903d41a2f0dc07ccb1d695cc34ed",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
+          }
+        },
+        "op": "7f81681c-e4c9-4e5a-a0a7-72f110f71870",
         "task": "_intake"
       }
     },
