@@ -20625,6 +20625,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795254926,
+      "command": {
+        "action": "release",
+        "epoch": 9,
+        "note": "Retained exact disabled producer guard corrections at 658f0dd; native and in-checkout direct effects fail closed. Nineteen inert tests and scoped quality passed, no Docker, execution or PR.",
+        "op": "55da6749-0b54-4294-9b90-9e738cbaf916",
+        "session": "5093a786-1117-4af0-a0eb-7dd5361e87cc",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 9,
+        "lease": null,
+        "op": "55da6749-0b54-4294-9b90-9e738cbaf916",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -37588,6 +37609,18 @@
           "submitted_at": 1794018504
         },
         "task": "T007"
+      }
+    },
+    "55da6749-0b54-4294-9b90-9e738cbaf916": {
+      "fingerprint": "c70631012e4b304144a8395f09f4ff003187c654a7804d88937ca87ed336e2fa",
+      "result": {
+        "action": "release",
+        "epoch": 9,
+        "lease": null,
+        "op": "55da6749-0b54-4294-9b90-9e738cbaf916",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
       }
     },
     "55e495d6-c561-4fbf-9234-acaa9dcbea4e": {
@@ -71778,20 +71811,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795258399,
-        "progress": "claimed",
-        "session": "5093a786-1117-4af0-a0eb-7dd5361e87cc",
-        "started_at": 1795254799
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
