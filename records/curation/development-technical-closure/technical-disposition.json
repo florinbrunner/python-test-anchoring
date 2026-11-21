@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "task": "T060",
+  "scope": "immutable development technical evidence and metadata-only exposure closure",
+  "comparison_main": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+  "selection": {
+    "ordered_material_count": 20,
+    "categories": {
+      "arithmetic": 5,
+      "conditional": 5,
+      "boundary": 5,
+      "collection": 5
+    },
+    "source": {
+      "commit": "git:530299cfe6f33a37b74dd2fe745765f7bff72be2",
+      "pull_request": 154,
+      "candidate_order": {
+        "commit": "git:530299cfe6f33a37b74dd2fe745765f7bff72be2",
+        "path": "records/curation/development-v1/candidate-order.json",
+        "sha256": "sha256:152f47b60d518edff009bea3fca6099dd5f50902b17c53017e3f1f79c5675278"
+      },
+      "decisions": {
+        "commit": "git:530299cfe6f33a37b74dd2fe745765f7bff72be2",
+        "path": "records/curation/development-v1/decisions.json",
+        "sha256": "sha256:d854b46eb1b7b28d81c05c8a8318cf022633837a063746fb922cf6b0b39eb599"
+      },
+      "legacy_exposures": [
+        "Mbpp/2",
+        "Mbpp/3",
+        "Mbpp/4",
+        "Mbpp/601"
+      ],
+      "ordered_dispositions": 47,
+      "retained_candidates": 19,
+      "rejected_candidate_ids": [
+        "Mbpp/773",
+        "Mbpp/84",
+        "Mbpp/247",
+        "Mbpp/558",
+        "Mbpp/86",
+        "Mbpp/626",
+        "Mbpp/579"
+      ],
+      "known_exposure_union_count": 30,
+      "known_exposure_ids": [
+        "Mbpp/100",
+        "Mbpp/11",
+        "Mbpp/2",
+        "Mbpp/226",
+        "Mbpp/239",
+        "Mbpp/247",
+        "Mbpp/282",
+        "Mbpp/284",
+        "Mbpp/3",
+        "Mbpp/308",
+        "Mbpp/389",
+        "Mbpp/4",
+        "Mbpp/429",
+        "Mbpp/554",
+        "Mbpp/555",
+        "Mbpp/558",
+        "Mbpp/567",
+        "Mbpp/57",
+        "Mbpp/579",
+        "Mbpp/601",
+        "Mbpp/608",
+        "Mbpp/626",
+        "Mbpp/732",
+        "Mbpp/751",
+        "Mbpp/77",
+        "Mbpp/773",
+        "Mbpp/797",
+        "Mbpp/807",
+        "Mbpp/84",
+        "Mbpp/86"
+      ]
+    }
+  },
+  "qualification": {
+    "technically_qualified": 20,
+    "mbpp429_reference_checks_are_separate": true,
+    "earlier_failures_and_denominators_preserved": true
+  },
+  "generation_allowlist": {
+    "public_fields": [
+      "domain",
+      "entry_point",
+      "imports",
+      "output",
+      "signature",
+      "specification",
+      "split",
+      "task_id"
+    ],
+    "B_and_D_add_only": "implementation",
+    "same_bundle_pairs": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "canonical_hash": "DataTask generation bundle with data.contracts.digest",
+    "independent_inert_replay_sha256": "sha256:470722f4c3ad130d0d9e053e337000574bd9a3fb1c2790b96a0a96191fbb567c"
+  },
+  "exposure": {
+    "permanent_development_exclusion_ids": [
+      "Mbpp/100",
+      "Mbpp/11",
+      "Mbpp/2",
+      "Mbpp/226",
+      "Mbpp/239",
+      "Mbpp/247",
+      "Mbpp/282",
+      "Mbpp/284",
+      "Mbpp/3",
+      "Mbpp/308",
+      "Mbpp/389",
+      "Mbpp/4",
+      "Mbpp/429",
+      "Mbpp/554",
+      "Mbpp/555",
+      "Mbpp/558",
+      "Mbpp/567",
+      "Mbpp/57",
+      "Mbpp/579",
+      "Mbpp/601",
+      "Mbpp/608",
+      "Mbpp/626",
+      "Mbpp/732",
+      "Mbpp/751",
+      "Mbpp/77",
+      "Mbpp/773",
+      "Mbpp/797",
+      "Mbpp/807",
+      "Mbpp/84",
+      "Mbpp/86"
+    ],
+    "retained_evaluation_comparison_commit": "git:c0bab0e9cd2b59000f11203b145feb9cdcc50fce",
+    "retained_evaluation_metadata": {
+      "candidate-order.json": {
+        "path": "records/curation/evaluation-v1/candidate-order.json",
+        "sha256": "sha256:b3191611e8b6d48f8a62d6baa926b7239b587e73283a38044752e489e46e1d0f"
+      },
+      "exposure.json": {
+        "path": "records/curation/evaluation-v1/exposure.json",
+        "sha256": "sha256:2cde557e0e5597db1ee28962a581052982ca9b844bc4b3de9b708b2d2d2d1417"
+      },
+      "materials-v1.json": {
+        "path": "records/curation/evaluation-v1/materials-v1.json",
+        "sha256": "sha256:b7797c0eb700e811b5669fd572af3c5b2a066144fad6288e91ec9463aa3c2580"
+      },
+      "preinspection-freeze.json": {
+        "path": "records/curation/evaluation-v1/preinspection-freeze.json",
+        "sha256": "sha256:729e73942c5cb165e9c8baa2c000583a7ad5d8f0bfa18e18efce2cde1ba5f0b6"
+      },
+      "preinspection-method.json": {
+        "path": "records/curation/evaluation-v1/preinspection-method.json",
+        "sha256": "sha256:0b47aba0ed4ba22cbafa086bc88882d9eeee28b9da6bed4a65382197cb2b7bce"
+      },
+      "preinspection-status.json": {
+        "path": "records/curation/evaluation-v1/preinspection-status.json",
+        "sha256": "sha256:8adc07d1195a8348143b9d67212a123165f413e9e5e5bf1e2b659515d3649171"
+      },
+      "superseded/before-static-review-materials-v1.json": {
+        "path": "records/curation/evaluation-v1/superseded/before-static-review-materials-v1.json",
+        "sha256": "sha256:a51012fc18a15855352efbd191a6f0dd1d5cc453751925f36903f7e1c61f80f6"
+      }
+    },
+    "prospective_tuning_closure_commit": "git:6d069ad92f7df06adb9f003102cd69c0f3b3ae8f",
+    "prospective_tuning_closed_before_first_held_out_body": true,
+    "unique_evaluation_counts": {
+      "retained": 100,
+      "inspected": 196,
+      "ordered": 349
+    },
+    "inspected_prefix_matches_prospective_order": true,
+    "overlap_with_development_or_permanently_exposed_ids": 0,
+    "source_and_outcome_scope_reviewed": [
+      {
+        "path": "docs/research/run-ledger.md",
+        "sha256": "sha256:adaa2157f70bea0a390f2f02e331299c7042147362662a92ded2167a58e28e29",
+        "scope": "Recorded historical development output exposures are Mbpp/4."
+      },
+      {
+        "path": "records/pilot/prospective-7122602-review/actual-assessment.json",
+        "sha256": "sha256:1d4135477eda3e946fb93345dc5b849fc227fa8c1d48e262fb48ddf297438f2e",
+        "scope": "Later retained prospective development output assessment is also Mbpp/4."
+      },
+      {
+        "path": "records/pilot/development-small-batch-01/package.json",
+        "sha256": "sha256:049c48718a309da08895f129df24d36b36db3c4afb2bbe5a125971f1d793294a",
+        "scope": "Three identities already in the exclusion set. Package remains inactive."
+      },
+      {
+        "path": "records/pilot/development-envelope-check/package.json",
+        "sha256": "sha256:b04c417821082273ebdb0841f70374b6393d70498bb59d9989d918641a3cf08b",
+        "scope": "Prepared package, no observed remote execution."
+      },
+      {
+        "path": "records/curation/evaluation-qualification-recovery/qualification-disposition.json",
+        "sha256": "sha256:a38b6f05008b85716ac0075a10fdcac8fd6e4a7880449843e0f1b058bca53ffd",
+        "scope": "Held-out technical qualification access remains separate from actual human review eligibility."
+      }
+    ],
+    "followup": "Recheck the eventual integrated T012 packet and any later source or outcome exposure before T013."
+  },
+  "evidence_index": {
+    "legacy_Mbpp4_original": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/validation-mbpp4/attempt-01/summary.json",
+      "sha256": "sha256:ccfaca8fa14b2af415ae137c5f118bb72ed2b6a833c8e9a6e0b13e4d551c2279",
+      "last_path_commit_at_comparison": "git:5a3790b46224b06a3f015d651d600ce4cc2e7e30"
+    },
+    "legacy_Mbpp4_witness": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/validation-mbpp4/supplement-01/attempt-01/summary.json",
+      "sha256": "sha256:25ee2e6d4a6689fd669c3f3d384535262f0fe26d1f7cfcfcff01a1d3d163449b",
+      "last_path_commit_at_comparison": "git:600e6f9d5d8211f160057f39d9a6ee251ad5bfa1"
+    },
+    "legacy_Mbpp4_witness_plan": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/validation-mbpp4/supplement-01/plan.json",
+      "sha256": "sha256:530ca708e97df2b19681d610c1ca64e4ab81cdc0bf7b598b2c44c935c871898f",
+      "last_path_commit_at_comparison": "git:600e6f9d5d8211f160057f39d9a6ee251ad5bfa1"
+    },
+    "T063_reference_batch_04": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-reference-batch-04-validation/result.json",
+      "sha256": "sha256:86957b2912e768762277dfc2ebd225f670d96dc82f469ab10938176d6a55e71a",
+      "last_path_commit_at_comparison": "git:50beed7554aed88050cbee77aa01cd934639ed29"
+    },
+    "T063_selection": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-small-batch-01/selection-freeze.json",
+      "sha256": "sha256:21e6090eba40b8c53033d40eefcbfadced38d502d2dbd0afc253654df12a7552",
+      "last_path_commit_at_comparison": "git:50beed7554aed88050cbee77aa01cd934639ed29"
+    },
+    "T063_materials": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-small-batch-01/materials.json",
+      "sha256": "sha256:3b488c932118faaed0acef049a13541cae2fc37c6f6ae228adfa2e10e630dd7d",
+      "last_path_commit_at_comparison": "git:50beed7554aed88050cbee77aa01cd934639ed29"
+    },
+    "T063_qualification": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-small-batch-01-validation/result.json",
+      "sha256": "sha256:b23a5a168415f13e4448e9b5929a24487385cd01d0be8c14947b444e8e0a66e8",
+      "last_path_commit_at_comparison": "git:50beed7554aed88050cbee77aa01cd934639ed29"
+    },
+    "T065_selection": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-materials-batch-02/selection-freeze.json",
+      "sha256": "sha256:4eaccfc2ff3b4344d80bc6787e4b9d7968173a052aee200f30a1496b786ae24f",
+      "last_path_commit_at_comparison": "git:c5f1556b845ff4b4dd71bdfc13d26d1269d1a71e"
+    },
+    "T065_materials": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-materials-batch-02/materials.json",
+      "sha256": "sha256:0dfdb82cffb2fffd00cff409ce4e5b37f9cf7baa63eaadb4983550ba78b29f83",
+      "last_path_commit_at_comparison": "git:c5f1556b845ff4b4dd71bdfc13d26d1269d1a71e"
+    },
+    "T065_qualification": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-materials-batch-02-validation/result.json",
+      "sha256": "sha256:ed0b4de3c99be800255bed4f5151017903e47529c1b68c40cd73a10dfae41c17",
+      "last_path_commit_at_comparison": "git:c5f1556b845ff4b4dd71bdfc13d26d1269d1a71e"
+    },
+    "T068_reference": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-reference-mbpp429-validation/result.json",
+      "sha256": "sha256:2043a982ef345fec8ccf1075b4d0ffafb3c9b81841de545620997395a1b6085e",
+      "last_path_commit_at_comparison": "git:9face3cea44cf7ec491e08f34d912b8625537be3"
+    },
+    "T069_pair_handoff": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-materials-mbpp429/qualification-handoff.json",
+      "sha256": "sha256:06d45af935a024175ff5132a8003b25e1522a8baab8d972f74fd7c56d34dbc6a",
+      "last_path_commit_at_comparison": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb"
+    },
+    "T069_disabled_projection": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-materials-mbpp429/pair-admission-projection.json",
+      "sha256": "sha256:980770379bb07e3a298daedfc361cd190bcf036a40d9e619d1689992b71ae288",
+      "last_path_commit_at_comparison": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb"
+    },
+    "T060_Mbpp429_pair": {
+      "path": "records/curation/development-technical-closure/mbpp429-witness-result.json",
+      "sha256": "sha256:a7aabde73692e94c6e683a61a2c81fecd7a18bc880a238fb95894495ade27aa5"
+    }
+  },
+  "ordered_material_versions": [
+    {
+      "task_id": "Mbpp/4",
+      "category": "collection",
+      "record_path": "records/curation/mbpp-4-development.json",
+      "record_sha256": "sha256:6f127e242611e20fc590a7d0e56b2ff90b22e76c699c3b69b82fc0ba704da63f",
+      "material_sha256": "sha256:d17673f905dc3befce4ccf1db39023270bffa866a3992ab922cc9a6892d2e782",
+      "technical_state": "qualified",
+      "evidence": [
+        "legacy_Mbpp4_original",
+        "legacy_Mbpp4_witness_plan",
+        "legacy_Mbpp4_witness"
+      ],
+      "recorded_human_review_entry_count": 2,
+      "generation_bundle_sha256": {
+        "A": "sha256:c5c52f5e88dbdf057e9e9b9534445e6218128d9de2e370ef9bb39d09ae00751f",
+        "B": "sha256:4cd59c0afd5d8aa1a33e830bb35ddc6966efe64a67fd7a86c25b420e5035f944",
+        "C": "sha256:c5c52f5e88dbdf057e9e9b9534445e6218128d9de2e370ef9bb39d09ae00751f",
+        "D": "sha256:4cd59c0afd5d8aa1a33e830bb35ddc6966efe64a67fd7a86c25b420e5035f944"
+      }
+    },
+    {
+      "task_id": "Mbpp/555",
+      "category": "arithmetic",
+      "record_path": "records/curation/development-small-batch-01/mbpp-555-development.json",
+      "record_sha256": "sha256:f2a94f062a366c046b9e7f9e66c4e8d755f1875791dfac1d201815310dffe199",
+      "material_sha256": "sha256:6aa61ea6866927f911ab01a229e87ceb6ba4558ab3b1812c763ad3c52025e6ce",
+      "technical_state": "qualified",
+      "evidence": [
+        "T063_selection",
+        "T063_materials",
+        "T063_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:87ffbdba3737aa64e2b1a5a2acc0568eeba0612bd0a92043f8816f05389094aa",
+        "B": "sha256:cc9e208ef1a8f7963e3e486d01370a975ddad4ea25f37a5e664d88519df3e51e",
+        "C": "sha256:87ffbdba3737aa64e2b1a5a2acc0568eeba0612bd0a92043f8816f05389094aa",
+        "D": "sha256:cc9e208ef1a8f7963e3e486d01370a975ddad4ea25f37a5e664d88519df3e51e"
+      }
+    },
+    {
+      "task_id": "Mbpp/77",
+      "category": "conditional",
+      "record_path": "records/curation/development-small-batch-01/mbpp-77-development.json",
+      "record_sha256": "sha256:9bcc0f8261e4c7464b404d1e3e69f96b169082094530b33a0b2866b1e89aaa61",
+      "material_sha256": "sha256:87dbe5dfba5fbd64dddf0cc255cec2f54c37b85793d293442abae96b271f54bd",
+      "technical_state": "qualified",
+      "evidence": [
+        "T063_selection",
+        "T063_materials",
+        "T063_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:714ee5801a4ec2844bdc6191f669ed8c244b9da074922b3f53b273a2e89c62db",
+        "B": "sha256:4d2a4033cf6ad19c5c31846ec0f564962c89fe1541ca522673cc8a6d46e42a46",
+        "C": "sha256:714ee5801a4ec2844bdc6191f669ed8c244b9da074922b3f53b273a2e89c62db",
+        "D": "sha256:4d2a4033cf6ad19c5c31846ec0f564962c89fe1541ca522673cc8a6d46e42a46"
+      }
+    },
+    {
+      "task_id": "Mbpp/100",
+      "category": "boundary",
+      "record_path": "records/curation/development-small-batch-01/mbpp-100-development.json",
+      "record_sha256": "sha256:3aa4db6002aa59942d7b2e122c13b3cb339ea162263c6247d1b951e5157f6aaa",
+      "material_sha256": "sha256:d3c9d746096e4e93d256e7a8c356d2fff03c035692e900cfba98c508ba2f68f7",
+      "technical_state": "qualified",
+      "evidence": [
+        "T063_selection",
+        "T063_materials",
+        "T063_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:1d18cc942766a03b380b08f2c17f9885e360402d2926c7e2ffbf9f6feca28102",
+        "B": "sha256:2aa843460e3165533296e427a48c26e955437b0d15d20f7c6f6b0865d082e471",
+        "C": "sha256:1d18cc942766a03b380b08f2c17f9885e360402d2926c7e2ffbf9f6feca28102",
+        "D": "sha256:2aa843460e3165533296e427a48c26e955437b0d15d20f7c6f6b0865d082e471"
+      }
+    },
+    {
+      "task_id": "Mbpp/567",
+      "category": "collection",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-567-development.json",
+      "record_sha256": "sha256:a5da70c85f05b8ef38d93ccd38048c3ca4f1e993bc0e3c1f4afe050a2601f7e5",
+      "material_sha256": "sha256:89765e4a3acf03bf2d07d0916ba282d9bb59d956be4b8735b0fd1b48c8d2fb7f",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:d0d058b9857a5672f7b74da3b845a10128fb335b786c6506346c86e7e194f438",
+        "B": "sha256:5172804651a22d7d5018168021c19fccadb7623cf10f791b137347694bf94046",
+        "C": "sha256:d0d058b9857a5672f7b74da3b845a10128fb335b786c6506346c86e7e194f438",
+        "D": "sha256:5172804651a22d7d5018168021c19fccadb7623cf10f791b137347694bf94046"
+      }
+    },
+    {
+      "task_id": "Mbpp/429",
+      "category": "collection",
+      "record_path": "records/curation/development-materials-mbpp429/mbpp-429-development.json",
+      "record_sha256": "sha256:7d94042c7b3fdf866df7dc802f9b1658ccb4e2c7e1bba38ccc93fe63c40d0d50",
+      "material_sha256": "sha256:da19e0279651551c4e4ff227d803ba3cbbbc1c13ee3c1c7cd46c63a04f78f5e2",
+      "technical_state": "qualified",
+      "evidence": [
+        "T068_reference",
+        "T069_pair_handoff",
+        "T069_disabled_projection",
+        "T060_Mbpp429_pair"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:304218561e4143f3e5f99dde4db5499c4b21f33690a33f3ac76d15e02d306a0a",
+        "B": "sha256:62c83a4e02083aa15ff3751ae50765c79a40734f4e6e123cfab48c4aa2ae9c8e",
+        "C": "sha256:304218561e4143f3e5f99dde4db5499c4b21f33690a33f3ac76d15e02d306a0a",
+        "D": "sha256:62c83a4e02083aa15ff3751ae50765c79a40734f4e6e123cfab48c4aa2ae9c8e"
+      }
+    },
+    {
+      "task_id": "Mbpp/57",
+      "category": "collection",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-57-development.json",
+      "record_sha256": "sha256:d406d97bb30f4faa094d69ab05347b119faa51fa7f69be460936932159045fd6",
+      "material_sha256": "sha256:5db0d4d9e99f9d1e215795fee77a3e9a9dad625232d4d5486d24ac66e650cf35",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:9e19420e4eee56c5bfb6e8e314cbb73bef9055fa069c2b0acc46b0f52f4b143b",
+        "B": "sha256:e2fb1de9a393590747589791100d92bd34a96fadd4693254cdf4b07f363c0566",
+        "C": "sha256:9e19420e4eee56c5bfb6e8e314cbb73bef9055fa069c2b0acc46b0f52f4b143b",
+        "D": "sha256:e2fb1de9a393590747589791100d92bd34a96fadd4693254cdf4b07f363c0566"
+      }
+    },
+    {
+      "task_id": "Mbpp/226",
+      "category": "boundary",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-226-development.json",
+      "record_sha256": "sha256:046f9e1d09fa1780e55914ddd349cfcb82ea31984ab364bc036aadc1e09c5524",
+      "material_sha256": "sha256:327085d3dd4a37db2491d3ed8dff06a15b3fe8015c311519f964e7c59715a9e6",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:fb86866637d3e4906b01049928bdbc12ec8923df7ea415ab7d57b25328af38ac",
+        "B": "sha256:4d52a57918549cabd83ec0503b6ffce0591f66e1d453c88be9f15de938566e78",
+        "C": "sha256:fb86866637d3e4906b01049928bdbc12ec8923df7ea415ab7d57b25328af38ac",
+        "D": "sha256:4d52a57918549cabd83ec0503b6ffce0591f66e1d453c88be9f15de938566e78"
+      }
+    },
+    {
+      "task_id": "Mbpp/308",
+      "category": "arithmetic",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-308-development.json",
+      "record_sha256": "sha256:4e0c8f0a9b953cc723395dc84182905ff4e4d3c562f25ff696d833c380e96cdd",
+      "material_sha256": "sha256:24ca2b3b6dfaa43c0208ad4d14276ec622084ac8d96a337d20a89869b7b4e4cf",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:2852918d4fdf3c8f4d8b0f5a467353a11110ab985fd6ed79bc06e9f7b60b12d5",
+        "B": "sha256:c75f6b42b565fdea51567527b4ac318b213aa06d7001f1356c9f595881531204",
+        "C": "sha256:2852918d4fdf3c8f4d8b0f5a467353a11110ab985fd6ed79bc06e9f7b60b12d5",
+        "D": "sha256:c75f6b42b565fdea51567527b4ac318b213aa06d7001f1356c9f595881531204"
+      }
+    },
+    {
+      "task_id": "Mbpp/554",
+      "category": "conditional",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-554-development.json",
+      "record_sha256": "sha256:645be84d32176ace19542cdd2f0834a452dc76535ad9557d39c560cd11a130e6",
+      "material_sha256": "sha256:8050252a0024143f87dc682d442d0153f18f892d6c353f4b15e55c0b714e1d43",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:13b3553587048ac259fd5bbf3eafcdf08e186942d37154d33e573289cbb1d42e",
+        "B": "sha256:599f5d7cc8e21b4aacadd0b8d0dd283ab417c165a6161148dc03a7587c8483ac",
+        "C": "sha256:13b3553587048ac259fd5bbf3eafcdf08e186942d37154d33e573289cbb1d42e",
+        "D": "sha256:599f5d7cc8e21b4aacadd0b8d0dd283ab417c165a6161148dc03a7587c8483ac"
+      }
+    },
+    {
+      "task_id": "Mbpp/11",
+      "category": "boundary",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-11-development.json",
+      "record_sha256": "sha256:8d4c6d28a0de45db88f879a8a030db082732fe058d6f70ff4e92e4c810f80991",
+      "material_sha256": "sha256:8349dde5024f9d83c171715213fa237a71b4a201b7679af9ab472178b0ca16bf",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:4783a4265f371e81e885fa00966694312545b7b430a9d09ad025e01f0d8f69fc",
+        "B": "sha256:3a6d76ba78ce9d31e4a4a0ad9f50fddf183b699a12feb512d6284dc808dfdd2b",
+        "C": "sha256:4783a4265f371e81e885fa00966694312545b7b430a9d09ad025e01f0d8f69fc",
+        "D": "sha256:3a6d76ba78ce9d31e4a4a0ad9f50fddf183b699a12feb512d6284dc808dfdd2b"
+      }
+    },
+    {
+      "task_id": "Mbpp/608",
+      "category": "arithmetic",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-608-development.json",
+      "record_sha256": "sha256:4f5fe0d2d13d1eeb43d65489731082dcc7b6a2adf23fca0f034fb482a1ca86fc",
+      "material_sha256": "sha256:9d5dfc03964f9e8f326f315018e00295dcf66d68c77e63cae90e4d5604696b7c",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:7410f66198dac0944f09e8b5abbb007c1d6d51364bb56081721e9afca117190d",
+        "B": "sha256:4c280678b6fca868df8462b324ee9ae0a43b96d62d1ea0588b9cae070dc705f8",
+        "C": "sha256:7410f66198dac0944f09e8b5abbb007c1d6d51364bb56081721e9afca117190d",
+        "D": "sha256:4c280678b6fca868df8462b324ee9ae0a43b96d62d1ea0588b9cae070dc705f8"
+      }
+    },
+    {
+      "task_id": "Mbpp/282",
+      "category": "arithmetic",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-282-development.json",
+      "record_sha256": "sha256:99646f083dc7f91dfe8f514e2450fd8f6335d8ebb71df0a1040788e48f5a093b",
+      "material_sha256": "sha256:78d0420d8b6bc9cdfaa59b9adb7fcffca38f39c4e31055dca6e799fc598e904f",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:6fbbb94e7d8c1b476204510685824bae082964c44e2e076532b877a856978d8a",
+        "B": "sha256:b89c706fa6511447f57121cf2ee31e2b5cfb2da04643a5ac683448d8a18f763c",
+        "C": "sha256:6fbbb94e7d8c1b476204510685824bae082964c44e2e076532b877a856978d8a",
+        "D": "sha256:b89c706fa6511447f57121cf2ee31e2b5cfb2da04643a5ac683448d8a18f763c"
+      }
+    },
+    {
+      "task_id": "Mbpp/389",
+      "category": "arithmetic",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-389-development.json",
+      "record_sha256": "sha256:c6a5fb198facfc05afc0df5cadde6d2ffc10cafd4c95d5d3956337e3b4ebc437",
+      "material_sha256": "sha256:958a9be20acc5469a0346394dd98fba41831ac9b7815b620cae1998627f51675",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:6ef0f8fb5a9be0f2c9222ad4f012253a8c023eb4a6b41884d0d4d88963936c3f",
+        "B": "sha256:2741707ea446d7b1d336af3016922036632d7748fced788ef53cfe66a8efc1b6",
+        "C": "sha256:6ef0f8fb5a9be0f2c9222ad4f012253a8c023eb4a6b41884d0d4d88963936c3f",
+        "D": "sha256:2741707ea446d7b1d336af3016922036632d7748fced788ef53cfe66a8efc1b6"
+      }
+    },
+    {
+      "task_id": "Mbpp/239",
+      "category": "boundary",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-239-development.json",
+      "record_sha256": "sha256:d6f129e9497bcb658d2f4f1f1cf1b32ff18bdae8a78964220ddc877882bf6afd",
+      "material_sha256": "sha256:892a15f5163985659db0247d23a1fa43af5adccbfd03d64e77367ad93a7a6f82",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:9931cebc276dfefe12899441ed341fc487fda11ca4cd7cdbf7ec9b10e024122b",
+        "B": "sha256:0dcbe871ea1efc9d460ac7c4ffa59da67bcadc5a3829733784f5dd8e053116d0",
+        "C": "sha256:9931cebc276dfefe12899441ed341fc487fda11ca4cd7cdbf7ec9b10e024122b",
+        "D": "sha256:0dcbe871ea1efc9d460ac7c4ffa59da67bcadc5a3829733784f5dd8e053116d0"
+      }
+    },
+    {
+      "task_id": "Mbpp/797",
+      "category": "boundary",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-797-development.json",
+      "record_sha256": "sha256:960fe7467bf363213e91555069121fb9ea6f37d3af5a8f05f154045f05f30729",
+      "material_sha256": "sha256:ad60f74b6702c6a4144ebc4fb6efc671c7732f76c6ba5cfe79a5808f5eaa4145",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:b67a8c179c118566d5da60309f57da42aadb79e22035a54d8518b7e9db4cf62e",
+        "B": "sha256:312da047c3dfdd3d1051e97fea1f43dd86b2d2f28c852e643a8ad2d40aefb937",
+        "C": "sha256:b67a8c179c118566d5da60309f57da42aadb79e22035a54d8518b7e9db4cf62e",
+        "D": "sha256:312da047c3dfdd3d1051e97fea1f43dd86b2d2f28c852e643a8ad2d40aefb937"
+      }
+    },
+    {
+      "task_id": "Mbpp/732",
+      "category": "collection",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-732-development.json",
+      "record_sha256": "sha256:f4cfcd8f667d3d3b809f0807d360a6a598b68794b0850278f73311ac9a33f887",
+      "material_sha256": "sha256:1c8e50d1d6543b3af15d2ad33715883a2f7a711a4ac3d645da9c290ed7beae9a",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:cdf319233a4f756b5b07c96207715329a0098ad5f85df4de59e543295573c88a",
+        "B": "sha256:594e84d913dab7015829530b02b8697308e2a22d74ce516f1edb9f382df1614e",
+        "C": "sha256:cdf319233a4f756b5b07c96207715329a0098ad5f85df4de59e543295573c88a",
+        "D": "sha256:594e84d913dab7015829530b02b8697308e2a22d74ce516f1edb9f382df1614e"
+      }
+    },
+    {
+      "task_id": "Mbpp/284",
+      "category": "conditional",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-284-development.json",
+      "record_sha256": "sha256:3255f1eb8aa643d58a8e44f366bb2509d426c487e3032083f30982b4b5c1bd2d",
+      "material_sha256": "sha256:56d60918c7af813e9d3df915b346e2e4bd05dd40a2ef7ffcfdea74340cfa0e3d",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:e665c6eeddc4b4f46e2e13cf46fcae2688fdb37fd2e49cd801458fc498a879f7",
+        "B": "sha256:0a488ecf15aa3306ff183cf9594a1cf71ea33b78be01ea9cfa7c8d7857ed02d0",
+        "C": "sha256:e665c6eeddc4b4f46e2e13cf46fcae2688fdb37fd2e49cd801458fc498a879f7",
+        "D": "sha256:0a488ecf15aa3306ff183cf9594a1cf71ea33b78be01ea9cfa7c8d7857ed02d0"
+      }
+    },
+    {
+      "task_id": "Mbpp/751",
+      "category": "conditional",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-751-development.json",
+      "record_sha256": "sha256:4d7cbdd9b0a071544f58b5e22eb86b43f12c66a15c259d63aced51d1cfe3db59",
+      "material_sha256": "sha256:e36a49d4b4be9adf328cb4ce109a7d8aadf8c65c7bbb01b8c70d2e5c416652d1",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:f4fa27b0cbd0bee4130052096267cbad4fcbd173791020fdeb1e09e9268fc779",
+        "B": "sha256:cb311f047617c1da7b334a9c6d26f9e011ca4adb96359a680bb4707914b9dff9",
+        "C": "sha256:f4fa27b0cbd0bee4130052096267cbad4fcbd173791020fdeb1e09e9268fc779",
+        "D": "sha256:cb311f047617c1da7b334a9c6d26f9e011ca4adb96359a680bb4707914b9dff9"
+      }
+    },
+    {
+      "task_id": "Mbpp/807",
+      "category": "conditional",
+      "record_path": "records/curation/development-materials-batch-02/mbpp-807-development.json",
+      "record_sha256": "sha256:5d988ba36ec81cbd82c7fe065544b36f99b5e9079bf15c7c9e78f384d2cea76c",
+      "material_sha256": "sha256:f2910aa2a6e19ab82000767f6cb0d6e0342dedf5338a6c2f5c8b169ef04ab786",
+      "technical_state": "qualified",
+      "evidence": [
+        "T065_selection",
+        "T065_materials",
+        "T065_qualification"
+      ],
+      "recorded_human_review_entry_count": 0,
+      "generation_bundle_sha256": {
+        "A": "sha256:53853be376682e7a87d1c709bf7871a98688779c486ef3129e0399431ab7d1a0",
+        "B": "sha256:5cc243bc825d89d7cc9f1a464f77403ad092814a79537e8b2926c5764923fd7c",
+        "C": "sha256:53853be376682e7a87d1c709bf7871a98688779c486ef3129e0399431ab7d1a0",
+        "D": "sha256:5cc243bc825d89d7cc9f1a464f77403ad092814a79537e8b2926c5764923fd7c"
+      }
+    }
+  ],
+  "limits": {
+    "aggregate_is_full_120_material_or_protocol_freeze": false,
+    "all_development_human_material_reviews_complete": false,
+    "generation_authorized": false,
+    "held_out_inspection_authorized": false,
+    "research_approval": false
+  },
+  "attribution": "Codex prepared the digest record. Original upstream attribution remains in bound materials. T011 retains actual two-distinct-human material verdicts."
+}

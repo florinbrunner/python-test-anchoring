@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "task": "T060",
+  "task_id": "Mbpp/429",
+  "scope": "isolated development technical witness evidence",
+  "unchanged_inputs": {
+    "T068_reference": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-reference-mbpp429-validation/result.json",
+      "sha256": "sha256:2043a982ef345fec8ccf1075b4d0ffafb3c9b81841de545620997395a1b6085e",
+      "last_path_commit_at_comparison": "git:9face3cea44cf7ec491e08f34d912b8625537be3"
+    },
+    "T069_pair_handoff": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-materials-mbpp429/qualification-handoff.json",
+      "sha256": "sha256:06d45af935a024175ff5132a8003b25e1522a8baab8d972f74fd7c56d34dbc6a",
+      "last_path_commit_at_comparison": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb"
+    },
+    "T069_disabled_projection": {
+      "commit": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb",
+      "path": "records/curation/development-materials-mbpp429/pair-admission-projection.json",
+      "sha256": "sha256:980770379bb07e3a298daedfc361cd190bcf036a40d9e619d1689992b71ae288",
+      "last_path_commit_at_comparison": "git:47e5eb48e6a2ff21442f52ff79d3a6875c26abeb"
+    }
+  },
+  "runtime": {
+    "image_id": "sha256:9124db5ea9c4ac5dd0cd23fdccf18fc661b458f0d4923ebc9942a40bb81cd8e2",
+    "seccomp_profile_sha256": "sha256:c543b3899b1bb662217c96bde20aed06bc9f708c26f508131fa40b71c639bb7b",
+    "offline_build_receipt_sha256": "sha256:c9fa54ce6ab362acdc0dbf54dfaf0f592335b5fff0925c814452f7193d6f3993",
+    "no_input_probe_receipt_sha256": "sha256:8f68c1c85d8fe67947e99b983bb2d469dc2527f2808759674bf9c5b794498a29",
+    "shared_services_snapshot_sha256": "sha256:6ef3934b7d831c933db2eb59a971c71879b8f34f28631f4189072ce4d260cf22"
+  },
+  "accepted_witnesses": [
+    {
+      "expected": [
+        "passed",
+        1,
+        1,
+        0
+      ],
+      "frame_bytes": 489,
+      "frame_sha256": "sha256:05eb1e3847b698be8364878a1d939287db04e989f62aeeaa0744552ffeda35a5",
+      "implementation_sha256": "sha256:186c7488301550217261a31b57abc0691764660f6e691c9b595c541368fcce24",
+      "index": 0,
+      "role": "reference_witness",
+      "suite_sha256": "sha256:bc807da59141a8c4c4b3bc753f644b33f9dcc8cd3d457c4dd3fb71c7912dc602",
+      "observed_outcome": [
+        "passed",
+        1,
+        1,
+        0
+      ],
+      "receipt_sha256": "sha256:d15c09dedebb78b931e70e88ca47d955bf7be828e4b9dc1f2be78e21a42fa415",
+      "failure_kind": null
+    },
+    {
+      "expected": [
+        "failed",
+        1,
+        0,
+        1
+      ],
+      "frame_bytes": 544,
+      "frame_sha256": "sha256:d10492512c780e73a1562d84faf6eb55db88a8ceffe3efc6eaeac8c4ea50a599",
+      "implementation_sha256": "sha256:f803b2a0d12645d99d0d2acdd1e3bee0f97a9077f4355d295c3574d135832901",
+      "index": 1,
+      "role": "designated_bug_witness",
+      "suite_sha256": "sha256:bc807da59141a8c4c4b3bc753f644b33f9dcc8cd3d457c4dd3fb71c7912dc602",
+      "observed_outcome": [
+        "failed",
+        1,
+        0,
+        1
+      ],
+      "receipt_sha256": "sha256:3c3f498b9e4e7a72241c1422bf56cffa4ee0885a2f6f290f6b63166e10960328",
+      "failure_kind": "AssertionError"
+    }
+  ],
+  "denominators": {
+    "planned": 2,
+    "started": 2,
+    "retained": 2,
+    "matched": 2,
+    "distinct_witness_containers_cleaned": 2,
+    "separate_probe_containers_cleaned": 1,
+    "automatic_retries": 0
+  },
+  "historical_attempts": {
+    "prior_native_startup_refusal_retained_privately": true,
+    "prior_native_startup_refusal_issued_build_or_candidate_request": false,
+    "T068_separate_reference_attempts_preserved": true,
+    "T065_fifteen_task_evidence_unchanged": true
+  },
+  "custody": {
+    "custodian": "Florin Brunner",
+    "private_index_sha256": "sha256:250ec49e18ea1b2eff0f18bfe4f135bc575430efccd0b875d78978235682f998",
+    "private_index_file_count": 17,
+    "receipt_replay_sha256": "sha256:78c9a1e83b757b97f6774a95467a2b2c4f7d51b3d96305e0e1d4c63da29680e6",
+    "authority_replay_sha256": "sha256:a35a6d7ed124a6fc0cfd34f10f9f1058a6a07bc81ebafafbd771b3168348f0db",
+    "execution_checkout_commit": "git:259af9832ca1bb010e25b12be3adf0e91205e80a",
+    "execution_checkout_tree": "git:4728c882a6c90e6905f9b8e6c5b923675495f55e",
+    "independent_review_session": "56792fbb-00d1-4da2-8821-2a324730f993",
+    "authenticated_lease_checkpoints": 4
+  },
+  "human_material_approval": false,
+  "generation_authorized": false,
+  "research_approval": false
+}
