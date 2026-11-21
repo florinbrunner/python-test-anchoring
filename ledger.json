@@ -20763,6 +20763,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795256665,
+      "command": {
+        "action": "release",
+        "epoch": 12,
+        "note": "Independently accepted one offline COPY-only native build plan. The local invocation refused before build reservation because macOS adds __CF_USER_TEXT_ENCODING. No Docker build or candidate execution occurred. Retained exact head, staged private journal and refusal. Next is narrow reviewed environment correction in a fresh epoch.",
+        "op": "219b5dbd-6455-4977-9bd6-8b81b05f1462",
+        "session": "1251a9d1-9ce8-4506-b16b-3c666a52b755",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 12,
+        "lease": null,
+        "op": "219b5dbd-6455-4977-9bd6-8b81b05f1462",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -28190,6 +28211,18 @@
           "submitted_at": 1794090496
         },
         "task": "T011"
+      }
+    },
+    "219b5dbd-6455-4977-9bd6-8b81b05f1462": {
+      "fingerprint": "f2fee45bdb78581ef15633331d8c2fad8f87b03f06c871bf9aedfcb9e2b6fef9",
+      "result": {
+        "action": "release",
+        "epoch": 12,
+        "lease": null,
+        "op": "219b5dbd-6455-4977-9bd6-8b81b05f1462",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
       }
     },
     "221927a3-887e-4cc4-8fe6-1865dc667bb2": {
@@ -72006,20 +72039,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795259985,
-        "progress": "claimed",
-        "session": "1251a9d1-9ce8-4506-b16b-3c666a52b755",
-        "started_at": 1795256385
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
