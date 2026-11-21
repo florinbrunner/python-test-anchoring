@@ -406,20 +406,26 @@ class EvaluationRuntimeTests(unittest.TestCase):
             runtime.verify_checkpoint(checkpoint, model)
         link.unlink()
         link.symlink_to(f"../../blobs/{target.name}")
+        # Create the replacement while the original inode is still allocated.
+        replacement = self.course / "replacement-checkpoint-link"
+        replacement.symlink_to(os.readlink(link))
+        target_stat = target.stat()
+        target_identity = (target_stat.st_dev, target_stat.st_ino)
         original = runtime.os.fstat
         changed = False
 
         def relink(fd):
             nonlocal changed
-            if not changed:
+            observed = original(fd)
+            if not changed and (observed.st_dev, observed.st_ino) == target_identity:
+                replacement.replace(link)
                 changed = True
-                link.unlink()
-                link.symlink_to(f"../../blobs/{target.name}")
-            return original(fd)
+            return observed
 
         with patch.object(runtime.os, "fstat", side_effect=relink):
             with self.assertRaisesRegex(ValueError, "changed"):
                 runtime.verify_checkpoint(checkpoint, model)
+        self.assertTrue(changed)
         for altered_model in (model | {"id": runtime.MISTRAL}, model | {"tokenizer_revision": "0" * 40}):
             with self.assertRaisesRegex(ValueError, "exact observed"):
                 runtime.verify_checkpoint(checkpoint, altered_model)
