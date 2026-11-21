@@ -14753,6 +14753,60 @@
         "op": "ed02b5bc-ee5c-4ed9-8b07-c9153d19e314",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795243653,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 195,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "636672edd2fe9478b27de453173eab19ee7a7b5c7bf7b387dea4a80c18e65406",
+              "id": "issue:195",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195",
+          "version": "bf8a1834a2aeaeb5276c5f48f82501d8af818cda0aa72950ccbc9dda83fc101d"
+        },
+        "issue": 195,
+        "note": "Bounded preparation scope recorded in independently reviewed ADMIN PR #196. Lead owns required CI, exact-head integration and catalog sync. T060 keeps the paired run under its existing gates.",
+        "op": "29e36c45-4328-4340-8192-ab46a98ec8a3",
+        "session": "b17e23e6-d2af-4c12-aeb0-453d8c5ef522",
+        "task": "_intake",
+        "version": "bf8a1834a2aeaeb5276c5f48f82501d8af818cda0aa72950ccbc9dda83fc101d"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795243653,
+            "disposition": "handled",
+            "issue": 195,
+            "note": "Bounded preparation scope recorded in independently reviewed ADMIN PR #196. Lead owns required CI, exact-head integration and catalog sync. T060 keeps the paired run under its existing gates.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "636672edd2fe9478b27de453173eab19ee7a7b5c7bf7b387dea4a80c18e65406",
+                "id": "issue:195",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195",
+            "version": "bf8a1834a2aeaeb5276c5f48f82501d8af818cda0aa72950ccbc9dda83fc101d"
+          }
+        },
+        "op": "29e36c45-4328-4340-8192-ab46a98ec8a3",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -15514,13 +15568,24 @@
     },
     "195": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1795244534,
-        "session": "b17e23e6-d2af-4c12-aeb0-453d8c5ef522",
+        "at": 1795243653,
+        "disposition": "handled",
+        "issue": 195,
+        "note": "Bounded preparation scope recorded in independently reviewed ADMIN PR #196. Lead owns required CI, exact-head integration and catalog sync. T060 keeps the paired run under its existing gates.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "636672edd2fe9478b27de453173eab19ee7a7b5c7bf7b387dea4a80c18e65406",
+            "id": "issue:195",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195",
         "version": "bf8a1834a2aeaeb5276c5f48f82501d8af818cda0aa72950ccbc9dda83fc101d"
-      },
-      "receipt": null
+      }
     },
     "2": {
       "epoch": 7,
@@ -23954,6 +24019,35 @@
           "verdict": "changes"
         },
         "task": "_review"
+      }
+    },
+    "29e36c45-4328-4340-8192-ab46a98ec8a3": {
+      "fingerprint": "8292ae03adca1359bf9a601eb19d3dfef40f4356da151724d11f6f2e1be25d57",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795243653,
+            "disposition": "handled",
+            "issue": 195,
+            "note": "Bounded preparation scope recorded in independently reviewed ADMIN PR #196. Lead owns required CI, exact-head integration and catalog sync. T060 keeps the paired run under its existing gates.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "636672edd2fe9478b27de453173eab19ee7a7b5c7bf7b387dea4a80c18e65406",
+                "id": "issue:195",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/195",
+            "version": "bf8a1834a2aeaeb5276c5f48f82501d8af818cda0aa72950ccbc9dda83fc101d"
+          }
+        },
+        "op": "29e36c45-4328-4340-8192-ab46a98ec8a3",
+        "task": "_intake"
       }
     },
     "29f1894d-653f-4f97-945c-933cece1ba38": {
