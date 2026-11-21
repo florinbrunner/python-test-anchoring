@@ -20717,6 +20717,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795256334,
+      "command": {
+        "action": "release",
+        "epoch": 11,
+        "note": "Sealed exact disabled coordination executable pinning at 55818cf; 26 inert tests and scoped checks passed, refreshed launch proposal retained. No native execution, build or PR.",
+        "op": "b9de9ba8-fe74-4e4c-a5c9-63f7b5c0e862",
+        "session": "16f837fa-d8a0-4c64-b903-549ce9bd8233",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 11,
+        "lease": null,
+        "op": "b9de9ba8-fe74-4e4c-a5c9-63f7b5c0e862",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -55547,6 +55568,18 @@
         "task": "_intake"
       }
     },
+    "b9de9ba8-fe74-4e4c-a5c9-63f7b5c0e862": {
+      "fingerprint": "3a2e363616dc4645745ecf723bce5d592182a03b811c74901c2c0b82665a7065",
+      "result": {
+        "action": "release",
+        "epoch": 11,
+        "lease": null,
+        "op": "b9de9ba8-fe74-4e4c-a5c9-63f7b5c0e862",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
+    },
     "b9ff3980-482f-4cbd-a5c8-f49c374959f3": {
       "fingerprint": "78e31cf77c4d247074ce051a8759444a1d79d5d27e18b67a04d58e786643853d",
       "result": {
@@ -71930,20 +71963,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795259549,
-        "progress": "claimed",
-        "session": "16f837fa-d8a0-4c64-b903-549ce9bd8233",
-        "started_at": 1795255949
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
