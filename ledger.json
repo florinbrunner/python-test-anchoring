@@ -14128,6 +14128,62 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795233771,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 194,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "e8d096d2b1ceb241070a282acd0b3f6e3dcce2a1f347d88521109c65a979d22e",
+              "id": "issue:194",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+          "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
+        },
+        "issue": 194,
+        "op": "ab1a75e8-0339-4d14-9e0d-cb67f8fc2228",
+        "session": "9018ac2d-cefa-4017-849e-e7dd3161d765",
+        "task": "_intake",
+        "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795234671,
+            "session": "9018ac2d-cefa-4017-849e-e7dd3161d765",
+            "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795230198,
+            "disposition": "waiting",
+            "issue": 194,
+            "note": "Docker and exact retained image reverified. Florin owns explicit authorization in the lead chat for the private one-attempt T068 execution flag and plan commit. If authorized, the lead reclaims T068 and independently reviews the exact activation before the probe and 13 requests.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "6f308cea9e4bfba2241eb31c18222c417da1f594be2fc5ddfa860c8b7d0eb4ec",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "94dd7f7568e68c6cbc3a8820e36e438eeac0fe0d723bedb27cebff901a583111"
+          }
+        },
+        "op": "ab1a75e8-0339-4d14-9e0d-cb67f8fc2228",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -14867,8 +14923,13 @@
       }
     },
     "194": {
-      "epoch": 2,
-      "lease": null,
+      "epoch": 3,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795234671,
+        "session": "9018ac2d-cefa-4017-849e-e7dd3161d765",
+        "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1795230198,
@@ -45728,6 +45789,40 @@
           "submitted_at": 1794039791
         },
         "task": "T027"
+      }
+    },
+    "ab1a75e8-0339-4d14-9e0d-cb67f8fc2228": {
+      "fingerprint": "4f4b1c21a22768f0eca78b69a84b222cd2aae1265736dffd1e099d37b924a302",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795234671,
+            "session": "9018ac2d-cefa-4017-849e-e7dd3161d765",
+            "version": "be0a8379a432f6590f646be2a4482f84ce05473ccef5b730670bf7f3a11d5793"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795230198,
+            "disposition": "waiting",
+            "issue": 194,
+            "note": "Docker and exact retained image reverified. Florin owns explicit authorization in the lead chat for the private one-attempt T068 execution flag and plan commit. If authorized, the lead reclaims T068 and independently reviews the exact activation before the probe and 13 requests.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "6f308cea9e4bfba2241eb31c18222c417da1f594be2fc5ddfa860c8b7d0eb4ec",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "94dd7f7568e68c6cbc3a8820e36e438eeac0fe0d723bedb27cebff901a583111"
+          }
+        },
+        "op": "ab1a75e8-0339-4d14-9e0d-cb67f8fc2228",
+        "task": "_intake"
       }
     },
     "ab4b1adb-37a2-418e-ae92-d2c68441b97d": {
