@@ -14523,6 +14523,60 @@
         "op": "7f81681c-e4c9-4e5a-a0a7-72f110f71870",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795242035,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 5,
+        "evidence": {
+          "issue": 194,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "f5811956629366c2307e9b8cbf7c74dff310527dedf53076ac643cd8b05c26f6",
+              "id": "issue:194",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+          "version": "ab56db9fa1f49a0d7e5a5891f5012c802718319ceb9c59569dbf42a2c5ebe7be"
+        },
+        "issue": 194,
+        "note": "Lead independently reconciled the successful replacement-image probe and all 13 exact serial results. Shared services unchanged and both gates restored. Lead owns evidence integration under #191 and dependent engineering resumes through the task ledger. No owner action is pending here.",
+        "op": "a68d7707-4555-4cca-b770-8d918f21da4f",
+        "session": "d67fae16-6314-4275-a293-6fdc776b1f52",
+        "task": "_intake",
+        "version": "ab56db9fa1f49a0d7e5a5891f5012c802718319ceb9c59569dbf42a2c5ebe7be"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 5,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795242035,
+            "disposition": "handled",
+            "issue": 194,
+            "note": "Lead independently reconciled the successful replacement-image probe and all 13 exact serial results. Shared services unchanged and both gates restored. Lead owns evidence integration under #191 and dependent engineering resumes through the task ledger. No owner action is pending here.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "f5811956629366c2307e9b8cbf7c74dff310527dedf53076ac643cd8b05c26f6",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "ab56db9fa1f49a0d7e5a5891f5012c802718319ceb9c59569dbf42a2c5ebe7be"
+          }
+        },
+        "op": "a68d7707-4555-4cca-b770-8d918f21da4f",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -15263,28 +15317,23 @@
     },
     "194": {
       "epoch": 5,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795242916,
-        "session": "d67fae16-6314-4275-a293-6fdc776b1f52",
-        "version": "ab56db9fa1f49a0d7e5a5891f5012c802718319ceb9c59569dbf42a2c5ebe7be"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1795240481,
+        "at": 1795242035,
         "disposition": "handled",
         "issue": 194,
-        "note": "Corrected the agent-authored wording after Florin asked why routine fixes required authorization. The lead is implementing the packaging correction under standing authority and owns exact build and execution review. No owner action is pending on the code fix.",
+        "note": "Lead independently reconciled the successful replacement-image probe and all 13 exact serial results. Shared services unchanged and both gates restored. Lead owns evidence integration under #191 and dependent engineering resumes through the task ledger. No owner action is pending here.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "0f8987f5e4f1cb1acf5ded42b951ac4dcd71903d41a2f0dc07ccb1d695cc34ed",
+            "hash": "f5811956629366c2307e9b8cbf7c74dff310527dedf53076ac643cd8b05c26f6",
             "id": "issue:194",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
-        "version": "b26ce7c78f51dbc5ec896642d8b9566a7aa32b696849d0bdc039d56253254a85"
+        "version": "ab56db9fa1f49a0d7e5a5891f5012c802718319ceb9c59569dbf42a2c5ebe7be"
       }
     },
     "2": {
@@ -45619,6 +45668,35 @@
         "state": "leased",
         "submission": null,
         "task": "T065"
+      }
+    },
+    "a68d7707-4555-4cca-b770-8d918f21da4f": {
+      "fingerprint": "fc83c60602add23a98e3181fb0f359f1917b109f64b2ca73bb92d09a8e688d6e",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 5,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795242035,
+            "disposition": "handled",
+            "issue": 194,
+            "note": "Lead independently reconciled the successful replacement-image probe and all 13 exact serial results. Shared services unchanged and both gates restored. Lead owns evidence integration under #191 and dependent engineering resumes through the task ledger. No owner action is pending here.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "f5811956629366c2307e9b8cbf7c74dff310527dedf53076ac643cd8b05c26f6",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "ab56db9fa1f49a0d7e5a5891f5012c802718319ceb9c59569dbf42a2c5ebe7be"
+          }
+        },
+        "op": "a68d7707-4555-4cca-b770-8d918f21da4f",
+        "task": "_intake"
       }
     },
     "a6a97374-bbf4-4423-9e2b-aed2bcbab192": {
