@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "public": {
+    "task_id": "Mbpp/429",
+    "split": "development",
+    "specification": "Given two equal-length tuples of integers, return a new tuple containing their elementwise bitwise AND, preserving position and length. Empty tuples return an empty tuple.",
+    "entry_point": "and_tuples",
+    "signature": "and_tuples(test_tup1: tuple, test_tup2: tuple) -> tuple",
+    "imports": [
+      "from implementation import and_tuples"
+    ],
+    "domain": {
+      "id": "integer_tuple_and_v1",
+      "description": "Two exact Python tuples of equal finite length containing exact int elements; bool is excluded. Negative integers are permitted with Python integer bitwise semantics."
+    },
+    "output": "An exact tuple of exact integers with the same length as the two inputs."
+  },
+  "evaluator": {
+    "reference": "\ndef and_tuples(test_tup1, test_tup2):\n  return tuple(x & y for x, y in zip(test_tup1, test_tup2))\n",
+    "designated_bug": {
+      "id": "mbpp-429-rotate-right-operand-v1",
+      "category": "collection",
+      "source": "def and_tuples(test_tup1, test_tup2):\n    shifted_right = test_tup2[1:] + test_tup2[:1]\n    return tuple(x & y for x, y in zip(test_tup1, shifted_right))\n",
+      "faulty_rule": "Pairs each left position with the next right position, wrapping the last position to the beginning."
+    },
+    "witness": {
+      "args": [
+        {
+          "tuple": [
+            10,
+            7
+          ]
+        },
+        {
+          "tuple": [
+            5,
+            3
+          ]
+        }
+      ],
+      "expected": {
+        "tuple": [
+          0,
+          3
+        ]
+      },
+      "buggy_expected": {
+        "tuple": [
+          2,
+          5
+        ]
+      },
+      "independent_reason": "The inherited hand-derived witness pairs 1010 with 0101 and 0111 with 0011. The conjunctions are 0000 and 0011, yielding (0, 3). Rotating the right operand instead pairs 1010 with 0011 and 0111 with 0101, yielding (2, 5). The two exact tuples share a length and differ at both positions."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP underlying data: CC-BY-4.0 per Google Research Datasets MBPP card (https://huggingface.co/datasets/google-research-datasets/mbpp). MBPP+ release repository: Apache-2.0, retained MBPPPlus-LICENSE.txt. Credit Austin et al., Program Synthesis with Large Language Models (2021), and Liu et al., EvalPlus (2023). Preserve both source notices and identify this project’s modifications; do not treat release metadata as relicensing original material.",
+      "changes": "Task Mbpp/429 only. Preserves the retained proposal, canonical reference bytes and original input records. The inherited hand-derived witness predates this candidate collection defect. Codex authored the prospective defect and typed paired witness plan from the retained exposed records. Paired witness execution and final human material acceptance are pending."
+    },
+    "rejected_ambiguities": [
+      "The upstream contract asserts tuple types and equal lengths but not element types; the proposed exact-integer restriction and Boolean exclusion require human review.",
+      "Exclude the two Boolean-containing upstream cases from the proposed exact-integer domain and retain them in the upstream-only count.",
+      "The separate typed reference controls and the prospective paired witness are outside the 116 original upstream inputs."
+    ],
+    "exposure": [
+      "November 7, 2026: fifth frozen-order candidate Mbpp/429 body inspected by Aarnav Codex author; permanent development exposure.",
+      "November 21, 2026: Florin Codex inspected the already exposed retained development packet as inert data. No additional candidate identity, held-out source, generated suite, model output or score entered this material.",
+      "The exact 30 previously exposed development identities remain excluded from evaluation."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/2",
+      "Mbpp/3",
+      "Mbpp/4",
+      "Mbpp/601",
+      "Mbpp/555",
+      "Mbpp/77",
+      "Mbpp/100",
+      "Mbpp/567",
+      "Mbpp/429",
+      "Mbpp/57",
+      "Mbpp/226",
+      "Mbpp/773",
+      "Mbpp/308",
+      "Mbpp/554",
+      "Mbpp/11",
+      "Mbpp/608",
+      "Mbpp/282",
+      "Mbpp/389",
+      "Mbpp/239",
+      "Mbpp/797",
+      "Mbpp/84",
+      "Mbpp/247",
+      "Mbpp/558",
+      "Mbpp/86",
+      "Mbpp/626",
+      "Mbpp/732",
+      "Mbpp/284",
+      "Mbpp/579",
+      "Mbpp/751",
+      "Mbpp/807"
+    ]
+  },
+  "reviews": []
+}

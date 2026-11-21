@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "task": "T060",
+  "material_task_id": "Mbpp/429",
+  "status": "Inert projection for independent review. No runtime reads this record and no admission changed.",
+  "build_authorized": false,
+  "execution_authorized": false,
+  "generation_authorized": false,
+  "inputs": [
+    {
+      "path": "records/curation/development-materials-mbpp429/qualification-handoff.json",
+      "sha256": "sha256:06d45af935a024175ff5132a8003b25e1522a8baab8d972f74fd7c56d34dbc6a"
+    },
+    {
+      "path": "records/curation/development-materials-mbpp429/mbpp-429-development.json",
+      "sha256": "sha256:7d94042c7b3fdf866df7dc802f9b1658ccb4e2c7e1bba38ccc93fe63c40d0d50"
+    }
+  ],
+  "policy_precedents": [
+    {
+      "path": "src/test_anchoring/execution/curation_types.py",
+      "sha256": "sha256:2c6ecd854b343820baa829ecf45a44aba125b2c2b972fe36123a8db22a29363f"
+    },
+    {
+      "path": "src/test_anchoring/execution/implementation_registry.py",
+      "sha256": "sha256:6b453bcb3ea502595a23447d6f53007d2db62d5d375e86a09501835f0f7bb76a"
+    },
+    {
+      "path": "src/test_anchoring/execution/restricted_runtime.py",
+      "sha256": "sha256:0b610ba037c335f520df75bf94321f759bdcdcc08f6ea4f30188f6da1782b26c"
+    },
+    {
+      "path": "src/test_anchoring/execution/restricted_report.py",
+      "sha256": "sha256:79b34bc114d9ce471ead1b3c4a9b752999e90f53e027d97b053fc15c87e72db0"
+    },
+    {
+      "path": "config/sandbox/development-materials-batch02_entry.py",
+      "sha256": "sha256:66ced587969bf5724445611a9fcae5015ecee580b4df21295415f7a86be8f3ec"
+    }
+  ],
+  "registry": {
+    "payload": {
+      "version": 1,
+      "entries": [
+        {
+          "implementation_sha256": "186c7488301550217261a31b57abc0691764660f6e691c9b595c541368fcce24",
+          "public_functions": [
+            "and_tuples"
+          ]
+        },
+        {
+          "implementation_sha256": "f803b2a0d12645d99d0d2acdd1e3bee0f97a9077f4355d295c3574d135832901",
+          "public_functions": [
+            "and_tuples"
+          ]
+        }
+      ]
+    },
+    "encoded_sha256": "sha256:3b672cd973043203cc8ca7718d1747ba95a09fec2da2f665c5092c832adfd15a",
+    "image_path": "config/sandbox/implementation-registry.json"
+  },
+  "image_schema": {
+    "payload": {
+      "version": 1,
+      "materials": [
+        {
+          "task_id": "Mbpp/429",
+          "image_path": "config/development-materials-mbpp429/image-materials/mbpp-429-development.json",
+          "record_sha256": "sha256:7d94042c7b3fdf866df7dc802f9b1658ccb4e2c7e1bba38ccc93fe63c40d0d50",
+          "material_sha256": "sha256:da19e0279651551c4e4ff227d803ba3cbbbc1c13ee3c1c7cd46c63a04f78f5e2"
+        }
+      ]
+    },
+    "encoded_sha256": "sha256:47ca500a33b57ae3a9fd328be6e0011c7c06559da77688908618c30293d313b6",
+    "image_path": "config/development-materials-mbpp429/schema-materials.json"
+  },
+  "admission": {
+    "projected_grammar": "restricted-curation-types-batch02-v1",
+    "projected_report_kind": "restricted_pytest_curation_types_batch02_v1",
+    "pairs": [
+      {
+        "request_index": 0,
+        "suite_sha256": "sha256:bc807da59141a8c4c4b3bc753f644b33f9dcc8cd3d457c4dd3fb71c7912dc602",
+        "implementation_sha256": "sha256:186c7488301550217261a31b57abc0691764660f6e691c9b595c541368fcce24",
+        "public_functions": [
+          "and_tuples"
+        ],
+        "current_grammar": "restricted-pytest-v1-candidate"
+      },
+      {
+        "request_index": 1,
+        "suite_sha256": "sha256:bc807da59141a8c4c4b3bc753f644b33f9dcc8cd3d457c4dd3fb71c7912dc602",
+        "implementation_sha256": "sha256:f803b2a0d12645d99d0d2acdd1e3bee0f97a9077f4355d295c3574d135832901",
+        "public_functions": [
+          "and_tuples"
+        ],
+        "current_grammar": "restricted-pytest-v1-candidate"
+      }
+    ],
+    "required_binding": "For a separately reviewed route, use these exact pairs and the same registry digest in the isolated admission and scoped host report verification. Reuse the existing Batch02 grammar, with no additional syntax, wildcard, path override or caller-selected mode."
+  },
+  "required_image_check": "Bind the exact material to a one-record, image-only schema preflight derived from T065 before any request. Preserve the existing T065 material count and the historic T068 registry and image."
+}

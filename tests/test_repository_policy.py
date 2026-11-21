@@ -2223,3 +2223,67 @@ class Batch04AdmissionScannerTests(unittest.TestCase):
             line = next(index for index, text in enumerate(path.read_text().splitlines(), 1) if value in text)
             entry.update(line_number=line, hashed_secret=hashlib.sha1(value[7:].encode()).hexdigest())
             self.assertFalse(verified_batch04_admission_finding(plan_name, entry, root, expected))
+
+
+class Mbpp429WitnessScannerTests(unittest.TestCase):
+    def test_binds_only_the_three_exact_structured_fields(self):
+        from scripts.curation import prepare_mbpp429_witness as witness
+        from scripts.quality import ROOT, verified_mbpp429_witness_finding
+
+        _, projection, material, handoff = witness.verified_records()
+        additions = {
+            witness.MATERIAL: [("asset_sha256", material["evaluator"]["provenance"]["asset_sha256"])],
+            witness.PROJECTION: [
+                ("implementation_sha256", entry["implementation_sha256"])
+                for entry in projection["registry"]["payload"]["entries"]
+            ],
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            for name in [witness.MATERIAL, witness.PROJECTION, witness.HANDOFF] + [
+                source["path"] for source in handoff["source_records"]
+            ]:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / name).read_bytes())
+            for name, expected in additions.items():
+                path = root / name
+                original = path.read_bytes()
+                lines = original.decode().splitlines()
+                for field, value in expected:
+                    (line,) = [
+                        index
+                        for index, raw in enumerate(lines, 1)
+                        if raw.strip().rstrip(",") == f'"{field}": "{value}"'
+                    ]
+                    finding = {
+                        "type": "Hex High Entropy String",
+                        "hashed_secret": hashlib.sha1(value.encode()).hexdigest(),
+                        "line_number": line,
+                    }
+                    self.assertTrue(verified_mbpp429_witness_finding(name, finding, root))
+                    for replacement in (
+                        {"line_number": 1},
+                        {"line_number": True},
+                        {"hashed_secret": "0" * 40},
+                        {"type": "Secret Keyword"},
+                    ):
+                        self.assertFalse(verified_mbpp429_witness_finding(name, finding | replacement, root))
+                    for tampered in (
+                        original.replace(value.encode(), b"f" * 64, 1),
+                        original.replace(f'"{field}":'.encode(), b'"unrelated":', 1),
+                        original.replace(
+                            f'"{field}": "{value}"'.encode(),
+                            f'"{field}": "{value}", "{field}": "{value}"'.encode(),
+                            1,
+                        ),
+                    ):
+                        path.write_bytes(tampered)
+                        self.assertFalse(verified_mbpp429_witness_finding(name, finding, root))
+                    path.write_bytes(original)
+                    self.assertFalse(verified_mbpp429_witness_finding("unaffiliated.json", finding, root))
+                    retained = root / handoff["source_records"][0]["path"]
+                    retained_raw = retained.read_bytes()
+                    retained.write_bytes(retained_raw + b" ")
+                    self.assertFalse(verified_mbpp429_witness_finding(name, finding, root))
+                    retained.write_bytes(retained_raw)
