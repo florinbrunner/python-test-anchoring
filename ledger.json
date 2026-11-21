@@ -20947,6 +20947,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795257944,
+      "command": {
+        "action": "release",
+        "epoch": 16,
+        "note": "Sealed disabled input-free probe kernel at ffde6f7 and non-runnable inert projection. Two focused tests and scoped quality passed. Detached native gateway remains pending. No launch, Docker or publication.",
+        "op": "2af4bbca-eb83-4098-963b-eea6cf8a6774",
+        "session": "da226c53-fd9c-48f8-ada4-35fd8eaf148b",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 16,
+        "lease": null,
+        "op": "2af4bbca-eb83-4098-963b-eea6cf8a6774",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -31145,6 +31166,18 @@
         },
         "op": "2aed4d67-58c5-4f2b-91db-1c5e258db205",
         "task": "_intake"
+      }
+    },
+    "2af4bbca-eb83-4098-963b-eea6cf8a6774": {
+      "fingerprint": "dddd9e3428073e3eadaa2737db0c17004108d4182d308c13fa06ea3525181a7c",
+      "result": {
+        "action": "release",
+        "epoch": 16,
+        "lease": null,
+        "op": "2af4bbca-eb83-4098-963b-eea6cf8a6774",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
       }
     },
     "2b176631-de9f-4af7-bee7-e90d87fd55f7": {
@@ -72310,20 +72343,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795261288,
-        "progress": "claimed",
-        "session": "da226c53-fd9c-48f8-ada4-35fd8eaf148b",
-        "started_at": 1795257688
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
