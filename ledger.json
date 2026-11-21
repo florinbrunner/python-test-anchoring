@@ -19911,6 +19911,50 @@
         "op": "76ad2b98-2516-432d-80b8-07dd897cbbf7",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795249792,
+      "command": {
+        "action": "submit",
+        "epoch": 14,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "f7327f1f-0507-4e4e-999f-f9200c52f993",
+          "base": "main",
+          "epoch": 14,
+          "head": "84463ab374079d746110647b8e96ac8cef84e246",
+          "merge_commit": "31d8ba9ba4908414545ac1d2c81ae31fb7713180",
+          "merged": false,
+          "pr": 200,
+          "same_repository": true,
+          "state": "open",
+          "task": "T068"
+        },
+        "op": "70127d06-18d3-40c6-b353-b7191c74cd41",
+        "pr": 200,
+        "session": "f7327f1f-0507-4e4e-999f-f9200c52f993",
+        "task": "T068"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 14,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795252829,
+          "progress": "claimed",
+          "session": "f7327f1f-0507-4e4e-999f-f9200c52f993",
+          "started_at": 1795249229
+        },
+        "op": "70127d06-18d3-40c6-b353-b7191c74cd41",
+        "state": "review",
+        "submission": {
+          "head": "84463ab374079d746110647b8e96ac8cef84e246",
+          "pr": 200,
+          "submitted_at": 1795249792
+        },
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -42193,6 +42237,28 @@
         },
         "op": "6ff638ab-377e-4d19-b089-f1528585107c",
         "task": "_intake"
+      }
+    },
+    "70127d06-18d3-40c6-b353-b7191c74cd41": {
+      "fingerprint": "883bafd07554a40a99c1c7364fa353196d46f6a14749311e07bceb656816ac0a",
+      "result": {
+        "action": "submit",
+        "epoch": 14,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795252829,
+          "progress": "claimed",
+          "session": "f7327f1f-0507-4e4e-999f-f9200c52f993",
+          "started_at": 1795249229
+        },
+        "op": "70127d06-18d3-40c6-b353-b7191c74cd41",
+        "state": "review",
+        "submission": {
+          "head": "84463ab374079d746110647b8e96ac8cef84e246",
+          "pr": 200,
+          "submitted_at": 1795249792
+        },
+        "task": "T068"
       }
     },
     "7031ee58-d398-4a99-8b06-9519739dd437": {
@@ -71009,8 +71075,12 @@
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "84463ab374079d746110647b8e96ac8cef84e246",
+        "pr": 200,
+        "submitted_at": 1795249792
+      },
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     },
     "T069": {
