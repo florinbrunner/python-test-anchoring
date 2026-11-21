@@ -14446,6 +14446,27 @@
         "submission": null,
         "task": "T068"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795241991,
+      "command": {
+        "action": "release",
+        "epoch": 11,
+        "note": "Offline replacement image and one isolated validation passed: fresh probe, 13/13 exact rows, 120/120, all 14 cleaned, unchanged existing services. Custody sealed execution-approval-02, gates restored 5875870. Disabled-only handoff 221f9c5; full check requires isolated route before submission. Lead can reconcile T060 separately.",
+        "op": "9ebc93d1-d4b5-4206-a3e7-24bbf6c2a8c9",
+        "session": "5dad0157-b542-4833-8945-e6cee18b4e17",
+        "task": "T068"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 11,
+        "lease": null,
+        "op": "9ebc93d1-d4b5-4206-a3e7-24bbf6c2a8c9",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
     }
   ],
   "intake": {
@@ -44239,6 +44260,18 @@
         "task": "_intake"
       }
     },
+    "9ebc93d1-d4b5-4206-a3e7-24bbf6c2a8c9": {
+      "fingerprint": "d19db16a1a8cec7a79f72b22efe7945b8b7e7a443f60226cf3fc1e46666904d4",
+      "result": {
+        "action": "release",
+        "epoch": 11,
+        "lease": null,
+        "op": "9ebc93d1-d4b5-4206-a3e7-24bbf6c2a8c9",
+        "state": "ready",
+        "submission": null,
+        "task": "T068"
+      }
+    },
     "9f0b4b22-a9ac-4ec7-b0da-298946e5948e": {
       "fingerprint": "162aacdd5e2c3b79c237feab447fade5bce433476bb0d4b27206edd613c6162d",
       "result": {
@@ -64913,20 +64946,14 @@
       "id": "T068",
       "issue": 191,
       "lane": "execution",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795244944,
-        "progress": "Single reviewed offline build-02 complete with exact image 44e2ebdb and unchanged shared services; both gates restored at 80829c3. Sealing raw custody and preparing disabled execution binding for a separate review. No candidate execution.",
-        "session": "5dad0157-b542-4833-8945-e6cee18b4e17",
-        "started_at": 1795240389
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "curation-validation",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Validate the exact approved Mbpp/429 reference cases in isolation"
     }
