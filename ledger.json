@@ -20487,6 +20487,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795253741,
+      "command": {
+        "action": "release",
+        "epoch": 6,
+        "note": "Retained exact disabled witness custody/staging checkpoint at 07f29f9; ten inert tests, lint, types and scoped secret scanner passed. Next disabled BuildControl producer and exact independent review. No build, execution or PR.",
+        "op": "61db5169-bd36-4ee8-ad8e-c23157172001",
+        "session": "238c1381-69fd-4f2d-8b45-1372fa2a68c4",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 6,
+        "lease": null,
+        "op": "61db5169-bd36-4ee8-ad8e-c23157172001",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -39496,6 +39517,18 @@
         },
         "op": "61652bf2-ae2d-4d8a-a839-cc5c3ad082d0",
         "task": "_intake"
+      }
+    },
+    "61db5169-bd36-4ee8-ad8e-c23157172001": {
+      "fingerprint": "2050aca8992e706f3e27b14618b8c583fce8ab6bd00e65c5bced8faa6ea22720",
+      "result": {
+        "action": "release",
+        "epoch": 6,
+        "lease": null,
+        "op": "61db5169-bd36-4ee8-ad8e-c23157172001",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
       }
     },
     "61e08ce3-162d-4204-bd40-6e1ecdc3adea": {
@@ -71550,20 +71583,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795257007,
-        "progress": "claimed",
-        "session": "238c1381-69fd-4f2d-8b45-1372fa2a68c4",
-        "started_at": 1795253407
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
