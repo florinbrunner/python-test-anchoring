@@ -14398,6 +14398,27 @@
         "submission": null,
         "task": "T012"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795240922,
+      "command": {
+        "action": "release",
+        "epoch": 5,
+        "note": "Deterministic T009-based donor matching retained at local 869f7d1; three new inert matcher fixtures, 23 existing synthetic tests, repository quality and four lock audits passed. Aarnav retains scientific custody. Lead reviews the bounded helper before adoption; actual frozen approved inventory, variants and matching remain outstanding. No submitted PR or task completion.",
+        "op": "0f574415-e8c6-4e95-8ce8-098dbd782b9c",
+        "session": "77febf0b-b761-4d93-8e01-9a651892686a",
+        "task": "T012"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 5,
+        "lease": null,
+        "op": "0f574415-e8c6-4e95-8ce8-098dbd782b9c",
+        "state": "ready",
+        "submission": null,
+        "task": "T012"
+      }
     }
   ],
   "intake": {
@@ -18608,6 +18629,18 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "0f574415-e8c6-4e95-8ce8-098dbd782b9c": {
+      "fingerprint": "ad36f8399f279ba8adc9d26b0c1bd1f600c8d5a562392483d40222611e4f32b5",
+      "result": {
+        "action": "release",
+        "epoch": 5,
+        "lease": null,
+        "op": "0f574415-e8c6-4e95-8ce8-098dbd782b9c",
+        "state": "ready",
+        "submission": null,
+        "task": "T012"
       }
     },
     "10a0eb2e-bc79-4ee1-a274-14c76d4817a3": {
@@ -62283,19 +62316,13 @@
       "id": "T012",
       "issue": 12,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795244147,
-        "progress": "claimed",
-        "session": "77febf0b-b761-4d93-8e01-9a651892686a",
-        "started_at": 1795240547
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P1",
       "resources": [
         "evaluation-curation"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare 100 evaluation tasks and balanced two-variant panel"
     },
