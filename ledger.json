@@ -20441,6 +20441,27 @@
         "op": "9993ec55-e49b-44cd-95fe-22f7a124f536",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795253161,
+      "command": {
+        "action": "release",
+        "epoch": 5,
+        "note": "Retained disabled witness metadata and inert evidence reconciliation at 7261e2d; six focused tests, lint, types and scoped scanner passed. Next independent review and private cached-build wiring. No build, execution or PR.",
+        "op": "880e1434-7be4-4e20-8e17-21db7180db8b",
+        "session": "90c44525-e3f4-4127-b6f2-7139594699a2",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 5,
+        "lease": null,
+        "op": "880e1434-7be4-4e20-8e17-21db7180db8b",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -46850,6 +46871,18 @@
         "task": "_intake"
       }
     },
+    "880e1434-7be4-4e20-8e17-21db7180db8b": {
+      "fingerprint": "e3529c9425d2d610fa7bc96a26f41ed1803dfb308fc5f8a7b3f4f682137bea25",
+      "result": {
+        "action": "release",
+        "epoch": 5,
+        "lease": null,
+        "op": "880e1434-7be4-4e20-8e17-21db7180db8b",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
+    },
     "8814c606-49e7-4a63-802c-85bceb61ad41": {
       "fingerprint": "7effc0259d7435ade39d259349d779d0b602a13fec232af78c4cc6b2ef616bdf",
       "result": {
@@ -71474,20 +71507,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795256369,
-        "progress": "claimed",
-        "session": "90c44525-e3f4-4127-b6f2-7139594699a2",
-        "started_at": 1795252769
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
