@@ -20533,6 +20533,27 @@
         "submission": null,
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795254093,
+      "command": {
+        "action": "release",
+        "epoch": 7,
+        "note": "Retained exact disabled witness build-control schedule/custody at c5003a5; 12 inert tests, lint, types and scoped scanner passed. Producer wiring still pending. No Docker, execution or PR.",
+        "op": "e5ca4a37-021e-4fd5-a617-5ec6ce62e224",
+        "session": "e0593a30-80e7-4ac9-af36-b43ae356a8c4",
+        "task": "T060"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 7,
+        "lease": null,
+        "op": "e5ca4a37-021e-4fd5-a617-5ec6ce62e224",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
     }
   ],
   "intake": {
@@ -62397,6 +62418,18 @@
         "task": "T038"
       }
     },
+    "e5ca4a37-021e-4fd5-a617-5ec6ce62e224": {
+      "fingerprint": "4321d383917bdd599fadc56ed6d4f38a02b568711f40bc1a4fa8da2d56723cce",
+      "result": {
+        "action": "release",
+        "epoch": 7,
+        "lease": null,
+        "op": "e5ca4a37-021e-4fd5-a617-5ec6ce62e224",
+        "state": "ready",
+        "submission": null,
+        "task": "T060"
+      }
+    },
     "e5ee9378-5909-4259-91b7-39fa7c29aa94": {
       "fingerprint": "b5ea36cf1a9bf0e9eee3973ce74bcede75714972667f13179134a35fb063a6c1",
       "result": {
@@ -71626,20 +71659,14 @@
       "id": "T060",
       "issue": null,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795257443,
-        "progress": "claimed",
-        "session": "e0593a30-80e7-4ac9-af36-b43ae356a8c4",
-        "started_at": 1795253843
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "development-technical-closure",
         "execution-contract"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Complete immutable development technical materials and exposure closure"
     },
