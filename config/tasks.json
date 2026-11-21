@@ -2201,5 +2201,40 @@
     "gate": null,
     "milestone": "M2",
     "issue": 191
+  },
+  {
+    "id": "T069",
+    "title": "Prepare the exact Mbpp/429 typed witness pair",
+    "lane": "execution",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T035",
+      "T065"
+    ],
+    "allowed_paths": [
+      "records/curation/development-materials-mbpp429/mbpp-429-development.json",
+      "records/curation/development-materials-mbpp429/qualification-handoff.json",
+      "records/curation/development-materials-mbpp429/pair-admission-projection.json",
+      "scripts/curation/prepare_mbpp429_witness.py",
+      "config/sandbox/mbpp429_witness_entry.py",
+      "tests/curation/test_prepare_mbpp429_witness.py",
+      "scripts/quality.py",
+      "tests/test_repository_policy.py",
+      "docs/operations/curation-validation.md"
+    ],
+    "resources": [
+      "development-technical-closure",
+      "execution-contract"
+    ],
+    "acceptance": [
+      "Adopt the independently reviewed inert T060 e4 material, handoff and projection at ddeee60486d5e1e68a62b4aa84038857a9ab9758, using only the retained T011 source at 530299cfe6f33a37b74dd2fe745765f7bff72be2. Preserve both implementations, the typed witness, both expected outcomes and the empty observation and human-review fields. Preserve the original T060 attempts, the T065 fifteen-task scope, T068 reference-only evidence, exposure and denominators.",
+      "Prepare a disabled task-local image and matching host report verification scope for the two exact witness pairs only. Reuse the Batch02 grammar and report kind, the two-entry implementation registry and a one-record T065-style image-only schema preflight. Keep the tracked historical 49-pair table, shared runtime, global registry and activation files unchanged. Verify exact digests, ordinary fallback for unrelated pairs, and refusal of identity drift using inert or synthetic checks. No new grammar syntax, wildcard, caller-selected mode or host candidate parsing, compilation, import, collection or execution.",
+      "Scope scanner verification to the original source asset SHA-256 and the two implementation digests in the exact structured Mbpp/429 fields. Verify the asset against immutable upstream provenance and recompute the implementation digests from the bound material bytes. Reject changed, duplicate, misplaced or unaffiliated findings. Add focused verifier and routing tests. Run make check and make audit with independent exact-head review and required CI.",
+      "Preparation supplies no build, probe, candidate run, technical qualification, human verdict, scientific acceptance or generation authority. T060 owns the eventual witness run and evidence adoption after separately reviewed exact image and host verification, accepted T068 reference evidence and affirmative activation. Retain existing isolation limits and quarantine. Keep T060, T068, T011, T013 and their dependency and acceptance records unchanged."
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": 195
   }
 ]
