@@ -24232,6 +24232,50 @@
         "op": "7b4648a6-abf6-4e59-a26a-8a8965f72113",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795324929,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "2a3314eb-bb1a-466b-a966-4ddd5361d6b4",
+          "base": "main",
+          "epoch": null,
+          "head": "c1862c57f8a39b9fccccad9e298d1a04007dc5c2",
+          "merge_commit": "09a533d959c36c8f6bde853f970b459a9f86a3be",
+          "merged": false,
+          "pr": 205,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "c1862c57f8a39b9fccccad9e298d1a04007dc5c2",
+        "note": "Independent review reproduced the full A/B/C/D admission failure under the registered A/B contrast and verified contracts and an exact simulated ledger sync. Only P0 T073 and its dependency on unstarted T013 are added. Evaluation, panel, run and spending gates remain in force. Required hosted CI still applies.",
+        "op": "55fce367-d0f3-4724-b4bd-27e71069049a",
+        "pr": 205,
+        "session": "3c62fb7f-41ce-40d5-8b5a-86d23fe049a1",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "55fce367-d0f3-4724-b4bd-27e71069049a",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795324929,
+          "fix_rounds": 0,
+          "head": "c1862c57f8a39b9fccccad9e298d1a04007dc5c2",
+          "note": "Independent review reproduced the full A/B/C/D admission failure under the registered A/B contrast and verified contracts and an exact simulated ledger sync. Only P0 T073 and its dependency on unstarted T013 are added. Evaluation, panel, run and spending gates remain in force. Required hosted CI still applies.",
+          "pr": 205,
+          "recoveries": 0,
+          "session": "3c62fb7f-41ce-40d5-8b5a-86d23fe049a1",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -41574,6 +41618,26 @@
         },
         "op": "55e495d6-c561-4fbf-9234-acaa9dcbea4e",
         "task": "_intake"
+      }
+    },
+    "55fce367-d0f3-4724-b4bd-27e71069049a": {
+      "fingerprint": "c8c68610951c99685bc8b024433d5a98798f0278bccb70906846c9287c235bfd",
+      "result": {
+        "action": "review",
+        "op": "55fce367-d0f3-4724-b4bd-27e71069049a",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795324929,
+          "fix_rounds": 0,
+          "head": "c1862c57f8a39b9fccccad9e298d1a04007dc5c2",
+          "note": "Independent review reproduced the full A/B/C/D admission failure under the registered A/B contrast and verified contracts and an exact simulated ledger sync. Only P0 T073 and its dependency on unstarted T013 are added. Evaluation, panel, run and spending gates remain in force. Required hosted CI still applies.",
+          "pr": 205,
+          "recoveries": 0,
+          "session": "3c62fb7f-41ce-40d5-8b5a-86d23fe049a1",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "561d9e19-51c0-45ff-91ca-6b0c1b3b5ef0": {
@@ -72871,6 +72935,18 @@
       "recoveries": 0,
       "session": "abb264bb-ac57-4994-b9f8-92c390849642",
       "task": "T071",
+      "verdict": "accept"
+    },
+    "205": {
+      "actor": "florinbrunner",
+      "at": 1795324929,
+      "fix_rounds": 0,
+      "head": "c1862c57f8a39b9fccccad9e298d1a04007dc5c2",
+      "note": "Independent review reproduced the full A/B/C/D admission failure under the registered A/B contrast and verified contracts and an exact simulated ledger sync. Only P0 T073 and its dependency on unstarted T013 are added. Evaluation, panel, run and spending gates remain in force. Required hosted CI still applies.",
+      "pr": 205,
+      "recoveries": 0,
+      "session": "3c62fb7f-41ce-40d5-8b5a-86d23fe049a1",
+      "task": "ADMIN",
       "verdict": "accept"
     },
     "32": {
