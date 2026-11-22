@@ -348,7 +348,8 @@
       "T041",
       "T060",
       "T067",
-      "T066"
+      "T066",
+      "T073"
     ],
     "allowed_paths": [
       "config/research.json",
@@ -2321,6 +2322,31 @@
     ],
     "gate": null,
     "milestone": "M3",
+    "issue": null
+  },
+  {
+    "id": "T073",
+    "title": "Admit the full A/B/C/D evaluation schedule with the fixed A/B contrast",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T047"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/evaluation_runtime.py",
+      "tests/inference/test_evaluation_runtime.py"
+    ],
+    "resources": [
+      "inference-runtime"
+    ],
+    "acceptance": [
+      "Use the registered generation condition set to validate every evaluation task's A/B/C/D coverage on the primary and second-model runtime routes. Preserve the A/B primary comparison, exact population size, every registered seed, and the separate secondary adapter. Do not add another scientific or configuration setting.",
+      "Cover the actual A/B analysis configuration with the complete A/B/C/D generation schedule in inert tests, including a full 100-task admission fixture and rejection of an A/B-only or otherwise incomplete schedule before reservation or model construction.",
+      "Preserve existing authorization, compatibility, budget, shard selection, failure and retry boundaries. Run focused inert checks, make check and make audit with independent exact-head review and required CI. No model loads, research generation, compatibility approval, GPU allocation, spending or changes to the panel, release, scoring or protocol gates."
+    ],
+    "gate": null,
+    "milestone": "M2",
     "issue": null
   }
 ]
