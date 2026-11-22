@@ -27211,6 +27211,69 @@
         "op": "41317918-caa6-4546-b09d-0aa259d4f2c4",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795326771,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 16,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "f058a7cfbb1b9c81757f588a6b9c593c08f680b72511afde401331461ae2a539",
+              "id": "issue:16",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "3b7cc491ac8d75ac1f4a5ef245b539ccbbca721a27b91ba199ab8f440fb3f0b1",
+              "id": 7074620553,
+              "updated_at": "2026-11-22T05:12:50Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16#issuecomment-7074620553"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16",
+          "version": "d13f875e014fee75c9aeae8f4e298caaa55317e0d748533839ce8045f6755198"
+        },
+        "issue": 16,
+        "op": "8d3765b2-5911-4405-be8a-9ea62c9f028b",
+        "session": "6cc3bc2d-a6da-4e1d-a51b-2fbaff7ef0b4",
+        "task": "_intake",
+        "version": "d13f875e014fee75c9aeae8f4e298caaa55317e0d748533839ce8045f6755198"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795327671,
+            "session": "6cc3bc2d-a6da-4e1d-a51b-2fbaff7ef0b4",
+            "version": "d13f875e014fee75c9aeae8f4e298caaa55317e0d748533839ce8045f6755198"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794928011,
+            "disposition": "handled",
+            "issue": 16,
+            "note": "Reviewed managed scope reflecting adopted staged-freeze amendment. Christopher retains full Mistral and BugsInPy replication; actual runtime and budget confirmation remain before launch. No owner reply, scope cut or run authority inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "f058a7cfbb1b9c81757f588a6b9c593c08f680b72511afde401331461ae2a539",
+                "id": "issue:16",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16",
+            "version": "62f558b018bdcb48679de69b86d96d314b06a77caffb717f6b1c5b9917cef2b5"
+          }
+        },
+        "op": "8d3765b2-5911-4405-be8a-9ea62c9f028b",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -27810,8 +27873,13 @@
       }
     },
     "16": {
-      "epoch": 2,
-      "lease": null,
+      "epoch": 3,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795327671,
+        "session": "6cc3bc2d-a6da-4e1d-a51b-2fbaff7ef0b4",
+        "version": "d13f875e014fee75c9aeae8f4e298caaa55317e0d748533839ce8045f6755198"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794928011,
@@ -55377,6 +55445,40 @@
           "receipt": null
         },
         "op": "8d3331ea-124c-43f4-80fb-ad6f685fc517",
+        "task": "_intake"
+      }
+    },
+    "8d3765b2-5911-4405-be8a-9ea62c9f028b": {
+      "fingerprint": "ec3732c13ee6f09ae44632ad0b358f9bb41d808dd790f99d7c98b912a38e7ad0",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795327671,
+            "session": "6cc3bc2d-a6da-4e1d-a51b-2fbaff7ef0b4",
+            "version": "d13f875e014fee75c9aeae8f4e298caaa55317e0d748533839ce8045f6755198"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794928011,
+            "disposition": "handled",
+            "issue": 16,
+            "note": "Reviewed managed scope reflecting adopted staged-freeze amendment. Christopher retains full Mistral and BugsInPy replication; actual runtime and budget confirmation remain before launch. No owner reply, scope cut or run authority inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "f058a7cfbb1b9c81757f588a6b9c593c08f680b72511afde401331461ae2a539",
+                "id": "issue:16",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16",
+            "version": "62f558b018bdcb48679de69b86d96d314b06a77caffb717f6b1c5b9917cef2b5"
+          }
+        },
+        "op": "8d3765b2-5911-4405-be8a-9ea62c9f028b",
         "task": "_intake"
       }
     },
