@@ -21307,6 +21307,50 @@
         },
         "task": "T060"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795311630,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "5ff5889d-a895-4f67-970f-6780352c8891",
+          "base": "main",
+          "epoch": null,
+          "head": "ace59f1f431528e8f352a4f967f0136cc95b628b",
+          "merge_commit": "a74b1581e0278d4572143add1c491e9811061fd8",
+          "merged": false,
+          "pr": 203,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "ace59f1f431528e8f352a4f967f0136cc95b628b",
+        "note": "Fresh reviewer inspected the complete catalog-only diff and verified DAG, ownership and repository checks. T071 preserves the full 1200-cell manifest, full 600 A/B outcomes, current all-120 human releases, exact provenance and existing estimator. T072 removes the all-analyses dependency for the headline; T019 retains T018 and adopts that same headline. Delivery and launch controls are unchanged.",
+        "op": "6d35be3d-a715-4aec-88cd-908bf57b0af2",
+        "pr": 203,
+        "session": "18854696-b624-4ee7-8ded-65b719bce341",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "6d35be3d-a715-4aec-88cd-908bf57b0af2",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795311630,
+          "fix_rounds": 0,
+          "head": "ace59f1f431528e8f352a4f967f0136cc95b628b",
+          "note": "Fresh reviewer inspected the complete catalog-only diff and verified DAG, ownership and repository checks. T071 preserves the full 1200-cell manifest, full 600 A/B outcomes, current all-120 human releases, exact provenance and existing estimator. T072 removes the all-analyses dependency for the headline; T019 retains T018 and adopts that same headline. Delivery and launch controls are unchanged.",
+          "pr": 203,
+          "recoveries": 0,
+          "session": "18854696-b624-4ee7-8ded-65b719bce341",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -42911,6 +42955,26 @@
         "state": "leased",
         "submission": null,
         "task": "T054"
+      }
+    },
+    "6d35be3d-a715-4aec-88cd-908bf57b0af2": {
+      "fingerprint": "88632420a03a3bd06afd7ed5b3eb254edc745558c413382bcd9ad7809c1051ca",
+      "result": {
+        "action": "review",
+        "op": "6d35be3d-a715-4aec-88cd-908bf57b0af2",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795311630,
+          "fix_rounds": 0,
+          "head": "ace59f1f431528e8f352a4f967f0136cc95b628b",
+          "note": "Fresh reviewer inspected the complete catalog-only diff and verified DAG, ownership and repository checks. T071 preserves the full 1200-cell manifest, full 600 A/B outcomes, current all-120 human releases, exact provenance and existing estimator. T072 removes the all-analyses dependency for the headline; T019 retains T018 and adopts that same headline. Delivery and launch controls are unchanged.",
+          "pr": 203,
+          "recoveries": 0,
+          "session": "18854696-b624-4ee7-8ded-65b719bce341",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "6d44e7b2-2c08-4034-a6ca-63f7ca7454db": {
@@ -69608,6 +69672,18 @@
       "recoveries": 0,
       "session": "f90dda37-32fa-484f-9370-4bc852fdc68f",
       "task": "T060",
+      "verdict": "accept"
+    },
+    "203": {
+      "actor": "florinbrunner",
+      "at": 1795311630,
+      "fix_rounds": 0,
+      "head": "ace59f1f431528e8f352a4f967f0136cc95b628b",
+      "note": "Fresh reviewer inspected the complete catalog-only diff and verified DAG, ownership and repository checks. T071 preserves the full 1200-cell manifest, full 600 A/B outcomes, current all-120 human releases, exact provenance and existing estimator. T072 removes the all-analyses dependency for the headline; T019 retains T018 and adopts that same headline. Delivery and launch controls are unchanged.",
+      "pr": 203,
+      "recoveries": 0,
+      "session": "18854696-b624-4ee7-8ded-65b719bce341",
+      "task": "ADMIN",
       "verdict": "accept"
     },
     "32": {
