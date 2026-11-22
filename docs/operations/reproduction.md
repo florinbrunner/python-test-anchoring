@@ -19,6 +19,18 @@ registered primary model, 100 tasks and all three seeds. A separate Mistral run
 is not relabelled the primary estimate. Repeating the command on the same reviewed
 bytes produces the same output and does not modify artifacts.
 
+## Held-out primary A/B headline
+
+Add `--primary-ab-only` to the replay command to report the registered A/B
+estimate while C/D scoring or secondary analyses are pending. This mode requires
+the original prospective version-3 held-out Llama plan with all 1,200 frozen
+cells, current batch release and current two-human material acceptance on all
+120 frozen tasks, including development. All 600 A/B cells must resolve. The
+output records the full manifest identity and denominator alongside the scoped
+headline. The existing metric, seed pairing, bootstrap and interpretation rule
+apply. T072 covers independent A/B replay. Assertion audit, C/D and secondary
+analyses, the final package and sign-off have their own requirements.
+
 ## Inert fixture rehearsal
 
 Use the pinned development environment described in

@@ -13,15 +13,22 @@ from dataclasses import asdict
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from ..analysis.paired import AnalysisManifest, IncompleteAnalysis, analyze_primary
+from ..analysis.paired import (
+    PRIMARY_MODEL,
+    PRIMARY_SEEDS,
+    AnalysisManifest,
+    IncompleteAnalysis,
+    analyze_primary,
+)
 from ..execution.contract import ExecutionEvidence as RunnerEvidence
 from ..inference.adapter import MANIFEST_LIMIT, completed, unique_object
-from ..inference.manifest import digest, keys, sha, validate_manifest
+from ..inference.manifest import CONDITIONS, digest, keys, sha, validate_manifest
 from ..inference.response_envelope import verify as verify_admission
 from ..inference.secondary import _primary_reuse, validate_secondary_manifest
 from .records import EvaluationRecord, ExecutionEvidence, score_suite
 
 LIMIT = 4 * 1024 * 1024
+PRIMARY_AB = {"A", "B"}
 
 
 def ordinary(root: Path, name: str, *, directory: bool = False) -> Path:
@@ -105,7 +112,13 @@ def _execution(root: Path, reference: Any, suite: str, implementation: str) -> E
 
 
 def collect(
-    root: Path, plan_path: str, plan_sha256: str, snapshot_path: str, snapshot_sha256: str
+    root: Path,
+    plan_path: str,
+    plan_sha256: str,
+    snapshot_path: str,
+    snapshot_sha256: str,
+    *,
+    primary_ab_only: bool = False,
 ) -> dict[str, Any]:
     """Inspect an externally reviewed snapshot, including absent expected cells.
 
@@ -127,6 +140,8 @@ def collect(
         raise ValueError("unrecognized evidence kind")
     manifest, _ = pinned(root, plan["manifest"], limit=MANIFEST_LIMIT)
     secondary = "method_id" in manifest
+    if primary_ab_only and (version != 3 or plan["evidence_kind"] != "heldout" or secondary):
+        raise ValueError("primary A/B-only scoring requires a version-3 held-out primary plan")
     if secondary:
         validate_secondary_manifest(manifest)
         primary, _ = pinned(
@@ -146,6 +161,14 @@ def collect(
     manifest_sha = digest(manifest)
     requests = {r["request_id"]: r for r in manifest["requests"]}
     tasks = {r["task_id"] for r in requests.values()}
+    if primary_ab_only and (
+        manifest["model"]["id"] != PRIMARY_MODEL
+        or len(tasks) != 100
+        or len(requests) != 100 * len(CONDITIONS) * len(PRIMARY_SEEDS)
+        or {r["seed"] for r in requests.values()} != set(PRIMARY_SEEDS)
+    ):
+        # The manifest validator enforces unique cells and all seeds for each task/condition.
+        raise ValueError("primary A/B-only scoring requires the full 1,200-cell held-out Llama manifest")
     implementations = _index(plan["implementations"], "task_id", tasks)
     if set(implementations) != tasks:
         raise ValueError("every expected task needs pinned implementations")
@@ -175,10 +198,13 @@ def collect(
     if not set(assessments) <= set(generations):
         raise ValueError("assessment has no retained generation")
     cells, records = [], []
+    attempted_cells = 0
     for request_id, request in requests.items():
         impl = implementations[request["task_id"]]
         if impl["material_sha256"] != request["material_sha256"]:
             raise ValueError("implementation plan differs from generation material")
+        if primary_ab_only and request["condition"] not in PRIMARY_AB:
+            continue
         cell: dict[str, Any] = {
             "request_id": request_id,
             "task_id": request["task_id"],
@@ -192,6 +218,7 @@ def collect(
         cells.append(cell)
         if request_id not in generations:
             continue
+        attempted_cells += 1
         row = generations[request_id]
         generation_fields = {"request_id", "directory", "receipt_sha256"}
         if version in {2, 3}:
@@ -366,7 +393,7 @@ def collect(
                 assessment=assessment_ref["artifact"],
             )
         records.append(asdict(record))
-    return {
+    result = {
         "version": version,
         "evidence_kind": plan["evidence_kind"],
         "run_id": manifest["run_id"],
@@ -378,17 +405,28 @@ def collect(
         "complete": all(c["status"] == "scored" for c in cells),
         "review_timing": plan.get("review_timing"),
         "planned_tasks": len(tasks),
-        "attempted_cells": len(generations),
+        "attempted_cells": attempted_cells,
         "cells": cells,
         "records": records,
     }
+    if primary_ab_only:
+        result.update(scoring_scope="primary_ab", manifest_expected_cells=len(requests))
+    return result
 
 
 def primary_estimate(
-    root: Path, plan_path: str, plan_sha256: str, snapshot_path: str, snapshot_sha256: str
+    root: Path,
+    plan_path: str,
+    plan_sha256: str,
+    snapshot_path: str,
+    snapshot_sha256: str,
+    *,
+    primary_ab_only: bool = False,
 ) -> dict[str, Any]:
-    """No estimate from a partial manifest, and never pool secondary/model runs."""
-    result = collect(root, plan_path, plan_sha256, snapshot_path, snapshot_sha256)
+    """Estimate only a complete required scope, without pooling secondary/model runs."""
+    result = collect(
+        root, plan_path, plan_sha256, snapshot_path, snapshot_sha256, primary_ab_only=primary_ab_only
+    )
     missing = [(c["task_id"], c["condition"], c["seed"]) for c in result["cells"] if c["status"] != "scored"]
     if missing:
         raise IncompleteAnalysis(missing, {})
@@ -409,9 +447,16 @@ def primary_estimate(
         tuple(sorted({r["seed"] for r in manifest["requests"]})),
         plan_path,
     )
-    records = [EvaluationRecord.from_dict(r) for r in result["records"] if r["condition"] in {"A", "B"}]
-    return {
+    records = [EvaluationRecord.from_dict(r) for r in result["records"] if r["condition"] in PRIMARY_AB]
+    headline = {
         "plan_sha256": plan_sha256,
         "reviewed_snapshot_sha256": snapshot_sha256,
         "estimate": asdict(analyze_primary(analysis, records)),
     }
+    if primary_ab_only:
+        headline.update(
+            scoring_scope=result["scoring_scope"],
+            manifest_sha256=result["manifest_sha256"],
+            manifest_expected_cells=result["manifest_expected_cells"],
+        )
+    return headline

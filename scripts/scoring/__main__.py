@@ -17,11 +17,21 @@ def main(*, estimate: bool = False) -> None:
     parser.add_argument("--reviewed-plan-sha256", required=True)
     parser.add_argument("--snapshot", required=True)
     parser.add_argument("--reviewed-snapshot-sha256", required=True)
+    parser.add_argument(
+        "--primary-ab-only",
+        action="store_true",
+        help="Read only A/B evidence from the full held-out Llama plan.",
+    )
     args = parser.parse_args()
     try:
         operation = primary_estimate if estimate else collect
         result = operation(
-            args.root, args.plan, args.reviewed_plan_sha256, args.snapshot, args.reviewed_snapshot_sha256
+            args.root,
+            args.plan,
+            args.reviewed_plan_sha256,
+            args.snapshot,
+            args.reviewed_snapshot_sha256,
+            primary_ab_only=args.primary_ab_only,
         )
     except IncompleteAnalysis as exc:
         parser.exit(2, json.dumps({"status": "blocked", "missing_or_unresolved": exc.missing}) + "\n")

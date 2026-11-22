@@ -43,6 +43,13 @@ class ReproductionCliTests(unittest.TestCase):
             self.assertEqual(results[1], results[2])
             self.assertEqual(results[1]["estimate"]["evidence_kind"], "fixture")
             self.assertEqual(results[1]["estimate"]["denominator_per_condition"], 3)
+            for module in ("scripts.scoring", "scripts.reproduce"):
+                scoped = subprocess.run(
+                    [sys.executable, "-m", module, *args, "--primary-ab-only"], capture_output=True, text=True
+                )
+                self.assertEqual(scoped.returncode, 2)
+                self.assertEqual(scoped.stdout, "")
+                self.assertIn("requires a version-3 held-out primary plan", scoped.stderr)
             self.assertEqual(
                 before, {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
             )

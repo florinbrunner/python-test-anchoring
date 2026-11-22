@@ -8,12 +8,17 @@ from copy import deepcopy
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 from src.test_anchoring.analysis.paired import IncompleteAnalysis
+from src.test_anchoring.data.contracts import DataTask
+from src.test_anchoring.data.review_timing import FROZEN, POLICY, PROPOSAL
 from src.test_anchoring.inference.manifest import digest, make_manifest
 from src.test_anchoring.inference.secondary import make_secondary_manifest
 from src.test_anchoring.scoring.artifacts import collect, primary_estimate
+from tests.data.test_review_timing import approvals, material
 from tests.inference.test_inference import fixtures, record
+from tests.inference.test_response_envelope import EnvelopeFixture
 from tests.inference.test_secondary import panel_fixture
 from tests.scoring.test_records import execution
 
@@ -47,11 +52,11 @@ class ArtifactsFixture:
     def save(self):
         return record(self.root, "snapshot.json", self.snapshot)["sha256"]
 
-    def collect(self):
-        return collect(self.root, "plan.json", self.plan_sha, "snapshot.json", self.save())
+    def collect(self, **kwargs):
+        return collect(self.root, "plan.json", self.plan_sha, "snapshot.json", self.save(), **kwargs)
 
-    def estimate(self):
-        return primary_estimate(self.root, "plan.json", self.plan_sha, "snapshot.json", self.save())
+    def estimate(self, **kwargs):
+        return primary_estimate(self.root, "plan.json", self.plan_sha, "snapshot.json", self.save(), **kwargs)
 
     def add(self, ordinal, *, status="completed", assessed=True, invalid=None, attributed=True):
         request = self.manifest["requests"][ordinal]
@@ -518,3 +523,171 @@ class ReviewTimingArtifactTests(unittest.TestCase):
         self.assertEqual(self.f.collect()["scored_cells"], 6)
         with self.assertRaisesRegex(ValueError, "all 120"):
             self.f.estimate()
+
+
+class PrimaryABArtifactTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        args = fixtures(conditions=("A", "B", "C", "D"), purpose="evaluation")
+        conditions = [row["condition"] for row in args["bundles"]]
+        self.tasks = {
+            f"{split}-{i:03d}": material(f"{split}-{i:03d}", split)
+            for split, count in (("evaluation", 100), ("development", 20))
+            for i in range(count)
+        }
+        args["bundles"] = []
+        frozen: dict[str, dict[str, str]] = {"evaluation": {}, "development": {}}
+        for task_id, payload in self.tasks.items():
+            task = DataTask(payload)
+            payload["reviews"] = approvals(task)
+            split = payload["public"]["split"]
+            frozen[split][task_id] = task.material_sha256
+            if split == "evaluation":
+                args["bundles"].extend(
+                    {
+                        "condition": condition,
+                        "material_sha256": task.material_sha256,
+                        "bundle": task.generation_bundle(condition, preparation=True),
+                    }
+                    for condition in conditions
+                )
+        manifest = make_manifest(**args)
+        self.f = ArtifactsFixture(self.root, manifest)
+        self.envelope = EnvelopeFixture(self.root, manifest)
+        self.state_path = "records/curation/state.json"
+        self.freeze = record(
+            self.root,
+            "records/curation/timing-freeze.json",
+            {
+                "version": 1,
+                "evidence_type": "review_timing_freeze",
+                "policy_id": POLICY,
+                "proposal_sha256": PROPOSAL,
+                "manifest_sha256": digest(manifest),
+                **frozen,
+                "development_closed": True,
+                "review_state_path": self.state_path,
+                "frozen": {
+                    k: record(self.root, f"records/freeze/{k}.json", {"synthetic": k}) for k in FROZEN
+                },
+            },
+        )
+        authorization_path = self.envelope.context["authorization"]["path"]
+        auth = json.loads((self.root / authorization_path).read_text())
+        auth["evidence"].append(self.freeze)
+        self.envelope.context["authorization"] = record(self.root, authorization_path, auth)
+        self.f.plan.update(
+            version=3,
+            evidence_kind="heldout",
+            manifest=self.envelope.context["manifest"],
+            response_context=self.envelope.context,
+            primary_response_context=None,
+        )
+        self.save_plan()
+
+    def save_plan(self, *, pending_task=None, omit_development=True, critical_reason=""):
+        rows = []
+        for task_id, payload in self.tasks.items():
+            if omit_development and payload["public"]["split"] == "development":
+                continue
+            rows.append(
+                {
+                    "task_id": task_id,
+                    "material_sha256": DataTask(payload).material_sha256,
+                    "task": record(self.root, f"records/curation/{task_id}.json", payload),
+                    "critical_reason": critical_reason if task_id == pending_task else "",
+                    "disputes_resolved": task_id != pending_task,
+                    "outcome_exposed_humans": [],
+                }
+            )
+        state = record(self.root, self.state_path, {"version": 1, "freeze": self.freeze, "tasks": rows})
+        self.f.plan["review_timing"] = {"freeze": self.freeze, "state": state}
+        self.f.plan_sha = record(self.root, "plan.json", self.f.plan)["sha256"]
+        self.f.snapshot["plan_sha256"] = self.f.plan_sha
+
+    def add_ab(self):
+        fixture: Any = self
+        ProspectiveArtifactTests.add(fixture, 0)
+
+    def test_reads_only_ab_artifacts_and_keeps_full_index_integrity(self):
+        self.add_ab()
+        excluded = self.f.manifest["requests"][6]
+        self.assertEqual(excluded["condition"], "C")
+        row = dict(self.f.snapshot["generations"][0], request_id=excluded["request_id"], directory="absent")
+        self.f.snapshot["generations"].append(row)
+        self.f.snapshot["assessments"].append(
+            {
+                "request_id": excluded["request_id"],
+                "artifact": {"path": "absent.json", "sha256": digest(None)},
+            }
+        )
+        result = self.f.collect(primary_ab_only=True)
+        self.assertEqual(result["scoring_scope"], "primary_ab")
+        self.assertEqual((result["manifest_expected_cells"], result["expected_cells"]), (1200, 600))
+        self.assertEqual(
+            (result["planned_tasks"], result["attempted_cells"], result["scored_cells"]), (100, 1, 1)
+        )
+        self.assertEqual({c["condition"] for c in result["cells"]}, {"A", "B"})
+        self.assertEqual(len(result["records"]), 1)
+        with self.assertRaises(IncompleteAnalysis) as error:
+            self.f.estimate(primary_ab_only=True)
+        self.assertEqual(len(error.exception.missing), 599)
+        with self.assertRaisesRegex(ValueError, "missing or not an ordinary"):
+            self.f.collect()
+        for invalid in (row, dict(row, request_id="foreign")):
+            self.f.snapshot["generations"].append(invalid)
+            with self.assertRaisesRegex(ValueError, "foreign or duplicate"):
+                self.f.collect(primary_ab_only=True)
+            self.f.snapshot["generations"].pop()
+
+    def test_stale_pending_and_invalidated_batch_cannot_release_ab(self):
+        self.add_ab()
+        original = (self.root / self.state_path).read_bytes()
+        self.save_plan(pending_task="evaluation-001")
+        result = self.f.collect(primary_ab_only=True)
+        self.assertEqual((result["scored_cells"], result["cells"][0]["status"]), (0, "validation_pending"))
+        self.save_plan(pending_task="evaluation-001", critical_reason="Synthetic critical finding.")
+        result = self.f.collect(primary_ab_only=True)
+        self.assertEqual(result["scored_cells"], 0)
+        self.assertEqual([c["status"] for c in result["cells"]].count("invalidated"), 6)
+        (self.root / self.state_path).write_bytes(original)
+        with self.assertRaisesRegex(ValueError, "not current"):
+            self.f.collect(primary_ab_only=True)
+
+    def test_headline_reuses_estimator_only_after_full_human_closure(self):
+        self.add_ab()
+        result = self.f.collect(primary_ab_only=True)
+        # Reuse one verified synthetic assessment to supply a full inert estimator input.
+        template = result["records"][0]
+        for cell in result["cells"]:
+            cell["status"] = "scored"
+        result["records"] = [
+            dict(template, task_id=c["task_id"], condition=c["condition"], seed=c["seed"])
+            for c in result["cells"]
+        ]
+        with patch("src.test_anchoring.scoring.artifacts.collect", return_value=result) as score:
+            with self.assertRaisesRegex(ValueError, "all 120"):
+                self.f.estimate(primary_ab_only=True)
+            self.save_plan(omit_development=False)
+            headline = self.f.estimate(primary_ab_only=True)
+            self.assertIs(score.call_args.kwargs["primary_ab_only"], True)
+        self.assertEqual(headline["manifest_expected_cells"], 1200)
+        estimate = headline["estimate"]
+        self.assertEqual(estimate["evidence_kind"], "heldout_primary")
+        self.assertEqual((estimate["task_count"], estimate["denominator_per_condition"]), (100, 300))
+        self.assertEqual(estimate["delta_pp"], 0)
+
+    def test_incomplete_or_wrong_model_manifest_refused_before_reading_artifacts(self):
+        full = self.f.manifest
+        for manifest in (
+            dict(full, requests=full["requests"][:-3]),
+            dict(full, model=dict(full["model"], id="mistralai/Mistral-7B-Instruct-v0.3")),
+        ):
+            ref = record(self.root, "unsupported.json", manifest)
+            self.f.plan["manifest"] = ref
+            self.f.plan["response_context"]["manifest"] = ref
+            self.save_plan()
+            with self.assertRaisesRegex(ValueError, "full 1,200-cell held-out Llama manifest"):
+                self.f.collect(primary_ab_only=True)
