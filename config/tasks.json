@@ -518,7 +518,8 @@
     "human_owner": "Florin",
     "priority": "P1",
     "depends_on": [
-      "T018"
+      "T018",
+      "T072"
     ],
     "allowed_paths": [
       "records/analysis/**",
@@ -529,7 +530,7 @@
       "analysis-run"
     ],
     "acceptance": [
-      "Primary decision exactly registered; paired task bootstrap with all repetitions",
+      "Adopt the reviewed T072 A/B headline and replay for the same frozen population and inputs; retain the registered paired task bootstrap, decision rule and every repetition",
       "Feedback contrasts account for context volume and task clustering; dose changes diversity too",
       "Not-supported is not equivalence; no claim of anchoring from detection drop alone"
     ],
@@ -2260,5 +2261,66 @@
     "gate": null,
     "milestone": "M2",
     "issue": 197
+  },
+  {
+    "id": "T071",
+    "title": "Prepare A/B-only scoring and headline replay from the full primary manifest",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T042",
+      "T059"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/scoring/artifacts.py",
+      "scripts/scoring/__main__.py",
+      "tests/scoring/test_artifacts.py",
+      "tests/reproduction/test_cli.py",
+      "docs/operations/artifact-scoring.md",
+      "docs/operations/reproduction.md"
+    ],
+    "resources": [
+      "artifact-scoring-preparation"
+    ],
+    "acceptance": [
+      "Add an explicit held-out Llama A/B scoring and headline replay route through the existing evidence reader, scorer and paired estimator. Verify the immutable full 1200-cell A/B/C/D manifest, exactly 100 tasks and seeds 11/22/33, and require all 600 A/B cells to resolve before emitting the headline. Keep the other 600 cells in the frozen workload; their missing scores cannot block this separately scoped estimate.",
+      "Require the current reviewed batch disposition and all 120 genuine two-human material acceptances at final replay. Preserve the exact bound manifests, snapshots, attempts, assessment and attribution evidence. Refuse incomplete, stale, mixed, unresolved, unreleased or invalidated A/B inputs. Preserve legacy and default full-manifest commands.",
+      "Reuse the registered metric, task-cluster bootstrap, seed pairing and interpretation rule unchanged. Keep assertion audit, C/D and every secondary result, final report, package and sign-off separate and required. Run inert regressions, make check and make audit with fresh exact-head review and required CI. No actual research execution, spending, data admission or launch authority."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
+  },
+  {
+    "id": "T072",
+    "title": "Score and independently replay the registered primary A/B headline",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T014",
+      "T071",
+      "T011",
+      "T061"
+    ],
+    "allowed_paths": [
+      "records/scores/primary-ab/**",
+      "records/analysis/primary-ab/**",
+      "records/reproduction/primary-ab/**"
+    ],
+    "resources": [
+      "scoring-run",
+      "analysis-run",
+      "reproduction"
+    ],
+    "acceptance": [
+      "Use the same reviewed frozen primary Llama manifest, registered scoring and existing isolated execution controls. Reconcile all 600 expected A/B cells across 100 tasks and three seeds, exact attribution, infrastructure failures and attempts. Keep the 1200-cell workload and the other 600 cells separately accounted for; preserve outcomes and denominators.",
+      "Respect current two-human material release and quarantine for all 120 frozen materials at final analysis. Recompute the registered paired estimate through T071 from the reviewed immutable input and snapshot; require a fresh checkout and independent human verification of the headline replay.",
+      "Record checksums and reviewed provenance for T019 and T021 to reuse. Preserve all other planned analyses, assertion audits, whole-package replay, report, submission and final sign-off requirements. This task grants no additional execution or compute authority."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
