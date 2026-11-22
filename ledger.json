@@ -26670,6 +26670,50 @@
         "submission": null,
         "task": "T073"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795325964,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "cf3b2c2c-d687-4706-8077-f11713aaa4c4",
+          "base": "main",
+          "epoch": 1,
+          "head": "9788ec734d12b1dfcc4c7623ecf80c42e28bf9d6",
+          "merge_commit": "96d1632cda30e5d878958dea6564f46e925e8273",
+          "merged": false,
+          "pr": 206,
+          "same_repository": true,
+          "state": "open",
+          "task": "T073"
+        },
+        "op": "c71a293a-1fa6-4734-9e5a-8e96658abcf5",
+        "pr": 206,
+        "session": "cf3b2c2c-d687-4706-8077-f11713aaa4c4",
+        "task": "T073"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795329120,
+          "progress": "claimed",
+          "session": "cf3b2c2c-d687-4706-8077-f11713aaa4c4",
+          "started_at": 1795325520
+        },
+        "op": "c71a293a-1fa6-4734-9e5a-8e96658abcf5",
+        "state": "review",
+        "submission": {
+          "head": "9788ec734d12b1dfcc4c7623ecf80c42e28bf9d6",
+          "pr": 206,
+          "submitted_at": 1795325964
+        },
+        "task": "T073"
+      }
     }
   ],
   "intake": {
@@ -64381,6 +64425,28 @@
         "task": "T060"
       }
     },
+    "c71a293a-1fa6-4734-9e5a-8e96658abcf5": {
+      "fingerprint": "d8e132ee4564aa0ee1d76558b1aa689e53926a5e9e3aa06697a40f3303a17dd8",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795329120,
+          "progress": "claimed",
+          "session": "cf3b2c2c-d687-4706-8077-f11713aaa4c4",
+          "started_at": 1795325520
+        },
+        "op": "c71a293a-1fa6-4734-9e5a-8e96658abcf5",
+        "state": "review",
+        "submission": {
+          "head": "9788ec734d12b1dfcc4c7623ecf80c42e28bf9d6",
+          "pr": 206,
+          "submitted_at": 1795325964
+        },
+        "task": "T073"
+      }
+    },
     "c739d43b-07ff-4d90-94e1-3524abcfe8cb": {
       "fingerprint": "33541009ba18353ebab281ee7c71b87d1435bc418ff657cfffaf05f8e9c46b10",
       "result": {
@@ -79257,8 +79323,12 @@
       "resources": [
         "inference-runtime"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "9788ec734d12b1dfcc4c7623ecf80c42e28bf9d6",
+        "pr": 206,
+        "submitted_at": 1795325964
+      },
       "title": "Admit the full A/B/C/D evaluation schedule with the fixed A/B contrast"
     }
   }
