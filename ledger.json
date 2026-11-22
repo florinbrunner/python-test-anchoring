@@ -26645,6 +26645,31 @@
         "task": "_catalog",
         "task_count": 73
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795325520,
+      "command": {
+        "action": "claim",
+        "op": "f0ab3c10-2990-476e-9b74-7f68b21b086c",
+        "session": "cf3b2c2c-d687-4706-8077-f11713aaa4c4",
+        "task": "T073"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795329120,
+          "progress": "claimed",
+          "session": "cf3b2c2c-d687-4706-8077-f11713aaa4c4",
+          "started_at": 1795325520
+        },
+        "op": "f0ab3c10-2990-476e-9b74-7f68b21b086c",
+        "state": "leased",
+        "submission": null,
+        "task": "T073"
+      }
     }
   ],
   "intake": {
@@ -71569,6 +71594,24 @@
         "task": "_review"
       }
     },
+    "f0ab3c10-2990-476e-9b74-7f68b21b086c": {
+      "fingerprint": "dd61f1a3a96442cbd246ac66d4d834caba4e3cd3716aec6afd8a1e9134751d19",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795329120,
+          "progress": "claimed",
+          "session": "cf3b2c2c-d687-4706-8077-f11713aaa4c4",
+          "started_at": 1795325520
+        },
+        "op": "f0ab3c10-2990-476e-9b74-7f68b21b086c",
+        "state": "leased",
+        "submission": null,
+        "task": "T073"
+      }
+    },
     "f0f32289-7ec3-41a9-b75b-d068dfdca644": {
       "fingerprint": "40890667ba099e1601bb696d74c3edbbe6b4263a6d5b61be669543fd2dd4a630",
       "result": {
@@ -79196,19 +79239,25 @@
       "depends_on": [
         "T047"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T073",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795329120,
+        "progress": "claimed",
+        "session": "cf3b2c2c-d687-4706-8077-f11713aaa4c4",
+        "started_at": 1795325520
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "inference-runtime"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Admit the full A/B/C/D evaluation schedule with the fixed A/B contrast"
     }
