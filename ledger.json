@@ -27367,6 +27367,27 @@
         "submission": null,
         "task": "T012"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795334559,
+      "command": {
+        "action": "release",
+        "epoch": 6,
+        "note": "T012 engineering is with Florin under the owner takeover. Preserved clean checkpoint d74760f51deb1093e947bc488997188cf8a3e735 with byte-identical retained matcher, 623 tests and four audits passing. Private preoutput T012-e6-donor-inventory.PREPARATION.json SHA256 39ec0f43186717d4a41dd2f0f5aec76abb8bdc405d0ab70a946a5872848b83bf binds all 120 candidate pairs, qualified inputs and CPU feasibility. Remaining independent suitability and B1/B2 judgments block exact matching. Lead resumes from this checkpoint in a fresh claim once evidence can move; preserve scientific custody, T066/T013 and all run gates.",
+        "op": "bdec3d48-0b8f-407a-95ea-713bf9aca411",
+        "session": "64eaa49e-b066-45c2-909c-68c8886115af",
+        "task": "T012"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 6,
+        "lease": null,
+        "op": "bdec3d48-0b8f-407a-95ea-713bf9aca411",
+        "state": "ready",
+        "submission": null,
+        "task": "T012"
+      }
     }
   ],
   "intake": {
@@ -63768,6 +63789,18 @@
         "task": "_intake"
       }
     },
+    "bdec3d48-0b8f-407a-95ea-713bf9aca411": {
+      "fingerprint": "e083d9b1c69543ada2bae0f527a8218f79af362e9a8eb16504ad440489a9dbf2",
+      "result": {
+        "action": "release",
+        "epoch": 6,
+        "lease": null,
+        "op": "bdec3d48-0b8f-407a-95ea-713bf9aca411",
+        "state": "ready",
+        "submission": null,
+        "task": "T012"
+      }
+    },
     "bdfb1911-7cc7-479b-9c8c-5ba4583eea51": {
       "fingerprint": "cd82be6e54d4216500f27f036dad22fb07d341d15c05ff14a404e3b069a93860",
       "result": {
@@ -77555,19 +77588,13 @@
       "id": "T012",
       "issue": 12,
       "lane": "data",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795337556,
-        "progress": "claimed",
-        "session": "64eaa49e-b066-45c2-909c-68c8886115af",
-        "started_at": 1795333956
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P1",
       "resources": [
         "evaluation-curation"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare 100 evaluation tasks and balanced two-variant panel"
     },
