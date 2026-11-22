@@ -27274,6 +27274,74 @@
         "op": "8d3765b2-5911-4405-be8a-9ea62c9f028b",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795326804,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "waiting",
+        "epoch": 3,
+        "evidence": {
+          "issue": 16,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "f058a7cfbb1b9c81757f588a6b9c593c08f680b72511afde401331461ae2a539",
+              "id": "issue:16",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "3b7cc491ac8d75ac1f4a5ef245b539ccbbca721a27b91ba199ab8f440fb3f0b1",
+              "id": 7074620553,
+              "updated_at": "2026-11-22T05:12:50Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16#issuecomment-7074620553"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16",
+          "version": "d13f875e014fee75c9aeae8f4e298caaa55317e0d748533839ce8045f6755198"
+        },
+        "issue": 16,
+        "note": "Reconciled the labeled audit handoff https://github.com/florinbrunner/python-test-anchoring/issues/16#issuecomment-7074620553. Christopher owns the requested retained-evidence compatibility checklist on the existing Issue. The queue, runtime and original run gates are unchanged. No new human approval, audit duplication, source edits or launch inferred.",
+        "op": "dfc8cce5-8dfc-4cef-97c4-be08b281f6e1",
+        "session": "6cc3bc2d-a6da-4e1d-a51b-2fbaff7ef0b4",
+        "task": "_intake",
+        "version": "d13f875e014fee75c9aeae8f4e298caaa55317e0d748533839ce8045f6755198"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795326804,
+            "disposition": "waiting",
+            "issue": 16,
+            "note": "Reconciled the labeled audit handoff https://github.com/florinbrunner/python-test-anchoring/issues/16#issuecomment-7074620553. Christopher owns the requested retained-evidence compatibility checklist on the existing Issue. The queue, runtime and original run gates are unchanged. No new human approval, audit duplication, source edits or launch inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "f058a7cfbb1b9c81757f588a6b9c593c08f680b72511afde401331461ae2a539",
+                "id": "issue:16",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "3b7cc491ac8d75ac1f4a5ef245b539ccbbca721a27b91ba199ab8f440fb3f0b1",
+                "id": 7074620553,
+                "updated_at": "2026-11-22T05:12:50Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16#issuecomment-7074620553"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16",
+            "version": "d13f875e014fee75c9aeae8f4e298caaa55317e0d748533839ce8045f6755198"
+          }
+        },
+        "op": "dfc8cce5-8dfc-4cef-97c4-be08b281f6e1",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -27874,28 +27942,30 @@
     },
     "16": {
       "epoch": 3,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795327671,
-        "session": "6cc3bc2d-a6da-4e1d-a51b-2fbaff7ef0b4",
-        "version": "d13f875e014fee75c9aeae8f4e298caaa55317e0d748533839ce8045f6755198"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1794928011,
-        "disposition": "handled",
+        "at": 1795326804,
+        "disposition": "waiting",
         "issue": 16,
-        "note": "Reviewed managed scope reflecting adopted staged-freeze amendment. Christopher retains full Mistral and BugsInPy replication; actual runtime and budget confirmation remain before launch. No owner reply, scope cut or run authority inferred.",
+        "note": "Reconciled the labeled audit handoff https://github.com/florinbrunner/python-test-anchoring/issues/16#issuecomment-7074620553. Christopher owns the requested retained-evidence compatibility checklist on the existing Issue. The queue, runtime and original run gates are unchanged. No new human approval, audit duplication, source edits or launch inferred.",
         "sources": [
           {
             "author": "florinbrunner",
             "hash": "f058a7cfbb1b9c81757f588a6b9c593c08f680b72511afde401331461ae2a539",
             "id": "issue:16",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16"
+          },
+          {
+            "author": "florinbrunner",
+            "hash": "3b7cc491ac8d75ac1f4a5ef245b539ccbbca721a27b91ba199ab8f440fb3f0b1",
+            "id": 7074620553,
+            "updated_at": "2026-11-22T05:12:50Z",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16#issuecomment-7074620553"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16",
-        "version": "62f558b018bdcb48679de69b86d96d314b06a77caffb717f6b1c5b9917cef2b5"
+        "version": "d13f875e014fee75c9aeae8f4e298caaa55317e0d748533839ce8045f6755198"
       }
     },
     "160": {
@@ -68606,6 +68676,42 @@
         "state": "leased",
         "submission": null,
         "task": "T012"
+      }
+    },
+    "dfc8cce5-8dfc-4cef-97c4-be08b281f6e1": {
+      "fingerprint": "7ebebd7ed470e3e8f0d734130c23e1bb89727e0587413b3ecb8d3885de638508",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795326804,
+            "disposition": "waiting",
+            "issue": 16,
+            "note": "Reconciled the labeled audit handoff https://github.com/florinbrunner/python-test-anchoring/issues/16#issuecomment-7074620553. Christopher owns the requested retained-evidence compatibility checklist on the existing Issue. The queue, runtime and original run gates are unchanged. No new human approval, audit duplication, source edits or launch inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "f058a7cfbb1b9c81757f588a6b9c593c08f680b72511afde401331461ae2a539",
+                "id": "issue:16",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "3b7cc491ac8d75ac1f4a5ef245b539ccbbca721a27b91ba199ab8f440fb3f0b1",
+                "id": 7074620553,
+                "updated_at": "2026-11-22T05:12:50Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16#issuecomment-7074620553"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/16",
+            "version": "d13f875e014fee75c9aeae8f4e298caaa55317e0d748533839ce8045f6755198"
+          }
+        },
+        "op": "dfc8cce5-8dfc-4cef-97c4-be08b281f6e1",
+        "task": "_intake"
       }
     },
     "dfdc922b-1226-4ef5-8dfc-a5a6ba4081d1": {
