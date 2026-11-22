@@ -12,7 +12,7 @@ from unittest.mock import patch
 from src.test_anchoring.inference import evaluation_runtime as runtime
 from src.test_anchoring.inference import make_manifest, run_shard
 from src.test_anchoring.inference.adapter import BackendOutput, read_record
-from src.test_anchoring.inference.manifest import canonical, digest
+from src.test_anchoring.inference.manifest import CONDITIONS, canonical, digest
 from src.test_anchoring.inference.secondary import GATE, make_secondary_manifest
 from tests.inference.test_inference import FakeBackend, activate_fixture, fixtures, record
 from tests.inference.test_secondary import activate_secondary, panel_fixture
@@ -42,7 +42,7 @@ class EvaluationRuntimeTests(unittest.TestCase):
         ).start()
         self.backend = FakeBackend()
         self.models = []
-        self.manifest = make_manifest(**fixtures(purpose="evaluation"))
+        self.manifest = make_manifest(**fixtures(conditions=CONDITIONS, purpose="evaluation"))
 
     @staticmethod
     def job_observation(**changes):
@@ -202,7 +202,7 @@ class EvaluationRuntimeTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "already bound"):
                     self.execute()
         self.assertEqual((self.root / runtime.BINDING).read_bytes(), saved)
-        self.assertEqual(len(self.backend.calls), 6)
+        self.assertEqual(len(self.backend.calls), 12)
 
     def test_startup_scheduler_substitution_restart_and_expiry_refuse(self):
         self.startup()
@@ -379,7 +379,7 @@ class EvaluationRuntimeTests(unittest.TestCase):
         record(self.root, f"{self.gate}/generation-authorization.json", authority)
         self.rebind()
         result = self.execute()
-        self.assertEqual(result["completed_cells"], 6)
+        self.assertEqual(result["completed_cells"], 12)
         self.assertEqual(self.models, [self.manifest["model"]])
 
     def test_native_llama_uses_complete_verifier_and_refuses_corruption_escape_and_changed_link(self):
@@ -438,7 +438,7 @@ class EvaluationRuntimeTests(unittest.TestCase):
                     (self.course / "state/evaluation-result-123.json").unlink()
                     self.models.clear()
                     self.backend.calls.clear()
-                    self.manifest = make_manifest(**fixtures(purpose="evaluation"))
+                    self.manifest = make_manifest(**fixtures(conditions=CONDITIONS, purpose="evaluation"))
                     models, _ = read_record(self.root, "config/models.json")
                     self.manifest["model"].update(
                         id=model_id,
@@ -448,7 +448,8 @@ class EvaluationRuntimeTests(unittest.TestCase):
                 self.activate("primary" if model_id == runtime.LLAMA else "second-model")
                 result = self.execute()
                 self.assertEqual(
-                    (result["expected_cells"], result["completed_cells"], result["missing_cells"]), (6, 6, 0)
+                    (result["expected_cells"], result["completed_cells"], result["missing_cells"]),
+                    (12, 12, 0),
                 )
                 self.assertEqual(self.models, [self.manifest["model"]])
                 self.assertEqual(
@@ -460,7 +461,7 @@ class EvaluationRuntimeTests(unittest.TestCase):
                     (output / "00000000/suite.py").read_bytes(), b"```python\nnot valid Python\n```\n"
                 )
                 before = {p: p.read_bytes() for p in output.glob("*/*")}
-                for shard in (0, 1):
+                for shard in (0, 1, 2, 3):
                     run_shard(
                         self.root,
                         purpose="evaluation",
@@ -468,7 +469,39 @@ class EvaluationRuntimeTests(unittest.TestCase):
                         backend_factory=lambda _: self.fail("replay loaded backend"),
                     )
                 self.assertEqual(before, {p: p.read_bytes() for p in output.glob("*/*")})
-                self.assertEqual(len(self.backend.calls), 6)
+                self.assertEqual(len(self.backend.calls), 12)
+
+    def test_headline_contrast_and_complete_generation_population_are_distinct(self):
+        fixture = fixtures(conditions=CONDITIONS, purpose="evaluation")
+        templates = fixture["bundles"]
+        bundles = []
+        for index in range(100):
+            for template in templates:
+                row = deepcopy(template)
+                row["bundle"]["task_id"] = f"fixture-{index:03}"
+                row["material_sha256"] = digest({"fixture": index})
+                bundles.append(row)
+        fixture["shard_size"] = 12
+        for conditions, expected in ((CONDITIONS, 1200), (("A", "B"), 600), (("A", "B", "C"), 900)):
+            with self.subTest(conditions=conditions):
+                fixture["bundles"] = [row for row in bundles if row["condition"] in conditions]
+                manifest = make_manifest(**fixture)
+                self.assertEqual(len(manifest["requests"]), expected)
+                self.activate(manifest=manifest)
+                research, _ = read_record(self.root, "config/research.json")
+                self.assertEqual(research["primary"]["conditions"], ["A", "B"])
+                self.settings["shards"] = [0]
+                self.rebind()
+                if conditions == CONDITIONS:
+                    settings, admitted, _ = runtime.admitted_runtime(self.root)
+                    self.assertEqual(admitted, manifest)
+                    self.assertEqual(settings["shards"], [0])
+                else:
+                    with self.assertRaisesRegex(ValueError, "entire frozen evaluation population"):
+                        self.execute()
+        self.assertEqual(self.models, [])
+        self.assertEqual(self.backend.calls, [])
+        self.assertEqual(list((self.course / "state").iterdir()), [])
 
     def test_full_secondary_panel_has_72_exact_reuses_and_180_calls(self):
         primary, args = panel_fixture()
@@ -499,8 +532,8 @@ class EvaluationRuntimeTests(unittest.TestCase):
         with patch.dict(os.environ, {"SLURM_JOB_ID": "124"}):
             replay = runtime.execute(self.root, builder=lambda *_: self.fail("replay constructed backend"))
         self.assertEqual(replay["receipts"], first["receipts"])
-        self.assertEqual(replay["completed_cells"], 6)
-        self.assertEqual(len(self.backend.calls), 6)
+        self.assertEqual(replay["completed_cells"], 12)
+        self.assertEqual(len(self.backend.calls), 12)
         self.assertEqual(len(list((self.course / "state").glob("evaluation-job-*.json"))), 2)
 
     def test_missing_no_go_and_unapproved_budget_stop_before_heavy_import(self):
@@ -565,7 +598,7 @@ class EvaluationRuntimeTests(unittest.TestCase):
         with patch.object(runtime, "verify_checkpoint", side_effect=ValueError("inert startup failure")):
             result = self.execute()
         self.assertEqual(
-            (result["expected_cells"], result["returned_cells"], result["missing_cells"]), (6, 1, 5)
+            (result["expected_cells"], result["returned_cells"], result["missing_cells"]), (12, 1, 11)
         )
         self.assertEqual(result["infrastructure_errors"], 1)
         self.assertEqual(result["charged_gpu_seconds"], 3600)
@@ -613,11 +646,11 @@ class EvaluationRuntimeTests(unittest.TestCase):
 
             self.backend.behavior = expire
             result = self.execute()
-        self.assertEqual(result["expected_cells"], 6)
+        self.assertEqual(result["expected_cells"], 12)
         self.assertEqual(result["selected_cells"], 3)
         self.assertEqual(result["returned_cells"], 2)
         self.assertEqual(result["missing_selected_cells"], 1)
-        self.assertEqual(result["missing_cells"], 4)
+        self.assertEqual(result["missing_cells"], 10)
         self.assertEqual(result["infrastructure_errors"], 1)
         self.assertEqual(len(self.backend.calls), 1)
         self.assertEqual(result["charged_gpu_seconds"], 3600)
