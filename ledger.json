@@ -23719,6 +23719,50 @@
         "submission": null,
         "task": "T071"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795313670,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "8e674f03-6452-4c89-892e-a2fbc7265027",
+          "base": "main",
+          "epoch": 1,
+          "head": "85d014eba06b9f26c4e12cfa643a6d14d195c1d9",
+          "merge_commit": "cfddc928b5457a346966bc408ea157e2aea51218",
+          "merged": false,
+          "pr": 204,
+          "same_repository": true,
+          "state": "open",
+          "task": "T071"
+        },
+        "op": "2cbeabea-2428-4b29-86e3-e362f774e538",
+        "pr": 204,
+        "session": "8e674f03-6452-4c89-892e-a2fbc7265027",
+        "task": "T071"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795316583,
+          "progress": "claimed",
+          "session": "8e674f03-6452-4c89-892e-a2fbc7265027",
+          "started_at": 1795312983
+        },
+        "op": "2cbeabea-2428-4b29-86e3-e362f774e538",
+        "state": "review",
+        "submission": {
+          "head": "85d014eba06b9f26c4e12cfa643a6d14d195c1d9",
+          "pr": 204,
+          "submitted_at": 1795313670
+        },
+        "task": "T071"
+      }
     }
   ],
   "intake": {
@@ -34035,6 +34079,28 @@
           "submitted_at": 1794798818
         },
         "task": "T051"
+      }
+    },
+    "2cbeabea-2428-4b29-86e3-e362f774e538": {
+      "fingerprint": "bc0bd7f8e7fc904ad1dceb86660d0b13e0def03757e59effed87fd37ace314e2",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795316583,
+          "progress": "claimed",
+          "session": "8e674f03-6452-4c89-892e-a2fbc7265027",
+          "started_at": 1795312983
+        },
+        "op": "2cbeabea-2428-4b29-86e3-e362f774e538",
+        "state": "review",
+        "submission": {
+          "head": "85d014eba06b9f26c4e12cfa643a6d14d195c1d9",
+          "pr": 204,
+          "submitted_at": 1795313670
+        },
+        "task": "T071"
       }
     },
     "2d83d37d-d016-46b5-af69-2c575929b78b": {
@@ -75892,8 +75958,12 @@
       "resources": [
         "artifact-scoring-preparation"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "85d014eba06b9f26c4e12cfa643a6d14d195c1d9",
+        "pr": 204,
+        "submitted_at": 1795313670
+      },
       "title": "Prepare A/B-only scoring and headline replay from the full primary manifest"
     },
     "T072": {
