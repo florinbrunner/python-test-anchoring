@@ -23694,6 +23694,31 @@
         "task": "_catalog",
         "task_count": 72
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795312983,
+      "command": {
+        "action": "claim",
+        "op": "52a29bba-b580-4352-acb9-e1fd67f43d78",
+        "session": "8e674f03-6452-4c89-892e-a2fbc7265027",
+        "task": "T071"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795316583,
+          "progress": "claimed",
+          "session": "8e674f03-6452-4c89-892e-a2fbc7265027",
+          "started_at": 1795312983
+        },
+        "op": "52a29bba-b580-4352-acb9-e1fd67f43d78",
+        "state": "leased",
+        "submission": null,
+        "task": "T071"
+      }
     }
   ],
   "intake": {
@@ -40277,6 +40302,24 @@
         "op": "52969969-d7f0-4bf7-8210-1366e210c6c5",
         "task": "_catalog",
         "task_count": 49
+      }
+    },
+    "52a29bba-b580-4352-acb9-e1fd67f43d78": {
+      "fingerprint": "ee00da97c279fd89ef1222aed34cc5d6e59f75200d73eace9f7436cecebefebc",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795316583,
+          "progress": "claimed",
+          "session": "8e674f03-6452-4c89-892e-a2fbc7265027",
+          "started_at": 1795312983
+        },
+        "op": "52a29bba-b580-4352-acb9-e1fd67f43d78",
+        "state": "leased",
+        "submission": null,
+        "task": "T071"
       }
     },
     "52fcc21a-5c69-4a8a-a584-80a2e5f3574b": {
@@ -75831,19 +75874,25 @@
         "T042",
         "T059"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T071",
       "issue": null,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795316583,
+        "progress": "claimed",
+        "session": "8e674f03-6452-4c89-892e-a2fbc7265027",
+        "started_at": 1795312983
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [
         "artifact-scoring-preparation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare A/B-only scoring and headline replay from the full primary manifest"
     },
