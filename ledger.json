@@ -27342,6 +27342,31 @@
         "op": "dfc8cce5-8dfc-4cef-97c4-be08b281f6e1",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795333956,
+      "command": {
+        "action": "claim",
+        "op": "d3709c4b-9b3d-44ad-a189-ccdcc6ec5bab",
+        "session": "64eaa49e-b066-45c2-909c-68c8886115af",
+        "task": "T012"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 6,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795337556,
+          "progress": "claimed",
+          "session": "64eaa49e-b066-45c2-909c-68c8886115af",
+          "started_at": 1795333956
+        },
+        "op": "d3709c4b-9b3d-44ad-a189-ccdcc6ec5bab",
+        "state": "leased",
+        "submission": null,
+        "task": "T012"
+      }
     }
   ],
   "intake": {
@@ -66902,6 +66927,24 @@
         "task": "T042"
       }
     },
+    "d3709c4b-9b3d-44ad-a189-ccdcc6ec5bab": {
+      "fingerprint": "153d5673c5baff63b0f901c500ff25765af9a4d4ca6d1c64ad0b072b953ffd1b",
+      "result": {
+        "action": "claim",
+        "epoch": 6,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795337556,
+          "progress": "claimed",
+          "session": "64eaa49e-b066-45c2-909c-68c8886115af",
+          "started_at": 1795333956
+        },
+        "op": "d3709c4b-9b3d-44ad-a189-ccdcc6ec5bab",
+        "state": "leased",
+        "submission": null,
+        "task": "T012"
+      }
+    },
     "d4078eab-0784-4661-856a-656f73bbb338": {
       "fingerprint": "c70cc66bb853fca6f545edcd459ea2d37ce59c61df230a49153eb375bd6229b0",
       "result": {
@@ -77506,19 +77549,25 @@
         "T009",
         "T059"
       ],
-      "epoch": 5,
+      "epoch": 6,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T012",
       "issue": 12,
       "lane": "data",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795337556,
+        "progress": "claimed",
+        "session": "64eaa49e-b066-45c2-909c-68c8886115af",
+        "started_at": 1795333956
+      },
       "milestone": "M2",
       "priority": "P1",
       "resources": [
         "evaluation-curation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare 100 evaluation tasks and balanced two-variant panel"
     },
