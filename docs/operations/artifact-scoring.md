@@ -271,3 +271,19 @@ Independent review must establish original receipt provenance and pre-output
 approval; matching JSON hashes alone do not establish either. No retained
 historical result is converted by selecting version 2, and old/new policy rates
 must be reported separately. Scoring and the primary A–B decision rule are unchanged.
+
+## Held-out primary A/B scoring
+
+For a prospective version-3 held-out plan, add `--primary-ab-only` to the
+scoring command. It verifies the pinned registered Llama manifest with all
+1,200 A/B/C/D cells, 100 tasks and seeds 11, 22 and 33. The snapshot indexes
+still refer to the full manifest, including C/D identities. The reader checks
+their identities and reads generation and assessment artifacts for A/B only.
+
+The scoped output includes `scoring_scope: primary_ab` and
+`manifest_expected_cells: 1200`. Its `expected_cells`, `attempted_cells`,
+`scored_cells` and `complete` describe the 600 A/B cells. The current reviewed
+batch disposition controls release. Missing or unresolved A/B cells stay in
+the denominator and block [headline replay](reproduction.md#held-out-primary-ab-headline).
+The frozen C/D workload, assertion audit, secondary analyses and final delivery
+remain separately required. Use the default command to inspect all manifest cells.
