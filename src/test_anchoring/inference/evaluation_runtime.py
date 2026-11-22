@@ -29,7 +29,7 @@ from scripts.slurm.pilot import (
 )
 
 from .adapter import Backend, BackendOutput, GenerationInput, authorize, read_record, run_shard, write_once
-from .manifest import canonical, keys, sha
+from .manifest import CONDITIONS, canonical, keys, sha
 from .secondary import authorize_secondary, run_secondary_shard
 from .vllm_backend import ChatTokenizer, VllmBackend
 
@@ -121,10 +121,10 @@ def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
         raise ValueError("model family differs from the explicit evaluation route")
     if route != "secondary":
         tasks = {r["task_id"] for r in manifest["requests"]}
-        conditions = research["primary"]["conditions"]
+        # The research conditions name the headline contrast. Generation covers all four conditions.
         cells = {(r["task_id"], r["condition"]) for r in manifest["requests"]}
         if len(tasks) != research["primary"]["evaluation_tasks"] or cells != {
-            (task, condition) for task in tasks for condition in conditions
+            (task, condition) for task in tasks for condition in CONDITIONS
         }:
             raise ValueError("runtime requires the entire frozen evaluation population")
     checkpoint = runtime["checkpoint"]
