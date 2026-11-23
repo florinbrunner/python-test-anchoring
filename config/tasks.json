@@ -2348,5 +2348,29 @@
     "gate": null,
     "milestone": "M2",
     "issue": null
+  },
+  {
+    "id": "T074",
+    "title": "Index curated materials and retained pilot results",
+    "lane": "data",
+    "human_owner": "Aarnav",
+    "priority": "P2",
+    "depends_on": [
+      "T060"
+    ],
+    "allowed_paths": [
+      "README.md",
+      "docs/research/dataset.md",
+      "records/curation/README.md"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Adopt or revise the three-file navigation patch proposed in Issue #208 and draft PR #209 on a properly claimed branch. Preserve Aarnav’s authorship and leave the pending T011 and T012 branches untouched. Coordinate before common documentation edits.",
+      "Link each of the 20 distinct development records, the pinned 100-task evaluation packet and separate Mbpp/116 v2 material. Distinguish the 12 provisional targets and candidate buggy-code and neutral-prose donors from the final eligible panel, approved matches and realized assignments.",
+      "Link tracked evidence for all three development pilots and verify scope, scores, denominators, statuses, and local and pinned remote links. Retain the Mbpp/429 oracle gate, source and material identities, independent human acceptance, outcome quarantine, freeze and run authorization. Change only navigation. Obtain fresh exact-head review and required CI."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": 208
   }
 ]
