@@ -2356,3 +2356,36 @@ class EvaluationPacketScannerTests(unittest.TestCase):
             path.parent.mkdir(parents=True)
             path.write_text('{"materials": []}')
             self.assertEqual(quality.evaluation_expected_findings(root), {})
+
+    def test_packet_metadata_consumes_only_the_verified_first_read(self):
+        from collections import Counter
+
+        from scripts import quality
+        from scripts.curation import evaluation_materials
+
+        root = Path(__file__).resolve().parents[1]
+        original = quality.evaluation_expected_findings(root)
+        ordinary = evaluation_materials.read
+        reads: Counter[str] = Counter()
+
+        def changing_read(root, name):
+            reads[name] += 1
+            if reads[name] > 1:
+                return b'{"changed_between_verification_and_consumption": true}'
+            return ordinary(root, name)
+
+        with patch.object(evaluation_materials, "read", side_effect=changing_read):
+            actual = quality.evaluation_expected_findings(root)
+        self.assertEqual(actual, original)
+        self.assertEqual(set(reads.values()), {1})
+        base = "records/curation/evaluation-v1/"
+        for name in (
+            "materials-v1.json",
+            "preinspection-method.json",
+            "exposure.json",
+            "scientific-choices.json",
+            "draft-corrections.json",
+            "historical-data-sources.json",
+        ):
+            self.assertEqual(reads[base + name], 1)
+        self.assertEqual(reads["records/curation/development-small-batch-01-validation/image.json"], 1)
