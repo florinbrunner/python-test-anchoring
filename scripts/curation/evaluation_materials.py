@@ -47,5 +47,14 @@ def _unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return result
 
 
+def decode(raw: bytes) -> Any:
+    """Strictly decode exactly the captured UTF-8 JSON bytes used for identity."""
+
+    def reject_constant(value: str) -> Any:
+        raise ValueError(f"non-finite JSON constant: {value}")
+
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_constant=reject_constant)
+
+
 def document(root: Path, name: str) -> Any:
-    return json.loads(read(root, name), object_pairs_hook=_unique)
+    return decode(read(root, name))

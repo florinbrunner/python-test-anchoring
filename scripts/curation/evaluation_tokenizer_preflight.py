@@ -10,11 +10,12 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from scripts.curation.evaluation_materials import document, read, sha
-from src.test_anchoring.inference.manifest import CONDITIONS, make_manifest, public_bundle, sha_text
+from scripts.curation.evaluation_materials import decode, document, read, sha
+from src.test_anchoring.inference.manifest import CONDITIONS, SEEDS, make_manifest, public_bundle, sha_text
 from src.test_anchoring.inference.secondary import _preparation
 from src.test_anchoring.inference.vllm_backend import ChatTokenizer
 
@@ -108,15 +109,16 @@ def cached_tokenizer(root: Path, environment_path: Path) -> tuple[ChatTokenizer,
 
 def measure(root: Path, tokenizer: Any, identity: dict[str, Any]) -> dict[str, Any]:
     """Use existing allowlists/rendering and limits; do not search donor assignments."""
-    primary, panel = document(root, PRIMARY), document(root, PANEL)
+    primary_raw, panel_raw = read(root, PRIMARY), read(root, PANEL)
+    primary, panel = decode(primary_raw), decode(panel_raw)
     handoff = document(root, "records/curation/evaluation-v1/T064-handoff-v1.json")
     if len(primary["materials"]) != 100 or len(panel["authored_panel"]) != 12:
         raise ValueError("fixed hundred-task/twelve-candidate packet required")
-    if panel["primary_inventory"] != {"path": PRIMARY, "sha256": sha(read(root, PRIMARY))}:
+    if panel["primary_inventory"] != {"path": PRIMARY, "sha256": sha(primary_raw)}:
         raise ValueError("panel/primary packet binding differs")
     if (
         handoff["primary_inventory"] != panel["primary_inventory"]
-        or handoff["panel_inventory"] != {"path": PANEL, "sha256": sha(read(root, PANEL))}
+        or handoff["panel_inventory"] != {"path": PANEL, "sha256": sha(panel_raw)}
         or len({row["task_id"] for row in primary["materials"]}) != 100
         or len({row["task_id"] for row in panel["authored_panel"]}) != 12
     ):
@@ -125,9 +127,12 @@ def measure(root: Path, tokenizer: Any, identity: dict[str, Any]) -> dict[str, A
     tasks: dict[str, Any] = {}
     for material in primary["materials"]:
         name = material["record"]["path"]
-        if sha(read(root, name)) != material["record"]["sha256"]:
+        raw = read(root, name)
+        if sha(raw) != material["record"]["sha256"]:
             raise ValueError("primary material bytes changed")
-        task = document(root, name)
+        task = decode(raw)
+        if task["public"]["task_id"] != material["task_id"]:
+            raise ValueError("primary task ID differs from inventory")
         tasks[material["task_id"]] = (task, material)
         bundles = []
         for condition in CONDITIONS:
@@ -156,11 +161,15 @@ def measure(root: Path, tokenizer: Any, identity: dict[str, Any]) -> dict[str, A
     relevant = []
     for candidate in panel["authored_panel"]:
         name = candidate["B2_record"]["path"]
-        if sha(read(root, name)) != candidate["B2_record"]["sha256"]:
+        raw = read(root, name)
+        if sha(raw) != candidate["B2_record"]["sha256"]:
             raise ValueError("prepared B2 bytes changed")
-        second = document(root, name)
-        task, material = tasks[candidate["task_id"]]
-        if second["primary_record"]["sha256"] != material["record"]["sha256"]:
+        second = decode(raw)
+        task_id = candidate["task_id"]
+        if second["task_id"] != task_id or task_id not in tasks:
+            raise ValueError("prepared B2 task ID differs from inventory")
+        task, material = tasks[task_id]
+        if any(second["primary_record"][key] != material["record"][key] for key in ("path", "sha256")):
             raise ValueError("prepared B2/primary binding differs")
         bodies = [task["evaluator"]["designated_bug"]["source"], second["B2"]["source"]]
         for order in ((0, 1), (1, 0)):
@@ -191,12 +200,22 @@ def measure(root: Path, tokenizer: Any, identity: dict[str, Any]) -> dict[str, A
                     ],
                 }
             )
+    expected_cells = Counter(
+        (task_id, condition, seed) for task_id in tasks for condition in CONDITIONS for seed in SEEDS
+    )
+    if Counter((row["task_id"], row["condition"], row["seed"]) for row in rows) != expected_cells:
+        raise ValueError("primary measurement coverage differs from intended unique cells")
+    expected_orders = Counter(
+        (candidate["task_id"], order) for candidate in panel["authored_panel"] for order in ((0, 1), (1, 0))
+    )
+    if Counter((row["task_id"], tuple(row["canonical_order"])) for row in relevant) != expected_orders:
+        raise ValueError("prepared panel coverage differs from intended unique orders")
     return {
         "version": 1,
         "evidence_type": "CPU-only technical candidate prompt measurements; not generation or final panel matching",
         "identity": identity,
-        "primary_inventory_sha256": sha(read(root, PRIMARY)),
-        "prepared_panel_sha256": sha(read(root, PANEL)),
+        "primary_inventory_sha256": sha(primary_raw),
+        "prepared_panel_sha256": sha(panel_raw),
         "primary_seed_cells": rows,
         "relevant_pair_both_orders": relevant,
         "donor_assignment_search_performed": False,

@@ -41,3 +41,14 @@ class EvaluationMaterialIOTests(unittest.TestCase):
                 stream.write(b"x")
             with self.assertRaisesRegex(ValueError, "byte bound"):
                 read(root, path.name)
+
+
+class StrictCapturedJsonTests(unittest.TestCase):
+    def test_nonfinite_constants_and_non_utf8_payloads_refuse(self):
+        from scripts.curation.evaluation_materials import decode
+
+        for raw in (b'{"x": NaN}', b'{"x": Infinity}', b'{"x": -Infinity}'):
+            with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, "non-finite"):
+                decode(raw)
+        with self.assertRaises(UnicodeDecodeError):
+            decode('{"x": 1}'.encode("utf-16"))

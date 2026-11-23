@@ -25,13 +25,16 @@ class SyntheticTokenizer:
         return list(range(max(1, len(rendered) // 20)))
 
 
-def synthetic_packet(root):
+def synthetic_packet(root, *, primary_id=None, b2_id=None, duplicate_json=False):
     """The bridge test needs a complete packet, not unpublished scientific material."""
 
     def write(name, value):
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(value))
+        raw = json.dumps(value)
+        if duplicate_json and name == "fixtures/task-0.json":
+            raw = raw[:-1] + ', "public": ' + json.dumps(value["public"]) + "}"
+        path.write_text(raw)
         return {"path": name, "sha256": preflight.sha(path.read_bytes())}
 
     base = fixtures(purpose="evaluation")["bundles"][0]["bundle"]
@@ -40,7 +43,7 @@ def synthetic_packet(root):
     for index in range(100):
         task_id = f"inert-tokenizer-{index}"
         task = {
-            "public": {**base, "task_id": task_id},
+            "public": {**base, "task_id": primary_id if index == 1 and primary_id else task_id},
             "evaluator": {"designated_bug": {"source": "def inert_function(value): return value"}},
         }
         record = write(f"fixtures/task-{index}.json", task)
@@ -48,7 +51,11 @@ def synthetic_packet(root):
         if index < 12:
             second = write(
                 f"fixtures/second-{index}.json",
-                {"primary_record": record, "B2": {"source": "def inert_function(value): return 0"}},
+                {
+                    "task_id": b2_id if index == 0 and b2_id else task_id,
+                    "primary_record": record,
+                    "B2": {"source": "def inert_function(value): return 0"},
+                },
             )
             panel.append({"task_id": task_id, "B2_record": second})
     primary = write(preflight.PRIMARY, {"materials": materials})
@@ -57,6 +64,19 @@ def synthetic_packet(root):
         "records/curation/evaluation-v1/T064-handoff-v1.json",
         {"primary_inventory": primary, "panel_inventory": secondary},
     )
+
+
+def synthetic_identity():
+    return {
+        "model": {
+            "id": "fixture/model",
+            "revision": "0" * 40,
+            "tokenizer_revision": "0" * 40,
+            "chat_template_sha256": "0" * 64,
+            "environment_sha256": "0" * 64,
+        },
+        "evidence_type": "synthetic tokenizer fixture only",
+    }
 
 
 class TokenizerPreflightTests(unittest.TestCase):
@@ -161,16 +181,7 @@ class TokenizerPreflightTests(unittest.TestCase):
                 loader.assert_not_called()
 
     def test_synthetic_measurements_preserve_scope_allowlists_and_pending_gates(self):
-        identity = {
-            "model": {
-                "id": "fixture/model",
-                "revision": "0" * 40,
-                "tokenizer_revision": "0" * 40,
-                "chat_template_sha256": "0" * 64,
-                "environment_sha256": "0" * 64,
-            },
-            "evidence_type": "synthetic tokenizer fixture only",
-        }
+        identity = synthetic_identity()
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name)
@@ -199,3 +210,64 @@ class TokenizerPreflightTests(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "context budget"),
         ):
             preflight.measure(root, tokenizer, identity)
+
+    def test_bound_primary_and_b2_ids_and_strict_record_json_are_required(self):
+        for options, reason in (
+            ({"primary_id": "inert-tokenizer-0"}, "primary task ID"),
+            ({"b2_id": "inert-tokenizer-1"}, "B2 task ID"),
+            ({"duplicate_json": True}, "duplicate JSON key"),
+        ):
+            with self.subTest(options=options), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                synthetic_packet(root, **options)
+                with self.assertRaisesRegex(ValueError, reason):
+                    preflight.measure(root, SyntheticTokenizer(), synthetic_identity())
+
+    def test_measurement_consumes_each_verified_payload_once_including_receipt_hashes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            synthetic_packet(root)
+            ordinary = preflight.read
+            captured = {}
+
+            def changing_read(root, name):
+                if name in captured:
+                    raise AssertionError("verified material reread before consumption or receipt")
+                captured[name] = ordinary(root, name)
+                return captured[name]
+
+            with patch.object(preflight, "read", side_effect=changing_read):
+                result = preflight.measure(root, SyntheticTokenizer(), synthetic_identity())
+            self.assertEqual(len(captured), 114)
+            self.assertEqual(result["primary_inventory_sha256"], preflight.sha(captured[preflight.PRIMARY]))
+            self.assertEqual(result["prepared_panel_sha256"], preflight.sha(captured[preflight.PANEL]))
+            self.assertEqual(len({row["task_id"] for row in result["primary_seed_cells"]}), 100)
+            self.assertEqual(
+                len(
+                    {(r["task_id"], tuple(r["canonical_order"])) for r in result["relevant_pair_both_orders"]}
+                ),
+                24,
+            )
+
+    def test_missing_or_duplicate_manifest_cells_refuse_even_with_unchanged_total(self):
+        for duplicate in (False, True):
+            with self.subTest(duplicate=duplicate), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                synthetic_packet(root)
+                ordinary = preflight.make_manifest
+
+                def bad_manifest(ordinary=ordinary, duplicate=duplicate, **kwargs):
+                    value = ordinary(**kwargs)
+                    if len(kwargs["bundles"]) == 4:
+                        requests = value["requests"]
+                        if duplicate:
+                            requests[-1] = dict(requests[0])
+                        else:
+                            requests.pop()
+                    return value
+
+                with (
+                    patch.object(preflight, "make_manifest", side_effect=bad_manifest),
+                    self.assertRaisesRegex(ValueError, "unique cells"),
+                ):
+                    preflight.measure(root, SyntheticTokenizer(), synthetic_identity())
