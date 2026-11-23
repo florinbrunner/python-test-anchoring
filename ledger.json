@@ -32904,6 +32904,31 @@
         "task": "_catalog",
         "task_count": 74
       }
+    },
+    {
+      "actor": "AarnavSawant",
+      "at": 1795475007,
+      "command": {
+        "action": "claim",
+        "op": "fe25568f-9baa-4398-a374-ed3a58aec94e",
+        "session": "7ab5dbd2-2ced-4ff1-95ae-033335668dab",
+        "task": "T074"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1795478607,
+          "progress": "claimed",
+          "session": "7ab5dbd2-2ced-4ff1-95ae-033335668dab",
+          "started_at": 1795475007
+        },
+        "op": "fe25568f-9baa-4398-a374-ed3a58aec94e",
+        "state": "leased",
+        "submission": null,
+        "task": "T074"
+      }
     }
   ],
   "intake": {
@@ -82305,6 +82330,24 @@
         "task": "_review"
       }
     },
+    "fe25568f-9baa-4398-a374-ed3a58aec94e": {
+      "fingerprint": "d5ca57a60677544179e0dc64f84b35493b57d2071455dbc76ca7a86ec2dc0820",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1795478607,
+          "progress": "claimed",
+          "session": "7ab5dbd2-2ced-4ff1-95ae-033335668dab",
+          "started_at": 1795475007
+        },
+        "op": "fe25568f-9baa-4398-a374-ed3a58aec94e",
+        "state": "leased",
+        "submission": null,
+        "task": "T074"
+      }
+    },
     "fe298c07-a9ca-4a47-93de-a70380ba9749": {
       "fingerprint": "30346094bada9005d206a38d099cc42392e6445bbbec5fd39d907d5da26f9364",
       "result": {
@@ -87600,17 +87643,23 @@
       "depends_on": [
         "T060"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T074",
       "issue": 208,
       "lane": "data",
-      "lease": null,
+      "lease": {
+        "actor": "AarnavSawant",
+        "expires_at": 1795478607,
+        "progress": "claimed",
+        "session": "7ab5dbd2-2ced-4ff1-95ae-033335668dab",
+        "started_at": 1795475007
+      },
       "milestone": "M3",
       "priority": "P2",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Index curated materials and retained pilot results"
     }
