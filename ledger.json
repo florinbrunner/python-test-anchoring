@@ -28496,6 +28496,50 @@
         "op": "937ce047-f2b1-4223-bdc8-0d65564dc93a",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "AarnavSawant",
+      "at": 1795408858,
+      "command": {
+        "action": "submit",
+        "epoch": 7,
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "84054698-9ab3-4b2f-a53f-920012f2fdef",
+          "base": "main",
+          "epoch": 7,
+          "head": "5654c699ec6fa1812a4164f9a3b1b819767be556",
+          "merge_commit": "4fca7415fa3a9d6d728c7c1e560b2d09f4e8734e",
+          "merged": false,
+          "pr": 207,
+          "same_repository": true,
+          "state": "open",
+          "task": "T012"
+        },
+        "op": "18a09dc4-dc69-49fd-9e12-59894f27c19a",
+        "pr": 207,
+        "session": "84054698-9ab3-4b2f-a53f-920012f2fdef",
+        "task": "T012"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 7,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1795410333,
+          "progress": "claimed",
+          "session": "84054698-9ab3-4b2f-a53f-920012f2fdef",
+          "started_at": 1795406733
+        },
+        "op": "18a09dc4-dc69-49fd-9e12-59894f27c19a",
+        "state": "review",
+        "submission": {
+          "head": "5654c699ec6fa1812a4164f9a3b1b819767be556",
+          "pr": 207,
+          "submitted_at": 1795408858
+        },
+        "task": "T012"
+      }
     }
   ],
   "intake": {
@@ -34256,6 +34300,28 @@
         },
         "op": "187bdcf6-d70c-413c-984d-88c7e99ac3d9",
         "task": "_intake"
+      }
+    },
+    "18a09dc4-dc69-49fd-9e12-59894f27c19a": {
+      "fingerprint": "b988aeb73306861f76f0aa9bc74bef27484058039861de372c8a0ebb78a4e4b6",
+      "result": {
+        "action": "submit",
+        "epoch": 7,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1795410333,
+          "progress": "claimed",
+          "session": "84054698-9ab3-4b2f-a53f-920012f2fdef",
+          "started_at": 1795406733
+        },
+        "op": "18a09dc4-dc69-49fd-9e12-59894f27c19a",
+        "state": "review",
+        "submission": {
+          "head": "5654c699ec6fa1812a4164f9a3b1b819767be556",
+          "pr": 207,
+          "submitted_at": 1795408858
+        },
+        "task": "T012"
       }
     },
     "18c27d15-34a6-4000-9c84-88f97c1a8919": {
@@ -79296,9 +79362,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "c52b2d872a510429602330300ba60ac8e7cb4fd5",
+        "head": "5654c699ec6fa1812a4164f9a3b1b819767be556",
         "pr": 207,
-        "submitted_at": 1795407359
+        "submitted_at": 1795408858
       },
       "title": "Prepare 100 evaluation tasks and balanced two-variant panel"
     },
