@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 from scripts.curation import evaluation_tokenizer_preflight as preflight
 from src.test_anchoring.inference.manifest import PUBLIC
+from tests.inference.test_inference import fixtures
 
 
 class SyntheticTokenizer:
@@ -22,6 +23,40 @@ class SyntheticTokenizer:
 
     def encode(self, rendered):
         return list(range(max(1, len(rendered) // 20)))
+
+
+def synthetic_packet(root):
+    """The bridge test needs a complete packet, not unpublished scientific material."""
+
+    def write(name, value):
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value))
+        return {"path": name, "sha256": preflight.sha(path.read_bytes())}
+
+    base = fixtures(purpose="evaluation")["bundles"][0]["bundle"]
+    materials = []
+    panel = []
+    for index in range(100):
+        task_id = f"inert-tokenizer-{index}"
+        task = {
+            "public": {**base, "task_id": task_id},
+            "evaluator": {"designated_bug": {"source": "def inert_function(value): return value"}},
+        }
+        record = write(f"fixtures/task-{index}.json", task)
+        materials.append({"task_id": task_id, "record": record, "material_sha256": record["sha256"]})
+        if index < 12:
+            second = write(
+                f"fixtures/second-{index}.json",
+                {"primary_record": record, "B2": {"source": "def inert_function(value): return 0"}},
+            )
+            panel.append({"task_id": task_id, "B2_record": second})
+    primary = write(preflight.PRIMARY, {"materials": materials})
+    secondary = write(preflight.PANEL, {"primary_inventory": primary, "authored_panel": panel})
+    write(
+        "records/curation/evaluation-v1/T064-handoff-v1.json",
+        {"primary_inventory": primary, "panel_inventory": secondary},
+    )
 
 
 class TokenizerPreflightTests(unittest.TestCase):
@@ -136,12 +171,16 @@ class TokenizerPreflightTests(unittest.TestCase):
             },
             "evidence_type": "synthetic tokenizer fixture only",
         }
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        synthetic_packet(root)
         with (
             patch("ast.parse", side_effect=AssertionError("candidate source stays inert")),
             patch("builtins.compile", side_effect=AssertionError("candidate source stays inert")),
             patch("subprocess.Popen", side_effect=AssertionError("no process/model/generation")),
         ):
-            result = preflight.measure(preflight.ROOT, SyntheticTokenizer(), identity)
+            result = preflight.measure(root, SyntheticTokenizer(), identity)
         self.assertEqual(len(result["primary_seed_cells"]), 1200)
         self.assertEqual(len(result["relevant_pair_both_orders"]), 24)
         self.assertEqual(
@@ -159,4 +198,4 @@ class TokenizerPreflightTests(unittest.TestCase):
             patch.object(tokenizer, "encode", return_value=list(range(4097))),
             self.assertRaisesRegex(ValueError, "context budget"),
         ):
-            preflight.measure(preflight.ROOT, tokenizer, identity)
+            preflight.measure(root, tokenizer, identity)
