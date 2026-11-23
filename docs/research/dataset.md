@@ -2,7 +2,7 @@
 
 **Start with the problem records below.** The study uses 20 development problems
 and a separate 100-problem evaluation set from EvalPlus MBPP+.
-The 12-problem secondary panel is a subset of those 100, not another dataset.
+The 12 provisional secondary-panel targets are a subset of those 100, not another dataset.
 A problem being present here does not mean its scientific acceptance is complete.
 
 ## Evaluation: 100 problems
@@ -13,11 +13,15 @@ These links pin the inspected November 23 version so you can browse it now:
 - **[Open all 100 problem files](https://github.com/florinbrunner/python-test-anchoring/tree/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/candidates)**.
 - [Open the ordered index and material bindings](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/materials-v1.json).
 - **[Open the current Mbpp/116 v2 replacement](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/mbpp-116-repair/primary-v2.json)**. This separate record supersedes its v1 reference for the proposed current packet; the original index and v1 files remain historical evidence. [Repair explanation](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/mbpp-116-repair/README.md).
-- [Open the 12-problem secondary panel](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/secondary-panel/evaluation-v1/panel-v1.json), with the [current Mbpp/116 v2 panel record](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/mbpp-116-repair/panel-v2.json) replacing that task's v1 panel material.
+- [Open the 12 provisional secondary-panel targets](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/secondary-panel/evaluation-v1/panel-v1.json), with the [current Mbpp/116 v2 panel record](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/mbpp-116-repair/panel-v2.json) replacing that task's v1 panel material.
 
-The panel adds a second buggy implementation for its selected problems.
+The proposed panel adds a second buggy implementation for its targets.
+The final eligible panel still requires material validation, donor matching,
+realized assignments and the pre-output freeze.
 [Donor candidates](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/secondary-panel/evaluation-v1/donor-candidates-v1.json)
-are unrelated context for control conditions, not additional target problems.
+include buggy-code and neutral-prose candidates for control conditions, not
+additional target problems. Suitability, including unrelatedness, must be assessed
+for each target; this inventory is not an approved set of matches.
 The [donor guide](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/secondary-panel/evaluation-v1/donor-inventory-review.md)
 explains the inventory; it is not an assigned reviewer worksheet.
 
@@ -27,6 +31,9 @@ These are the actual problem records already on `main`, listed once per task.
 Development problems are used to build and debug the experiment and are excluded
 from the held-out evaluation. Some acceptance and qualification work remains;
 this index grants no run authority. Mbpp/429 retains its separate oracle-before-use gate.
+Required independent human acceptance remains separate from technical preparation.
+Pending evaluation outcomes stay quarantined until the applicable review and release
+requirements are met; preparation does not authorize generation or final analysis.
 
 | Problem | Material |
 | --- | --- |

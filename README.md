@@ -7,7 +7,7 @@ is the primary model; Mistral 7B-v0.3 is the planned second model family.
 
 ## Start here
 
-- **[Open the dataset](docs/research/dataset.md)** — direct links to the 20 development problems, 100 evaluation problems and 12-problem secondary subset.
+- **[Open the dataset](docs/research/dataset.md)** — direct links to the 20 development problems, 100 evaluation problems and 12 provisional secondary-panel targets.
 - **[See actual results](docs/research/pilot.md)** — completed development pilots and their limitations.
 - **[Understand the experiment](docs/research/protocol.md)** — conditions, scoring and the primary comparison; [secondary controls](docs/research/feedback-design.md) are separate.
 
@@ -19,6 +19,10 @@ Mbpp/4 development runs. Each run generated six suites: A/B at three seeds.
 All three runs scored **A: 0/3, B: 0/3**; the initial two rejected all suites
 under their frozen grammar, and the third produced no suite that passed the reference.
 These pilots establish an exercised pipeline, not an anchoring finding.
+The [initial run](docs/research/pilot.md#actual-result-and-limits),
+[amended run](docs/research/pilot.md#verified-isolated-assessment-and-independent-replay),
+and [prospective-envelope run](docs/research/pilot.md#prospective-envelope-follow-up-job-7122602)
+retain their separate evidence and response policies.
 
 The 100-problem evaluation packet is prepared in **[PR #207](https://github.com/florinbrunner/python-test-anchoring/pull/207)**
 and is not yet on `main`. Prepared materials are not a completed evaluation:
