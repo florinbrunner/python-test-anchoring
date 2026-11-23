@@ -32929,6 +32929,50 @@
         "submission": null,
         "task": "T074"
       }
+    },
+    {
+      "actor": "AarnavSawant",
+      "at": 1795475689,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "7ab5dbd2-2ced-4ff1-95ae-033335668dab",
+          "base": "main",
+          "epoch": 1,
+          "head": "9a8ff86e80b25a72b5d0e035428c23ed0ea64d29",
+          "merge_commit": "37761fa60f1834fac3b219e86c1901076f52ceb7",
+          "merged": false,
+          "pr": 211,
+          "same_repository": true,
+          "state": "open",
+          "task": "T074"
+        },
+        "op": "821cfa1a-e404-4c5e-8d66-4bfbc8ff254a",
+        "pr": 211,
+        "session": "7ab5dbd2-2ced-4ff1-95ae-033335668dab",
+        "task": "T074"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1795478607,
+          "progress": "claimed",
+          "session": "7ab5dbd2-2ced-4ff1-95ae-033335668dab",
+          "started_at": 1795475007
+        },
+        "op": "821cfa1a-e404-4c5e-8d66-4bfbc8ff254a",
+        "state": "review",
+        "submission": {
+          "head": "9a8ff86e80b25a72b5d0e035428c23ed0ea64d29",
+          "pr": 211,
+          "submitted_at": 1795475689
+        },
+        "task": "T074"
+      }
     }
   ],
   "intake": {
@@ -60088,6 +60132,28 @@
         },
         "op": "82061ed0-ceb9-4790-9f06-4fb9c047c9ba",
         "task": "_intake"
+      }
+    },
+    "821cfa1a-e404-4c5e-8d66-4bfbc8ff254a": {
+      "fingerprint": "5003f82f3c1859b9dcb4a0bdd3cf3598b8156739d621d1419ea737068f68ff58",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1795478607,
+          "progress": "claimed",
+          "session": "7ab5dbd2-2ced-4ff1-95ae-033335668dab",
+          "started_at": 1795475007
+        },
+        "op": "821cfa1a-e404-4c5e-8d66-4bfbc8ff254a",
+        "state": "review",
+        "submission": {
+          "head": "9a8ff86e80b25a72b5d0e035428c23ed0ea64d29",
+          "pr": 211,
+          "submitted_at": 1795475689
+        },
+        "task": "T074"
       }
     },
     "8241797a-3641-4c9b-997a-12545233fae1": {
@@ -87659,8 +87725,12 @@
       "milestone": "M3",
       "priority": "P2",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "9a8ff86e80b25a72b5d0e035428c23ed0ea64d29",
+        "pr": 211,
+        "submitted_at": 1795475689
+      },
       "title": "Index curated materials and retained pilot results"
     }
   }
