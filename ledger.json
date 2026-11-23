@@ -27992,6 +27992,50 @@
         "submission": null,
         "task": "T012"
       }
+    },
+    {
+      "actor": "AarnavSawant",
+      "at": 1795407359,
+      "command": {
+        "action": "submit",
+        "epoch": 7,
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "84054698-9ab3-4b2f-a53f-920012f2fdef",
+          "base": "main",
+          "epoch": 7,
+          "head": "c52b2d872a510429602330300ba60ac8e7cb4fd5",
+          "merge_commit": "35122e8100b5548d14e89985b5910d30f4d1881d",
+          "merged": false,
+          "pr": 207,
+          "same_repository": true,
+          "state": "open",
+          "task": "T012"
+        },
+        "op": "ee8edf1b-acf9-4cc8-892e-bb17653e2d35",
+        "pr": 207,
+        "session": "84054698-9ab3-4b2f-a53f-920012f2fdef",
+        "task": "T012"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 7,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1795410333,
+          "progress": "claimed",
+          "session": "84054698-9ab3-4b2f-a53f-920012f2fdef",
+          "started_at": 1795406733
+        },
+        "op": "ee8edf1b-acf9-4cc8-892e-bb17653e2d35",
+        "state": "review",
+        "submission": {
+          "head": "c52b2d872a510429602330300ba60ac8e7cb4fd5",
+          "pr": 207,
+          "submitted_at": 1795407359
+        },
+        "task": "T012"
+      }
     }
   ],
   "intake": {
@@ -73057,6 +73101,28 @@
         "task": "_review"
       }
     },
+    "ee8edf1b-acf9-4cc8-892e-bb17653e2d35": {
+      "fingerprint": "3aada82c8d651a2618cd98f20c23ceda235f46fcaf81ce5d13c26388b10b5681",
+      "result": {
+        "action": "submit",
+        "epoch": 7,
+        "lease": {
+          "actor": "AarnavSawant",
+          "expires_at": 1795410333,
+          "progress": "claimed",
+          "session": "84054698-9ab3-4b2f-a53f-920012f2fdef",
+          "started_at": 1795406733
+        },
+        "op": "ee8edf1b-acf9-4cc8-892e-bb17653e2d35",
+        "state": "review",
+        "submission": {
+          "head": "c52b2d872a510429602330300ba60ac8e7cb4fd5",
+          "pr": 207,
+          "submitted_at": 1795407359
+        },
+        "task": "T012"
+      }
+    },
     "eeb3a756-b5b1-43bf-b0cb-7e8c73706efd": {
       "fingerprint": "f79cfa8cd1008b3ed78c78a05759e356cb2d2f407a05239ba9278144f3bd75b5",
       "result": {
@@ -78523,8 +78589,12 @@
       "resources": [
         "evaluation-curation"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "c52b2d872a510429602330300ba60ac8e7cb4fd5",
+        "pr": 207,
+        "submitted_at": 1795407359
+      },
       "title": "Prepare 100 evaluation tasks and balanced two-variant panel"
     },
     "T013": {
