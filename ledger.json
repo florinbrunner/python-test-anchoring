@@ -28540,6 +28540,50 @@
         },
         "task": "T012"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795409242,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "84054698-9ab3-4b2f-a53f-920012f2fdef",
+          "base": "main",
+          "epoch": 7,
+          "head": "5654c699ec6fa1812a4164f9a3b1b819767be556",
+          "merge_commit": "4fca7415fa3a9d6d728c7c1e560b2d09f4e8734e",
+          "merged": false,
+          "pr": 207,
+          "same_repository": true,
+          "state": "open",
+          "task": "T012"
+        },
+        "head": "5654c699ec6fa1812a4164f9a3b1b819767be556",
+        "note": "Fresh review d50f4e39: fix CPU receipt identity before live use. Hash and parse one strict JSON byte payload per bound inventory/material (including B2), bind embedded IDs to manifest rows, and require exactly the expected unique cells and provisional orders. Inert review observed 1,200 rows with only 99 task IDs. Ten independent focused tests pass. Retain the source-adoption draft; Aarnav owns the next head. T012 remains incomplete.",
+        "op": "5c417f8b-82f2-479e-85d1-c982e19f1e00",
+        "pr": 207,
+        "session": "d50f4e39-3cbf-4fc8-9afc-d147f6900a09",
+        "task": "_review",
+        "verdict": "changes"
+      },
+      "result": {
+        "action": "review",
+        "op": "5c417f8b-82f2-479e-85d1-c982e19f1e00",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795409242,
+          "fix_rounds": 1,
+          "head": "5654c699ec6fa1812a4164f9a3b1b819767be556",
+          "note": "Fresh review d50f4e39: fix CPU receipt identity before live use. Hash and parse one strict JSON byte payload per bound inventory/material (including B2), bind embedded IDs to manifest rows, and require exactly the expected unique cells and provisional orders. Inert review observed 1,200 rows with only 99 task IDs. Ten independent focused tests pass. Retain the source-adoption draft; Aarnav owns the next head. T012 remains incomplete.",
+          "pr": 207,
+          "recoveries": 0,
+          "session": "d50f4e39-3cbf-4fc8-9afc-d147f6900a09",
+          "task": "T012",
+          "verdict": "changes"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -47599,6 +47643,26 @@
           "session": "cc662eb1-4b99-4b16-9308-0b9ccefa5f2b",
           "task": "T068",
           "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
+    "5c417f8b-82f2-479e-85d1-c982e19f1e00": {
+      "fingerprint": "db7bc9fb6b616d2d8656b3d8f3884ed5b33e5f79a65f3bd5cfbfe53168d48bdc",
+      "result": {
+        "action": "review",
+        "op": "5c417f8b-82f2-479e-85d1-c982e19f1e00",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795409242,
+          "fix_rounds": 1,
+          "head": "5654c699ec6fa1812a4164f9a3b1b819767be556",
+          "note": "Fresh review d50f4e39: fix CPU receipt identity before live use. Hash and parse one strict JSON byte payload per bound inventory/material (including B2), bind embedded IDs to manifest rows, and require exactly the expected unique cells and provisional orders. Inert review observed 1,200 rows with only 99 task IDs. Ten independent focused tests pass. Retain the source-adoption draft; Aarnav owns the next head. T012 remains incomplete.",
+          "pr": 207,
+          "recoveries": 0,
+          "session": "d50f4e39-3cbf-4fc8-9afc-d147f6900a09",
+          "task": "T012",
+          "verdict": "changes"
         },
         "task": "_review"
       }
@@ -78247,6 +78311,18 @@
       "session": "8346b71b-e877-48b7-bf5b-c5fd7a83a46d",
       "task": "T073",
       "verdict": "accept"
+    },
+    "207": {
+      "actor": "florinbrunner",
+      "at": 1795409242,
+      "fix_rounds": 1,
+      "head": "5654c699ec6fa1812a4164f9a3b1b819767be556",
+      "note": "Fresh review d50f4e39: fix CPU receipt identity before live use. Hash and parse one strict JSON byte payload per bound inventory/material (including B2), bind embedded IDs to manifest rows, and require exactly the expected unique cells and provisional orders. Inert review observed 1,200 rows with only 99 task IDs. Ten independent focused tests pass. Retain the source-adoption draft; Aarnav owns the next head. T012 remains incomplete.",
+      "pr": 207,
+      "recoveries": 0,
+      "session": "d50f4e39-3cbf-4fc8-9afc-d147f6900a09",
+      "task": "T012",
+      "verdict": "changes"
     },
     "32": {
       "actor": "florinbrunner",
