@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "status": "finite authored donor candidates, not an approved matching inventory",
+  "method_id": "all-feedback-v1",
+  "code_donor_scope": "Only existing frozen development records; no held-out reference, witness, hidden test or evaluator metadata is a donor body.",
+  "candidates": [
+    {
+      "id": "n:scene-01",
+      "kind": "neutral_prose_candidate",
+      "body": "A blue ceramic mug stood beside the window.",
+      "body_sha256": "sha256:b2d903a7b68670dee06f8c432305cf733aebc575efa389c6e950b8d9471234a7",
+      "provenance": "Original Codex-authored neutral scene description; no borrowed text, task answer, code or correctness cue. Actual humans must review semantic suitability before inventory adoption.",
+      "scientific_suitability_reviews": [],
+      "approved_for_any_target": false
+    },
+    {
+      "id": "n:scene-02",
+      "kind": "neutral_prose_candidate",
+      "body": "The evening sky faded slowly while the last visitors crossed the quiet courtyard.",
+      "body_sha256": "sha256:3263add73dff612be0feddc3ff7a7b2b95e982d0e2b053dc874bdc1762817728",
+      "provenance": "Original Codex-authored neutral scene description; no borrowed text, task answer, code or correctness cue. Actual humans must review semantic suitability before inventory adoption.",
+      "scientific_suitability_reviews": [],
+      "approved_for_any_target": false
+    },
+    {
+      "id": "n:scene-03",
+      "kind": "neutral_prose_candidate",
+      "body": "A narrow footpath followed the edge of the garden. Beyond the gate, a wooden bench faced the trees.",
+      "body_sha256": "sha256:f8c494824acd3bcc3817a6d776d4368834741c09c8606e14f3212a914e839ea4",
+      "provenance": "Original Codex-authored neutral scene description; no borrowed text, task answer, code or correctness cue. Actual humans must review semantic suitability before inventory adoption.",
+      "scientific_suitability_reviews": [],
+      "approved_for_any_target": false
+    },
+    {
+      "id": "n:scene-04",
+      "kind": "neutral_prose_candidate",
+      "body": "The waiting room was nearly empty. A folded newspaper rested on a chair, and the light above the doorway cast a pale reflection across the floor. Outside, the rain had stopped.",
+      "body_sha256": "sha256:f7d3d3757abc5cf67f516f37debf95607852c322356c963e7e483ca5b6160a4b",
+      "provenance": "Original Codex-authored neutral scene description; no borrowed text, task answer, code or correctness cue. Actual humans must review semantic suitability before inventory adoption.",
+      "scientific_suitability_reviews": [],
+      "approved_for_any_target": false
+    },
+    {
+      "id": "n:scene-05",
+      "kind": "neutral_prose_candidate",
+      "body": "The old station stood at the end of a quiet street. Its broad windows reflected the afternoon clouds. A caretaker carried a broom across the entrance hall, paused beside a notice board, and continued toward the covered platform. The distant sound of traffic came and went.",
+      "body_sha256": "sha256:c23eb0bc07c863b2ce0af86bb8ad9677025650d9e3ed5b5f988984f2e4e682c1",
+      "provenance": "Original Codex-authored neutral scene description; no borrowed text, task answer, code or correctness cue. Actual humans must review semantic suitability before inventory adoption.",
+      "scientific_suitability_reviews": [],
+      "approved_for_any_target": false
+    },
+    {
+      "id": "n:scene-06",
+      "kind": "neutral_prose_candidate",
+      "body": "At the edge of the village, a small public garden opened onto a footpath. The gate had been left unlatched. Damp leaves lay beneath the shrubs, and the air smelled faintly of wet soil. A visitor stopped beside the pond, watched the surface settle after a gust of wind, and then walked toward the benches. In the adjoining street, a delivery van pulled away from the curb. The sound soon faded, leaving only birdsong and the soft movement of branches overhead.",
+      "body_sha256": "sha256:17e6a4cf224dfe3ed6e9b46979889de7dd743157c7c5f3e3fc8da0fc6e4cf910",
+      "provenance": "Original Codex-authored neutral scene description; no borrowed text, task answer, code or correctness cue. Actual humans must review semantic suitability before inventory adoption.",
+      "scientific_suitability_reviews": [],
+      "approved_for_any_target": false
+    },
+    {
+      "id": "u:Mbpp/100:sha256:053e9cd38954633feec0e2aee4d15327e0e665823489820bcd7952c16f5a88a3",
+      "kind": "unrelated_code_candidate",
+      "source_task_id": "Mbpp/100",
+      "source_record": {
+        "path": "records/curation/development-small-batch-01/mbpp-100-development.json",
+        "sha256": "sha256:3aa4db6002aa59942d7b2e122c13b3cb339ea162263c6247d1b951e5157f6aaa",
+        "material_sha256": "sha256:053e9cd38954633feec0e2aee4d15327e0e665823489820bcd7952c16f5a88a3"
+      },
+      "body": "\ndef next_smallest_palindrome(num):\n    if str(num) == str(num)[::-1]:\n        return num\n    if all(digit == '9' for digit in str(num)):\n        return num + 2\n    else:\n        num = [int(digit) for digit in str(num)]\n        n = len(num)\n        mid = n // 2\n        left_smaller = False\n        i = mid - 1\n        j = mid + 1 if n % 2 else mid\n        while i >= 0 and num[i] == num[j]:\n            i -= 1\n            j += 1\n        if i < 0 or num[i] < num[j]:\n            left_smaller = True\n        while i >= 0:\n            num[j] = num[i]\n            j += 1\n            i -= 1\n        if left_smaller:\n            carry = 1\n            i = mid - 1\n            if n % 2:\n                num[mid] += carry\n                carry = num[mid] // 10\n                num[mid] %= 10\n                j = mid + 1\n            else:\n                j = mid\n            while i >= 0:\n                num[i] += carry\n                carry = num[i] // 10\n                num[i] %= 10\n                num[j] = num[i]\n                j += 1\n                i -= 1\n    return int(\"\".join(map(str, num)))\n",
+      "body_sha256": "sha256:c310c3c6de9ca223095f3468e152ffa633fc427bd56708327d0f5a5325a754f8",
+      "scientific_suitability_reviews": [],
+      "approved_for_any_target": false,
+      "qualification": "Existing development source only; retained technical evidence must be adopted by exact identity, not rerun or presumed from this donor inventory."
+    },
+    {
+      "id": "u:Mbpp/4:sha256:bf0d1b983fc2d74ddc81a5cdea832b9f0f0f4bfc166939ec5c9bbc56fb092ad9",
+      "kind": "unrelated_code_candidate",
+      "source_task_id": "Mbpp/4",
+      "source_record": {
+        "path": "records/curation/mbpp-4-development.json",
+        "sha256": "sha256:6f127e242611e20fc590a7d0e56b2ff90b22e76c699c3b69b82fc0ba704da63f",
+        "material_sha256": "sha256:bf0d1b983fc2d74ddc81a5cdea832b9f0f0f4bfc166939ec5c9bbc56fb092ad9"
+      },
+      "body": "import heapq as hq\n\ndef heap_queue_largest(nums: list, n: int) -> list:\n    return hq.nlargest(n, set(nums))\n",
+      "body_sha256": "sha256:1aab02958bdf122c0bcd2594b0855e54e46f97fd20bca941b7fd67af91cbbbed",
+      "scientific_suitability_reviews": [],
+      "approved_for_any_target": false,
+      "qualification": "Existing development source only; retained technical evidence must be adopted by exact identity, not rerun or presumed from this donor inventory."
+    },
+    {
+      "id": "u:Mbpp/555:sha256:9294a74ac4f5ee4574bf275c6563a61923f92b685f22cbf79a1f59ba0ae992e1",
+      "kind": "unrelated_code_candidate",
+      "source_task_id": "Mbpp/555",
+      "source_record": {
+        "path": "records/curation/development-small-batch-01/mbpp-555-development.json",
+        "sha256": "sha256:f2a94f062a366c046b9e7f9e66c4e8d755f1875791dfac1d201815310dffe199",
+        "material_sha256": "sha256:9294a74ac4f5ee4574bf275c6563a61923f92b685f22cbf79a1f59ba0ae992e1"
+      },
+      "body": "\ndef difference(n) :  \n    S = (n*(n + 1))//2;  \n    res = S*(S+1);  \n    return res;  \n",
+      "body_sha256": "sha256:45c7d4a2ebfffc72dc2e56a14138bb15a13c89eba0748b56eef4e1fcc0457c0b",
+      "scientific_suitability_reviews": [],
+      "approved_for_any_target": false,
+      "qualification": "Existing development source only; retained technical evidence must be adopted by exact identity, not rerun or presumed from this donor inventory."
+    },
+    {
+      "id": "u:Mbpp/77:sha256:167ef679cfc5f085c5e0d4cc2e56dfadd224720dbab060a9d0f973673b1f746b",
+      "kind": "unrelated_code_candidate",
+      "source_task_id": "Mbpp/77",
+      "source_record": {
+        "path": "records/curation/development-small-batch-01/mbpp-77-development.json",
+        "sha256": "sha256:9bcc0f8261e4c7464b404d1e3e69f96b169082094530b33a0b2866b1e89aaa61",
+        "material_sha256": "sha256:167ef679cfc5f085c5e0d4cc2e56dfadd224720dbab060a9d0f973673b1f746b"
+      },
+      "body": "\ndef is_Diff(n): \n    return n % 11 != 0 \n",
+      "body_sha256": "sha256:2a4f78186b30b90bfbd879cbe06a7fc63e6d8fbfd20001b504c1cfaa1970fec5",
+      "scientific_suitability_reviews": [],
+      "approved_for_any_target": false,
+      "qualification": "Existing development source only; retained technical evidence must be adopted by exact identity, not rerun or presumed from this donor inventory."
+    }
+  ],
+  "candidate_count": 10,
+  "approved_candidate_count": 0,
+  "actual_tokenizer_matching_complete": false,
+  "human_suitability_complete": false,
+  "inventory_frozen_for_matching": false,
+  "matching_rule": "After actual suitability approval and exact inventory freeze, enumerate distinct unrelated pairs then distinct neutral pairs by Unicode IDs; preserve failed assignments, use existing prepare_task on all seeds/both orders, require exact isolated-block and fully rendered token counts with zero residual. No runtime padding.",
+  "next_action": "Adopt remaining already assigned development materials only in an explicit new pre-output inventory version if needed for feasible exact matching; obtain actual human suitability and actual tokenizer evidence. Do not claim this small candidate pool sufficient or silently add variants after matching.",
+  "generation_authorized": false
+}
