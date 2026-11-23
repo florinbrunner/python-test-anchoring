@@ -1,73 +1,53 @@
 # Buggy Implementation Context in Python LLM Test Generation
 
-Private Georgia Tech CSE 8803 project, Team 18: Aarnav Parikshat Sawant,
-Christopher Blanchard Linder Jr., and Florin Dominik Brunner.
-
-We study whether showing an LLM a buggy Python implementation changes the quality
-of its generated tests. The original A/B comparison and decision rule remain the
-primary study, with the approved replacement of Qwen by Llama 3.1-8B and Mistral 7B-v0.3 as the second family. Length/content controls, multiple buggy implementations, and direct
-assertion evidence address the instructor's feedback as secondary analyses.
-
-**Status:** repository and coordination setup; no research results yet. The user
-reported on November 6 that this is the starting point, with about 32 hours remaining
-before the extended milestone. That extension is accepted as stated.
+Does showing an LLM buggy Python code make its generated tests less effective?
+We compare tests generated from a specification alone (A) with tests generated
+from the same specification plus a buggy implementation (B). Llama 3.1-8B-Instruct
+is the primary model; Mistral 7B-v0.3 is the planned second model family.
 
 ## Start here
 
-1. Read [the source review](docs/research/requirements.md),
-   [the 32-hour milestone plan](docs/operations/milestone-plan.md), and
-   [the implementation plan](docs/operations/implementation-plan.md).
-2. Follow [team onboarding](docs/operations/onboarding.md) and
-   [the agent contract](AGENTS.md). Codex uses AGENTS.md; Claude Code imports it
-   through CLAUDE.md. Each person supplies their own credentials and subscriptions.
-3. Browse [GitHub Issues](https://github.com/florinbrunner/python-test-anchoring/issues).
-   Use the [ready queue](https://github.com/florinbrunner/python-test-anchoring/issues?q=is%3Aopen+label%3Astate%3Aready) or [owner inbox](https://github.com/florinbrunner/python-test-anchoring/issues?q=is%3Aopen+label%3Aowner-inbox).
-   Claims always use the atomic ledger, not Issue assignment or labels.
+- **[Open the dataset](docs/research/dataset.md)** — direct links to the 20 development problems, 100 evaluation problems and 12-problem secondary subset.
+- **[See actual results](docs/research/pilot.md)** — completed development pilots and their limitations.
+- **[Understand the experiment](docs/research/protocol.md)** — conditions, scoring and the primary comparison; [secondary controls](docs/research/feedback-design.md) are separate.
+
+## What has been done
+
+As of November 23, 2026, the repository contains development materials, the generation
+and isolated scoring pipeline, and retained evidence from three one-problem
+Mbpp/4 development runs. Each run generated six suites: A/B at three seeds.
+All three runs scored **A: 0/3, B: 0/3**; the initial two rejected all suites
+under their frozen grammar, and the third produced no suite that passed the reference.
+These pilots establish an exercised pipeline, not an anchoring finding.
+
+The 100-problem evaluation packet is prepared in **[PR #207](https://github.com/florinbrunner/python-test-anchoring/pull/207)**
+and is not yet on `main`. Prepared materials are not a completed evaluation:
+material acceptance, the final freeze, held-out generation and scoring remain separate.
+There is no held-out headline result reported here.
+
+## Run and reproduce
+
+For local development, use Python 3.12:
 
 ```sh
-# Development requires Python 3.12, Git, and authenticated GitHub CLI.
-git clone https://github.com/florinbrunner/python-test-anchoring.git
-cd python-test-anchoring
 make bootstrap
 make check
-python3 -m coordination.cli status
+make audit
 ```
 
-The queue client has no third-party Python dependencies. It verifies GitHub server
-time and uses non-force ref updates to serialize claims across machines. See
-[coordination design](docs/operations/coordination.md) for failure handling and
-its limits. No worker loop or research job starts automatically.
+These commands check the software; they do not run the research experiment.
+[Reproduction instructions](docs/operations/reproduction.md) cover scoring retained
+artifacts and a labelled fixture rehearsal. Real runs need the frozen inputs,
+private artifacts, approved compute and verified isolation.
 
-Florin leads the project; his Codex owns review and integration. See the
-[lean review/recovery rules](docs/operations/review-and-integration.md). Target a complete
-submission-ready package by **November 19**, with **November 26** the latest recovery
-target before the December 3 deadline.
+## Working on this project
 
-## Work and evidence
+See [contributing](CONTRIBUTING.md) for development and PR instructions,
+[open work](https://github.com/florinbrunner/python-test-anchoring/issues) for assignments,
+and the [owner register](docs/operations/owners.md) for responsibilities.
+Research records live under `records/`; operating instructions live under `docs/operations/`.
 
-| Area | Entry point |
-| --- | --- |
-| Primary protocol and amendments | [Research protocol](docs/research/protocol.md) |
-| All-feedback design | [Secondary design](docs/research/feedback-design.md) |
-| Accountable humans and decisions | [Owner register](docs/operations/owners.md) |
-| Rules enforced by code vs review | [Enforcement map](docs/operations/enforcement.md) |
-| Compute and isolation | [Infrastructure plan](docs/operations/infrastructure.md) |
-| Simulated failures and preemptions | [Simulation register](docs/simulations/README.md) |
-| Deliverables and rubric | [Requirements](docs/research/requirements.md) |
-| AI assistance and attribution | [AI record](records/ai-use.md) |
-
-The source PDFs/RTF are preserved unchanged in this private repository; their
-SHA256 values are checked in CI. No open-source license is granted at setup.
-Third-party materials retain their original terms. Keep course materials private.
-
-## Reproducing research results
-
-There are no results to reproduce yet. `make check` verifies **setup tooling only**.
-T003/T005/T021 implement and verify generation, scoring and headline reproduction.
-The eventual README must give exact commands to reconstruct the headline number
-from retained outputs, plus a separate full-generation path. A passing setup check
-must never be presented as validation of the research harness.
-
-Repository quality, branch/commit conventions, documentation and storage disposition
-are defined in [repository standards](docs/operations/repository-standards.md). Run
-`make bootstrap`, `make check`, `make audit` and `make housekeeping` before operating.
+Private Georgia Tech CSE 8803 project, Team 18: Aarnav Parikshat Sawant,
+Christopher Blanchard Linder Jr., and Florin Dominik Brunner.
+[Requirements and deliverables](docs/research/requirements.md) · [AI attribution](records/ai-use.md).
+Supplied course files remain private and unchanged; third-party materials retain their original terms.
