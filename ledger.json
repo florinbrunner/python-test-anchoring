@@ -33059,6 +33059,62 @@
         },
         "task": "T074"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795477692,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 208,
+          "sources": [
+            {
+              "author": "AarnavSawant",
+              "hash": "6d6708c29e958baa5ddbaffdab6e94e1340c820c47667574ba4c614a4305f54f",
+              "id": "issue:208",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/208"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/208",
+          "version": "6d7684019bc9ba3cf7862f8629b19a68cd27d231491527f9f166bc5e6a5771b8"
+        },
+        "issue": 208,
+        "op": "e43e841f-b199-4b9b-bd42-fb56d1acfffd",
+        "session": "a6b5198e-9ecc-412c-bc81-d53afc8b65b7",
+        "task": "_intake",
+        "version": "6d7684019bc9ba3cf7862f8629b19a68cd27d231491527f9f166bc5e6a5771b8"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795478592,
+            "session": "a6b5198e-9ecc-412c-bc81-d53afc8b65b7",
+            "version": "6d7684019bc9ba3cf7862f8629b19a68cd27d231491527f9f166bc5e6a5771b8"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795472747,
+            "disposition": "handled",
+            "issue": 208,
+            "note": "Navigation request adopted for normal routing through catalog PR #210 at 0bbd2e3, independently accepted pending CI. The lead merges and syncs T074 next. Aarnav then claims T074 and carries draft #209 to a registered branch, with provisional panel and donor suitability wording corrected. Existing research tasks and gates are unchanged.",
+            "sources": [
+              {
+                "author": "AarnavSawant",
+                "hash": "d810822b267231ecd22ca410f59efb114aa0a3630013936eecbe08b459d00b52",
+                "id": "issue:208",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/208"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/208",
+            "version": "cb0b2c5cdd405cd0a7ee0fae78e4eb030c7e048949188ab154fbdb482c29e8c3"
+          }
+        },
+        "op": "e43e841f-b199-4b9b-bd42-fb56d1acfffd",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -34001,8 +34057,13 @@
       }
     },
     "208": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795478592,
+        "session": "a6b5198e-9ecc-412c-bc81-d53afc8b65b7",
+        "version": "6d7684019bc9ba3cf7862f8629b19a68cd27d231491527f9f166bc5e6a5771b8"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1795472747,
@@ -77270,6 +77331,40 @@
         "state": "leased",
         "submission": null,
         "task": "T005"
+      }
+    },
+    "e43e841f-b199-4b9b-bd42-fb56d1acfffd": {
+      "fingerprint": "395c4ed3fb92ece77e4395dfea814a277e759fb8c6d5ac6c4b375ebb5a16b4d3",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795478592,
+            "session": "a6b5198e-9ecc-412c-bc81-d53afc8b65b7",
+            "version": "6d7684019bc9ba3cf7862f8629b19a68cd27d231491527f9f166bc5e6a5771b8"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795472747,
+            "disposition": "handled",
+            "issue": 208,
+            "note": "Navigation request adopted for normal routing through catalog PR #210 at 0bbd2e3, independently accepted pending CI. The lead merges and syncs T074 next. Aarnav then claims T074 and carries draft #209 to a registered branch, with provisional panel and donor suitability wording corrected. Existing research tasks and gates are unchanged.",
+            "sources": [
+              {
+                "author": "AarnavSawant",
+                "hash": "d810822b267231ecd22ca410f59efb114aa0a3630013936eecbe08b459d00b52",
+                "id": "issue:208",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/208"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/208",
+            "version": "cb0b2c5cdd405cd0a7ee0fae78e4eb030c7e048949188ab154fbdb482c29e8c3"
+          }
+        },
+        "op": "e43e841f-b199-4b9b-bd42-fb56d1acfffd",
+        "task": "_intake"
       }
     },
     "e456569d-da3f-41ed-8604-92f8502061af": {
