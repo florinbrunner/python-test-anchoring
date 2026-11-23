@@ -29167,6 +29167,50 @@
         "op": "563fe4df-6f22-497e-9014-8e24ab6f2ee6",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795414915,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "AarnavSawant",
+          "author_session": "84054698-9ab3-4b2f-a53f-920012f2fdef",
+          "base": "main",
+          "epoch": 7,
+          "head": "335c7d0a89f954a82b4bb2f2d896eb7261747ae2",
+          "merge_commit": "027d38074e16cb6edc4a1688bf2a325001e96692",
+          "merged": false,
+          "pr": 207,
+          "same_repository": true,
+          "state": "open",
+          "task": "T012"
+        },
+        "head": "335c7d0a89f954a82b4bb2f2d896eb7261747ae2",
+        "note": "Verified all 541 retained paths against ed1cfce Git blob IDs and modes; three focused inert scanner tests pass. Scanner metadata/image/inventory bindings check one read then consume another; metadata exemption digests must stay frozen. Capture each verified payload once, parse those bytes, and add a changed-second-read refusal regression. Aarnav owns this second fix round. Keep the draft; CPU receipt and panel finish are independent.",
+        "op": "21a3d94f-0a7f-4a30-85dc-b9c97aaa11fa",
+        "pr": 207,
+        "session": "bec9cf75-df5f-4b8d-85bd-fd29ef77e293",
+        "task": "_review",
+        "verdict": "changes"
+      },
+      "result": {
+        "action": "review",
+        "op": "21a3d94f-0a7f-4a30-85dc-b9c97aaa11fa",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795414915,
+          "fix_rounds": 2,
+          "head": "335c7d0a89f954a82b4bb2f2d896eb7261747ae2",
+          "note": "Verified all 541 retained paths against ed1cfce Git blob IDs and modes; three focused inert scanner tests pass. Scanner metadata/image/inventory bindings check one read then consume another; metadata exemption digests must stay frozen. Capture each verified payload once, parse those bytes, and add a changed-second-read refusal regression. Aarnav owns this second fix round. Keep the draft; CPU receipt and panel finish are independent.",
+          "pr": 207,
+          "recoveries": 0,
+          "session": "bec9cf75-df5f-4b8d-85bd-fd29ef77e293",
+          "task": "T012",
+          "verdict": "changes"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -36975,6 +37019,26 @@
         "state": "ready",
         "submission": null,
         "task": "T060"
+      }
+    },
+    "21a3d94f-0a7f-4a30-85dc-b9c97aaa11fa": {
+      "fingerprint": "86ad234960c3ccf25eaa36f8f14d46d4245c61be4ae5cf3fad473bad2ef6354a",
+      "result": {
+        "action": "review",
+        "op": "21a3d94f-0a7f-4a30-85dc-b9c97aaa11fa",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795414915,
+          "fix_rounds": 2,
+          "head": "335c7d0a89f954a82b4bb2f2d896eb7261747ae2",
+          "note": "Verified all 541 retained paths against ed1cfce Git blob IDs and modes; three focused inert scanner tests pass. Scanner metadata/image/inventory bindings check one read then consume another; metadata exemption digests must stay frozen. Capture each verified payload once, parse those bytes, and add a changed-second-read refusal regression. Aarnav owns this second fix round. Keep the draft; CPU receipt and panel finish are independent.",
+          "pr": 207,
+          "recoveries": 0,
+          "session": "bec9cf75-df5f-4b8d-85bd-fd29ef77e293",
+          "task": "T012",
+          "verdict": "changes"
+        },
+        "task": "_review"
       }
     },
     "221927a3-887e-4cc4-8fe6-1865dc667bb2": {
@@ -79200,13 +79264,13 @@
     },
     "207": {
       "actor": "florinbrunner",
-      "at": 1795409242,
-      "fix_rounds": 1,
-      "head": "5654c699ec6fa1812a4164f9a3b1b819767be556",
-      "note": "Fresh review d50f4e39: fix CPU receipt identity before live use. Hash and parse one strict JSON byte payload per bound inventory/material (including B2), bind embedded IDs to manifest rows, and require exactly the expected unique cells and provisional orders. Inert review observed 1,200 rows with only 99 task IDs. Ten independent focused tests pass. Retain the source-adoption draft; Aarnav owns the next head. T012 remains incomplete.",
+      "at": 1795414915,
+      "fix_rounds": 2,
+      "head": "335c7d0a89f954a82b4bb2f2d896eb7261747ae2",
+      "note": "Verified all 541 retained paths against ed1cfce Git blob IDs and modes; three focused inert scanner tests pass. Scanner metadata/image/inventory bindings check one read then consume another; metadata exemption digests must stay frozen. Capture each verified payload once, parse those bytes, and add a changed-second-read refusal regression. Aarnav owns this second fix round. Keep the draft; CPU receipt and panel finish are independent.",
       "pr": 207,
       "recoveries": 0,
-      "session": "d50f4e39-3cbf-4fc8-9afc-d147f6900a09",
+      "session": "bec9cf75-df5f-4b8d-85bd-fd29ef77e293",
       "task": "T012",
       "verdict": "changes"
     },
