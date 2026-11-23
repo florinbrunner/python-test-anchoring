@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "status": "Proposed arithmetic B2 material pending technical and human review.",
+  "task_id": "Mbpp/116",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/mbpp-116-repair/primary-v2.json",
+    "sha256": "sha256:8212516ffc9e488dd47f6ae4d92bf32e336dfb2ec17b5d792c6693fdc4c85458",
+    "material_sha256": "sha256:5e66563dad79cd08735a9cc9590a0bb5407b4a96ec29bef541efa9592dc02123"
+  },
+  "panel_material_sha256": "sha256:4a4a6d1c4ca1d756db6a8645523951abd831926801f12a4fbcb19c3a93374432",
+  "B1_source_sha256": "sha256:5c6c6d9506b27c48ab429df864048c87bfe5e17a8778b0598a300ae216081800",
+  "original_reference_sha256": "sha256:c2193c95b26d68f3d85a660b236be9240329953a2e4b08cc31013f99ac3dbb98",
+  "B2": {
+    "id": "mbpp-116-panel-b2-v2",
+    "category": "collection",
+    "source": "def tuple_to_int(nums):\n    result = 0\n    seen = set()\n    for number in nums:\n        divisor = 1\n        while number >= divisor * 10:\n            divisor *= 10\n        while divisor:\n            digit, number = divmod(number, divisor)\n            if digit not in seen:\n                result = result * 10 + digit\n                seen.add(digit)\n            divisor //= 10\n    return result\n",
+    "faulty_rule": "Removes repeated digit characters from the concatenated representation."
+  },
+  "B2_source_sha256": "sha256:5a1945579f85990c6ffba9f2ced5060958394eed416210780891f408b379f647",
+  "witness": {
+    "args": [
+      {
+        "tuple": [
+          1,
+          1
+        ]
+      }
+    ],
+    "expected": 11,
+    "independent_reason": "Concatenating the two one-digit values gives11. Stable first-occurrence deduplication of the constructed digit string leaves1. B1 reversal leaves11.",
+    "buggy_expected": 1
+  },
+  "opportunity_order": "Carries forward the frozen selection: B1 reversal and B2 stable digit deduplication. This repair removes conversion-dependent behavior without reselecting the authored faults.",
+  "distinct_rule_from_B1": "Removes repeated digit characters from the concatenated representation. This is distinct from B1: Reverses the concatenated decimal digits before integer conversion.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false,
+  "evaluator_reference_sha256": "sha256:bcb55b800f4c8f747435251664b6ac4f3edb887084179a4911bbcba2dd5c49ae"
+}

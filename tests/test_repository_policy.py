@@ -2297,7 +2297,7 @@ class EvaluationPacketScannerTests(unittest.TestCase):
 
         root = Path(__file__).resolve().parents[1]
         expected = quality.evaluation_expected_findings(root)
-        self.assertEqual(len(expected), 157)
+        self.assertEqual(len(expected), 159)
         checked = 0
         for name, (_, fields) in expected.items():
             for number, line in enumerate((root / name).read_text().splitlines(), 1):

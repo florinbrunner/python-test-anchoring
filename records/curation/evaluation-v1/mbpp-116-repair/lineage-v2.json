@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "task_id": "Mbpp/116",
+  "exception_approved_at_utc": "2026-11-23T07:12:14Z",
+  "owner_approval_receipt_sha256": "sha256:9a0736e9fbd951012c43d995571169fd9d90d877b5e95928e9cbb2562e2b9f06",
+  "source_head": "4c28ea2faae62f21c4da4422750ca207ecf1b44f",
+  "prior_primary": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-116-task.json",
+    "sha256": "sha256:c8ee867d079426b35b430dd8bb30a2aabc9e47fb19d17e7bd99dd06d4dc33fdb"
+  },
+  "prior_panel": {
+    "path": "records/secondary-panel/evaluation-v1/b2/mbpp-116.json",
+    "sha256": "sha256:67c3ef990090bab18faf97240c7649a848a3191582fb3b6aaa30446a5ca77df1"
+  },
+  "upstream": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-116-upstream.json",
+    "sha256": "sha256:d919ea8cba2b9f8424e4bbb29e6b14ae97907d7f661db0aab00c347b2ba0a7fe"
+  },
+  "original_case_counts": {
+    "base": 3,
+    "plus": 109
+  },
+  "prior_rebuild_receipt_sha256": "sha256:023d258146157d90049489ae1b2aefc2952059d8e271b0b7b1b9bb7db4a6c9d3",
+  "primary": {
+    "path": "records/curation/evaluation-v1/mbpp-116-repair/primary-v2.json",
+    "sha256": "sha256:8212516ffc9e488dd47f6ae4d92bf32e336dfb2ec17b5d792c6693fdc4c85458",
+    "material_sha256": "sha256:5e66563dad79cd08735a9cc9590a0bb5407b4a96ec29bef541efa9592dc02123"
+  },
+  "panel": {
+    "path": "records/curation/evaluation-v1/mbpp-116-repair/panel-v2.json",
+    "sha256": "sha256:c2dc98a5ade1dde0e1fcca647f2787d474c785e093e1ccc3fd1de33a471db186",
+    "material_sha256": "sha256:4a4a6d1c4ca1d756db6a8645523951abd831926801f12a4fbcb19c3a93374432"
+  },
+  "source_sha256": {
+    "reference": "sha256:bcb55b800f4c8f747435251664b6ac4f3edb887084179a4911bbcba2dd5c49ae",
+    "B1": "sha256:5c6c6d9506b27c48ab429df864048c87bfe5e17a8778b0598a300ae216081800",
+    "B2": "sha256:5a1945579f85990c6ffba9f2ced5060958394eed416210780891f408b379f647"
+  },
+  "public_contract_sha256": "sha256:accf35fd61f8bab8f163ec94ec1c1d184ab0d0468609d87215ca5b6cda19a0b4",
+  "primary_order_sha256": "sha256:b2dd969f93829837f3788fa186cbf91364e679646e862535f2a8c58e1ba474d3",
+  "panel_fallback": {
+    "task_id": "Mbpp/251",
+    "eligibility": "pending"
+  },
+  "prompt_dependencies": {
+    "A_C": "Same public payload; bind final exact rendered bytes and revised material identity.",
+    "B_D": "Arithmetic B1 listing changed; rerender and remeasure.",
+    "panel": "B1 and B2 listings changed; rerender, remeasure and require exact donor matching and reuse bindings."
+  },
+  "state": "proposed overlay, qualification and human review pending",
+  "generation_authorized": false
+}

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Concatenate the usual base-ten representations of the positive integers in the tuple, in original order, and return the resulting integer. Entries may have multiple digits. The tuple is nonempty, contains exact integers excluding bool, and no semantic total decimal-digit ceiling is imposed.",
+    "signature": "tuple_to_int(nums: tuple[int, ...]) -> int",
+    "domain": {
+      "id": "evaluation_positive_integer_tuple_to_integer_v1",
+      "description": "One nonempty actual tuple of exact positive integers, excluding bool; no semantic decimal-digit or tuple-length ceiling. Stored argument arrays require explicit outer-tuple reconstruction."
+    },
+    "output": "The exact integer formed by decimal concatenation in tuple order.",
+    "task_id": "Mbpp/116",
+    "split": "evaluation",
+    "entry_point": "tuple_to_int",
+    "imports": [
+      "from implementation import tuple_to_int"
+    ]
+  },
+  "evaluator": {
+    "reference": "def tuple_to_int(nums):\n    result = 0\n    for number in nums:\n        scale = 10\n        while number >= scale:\n            scale *= 10\n        result = result * scale + number\n    return result\n",
+    "designated_bug": {
+      "id": "mbpp-116-designated-v2",
+      "category": "collection",
+      "source": "def tuple_to_int(nums):\n    result = 0\n    place = 1\n    for number in nums:\n        divisor = 1\n        while number >= divisor * 10:\n            divisor *= 10\n        while divisor:\n            digit, number = divmod(number, divisor)\n            result += digit * place\n            place *= 10\n            divisor //= 10\n    return result\n",
+      "faulty_rule": "Reverses the concatenated decimal digits before integer conversion."
+    },
+    "witness": {
+      "args": [
+        {
+          "tuple": [
+            1,
+            2
+          ]
+        }
+      ],
+      "expected": 12,
+      "buggy_expected": 21,
+      "independent_reason": "The representations 1 then 2 concatenate to 12. Reversing the constructed digit string instead gives 21."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending. November 23, 2026: versioned arithmetic reference and B1 avoid decimal string conversion while preserving the public contract and reversal witness. The original supplied reference and prior material remain in their original records."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed.",
+      "2026-11-17: Prospective independent lead review corrected a resource-only eligibility misapplication before any affected model output or qualification. Original rejection/draft/hash/exposure remains preserved; hypothetical recursion/digit policy limits stay explicit, unchanged and pending T064, with no invented semantic cap."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/116"
+    ]
+  },
+  "reviews": []
+}

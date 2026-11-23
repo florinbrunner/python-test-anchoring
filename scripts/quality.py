@@ -2140,6 +2140,23 @@ def evaluation_expected_findings(root: Path) -> dict[str, tuple[str, set[str]]]:
             if value != history["source_sha256"][name] or value != image["inputs_sha256"][name]:
                 return {}
         result[history_name] = (history_sha, names)
+
+        repair = f"{base}/mbpp-116-repair"
+        repair_records = {
+            "lineage-v2.json": (
+                "sha256:236b8f07ca9ab218255077813e6569af6ac207d32d96830b8838aea3891572a0",
+                {"source_head"},
+            ),
+            "primary-v2.json": (
+                "sha256:8212516ffc9e488dd47f6ae4d92bf32e336dfb2ec17b5d792c6693fdc4c85458",
+                {"asset_sha256"},
+            ),
+        }
+        for name, (expected, fields) in repair_records.items():
+            path = f"{repair}/{name}"
+            if (root / path).exists():
+                bound_document(path, expected)
+                result[path] = (expected, fields)
         return result
     except (OSError, ValueError, KeyError, TypeError, UnicodeError):
         return {}
