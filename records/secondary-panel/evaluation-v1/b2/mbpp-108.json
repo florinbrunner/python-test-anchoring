@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "status": "authored static second defect; no isolated qualification, actual human verdict, matching feasibility or run authority",
+  "task_id": "Mbpp/108",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-108-task.json",
+    "sha256": "sha256:a3ecfd6a4cb84b89282a29b317e7c35359343149988dacbf7d39815daf6fc064",
+    "material_sha256": "sha256:f9a3750229e0b68d5aa2d6b6bec054f7b49f30e96201fb05bae0430941dc8e47"
+  },
+  "panel_material_sha256": "sha256:b53aacb36cba6af93b66ba76d90d34567683d074dd5f70e1784953c2289eab04",
+  "B1_source_sha256": "sha256:93861dc7c95629149773b20a6813fcef04982e7a5e35daba79e6b7b61acd3012",
+  "original_reference_sha256": "sha256:cded30bc3cb74ebaf7af252a252ef7baa592da08f8b67501f314c2c907dca410",
+  "B2": {
+    "id": "mbpp-108-panel-b2-v1",
+    "category": "collection",
+    "source": "\nimport heapq\ndef merge_sorted_list(num1,num2,num3):\n  return list(dict.fromkeys(sorted(num1 + num2 + num3)))\n",
+    "faulty_rule": "Removes repeated numeric values from the sorted collection."
+  },
+  "B2_source_sha256": "sha256:ed2477066beb9dade57252951d1127d98416bb3bdf0f585b60614029d4fff6cf",
+  "witness": {
+    "args": [
+      [
+        1
+      ],
+      [
+        1
+      ],
+      []
+    ],
+    "expected": [
+      1,
+      1
+    ],
+    "independent_reason": "The two input occurrences of one must both remain, giving[1,1]. Stable deduplication returns[1], whereas B1 reversal preserves two equal occurrences.",
+    "buggy_expected": [
+      1
+    ]
+  },
+  "opportunity_order": "After B1 outer result reversal, inner concatenation reversal is semantically equivalent under sorting; next family2 performs stable first-occurrence deduplication. Numeric elements are hashable.",
+  "distinct_rule_from_B1": "Removes repeated numeric values from the sorted collection. This is distinct from B1: Reverses the ascending merged result.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false
+}

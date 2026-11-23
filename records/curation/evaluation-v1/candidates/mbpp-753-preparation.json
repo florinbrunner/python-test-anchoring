@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/753",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-753-upstream.json",
+    "sha256": "sha256:7f09aa4897b28e2895dc538cf5481f0d2a3f38999f40a6212a251196b134e5f5"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-753-task.json",
+    "sha256": "sha256:db30a88837f73c7dfac8d20bf1ca72288f060bf70fbd04e80aead9b8ef09144d"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "conditional",
+        "arithmetic"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No predicate; the integer constant belongs to an explicit index."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No comparison occurs."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "x[1]",
+      "replacement": "x[0]",
+      "variant_ordinal": 0,
+      "selection": "first explicit index endpoint, -1 variant"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 103,
+    "total": 106
+  },
+  "independent_reference_check_plan": "In isolation reconstruct each record tuple and independently stable-order by its numeric second field, then retain the first K. Preserve originals and all invalid/noninteger-count diagnostics, plus zero/full count and equal-key controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

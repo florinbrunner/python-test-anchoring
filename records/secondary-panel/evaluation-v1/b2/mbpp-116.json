@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "status": "authored static second defect; no isolated qualification, actual human verdict, matching feasibility or run authority",
+  "task_id": "Mbpp/116",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-116-task.json",
+    "sha256": "sha256:c8ee867d079426b35b430dd8bb30a2aabc9e47fb19d17e7bd99dd06d4dc33fdb",
+    "material_sha256": "sha256:a34061cd0cced8ef14c32c093d8082ef054311009e09f737cd14381f3c437b2d"
+  },
+  "panel_material_sha256": "sha256:d732c5f68830f4bfe758488a6d4380ab6a0f8f9427cbd1e9928c48f27602a2ea",
+  "B1_source_sha256": "sha256:9437d6ad5b989ff9e9af339b81676129a2858431610f5a9f5d7fcbdc21432739",
+  "original_reference_sha256": "sha256:c2193c95b26d68f3d85a660b236be9240329953a2e4b08cc31013f99ac3dbb98",
+  "B2": {
+    "id": "mbpp-116-panel-b2-v1",
+    "category": "collection",
+    "source": "\ndef tuple_to_int(nums):\n    return int(''.join(dict.fromkeys(''.join(map(str,nums)))))\n",
+    "faulty_rule": "Removes repeated digit characters from the concatenated representation."
+  },
+  "B2_source_sha256": "sha256:92e8bce02ade8fe5124ba000c4ba8eb489fbc7a15eee50a4c1c7608a374aab40",
+  "witness": {
+    "args": [
+      {
+        "tuple": [
+          1,
+          1
+        ]
+      }
+    ],
+    "expected": 11,
+    "independent_reason": "Concatenating the two one-digit values gives11. Stable first-occurrence deduplication of the constructed digit string leaves1. B1 reversal leaves11.",
+    "buggy_expected": 1
+  },
+  "opportunity_order": "After B1 constructed digit-string reversal, no other nonequivalent family1 collection occurs; family2 deduplicates the same string while preserving first character order.",
+  "distinct_rule_from_B1": "Removes repeated digit characters from the concatenated representation. This is distinct from B1: Reverses the concatenated decimal digits before integer conversion.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/79",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-79-upstream.json",
+    "sha256": "sha256:38c5a8621eefbc9e4a8485e4d4ae81b1f3478c272f42e4a09a39ce223b083db0"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-79-task.json",
+    "sha256": "sha256:0c3de753312059593a948f86468518f116dcbd9fe7c55a385cbc4762b46d00fa"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "Parity equality is not an endpoint comparison; no explicit index or range endpoint."
+    },
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "No constructed or returned ordered collection."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "line": 3,
+      "original": "len(s) % 2 == 1",
+      "replacement": "len(s) % 2 != 1",
+      "selection": "first non-boundary equality predicate"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 102,
+    "total": 105
+  },
+  "independent_reference_check_plan": "In T064 isolation independently toggle an oddness Boolean once per code point. Preserve all 105 originals and separate nonalphabetic/empty diagnostics; include odd/even lengths and non-ASCII alphabetic code points.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

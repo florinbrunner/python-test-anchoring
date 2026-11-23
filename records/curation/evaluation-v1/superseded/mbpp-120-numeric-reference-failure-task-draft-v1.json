@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Given a nonempty list of numeric pairs, return the largest absolute product of the two entries of any pair. Each pair is an actual two-element tuple. Numbers are exact Python ints or finite floats, excluding bool. A maximum requires at least one pair; any original empty input remains a separate undefined-maximum diagnostic.",
+    "signature": "max_product_tuple(list1: list) -> int | float",
+    "domain": {
+      "id": "evaluation_nonempty_numeric_pair_list_to_number_v1",
+      "description": "One nonempty list of actual two-element tuples of exact ints or finite floats, excluding bool; no task-specific magnitude or size ceiling."
+    },
+    "output": "The maximum absolute pair product.",
+    "task_id": "Mbpp/120",
+    "split": "evaluation",
+    "entry_point": "max_product_tuple",
+    "imports": [
+      "from implementation import max_product_tuple"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef max_product_tuple(list1):\n    return max(abs(x * y) for x, y in list1)\n",
+    "designated_bug": {
+      "id": "mbpp-120-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef max_product_tuple(list1):\n    return max(abs(x + y) for x, y in list1)\n",
+      "faulty_rule": "Maximizes absolute pair sums instead of absolute pair products."
+    },
+    "witness": {
+      "args": [
+        [
+          {
+            "tuple": [
+              2,
+              3
+            ]
+          }
+        ]
+      ],
+      "expected": 6,
+      "buggy_expected": 5,
+      "independent_reason": "The only pair has product 2*3=6 and absolute product 6, so the maximum is 6. Replacing multiplication with addition gives absolute sum 5."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/120"
+    ]
+  },
+  "reviews": []
+}

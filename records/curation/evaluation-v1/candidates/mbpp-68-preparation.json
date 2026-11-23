@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/68",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-68-upstream.json",
+    "sha256": "sha256:7d83b7f3c8e27bd18f630618c21916b781250b825ae23862ae81fbd1a2bb546c"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-68-task.json",
+    "sha256": "sha256:7d55a5bd2db6b5b3f0b890536b5c8a576eca31fa2c022559ea84434a4aeb39cf"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "Only integer constants are slice endpoints, excluded from arithmetic mutation."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "line": 3,
+      "original": "<=",
+      "replacement": "<",
+      "selection": "first weak/strict comparison endpoint"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 102,
+    "total": 105,
+    "proposed_domain": 102,
+    "separate_outside_domain_indices": [
+      35,
+      49,
+      77
+    ]
+  },
+  "independent_reference_check_plan": "In isolation independently track whether any adjacent rise and any adjacent fall occur; the list is monotonic iff both kinds do not occur. Preserve originals and Boolean diagnostics, plus empty, singleton, equal and mixed-direction controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

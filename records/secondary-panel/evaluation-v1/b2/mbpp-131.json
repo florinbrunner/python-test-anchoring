@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "status": "authored static second defect; no isolated qualification, actual human verdict, matching feasibility or run authority",
+  "task_id": "Mbpp/131",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-131-task.json",
+    "sha256": "sha256:0b3cfdebd3816077d54d4724c574a85c395f3f85354640b956ad2cbcd33a56f9",
+    "material_sha256": "sha256:19dede57c1412bda3902c96fa95bd03dc2887a3ecdab0dada808e05933c5262f"
+  },
+  "panel_material_sha256": "sha256:876e18fe35784a77c1481e6fd4e9a0192da91b1a428830e196378f086d34e351",
+  "B1_source_sha256": "sha256:55b5883469230ba2983007b625ea3b26f5466e371062b6c8fe33d5c16c86d787",
+  "original_reference_sha256": "sha256:16756204abeae966fb0c424cf633eedea77562db4583ef15b4262c11487c52f3",
+  "B2": {
+    "id": "mbpp-131-panel-b2-v1",
+    "category": "conditional",
+    "source": "\ndef reverse_vowels(str1):\n\tis_vowel = lambda x: x in 'aeiouAEIOU'\n\tpos = [i for i, c in enumerate(str1) if not (is_vowel(c))]\n\treturn ''.join(c if not is_vowel(c) else str1[pos.pop()] for c in str1)\n\t\t\n",
+    "faulty_rule": "Collects consonant positions for the unchanged vowel reconstruction."
+  },
+  "B2_source_sha256": "sha256:ba305729e0e034de71b25d38f44f726c647c2209d7d606cd696c4cfcb43d24d7",
+  "witness": {
+    "args": [
+      "a"
+    ],
+    "expected": "a",
+    "independent_reason": "The sole vowel a reverses to itself. Negating only the position-list selection produces no stored positions, while the unchanged return predicate tries to pop a vowel position and raises IndexError. B1 inverts classification everywhere and returns a without that error.",
+    "buggy_exception": "IndexError"
+  },
+  "opportunity_order": "After B1 earliest predicate in the classifier, next family3 predicate is the comprehension position-selection guard.",
+  "distinct_rule_from_B1": "Collects consonant positions for the unchanged vowel reconstruction. This is distinct from B1: Negates the vowel-selection predicate, selecting the complementary positions.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false
+}

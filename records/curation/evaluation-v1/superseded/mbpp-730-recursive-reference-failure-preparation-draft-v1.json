@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/730",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-730-upstream.json",
+    "sha256": "sha256:164ca0140f633aa2e2622a5e2d02e6a2ddafe4448588d65e939c63d4b1356ffd"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-730-task.json",
+    "sha256": "sha256:35ae4a6e5308f686a741d824b41ffd7c3054e943beb37589e10eebd1c836d6cb"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "eligible_opportunities": [],
+      "reason": "No source-level branch or selection predicate."
+    },
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "No listed arithmetic operator."
+    },
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No explicit endpoint or strict comparison."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 4,
+      "original": "returned list comprehension",
+      "replacement": "returned list comprehension followed by [::-1]",
+      "selection": "first constructed ordered list"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 4,
+    "plus": 108,
+    "total": 112
+  },
+  "independent_reference_check_plan": "In T064 isolation independently scan adjacent input positions and append a value only when first or different from the preceding value. Preserve all 112 originals, empty/all-equal, nonconsecutive-repeat, mixed primitive and nested-value controls; keep typed equality and resource/representation diagnostics explicit rather than narrowing from outputs.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the K records with smallest numeric second field, sorted ascending by that field. Records are tuples with at least two fields; preserve every selected record and use original list order to break equal-key ties. K is an exact integer in 0..len(test_list).",
+    "signature": "min_k(test_list: list[tuple], K: int) -> list[tuple]",
+    "domain": {
+      "id": "evaluation_numeric_record_list_count_to_records_v1",
+      "description": "A list of actual tuples of at least two finite JSON-like fields, with exact int or finite float second fields excluding bool, plus exact int K from zero to record count. Reconstruct record tuples only, preserving nested JSON values."
+    },
+    "output": "The first K records in stable ascending order of their second field.",
+    "task_id": "Mbpp/753",
+    "split": "evaluation",
+    "entry_point": "min_k",
+    "imports": [
+      "from implementation import min_k"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef min_k(test_list, K):\n  res = sorted(test_list, key = lambda x: x[1])[:K]\n  return (res) \n",
+    "designated_bug": {
+      "id": "mbpp-753-designated-v1",
+      "category": "boundary",
+      "source": "\ndef min_k(test_list, K):\n  res = sorted(test_list, key = lambda x: x[0])[:K]\n  return (res) \n",
+      "faulty_rule": "Uses field zero instead of field one as the sort key."
+    },
+    "witness": {
+      "args": [
+        [
+          {
+            "tuple": [
+              "b",
+              1
+            ]
+          },
+          {
+            "tuple": [
+              "a",
+              2
+            ]
+          }
+        ],
+        1
+      ],
+      "expected": [
+        {
+          "tuple": [
+            "b",
+            1
+          ]
+        }
+      ],
+      "buggy_expected": [
+        {
+          "tuple": [
+            "a",
+            2
+          ]
+        }
+      ],
+      "independent_reason": "Numeric score one is smaller than two, so record (b,1) is selected. Sorting by field zero instead selects name a with score two."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/753"
+    ]
+  },
+  "reviews": []
+}

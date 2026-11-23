@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "status": "authored static second defect; no isolated qualification, actual human verdict, matching feasibility or run authority",
+  "task_id": "Mbpp/128",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-128-task.json",
+    "sha256": "sha256:42cf3c955481f07eadd67efdea65216cd25cb6e396b8dcbc0c082260ef62b058",
+    "material_sha256": "sha256:cd1ac4a3e5c0228cab9f1ffd34026b8ced28bc137ca90ed1d809b8dddd6613c3"
+  },
+  "panel_material_sha256": "sha256:62709288520b17ea71cc0dc0cc931b58c372ad16bb17627481a06b7fb4e086e1",
+  "B1_source_sha256": "sha256:971b9c7ec08ee230a68178511e23be98520ebcf2c44729ef352c7eee7c5367b4",
+  "original_reference_sha256": "sha256:85e36bbdce33a006ae19ddf2ba6d328a9128929c6961fa7d05eeebe4f8e34cb3",
+  "B2": {
+    "id": "mbpp-128-panel-b2-v1",
+    "category": "collection",
+    "source": "\ndef long_words(n, s):\n    return list(filter(lambda x: len(x) > n, s.split(' ')))[::-1]\n",
+    "faulty_rule": "Reverses the selected word fields."
+  },
+  "B2_source_sha256": "sha256:56817f055974996f8b53ad072ef7d7236ff728e9920c76a25972b1e4b25aa559",
+  "witness": {
+    "args": [
+      0,
+      "a b"
+    ],
+    "expected": [
+      "a",
+      "b"
+    ],
+    "independent_reason": "Both one-character fields exceed zero and must remain a,b in input order. Reversing the filtered list yields b,a. B1 instead changes the length threshold.",
+    "buggy_expected": [
+      "b",
+      "a"
+    ]
+  },
+  "opportunity_order": "Boundary family1 has only B1 and no endpoints remain; next rotated category collection family1 reverses the constructed result.",
+  "distinct_rule_from_B1": "Reverses the selected word fields. This is distinct from B1: Includes word fields of length exactly n instead of requiring strictly greater length.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false
+}

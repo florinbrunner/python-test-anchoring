@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the volume of a right circular cylinder of radius r and height h: pi*r*r*h, evaluated in that left-associated Python binary64 product order. Both dimensions are positive finite int/float values at most 10**100, excluding bool.",
+    "signature": "volume_cylinder(r: int | float, h: int | float) -> float",
+    "domain": {
+      "id": "evaluation_positive_number_pair_to_float_v1",
+      "description": "Two exact int or finite float values with 0 < r,h <= 10**100, excluding bool, keeping the declared volume finite."
+    },
+    "output": "A binary64 float for circular base area times height.",
+    "task_id": "Mbpp/276",
+    "split": "evaluation",
+    "entry_point": "volume_cylinder",
+    "imports": [
+      "from implementation import volume_cylinder"
+    ]
+  },
+  "evaluator": {
+    "reference": "\nimport math\ndef volume_cylinder(r,h):\n  return math.pi * r * r * h\n",
+    "designated_bug": {
+      "id": "mbpp-276-designated-v1",
+      "category": "arithmetic",
+      "source": "\nimport math\ndef volume_cylinder(r,h):\n  return (math.pi + r) * r * h\n",
+      "faulty_rule": "Adds radius to pi at the first factor instead of multiplying."
+    },
+    "witness": {
+      "args": [
+        1,
+        1
+      ],
+      "expected": 3.141592653589793,
+      "buggy_expected": 4.141592653589793,
+      "independent_reason": "A unit-radius, unit-height cylinder has a unit-circle base area of pi and volume pi. The changed first operator gives (pi+1)*1*1=pi+1."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/276"
+    ]
+  },
+  "reviews": []
+}

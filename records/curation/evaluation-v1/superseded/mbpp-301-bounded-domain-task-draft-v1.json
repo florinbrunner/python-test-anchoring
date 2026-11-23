@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return dictionary nesting depth: a dictionary has depth one plus the greatest depth of a dictionary-valued entry; an empty dictionary has depth one, and nondictionary values contribute zero. Only chains through dictionary values count, not dictionaries inside other leaf containers. Do not mutate input.",
+    "signature": "dict_depth(d: dict) -> int",
+    "domain": {
+      "id": "evaluation_json_dictionary_to_integer_v1",
+      "description": "One finite acyclic dictionary with JSON-like built-in values, nesting depth <=8 and <=4096 node occurrences."
+    },
+    "output": "A positive integer dictionary-nesting depth.",
+    "task_id": "Mbpp/301",
+    "split": "evaluation",
+    "entry_point": "dict_depth",
+    "imports": [
+      "from implementation import dict_depth"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef dict_depth_aux(d):\n    if isinstance(d, dict):\n        return 1 + (max(map(dict_depth_aux, d.values())) if d else 0)\n    return 0\ndef dict_depth(d):\n    return dict_depth_aux(d)\n",
+    "designated_bug": {
+      "id": "mbpp-301-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef dict_depth_aux(d):\n    if isinstance(d, dict):\n        return 1 - (max(map(dict_depth_aux, d.values())) if d else 0)\n    return 0\ndef dict_depth(d):\n    return dict_depth_aux(d)\n",
+      "faulty_rule": "Subtracts nested dictionary depth instead of adding it."
+    },
+    "witness": {
+      "args": [
+        {
+          "a": {}
+        }
+      ],
+      "expected": 2,
+      "buggy_expected": 0,
+      "independent_reason": "The outer dictionary contains one empty dictionary, giving two dictionary levels. With subtraction, the inner empty dictionary has value one and its parent computes one minus one, zero."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/301"
+    ]
+  },
+  "reviews": []
+}

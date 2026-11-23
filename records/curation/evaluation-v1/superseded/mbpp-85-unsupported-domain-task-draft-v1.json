@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the surface area of a sphere of radius r: 4*pi*(r**2), using the written Python binary64 operation order. Radius is a positive finite int/float no greater than 10**100, excluding bool.",
+    "signature": "surfacearea_sphere(r: int | float) -> float",
+    "domain": {
+      "id": "evaluation_positive_number_to_float_v1",
+      "description": "One exact int or finite float with 0 < r <= 10**100, excluding bool; the declared surface area remains finite."
+    },
+    "output": "A float representing four pi times the squared radius.",
+    "task_id": "Mbpp/85",
+    "split": "evaluation",
+    "entry_point": "surfacearea_sphere",
+    "imports": [
+      "from implementation import surfacearea_sphere"
+    ]
+  },
+  "evaluator": {
+    "reference": "\nimport math\ndef surfacearea_sphere(r):\n  return 4 * math.pi * (r**2)\n",
+    "designated_bug": {
+      "id": "mbpp-85-designated-v1",
+      "category": "arithmetic",
+      "source": "\nimport math\ndef surfacearea_sphere(r):\n  return (4 + math.pi) * (r**2)\n",
+      "faulty_rule": "Adds four and pi instead of multiplying them."
+    },
+    "witness": {
+      "args": [
+        1
+      ],
+      "expected": 12.566370614359172,
+      "buggy_expected": 7.141592653589793,
+      "independent_reason": "A unit sphere has area four times pi, approximately 12.56637. The changed first factor is four plus pi, approximately 7.14159; the displayed values are binary64 constants, not observed results."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/85"
+    ]
+  },
+  "reviews": []
+}

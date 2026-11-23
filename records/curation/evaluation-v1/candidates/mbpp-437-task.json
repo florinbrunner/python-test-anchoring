@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Remove the characters at odd one-based positions from the string, retaining original positions 2,4,6 and so on in order. Positions count Unicode code points. The empty string returns the empty string.",
+    "signature": "remove_odd(str1: str) -> str",
+    "domain": {
+      "id": "evaluation_string_v1",
+      "description": "One Python string, including the empty string; indexing is by Unicode code point."
+    },
+    "output": "A string containing the original zero-based odd-indexed characters in order.",
+    "task_id": "Mbpp/437",
+    "split": "evaluation",
+    "entry_point": "remove_odd",
+    "imports": [
+      "from implementation import remove_odd"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef remove_odd(str1):\n    return str1[1::2]\n",
+    "designated_bug": {
+      "id": "mbpp-437-designated-v1",
+      "category": "boundary",
+      "source": "\ndef remove_odd(str1):\n    return str1[0::2]\n",
+      "faulty_rule": "Starts the alternating slice at zero instead of one."
+    },
+    "witness": {
+      "args": [
+        "ab"
+      ],
+      "expected": "b",
+      "buggy_expected": "a",
+      "independent_reason": "The first one-based character a is removed and the second b remains. Starting at zero instead retains a."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/437"
+    ]
+  },
+  "reviews": []
+}

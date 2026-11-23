@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/394",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-394-upstream.json",
+    "sha256": "sha256:fcce0ca0d910aa9e322dea2c5e5a0c598481b5489ca1b7d0475d8a87f5dad29c"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-394-task.json",
+    "sha256": "sha256:c488798e56cd8c72e99c8383625273b640bc66049b204a62431ebfa7204e3f3e"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "boundary",
+        "collection"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No strict/inclusive endpoint or explicit index; constructed set is unordered and output is Boolean."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "line": 3,
+      "original": "==",
+      "replacement": "!=",
+      "selection": "first non-boundary equality predicate"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 49,
+    "total": 52,
+    "proposed_domain": 52,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation reconstruct the actual tuple and compare every pair of positions for Python equality without set construction. Preserve all 52 originals, including bool/float/string element types, and add empty/singleton/numeric-equality controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "The original first argument array is reconstructed as an actual tuple.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

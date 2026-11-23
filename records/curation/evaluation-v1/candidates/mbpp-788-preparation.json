@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/788",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-788-upstream.json",
+    "sha256": "sha256:327db997b8a2e28454b1d94a8c5374f8d88b3447869e65e406c5943813198bb2"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-788-task.json",
+    "sha256": "sha256:ab9ce7c8d7c8c946a39329871a32ba62f617384cf9a56eb4ec78d804016452f1"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "tuple(test_list + [test_str])",
+      "replacement": "tuple(test_list + [test_str])[::-1]",
+      "selection": "first constructed ordered collection by source start position, before the inner list constructor"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104
+  },
+  "independent_reference_check_plan": "In T064 isolation independently copy original list positions to a tuple and append a one-element tuple containing the complete string. Preserve all 104 originals and empty-list, empty-string, Unicode and nested-list controls; compare actual tuple types and nested content, with all transport diagnostics retained.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "domain_correction": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs."
+}

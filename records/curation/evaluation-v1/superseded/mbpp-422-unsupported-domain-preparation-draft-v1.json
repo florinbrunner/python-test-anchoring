@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/422",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-422-upstream.json",
+    "sha256": "sha256:f49c4c37586dc7905f88f8f752f5b22098b2458a6aa57c2973113417e3128a38"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-422-task.json",
+    "sha256": "sha256:29814738379a510be314a85fab3e4ec9c8990c6997c26e18117dc983d7274d50"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "eligible_opportunities": [],
+      "reason": "No predicate or branch occurs."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "The only addition belongs to a range endpoint; exponentiation is not a listed swap."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 2,
+      "line": 3,
+      "original": "/",
+      "replacement": "//",
+      "selection": "first listed division swap"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 103,
+    "total": 106
+  },
+  "independent_reference_check_plan": "In isolation independently use the sum-of-cubes identity and exact rational mean n*(n+1)**2/4, then round to the declared Python float. Preserve all originals and Boolean/undefined-empty diagnostics, plus unit and fractional/integer-mean controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

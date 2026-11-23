@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return whether the text contains the literal lowercase character z. Matching is case-sensitive; z alone counts, and surrounding punctuation or whitespace does not prevent its occurrence. Empty text returns False.",
+    "signature": "text_match_wordz(text: str) -> bool",
+    "domain": {
+      "id": "evaluation_string_to_boolean_v1",
+      "description": "One Python string, including empty and arbitrary Unicode code points."
+    },
+    "output": "True iff at least one code point is the lowercase ASCII letter z.",
+    "task_id": "Mbpp/454",
+    "split": "evaluation",
+    "entry_point": "text_match_wordz",
+    "imports": [
+      "from implementation import text_match_wordz"
+    ]
+  },
+  "evaluator": {
+    "reference": "\nimport re\ndef text_match_wordz(text):\n        return 'z' in text\n",
+    "designated_bug": {
+      "id": "mbpp-454-designated-v1",
+      "category": "conditional",
+      "source": "\nimport re\ndef text_match_wordz(text):\n        return not ('z' in text)\n",
+      "faulty_rule": "Negates the z-occurrence predicate."
+    },
+    "witness": {
+      "args": [
+        "z"
+      ],
+      "expected": true,
+      "buggy_expected": false,
+      "independent_reason": "The string itself is the single lowercase character z, so it contains z. Negating the predicate reports false."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/454"
+    ]
+  },
+  "reviews": []
+}

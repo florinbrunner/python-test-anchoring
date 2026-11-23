@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return a tuple containing the numeric union of both input tuples in ascending order, removing values equal under Python numeric equality. Inputs contain exact int or finite float values, excluding bool. For equal numeric values with different representations, retain the first occurrence from the first tuple followed by the second. Empty tuples are permitted.",
+    "signature": "union_elements(test_tup1: tuple, test_tup2: tuple) -> tuple",
+    "domain": {
+      "id": "evaluation_numeric_tuple_pair_to_tuple_v1",
+      "description": "Two actual tuples of exact int or finite float values, excluding bool. Stored JSON arrays must be reconstructed as tuples before isolated calls; raw arrays are not runtime tuple proof."
+    },
+    "output": "One ascending tuple of unique numeric values with the declared first representative.",
+    "task_id": "Mbpp/560",
+    "split": "evaluation",
+    "entry_point": "union_elements",
+    "imports": [
+      "from implementation import union_elements"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef union_elements(test_tup1, test_tup2):\n  return tuple(sorted(set(test_tup1 + test_tup2)))\n",
+    "designated_bug": {
+      "id": "mbpp-560-designated-v1",
+      "category": "collection",
+      "source": "\ndef union_elements(test_tup1, test_tup2):\n  return tuple(sorted(set(test_tup1 + test_tup2)))[::-1]\n",
+      "faulty_rule": "Reverses the sorted union into descending order."
+    },
+    "witness": {
+      "args": [
+        {
+          "tuple": [
+            1
+          ]
+        },
+        {
+          "tuple": [
+            2
+          ]
+        }
+      ],
+      "expected": {
+        "tuple": [
+          1,
+          2
+        ]
+      },
+      "buggy_expected": {
+        "tuple": [
+          2,
+          1
+        ]
+      },
+      "independent_reason": "The distinct union contains one and two; ascending order places one first. Reversing puts two first."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "JSON source arrays encode required tuple arguments. Both original-argument tuple reconstruction and nested tuple witness tags need explicit reviewed transport, with actual type assertions inside T064 isolation; no execution evidence is claimed here."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/560"
+    ]
+  },
+  "reviews": []
+}

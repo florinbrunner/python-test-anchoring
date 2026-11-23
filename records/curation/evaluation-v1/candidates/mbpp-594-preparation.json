@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/594",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-594-upstream.json",
+    "sha256": "sha256:b0c5c5e5f2de8957447c05e43ea8e5453afd62b2e16abfe981f798bb5f094952"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-594-task.json",
+    "sha256": "sha256:fbf29cea3647ffe7d5f648d5834c871a2dbaf81cae6491bc450b749608189e1f"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "The input list is not constructed or returned here; generator expressions are not ordered collections, and there is no explicitly named membership-case list."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "line": 3,
+      "original": "el%2==0",
+      "replacement": "el%2!=0",
+      "selection": "first non-boundary equality selection predicate; parity is conditional rather than an endpoint comparison"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 106,
+    "total": 109
+  },
+  "independent_reference_check_plan": "In T064 isolation scan positions independently for the first even and first odd values, then subtract them. Preserve all 109 original cases and separate Boolean/type/missing-parity diagnostics. Include zero, negative values, swapped order, repeated early values and both parities at later positions.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

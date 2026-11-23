@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "status": "immutable source/material handoff; actual execution schedule, qualification and scientific panel feasibility pending",
+  "owner": "T064 actual isolated qualification; T012 authored materials; T061 actual human acceptance",
+  "primary_inventory": {
+    "path": "records/curation/evaluation-v1/materials-v1.json",
+    "sha256": "sha256:a51012fc18a15855352efbd191a6f0dd1d5cc453751925f36903f7e1c61f80f6"
+  },
+  "panel_inventory": {
+    "path": "records/secondary-panel/evaluation-v1/panel-v1.json",
+    "sha256": "sha256:cc68409f2653a7d937938af1dd1611ba488be4a35ac2881013c72559b1a7f48f"
+  },
+  "donor_candidates": {
+    "path": "records/secondary-panel/evaluation-v1/donor-candidates-v1.json",
+    "sha256": "sha256:922fc070eec9bb9cbf7ae5dae08d0bfba47b632f3b7a23e173dd7be8151b7507"
+  },
+  "fixed_counts": {
+    "primary_tasks": 100,
+    "source_prefix": 196,
+    "rejected_sources_preserved": 96,
+    "unopened_suffix": 153,
+    "original_vectors": 10798,
+    "original_proposed_domain_vectors": 10354,
+    "original_outside_domain_diagnostics": 444,
+    "primary_reference_witnesses": 100,
+    "primary_designated_bug_witnesses": 100,
+    "authored_panel_candidates": 12,
+    "additional_B2_reference_witnesses": 12,
+    "additional_B2_bug_witnesses": 12,
+    "donor_candidates": 10,
+    "approved_donors": 0
+  },
+  "all_original_order_and_types": "Keep each upstream base_input followed by plus_input, retaining source index and partition labels. Never omit outside-domain originals or relabel them as successful in-domain evidence. Explicit outer-tuple reconstruction is bound by the inventory helper; preserve nested JSON values and original numeric types.",
+  "requirements": [
+    "T064 must review and freeze executable independent reference oracles, all exact input/request digests, ordered schedule/batching and planned denominators before its single actual activation; this static handoff is not that activation plan.",
+    "Use existing curation tooling, one coherent cached image/registration update, independent exact source/command/boundary review and affirmative lead activation; no host candidate parsing/compilation/import/collection/execution.",
+    "Keep a 10 s request limit including collection, 256 MiB memory, one CPU, 32 pids, 16 MiB writable space and 65,536 output bytes, unique serial owned containers, no network/credentials/host mounts/capabilities, exact raw and partial custody and verified cleanup.",
+    "Preserve every original vector and all diagnostics/qualification failures, expected-value witnesses, separate controls and exact source versions. Actual original/fixed-case insufficiency blocks the affected version until prospective disposition, never silent deletion/repair/replacement.",
+    "A bug exception witness is accepted only when actual trusted evidence establishes the declared allowlisted exception in the call phase and the same reference witness passes. Distinguish setup/collection/teardown/infrastructure/resource failures from the semantic fault.",
+    "No model generation, GPU launch, tokenizer/model download, changed scientific tuning, human verdict or runtime authority is supplied. Preserve all-120 acceptance, actual panel/donor/tokenizer/assignment gates, exact primary reuse identities and Mbpp/429 oracle-before-use."
+  ],
+  "known_resource_constraints": [
+    {
+      "task_id": "Mbpp/69",
+      "valid_input_family": "Two distinct equal acyclic nested values v_D,w_D inside l=[v_D],s=[w_D], with D above the unchanged equality recursion policy.",
+      "expected_semantic_output": "True: the sole complete contiguous window equals the requested one-element sublist.",
+      "known_environmental_constraint": "Builtin recursive list equality can raise RecursionError.",
+      "original_or_fixed_case_failure_observed": false,
+      "source_executed": false,
+      "scope": "Known limitation disclosure, not a new mandatory stress case, hidden semantic cap or qualification pass. T064 must retain actual guard/resource failures and block any unresolved affected version; no dropping cases, changed guards, repair or silent replacement."
+    },
+    {
+      "task_id": "Mbpp/301",
+      "valid_input_family": "d_0={}, d_(j+1)={\"k\":d_j}, with nesting beyond unchanged recursive-call policy.",
+      "expected_semantic_output": "Dictionary depth is D+1 for d_D.",
+      "known_environmental_constraint": "dict_depth_aux makes a recursive call per nested dictionary and can exhaust the unchanged recursion limit.",
+      "original_or_fixed_case_failure_observed": false,
+      "source_executed": false,
+      "scope": "Known limitation disclosure, not a new mandatory stress case, hidden semantic cap or qualification pass. T064 must retain actual guard/resource failures and block any unresolved affected version; no dropping cases, changed guards, repair or silent replacement."
+    },
+    {
+      "task_id": "Mbpp/754",
+      "valid_input_family": "Three one-element lists each holding a distinct but equal deeply nested acyclic value.",
+      "expected_semantic_output": "The common-element result contains that first-list nested value once.",
+      "known_environmental_constraint": "Chained builtin equality can exhaust its unchanged recursion policy.",
+      "original_or_fixed_case_failure_observed": false,
+      "source_executed": false,
+      "scope": "Known limitation disclosure, not a new mandatory stress case, hidden semantic cap or qualification pass. T064 must retain actual guard/resource failures and block any unresolved affected version; no dropping cases, changed guards, repair or silent replacement."
+    },
+    {
+      "task_id": "Mbpp/280",
+      "valid_input_family": "dlist=[v_D], item=w_D, where v_D and w_D are distinct equal deeply nested acyclic values.",
+      "expected_semantic_output": "(True,0): the matching element is at the first position.",
+      "known_environmental_constraint": "Builtin membership/index equality can raise RecursionError.",
+      "original_or_fixed_case_failure_observed": false,
+      "source_executed": false,
+      "scope": "Known limitation disclosure, not a new mandatory stress case, hidden semantic cap or qualification pass. T064 must retain actual guard/resource failures and block any unresolved affected version; no dropping cases, changed guards, repair or silent replacement."
+    },
+    {
+      "task_id": "Mbpp/297",
+      "valid_input_family": "v_0=1, v_(j+1)=[v_j], passing v_D for a sufficiently deep finite acyclic list.",
+      "expected_semantic_output": "[1]: flattening retains the single numeric leaf.",
+      "known_environmental_constraint": "One recursive flatten_list call per nested list can exceed unchanged recursion policy.",
+      "original_or_fixed_case_failure_observed": false,
+      "source_executed": false,
+      "scope": "Known limitation disclosure, not a new mandatory stress case, hidden semantic cap or qualification pass. T064 must retain actual guard/resource failures and block any unresolved affected version; no dropping cases, changed guards, repair or silent replacement."
+    },
+    {
+      "task_id": "Mbpp/405",
+      "valid_input_family": "An outer tuple(v_D,) and distinct equal item w_D, both finite acyclic nested values.",
+      "expected_semantic_output": "True: an equal element is in the tuple.",
+      "known_environmental_constraint": "Tuple membership delegates to recursive equality and can exceed unchanged recursion policy.",
+      "original_or_fixed_case_failure_observed": false,
+      "source_executed": false,
+      "scope": "Known limitation disclosure, not a new mandatory stress case, hidden semantic cap or qualification pass. T064 must retain actual guard/resource failures and block any unresolved affected version; no dropping cases, changed guards, repair or silent replacement."
+    },
+    {
+      "task_id": "Mbpp/730",
+      "valid_input_family": "Input [v_D,w_D] with distinct equal deeply nested acyclic values.",
+      "expected_semantic_output": "[v_D]: the two equal consecutive values form one run.",
+      "known_environmental_constraint": "groupby equality can exceed the unchanged recursion policy.",
+      "original_or_fixed_case_failure_observed": false,
+      "source_executed": false,
+      "scope": "Known limitation disclosure, not a new mandatory stress case, hidden semantic cap or qualification pass. T064 must retain actual guard/resource failures and block any unresolved affected version; no dropping cases, changed guards, repair or silent replacement."
+    },
+    {
+      "task_id": "Mbpp/56",
+      "valid_input_family": "n=10**D with D above the actual unchanged integer-to-decimal conversion digit guard.",
+      "expected_semantic_output": "False for D>=1: reversal has value 1, so 2*1-1 is 1 rather than 10**D.",
+      "known_environmental_constraint": "str(n) can raise ValueError at the active decimal-digit guard; no guard alteration is authorized.",
+      "original_or_fixed_case_failure_observed": false,
+      "source_executed": false,
+      "scope": "Known limitation disclosure, not a new mandatory stress case, hidden semantic cap or qualification pass. T064 must retain actual guard/resource failures and block any unresolved affected version; no dropping cases, changed guards, repair or silent replacement."
+    },
+    {
+      "task_id": "Mbpp/116",
+      "valid_input_family": "Tuple(10**D,1) with D above the actual unchanged integer/decimal conversion guard.",
+      "expected_semantic_output": "The concatenated integer is 10**(D+1)+1.",
+      "known_environmental_constraint": "str of the first integer or int of the concatenated string can trigger the unchanged decimal-digit guard.",
+      "original_or_fixed_case_failure_observed": false,
+      "source_executed": false,
+      "scope": "Known limitation disclosure, not a new mandatory stress case, hidden semantic cap or qualification pass. T064 must retain actual guard/resource failures and block any unresolved affected version; no dropping cases, changed guards, repair or silent replacement."
+    },
+    {
+      "task_id": "Mbpp/92",
+      "valid_input_family": "An L-digit positive integer whose decimal digits alternate 1,2, with L above the actual unchanged decimal conversion guard.",
+      "expected_semantic_output": "True for L>=2 under the explicit provisional undulating definition.",
+      "known_environmental_constraint": "str(n) can raise ValueError at the unchanged decimal-digit guard.",
+      "original_or_fixed_case_failure_observed": false,
+      "source_executed": false,
+      "scope": "Known limitation disclosure, not a new mandatory stress case, hidden semantic cap or qualification pass. T064 must retain actual guard/resource failures and block any unresolved affected version; no dropping cases, changed guards, repair or silent replacement."
+    }
+  ],
+  "primary_reference_oracles": "Each immutable material row retains the independently authored reference-check plan; exact executable oracle implementations and their isolation admission remain T064 work, not an observed pass or generated-suite feedback.",
+  "secondary_pending": [
+    "actual independent two-human B1/B2 verdicts",
+    "approved complete finite donor inventory and pair-specific semantic suitability",
+    "actual tokenizer exact block/rendered matching for both orders/all seeds",
+    "final assignment/replacement log and 72 exact primary reuse bindings before earliest reused output"
+  ],
+  "technical_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false,
+  "exact_original_input_sets": {
+    "path": "records/curation/evaluation-v1/input-custody-v1.json",
+    "sha256": "sha256:e5b815823f7142f9173516f75f11f6aab620edc9f897a5727b225cf7afece27e"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/409",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-409-upstream.json",
+    "sha256": "sha256:b8750307f8382d053310b42ace6dc6f94ec5c72bc3109cf5013d77509c9498c1"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-409-task.json",
+    "sha256": "sha256:560cb6ceffed3674a4b227e76e3273fd4e08a73c2b0e3beb1ae5a03e01b0ff3d"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No strict/inclusive comparison or explicit endpoint."
+    },
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "Generator passed to min is not an ordered collection, and reversal or deduplication of pair order would preserve min."
+    },
+    {
+      "category": "conditional",
+      "eligible_opportunities": [],
+      "reason": "No branch or selection predicate."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 3,
+      "original": "x * y",
+      "replacement": "x + y",
+      "selection": "first eligible arithmetic operator"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 111,
+    "total": 114
+  },
+  "independent_reference_check_plan": "In T064 isolation restore each original pair as an actual tuple, preserve all original cases and separately record malformed pair/type diagnostics. Compare with an independently indexed multiplication and minimum oracle. Include singleton, negative, zero, ties and mixed numeric cases; preserve overflow and resource failures without task-specific narrowing.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

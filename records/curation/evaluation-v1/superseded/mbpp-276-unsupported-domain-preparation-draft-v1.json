@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/276",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-276-upstream.json",
+    "sha256": "sha256:7a8ebe399897020625cebcec7d989f8d78ff48d4997330d33ad572956edeffe8"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-276-task.json",
+    "sha256": "sha256:e19c5f025911f7f30a200e92614bfdf3152d7d9a64a1736608b961875da41af0"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 4,
+      "original": "first *",
+      "replacement": "+ with other grouping retained",
+      "selection": "first binary arithmetic operator; explicit parentheses preserve remaining products"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 105,
+    "total": 108,
+    "proposed_domain": 108,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently derive circular base area times height with a high-precision pi reference, retain original tolerance metadata and the declared binary64 product order, and preserve originals plus unit, fractional and scaling controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0.0001,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

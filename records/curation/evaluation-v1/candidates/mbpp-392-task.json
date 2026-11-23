@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "For nonnegative integer n, return f(n), with f(0)=0 and f(n)=max(f(n//2)+f(n//3)+f(n//4)+f(n//5),n) for n>=1. The argument divisions are integer floor divisions. Accept exact nonnegative integers, excluding bool; do not change the recurrence or silently restrict n to a workload cap.",
+    "signature": "get_max_sum(n: int) -> int",
+    "domain": {
+      "id": "evaluation_natural_integer_v1",
+      "description": "One exact nonnegative integer, excluding bool; no semantic magnitude bound; exact integer output."
+    },
+    "output": "The exact integer value of the stated recursive maximum-sum recurrence.",
+    "task_id": "Mbpp/392",
+    "split": "evaluation",
+    "entry_point": "get_max_sum",
+    "imports": [
+      "from implementation import get_max_sum"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef get_max_sum (n):\n\t# if n = 0, f(0) = max(5(f(0), 0)), so f(0) = 5f(0) or f(0) = 0, for both cases f(0) = 0\n\tres = [0]\n\tfor i in range(1, n + 1):\n\t\tres.append(max(res[i // 2] + res[i // 3] + res[i // 4] + res[i // 5], i))\n\treturn res[n]\n",
+    "designated_bug": {
+      "id": "mbpp-392-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef get_max_sum (n):\n\tres = [0]\n\tfor i in range(1, n + 1):\n\t\tres.append(max(res[i // 2] - res[i // 3] + res[i // 4] + res[i // 5], i))\n\treturn res[n]\n",
+      "faulty_rule": "Subtracts the third-divisor contribution instead of adding it."
+    },
+    "witness": {
+      "args": [
+        10
+      ],
+      "expected": 12,
+      "buggy_expected": 10,
+      "independent_reason": "The recurrence gives f(2)=2,f(3)=3,f(5)=5, so f(10)=max(5+3+2+2,10)=12. The mutant retains those smaller values but computes max(5-3+2+2,10)=10."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/392"
+    ]
+  },
+  "reviews": []
+}

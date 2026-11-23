@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/742",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-742-upstream.json",
+    "sha256": "sha256:ad220e6c96e6004c2f696f77b0e07ed66342c41a9f3724bfbfa5e50bf6d89ae4"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-742-task.json",
+    "sha256": "sha256:3042781a3c9f1cd51f0045bd3db3e7565f96857d0a5595c98db07814a0d186e6"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 4,
+      "original": "outer *",
+      "replacement": "+",
+      "selection": "first eligible binary arithmetic operator in source order"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 104,
+    "total": 107,
+    "proposed_domain": 106,
+    "separate_outside_domain_indices": [
+      4
+    ]
+  },
+  "independent_reference_check_plan": "In isolation independently derive the four-face equilateral-triangle area with high-precision square-root reasoning, retaining the declared binary64 product order and original numeric tolerance metadata rather than silently changing expected values. Preserve all originals/typed diagnostics and separate unit, fractional and scale controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0.0001,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

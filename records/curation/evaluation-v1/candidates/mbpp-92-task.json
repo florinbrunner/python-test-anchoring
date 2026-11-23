@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "public": {
+    "task_id": "Mbpp/92",
+    "split": "evaluation",
+    "specification": "Return whether the ordinary base-ten representation of nonnegative integer n is undulating: it contains exactly two distinct decimal digits, and consecutive digits alternate between them. Leading zeroes are not added. A representation containing fewer than two distinct digits returns False. Accept exact nonnegative integers, excluding bool; no semantic digit ceiling is imposed.",
+    "entry_point": "is_undulating",
+    "signature": "is_undulating(n: int) -> bool",
+    "imports": [
+      "from implementation import is_undulating"
+    ],
+    "domain": {
+      "id": "evaluation_decimal_natural_boolean_v1",
+      "description": "One exact nonnegative integer, excluding bool, with no semantic magnitude/digit bound; exact Boolean output."
+    },
+    "output": "True for a decimal sequence alternating two distinct digits; False otherwise."
+  },
+  "evaluator": {
+    "reference": "\ndef is_undulating(n): \n\tdigits = [int(digit) for digit in str(n)]\n\tif len(set(digits)) != 2:\n\t\treturn False\n\treturn all(a != b for a, b in zip(digits, digits[1:]))\n",
+    "designated_bug": {
+      "id": "mbpp-92-designated-v1",
+      "category": "boundary",
+      "source": "\ndef is_undulating(n): \n\tdigits = [int(digit) for digit in str(n)]\n\tif len(set(digits)) != 2:\n\t\treturn False\n\treturn all(a != b for a, b in zip(digits, digits[1-1:]))\n",
+      "faulty_rule": "Begins the adjacent-digit comparison suffix at the first digit instead of the second."
+    },
+    "witness": {
+      "args": [
+        121
+      ],
+      "expected": true,
+      "buggy_expected": false,
+      "independent_reason": "The digits 1,2,1 alternate between exactly two distinct values, so the specification returns True. Shifting the suffix start from one to zero compares each digit with itself, so the all-inequality test returns False."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all input bytes retained; Codex authored an explicit provisional domain, one local boundary fault and an independent witness after the committed preinspection freeze. Resource-only exclusion reconsidered under reviewed unchanged-method interpretation; actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "This explicit provisional definition treats a two-digit sequence of distinct digits as alternating; both distinctness and adjacency requirements are exposed for actual human review. No separate length-three requirement is supplied by the source prompt or contract."
+    ],
+    "exposure": [
+      "2026-11-17: Source was inspected in the fixed sequence before this prospective resource-criterion correction; no model output or candidate Python execution.",
+      "2026-11-17: Prospective independent lead review corrected a resource-only eligibility misapplication before any affected model output or qualification. Original rejection/draft/hash/exposure remains preserved; hypothetical recursion/digit policy limits stay explicit, unchanged and pending T064, with no invented semantic cap."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/92"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/270",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-270-upstream.json",
+    "sha256": "sha256:a13e26a6525a8f0052a8cca54161803d1568d8e9c259be969d98e95633f9ecc7"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-270-task.json",
+    "sha256": "sha256:2e23915291c921ed13c796cb45f2168b2941273fb1d66cb4589ce3a80fdfb090"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No strict/inclusive comparison or explicit slice start/stop occurs; step 2 is not an endpoint."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "original": "arr[::2]",
+      "replacement": "arr[::2][::-1]",
+      "disposition": "equivalent for integer summation, so no valid independent witness"
+    },
+    {
+      "category": "collection",
+      "operator_family": 2,
+      "line": 3,
+      "original": "arr[::2]",
+      "replacement": "list(dict.fromkeys(arr[::2]))",
+      "selection": "first constructed ordered collection stable-dedup opportunity"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 105,
+    "total": 108,
+    "proposed_domain": 108,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently enumerate zero-based positions and add each even-valued entry at an even index; retain every original and Boolean diagnostic, plus duplicate, zero, negative and empty controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

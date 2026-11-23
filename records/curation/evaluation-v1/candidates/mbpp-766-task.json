@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return a new list of every pair of consecutive items in l1, ordered from the first adjacent pair through the last, retaining duplicates. Each pair is an exact two-element tuple containing the unchanged consecutive values. Empty or singleton inputs return an empty list; do not mutate input.",
+    "signature": "pair_wise(l1: list) -> list[tuple]",
+    "domain": {
+      "id": "evaluation_json_list_to_tuple_pairs_v1",
+      "description": "One finite acyclic JSON-like list without a semantic size/depth bound; output a list of two-item tuples."
+    },
+    "output": "Tuple (l1[i],l1[i+1]) for every position i with a successor, in increasing i order.",
+    "task_id": "Mbpp/766",
+    "split": "evaluation",
+    "entry_point": "pair_wise",
+    "imports": [
+      "from implementation import pair_wise"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef pair_wise(l1):\n    return list(zip(l1, l1[1:]))\n",
+    "designated_bug": {
+      "id": "mbpp-766-designated-v1",
+      "category": "collection",
+      "source": "\ndef pair_wise(l1):\n    return list(zip(l1, l1[1:]))[::-1]\n",
+      "faulty_rule": "Reverses the order of the constructed adjacent-pair list."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        {
+          "tuple": [
+            1,
+            2
+          ]
+        },
+        {
+          "tuple": [
+            2,
+            3
+          ]
+        }
+      ],
+      "buggy_expected": [
+        {
+          "tuple": [
+            2,
+            3
+          ]
+        },
+        {
+          "tuple": [
+            1,
+            2
+          ]
+        }
+      ],
+      "independent_reason": "The consecutive pairs in [1,2,3] are (1,2), then (2,3). Reversing the returned list swaps that pair order without changing elements."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/766"
+    ]
+  },
+  "reviews": []
+}

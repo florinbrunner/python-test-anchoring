@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/560",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-560-upstream.json",
+    "sha256": "sha256:9417df0504fae094209dc437afabe4498c1da8ad5dd4fa30e36839a83f260350"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-560-task.json",
+    "sha256": "sha256:1fc1bb7e2c808d2c8b97a97fec3eeea08f7c99a3bdeb38b54eb44fc9eed64ccd"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "outer tuple result",
+      "replacement": "outer tuple result[::-1]",
+      "selection": "first returned ordered collection in source order"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 129,
+    "total": 132,
+    "proposed_domain": 131,
+    "separate_outside_domain_indices": [
+      40
+    ]
+  },
+  "independent_reference_check_plan": "In isolation reconstruct each input as an actual tuple, independently keep the first representative of each numerically equal value from concatenated inputs, and order distinct values by comparisons without set/sorted. Preserve all originals and type/empty/duplicate/signed-zero controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Both original argument arrays are reconstructed as actual tuples.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

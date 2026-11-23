@@ -1,0 +1,1063 @@
+[
+  {
+    "task_id": "Mbpp/127",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Clear deterministic integer product, unchanged original reference, first eligible arithmetic operator after no conditional opportunities, and independent in-domain 2,3 witness. Static authorship only; isolated qualification and two actual human verdicts remain pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-127-task.json",
+    "material_record_sha256": "sha256:d11021e9a4d1f3a5ec406e43ceede3476864cdb68d3756b680cefd7fc5905095"
+  },
+  {
+    "task_id": "Mbpp/564",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved specification/interface mismatch before defect introduction: the prompt asks for unequal unordered pairs of the supplied list, but the unmentioned n parameter controls only a prefix; its source contract permits n < len(arr), and original inputs include these cases. Base examples all use full length and do not independently establish prefix or negative-n semantics. Do not silently repair the reference, infer the contract solely from its loop or narrow away those originals. Preserve all 112 original inputs and permanent inspection exposure."
+  },
+  {
+    "task_id": "Mbpp/476",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid finite singleton numeric list [1e308] requires max+min, which overflows to infinity rather than the supported finite numeric output. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-476-numeric-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:41366d29a2d3b51dacf2e40e2296c0c2d2249996fe492c0d4debf7a032465fa4"
+  },
+  {
+    "task_id": "Mbpp/437",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Starts the alternating slice at zero instead of one. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-437-task.json",
+    "material_record_sha256": "sha256:4e75a6bf78657ae9e8c564ad06bc5e14de2183fd1cf85578cb6940eb726c29b5"
+  },
+  {
+    "task_id": "Mbpp/587",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the outer tuple instead of preserving the list order. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-587-task.json",
+    "material_record_sha256": "sha256:e9e4a70201da405927af7f10d2b64e463eddfa69f9b92cfb74a3d2c1fd458d0a",
+    "superseded_unqualified_draft_sha256": "sha256:4dab1867cee9253bcb601d95bd2268bdc7690519a5e0a9e03c5f06f1b6248a50"
+  },
+  {
+    "task_id": "Mbpp/224",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Skips the first binary value digit by starting the slice at three instead of two. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-224-task.json",
+    "material_record_sha256": "sha256:a3a3e9aacc1c29767af0d0df0295a76e1b678f3abeb7d4cbe324eedc1e948f76"
+  },
+  {
+    "task_id": "Mbpp/56",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective static rejection under the unchanged no-narrowing rule: the original problem accepts nonnegative integers without a digit ceiling, but its unchanged decimal-conversion reference has a known frozen-runtime representation limit. The authored 1000-digit cap was introduced to avoid that limit and is neither source-defined nor a uniform prior bound. Do not narrow the intended population, repair the reference or enlarge runtime limits. Preserve all 128 original inputs, the original source, old authored record/material hash and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-56-unsupported-domain-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:a3b534efec28acc196637bf61f9c794c972a6bba706813b56ebf73238696bc7c"
+  },
+  {
+    "task_id": "Mbpp/68",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Requires strict increase in the increasing branch, wrongly excluding equal neighbors. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-68-task.json",
+    "material_record_sha256": "sha256:7d55a5bd2db6b5b3f0b890536b5c8a576eca31fa2c022559ea84434a4aeb39cf"
+  },
+  {
+    "task_id": "Mbpp/101",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Subtracts two instead of one when converting the one-based position to an index. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-101-task.json",
+    "material_record_sha256": "sha256:273938c5cb03cfa8ff51e5962f0d75178729fe83964eb859f0d9688b28ae925c"
+  },
+  {
+    "task_id": "Mbpp/69",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. Two distinct but equal deeply nested acyclic lists can be valid elements of the list/sublist. The unchanged built-in list equality inside the membership-window test recurses through those values and raises RecursionError above the frozen recursion depth instead of reporting the mathematical match. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-69-recursive-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:11d8a61ca8c841ecb3c23ca4066f7bbf60404c801c67203f47e44aea130c58e9"
+  },
+  {
+    "task_id": "Mbpp/784",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid mixed integral-numeric list [1e308,3] has an even first value and odd second value; their product overflows to infinity, outside the finite numeric output semantics. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-784-numeric-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:b221e0e8cff67ed981e1543802e76bc7d6d1362bf58539f3abec3679528e6e29"
+  },
+  {
+    "task_id": "Mbpp/133",
+    "disposition": "reject",
+    "category": null,
+    "reason": "No clear nonequivalent local fault under the frozen operator families: the source returns a numeric sum over a generator, not an ordered collection result eligible for reversal/deduplication; its only predicate is the strict zero endpoint, classified boundary. Changing < to <= adds only zero and preserves the numeric sum; no explicit index/slice/range endpoint exists. Do not broaden the frozen mutation operators or manufacture a type-only specification distinction to retain it. Preserve all 111 original inputs and inspection exposure."
+  },
+  {
+    "task_id": "Mbpp/118",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the ordered split fields. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-118-task.json",
+    "material_record_sha256": "sha256:e42d9aa1eee32b935b1e60dec810273dc3293442a76d468db17ebcf51b80f81d"
+  },
+  {
+    "task_id": "Mbpp/270",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Deduplicates selected even-position values before summation, losing multiplicity. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-270-task.json",
+    "material_record_sha256": "sha256:2e23915291c921ed13c796cb45f2168b2941273fb1d66cb4589ce3a80fdfb090"
+  },
+  {
+    "task_id": "Mbpp/414",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Looks for a value absent from the second list instead of a shared value. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-414-task.json",
+    "material_record_sha256": "sha256:297aea6b51ac158e4857b25b95822a95bf8c4cfc612a4afd5f5ba192e68d18d7"
+  },
+  {
+    "task_id": "Mbpp/103",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved mathematical reference convention: the contract allows n=0,m=0, while the source returns zero there. The usual Eulerian count for the one empty permutation at zero descents is one, and the prompt/base examples do not state a different zero-size convention. Do not derive a new oracle from the reference or exclude the admitted zero endpoint to retain the task. Preserve all 104 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/799",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Reference conflicts with stated 32-bit rotation: it ORs an unmasked left shift, so high bits are retained beyond the 32-bit result. For the admitted integer 0x80000000 and shift 1, a 32-bit rotate yields 1, whereas the source expression retains the shifted high bit as well. Shift range is also unspecified. Do not repair/mask the reference or narrow away high-bit inputs; preserve all 108 original cases and exposure."
+  },
+  {
+    "task_id": "Mbpp/475",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Uses tuple index zero rather than one for the sorting key, selecting keys instead of values. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-475-task.json",
+    "material_record_sha256": "sha256:19a2cdbadd2ce278238f332904b450156839159f2449c0e1fbd6b152dda30429"
+  },
+  {
+    "task_id": "Mbpp/629",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the filtered even values instead of retaining original order. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-629-task.json",
+    "material_record_sha256": "sha256:e7416718be3e58c58bdb96712e540718e90c0b14c4d54b57b8c46cc3b8ec64f6"
+  },
+  {
+    "task_id": "Mbpp/418",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the selected inner list rather than returning its original value. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-418-task.json",
+    "material_record_sha256": "sha256:7662c0e4d8c38f6e8eccab214ea54b6eabdec4f1f9ad965e9c67ceb7f2b6a516"
+  },
+  {
+    "task_id": "Mbpp/742",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. For positive finite side=1e308, side*side overflows the finite-float output domain to infinity; arbitrarily large positive ints also cannot be converted into the binary64 multiplication with sqrt(3). The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-742-unsupported-domain-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:3042781a3c9f1cd51f0045bd3db3e7565f96857d0a5595c98db07814a0d186e6"
+  },
+  {
+    "task_id": "Mbpp/752",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known reference failure at an explicitly admitted endpoint: n=0 is the first Jacobsthal number, zero, and the contract allows it, but the allocated one-element dp list is assigned at index one. Do not repair the reference or restrict n to positive values to hide this endpoint; preserve all 106 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/309",
+    "disposition": "reject",
+    "category": null,
+    "reason": "The direct max(a,b) source has no opportunity in the frozen designated-defect families: no binary arithmetic/constant, endpoint, predicate, branch or returned ordered collection. Replacing max with min would be an unlisted operator, so do not silently expand the method. Preserve all 112 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/632",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the nonzero front while moving zeros. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-632-task.json",
+    "material_record_sha256": "sha256:b134a6453b53aa3ec5ca3676c43b7bb4ec54832972d301bcde5b2077e3635118"
+  },
+  {
+    "task_id": "Mbpp/586",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the complete rotated collection. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-586-task.json",
+    "material_record_sha256": "sha256:8354b7e84c1306c934539c06a4908a281473f20fbb427fb68e18540bd91666f9"
+  },
+  {
+    "task_id": "Mbpp/560",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the sorted union into descending order. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-560-task.json",
+    "material_record_sha256": "sha256:1fc1bb7e2c808d2c8b97a97fec3eeea08f7c99a3bdeb38b54eb44fc9eed64ccd"
+  },
+  {
+    "task_id": "Mbpp/301",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. A finite acyclic dictionary chain deeper than the unchanged Python recursion limit is source-valid, but dict_depth_aux recursively calls itself per level and raises RecursionError instead of returning the dictionary depth. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-301-recursive-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:73222953fb9f2a915b0f8b860ca93f8c7454d9ccbfeac4a7a628af1d1230ae26"
+  },
+  {
+    "task_id": "Mbpp/604",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses all result characters after reversing the word order. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-604-task.json",
+    "material_record_sha256": "sha256:9336266af79439560bc8d69d4a40f812f211a8fea93b46c21f11e53a1ab6b485"
+  },
+  {
+    "task_id": "Mbpp/271",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Raises each even number to the fourth rather than fifth power. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-271-task.json",
+    "material_record_sha256": "sha256:f2a67977e13edc65563fe4b1718aad5c747f56b9b5c2134ae0560432235a7eb5"
+  },
+  {
+    "task_id": "Mbpp/568",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Deduplicates equal empty dictionary entries, returning at most one. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-568-task.json",
+    "material_record_sha256": "sha256:07739f36a521cb6b64a02c3084de4589496a991779fd5f26fcad20c626ad00e1"
+  },
+  {
+    "task_id": "Mbpp/394",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Reports the negation of the distinctness condition. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-394-task.json",
+    "material_record_sha256": "sha256:c488798e56cd8c72e99c8383625273b640bc66049b204a62431ebfa7204e3f3e"
+  },
+  {
+    "task_id": "Mbpp/792",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Counts non-list elements instead of list elements. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-792-task.json",
+    "material_record_sha256": "sha256:732a11a74653761465b5b75a089c0c4232b53325fe90079c647eb0fc8432878c"
+  },
+  {
+    "task_id": "Mbpp/631",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved whitespace specification: the prompt says whitespaces, but the source swaps only literal ASCII space and underscore, leaving tabs, newlines and other Unicode whitespace untouched despite an unrestricted str contract. Base examples do not establish the narrower character class. Do not redefine whitespace solely from the implementation or exclude those strings to retain it; preserve all 109 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/782",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid finite list [1e308,0] gives the first element multiplicity two among odd-length subarrays; unchanged multiplication/accumulation overflows to infinity. The authored 10**100 ceiling hid this region. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-782-numeric-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:ca9594a8a14788f34496fd061d24dd4636cea0d9182d1754b0ca24ea3a76ae8b"
+  },
+  {
+    "task_id": "Mbpp/91",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Looks for a string without the substring instead of a string containing it. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-91-task.json",
+    "material_record_sha256": "sha256:0db4bf912947b6dc17476b614f997e847e89e8a4aaee63b81092359a80b10804"
+  },
+  {
+    "task_id": "Mbpp/602",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Accepts one occurrence instead of requiring more than one. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-602-task.json",
+    "material_record_sha256": "sha256:b648c62c94d6ee28a2d6c01bf6629c822dd9232805371277554a498dd6308625"
+  },
+  {
+    "task_id": "Mbpp/441",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. A positive finite side l=1e308 is physically valid under the prompt and original numeric contract, but 6*l*l overflows to infinity, outside the authored finite numeric output semantics. The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-441-unsupported-domain-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:3f4d0f5c71e8540ecbe38ef2ab524e9a627e6e95b13a2be440af83ac88d5efaf"
+  },
+  {
+    "task_id": "Mbpp/145",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid finite sequence [-1e308,1e308] has an absolute range whose unchanged subtraction overflows to infinity, outside the supported finite numeric result. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-145-numeric-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:1a3dd69896df218a7980dda615213aaac032a5e4779ff29829bda36ca477b68d"
+  },
+  {
+    "task_id": "Mbpp/754",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. Three input lists containing distinct equal deeply nested acyclic values are source-valid; unchanged chained equality can raise RecursionError rather than retaining the common value. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-754-recursive-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:d19b29945908b31580ffeff4f77e23c3e4931f3ef72107d24cb2108278e5ee22"
+  },
+  {
+    "task_id": "Mbpp/787",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unsupported nonprimitive result: the original reference returns re.Match or None, rather than a Boolean/string/primitive container. A regex match object carries methods and implementation state and violates the frozen curated implementation eligibility. Do not wrap bool around the reference or change its result contract; preserve all 105 original inputs and source exposure."
+  },
+  {
+    "task_id": "Mbpp/116",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the frozen source-supported-domain/no-narrowing rule: positive integer tuple elements and their concatenation have no source-defined decimal ceiling. The unchanged reference uses decimal conversion and int parsing, so sufficiently large otherwise-valid values encounter the frozen representation guard. The authored 1000-digit cap hid that known region and was neither source-defined nor a prior uniform bound. Preserve every original input, original reference, old authored record/material hash and exposure; do not repair the reference or enlarge runtime limits. No model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-116-unsupported-domain-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:6e10724a68c41d4f9d9b156c5bd244c84417d86b8ec492828ca2c19592de4780"
+  },
+  {
+    "task_id": "Mbpp/276",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. The source permits positive integers without a ceiling, but r=10**400 and h=1 require an unrepresentable int-to-float conversion in math.pi*r; finite float magnitudes can also produce infinity. The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-276-unsupported-domain-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:e19c5f025911f7f30a200e92614bfdf3152d7d9a64a1736608b961875da41af0"
+  },
+  {
+    "task_id": "Mbpp/19",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unsupported frozen public interface name: entry point test_duplicate begins with test and is excluded by the existing validate_public_functions/permitted-suite name rules to avoid pytest collection ambiguity. Do not rename the supplied interface, add an alias or widen the frozen grammar to retain it. Preserve all 105 original inputs and source exposure."
+  },
+  {
+    "task_id": "Mbpp/800",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved whitespace/reference mismatch under the same frozen rule as candidate631: the prompt requires removing all whitespaces, while the source removes literal ASCII spaces only, preserving tabs/newlines/other Unicode whitespace under an unrestricted str contract. Base examples cannot establish the narrower interpretation. Do not repair or narrow to avoid these cases; preserve all 124 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/292",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Uses true division instead of floor division. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-292-task.json",
+    "material_record_sha256": "sha256:a2273b423cbcd2a56b7694b43d47ae02ef8af6c0cf35456d804841b139f2caf7"
+  },
+  {
+    "task_id": "Mbpp/223",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Rejects present values at the membership guard. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-223-task.json",
+    "material_record_sha256": "sha256:4ead46b15ecea623aa47ee6e42a5fa1becf67f9b679dbd4935a641e671c21d3c"
+  },
+  {
+    "task_id": "Mbpp/256",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Requires divisibility rather than nondivisibility at each trial divisor. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-256-task.json",
+    "material_record_sha256": "sha256:cd1be89bda6a15717ee59897b77074aad8d9b8e4558a59067f24412d7f71cec5"
+  },
+  {
+    "task_id": "Mbpp/735",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known reference error at admitted n=1: its binary form has only one bit, which is both first and last and must remain one, but the source concatenates that digit twice and returns binary 11, or three. Do not repair the reference or remove one-bit inputs to retain it; preserve all 112 original inputs and source exposure."
+  },
+  {
+    "task_id": "Mbpp/740",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses each adjacent key/value pair before dictionary construction. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-740-task.json",
+    "material_record_sha256": "sha256:f074478fbf6266ad30d0703bb1276b7dbeef669cd9e3c2a02ec5643d17d7a9fe"
+  },
+  {
+    "task_id": "Mbpp/135",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Adds the outer n factor instead of multiplying it. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-135-task.json",
+    "material_record_sha256": "sha256:593a7822a9e454985c63d8daea956750baaf16c9d661dce539e4bcc36ead3829"
+  },
+  {
+    "task_id": "Mbpp/477",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the lowercase result rather than preserving character order. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-477-task.json",
+    "material_record_sha256": "sha256:deff4d0bd073704ac872b2da8f3745597c45fb7acbae51f1dbef211f81b959e1"
+  },
+  {
+    "task_id": "Mbpp/242",
+    "disposition": "reject",
+    "category": null,
+    "reason": "The direct len(str1) source contains no designated-defect opportunity in the frozen families: no arithmetic operator/constant, endpoint, predicate or constructed/returned ordered collection. Reversing the input would not change its length, and replacing len is not an authorized operator. Preserve all 106 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/280",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. A finite input list containing a deeply nested acyclic value, compared with a distinct equal nested item, triggers recursive built-in equality during membership/index lookup and can raise RecursionError rather than returning the required found position. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-280-recursive-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:4f6a53757e93c83a7de670fb381bb14a442d7536ae210abf6a1075c1a8e8ccd8"
+  },
+  {
+    "task_id": "Mbpp/628",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the replacement result. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-628-task.json",
+    "material_record_sha256": "sha256:2295d64123d0afe34c027479f71fd89c20cb8c343bc12fd78dcf9d2770badab2"
+  },
+  {
+    "task_id": "Mbpp/459",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved reference/specification mismatch: removing uppercase substrings should not remove digits, punctuation or spaces, but the source retains only characters with islower()==True and discards all uncased characters. The letter-only base examples do not justify restricting an unrestricted str domain to cased letters. Do not repair or narrow away these cases; preserve all 106 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/478",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved lowercase-character scope: the source regex removes only ASCII a-z, while the prompt and unrestricted str contract do not exclude other Unicode lowercase letters. ASCII-only base examples do not establish that restriction. Do not redefine lowercase from the implementation or narrow the string domain to retain it; preserve all 107 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/641",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known exact-integer reference precision failure: the nonagonal formula is an exact integer, but the source converts through binary64 division before int. For n=10**16+1, the exact formula is odd and far above 2**53, while an integer-valued binary64 at that magnitude is even, so truncation cannot recover it. The nonnegative-int contract admits this case. Do not replace division or narrow the domain to hide the fault; preserve all 105 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/433",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Accepts equality instead of requiring strict superiority. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-433-task.json",
+    "material_record_sha256": "sha256:1c999cfe15f598fbb0179958b9df255a2f8894e02e94dbbd66adfc39c5a0c811"
+  },
+  {
+    "task_id": "Mbpp/805",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. Without the invented magnitude ceiling, valid finite numeric list entries such as a huge integer 10**400 followed by 1.0 require sum to convert an unrepresentable int to float and raise; finite float sums can also overflow and misorder mathematical sums. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-805-numeric-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:235dc6944b00e752f215bcff2ddd817482ffda7d219931fe6f397d53eaa15e67"
+  },
+  {
+    "task_id": "Mbpp/85",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. The source permits positive finite radius, but radius=1e200 makes the unchanged floating power r**2 overflow; arbitrarily large positive ints also exceed the binary64 product with pi. The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-85-unsupported-domain-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:7d6341e9711695fe6a15600824cb8b9c472a7b52911e8d2d4a750314b00b1b62"
+  },
+  {
+    "task_id": "Mbpp/743",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Begins the moved suffix one position too early. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-743-task.json",
+    "material_record_sha256": "sha256:fc6e6a801a90dd9f1e12fe3d0289bf031e90bbb6c9407da95eaac2a2c5d9a781"
+  },
+  {
+    "task_id": "Mbpp/724",
+    "disposition": "reject",
+    "category": null,
+    "reason": "The admitted integer-power contract is broader than the reference can handle correctly: negative exponents can produce decimal punctuation that int(i) rejects, and even nonnegative simple inputs such as base=2,power=20000 exceed the frozen Python decimal conversion limit. The prompt does not state a representation/workload bound. Do not disable conversion limits, repair the algorithm or narrow away these known failures to retain it. Preserve all 109 original inputs and source exposure."
+  },
+  {
+    "task_id": "Mbpp/726",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. Without the invented ceiling, valid adjacent finite values (1e308,2.0) overflow their product to infinity, unsupported by the numeric tuple output semantics. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-726-numeric-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:80e5996946df9ccef7ec44d9455365f9a075d47bae22e18fb62cd8735c3e139d"
+  },
+  {
+    "task_id": "Mbpp/436",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the negative subsequence. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-436-task.json",
+    "material_record_sha256": "sha256:82e5a3c5b51fb993041469238d824e7e95fb75d273568115ab98025a14582319"
+  },
+  {
+    "task_id": "Mbpp/454",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Negates the z-occurrence predicate. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-454-task.json",
+    "material_record_sha256": "sha256:5593ac11794993e949ca7e28cdcdd4c6c9325361ca6eb9f55c485ecfda89f33c"
+  },
+  {
+    "task_id": "Mbpp/297",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. A finite acyclic nested-list chain deeper than the unchanged Python recursion limit is source-valid, but flatten_list recursively calls itself per level and raises RecursionError instead of returning its numeric leaves. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-297-recursive-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:f9e181b35026742bd63bfc9e7537c6ce3de5da99d38b8d6a2e49f83f784fd74a"
+  },
+  {
+    "task_id": "Mbpp/619",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Selects nondigits for the digit suffix. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-619-task.json",
+    "material_record_sha256": "sha256:002991ac2da881c509280792975126b57404516c3906208a044b3e62c20ff54a"
+  },
+  {
+    "task_id": "Mbpp/803",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known exact-integer reference false positive from binary64 conversion: n=2**54+1 lies strictly between the squares of 2**27 and 2**27+1, but conversion in the float exponent rounds n to 2**54 and its square root to the integer 2**27, so the equality test accepts a nonsquare. The unrestricted integer contract admits it. Do not replace the algorithm or narrow away large integers; preserve all 112 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/234",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. The original contract permits positive finite floats, but l=1e200 makes the unchanged float power l**3 overflow instead of returning a supported finite numeric result. The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-234-unsupported-domain-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:61b1963631fe09a9e7cf97e3bac78e8ff4ed3887277658414193f5c02053cc7c"
+  },
+  {
+    "task_id": "Mbpp/725",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved quotation scope: the unrestricted string problem asks for text between double quotes, but regex dot does not match embedded newlines, so a quoted multiline segment is omitted. The base examples do not specify same-line-only extraction or escaping rules. Do not add DOTALL or narrow the domain solely to reproduce the reference; preserve all 116 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/473",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses left-list canonical tuples instead of retaining ascending order. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-473-task.json",
+    "material_record_sha256": "sha256:bd99ef4836985c8260cb9930ef669e76d9db32b74aca4590b603ca3a7ef73464"
+  },
+  {
+    "task_id": "Mbpp/791",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unsupported original-type ambiguity: the result depends on whether nested containers are tuples or lists, but the retained source input JSON encodes both as arrays. Base assertions prove tuple types for their displayed examples, while no pinned per-case nested restoration evidence is supplied for every plus input. A blanket recursive tuple cast could change admissible list-valued elements and therefore answers. Do not silently invent those runtime types; preserve all 112 originals and exposure rather than claim type-qualified material."
+  },
+  {
+    "task_id": "Mbpp/566",
+    "disposition": "reject",
+    "category": null,
+    "reason": "The unrestricted nonnegative-integer contract includes integers whose decimal representation exceeds the frozen Python conversion limit; str(n) then raises rather than returns their digit sum. No input-size limit is supplied by the source problem. Under the fixed no-narrowing rule, do not cap the input solely to hide that known failure or change the environment/algorithm; preserve all 116 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/427",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the reformatted date string. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-427-task.json",
+    "material_record_sha256": "sha256:53c8bd801b51361daf10ef488536fdd836fd87e861691715b28c6be6ab295433"
+  },
+  {
+    "task_id": "Mbpp/591",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known singleton reference failure under the stated nonempty-list contract: swapping the first and last element of [1] must leave [1], but the source concatenates both endpoint slices and returns [1,1]. Do not repair or restrict length to at least two; preserve all 108 originals and exposure."
+  },
+  {
+    "task_id": "Mbpp/422",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. The original source contract explicitly permits n=0, but the unchanged reference divides the empty cube sum by zero. The prompt supplies no average for an empty population. The authored positive-only domain and workload ceiling would hide this known contract/semantic failure. The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-422-unsupported-domain-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:29814738379a510be314a85fab3e4ec9c8990c6997c26e18117dc983d7274d50"
+  },
+  {
+    "task_id": "Mbpp/758",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses each tuple key instead of preserving sublist order. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-758-task.json",
+    "material_record_sha256": "sha256:6185686ddb9f2dfe4406087cc6f85be893aee75d3b1f8688c3da1e6085072bb4"
+  },
+  {
+    "task_id": "Mbpp/606",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. The original contract permits any integer, but degree=10**400 cannot be converted to the binary64 operand in degree*math.pi; the unchanged reference raises rather than returning the required finite radian value. The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-606-unsupported-domain-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:034c63365e2531ad049929fb5ff57d71a6fb60efcc9bd19c84c04e271d436596"
+  },
+  {
+    "task_id": "Mbpp/405",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. A tuple containing a deeply nested acyclic list and a distinct equal nested comparison value are source-valid; unchanged membership uses recursive equality and can raise RecursionError instead of reporting containment. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-405-recursive-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:e62980c2afd6f103781d6f9e1a5620c28628eeba6d8660315dfd930352c9d1ed"
+  },
+  {
+    "task_id": "Mbpp/753",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Uses field zero instead of field one as the sort key. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-753-task.json",
+    "material_record_sha256": "sha256:db30a88837f73c7dfac8d20bf1ca72288f060bf70fbd04e80aead9b8ef09144d"
+  },
+  {
+    "task_id": "Mbpp/240",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Removes two trailing elements from the first list instead of one. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-240-task.json",
+    "material_record_sha256": "sha256:8c18c38e113381cb6662a0bea56fbd19179ed19eaaa39eb2a3f8b5a9cffc50eb"
+  },
+  {
+    "task_id": "Mbpp/404",
+    "disposition": "reject",
+    "category": null,
+    "reason": "The direct min(a,b) source has no eligible local mutation in the frozen operator families, matching the earlier direct-max exclusion: no arithmetic operator/constant, endpoint, predicate or ordered collection result. Replacing the builtin is unlisted. Preserve all 126 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/9",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses a rotation window before comparing it with the original prefix. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-9-task.json",
+    "material_record_sha256": "sha256:8fbbc5b8ecfad4b4b1fefebfd677498bf40361d628a494a14062076cefa5ab62"
+  },
+  {
+    "task_id": "Mbpp/285",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the constructed regular-expression pattern characters. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-285-task.json",
+    "material_record_sha256": "sha256:685db7430e5a8b991f08ae11583939b7af293a8544b32e996fef78adbc07d21b"
+  },
+  {
+    "task_id": "Mbpp/722",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses qualifying student names in the returned mapping. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-722-task.json",
+    "material_record_sha256": "sha256:c08cf91e78f5f5376e0b9824ada505542e2e3058873bc3eef6ece67f6d0a2622"
+  },
+  {
+    "task_id": "Mbpp/623",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved exponent/output contract: the prompt describes an nth power with integer examples, but the source explicitly admits arbitrary finite numeric exponents and signed/zero bases. Fractional exponents of negative bases can yield complex principal values, while zero to negative powers is undefined; no independent specification states those conventions. Do not silently restrict exponents to natural numbers or infer every convention solely from ** to retain it. Preserve all 110 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/88",
+    "disposition": "reject",
+    "category": null,
+    "reason": "No clear supported designated edit in the frozen families: the wrapper directly constructs and returns a Counter frequency mapping, with no arithmetic, endpoint or predicate. Reordering mapping entries does not change frequencies, and replacing Counter or changing its count values would require an unlisted operator. Do not alter the source/result wrapper to invent a mutation opportunity; preserve all 106 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/596",
+    "disposition": "reject",
+    "category": null,
+    "reason": "No supported local designated edit in the frozen operator families: the wrapper directly returns sys.getsizeof with no arithmetic, endpoint, constructed ordered collection or predicate. Replacing the library call or inventing a byte-size offset would require an unlisted edit. The result also exposes implementation-specific allocation size rather than a platform-independent value; do not invent semantics or alter the source. Preserve all 124 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/140",
+    "disposition": "reject",
+    "category": null,
+    "reason": "No nonequivalent eligible local edit in the frozen operator families. There is no predicate, arithmetic or explicit index/range endpoint. Reversing the constructed flattened list, an input group, or the outer order preserves the resulting set, and stable deduplication is likewise absorbed by set construction. No explicitly named membership case exists to omit. Do not replace set construction or invent an unlisted element deletion; preserve all 112 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/728",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid pair of singleton lists [1e308] and [1e308] overflows their unchanged pairwise addition to infinity, outside the supported finite numeric list output. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-728-numeric-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:4dcc87de5fc77512fcfacab4d3914c89d595b3980c0499534ad5d5c8a0dbf949"
+  },
+  {
+    "task_id": "Mbpp/581",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved geometric specification: the prompt names the pyramid height, while the reference formula 2*b*s+b**2 treats s as the slant height. For base edge 3 and vertical height 4, a regular square pyramid requires the side-triangle altitude sqrt(4**2+(3/2)**2), not 4; the supplied result 33 instead uses slant height 4. Do not silently rename the intended parameter, repair the reference or choose its behavior as the specification oracle. Preserve all 106 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/409",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid one-pair list [(1e308,2.0)] overflows its unchanged pair product to infinity, outside the supported finite numeric minimum output. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-409-numeric-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:560cb6ceffed3674a4b227e76e3273fd4e08a73c2b0e3beb1ae5a03e01b0ff3d"
+  },
+  {
+    "task_id": "Mbpp/556",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved specification/interface mismatch before defect introduction: the prompt asks for odd-XOR pairs of the input list but does not define N or prefix/negative-N behavior. The unchanged reference indexes the first N elements, while 93 of 106 preserved original inputs have N different from the actual list length, including negative values and truncated prefixes. Do not silently impose N==len(A), infer a prefix specification solely from the source, or repair/drop these cases. Consistent with the earlier Mbpp/564 exclusion, preserve all originals and exposure."
+  },
+  {
+    "task_id": "Mbpp/622",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved specification/interface mismatch: the prompt describes two sorted lists of the same size, but the additional n parameter permits prefixes and zero under the source contract. Of 114 original cases, 92 do not use n equal to both full lengths and one has n=0, for which the median of the selected empty populations is undefined. Do not silently impose equal full lengths, invent prefix/empty semantics or repair the reference; preserve all original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/94",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Uses tuple index zero instead of index one as the minimum selection key. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-94-task.json",
+    "material_record_sha256": "sha256:b771808c92369589fcaf0a4471a7891851fb99374fcf98cb07d2bf28c10b55e2"
+  },
+  {
+    "task_id": "Mbpp/268",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Adds the order to six instead of multiplying by six in the star-point count. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-268-task.json",
+    "material_record_sha256": "sha256:95beb610e847fb7162233ea82a6d500ab7907343ba8ed9bbdf268990bd3fb16c"
+  },
+  {
+    "task_id": "Mbpp/572",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the output subsequence of singly occurring numbers. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-572-task.json",
+    "material_record_sha256": "sha256:b9dcdd2b928f80189dc32d374eae2fe7bb0f797b2e2007fdceacea5689a11bf7"
+  },
+  {
+    "task_id": "Mbpp/780",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid equal-arity tuple list [(1e308,),(1e308,)] overflows its unchanged coordinate sum to infinity, outside the supported finite numeric tuple output. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-780-numeric-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:c1ab3958666b624d2c3e95fa77307acbcb632dd9bc84c3cbea0bbb26e8d878f7"
+  },
+  {
+    "task_id": "Mbpp/777",
+    "disposition": "reject",
+    "category": null,
+    "reason": "No nonequivalent eligible local defect in the frozen operator families. The function directly aggregates a set: the set is unordered, stable deduplication before set construction is equivalent, and there is no named membership case, branch, binary arithmetic operator or explicit endpoint. Removing/replacing set or replacing sum would require an unlisted operator. Do not invent that mutation; preserve all 113 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/594",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Selects an odd value where the first even value is required. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-594-task.json",
+    "material_record_sha256": "sha256:fbf29cea3647ffe7d5f648d5834c871a2dbaf81cae6491bc450b749608189e1f"
+  },
+  {
+    "task_id": "Mbpp/120",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid one-pair list [(1e308,2.0)] overflows its unchanged absolute pair product to infinity, outside the supported finite numeric maximum output. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-120-numeric-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:4d61cdb1d00cd4f631254640c1f19e7247e3b312f8da8544df87dec4e801491d"
+  },
+  {
+    "task_id": "Mbpp/788",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the constructed tuple instead of preserving the list and appended-string order. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-788-task.json",
+    "material_record_sha256": "sha256:ab9ce7c8d7c8c946a39329871a32ba62f617384cf9a56eb4ec78d804016452f1"
+  },
+  {
+    "task_id": "Mbpp/395",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Selects repeated characters instead of characters occurring once. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-395-task.json",
+    "material_record_sha256": "sha256:183128bf253b0682dd7b23269666eb25b77da013aa57132dc8291009c12547dc"
+  },
+  {
+    "task_id": "Mbpp/17",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known unchanged-reference failure for a source-valid positive finite float: side=1e308 makes 4*a overflow to infinity rather than the supported finite perimeter result. The source supplies no magnitude bound. Do not add an arbitrary ceiling, restrict valid numeric inputs to ints, repair the reference or invent IEEE-overflow semantics; preserve all 104 original inputs and exposure. This is static reasoning, not observed execution."
+  },
+  {
+    "task_id": "Mbpp/406",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Reports even parity instead of odd parity. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-406-task.json",
+    "material_record_sha256": "sha256:68b566554ce17aaa652d52be7ebab44d49b4846de14bf2bf0b5c7c64b34e8f97"
+  },
+  {
+    "task_id": "Mbpp/305",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved intended-word semantics and unchanged-reference mismatch: the prompt asks for words beginning with letter p, but the pattern requires two uppercase-P words with at least one further word character, anchored at the beginning and separated by exactly one nonword character. Valid ordinary cases such as lowercase p words, the single-letter word P, or two spaces are not handled as the prompt states. Do not silently redefine word/case/separator semantics to the regex, repair it or narrow away these inputs. Preserve all 110 originals and exposure."
+  },
+  {
+    "task_id": "Mbpp/105",
+    "disposition": "reject",
+    "category": null,
+    "reason": "No supported nonequivalent local designated edit: the wrapper directly calls sum on a Boolean list, with no explicit arithmetic operator, endpoint, constructed ordered collection, named membership case or predicate. Replacing sum or negating/counting false values would require an unlisted source edit. Do not invent one; preserve all 106 originals and exposure."
+  },
+  {
+    "task_id": "Mbpp/79",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Reports even word length instead of odd word length. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-79-task.json",
+    "material_record_sha256": "sha256:0c3de753312059593a948f86468518f116dcbd9fe7c55a385cbc4762b46d00fa"
+  },
+  {
+    "task_id": "Mbpp/765",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known unchanged-reference representation failure under its source-supported positive-integer contract: n=10**400 reaches addition of the enormous integer with the floating math.log(n,2) result, requiring an unrepresentable binary64 conversion. The prompt/source supplies no bound, and the required nth number is an integer. Do not invent a magnitude ceiling, alter runtime limits or repair the logarithmic formula to retain the task. Preserve all 111 originals and exposure; this is static reasoning, not observed execution."
+  },
+  {
+    "task_id": "Mbpp/293",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known unchanged-reference failure for source-valid finite positive legs w=h=1e200: each squared intermediate overflows to infinity, so sqrt returns infinity even though the mathematical hypotenuse about 1.4142e200 is representable as a finite float. The source supplies no bound. Do not repair to a stable hypot algorithm, impose a magnitude ceiling or invent overflow output semantics; preserve all 106 originals and exposure. This is static reasoning, not execution."
+  },
+  {
+    "task_id": "Mbpp/432",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known unchanged-reference failure for valid positive finite bases base1=base2=1e308: their sum overflows to infinity before division by two, while the mathematical median length is the finite representable value 1e308. The unused height parameter does not remove this failure. Do not repair the averaging formula, invent a magnitude ceiling or reinterpret overflow as correct geometry; preserve all 109 original inputs and exposure. Static reasoning only."
+  },
+  {
+    "task_id": "Mbpp/310",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the tuple of non-whitespace characters. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-310-task.json",
+    "material_record_sha256": "sha256:e4bf4e3ee73c1419f8857fdaaa980c37e4b94984e2177a2b3eb6917273c8728f"
+  },
+  {
+    "task_id": "Mbpp/762",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Omits April from the explicitly enumerated thirty-day-month membership cases. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-762-task.json",
+    "material_record_sha256": "sha256:e7891633d99d76436a00ec67c54444b981fb6453899172d82e9dcf462d12d234"
+  },
+  {
+    "task_id": "Mbpp/61",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known source-contract/reference mismatch: str.isdigit() admits non-ASCII decimal digits, but the unchanged reference obtains values with ord(character)-ord(ASCII zero). For the Arabic-Indic digit one (U+0661), the single substring has numeric digit sum one and length one, while that arithmetic treats it as 1585 and misses it. Do not silently narrow to ASCII digits or repair parsing; preserve all 105 original inputs and exposure. Static source/specification reasoning only."
+  },
+  {
+    "task_id": "Mbpp/311",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Uses n-1 instead of n+1 in the all-ones early-return guard. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-311-task.json",
+    "material_record_sha256": "sha256:e991c27e8043ae8161baff2aeb227f42bfee174415dc5af4a6025259433a4cfd"
+  },
+  {
+    "task_id": "Mbpp/265",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the order of the residue-position groups. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-265-task.json",
+    "material_record_sha256": "sha256:31e7930b88a069d2d597878b28c822e72d4f17fca354d0950555ffec301b8955"
+  },
+  {
+    "task_id": "Mbpp/597",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Uses a combined-list index one position too early for the requested one-based rank. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-597-task.json",
+    "material_record_sha256": "sha256:1b3bfc0510b9a7099273fdf69f4ffea7db78b931c1ee3385f9ddf2620813674d"
+  },
+  {
+    "task_id": "Mbpp/772",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the completed filtered string character order. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-772-task.json",
+    "material_record_sha256": "sha256:751f581229c57a35a3ee114855d96e1b1a4fc674b99c110d1d6ff1cadf5b7f23"
+  },
+  {
+    "task_id": "Mbpp/730",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. Two consecutive distinct equal deeply nested acyclic list values are source-valid; unchanged groupby equality can raise RecursionError rather than returning the one consecutive-run representative. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-730-recursive-reference-failure-task-draft-v1.json",
+    "superseded_material_record_sha256": "sha256:35ae4a6e5308f686a741d824b41ffd7c3054e943beb37589e10eebd1c836d6cb"
+  },
+  {
+    "task_id": "Mbpp/463",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known unchanged-reference failure for source-valid finite numeric input [1e308,2.0]: the running product overflows to infinity, unsupported by the finite maximum-product output semantics. Arbitrary mixed huge ints and floats can also raise conversion errors. Do not narrow valid numbers to hide this, impose a magnitude ceiling or repair the algorithm; preserve all 108 originals and exposure. Static reasoning only."
+  },
+  {
+    "task_id": "Mbpp/128",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Includes word fields of length exactly n instead of requiring strictly greater length. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-128-task.json",
+    "material_record_sha256": "sha256:42cf3c955481f07eadd67efdea65216cd25cb6e396b8dcbc0c082260ef62b058"
+  },
+  {
+    "task_id": "Mbpp/465",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Keeps only None-valued entries instead of removing them. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-465-task.json",
+    "material_record_sha256": "sha256:da834fb916a15f20d34a8f7766d470ca0e6bbffeaadf30fb17736c74eb862e94"
+  },
+  {
+    "task_id": "Mbpp/600",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Reports odd parity instead of even parity. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-600-task.json",
+    "material_record_sha256": "sha256:607afadc394660f687e8dc37df6e66a2de042aad541c18ff7cbbcd65749dcb5f"
+  },
+  {
+    "task_id": "Mbpp/420",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Adds two to n squared instead of multiplying n squared by two. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-420-task.json",
+    "material_record_sha256": "sha256:91eb55b15211355fef05e1376eabb06576ff9862696e3862537dd5dd1ff4409c"
+  },
+  {
+    "task_id": "Mbpp/577",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved factorial input semantics before mutation: the source contract explicitly admits nonnegative floats, and 88 of 108 original cases are floats including fractional 2.5 and 3.8. Ordinary factorial last-digit semantics require a nonnegative integer, while the reference returns fractional inputs unchanged below two or arbitrary piecewise values elsewhere. No rounding or gamma/fractional last-digit convention is supplied. Do not restrict away those cases, invent a convention or repair the reference; preserve every original and exposure."
+  },
+  {
+    "task_id": "Mbpp/168",
+    "disposition": "reject",
+    "category": null,
+    "reason": "No supported local designated edit under the frozen families: the wrapper directly returns list.count(x), with no explicit endpoint, ordered collection construction, named membership case, predicate or arithmetic operator. Replacing count or adding an invented offset would be an unlisted mutation. Preserve all 105 original inputs and exposure."
+  },
+  {
+    "task_id": "Mbpp/616",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Returns elementwise integer quotients instead of remainders. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-616-task.json",
+    "material_record_sha256": "sha256:657f3c09da49383aaecd80c8bb0140a41c081f3c20f42c492b60ae2766c089a7"
+  },
+  {
+    "task_id": "Mbpp/294",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved heterogeneous maximum semantics: the prompt asks for a maximum value in a heterogeneous list without specifying an integer-only filter. The reference discards every non-int, including larger finite floats, while isinstance admits bool as int; the examples contain only strings and integers and do not independently establish these conventions. For an input containing int 1 and float 2.5, ordinary numeric maximum and source behavior differ. Do not silently define the population by the filter or repair it; preserve all 111 originals and exposure."
+  },
+  {
+    "task_id": "Mbpp/261",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known unchanged-reference failure for equal-length source-valid finite tuples (1e308,) and (1e-308,): the nonzero-divisor quotient overflows to infinity, unsupported by finite numeric output semantics. A numerator int 10**400 divided by one also cannot produce the required finite binary64 result. No source-defined magnitude or ratio bound exists. Do not add one, alter types/runtime or repair division; preserve all 104 originals and exposure. Static reasoning only."
+  },
+  {
+    "task_id": "Mbpp/235",
+    "disposition": "reject",
+    "category": null,
+    "reason": "No clear nonequivalent supported designated edit under the fixed taxonomy. The listed boundary swap mask<n to mask<=n is equivalent: equality means n already equals that single-bit mask, so OR changes nothing before the mask advances. There is no explicit index/slice/range endpoint or ordered collection. Negating the same endpoint predicate is not a non-boundary conditional edit. Altering the mask initializer or bit-shift count changes bit-position selection/order, not an ordinary arithmetic constant, creating an unresolved mechanism outside the listed bitwise-free families. Do not relabel it to retain the task; preserve all 105 originals and exposure."
+  },
+  {
+    "task_id": "Mbpp/603",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Includes the one-past-the-end removal index in the survivor-removal loop. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-603-task.json",
+    "material_record_sha256": "sha256:28375d3a1f483913150d2235d6cbc7cd4023bcb1f80a407243537f79fb09d437"
+  },
+  {
+    "task_id": "Mbpp/251",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the constructed interleaved collection. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-251-task.json",
+    "material_record_sha256": "sha256:958812190f71e8845fdab508ac44f690866e7f8b42eb9d6172399287bdcf519a"
+  },
+  {
+    "task_id": "Mbpp/786",
+    "disposition": "reject",
+    "category": null,
+    "reason": "The unchanged implementation is only a bisect.bisect_right wrapper. None of the frozen arithmetic swaps/constants, explicit boundary comparisons/endpoints, ordered-collection transformations or conditional predicates occurs in its body. Replacing the library function with bisect_left, inventing an outer arithmetic offset or adding a predicate would introduce an unlisted operator. Preserve original source and every input; no executable designated fault is authored."
+  },
+  {
+    "task_id": "Mbpp/624",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the returned uppercase character sequence. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-624-task.json",
+    "material_record_sha256": "sha256:d0ce663a6737983440eab835c92b1dd576efffa0b476683722ce4486364c926d"
+  },
+  {
+    "task_id": "Mbpp/102",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Unresolved source-supported semantics for empty underscore-separated components: the contract accepts every nonempty string, including a__b and leading/trailing underscores, while the reference inserts a literal underscore for each empty component. The prompt only says snake case to camel case and gives no policy establishing retained underscores. Do not infer this policy solely from the reference or narrow the input contract to well-formed single-separator names; retain all original bytes and exposure."
+  },
+  {
+    "task_id": "Mbpp/269",
+    "disposition": "reject",
+    "category": null,
+    "reason": "The implementation consists only of return ord(k). No ordered collection, conditional predicate, listed arithmetic operator/constant or explicit boundary comparison/endpoint exists. An altered builtin or newly inserted arithmetic offset is outside the frozen mutation inventory. Preserve all original source and input bytes; no designated mutation or pass is claimed."
+  },
+  {
+    "task_id": "Mbpp/92",
+    "disposition": "reject",
+    "category": null,
+    "reason": "The unchanged reference converts unrestricted nonnegative integers with str(n). A valid integer with more than the fixed Python decimal-conversion digit limit raises ValueError instead of deciding its finite alternating-decimal-digit property. This is the same known source-contract failure already excluded for other unrestricted decimal-conversion tasks. Do not impose an unsupported decimal-digit ceiling or change interpreter policy/reference to retain it; preserve all original inputs and exposure. No candidate code was executed."
+  },
+  {
+    "task_id": "Mbpp/757",
+    "disposition": "retain",
+    "category": "boundary",
+    "reason": "Begins each counted suffix at the current position instead of after it, admitting self-pairs. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-757-task.json",
+    "material_record_sha256": "sha256:fc0384bbdc08b6e77340b2f059f21822e2ab89df80a39e6f26b57a6d6eee5bfc"
+  },
+  {
+    "task_id": "Mbpp/131",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Negates the vowel-selection predicate, selecting the complementary positions. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-131-task.json",
+    "material_record_sha256": "sha256:0b3cfdebd3816077d54d4724c574a85c395f3f85354640b956ad2cbcd33a56f9"
+  },
+  {
+    "task_id": "Mbpp/306",
+    "disposition": "reject",
+    "category": null,
+    "reason": "Known valid-input reference error before mutation: a=[-1,1], n=2, index=0, k=1 satisfies the source contract. The maximum increasing subsequence using permitted prefix entries and including the kth element may contain only 1, with sum 1; the unchanged initialization forcibly adds -1 and returns 0. No positivity assumption appears in the contract or prompt. Do not narrow away negative numbers or repair the reference. All source and original input bytes remain exposed and retained; no candidate execution occurred."
+  },
+  {
+    "task_id": "Mbpp/96",
+    "disposition": "retain",
+    "category": "conditional",
+    "reason": "Counts positive non-divisors instead of divisors. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-96-task.json",
+    "material_record_sha256": "sha256:247cd0650b3d4076df96d115cee5eb7b137b025c17914a1d80d37796a72bf82e"
+  },
+  {
+    "task_id": "Mbpp/391",
+    "disposition": "reject",
+    "category": null,
+    "reason": "The prompt only requests conversion of multiple lists to nested dictionaries and does not define alignment/truncation for unequal-length lists, although the source contract accepts them and zip silently discards unmatched suffixes. Examples cover only equal-length rows. Choosing shortest-length truncation solely from the implementation, or imposing an unstated equal-length restriction, would invent missing semantics. Preserve every original input and source byte; no defect material is retained."
+  },
+  {
+    "task_id": "Mbpp/766",
+    "disposition": "retain",
+    "category": "collection",
+    "reason": "Reverses the order of the constructed adjacent-pair list. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-766-task.json",
+    "material_record_sha256": "sha256:e926c4575fe4709cd280211fe513976322326b8cdffd82a23db973c5ff8e6434"
+  },
+  {
+    "task_id": "Mbpp/590",
+    "disposition": "reject",
+    "category": null,
+    "reason": "The reference returns a nested tuple containing an actual complex number, outside the fixed primitive output/witness and restricted generation types. In addition its input x,y is treated as Cartesian components while the prompt asks polar-to-rectangular conversion, and a second constant cmath.rect value is returned independently of input. Do not repair the source, replace complex values with another representation or invent a different task; preserve every original byte and exposure."
+  },
+  {
+    "task_id": "Mbpp/138",
+    "disposition": "retain",
+    "category": "arithmetic",
+    "reason": "Uses floor quotient instead of remainder in the evenness calculation. Static authorship only; isolation and two actual human verdicts pending.",
+    "material_path": "records/curation/evaluation-v1/candidates/mbpp-138-task.json",
+    "material_record_sha256": "sha256:2f379216389badb1eb2d9af0b99c6aae3281f370da6d72877a943e54e1893dba"
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/740",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-740-upstream.json",
+    "sha256": "sha256:9021982bcfb4f0b5620e9131ea01574032e646392981c4c432d0c3bf4ab3e7a9"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-740-task.json",
+    "sha256": "sha256:c7128dc6c909d1ea74c9e2569f9c6942f925e1ae795bba8752aee04266198648"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "All constants and operators belong to slice/range endpoints or pair grouping, not an arithmetic computation."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No comparison occurs."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "test_tup[idx : idx + 2]",
+      "replacement": "test_tup[idx - 1 : idx + 2]",
+      "variant_ordinal": 0,
+      "selection": "First explicit slice endpoint in source-position order, -1 variant. Its valid-input ValueError witness is permitted by the frozen method and existing exception variant."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 66,
+    "total": 69,
+    "proposed_domain": 69,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation reconstruct the actual tuple and independently assign adjacent key/value positions in order, retaining last values for equal keys; preserve raw encodings and all originals, and add repeated/mixed-numeric key, empty and nested-value controls. Freeze explicit numeric-key dictionary transport, never stringify keys silently.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "The original first argument array is reconstructed as an actual tuple.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior.",
+  "domain_correction": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+  "static_review_correction": "F2: the obsolete value-only witness-schema exclusion was incorrect. Select the earlier boundary opportunity and preserve the prior collection fault/witness unmodified in superseded records."
+}

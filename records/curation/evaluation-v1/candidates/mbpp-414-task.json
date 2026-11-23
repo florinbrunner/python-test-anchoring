@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return whether the two numeric lists share at least one equal value. Numeric equality is ordinary Python int/finite-float equality; bool is excluded. Empty lists have no overlapping value. Preserve both lists.",
+    "signature": "overlapping(list1: list[int | float], list2: list[int | float]) -> bool",
+    "domain": {
+      "id": "evaluation_numeric_list_pair_boolean_v1",
+      "description": "Two lists of exact int or finite float values, including empty; bool excluded."
+    },
+    "output": "True iff some value in the first list equals some value in the second.",
+    "task_id": "Mbpp/414",
+    "split": "evaluation",
+    "entry_point": "overlapping",
+    "imports": [
+      "from implementation import overlapping"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef overlapping(list1,list2):  \n    return any(v in list2 for v in list1)\n",
+    "designated_bug": {
+      "id": "mbpp-414-designated-v1",
+      "category": "conditional",
+      "source": "\ndef overlapping(list1,list2):  \n    return any(not (v in list2) for v in list1)\n",
+      "faulty_rule": "Looks for a value absent from the second list instead of a shared value."
+    },
+    "witness": {
+      "args": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "expected": true,
+      "buggy_expected": false,
+      "independent_reason": "Both singleton lists contain the same value 1, so overlap exists. Negating membership makes the only candidate false."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/414"
+    ]
+  },
+  "reviews": []
+}

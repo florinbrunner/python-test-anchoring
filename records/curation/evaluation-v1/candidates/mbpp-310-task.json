@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return a tuple of the input string characters in original order after removing whitespace characters. As shown by the supplied python-space-3.0 example, whitespace does not appear in the result; use Python Unicode str.isspace() to identify whitespace. Other characters, punctuation and digits are preserved as individual Unicode code points.",
+    "signature": "string_to_tuple(str1: str) -> tuple",
+    "domain": {
+      "id": "evaluation_string_to_character_tuple_v1",
+      "description": "One Python string, including empty and arbitrary Unicode code points; no task-specific length bound."
+    },
+    "output": "An actual tuple of non-whitespace one-character strings in original order.",
+    "task_id": "Mbpp/310",
+    "split": "evaluation",
+    "entry_point": "string_to_tuple",
+    "imports": [
+      "from implementation import string_to_tuple"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef string_to_tuple(str1):\n    result = tuple(x for x in str1 if not x.isspace()) \n    return result\n",
+    "designated_bug": {
+      "id": "mbpp-310-designated-v1",
+      "category": "collection",
+      "source": "\ndef string_to_tuple(str1):\n    result = tuple(x for x in str1 if not x.isspace())[::-1] \n    return result\n",
+      "faulty_rule": "Reverses the tuple of non-whitespace characters."
+    },
+    "witness": {
+      "args": [
+        "a b"
+      ],
+      "expected": {
+        "tuple": [
+          "a",
+          "b"
+        ]
+      },
+      "buggy_expected": {
+        "tuple": [
+          "b",
+          "a"
+        ]
+      },
+      "independent_reason": "The supplied whitespace-removal convention removes the middle space and retains a then b, giving tuple (a,b). Reversing the constructed tuple gives (b,a)."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/310"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Remove consecutive duplicate values from the input list, retaining the first value of each adjacent equality run in original order. Equal values separated by a different value remain separate. List contents are finite acyclic primitive JSON-like data and comparisons use ordinary built-in equality.",
+    "signature": "consecutive_duplicates(nums: list) -> list",
+    "domain": {
+      "id": "evaluation_json_list_to_list_v1",
+      "description": "One list of finite acyclic primitive JSON-like values; bounded witness transport and qualification resources are separate from mathematical input size."
+    },
+    "output": "A list containing the first representative of each consecutive equality run.",
+    "task_id": "Mbpp/730",
+    "split": "evaluation",
+    "entry_point": "consecutive_duplicates",
+    "imports": [
+      "from implementation import consecutive_duplicates"
+    ]
+  },
+  "evaluator": {
+    "reference": "\nfrom itertools import groupby\ndef consecutive_duplicates(nums):\n    return [key for key, _ in groupby(nums)] \n",
+    "designated_bug": {
+      "id": "mbpp-730-designated-v1",
+      "category": "collection",
+      "source": "\nfrom itertools import groupby\ndef consecutive_duplicates(nums):\n    return [key for key, _ in groupby(nums)][::-1] \n",
+      "faulty_rule": "Reverses the list of consecutive-run representatives."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "buggy_expected": [
+        2,
+        1
+      ],
+      "independent_reason": "Each value forms its own consecutive run, so the retained representatives are [1,2] in input order. Reversing that constructed list gives [2,1]."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/730"
+    ]
+  },
+  "reviews": []
+}

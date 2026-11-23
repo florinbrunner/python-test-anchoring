@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the largest integer power of two that is no greater than the positive integer n. Powers include 2**0 = 1; if n is itself a power of two, return n. Accept one exact positive integer, excluding bool; no semantic magnitude ceiling.",
+    "signature": "highest_Power_of_2(n: int) -> int",
+    "domain": {
+      "id": "evaluation_positive_integer_to_integer_v1",
+      "description": "One exact positive integer, excluding bool; exact integer output."
+    },
+    "output": "The unique power p of two satisfying p <= n < 2*p.",
+    "task_id": "Mbpp/388",
+    "split": "evaluation",
+    "entry_point": "highest_Power_of_2",
+    "imports": [
+      "from implementation import highest_Power_of_2"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef highest_Power_of_2(n): \n    i = 0\n    while ((1 << i) <= n): \n        i += 1\n    return (1 << (i - 1))\n",
+    "designated_bug": {
+      "id": "mbpp-388-designated-v1",
+      "category": "boundary",
+      "source": "\ndef highest_Power_of_2(n): \n    i = 0\n    while ((1 << i) < n): \n        i += 1\n    return (1 << (i - 1))\n",
+      "faulty_rule": "Excludes an exact-power equality from the loop boundary."
+    },
+    "witness": {
+      "args": [
+        2
+      ],
+      "expected": 2,
+      "buggy_expected": 1,
+      "independent_reason": "Two is itself a power of two and is the greatest permitted value. The strict loop stops when its current power reaches two, leaving the returned previous power at one."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/388"
+    ]
+  },
+  "reviews": []
+}

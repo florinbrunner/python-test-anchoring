@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Split the string into whitespace-separated words, remove every word containing exactly K Unicode code points, and join the remaining words with one ASCII space in their original order. Leading, trailing and repeated whitespace is normalized by this split/join convention. K is any exact Python int, excluding bool; nonpositive K removes no nonempty word.",
+    "signature": "remove_length(test_str: str, K: int) -> str",
+    "domain": {
+      "id": "evaluation_string_integer_to_string_v1",
+      "description": "One Python string and one exact Python int, excluding bool; no task-specific length or magnitude ceiling."
+    },
+    "output": "The retained words joined with single spaces, or the empty string when none remain.",
+    "task_id": "Mbpp/772",
+    "split": "evaluation",
+    "entry_point": "remove_length",
+    "imports": [
+      "from implementation import remove_length"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef remove_length(test_str, K):\n  return ' '.join([i for i in test_str.split() if len(i) != K])\n",
+    "designated_bug": {
+      "id": "mbpp-772-designated-v1",
+      "category": "collection",
+      "source": "\ndef remove_length(test_str, K):\n  return ' '.join([i for i in test_str.split() if len(i) != K])[::-1]\n",
+      "faulty_rule": "Reverses the completed filtered string character order."
+    },
+    "witness": {
+      "args": [
+        "ab cde",
+        3
+      ],
+      "expected": "ab",
+      "buggy_expected": "ba",
+      "independent_reason": "The two words have lengths two and three. Removing length-three cde leaves ab. Reversing the complete returned string changes it to ba."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/772"
+    ]
+  },
+  "reviews": []
+}

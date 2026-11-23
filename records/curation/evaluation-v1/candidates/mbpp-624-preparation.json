@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/624",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-624-upstream.json",
+    "sha256": "sha256:c821fbf56ac2fb0267ace1ed730a312cebf6176a044e7dd1cf3f3ca5bcd5181c"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-624-task.json",
+    "sha256": "sha256:d0ce663a6737983440eab835c92b1dd576efffa0b476683722ce4486364c926d"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No comparison or explicit index/endpoint in the original source."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "selection": "Reverse the returned ordered string, preserving its characters."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 109,
+    "total": 112,
+    "proposed_domain": 112,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "Within isolation compare all retained original strings to independently assembled Unicode uppercase character expansions, plus empty/ASCII/mixed-case/expanding-Unicode controls; preserve every original input and any exact-type diagnostic. Qualify AB versus BA witness without observed-output oracle selection.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "argument_reconstruction": "Original plain-JSON argument values retained; explicit tuple tags occur only in evaluator witness outputs."
+}

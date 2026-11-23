@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/565",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-565-upstream.json",
+    "sha256": "sha256:f1715cdf191e9b5b85dc7eab44084396c7bbfa46466a4684ce8cd90dbe18293f"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-565-task.json",
+    "sha256": "sha256:1faa27c9d200acc13be28060ab68b93466b7cd3961a7f86897f032adbe634484"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "arithmetic",
+        "boundary"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No listed arithmetic operator/constant, comparison or explicit index/endpoint."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "selection": "Reverse first constructed ordered collection, the returned list."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 109,
+    "total": 112
+  },
+  "independent_reference_check_plan": "In isolation independently collect one-code-point substrings at increasing indices, preserving all112 originals and empty/repeated/combining/astral-Unicode controls. Verify exact whole-list order and types, fixed ab witness and unchanged resource limits.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

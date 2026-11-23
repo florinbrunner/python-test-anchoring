@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/413",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-413-upstream.json",
+    "sha256": "sha256:1d1865b76a0d6a711be61dd77fa26f0c8dc2757edab039fd87d08bdc10936783"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-413-task.json",
+    "sha256": "sha256:a1e621f2714186395aa6ffcf77e192d5b0a8d3ea6c63b5a039f0ebf17b536321"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "selection": "Reverse the first constructed ordered collection, the returned list."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 105,
+    "total": 108
+  },
+  "independent_reference_check_plan": "In isolation reconstruct only each original outer tuple, preserving nested fields and every stored input vector. Independently scan rows with normalized valid index and collect exact typed values; retain all108 originals plus empty, negative-index and duplicate controls and non-mutation checks. Verify fixed tagged witness independently.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

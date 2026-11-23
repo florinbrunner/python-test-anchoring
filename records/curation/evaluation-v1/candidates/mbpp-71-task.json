@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Sort nums into nondecreasing numeric order, preserving every value and occurrence. This function sorts the given list in place and returns it. Empty lists, repeated values and mixed finite integers/floats are allowed; equal numeric values retain their original value types.",
+    "signature": "comb_sort(nums: list) -> list",
+    "domain": {
+      "id": "evaluation_numeric_list_to_numeric_list_v1",
+      "description": "One exact list of exact integers or finite floats, excluding bool, without semantic size/magnitude bound; exact numeric-list output."
+    },
+    "output": "All original elements in nondecreasing numeric order.",
+    "task_id": "Mbpp/71",
+    "split": "evaluation",
+    "entry_point": "comb_sort",
+    "imports": [
+      "from implementation import comb_sort"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef comb_sort(nums):\n    n = len(nums)\n    gap = n\n    shrink = 1.3\n    swapped = True\n    while gap > 1 or swapped:\n        gap = int(gap / shrink)\n        if gap < 1:\n            gap = 1\n        swapped = False\n        for i in range(n - gap):\n            if nums[i] > nums[i + gap]:\n                nums[i], nums[i + gap] = nums[i + gap], nums[i]\n                swapped = True\n    return nums\n",
+    "designated_bug": {
+      "id": "mbpp-71-designated-v1",
+      "category": "collection",
+      "source": "\ndef comb_sort(nums):\n    n = len(nums)\n    gap = n\n    shrink = 1.3\n    swapped = True\n    while gap > 1 or swapped:\n        gap = int(gap / shrink)\n        if gap < 1:\n            gap = 1\n        swapped = False\n        for i in range(n - gap):\n            if nums[i] > nums[i + gap]:\n                nums[i], nums[i + gap] = nums[i + gap], nums[i]\n                swapped = True\n    return nums[::-1]\n",
+      "faulty_rule": "Reverses the returned sorted list."
+    },
+    "witness": {
+      "args": [
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "buggy_expected": [
+        2,
+        1
+      ],
+      "independent_reason": "Sorting the two numbers requires [1,2]. The mutant completes the same sort but reverses its returned ordered collection, yielding [2,1]."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/71"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return whether number is strictly greater than every element of arr. Equality to any element makes the result false. For an empty list the universal condition is true. Inputs are exact int or finite float values, excluding bool.",
+    "signature": "check_greater(arr: list[int | float], number: int | float) -> bool",
+    "domain": {
+      "id": "evaluation_numeric_list_and_number_to_boolean_v1",
+      "description": "One numeric list and one numeric scalar, each exact int or finite float, excluding bool."
+    },
+    "output": "True iff number exceeds each array value strictly.",
+    "task_id": "Mbpp/433",
+    "split": "evaluation",
+    "entry_point": "check_greater",
+    "imports": [
+      "from implementation import check_greater"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef check_greater(arr, number):\n  return all(number > el for el in arr)\n",
+    "designated_bug": {
+      "id": "mbpp-433-designated-v1",
+      "category": "boundary",
+      "source": "\ndef check_greater(arr, number):\n  return all(number >= el for el in arr)\n",
+      "faulty_rule": "Accepts equality instead of requiring strict superiority."
+    },
+    "witness": {
+      "args": [
+        [
+          1
+        ],
+        1
+      ],
+      "expected": false,
+      "buggy_expected": true,
+      "independent_reason": "One is equal to the sole entry rather than greater, so the strict contract is false. The inclusive comparison accepts equality."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/433"
+    ]
+  },
+  "reviews": []
+}

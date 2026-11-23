@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "status": "authored static second defect; no isolated qualification, actual human verdict, matching feasibility or run authority",
+  "task_id": "Mbpp/256",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-256-task.json",
+    "sha256": "sha256:cd1be89bda6a15717ee59897b77074aad8d9b8e4558a59067f24412d7f71cec5",
+    "material_sha256": "sha256:5934f9bd6619a2950a16b3f1395c38b41747f7021d8c366248594a2ed661693d"
+  },
+  "panel_material_sha256": "sha256:60dcd479c71090c60783b3b609613d558b6b7b1c55832983259b528bafcafa65",
+  "B1_source_sha256": "sha256:4eefddef8c29f6364cf58da7d79b6ea5100436b11f948a7616af00b9782d7807",
+  "original_reference_sha256": "sha256:356ec6a5377e66e6feb4b849ebc32435dded646dd70a1f1505604649990de023",
+  "B2": {
+    "id": "mbpp-256-panel-b2-v1",
+    "category": "conditional",
+    "source": "\ndef count_Primes_nums(n):\n    return sum(not all(i % j != 0 for j in range(2, i)) for i in range(2, n))\n",
+    "faulty_rule": "Counts composite candidates instead of prime candidates."
+  },
+  "B2_source_sha256": "sha256:3bb0ca4ae50c33ed055e693021f9752a9f63685ffef33b665b64f0eb2a6cad18",
+  "witness": {
+    "args": [
+      4
+    ],
+    "expected": 2,
+    "independent_reason": "The integers2 and3 are both prime, so the count below4 is2. Negating the complete primality predicate counts zero composites; B1 inner-divisibility swap counts only2 and yields1.",
+    "buggy_expected": 0
+  },
+  "opportunity_order": "After B1 only family1 inequality swap and no family2 and/or, family3 first negates the complete outer primality-selection predicate.",
+  "distinct_rule_from_B1": "Counts composite candidates instead of prime candidates. This is distinct from B1: Requires divisibility rather than nondivisibility at each trial divisor.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false
+}

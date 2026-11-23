@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/101",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-101-upstream.json",
+    "sha256": "sha256:910272657a39badcd6bcad4f0b0907896e97e10218da9aaedd913f44ab549c80"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-101-task.json",
+    "sha256": "sha256:9abe839fe6dfb52938974ea32b1be41ecb1e2cb26fcc5540c42e62496b387318"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "conditional",
+        "arithmetic"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No branch; subtraction belongs to an explicit index endpoint and is excluded from arithmetic classification."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No comparison occurs."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "k-1",
+      "replacement": "k-2",
+      "variant_ordinal": 0,
+      "selection": "first index endpoint, -1 variant"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 104,
+    "total": 107,
+    "proposed_domain": 107,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently enumerate original list positions from one and select the matching position, preserving exact selected-element type; retain originals and typed diagnostics plus first/last/singleton and nested-value controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

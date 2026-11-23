@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "status": "authored static second defect; no isolated qualification, actual human verdict, matching feasibility or run authority",
+  "task_id": "Mbpp/268",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-268-task.json",
+    "sha256": "sha256:95beb610e847fb7162233ea82a6d500ab7907343ba8ed9bbdf268990bd3fb16c",
+    "material_sha256": "sha256:f0729483a5117a23579c281066c4d56023790feb059afd13a0b44df6289b3bff"
+  },
+  "panel_material_sha256": "sha256:a6ce4f0b38a42bdbb0174307644fb0981fa1933ee91c4a097e67782b93a0d30b",
+  "B1_source_sha256": "sha256:c528b0636989dce0c955d8735d457014305b94d59f8905d1b240b72ec2af1b1b",
+  "original_reference_sha256": "sha256:cdde1309998d923f92f58c0b273d6f15598a1914db70804796f39c76a748af29",
+  "B2": {
+    "id": "mbpp-268-panel-b2-v1",
+    "category": "arithmetic",
+    "source": "\ndef find_star_num(n): \n\treturn 6 * n + (n - 1) + 1 \n",
+    "faulty_rule": "Adds the n-1 factor instead of multiplying the six-n product by it."
+  },
+  "B2_source_sha256": "sha256:eabed6d04499257b3f5206464c0fcf85594d07924b3e55c9454c173492c1aea8",
+  "witness": {
+    "args": [
+      2
+    ],
+    "expected": 13,
+    "independent_reason": "The second star number is1+12=13. Changing the second multiplication to addition gives6*2+(2-1)+1=14; B1 gives9.",
+    "buggy_expected": 14
+  },
+  "opportunity_order": "After B1 first6*n multiplication, next family1 source-position operator is the second multiplication.",
+  "distinct_rule_from_B1": "Adds the n-1 factor instead of multiplying the six-n product by it. This is distinct from B1: Adds the order to six instead of multiplying by six in the star-point count.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/425",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-425-upstream.json",
+    "sha256": "sha256:dc727cb7b690f521b3611edaa326de46775c352cb370a30e36af13180ad5ec58"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-425-task.json",
+    "sha256": "sha256:ba9cb85d576a70d36fe6ce1bf1a8569d8f5f8eed082287148e4b1c9046ac1fdf"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "No ==/!= or logical and/or occurs."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 3,
+      "selection": "Negate first non-boundary membership predicate without altering any endpoints."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 108,
+    "total": 111
+  },
+  "independent_reference_check_plan": "In isolation independently test whether each sublist has any equal value and count qualifying rows, preserving all111 original vectors, duplicates, empty rows and builtin numeric equality controls. Hypothetical deep-equality recursion is an explicit pending resource/configuration limit under the reviewed unchanged-method interpretation; do not add a semantic depth cap, raise limits or claim universal resource success.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

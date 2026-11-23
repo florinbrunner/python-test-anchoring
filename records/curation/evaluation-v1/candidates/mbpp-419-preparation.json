@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/419",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-419-upstream.json",
+    "sha256": "sha256:b6bedd67e6695ec92ed04113422b677b2aebcc5a09638232e5f424117679786d"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-419-task.json",
+    "sha256": "sha256:b69c663f589b656a73b4cfb7c66d76dd1c841c7f6840bc6f2b019c50afe1f6fd"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 4,
+      "original": "*",
+      "replacement": "+",
+      "selection": "First eligible binary arithmetic operator; both operands are scalar integers, not collection replication."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 107,
+    "total": 110
+  },
+  "independent_reference_check_plan": "In isolation independently derive nearest-even integers from exact integer values or finite-float integer ratios, accumulate exactly and scale by the original length. Preserve all110 original vectors and Boolean diagnostics, half-way/negative/empty controls and non-mutation. Verify fixed [1,2] witness without candidate host execution.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

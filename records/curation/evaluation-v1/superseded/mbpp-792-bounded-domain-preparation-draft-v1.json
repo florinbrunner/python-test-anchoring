@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/792",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-792-upstream.json",
+    "sha256": "sha256:497195c8fa2f1ce8e9c9abb45c438b47332d1f16812f72f404a975a032f3bd6c"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-792-task.json",
+    "sha256": "sha256:2da05481db00c29129cda33aa0635f33e2ebdd45cb343493b8ebddc01f1bc0f0"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "boundary",
+        "collection"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No endpoint and no returned/constructed ordered collection; the generator supplies truth counts."
+    },
+    {
+      "category": "conditional",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "No ==/!= or and/or occurs."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 3,
+      "original": "isinstance(e, list)",
+      "replacement": "not (isinstance(e, list))",
+      "selection": "first non-boundary predicate selecting counted entries"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 115,
+    "total": 118,
+    "proposed_domain": 103,
+    "separate_outside_domain_indices": [
+      9,
+      18,
+      42,
+      61,
+      64,
+      66,
+      69,
+      70,
+      77,
+      88,
+      91,
+      96,
+      107,
+      110,
+      112
+    ]
+  },
+  "independent_reference_check_plan": "In isolation independently count immediate values whose exact built-in type is list, ignoring nested content; preserve originals plus empty, nested, dictionary and mixed-scalar controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/597",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-597-upstream.json",
+    "sha256": "sha256:b8be2a3ca4df713793255b05c3043f984f1d2d67f32b772eb32eaad8e1993c8c"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-597-task.json",
+    "sha256": "sha256:1b3bfc0510b9a7099273fdf69f4ffea7db78b931c1ee3385f9ddf2620813674d"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "eligible_opportunities": [],
+      "reason": "No branch or selection predicate."
+    },
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "The plus operation concatenates collections and the subtraction computes an explicit index; neither is a numeric arithmetic-fault opportunity under the fixed classification."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "[k - 1]",
+      "replacement": "[k - 2]",
+      "selection": "first explicit index, minus-one variant before plus-one"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 104,
+    "total": 107
+  },
+  "independent_reference_check_plan": "In T064 isolation use an independent two-pointer merge of the two sorted input lists, then select one-based rank k. Preserve all 107 originals and separate unsorted/non-numeric/Boolean/out-of-rank diagnostics rather than dropping them. Include duplicate equal int/float values, endpoint ranks and one empty input list.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

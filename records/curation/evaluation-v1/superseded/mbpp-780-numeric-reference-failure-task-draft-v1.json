@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Given a nonempty list of numeric tuples of equal length, form every unordered pair of distinct input positions in increasing lexicographic index order. Return a list containing the coordinatewise sum tuple for each pair. A single input tuple gives an empty result; zero-coordinate tuples are allowed. Numbers are exact Python ints or finite floats, excluding bool.",
+    "signature": "find_combinations(test_list: list) -> list",
+    "domain": {
+      "id": "evaluation_equal_arity_numeric_tuple_list_v1",
+      "description": "One nonempty list of actual numeric tuples of equal arity, including zero arity; exact ints or finite floats excluding bool; no task-specific size or magnitude cap. Stored rows require tuple restoration."
+    },
+    "output": "Coordinatewise sum tuples ordered by index pairs (0,1),(0,2),...,(1,2),... .",
+    "task_id": "Mbpp/780",
+    "split": "evaluation",
+    "entry_point": "find_combinations",
+    "imports": [
+      "from implementation import find_combinations"
+    ]
+  },
+  "evaluator": {
+    "reference": "\nfrom itertools import combinations \ndef find_combinations(test_list):\n  return [tuple(map(sum, zip(*t))) for t in combinations(test_list, 2)]\n",
+    "designated_bug": {
+      "id": "mbpp-780-designated-v1",
+      "category": "collection",
+      "source": "\nfrom itertools import combinations \ndef find_combinations(test_list):\n  return [tuple(map(sum, zip(*t))) for t in combinations(test_list, 2)][::-1]\n",
+      "faulty_rule": "Reverses the outer list of pairwise tuple sums."
+    },
+    "witness": {
+      "args": [
+        [
+          {
+            "tuple": [
+              1,
+              2
+            ]
+          },
+          {
+            "tuple": [
+              3,
+              4
+            ]
+          },
+          {
+            "tuple": [
+              5,
+              6
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "tuple": [
+            4,
+            6
+          ]
+        },
+        {
+          "tuple": [
+            6,
+            8
+          ]
+        },
+        {
+          "tuple": [
+            8,
+            10
+          ]
+        }
+      ],
+      "buggy_expected": [
+        {
+          "tuple": [
+            8,
+            10
+          ]
+        },
+        {
+          "tuple": [
+            6,
+            8
+          ]
+        },
+        {
+          "tuple": [
+            4,
+            6
+          ]
+        }
+      ],
+      "independent_reason": "The ordered index pairs are (0,1), (0,2), (1,2). Their coordinate sums are (4,6), (6,8), (8,10), respectively. Reversing the outer constructed list reverses that order without changing the tuples."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/780"
+    ]
+  },
+  "reviews": []
+}

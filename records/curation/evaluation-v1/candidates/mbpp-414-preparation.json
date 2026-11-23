@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/414",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-414-upstream.json",
+    "sha256": "sha256:a83a42c461d6221348d24ee83fb25898f00ae273c2cc5ed52e73fe99db914815"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-414-task.json",
+    "sha256": "sha256:297aea6b51ac158e4857b25b95822a95bf8c4cfc612a4afd5f5ba192e68d18d7"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "The output is Boolean and the generator is not an ordered collection transformation."
+    },
+    {
+      "category": "conditional",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "No equality/inequality operator or and/or occurs."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 3,
+      "original": "v in list2",
+      "replacement": "not (v in list2)",
+      "selection": "first non-boundary selection predicate"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 104,
+    "total": 107,
+    "proposed_domain": 93,
+    "separate_outside_domain_indices": [
+      10,
+      13,
+      18,
+      26,
+      28,
+      50,
+      53,
+      61,
+      62,
+      68,
+      82,
+      91,
+      92,
+      93
+    ]
+  },
+  "independent_reference_check_plan": "In isolation independently enumerate the Cartesian product of input positions and compare values for equality; retain all originals and typed diagnostics, plus empty/disjoint/duplicate/mixed numeric controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

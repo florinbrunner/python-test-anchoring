@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Convert a complete valid Gregorian date string from exact ASCII YYYY-MM-DD format to DD-MM-YYYY, preserving its two-digit month/day and four-digit year. Years range from 0001 through 9999. The input contains only that date, without extra prefix/suffix text.",
+    "signature": "change_date_format(dt: str) -> str",
+    "domain": {
+      "id": "evaluation_iso_date_to_string_v1",
+      "description": "One exact ten-character ASCII Gregorian date YYYY-MM-DD, with a valid calendar month/day and year 0001..9999."
+    },
+    "output": "The same date components in exact DD-MM-YYYY order.",
+    "task_id": "Mbpp/427",
+    "split": "evaluation",
+    "entry_point": "change_date_format",
+    "imports": [
+      "from implementation import change_date_format"
+    ]
+  },
+  "evaluator": {
+    "reference": "\nimport re\ndef change_date_format(dt):\n    return re.sub(r'(\\d{4})-(\\d{1,2})-(\\d{1,2})', '\\\\3-\\\\2-\\\\1', dt)\n",
+    "designated_bug": {
+      "id": "mbpp-427-designated-v1",
+      "category": "collection",
+      "source": "\nimport re\ndef change_date_format(dt):\n    return re.sub(r'(\\d{4})-(\\d{1,2})-(\\d{1,2})', '\\\\3-\\\\2-\\\\1', dt)[::-1]\n",
+      "faulty_rule": "Reverses the reformatted date string."
+    },
+    "witness": {
+      "args": [
+        "2026-01-02"
+      ],
+      "expected": "02-01-2026",
+      "buggy_expected": "6202-10-20",
+      "independent_reason": "The date components are year 2026, month 01 and day 02, so their required order is 02-01-2026. Reversing all characters gives 6202-10-20."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "The prompt supplies a date in YYYY-MM-DD format; the broader upstream prefix regex admits incomplete-format or invalid-calendar strings. Those cases are preserved as diagnostics under the explicit real-date domain and need actual human contract review."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/427"
+    ]
+  },
+  "reviews": []
+}

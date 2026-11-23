@@ -2287,3 +2287,72 @@ class Mbpp429WitnessScannerTests(unittest.TestCase):
                     retained.write_bytes(retained_raw + b" ")
                     self.assertFalse(verified_mbpp429_witness_finding(name, finding, root))
                     retained.write_bytes(retained_raw)
+
+
+class EvaluationPacketScannerTests(unittest.TestCase):
+    def test_fixed_packet_findings_bind_path_line_value_and_detector(self):
+        import re
+
+        from scripts import quality
+
+        root = Path(__file__).resolve().parents[1]
+        expected = quality.evaluation_expected_findings(root)
+        self.assertEqual(len(expected), 157)
+        checked = 0
+        for name, (_, fields) in expected.items():
+            for number, line in enumerate((root / name).read_text().splitlines(), 1):
+                match = re.fullmatch(r' *"([^"\n]+)": "([a-f0-9]{40}|[a-f0-9]{64})",?', line)
+                if match is None or match[1] not in fields:
+                    continue
+                entry = {
+                    "type": "Hex High Entropy String",
+                    "line_number": number,
+                    "hashed_secret": hashlib.sha1(match[2].encode()).hexdigest(),
+                }
+                self.assertTrue(quality.verified_evaluation_finding(name, entry, root, expected), name)
+                for mutation in (
+                    {"line_number": number + 1},
+                    {"hashed_secret": "0" * 40},
+                    {"type": "Other detector"},
+                ):
+                    self.assertFalse(
+                        quality.verified_evaluation_finding(name, entry | mutation, root, expected)
+                    )
+                self.assertFalse(quality.verified_evaluation_finding("other.json", entry, root, expected))
+                checked += 1
+        self.assertGreaterEqual(checked, 160)
+
+    def test_changed_record_and_duplicate_provenance_occurrence_refuse(self):
+        from scripts import quality
+
+        root = Path(__file__).resolve().parents[1]
+        expected = quality.evaluation_expected_findings(root)
+        name = "records/curation/evaluation-v1/candidates/mbpp-101-task.json"
+        raw = (root / name).read_text()
+        number = next(i for i, line in enumerate(raw.splitlines(), 1) if '"asset_sha256":' in line)
+        entry = {
+            "type": "Hex High Entropy String",
+            "line_number": number,
+            "hashed_secret": hashlib.sha1(quality.MBPP_ASSET_SHA256.encode()).hexdigest(),
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary)
+            path = target / name
+            path.parent.mkdir(parents=True)
+            path.write_text(raw + " ")
+            self.assertFalse(quality.verified_evaluation_finding(name, entry, target, expected))
+            changed = json.loads(raw)
+            changed["evaluator"]["provenance"]["extra"] = quality.MBPP_ASSET_SHA256
+            path.write_text(json.dumps(changed, indent=2) + "\n")
+            rebound = {name: ("sha256:" + hashlib.sha256(path.read_bytes()).hexdigest(), {"asset_sha256"})}
+            self.assertFalse(quality.verified_evaluation_finding(name, entry, target, rebound))
+
+    def test_changed_inventory_disables_all_packet_exemptions(self):
+        from scripts import quality
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / "records/curation/evaluation-v1/materials-v1.json"
+            path.parent.mkdir(parents=True)
+            path.write_text('{"materials": []}')
+            self.assertEqual(quality.evaluation_expected_findings(root), {})

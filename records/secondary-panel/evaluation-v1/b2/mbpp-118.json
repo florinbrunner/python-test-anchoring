@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "status": "authored static second defect; no isolated qualification, actual human verdict, matching feasibility or run authority",
+  "task_id": "Mbpp/118",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-118-task.json",
+    "sha256": "sha256:e42d9aa1eee32b935b1e60dec810273dc3293442a76d468db17ebcf51b80f81d",
+    "material_sha256": "sha256:98b93755746f9c8c06a056f84a61ccb77ec5a87efce5a6aca8116f6c7efc78f3"
+  },
+  "panel_material_sha256": "sha256:b527d78a32caa80e918bd7cff57169e4a193b558a6603ae77ffa6a0dfe3edc7b",
+  "B1_source_sha256": "sha256:ea42c5cea2899912ddc7b8e37ed0394fa50107215774586ab5b7811f7a1e3d23",
+  "original_reference_sha256": "sha256:a36046d809fef830953fcbf5f2130a09e798a666f92f874c6a5b28a691ab4b70",
+  "B2": {
+    "id": "mbpp-118-panel-b2-v1",
+    "category": "collection",
+    "source": "\ndef string_to_list(string): \n    return list(dict.fromkeys(string.split(\" \")))\n",
+    "faulty_rule": "Removes repeated split fields."
+  },
+  "B2_source_sha256": "sha256:57c6837ea4292cfd4c821d0a02dfa11eb5286813cf43176b8eb7d11ade8e86f6",
+  "witness": {
+    "args": [
+      "a a"
+    ],
+    "expected": [
+      "a",
+      "a"
+    ],
+    "independent_reason": "Two fields a,a must remain two occurrences. Stable deduplication returns one a; B1 reversal preserves both.",
+    "buggy_expected": [
+      "a"
+    ]
+  },
+  "opportunity_order": "After B1 result reversal, next collection family2 performs stable first-occurrence deduplication of hashable string fields.",
+  "distinct_rule_from_B1": "Removes repeated split fields. This is distinct from B1: Reverses the ordered split fields.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false
+}

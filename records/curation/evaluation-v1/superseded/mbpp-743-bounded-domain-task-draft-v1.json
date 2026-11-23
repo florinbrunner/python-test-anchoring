@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Rotate the list m positions to the right, preserving element order within the moved suffix and remaining prefix and preserving every occurrence. m is an exact integer from zero through the list length. Zero/full-length rotation leaves the value unchanged; return a new list without mutation.",
+    "signature": "rotate_right(l: list, m: int) -> list",
+    "domain": {
+      "id": "evaluation_json_list_split_position_v1",
+      "description": "One list of finite acyclic JSON-like values, depth <=8 and <=4096 nodes, plus exact int m in 0..len(l); bool m excluded."
+    },
+    "output": "The last m elements followed by the preceding elements.",
+    "task_id": "Mbpp/743",
+    "split": "evaluation",
+    "entry_point": "rotate_right",
+    "imports": [
+      "from implementation import rotate_right"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef rotate_right(l, m):\n  return l[-m:] + l[:-m]\n",
+    "designated_bug": {
+      "id": "mbpp-743-designated-v1",
+      "category": "boundary",
+      "source": "\ndef rotate_right(l, m):\n  return l[-m-1:] + l[:-m]\n",
+      "faulty_rule": "Begins the moved suffix one position too early."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        1
+      ],
+      "expected": [
+        2,
+        1
+      ],
+      "buggy_expected": [
+        1,
+        2,
+        1
+      ],
+      "independent_reason": "Moving the final element 2 to the front gives [2,1]. Extending the suffix by one adds the initial 1 as well, then the unchanged prefix adds that 1 again."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/743"
+    ]
+  },
+  "reviews": []
+}

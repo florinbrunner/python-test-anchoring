@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "status": "authored static second defect; no isolated qualification, actual human verdict, matching feasibility or run authority",
+  "task_id": "Mbpp/271",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-271-task.json",
+    "sha256": "sha256:f2a67977e13edc65563fe4b1718aad5c747f56b9b5c2134ae0560432235a7eb5",
+    "material_sha256": "sha256:0b21d1a0a977d9e37b9bfe61c52d431b1803b9a1dd3a5ac98a14fa9bf2e932fb"
+  },
+  "panel_material_sha256": "sha256:3199fb013f8e48bf665e79c8b6984dfecfaba44650c735fdfd23e544804d2bcb",
+  "B1_source_sha256": "sha256:092a9c436bdeaf9113f4c2252b382e948fad928b4b5a54f63c9b2fd9ad990411",
+  "original_reference_sha256": "sha256:a2dad4c215f0939dbbafa86177cfc4f81a2ee87069eb9e5e45873acf81579ad2",
+  "B2": {
+    "id": "mbpp-271-panel-b2-v1",
+    "category": "boundary",
+    "source": "\ndef even_Power_Sum(n): \n    return sum(x ** 5 for x in range(1, 2 * n + 1, 2))\n",
+    "faulty_rule": "Starts the stepped sum at one instead of the first positive even integer."
+  },
+  "B2_source_sha256": "sha256:0047629fd929b6274bf7736b46e92802eb7330ae31bae45fc235291c0f338d87",
+  "witness": {
+    "args": [
+      1
+    ],
+    "expected": 32,
+    "buggy_expected": 1,
+    "independent_reason": "The first positive even integer is two and its fifth power is 32. Starting the same step-two range at one yields only one, whose fifth power is 1. B1 retains the even range but uses the fourth power and yields 16."
+  },
+  "opportunity_order": "Collection and conditional categories have no eligible opportunity. Arithmetic families 1 and 2 operate only in range endpoints; family 3 exponent 5 to 4 is B1, and exponent 5 to 6 changes the same exponent rule and is excluded as a B1 rule variant. Other constants belong to the range or stride mechanism. Boundary family 1 has no comparison; family 2 first source-position range endpoint is start 2, whose -1 variant is the first distinct eligible rule.",
+  "distinct_rule_from_B1": "Starts the stepped sum at one instead of the first positive even integer. This differs from B1: Raises each even number to the fourth rather than fifth power.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false
+}

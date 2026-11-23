@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/476",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-476-upstream.json",
+    "sha256": "sha256:03ec4f9ffe6017a87362c0b24b3cb52610544a1847b227a63647867f8be61f9e"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-476-task.json",
+    "sha256": "sha256:41366d29a2d3b51dacf2e40e2296c0c2d2249996fe492c0d4debf7a032465fa4"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "boundary",
+        "collection",
+        "conditional"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No endpoints, returned collection, comparison, branch or logical predicate exists in this numeric expression."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 3,
+      "original": "+",
+      "replacement": "-",
+      "selection": "first eligible arithmetic opportunity"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104,
+    "proposed_domain": 104,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently scan each original list to derive its minimum and maximum without calling max/min, then apply the declared exact-int or binary64 sum semantics. Preserve every original and typed Boolean diagnostic; add separate singleton, repeated, negative and mixed-sign controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

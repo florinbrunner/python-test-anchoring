@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/108",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-108-upstream.json",
+    "sha256": "sha256:96d2ee94da890bfef8e78866331f4736d72e7cd842292b5cd617e68dc84900dc"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-108-task.json",
+    "sha256": "sha256:a3ecfd6a4cb84b89282a29b317e7c35359343149988dacbf7d39815daf6fc064"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "operator_families": [
+        1,
+        2,
+        3
+      ],
+      "eligible_opportunities": [],
+      "reason": "The + operators concatenate collections and govern collection structure, not numeric arithmetic; no eligible arithmetic operator/constant remains."
+    },
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No explicit comparisons, index or endpoint."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 4,
+      "selection": "Reverse first returned ordered collection, the sorted list."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 118,
+    "total": 121
+  },
+  "independent_reference_check_plan": "In isolation independently perform stable insertion into a fresh ordered accumulator, preserving duplicates and original int/float values. Keep all121 original inputs and separate incidental-type diagnostics; include empty/mixed/duplicate/negative controls and non-mutation checks. Exact typed list comparisons and unchanged resources apply.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

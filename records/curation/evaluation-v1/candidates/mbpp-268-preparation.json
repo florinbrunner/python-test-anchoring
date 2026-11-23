@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/268",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-268-upstream.json",
+    "sha256": "sha256:bf0e49288512574368224445c60b8a93dcbc05a9b6b120f9b46077a1dbbd6b06"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-268-task.json",
+    "sha256": "sha256:95beb610e847fb7162233ea82a6d500ab7907343ba8ed9bbdf268990bd3fb16c"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "eligible_opportunities": [],
+      "reason": "No branch or selection predicate."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 3,
+      "original": "6 * n",
+      "replacement": "6 + n",
+      "selection": "first binary arithmetic operator in source order; parentheses preserve the remaining product structure"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 103,
+    "total": 106
+  },
+  "independent_reference_check_plan": "In T064 isolation compare originals with an independently accumulated sequence beginning at one and adding 12*k for each k from one through n-1. Include the first two orders and a separate integer closed-form cross-check; preserve all resource failures without task-specific narrowing.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

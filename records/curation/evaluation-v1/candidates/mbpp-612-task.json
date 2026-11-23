@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Given a nonempty list of two-element lists, return a two-element list of lists: first all first-column elements in original row order, then all second-column elements in original row order. Preserve every value and occurrence, including nested values, and do not mutate inputs.",
+    "signature": "merge(lst: list[list]) -> list[list]",
+    "domain": {
+      "id": "evaluation_json_pair_rows_to_lists_v1",
+      "description": "One nonempty exact list of exact two-element lists of finite acyclic JSON-like builtin values; no semantic size/depth cap; list output."
+    },
+    "output": "A list [first_column,second_column], each preserving input row order.",
+    "task_id": "Mbpp/612",
+    "split": "evaluation",
+    "entry_point": "merge",
+    "imports": [
+      "from implementation import merge"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef merge(lst):  \n    return [list(ele) for ele in list(zip(*lst))] \n",
+    "designated_bug": {
+      "id": "mbpp-612-designated-v1",
+      "category": "collection",
+      "source": "\ndef merge(lst):  \n    return [list(ele) for ele in list(zip(*lst))][::-1] \n",
+      "faulty_rule": "Reverses the constructed list of output columns."
+    },
+    "witness": {
+      "args": [
+        [
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "buggy_expected": [
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "independent_reason": "The only first-column value is1 and the only second-column value is2, so output is [[1],[2]]. Reversing the outer constructed list swaps the columns."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/612"
+    ]
+  },
+  "reviews": []
+}

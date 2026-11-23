@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Treat each numeric tuple as equivalent to any reordering of its entries. Return the set of canonical ascending tuples whose equivalence classes occur in both input lists. Ignore duplicate tuple occurrences but preserve multiplicity within each tuple.",
+    "signature": "tuple_intersection(test_list1: list[tuple], test_list2: list[tuple]) -> set[tuple]",
+    "domain": {
+      "id": "evaluation_tuple_list_pair_to_tuple_set_v1",
+      "description": "Two lists of actual tuples containing exact int or finite float values, excluding bool. Stored inner arrays require tuple reconstruction; the result is an actual set of tuples."
+    },
+    "output": "A set containing each shared ascending canonical tuple once.",
+    "task_id": "Mbpp/473",
+    "split": "evaluation",
+    "entry_point": "tuple_intersection",
+    "imports": [
+      "from implementation import tuple_intersection"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef tuple_intersection(test_list1, test_list2):\n  return set([tuple(sorted(ele)) for ele in test_list1]) & set([tuple(sorted(ele)) for ele in test_list2])\n",
+    "designated_bug": {
+      "id": "mbpp-473-designated-v1",
+      "category": "collection",
+      "source": "\ndef tuple_intersection(test_list1, test_list2):\n  return set([tuple(sorted(ele))[::-1] for ele in test_list1]) & set([tuple(sorted(ele)) for ele in test_list2])\n",
+      "faulty_rule": "Reverses left-list canonical tuples instead of retaining ascending order."
+    },
+    "witness": {
+      "args": [
+        [
+          {
+            "tuple": [
+              1,
+              2
+            ]
+          }
+        ],
+        [
+          {
+            "tuple": [
+              1,
+              2
+            ]
+          }
+        ]
+      ],
+      "expected": {
+        "set": [
+          {
+            "tuple": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "buggy_expected": {
+        "set": []
+      },
+      "independent_reason": "Both lists contain the same two-entry tuple, canonically (1,2), so their set intersection contains it. Reversing the left canonical tuple to (2,1) prevents that match and gives an empty set."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/473"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Sort the provided list of tuples in nondecreasing order of the numeric value at tuple index one, preserving every tuple and its element types. Equal keys keep their relative order. This function sorts the supplied list in place and returns that list. The list may be empty; each tuple has at least two elements and a finite numeric second value.",
+    "signature": "subject_marks(subjectmarks: list[tuple]) -> list[tuple]",
+    "domain": {
+      "id": "evaluation_numeric_key_tuple_records_to_records_v1",
+      "description": "One finite exact list of exact tuples of at least2 finite acyclic JSON-like values, with exact int or finite float second field, excluding bool keys. No semantic size/magnitude ceiling."
+    },
+    "output": "The same supplied list, sorted stably by second-field numeric keys.",
+    "task_id": "Mbpp/64",
+    "split": "evaluation",
+    "entry_point": "subject_marks",
+    "imports": [
+      "from implementation import subject_marks"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef subject_marks(subjectmarks):\n#subject_marks = [('English', 88), ('Science', 90), ('Maths', 97), ('Social sciences', 82)])\n subjectmarks.sort(key = lambda x: x[1])\n return subjectmarks\n",
+    "designated_bug": {
+      "id": "mbpp-64-designated-v1",
+      "category": "boundary",
+      "source": "\ndef subject_marks(subjectmarks):\n subjectmarks.sort(key = lambda x: x[1-1])\n return subjectmarks\n",
+      "faulty_rule": "Uses the first tuple field instead of the second as the sorting key."
+    },
+    "witness": {
+      "args": [
+        [
+          {
+            "tuple": [
+              "b",
+              1
+            ]
+          },
+          {
+            "tuple": [
+              "a",
+              2
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "tuple": [
+            "b",
+            1
+          ]
+        },
+        {
+          "tuple": [
+            "a",
+            2
+          ]
+        }
+      ],
+      "buggy_expected": [
+        {
+          "tuple": [
+            "a",
+            2
+          ]
+        },
+        {
+          "tuple": [
+            "b",
+            1
+          ]
+        }
+      ],
+      "independent_reason": "Second-field keys one and two are already increasing, so the tuple order b,a remains. The mutant selects first-field strings as keys and sorts a before b."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/64"
+    ]
+  },
+  "reviews": []
+}

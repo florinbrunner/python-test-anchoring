@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/477",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-477-upstream.json",
+    "sha256": "sha256:ffc7c2ed78ae6082a8fd5fdec1e98c00810fc35ff8ed29efe046281652d85a89"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-477-task.json",
+    "sha256": "sha256:deff4d0bd073704ac872b2da8f3745597c45fb7acbae51f1dbef211f81b959e1"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "conditional",
+        "arithmetic",
+        "boundary"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No predicate, arithmetic or existing endpoint occurs."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "lowercase returned string",
+      "replacement": "lowercase returned string[::-1]",
+      "selection": "first returned ordered collection reversal"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 110,
+    "total": 113,
+    "proposed_domain": 113,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation bind the frozen Python/Unicode lowercase semantics, verify the source is direct delegation, retain upstream expected assertions and independently reasoned ASCII/Unicode/context controls, and review every original string conversion without substituting casefold. Do not claim an independent universal Unicode implementation from this authored plan.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

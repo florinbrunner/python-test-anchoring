@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/720",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-720-upstream.json",
+    "sha256": "sha256:8c058779005e1306d0d8573d0a383741fa7bc831570f9d8041051d78192e5e93"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-720-task.json",
+    "sha256": "sha256:8815ed1685d2fad4661feb56ad93ab4a74a15cdf1d8a034ae4c8229494742428"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No comparisons, explicit indices or endpoints."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "selection": "Reverse the first constructed/returned ordered tuple, leaving elements unchanged."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 106,
+    "total": 109
+  },
+  "independent_reference_check_plan": "In isolation reconstruct only the original first argument as an outer tuple, preserving all nested fields and dictionary key/value types. Independently accumulate tuple elements then append the dictionary once; retain all109 originals and empty/nested/hashable-key controls. Check input non-mutation and exact typed witness values.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

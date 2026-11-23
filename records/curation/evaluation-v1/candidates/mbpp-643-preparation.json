@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/643",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-643-upstream.json",
+    "sha256": "sha256:199eada7e9c1f552f07d96d3f4aa1ae7f35f37ffcda132a2b1526ec3f5f9b173"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-643-task.json",
+    "sha256": "sha256:e93f9a5b67ca50f413cf56fa8bff241058854245c2155cc58b280f45ffe75cea"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "boundary",
+        "collection"
+      ],
+      "eligible_opportunities": [],
+      "reason": "Regex boundary escapes are not one of the explicit comparison/index endpoint operators; no ordered collection result."
+    },
+    {
+      "category": "conditional",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "No ==/!= or and/or operator."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 4,
+      "selection": "Negate the non-boundary Boolean existence predicate without editing regex or operands."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 103,
+    "total": 106
+  },
+  "independent_reference_check_plan": "In isolation independently scan lowercase z positions and inspect their immediate Unicode word-character neighbors using the declared alphanumeric-or-underscore definition; preserve all106 original strings and include boundaries, punctuation, underscores, Unicode and empty controls. Qualify fixed aza witness with exact Boolean identity.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

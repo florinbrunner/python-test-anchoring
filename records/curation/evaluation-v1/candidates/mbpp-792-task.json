@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Count the immediate elements of input_list that are lists. Do not recursively count lists inside an element. Non-list elements contribute zero; an empty outer list gives zero. The input is not mutated.",
+    "signature": "count_list(input_list: list) -> int",
+    "domain": {
+      "id": "evaluation_json_list_to_integer_v1",
+      "description": "One list of finite acyclic JSON-like built-in values, finite and acyclic with no semantic depth/node ceiling; exact built-in container types only."
+    },
+    "output": "The nonnegative number of top-level list-valued elements.",
+    "task_id": "Mbpp/792",
+    "split": "evaluation",
+    "entry_point": "count_list",
+    "imports": [
+      "from implementation import count_list"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef count_list(input_list): \n    return sum(isinstance(e, list) for e in input_list)\n",
+    "designated_bug": {
+      "id": "mbpp-792-designated-v1",
+      "category": "conditional",
+      "source": "\ndef count_list(input_list): \n    return sum(not (isinstance(e, list)) for e in input_list)\n",
+      "faulty_rule": "Counts non-list elements instead of list elements."
+    },
+    "witness": {
+      "args": [
+        [
+          []
+        ]
+      ],
+      "expected": 1,
+      "buggy_expected": 0,
+      "independent_reason": "There is one immediate element and it is an empty list, so it contributes one. The negated type-selection predicate contributes zero."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed.",
+      "2026-11-17: Static domain QA removed an unsupported authored workload ceiling before technical qualification or any model output; original reference, inputs and witness remain unchanged."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/792"
+    ]
+  },
+  "reviews": []
+}

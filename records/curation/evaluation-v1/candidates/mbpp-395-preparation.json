@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/395",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-395-upstream.json",
+    "sha256": "sha256:94025d2c332585de2fb9d3bf9ee3238a0d1594d01ba936f7d855be808d9c514b"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-395-task.json",
+    "sha256": "sha256:183128bf253b0682dd7b23269666eb25b77da013aa57132dc8291009c12547dc"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "The input string is not constructed here; reversing the returned one-character string is equivalent, and no explicit membership-case list exists."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "line": 4,
+      "original": "str1.count(ch) == 1",
+      "replacement": "str1.count(ch) != 1",
+      "selection": "first non-boundary equality predicate"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104
+  },
+  "independent_reference_check_plan": "In T064 isolation independently compare each position against every code point, select the earliest position with one equality, otherwise None. Preserve all 104 originals, singleton and all-repeated controls, case differences, Unicode code points and empty-string diagnostics separately.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

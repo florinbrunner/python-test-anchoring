@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the greatest integer no larger than the exact rational quotient n/m. This is floor division, including for negative quotients. Inputs are exact integers and m is nonzero; bool is excluded.",
+    "signature": "find(n: int, m: int) -> int",
+    "domain": {
+      "id": "evaluation_integer_division_v1",
+      "description": "Two exact Python ints with nonzero second argument, excluding bool; the numeric witness transport admits primitive int/float outcomes so wrong quotient values remain representable."
+    },
+    "output": "The integer floor of n/m.",
+    "task_id": "Mbpp/292",
+    "split": "evaluation",
+    "entry_point": "find",
+    "imports": [
+      "from implementation import find"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef find(n,m):  \n    return n // m \n",
+    "designated_bug": {
+      "id": "mbpp-292-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef find(n,m):  \n    return n / m \n",
+      "faulty_rule": "Uses true division instead of floor division."
+    },
+    "witness": {
+      "args": [
+        5,
+        2
+      ],
+      "expected": 2,
+      "buggy_expected": 2.5,
+      "independent_reason": "Five divided by two is two and one half, whose greatest lower integer is two. True division returns two and one half without flooring."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/292"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Given two equally long lists of numbers, return a list containing the sum of each corresponding pair, in input order. Empty lists give an empty result. Numeric values are exact Python ints or finite floats, excluding bool.",
+    "signature": "sum_list(lst1: list, lst2: list) -> list",
+    "domain": {
+      "id": "evaluation_equal_numeric_lists_to_numeric_list_v1",
+      "description": "Two actual lists of equal length containing exact ints or finite floats, excluding bool; no task-specific size or magnitude ceiling."
+    },
+    "output": "A list of pairwise sums in the original order.",
+    "task_id": "Mbpp/728",
+    "split": "evaluation",
+    "entry_point": "sum_list",
+    "imports": [
+      "from implementation import sum_list"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef sum_list(lst1,lst2):\n  return [a + b for a, b in zip(lst1, lst2)] \n",
+    "designated_bug": {
+      "id": "mbpp-728-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef sum_list(lst1,lst2):\n  return [a - b for a, b in zip(lst1, lst2)] \n",
+      "faulty_rule": "Subtracts the corresponding second-list value instead of adding it."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        4,
+        6
+      ],
+      "buggy_expected": [
+        -2,
+        -2
+      ],
+      "independent_reason": "The first pair is 1 and 3, whose sum is 4; the second is 2 and 4, whose sum is 6. Subtraction instead gives -2 in each position."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/728"
+    ]
+  },
+  "reviews": []
+}

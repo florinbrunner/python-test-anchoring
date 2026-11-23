@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "status": "authored static second defect; no isolated qualification, actual human verdict, matching feasibility or run authority",
+  "task_id": "Mbpp/223",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-223-task.json",
+    "sha256": "sha256:4ead46b15ecea623aa47ee6e42a5fa1becf67f9b679dbd4935a641e671c21d3c",
+    "material_sha256": "sha256:803f962c75e751ef03b03a55f96ee4938a66612fe8db224f69cf3b049a74b1d2"
+  },
+  "panel_material_sha256": "sha256:39ac69b70748887d5c808366c76940636e8d7988bbe873f41cdc5dae0c7b7f73",
+  "B1_source_sha256": "sha256:cb5d587b2a7fd5d570d24a041a3740926d0eb461866819bad70789525b4470f3",
+  "original_reference_sha256": "sha256:5ca8874e3759c993bf9cf95fe7f0aedd4303998d3da78d6576ad838f7cc7ed91",
+  "B2": {
+    "id": "mbpp-223-panel-b2-v1",
+    "category": "arithmetic",
+    "source": "\nfrom bisect import bisect_left, bisect_right\ndef is_majority(arr, n, x):\n\tif x not in arr:\n\t\treturn False\n\tl = bisect_left(arr, x)\n\tr = bisect_right(arr, x)\n\treturn r + l > n / 2\n",
+    "faulty_rule": "Adds insertion positions instead of subtracting them to count occurrences."
+  },
+  "B2_source_sha256": "sha256:883f29f3dba848ad1f07ca7fc9283f4754722c173fe1cef5c8facbf45f13619d",
+  "witness": {
+    "args": [
+      [
+        1,
+        2,
+        3
+      ],
+      3,
+      2
+    ],
+    "expected": false,
+    "independent_reason": "The value2 occurs once among three positions and is not a strict majority. Its left/right insertion positions are1 and2; summing them gives3>1.5 and incorrectly returns True. B1 rejects this present value and returns False.",
+    "buggy_expected": true
+  },
+  "opportunity_order": "The only non-boundary conditional predicate is B1; the return strict-majority comparison is a boundary. In next rotated arithmetic category, first family1 operator is r-l.",
+  "distinct_rule_from_B1": "Adds insertion positions instead of subtracting them to count occurrences. This is distinct from B1: Rejects present values at the membership guard.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false
+}

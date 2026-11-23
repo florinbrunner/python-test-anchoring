@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "status": "authored static second defect; no isolated qualification, actual human verdict, matching feasibility or run authority",
+  "task_id": "Mbpp/101",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-101-task.json",
+    "sha256": "sha256:273938c5cb03cfa8ff51e5962f0d75178729fe83964eb859f0d9688b28ae925c",
+    "material_sha256": "sha256:b620342538462c0d620553c68bef1ae497e2416680eddb35d23adaddc25ad271"
+  },
+  "panel_material_sha256": "sha256:09f247d7d32fcc67c54d55552112c45b1c1b5e53752d3d3eb7ed7571f365f8ab",
+  "B1_source_sha256": "sha256:8d5d0a2c5be40f62b0016e9b47a4ad4cc57eedc8de5524a9db5c193f98e055f1",
+  "original_reference_sha256": "sha256:0a87b3a00cd4b6dd21d770e80e98423e308b79b39afcc0637f7e63f5bbd12ab2",
+  "B2": {
+    "id": "mbpp-101-panel-b2-v1",
+    "category": "boundary",
+    "source": "\ndef kth_element(arr, k):\n  return arr[k]\n",
+    "faulty_rule": "Uses the one-based position directly as a zero-based index."
+  },
+  "B2_source_sha256": "sha256:612c74010b251b5bf6fbb05e0c6529f9832744c910ff5f3ed711c944f4b329be",
+  "witness": {
+    "args": [
+      [
+        10,
+        20,
+        30
+      ],
+      2
+    ],
+    "expected": 20,
+    "independent_reason": "The second one-based element is20. Omitting the decrement reads zero-based position2, returning30; B1 reads10.",
+    "buggy_expected": 30
+  },
+  "opportunity_order": "After B1 index -1 variant k-2, use the +1 variant of original k-1: k.",
+  "distinct_rule_from_B1": "Uses the one-based position directly as a zero-based index. This is distinct from B1: Subtracts two instead of one when converting the one-based position to an index.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false
+}

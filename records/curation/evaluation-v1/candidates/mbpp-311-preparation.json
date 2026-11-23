@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/311",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-311-upstream.json",
+    "sha256": "sha256:5617b8ab3cf91f6c6d2c157ba40153590b94db862e297f706913814d0f3de184"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-311-task.json",
+    "sha256": "sha256:e991c27e8043ae8161baff2aeb227f42bfee174415dc5af4a6025259433a4cfd"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 3,
+      "original": "n + 1",
+      "replacement": "n - 1",
+      "selection": "first listed binary arithmetic operator; bitwise operators themselves are unchanged"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 109,
+    "total": 112
+  },
+  "independent_reference_check_plan": "In T064 isolation independently scan the finite bit positions below bit_length, find the largest zero position and set it, treating zero and all-ones cases according to the original convention. Preserve all 112 originals and controls for powers of two, internal zero gaps and all ones; no decimal conversion or bit-width cap is introduced.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

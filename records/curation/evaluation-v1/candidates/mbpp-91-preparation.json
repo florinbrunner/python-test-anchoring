@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/91",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-91-upstream.json",
+    "sha256": "sha256:aa4dccf3343df56a678f3aa40400196809705d4c2d21326d895a6d155f45af64"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-91-task.json",
+    "sha256": "sha256:0db4bf912947b6dc17476b614f997e847e89e8a4aaee63b81092359a80b10804"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "No ==/!= or logical and/or occurs."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 3,
+      "original": "sub_str in s",
+      "replacement": "not (sub_str in s)",
+      "selection": "first non-boundary selection predicate"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 102,
+    "total": 105,
+    "proposed_domain": 105,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently examine each possible starting position and compare the target code-point sequence without Python in; preserve every original plus empty, case, Unicode and metacharacter-literal controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

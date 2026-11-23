@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the volume of a cube with edge length l, evaluated as Python l**3. Edge length is a positive finite int/float at most 10**100, excluding bool.",
+    "signature": "volume_cube(l: int | float) -> int | float",
+    "domain": {
+      "id": "evaluation_positive_number_to_number_v1",
+      "description": "One exact int or finite float with 0 < l <= 10**100, excluding bool; the declared cubic result remains finite."
+    },
+    "output": "The numeric cube of the edge length.",
+    "task_id": "Mbpp/234",
+    "split": "evaluation",
+    "entry_point": "volume_cube",
+    "imports": [
+      "from implementation import volume_cube"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef volume_cube(l):\n  return l ** 3\n",
+    "designated_bug": {
+      "id": "mbpp-234-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef volume_cube(l):\n  return l ** 2\n",
+      "faulty_rule": "Squares the edge rather than cubing it."
+    },
+    "witness": {
+      "args": [
+        2
+      ],
+      "expected": 8,
+      "buggy_expected": 4,
+      "independent_reason": "A cube with edge two has two by two by two unit cubes, totaling eight. Squaring only two dimensions gives four."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/234"
+    ]
+  },
+  "reviews": []
+}

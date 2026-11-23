@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/475",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-475-upstream.json",
+    "sha256": "sha256:6372084f1eee2a59f50058c9bb7f6accc5763363be8443d7b25c9b26b9cdd2f1"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-475-task.json",
+    "sha256": "sha256:19a2cdbadd2ce278238f332904b450156839159f2449c0e1fbd6b152dda30429"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No comparison occurs."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "x[1]",
+      "replacement": "x[0]",
+      "variant_ordinal": 0,
+      "selection": "first explicit index endpoint, -1 variant"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 111,
+    "total": 114,
+    "proposed_domain": 114,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently enumerate dictionary items with insertion ranks and order by decreasing numeric value, retaining original rank for ties; verify each exact pair/type once. Preserve every original and separate empty/tied/negative/mixed numeric controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

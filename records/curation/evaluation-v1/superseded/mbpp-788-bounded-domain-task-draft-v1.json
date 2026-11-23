@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Create a tuple containing all elements of the supplied list in their original order, followed by the supplied string as one final element. Do not split the string into characters. List contents are primitive JSON-like data; the second argument is a Python string.",
+    "signature": "new_tuple(test_list: list, test_str: str) -> tuple",
+    "domain": {
+      "id": "evaluation_json_list_string_to_tuple_v1",
+      "description": "One acyclic JSON-like list and one string. The existing primitive structural predicate currently applies depth 8 and 4096 node occurrences; it does not execute list contents."
+    },
+    "output": "An actual tuple containing the original list elements followed by the whole string.",
+    "task_id": "Mbpp/788",
+    "split": "evaluation",
+    "entry_point": "new_tuple",
+    "imports": [
+      "from implementation import new_tuple"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef new_tuple(test_list, test_str):\n  return tuple(test_list + [test_str])\n",
+    "designated_bug": {
+      "id": "mbpp-788-designated-v1",
+      "category": "collection",
+      "source": "\ndef new_tuple(test_list, test_str):\n  return tuple(test_list + [test_str])[::-1]\n",
+      "faulty_rule": "Reverses the constructed tuple instead of preserving the list and appended-string order."
+    },
+    "witness": {
+      "args": [
+        [
+          "a"
+        ],
+        "b"
+      ],
+      "expected": {
+        "tuple": [
+          "a",
+          "b"
+        ]
+      },
+      "buggy_expected": {
+        "tuple": [
+          "b",
+          "a"
+        ]
+      },
+      "independent_reason": "Copying the list element a and appending the whole string b gives tuple (a,b). Reversing the constructed tuple gives (b,a)."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/788"
+    ]
+  },
+  "reviews": []
+}

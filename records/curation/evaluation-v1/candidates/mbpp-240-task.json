@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the first list with its final element removed and replaced by all elements of the second list in their original order. The first list is nonempty; the second may be empty. Preserve every other value and occurrence without mutating either input.",
+    "signature": "replace_list(list1: list, list2: list) -> list",
+    "domain": {
+      "id": "evaluation_nonempty_json_list_pair_to_list_v1",
+      "description": "Two lists of finite acyclic JSON-like values, finite and acyclic with no semantic depth/node ceiling; the first list must be nonempty."
+    },
+    "output": "All but the final first-list element, followed by the complete second list.",
+    "task_id": "Mbpp/240",
+    "split": "evaluation",
+    "entry_point": "replace_list",
+    "imports": [
+      "from implementation import replace_list"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef replace_list(list1, list2):\n    return list1[:-1] + list2\n",
+    "designated_bug": {
+      "id": "mbpp-240-designated-v1",
+      "category": "boundary",
+      "source": "\ndef replace_list(list1, list2):\n    return list1[:-2] + list2\n",
+      "faulty_rule": "Removes two trailing elements from the first list instead of one."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "expected": [
+        1,
+        3
+      ],
+      "buggy_expected": [
+        3
+      ],
+      "independent_reason": "Only the final 2 is replaced by 3, leaving [1,3]. Stopping one earlier removes both 1 and 2 and leaves only [3]."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed.",
+      "2026-11-17: Static domain QA removed an unsupported authored workload ceiling before technical qualification or any model output; original reference, inputs and witness remain unchanged."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/240"
+    ]
+  },
+  "reviews": []
+}

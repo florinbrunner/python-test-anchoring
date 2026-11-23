@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/804",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-804-upstream.json",
+    "sha256": "sha256:5cda0ac070b64cdee36cf91c15634c92f13d345b0824a35af7cded727acaa28f"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-804-task.json",
+    "sha256": "sha256:3c7812013c4ca3fdb73e141c0c059f7a661d0cf259de16bfa504551edfc873a9"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "Changing modulo or its constants solely inside the parity predicate is conditional under the unchanged classifier, consistently with Mbpp/600 and Mbpp/629."
+    },
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "Parity equality is not an endpoint and no explicit index or range exists."
+    },
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "The function returns a Boolean, without an ordered collection result or named membership case."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "line": 3,
+      "original": "x % 2 == 0",
+      "replacement": "x % 2 != 0",
+      "selection": "First non-boundary equality comparison in source order."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 109,
+    "total": 112,
+    "proposed_domain": 112,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently check the low bit of each exact integer and take whether any low bit is zero, avoiding product overflow. Preserve all112 original vectors and Boolean diagnostics. Include zero, negatives, all-odd and large-integer controls, non-mutation and the fixed singleton witness under unchanged limits.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "static_review_correction": "F3: select the first eligible conditional equality swap after arithmetic, boundary and collection exclusions; preserve the prior misclassified arithmetic source and witness."
+}

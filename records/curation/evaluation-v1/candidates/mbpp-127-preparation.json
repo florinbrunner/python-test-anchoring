@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/127",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-127-upstream.json",
+    "sha256": "sha256:b3a49c2477a7f861a797276fac91eb6f067eb123ecb47d8488fa819cbdc05367"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-127-task.json",
+    "sha256": "sha256:d11021e9a4d1f3a5ec406e43ceede3476864cdb68d3756b680cefd7fc5905095"
+  },
+  "category_priority": [
+    "conditional",
+    "arithmetic",
+    "boundary",
+    "collection"
+  ],
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "The reference has no comparison."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 2,
+      "eligible_opportunities": [],
+      "reason": "The reference has no logical and/or."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "eligible_opportunities": [],
+      "reason": "The reference has no branch or selection predicate."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 3,
+      "column_zero_based": 13,
+      "original": "*",
+      "replacement": "+",
+      "selection": "first eligible opportunity; single arithmetic faulty rule with independently derived witness"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 104,
+    "total": 107,
+    "proposed_domain": 106,
+    "separate_outside_domain_indices": [
+      73
+    ]
+  },
+  "independent_reference_check_plan": "Check every retained original input against an independently implemented signed repeated-addition or grade-school integer product oracle inside verified isolation, with zero/negative/sign/commutativity controls kept separate. The original multiply_int reference is not the oracle. Preserve all original cases and typed Boolean diagnostics.",
+  "witness_expected_values": "independently derived, not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

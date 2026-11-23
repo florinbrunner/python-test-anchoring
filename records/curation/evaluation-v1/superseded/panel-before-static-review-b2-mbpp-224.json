@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "status": "authored static second defect; no isolated qualification, actual human verdict, matching feasibility or run authority",
+  "task_id": "Mbpp/224",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-224-task.json",
+    "sha256": "sha256:a3a3e9aacc1c29767af0d0df0295a76e1b678f3abeb7d4cbe324eedc1e948f76",
+    "material_sha256": "sha256:947d71a31b7adec9dc5a38f863714370f99ea02f715f3a86b47b2227dda9a5c3"
+  },
+  "panel_material_sha256": "sha256:d660e1905772d05d17d10c306d7fb2ebeab6bb9a2b0977e37e40698a1bebace8",
+  "B1_source_sha256": "sha256:fdd9ab8eafaceae2ec2f4a4417b3195cb9378469781ee77ba9da539f5935295d",
+  "original_reference_sha256": "sha256:111f3ccd6171fdd73d633d91a12a1ac289340d10f162639398d2a9089966e375",
+  "B2": {
+    "id": "mbpp-224-panel-b2-v1",
+    "category": "collection",
+    "source": "\ndef count_Set_Bits(n): \n    return bin(n)[::-1][2:].count('1')\n",
+    "faulty_rule": "Reverses the constructed complete binary representation before prefix removal."
+  },
+  "B2_source_sha256": "sha256:32441f6ed4dfca73fa5b7b468c43c214ba02f0f99d7366653b7dbdd35eec0231",
+  "witness": {
+    "args": [
+      3
+    ],
+    "expected": 2,
+    "independent_reason": "The binary value11 contains two ones. Reversing the complete0b11 string produces11b0; removing its first two positions leaves b0, containing no ones. B1 skips one value bit and yields1.",
+    "buggy_expected": 0
+  },
+  "opportunity_order": "Both boundary variants at slice2 are exhausted (1 equivalent,3 B1); collection family1 next reverses the first constructed sequence bin(n).",
+  "distinct_rule_from_B1": "Reverses the constructed complete binary representation before prefix removal. This is distinct from B1: Skips the first binary value digit by starting the slice at three instead of two.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false
+}

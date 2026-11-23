@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "From a nonempty list of lists, return the first inner list having the greatest length. Preserve that list value and its element order; if lengths tie, choose the earliest. Inner lists may be empty. Do not mutate the input.",
+    "signature": "Find_Max(lst: list[list]) -> list",
+    "domain": {
+      "id": "evaluation_nonempty_list_of_lists_v1",
+      "description": "One nonempty list of lists containing finite acyclic JSON-like values, depth <=8 and <=4096 node occurrences. An empty outer list has no maximum and is outside the stated domain."
+    },
+    "output": "The first maximum-length inner list, with its exact ordered values.",
+    "task_id": "Mbpp/418",
+    "split": "evaluation",
+    "entry_point": "Find_Max",
+    "imports": [
+      "from implementation import Find_Max"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef Find_Max(lst): \n    return max(lst, key = len)\n",
+    "designated_bug": {
+      "id": "mbpp-418-designated-v1",
+      "category": "collection",
+      "source": "\ndef Find_Max(lst): \n    return max(lst, key = len)[::-1]\n",
+      "faulty_rule": "Reverses the selected inner list rather than returning its original value."
+    },
+    "witness": {
+      "args": [
+        [
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "buggy_expected": [
+        2,
+        1
+      ],
+      "independent_reason": "The only inner list is necessarily the maximum-length element and its value is [1,2]. Reversing that result produces a different list [2,1]."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "The problem asks for an element of maximum length, which requires a nonempty outer list; any original empty outer lists remain separate undefined-domain diagnostics. Tie order is explicitly first occurrence and needs actual human contract review."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/418"
+    ]
+  },
+  "reviews": []
+}

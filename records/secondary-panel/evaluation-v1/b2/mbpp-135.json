@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "status": "authored static second defect; no isolated qualification, actual human verdict, matching feasibility or run authority",
+  "task_id": "Mbpp/135",
+  "primary_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-135-task.json",
+    "sha256": "sha256:593a7822a9e454985c63d8daea956750baaf16c9d661dce539e4bcc36ead3829",
+    "material_sha256": "sha256:a5694456850d9c7d1275fa4d67f70dea5675898c3a49759436e51cf4027f0e71"
+  },
+  "panel_material_sha256": "sha256:e399bd0066411d2aa03f4e7d5680870d3ae8a6803e8f32dc890be1a629f6b699",
+  "B1_source_sha256": "sha256:ad9dde7143943bbe08bdc0057825efdda24bd37485ad9ec6b22774baeb38c1c4",
+  "original_reference_sha256": "sha256:5804f9c8b4d68fc54f01f035afd9ff0c77692bc6649847ef320f00777aead860",
+  "B2": {
+    "id": "mbpp-135-panel-b2-v1",
+    "category": "arithmetic",
+    "source": "\ndef hexagonal_num(n): \n\treturn n * (2 + n - 1) \n",
+    "faulty_rule": "Adds two to n inside the inner factor instead of doubling n."
+  },
+  "B2_source_sha256": "sha256:3d4cfe2c12c1a6847e51f9104654bee2bd6a4c484cb578a794d52e4f9840bec1",
+  "witness": {
+    "args": [
+      3
+    ],
+    "expected": 15,
+    "independent_reason": "For order3 the hexagonal count is3*(6-1)=15. Replacing only the inner multiplication gives3*(2+3-1)=12; B1 instead gives3+(6-1)=8.",
+    "buggy_expected": 12
+  },
+  "opportunity_order": "After B1 outer multiplication, the next family1 source-position opportunity is the inner2*n multiplication.",
+  "distinct_rule_from_B1": "Adds two to n inside the inner factor instead of doubling n. This is distinct from B1: Adds the outer n factor instead of multiplying it.",
+  "human_reviews": [],
+  "isolated_qualification_complete": false,
+  "human_reviews_complete": false,
+  "generation_authorized": false
+}

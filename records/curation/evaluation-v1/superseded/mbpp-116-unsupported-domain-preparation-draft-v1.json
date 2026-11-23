@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/116",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-116-upstream.json",
+    "sha256": "sha256:d919ea8cba2b9f8424e4bbb29e6b14ae97907d7f661db0aab00c347b2ba0a7fe"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-116-task.json",
+    "sha256": "sha256:6e10724a68c41d4f9d9b156c5bd244c84417d86b8ec492828ca2c19592de4780"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No strict/inclusive comparison or explicit endpoint occurs."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "joined decimal string",
+      "replacement": "joined decimal string[::-1]",
+      "selection": "first constructed ordered collection; map is an iterator, not a collection"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 109,
+    "total": 112,
+    "proposed_domain": 112,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation reconstruct the actual tuple and independently accumulate result = result*10**digits(value)+value, deriving digit lengths by decimal division. Preserve all originals and Boolean diagnostics, plus multi-digit, singleton and order controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "The original first argument array is reconstructed as an actual tuple.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

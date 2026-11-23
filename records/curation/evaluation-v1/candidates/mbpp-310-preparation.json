@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/310",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-310-upstream.json",
+    "sha256": "sha256:088e17d5a7df2e5df5ee8922ff354efb049bef00a778b3d6673d55178c8038b3"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-310-task.json",
+    "sha256": "sha256:e4bf4e3ee73c1419f8857fdaaa980c37e4b94984e2177a2b3eb6917273c8728f"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No explicit endpoint or strict comparison."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "tuple(x for x in str1 if not x.isspace())",
+      "replacement": "tuple(x for x in str1 if not x.isspace())[::-1]",
+      "selection": "first constructed ordered tuple; not applied to the generator itself"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 113,
+    "total": 116
+  },
+  "independent_reference_check_plan": "In T064 isolation independently traverse code points and append each non-whitespace character to an output tuple. Preserve all 116 originals and empty/all-whitespace, punctuation, Unicode-whitespace and ordinary Unicode controls. Compare actual tuple type and complete order; do not normalize Unicode or replace original cases.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

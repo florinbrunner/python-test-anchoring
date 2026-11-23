@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/265",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-265-upstream.json",
+    "sha256": "sha256:05d0e02aa301a864adfb5ffb812f771c2e5670d2959b47787ad4cde6bb38ef17"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-265-task.json",
+    "sha256": "sha256:31e7930b88a069d2d597878b28c822e72d4f17fca354d0950555ffec301b8955"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "outer list comprehension",
+      "replacement": "outer list comprehension followed by [::-1]",
+      "selection": "first constructed ordered collection by source start position, before the inner slice"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 111,
+    "total": 114
+  },
+  "independent_reference_check_plan": "In T064 isolation allocate exactly step groups and assign each input position to its position-mod-step group with independent indexed iteration. Preserve all 114 original inputs, empty inputs, stride one, stride larger than length, nested values and resource failures. Do not introduce a semantic stride cap to hide allocation failures.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

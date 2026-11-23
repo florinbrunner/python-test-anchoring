@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return a new tuple containing every element of test_tup in its original order, followed by test_dict as one final element. Do not flatten the dictionary into keys or mutate either input. Empty tuples and dictionaries are allowed.",
+    "signature": "add_dict_to_tuple(test_tup: tuple, test_dict: dict) -> tuple",
+    "domain": {
+      "id": "evaluation_json_tuple_dictionary_to_tuple_v1",
+      "description": "One exact tuple of finite acyclic JSON-like values and one exact dictionary with supported hashable builtin keys and finite acyclic JSON-like values; no semantic size bound."
+    },
+    "output": "A tuple of length len(test_tup)+1 ending with the supplied dictionary.",
+    "task_id": "Mbpp/720",
+    "split": "evaluation",
+    "entry_point": "add_dict_to_tuple",
+    "imports": [
+      "from implementation import add_dict_to_tuple"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef add_dict_to_tuple(test_tup, test_dict):\n  return test_tup + (test_dict, )\n",
+    "designated_bug": {
+      "id": "mbpp-720-designated-v1",
+      "category": "collection",
+      "source": "\ndef add_dict_to_tuple(test_tup, test_dict):\n  return (test_tup + (test_dict, ))[::-1]\n",
+      "faulty_rule": "Reverses the constructed tuple instead of preserving append order."
+    },
+    "witness": {
+      "args": [
+        {
+          "tuple": [
+            1
+          ]
+        },
+        {
+          "dict": [
+            [
+              "x",
+              2
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "tuple": [
+          1,
+          {
+            "dict": [
+              [
+                "x",
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "buggy_expected": {
+        "tuple": [
+          {
+            "dict": [
+              [
+                "x",
+                2
+              ]
+            ]
+          },
+          1
+        ]
+      },
+      "independent_reason": "Appending the dictionary to (1,) gives (1,{x:2}); reversing the tuple instead gives ({x:2},1)."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/720"
+    ]
+  },
+  "reviews": []
+}
