@@ -14,6 +14,11 @@ from .contracts import DataTask, exact_keys, text
 # Public owner-approved proposal identity, not a credential.
 PROPOSAL = "08b4ed3bd564f38c401243adf0184f4ca3967493ea3672a708d42d46d92274a4"  # pragma: allowlist secret
 POLICY = "prospective-human-review-timing-v1"
+AUTOMATED_POLICY = "automated-scientific-validation-v1"
+# Public content-bound methodology direction, not a credential.
+AUTOMATED_DECISION = (
+    "e3a4fe7044a962a69dcdc0e51a98f4d19149ba527da4efa59abfd4dfe7acc074"  # pragma: allowlist secret
+)
 FROZEN = {
     "materials",
     "technical_validation",
@@ -51,10 +56,9 @@ def validate_freeze(freeze: Any) -> dict[str, str]:
     )
     if (
         type(freeze["version"]) is not int
-        or freeze["version"] != 1
+        or (freeze["version"], freeze["policy_id"], freeze["proposal_sha256"])
+        not in ((1, POLICY, PROPOSAL), (2, AUTOMATED_POLICY, AUTOMATED_DECISION))
         or freeze["evidence_type"] != "review_timing_freeze"
-        or freeze["policy_id"] != POLICY
-        or freeze["proposal_sha256"] != PROPOSAL
     ):
         raise ValueError("unapproved prospective review timing policy")
     sha(freeze["manifest_sha256"])
@@ -91,7 +95,7 @@ def require_task(freeze: Any, task: DataTask) -> None:
         raise ValueError("task absent from frozen split")
 
 
-def disposition(task: DataTask, row: Any) -> str:
+def disposition(task: DataTask, row: Any, *, automated: bool = False) -> str:
     """Critical findings invalidate the material version, never individual arms."""
     exact_keys(
         row,
@@ -115,7 +119,67 @@ def disposition(task: DataTask, row: Any) -> str:
         raise ValueError("outcome exposure register required")
     if row["critical_reason"].strip():
         return "invalidated"
+    if automated:
+        # The caller must first verify complete, bound automated qualification.
+        # This never changes DataTask.approved or creates human attestations.
+        return "released"
     blinded = [r for r in task.evaluator_bundle()["reviews"] if r["human"] not in exposed]
     if len(blinded) >= 2 and row["disputes_resolved"] is True:
         return "released"
     return "validation_pending"
+
+
+def validate_automated_qualification(evidence: Any, materials: dict[str, str]) -> list[dict[str, str]]:
+    """Check machine attestations and return underlying bound receipt references.
+
+    Engineering review verifies that receipt facts support these attestations;
+    hashing a record alone does not prove reference correctness.
+    """
+    exact_keys(evidence, {"version", "evidence_type", "policy_id", "tasks"}, "automated qualification")
+    if (
+        type(evidence["version"]) is not int
+        or evidence["version"] != 1
+        or evidence["evidence_type"] != "automated_material_validation"
+        or evidence["policy_id"] != AUTOMATED_POLICY
+        or type(evidence["tasks"]) is not dict
+        or set(evidence["tasks"]) != set(materials)
+    ):
+        raise ValueError("complete automated qualification for all 120 frozen materials required")
+    references = []
+    for task_id, material_sha in materials.items():
+        row = evidence["tasks"][task_id]
+        exact_keys(
+            row,
+            {
+                "material_sha256",
+                "schema",
+                "reference",
+                "defect",
+                "witness",
+                "agent_assessment",
+                "agent_id",
+                "agent_reason",
+                "receipts",
+            },
+            "automated task qualification",
+        )
+        if row["material_sha256"] != material_sha:
+            raise ValueError("automated qualification differs from frozen material")
+        if any(row[key] is not True for key in ("schema", "reference", "defect", "witness")):
+            raise ValueError("failed or missing technical validation cannot be auto-approved")
+        text(row["agent_id"], "assessing agent identity")
+        text(row["agent_reason"], "task-specific agent assessment rationale")
+        if row["agent_assessment"] != "accept":
+            raise ValueError("flagged or unresolved agent assessment blocks material acceptance")
+        if type(row["receipts"]) is not list or not row["receipts"]:
+            raise ValueError("underlying qualification receipts are required")
+        seen = set()
+        for ref in row["receipts"]:
+            exact_keys(ref, {"path", "sha256"}, "automated qualification receipt")
+            text(ref["path"], "receipt path")
+            sha(ref["sha256"])
+            if ref["path"] in seen:
+                raise ValueError("duplicate qualification receipt")
+            seen.add(ref["path"])
+            references.append(ref)
+    return references

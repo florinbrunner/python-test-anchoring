@@ -11,6 +11,10 @@ is the primary model; Mistral 7B-v0.3 is the planned second model family.
 - **[See actual results](docs/research/pilot.md)** — completed development pilots and their limitations.
 - **[Understand the experiment](docs/research/protocol.md)** — conditions, scoring and the primary comparison; [secondary controls](docs/research/feedback-design.md) are separate.
 
+## Methodology
+
+Future runs may use the [automated-validation amendment](docs/research/amendments.md#automated-scientific-validation--november-24-2026): recorded technical checks and agent assessments replace mandatory scientific human reviews. Existing human reviews and pilot results retain their original status. Frozen inputs and approved compute remain necessary before an experiment runs.
+
 ## What has been done
 
 As of November 23, 2026, the repository contains development materials, the generation

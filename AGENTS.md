@@ -43,6 +43,8 @@ does not establish editorial quality. Preserve machine identifiers and quoted so
 
 ## Scientific obligations
 
+The [November 24 automated-validation amendment](docs/research/amendments.md#automated-scientific-validation--november-24-2026) supersedes mandatory scientific human-review gates for future runs using that explicit policy. Use genuine automated qualification and recorded agent assessments; do not fabricate human attestations or keep requesting waived scientific reviews. Historical policies and authentic reviews remain intact. The older human-review obligations below apply to historical policy versions. Engineering review, isolation, frozen experimental identities and separate compute authority remain required.
+
 - Preserve supplied source files. Record dated protocol amendments and exposure
   history before affected runs. The lead approves routine freezes; teammates must
   understand the work. Required dataset/defect validation still uses two humans. The prospective

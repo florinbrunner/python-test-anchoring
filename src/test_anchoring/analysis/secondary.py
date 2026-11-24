@@ -97,13 +97,19 @@ class AssertionSummary:
 
 
 def summarize_assertions(
-    expected_suite_ids: list[str], audited_suite_ids: list[str], observations: list[AssertionObservation]
+    expected_suite_ids: list[str],
+    audited_suite_ids: list[str],
+    observations: list[AssertionObservation],
+    *,
+    assessment_method: str = "human",
 ) -> AssertionSummary:
     """Retain invalid/empty suites in the audit denominator and ambiguous labels.
 
     This summarizes supplied adjudicated labels; it does not perform annotation,
     verify two-human review, or infer anchoring from a primary detection loss.
     """
+    if assessment_method not in {"human", "automated"}:
+        raise ValueError("declare human or automated assertion assessment")
     for values in (expected_suite_ids, audited_suite_ids):
         if len(set(values)) != len(values):
             raise ValueError("Duplicate suite ID")
@@ -126,4 +132,7 @@ def summarize_assertions(
         len(audited - observed),
         len(observations),
         {label: counts[label] for label in ("aligned", "not_aligned", "ambiguous", "not_auditable")},
+        "exploratory agent-assessed assertion audit; no independent human validation"
+        if assessment_method == "automated"
+        else "secondary assertion audit; labels require independent human review",
     )

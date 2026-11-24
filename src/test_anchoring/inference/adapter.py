@@ -95,7 +95,7 @@ def _authorize_records(
         raise ValueError("unapproved model checkpoint")
     references = approval["evidence"]
     if type(references) is not list or len(references) < 2:
-        raise ValueError("reviewed preflight and human/run evidence required")
+        raise ValueError("reviewed preflight and declared material/run evidence required")
     seen = set()
     preflights = []
     timing = []

@@ -47,6 +47,10 @@ inside a verified disposable environment. AST screening is protocol triage, not 
 sandbox. Record trusted outer completion status; a zero process exit alone is not
 proof that tests ran. Exact failure attribution rules belong in T002/T005.
 
+## Automated scientific validation
+
+The [November 24 amendment](amendments.md#automated-scientific-validation--november-24-2026) replaces mandatory scientific human reviews for future runs explicitly frozen under `automated-scientific-validation-v1`. Complete automated qualification and documented agent assessments replace material, donor and assertion review gates. Historical human-review and quarantine rules below remain the contract for historical policy versions. No human verdict is fabricated; failed technical checks, missing material bindings, isolation and compute authorization still block runs.
+
 ## Prospective human review timing
 
 The November 16, 2026 [amendment](amendments.md#prospective-human-review-timing--november-16-2026)

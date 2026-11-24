@@ -237,3 +237,5 @@ and candidate screening, and representative counterexamples. Passing buggy/faili
 reference remains a screen. Assertion extraction never repairs or rescores a
 primary suite. An optional later length-dose excerpt extension cannot displace
 the required two-implementation panel.
+
+For future runs under the [automated-validation amendment](amendments.md#automated-scientific-validation--november-24-2026), donor suitability and assertion annotations use recorded automated/agent assessments instead of mandatory human worksheets or dual annotation. Keep exact matching and independent-input boundaries; label the resulting mechanism analysis exploratory and not independently human-validated. Preserve ambiguous and unauditable cases and all denominators.

@@ -376,7 +376,7 @@ def _admit_secondary(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[i
         or freeze[0].get("manifest_sha256") != authority["manifest_file_sha256"]
     ):
         raise ValueError(
-            "reviewed actual secondary freeze, human/run evidence and compute preflight required"
+            "reviewed actual secondary freeze, material/run evidence and compute preflight required"
         )
     index, index_sha = read_record(root, INDEX_PATH)
     if references.get(INDEX_PATH) != index_sha:

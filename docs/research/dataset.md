@@ -31,9 +31,11 @@ These are the actual problem records already on `main`, listed once per task.
 Development problems are used to build and debug the experiment and are excluded
 from the held-out evaluation. Some acceptance and qualification work remains;
 this index grants no run authority. Mbpp/429 retains its separate oracle-before-use gate.
-Required independent human acceptance remains separate from technical preparation.
-Pending evaluation outcomes stay quarantined until the applicable review and release
-requirements are met; preparation does not authorize generation or final analysis.
+Material acceptance follows the explicitly frozen methodology. Under the
+[automated-validation amendment](amendments.md#automated-scientific-validation--november-24-2026),
+complete automated qualification and agent assessments replace mandatory human reviews.
+Historical human-review/quarantine policies and authentic verdicts stay intact;
+preparation alone still does not authorize generation or final analysis.
 
 | Problem | Material |
 | --- | --- |

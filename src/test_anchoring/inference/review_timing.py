@@ -10,7 +10,14 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from ..data.contracts import DataTask, exact_keys
-from ..data.review_timing import disposition, require_task, validate_freeze
+from ..data.review_timing import (
+    AUTOMATED_DECISION,
+    AUTOMATED_POLICY,
+    disposition,
+    require_task,
+    validate_automated_qualification,
+    validate_freeze,
+)
 from .adapter import read_record
 from .manifest import digest
 
@@ -40,6 +47,18 @@ def verify(
         raise ValueError("review timing freeze differs from generation manifest")
     for ref in freeze["frozen"].values():
         bound(root, ref)
+    automated = freeze["policy_id"] == AUTOMATED_POLICY
+    if automated:
+        bound(
+            root,
+            {
+                "path": "records/curation/automated-review-amendment/decision.json",
+                "sha256": AUTOMATED_DECISION,
+            },
+        )
+        qualification = bound(root, freeze["frozen"]["technical_validation"])
+        for ref in validate_automated_qualification(qualification, materials):
+            bound(root, ref)
     if manifest["purpose"] == "evaluation" and freeze["development_closed"] is not True:
         raise ValueError("development tuning and exposure must close before held-out generation")
     _, identity = read_record(root, freeze["review_state_path"])
@@ -65,7 +84,7 @@ def verify(
         task = DataTask(bound(root, row["task"]))
         require_task(freeze, task)
         if row["task_id"] not in requests:
-            statuses[row["task_id"]] = disposition(task, row)
+            statuses[row["task_id"]] = disposition(task, row, automated=automated)
             continue
         if task.material_sha256 != requests[row["task_id"]]:
             raise ValueError("request differs from frozen review materials")
@@ -78,11 +97,15 @@ def verify(
                     bundle = task.generation_bundle(request["condition"], prospective_freeze=freeze)
                     if digest(bundle) != request["bundle_sha256"]:
                         raise ValueError("generation context differs from frozen task material")
-        statuses[row["task_id"]] = disposition(task, row)
+        statuses[row["task_id"]] = disposition(task, row, automated=automated)
     if not set(requests) <= set(statuses):
         raise ValueError("every expected task requires a review disposition")
+    if automated and set(statuses) != set(materials):
+        raise ValueError("automated acceptance requires current dispositions for all 120 frozen tasks")
     if final and (set(statuses) != set(materials) or any(s != "released" for s in statuses.values())):
         raise ValueError(
             "final primary estimate requires current released human reviews for all 120 frozen tasks"
+            if not automated
+            else "final primary estimate requires complete automated acceptance for all 120 frozen tasks"
         )
     return statuses, state_ref
