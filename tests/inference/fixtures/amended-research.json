@@ -1,0 +1,44 @@
+{
+  "status": "development-only; evaluation and compute launch require human freeze",
+  "evaluation_enabled": false,
+  "primary": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "conditions": [
+      "A",
+      "B"
+    ],
+    "evaluation_tasks": 100,
+    "development_tasks": 20,
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_output_tokens": 4096,
+    "max_context_tokens": 8192,
+    "dtype": "bfloat16",
+    "quantization": null,
+    "max_collected_cases": 10,
+    "suite_timeout_seconds": 10,
+    "decision_delta_pp": 5,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 42,
+    "confidence_level": 0.95,
+    "bootstrap_unit": "task; retain all repetitions and paired conditions"
+  },
+  "secondary_model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "feedback_priorities": [
+    "length_and_content_controls",
+    "multiple_buggy_variants",
+    "direct_assertion_audit"
+  ],
+  "checkpoint_revisions": {
+    "meta-llama/Llama-3.1-8B-Instruct": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "mistralai/Mistral-7B-Instruct-v0.3": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+  },
+  "environment_digest": null,
+  "freeze_commit": null,
+  "revision_status": "observed existing cache; file hashes and new runtime still require freeze"
+}

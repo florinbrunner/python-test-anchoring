@@ -91,6 +91,11 @@ class AmendedFixture:
             },
         )
         historical = batch04_prior_inputs()
+        # The historical pilot remains bound to its original research policy.
+        # Read archived configuration as data; do not relax production identities.
+        historical["config/research.json"] = (
+            Path(__file__).parent / "fixtures/amended-research.json"
+        ).read_bytes()
         for name in (*a.RUNTIME, "config/models.json"):
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
