@@ -427,6 +427,14 @@ def _verify_primary_exclusion(root: Path, manifest: dict[str, Any], authority: d
         or primary["run_id"] != manifest["primary_exclusion"]["run_id"]
     ):
         raise ValueError("primary exclusion must identify the exact frozen run")
+    primary_materials = {
+        row["task_id"]: row["material_sha256"] for row in primary["requests"] if row["condition"] == "A"
+    }
+    if any(
+        primary_materials.get(item["public"]["task_id"]) != item["material_sha256"]
+        for item in manifest["panel"]
+    ):
+        raise ValueError("panel tasks and primary materials must belong to the frozen primary roster")
 
 
 def _admit_secondary(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[int, dict[str, Any]]]:
@@ -462,6 +470,15 @@ def _admit_secondary(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[i
             "reviewed actual secondary freeze, human/run evidence and compute preflight required"
         )
     if manifest["version"] == 2:
+        from .response_envelope import _validate_policy
+
+        policy_path = f"{GATE}/response-policy.json"
+        if policy_path not in references:
+            raise ValueError("fresh panel authorization requires its original response policy")
+        policy, _ = read_record(root, policy_path)
+        _validate_policy(
+            policy, {"path": f"{GATE}/generation-manifest.json", "sha256": authority["manifest_file_sha256"]}
+        )
         _verify_primary_exclusion(root, manifest, authority)
         return manifest, authority, {}
     _ordinary_path(root, PRIMARY_PATH)

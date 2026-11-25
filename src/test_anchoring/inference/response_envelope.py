@@ -100,10 +100,7 @@ def extract(raw: bytes) -> dict[str, Any]:
     )
 
 
-def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
-    keys(context, {"manifest", "policy", "authorization"}, "response context")
-    manifest = pinned(root, context["manifest"], limit=MANIFEST_LIMIT)
-    policy = pinned(root, context["policy"])
+def _validate_policy(policy: Any, manifest_ref: dict[str, str]) -> None:
     keys(
         policy,
         {"version", "evidence_type", "policy_id", "proposal_sha256", "manifest", "scope"},
@@ -115,10 +112,17 @@ def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
         or policy["evidence_type"] != "response_policy_freeze"
         or policy["policy_id"] != POLICY
         or policy["proposal_sha256"] != PROPOSAL
-        or policy["manifest"] != context["manifest"]
+        or policy["manifest"] != manifest_ref
         or policy["scope"] != "all_requests_conditions_seeds_models"
     ):
         raise ValueError("incompatible run-global response policy")
+
+
+def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
+    keys(context, {"manifest", "policy", "authorization"}, "response context")
+    manifest = pinned(root, context["manifest"], limit=MANIFEST_LIMIT)
+    policy = pinned(root, context["policy"])
+    _validate_policy(policy, context["manifest"])
     approval = pinned(root, context["authorization"])
     gate = str(PurePosixPath(context["authorization"]["path"]).parent)
     if (

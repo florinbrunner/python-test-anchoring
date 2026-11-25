@@ -12,6 +12,7 @@ from typing import Any
 from src.test_anchoring.inference import make_manifest, run_shard
 from src.test_anchoring.inference.adapter import BackendOutput, authorize
 from src.test_anchoring.inference.manifest import canonical, digest, validate_manifest
+from src.test_anchoring.inference.response_envelope import POLICY, PROPOSAL
 from src.test_anchoring.inference.secondary import (
     GATE,
     INDEX_PATH,
@@ -160,7 +161,7 @@ def fresh_panel(root):
     )
 
 
-def activate_fresh_panel(root, manifest, *, extra_evidence=()):
+def activate_fresh_panel(root, manifest, *, extra_evidence=(), include_policy=True):
     manifest_ref = record(root, f"{GATE}/generation-manifest.json", manifest)
     primary_approval = json.loads((root / PRIMARY_AUTHORIZATION).read_text())
     freeze = record(
@@ -173,6 +174,23 @@ def activate_fresh_panel(root, manifest, *, extra_evidence=()):
             "manifest_sha256": manifest_ref["sha256"],
         },
     )
+    policy_path = f"{GATE}/response-policy.json"
+    if include_policy and not any(ref["path"] == policy_path for ref in extra_evidence):
+        extra_evidence = (
+            *extra_evidence,
+            record(
+                root,
+                policy_path,
+                {
+                    "version": 1,
+                    "evidence_type": "response_policy_freeze",
+                    "policy_id": POLICY,
+                    "proposal_sha256": PROPOSAL,
+                    "manifest": manifest_ref,
+                    "scope": "all_requests_conditions_seeds_models",
+                },
+            ),
+        )
     return record(
         root,
         f"{GATE}/generation-authorization.json",
@@ -206,6 +224,34 @@ class FreshSecondaryTests(unittest.TestCase):
             self.assertFalse((root / INDEX_PATH).exists())
             run_secondary_shard(root, shard=0, backend_factory=lambda _: backend)
             self.assertEqual(len(backend.calls), 6)
+
+    def test_fresh_route_refuses_missing_response_policy_before_any_attempt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = fresh_panel(root)
+            activate_fresh_panel(root, manifest, include_policy=False)
+            backend = FakeBackend()
+            with self.assertRaisesRegex(ValueError, "original response policy"):
+                run_secondary_shard(root, shard=0, backend_factory=lambda _: backend)
+            self.assertEqual(backend.calls, [])
+            self.assertFalse((root / "records/runs/secondary-generations").exists())
+
+    def test_fresh_route_refuses_rebound_material_outside_frozen_roster(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = fresh_panel(root)
+            _, args = panel_fixture()
+            args["panel"][0]["material_sha256"] = digest("different material")
+            changed = make_secondary_manifest(
+                run_id=manifest["run_id"],
+                model=args["model"],
+                panel=args["panel"],
+                tokenizer=args["tokenizer"],
+                primary_exclusion=manifest["primary_exclusion"],
+            )
+            activate_fresh_panel(root, changed)
+            with self.assertRaisesRegex(ValueError, "frozen primary roster"):
+                authorize_secondary(root)
 
     def test_fresh_route_refuses_reuse_and_same_run_id(self):
         with tempfile.TemporaryDirectory() as tmp:
