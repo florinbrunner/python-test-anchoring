@@ -329,7 +329,7 @@ binds the [exact policy](../../records/curation/primary-first-amendment/policy-v
 The change protects the December 3 primary comparison while matching and donor
 review continue. Development pilot outputs were already observed and retain their
 original scope and request IDs. The held-out evaluation was disabled, with no
-held-out generation or exposure in verified project custody at this decision.
+held-out generation or exposure to held-out outcomes in verified project custody.
 No existing request IDs are affected. T013 will identify future affected requests
 in the full frozen manifest and bind the exclusion to its exact run and manifest.
 
