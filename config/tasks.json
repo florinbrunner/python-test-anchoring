@@ -349,7 +349,8 @@
       "T067",
       "T073",
       "T075",
-      "T076"
+      "T076",
+      "T080"
     ],
     "allowed_paths": [
       "config/research.json",
@@ -2517,6 +2518,33 @@
     ],
     "gate": null,
     "milestone": "M4",
+    "issue": null
+  },
+  {
+    "id": "T080",
+    "title": "Wire held-out review timing to the qualified evaluation data contract",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T059",
+      "T076"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/review_timing.py",
+      "tests/inference/**",
+      "tests/scoring/**"
+    ],
+    "resources": [
+      "evaluation-review-admission"
+    ],
+    "acceptance": [
+      "Route the existing shared review timing verifier for generation and scoring to EvaluationDataTask only for the held-out split with a registered evaluation domain. Retain the existing DataTask path for historical and development records. Refuse malformed or changed records, missing verdicts at release, stale approvals and outcome exposure through the existing gates.",
+      "Demonstrate current held-out and historical branches with synthetic fixtures. Retain the exact T076 task versions, generation bundle hashes, isolation, outcome quarantine, primary scoring and denominator. Prove frozen development sandbox source identities are untouched.",
+      "Run make check and make audit and obtain independent exact-head review. No compute, evaluation enablement or study output access is authorized."
+    ],
+    "gate": null,
+    "milestone": "M2",
     "issue": null
   }
 ]
