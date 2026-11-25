@@ -10,6 +10,8 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from ..data.contracts import DataTask, exact_keys
+from ..data.evaluation_contracts import EvaluationDataTask
+from ..data.evaluation_domains import DOMAIN_IDS as EVALUATION_DOMAIN_IDS
 from ..data.review_timing import disposition, require_task, validate_freeze
 from .adapter import read_record
 from .manifest import digest
@@ -29,6 +31,17 @@ def bound(root: Path, ref: Any) -> Any:
     if identity != ref["sha256"]:
         raise ValueError("review timing evidence changed")
     return value
+
+
+def _task_from_record(record: Any) -> DataTask:
+    """Select the held-out contract only for a registered evaluation domain."""
+    public = record.get("public") if type(record) is dict else None
+    if type(public) is dict and public.get("split") == "evaluation":
+        domain = public.get("domain")
+        domain_id = domain.get("id") if type(domain) is dict else None
+        if type(domain_id) is str and domain_id in EVALUATION_DOMAIN_IDS:
+            return EvaluationDataTask(record)
+    return DataTask(record)
 
 
 def verify(
@@ -62,7 +75,7 @@ def verify(
     for row in state["tasks"]:
         if type(row) is not dict or row.get("task_id") not in materials or row["task_id"] in statuses:
             raise ValueError("foreign or duplicate review timing task")
-        task = DataTask(bound(root, row["task"]))
+        task = _task_from_record(bound(root, row["task"]))
         require_task(freeze, task)
         if row["task_id"] not in requests:
             statuses[row["task_id"]] = disposition(task, row)
