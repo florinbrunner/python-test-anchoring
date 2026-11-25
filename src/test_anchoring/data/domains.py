@@ -10,8 +10,6 @@ import math
 from copy import deepcopy
 from typing import Any
 
-from . import evaluation_domains
-
 LEGACY_DOMAIN = "integer_list_top_n_v1"
 TUPLE_DOMAIN = "integer_tuple_and_v1"
 EQUALITY_TREE_DOMAIN = "bounded_builtin_equality_v1"
@@ -37,7 +35,7 @@ _OUTPUTS = {
     "bounded_first_odd_integer_v1": "integer",
     EQUALITY_TREE_DOMAIN: "boolean",
 }
-DOMAIN_IDS = frozenset(_OUTPUTS) | evaluation_domains.DOMAIN_IDS
+DOMAIN_IDS = frozenset(_OUTPUTS)
 
 
 def _equality_tree_arguments(args: Any) -> bool:
@@ -88,8 +86,6 @@ def require_domain(domain_id: Any) -> None:
 def accepts_input(domain_id: str, args: Any) -> bool:
     """Inspect values without calling a reference or testing its result."""
     require_domain(domain_id)
-    if domain_id in evaluation_domains.DOMAIN_IDS:
-        return evaluation_domains.accepts_input(domain_id, args)
     if domain_id == EQUALITY_TREE_DOMAIN:
         return _equality_tree_arguments(args)
     if domain_id == LEGACY_DOMAIN:
@@ -189,8 +185,6 @@ def accepts_input(domain_id: str, args: Any) -> bool:
 def accepts_output(domain_id: str, value: Any) -> bool:
     """Validate result types only; ordering and correctness need separate evidence."""
     require_domain(domain_id)
-    if domain_id in evaluation_domains.DOMAIN_IDS:
-        return evaluation_domains.accepts_output(domain_id, value)
     kind = _OUTPUTS[domain_id]
     if kind == "integer":
         return type(value) is int
@@ -245,8 +239,6 @@ def decode_witness(domain_id: str, value: Any, *, arguments: bool = False) -> An
     vectors contain at most three arguments, each with at most 10,000 elements.
     """
     require_domain(domain_id)
-    if domain_id in evaluation_domains.DOMAIN_IDS:
-        return evaluation_domains.decode_witness(value, arguments=arguments)
     if domain_id == EQUALITY_TREE_DOMAIN:
         valid = (
             type(value) is list and accepts_input(domain_id, value)
@@ -274,8 +266,6 @@ def decode_witness(domain_id: str, value: Any, *, arguments: bool = False) -> An
 def encode_witness(domain_id: str, value: Any, *, arguments: bool = False) -> Any:
     """Build the bounded JSON witness representation without changing records."""
     require_domain(domain_id)
-    if domain_id in evaluation_domains.DOMAIN_IDS:
-        return evaluation_domains.encode_witness(value, arguments=arguments)
     if domain_id == EQUALITY_TREE_DOMAIN:
         if arguments:
             if not accepts_input(domain_id, value):

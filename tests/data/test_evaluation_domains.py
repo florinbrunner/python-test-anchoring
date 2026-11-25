@@ -8,10 +8,10 @@ from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
-from src.test_anchoring.data import contracts, evaluation_domains
-from src.test_anchoring.data.domains import (
-    LEGACY_DOMAIN,
-    TUPLE_DOMAIN,
+from src.test_anchoring.data import contracts, evaluation_contracts, evaluation_domains
+from src.test_anchoring.data import domains as legacy_domains
+from src.test_anchoring.data.domains import LEGACY_DOMAIN, TUPLE_DOMAIN
+from src.test_anchoring.data.evaluation_domains import (
     accepts_input,
     accepts_output,
     decode_witness,
@@ -46,21 +46,22 @@ class EvaluationDomainTests(unittest.TestCase):
         witness["expected"] = 7
         with (
             patch.object(contracts, "source"),
+            patch.object(evaluation_contracts, "source"),
             patch("ast.parse", side_effect=AssertionError("No candidate AST parsing")),
             patch("builtins.compile", side_effect=AssertionError("No candidate compilation")),
         ):
-            with self.assertRaisesRegex(ValueError, "registered held-out"):
+            with self.assertRaises(ValueError):
                 contracts.DataTask(legacy)
             legacy["public"]["split"] = "evaluation"
-            with self.assertRaisesRegex(ValueError, "registered held-out"):
+            with self.assertRaises(ValueError):
                 contracts.DataTask(legacy)
             development = deepcopy(fixture)
             development["public"]["split"] = "development"
-            with self.assertRaisesRegex(ValueError, "registered held-out"):
-                contracts.DataTask(development)
-            for name in contracts.BUGGY_WITNESS_EXCEPTIONS:
+            with self.assertRaises(ValueError):
+                evaluation_contracts.EvaluationDataTask(development)
+            for name in evaluation_contracts.BUGGY_WITNESS_EXCEPTIONS:
                 witness["buggy_exception"] = name
-                task = contracts.DataTask(fixture)
+                task = evaluation_contracts.EvaluationDataTask(fixture)
                 self.assertFalse(task.approved)
                 self.assertNotIn("witness", task.generation_bundle("A", preparation=True))
                 with self.assertRaisesRegex(ValueError, "Two human"):
@@ -78,7 +79,7 @@ class EvaluationDomainTests(unittest.TestCase):
                 malformed = deepcopy(fixture)
                 malformed["evaluator"]["witness"]["buggy_exception"] = invalid
                 with self.subTest(invalid=invalid), self.assertRaises(ValueError):
-                    contracts.DataTask(malformed)
+                    evaluation_contracts.EvaluationDataTask(malformed)
             for change in (
                 {"buggy_expected": [5, 1]},
                 {"expected": "wrong reference result type"},
@@ -87,7 +88,7 @@ class EvaluationDomainTests(unittest.TestCase):
                 malformed = deepcopy(fixture)
                 malformed["evaluator"]["witness"].update(change)
                 with self.subTest(change=change), self.assertRaises(ValueError):
-                    contracts.DataTask(malformed)
+                    evaluation_contracts.EvaluationDataTask(malformed)
 
     def test_actual_materials_pass_data_only_contract_checks(self):
         root = Path(__file__).resolve().parents[2]
@@ -105,14 +106,14 @@ class EvaluationDomainTests(unittest.TestCase):
             return [line.strip() for line in text.splitlines() if line.lstrip().startswith("def ")]
 
         with (
-            patch.object(contracts, "source", side_effect=inert_source),
+            patch.object(evaluation_contracts, "source", side_effect=inert_source),
             patch("ast.parse", side_effect=AssertionError("No candidate AST parsing")),
             patch("builtins.compile", side_effect=AssertionError("No candidate compilation")),
         ):
             for row in retained:
                 with self.subTest(task=row["task_id"]):
                     raw = json.loads((root / row["material_path"]).read_text())
-                    task = contracts.DataTask(raw)
+                    task = evaluation_contracts.EvaluationDataTask(raw)
                     validate_public_functions((raw["public"]["entry_point"],))
                     self.assertFalse(task.approved)
                     self.assertEqual(task.evaluator_bundle()["reviews"], [])
@@ -170,26 +171,28 @@ class EvaluationDomainTests(unittest.TestCase):
     def test_tuple_dictionary_and_signed_zero_roundtrip(self):
         domain = "evaluation_numeric_tuple_pair_to_tuple_v1"
         tagged = [{"tuple": [1, -0.0]}, {"tuple": [2]}]
-        decoded = decode_witness(domain, tagged, arguments=True)
+        decoded = decode_witness(tagged, arguments=True)
         self.assertEqual([type(v) for v in decoded], [tuple, tuple])
         self.assertEqual(math.copysign(1, decoded[0][1]), -1)
         self.assertTrue(accepts_input(domain, decoded))
         self.assertFalse(accepts_input(domain, [[1], [2]]))
-        self.assertEqual(encode_witness(domain, decoded, arguments=True), tagged)
+        self.assertEqual(encode_witness(decoded, arguments=True), tagged)
         mapping_domain = "evaluation_adjacent_tuple_to_dictionary_v1"
         mapping = {1: [2, {"tuple": "literal field"}], "1": None}
-        encoded = encode_witness(mapping_domain, mapping)
+        encoded = encode_witness(mapping)
         self.assertEqual(set(encoded), {"dict"})
-        restored = decode_witness(mapping_domain, encoded)
+        restored = decode_witness(encoded)
         self.assertEqual(restored, mapping)
         self.assertEqual([type(k) for k in restored], [int, str])
         self.assertTrue(accepts_output(mapping_domain, restored))
         counts_domain = "evaluation_primitive_sublists_to_tuple_counts_v1"
         tuple_keys = {(1, 2): 3, ("a",): 1}
-        self.assertEqual(decode_witness(counts_domain, encode_witness(counts_domain, tuple_keys)), tuple_keys)
+        self.assertTrue(accepts_output(counts_domain, tuple_keys))
+        self.assertEqual(decode_witness(encode_witness(tuple_keys)), tuple_keys)
         set_domain = "evaluation_tuple_list_pair_to_tuple_set_v1"
         actual_set = {(1, 2), (3.0, 4)}
-        roundtrip_set = decode_witness(set_domain, encode_witness(set_domain, actual_set))
+        self.assertTrue(accepts_output(set_domain, actual_set))
+        roundtrip_set = decode_witness(encode_witness(actual_set))
         self.assertIs(type(roundtrip_set), set)
         self.assertTrue(all(type(v) is tuple for v in roundtrip_set))
         self.assertEqual(roundtrip_set, actual_set)
@@ -209,31 +212,31 @@ class EvaluationDomainTests(unittest.TestCase):
         ]
         for value in bad:
             with self.subTest(value_type=type(value)), self.assertRaises(ValueError):
-                decode_witness(domain, value)
+                decode_witness(value)
         cycle: list[Any] = []
         cycle.append(cycle)
         with self.assertRaises(ValueError):
-            encode_witness(domain, cycle)
+            encode_witness(cycle)
         with self.assertRaises(ValueError):
-            decode_witness(domain, cycle)
+            decode_witness(cycle)
         self.assertFalse(accepts_input(domain, [cycle]))
         with self.assertRaises(ValueError):
-            encode_witness(domain, [1, 2, 3, 4], arguments=True)
+            encode_witness([1, 2, 3, 4], arguments=True)
         with self.assertRaises(ValueError):
-            decode_witness(domain, (), arguments=True)
+            decode_witness((), arguments=True)
 
     def test_semantic_domains_do_not_inherit_transport_limits(self):
         domain = "evaluation_json_list_to_tuple_v1"
         wide = [0] * 5000
         self.assertTrue(accepts_input(domain, [wide]))
         with self.assertRaises(ValueError):
-            encode_witness(domain, wide)
+            encode_witness(wide)
         deep: Any = 1
         for _ in range(40):
             deep = [deep]
         self.assertTrue(accepts_input(domain, [deep]))
         with self.assertRaises(ValueError):
-            encode_witness(domain, deep)
+            encode_witness(deep)
         shared = [1]
         self.assertTrue(accepts_input(domain, [[shared, shared]]))
         self.assertTrue(accepts_input("evaluation_nonempty_string_to_integer_v1", ["a" * 10001]))
@@ -241,9 +244,9 @@ class EvaluationDomainTests(unittest.TestCase):
         self.assertTrue(accepts_input("evaluation_natural_to_dictionary_list_v1", [10_001]))
 
     def test_historical_routes_and_unknown_ids(self):
-        self.assertEqual(decode_witness(TUPLE_DOMAIN, {"tuple": [1, 2]}), (1, 2))
-        self.assertTrue(accepts_input(LEGACY_DOMAIN, [[1, 2], 1]))
-        self.assertFalse(accepts_input(LEGACY_DOMAIN, [[1, 2], True]))
+        self.assertEqual(legacy_domains.decode_witness(TUPLE_DOMAIN, {"tuple": [1, 2]}), (1, 2))
+        self.assertTrue(legacy_domains.accepts_input(LEGACY_DOMAIN, [[1, 2], 1]))
+        self.assertFalse(legacy_domains.accepts_input(LEGACY_DOMAIN, [[1, 2], True]))
         self.assertFalse(accepts_output("evaluation_json_list_to_tuple_v1", [1, 2]))
         with self.assertRaises(ValueError):
             accepts_input("evaluation_unknown_v1", [1])

@@ -15,7 +15,6 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
-from . import evaluation_domains
 from .domains import (
     LEGACY_DOMAIN,
     accepts_input,
@@ -26,9 +25,6 @@ from .domains import (
 )
 
 HUMANS = {"AarnavSawant", "clinder2", "florinbrunner"}
-BUGGY_WITNESS_EXCEPTIONS = frozenset(
-    {"IndexError", "KeyError", "ZeroDivisionError", "TypeError", "ValueError", "OverflowError"}
-)
 PUBLIC = {"task_id", "split", "specification", "entry_point", "signature", "imports", "domain", "output"}
 PRIVATE = {
     "reference",
@@ -111,29 +107,17 @@ class DataTask:
             raise ValueError("Unknown defect category")
         source(bug["source"], public["entry_point"], displayed=True)
         witness = evaluator["witness"]
+        exact_keys(witness, {"args", "expected", "buggy_expected", "independent_reason"}, "witness")
         domain_id = public["domain"]["id"]
-        exception_witness = isinstance(witness, dict) and "buggy_exception" in witness
-        if exception_witness and (
-            public["split"] != "evaluation" or domain_id not in evaluation_domains.DOMAIN_IDS
-        ):
-            raise ValueError("Buggy witness exceptions require a registered held-out evaluation domain")
-        outcome_key = "buggy_exception" if exception_witness else "buggy_expected"
-        exact_keys(witness, {"args", "expected", outcome_key, "independent_reason"}, "witness")
         args = decode_witness(domain_id, witness["args"], arguments=True)
         if not self.in_domain(args):
             raise ValueError("Witness is outside the declared domain")
-        output_keys = ("expected",) if exception_witness else ("expected", "buggy_expected")
-        outputs = [decode_witness(domain_id, witness[key]) for key in output_keys]
+        outputs = [decode_witness(domain_id, witness[key]) for key in ("expected", "buggy_expected")]
         if not all(accepts_output(domain_id, value) for value in outputs):
             raise ValueError("Witness outputs must match the registered result type")
-        if exception_witness:
-            exception = witness["buggy_exception"]
-            if type(exception) is not str or exception not in BUGGY_WITNESS_EXCEPTIONS:
-                raise ValueError("Buggy witness exception must be an allowlisted built-in type")
-        else:
-            same = outputs[0] == outputs[1] if domain_id == LEGACY_DOMAIN else same_typed_value(*outputs)
-            if same:
-                raise ValueError("Witness must distinguish reference and designated bug")
+        same = outputs[0] == outputs[1] if domain_id == LEGACY_DOMAIN else same_typed_value(*outputs)
+        if same:
+            raise ValueError("Witness must distinguish reference and designated bug")
         text(witness["independent_reason"], "independent witness reasoning")
         provenance = evaluator["provenance"]
         exact_keys(
