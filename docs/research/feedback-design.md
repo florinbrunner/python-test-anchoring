@@ -67,8 +67,14 @@ authorization binds the same exclusion. Before any panel call, all 72 A/B
 inputs must match their frozen task, material, condition mapping, seed, exact
 messages, rendered prompt, token identity, model and settings. Only inputs
 are compared. The panel generates and retains its own outputs under its own
-request identities. Legacy version-1 reuse refuses a
-source with that exclusion, even when all prompt and model identities match.
+request identities. The panel's generation authorization also pins separate
+human eligibility and run approval at
+`config/freeze/secondary/human-run-approval.json`. This version-1 evidence
+record has `evidence_type: secondary_human_run_approval`, the panel manifest
+file SHA-256 as `manifest_sha256`, and affirmative `human_validation_complete`
+and `run_approved` fields. The lead verifies the underlying panel judgments
+and run decision before publication. Legacy version-1 reuse refuses a source
+with the primary exclusion, even when all prompt and model identities match.
 
 ## Panel and deterministic preparation
 

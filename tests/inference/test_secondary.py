@@ -16,6 +16,7 @@ from src.test_anchoring.inference.manifest import canonical, digest, validate_ma
 from src.test_anchoring.inference.response_envelope import POLICY, PROPOSAL
 from src.test_anchoring.inference.secondary import (
     GATE,
+    HUMAN_APPROVAL_PATH,
     INDEX_PATH,
     METHOD,
     PRIMARY_AUTHORIZATION,
@@ -162,7 +163,9 @@ def fresh_panel(root):
     )
 
 
-def activate_fresh_panel(root, manifest, *, extra_evidence=(), include_policy=True):
+def activate_fresh_panel(
+    root, manifest, *, extra_evidence=(), include_policy=True, include_human_approval=True
+):
     manifest_ref = record(root, f"{GATE}/generation-manifest.json", manifest)
     primary_approval = json.loads((root / PRIMARY_AUTHORIZATION).read_text())
     freeze = record(
@@ -192,13 +195,32 @@ def activate_fresh_panel(root, manifest, *, extra_evidence=(), include_policy=Tr
                 },
             ),
         )
+    evidence = [
+        ref
+        for ref in primary_approval["evidence"]
+        if ref["path"] in {"records/compute/fixture.json", PRIMARY_EXCLUSION_PATH}
+    ]
+    if include_human_approval:
+        evidence.append(
+            record(
+                root,
+                HUMAN_APPROVAL_PATH,
+                {
+                    "version": 1,
+                    "evidence_type": "secondary_human_run_approval",
+                    "manifest_sha256": manifest_ref["sha256"],
+                    "human_validation_complete": True,
+                    "run_approved": True,
+                },
+            )
+        )
     return record(
         root,
         f"{GATE}/generation-authorization.json",
         primary_approval
         | {
             "manifest_sha256": manifest_ref["sha256"],
-            "evidence": [*primary_approval["evidence"], freeze, *extra_evidence],
+            "evidence": [*evidence, freeze, *extra_evidence],
         },
     )
 
@@ -235,6 +257,41 @@ class FreshSecondaryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "original response policy"):
                 run_secondary_shard(root, shard=0, backend_factory=lambda _: backend)
             self.assertEqual(backend.calls, [])
+            self.assertFalse((root / "records/runs/secondary-generations").exists())
+
+    def test_fresh_route_requires_separate_human_run_approval_bound_to_this_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = fresh_panel(root)
+            auth_ref = activate_fresh_panel(root, manifest, include_human_approval=False)
+            authorization = json.loads((root / auth_ref["path"]).read_text())
+            self.assertEqual(len(authorization["evidence"]), 4)
+            factory = Mock()
+            with self.assertRaisesRegex(ValueError, "separate reviewed panel human/run"):
+                run_secondary_shard(root, shard=0, backend_factory=factory)
+            primary = json.loads((root / PRIMARY_AUTHORIZATION).read_text())
+            wrong_approval = record(
+                root,
+                HUMAN_APPROVAL_PATH,
+                {
+                    "version": 1,
+                    "evidence_type": "secondary_human_run_approval",
+                    "manifest_sha256": primary["manifest_sha256"],
+                    "human_validation_complete": True,
+                    "run_approved": True,
+                },
+            )
+            record(
+                root,
+                auth_ref["path"],
+                authorization
+                | {
+                    "evidence": [*authorization["evidence"], wrong_approval],
+                },
+            )
+            with self.assertRaisesRegex(ValueError, "exact eligible panel manifest"):
+                run_secondary_shard(root, shard=0, backend_factory=factory)
+            factory.assert_not_called()
             self.assertFalse((root / "records/runs/secondary-generations").exists())
 
     def test_fresh_route_refuses_rebound_material_outside_frozen_roster(self):

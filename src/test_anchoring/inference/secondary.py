@@ -44,6 +44,7 @@ PRIMARY_AUTHORIZATION = "config/freeze/generation-authorization.json"
 PRIMARY_EXCLUSION_PATH = "config/freeze/primary-panel-reuse-exclusion.json"
 PRIMARY_EXCLUSION_EVIDENCE = "primary_panel_reuse_exclusion"
 INDEX_PATH = f"{GATE}/reuse-receipts.json"
+HUMAN_APPROVAL_PATH = f"{GATE}/human-run-approval.json"
 CONDITIONS = ("A", "B1", "U1", "N1", "B2-context", "U2", "N2")
 PREPARED_FIELDS = {
     "task_id",
@@ -394,6 +395,30 @@ def _reject_recorded_primary_exclusion(root: Path, primary: dict[str, Any], file
         _reject_excluded_primary(_original_primary_authorization(root, primary, file_sha))
 
 
+def _verify_fresh_human_approval(root: Path, authority: dict[str, Any]) -> None:
+    """Require the panel's pinned human/run evidence without authenticating its authors."""
+    _ordinary_path(root, HUMAN_APPROVAL_PATH)
+    reference = next((ref for ref in authority["evidence"] if ref["path"] == HUMAN_APPROVAL_PATH), None)
+    if reference is None:
+        raise ValueError("fresh panel requires separate reviewed panel human/run approval")
+    approval, identity = read_record(root, HUMAN_APPROVAL_PATH)
+    keys(
+        approval,
+        {"version", "evidence_type", "manifest_sha256", "human_validation_complete", "run_approved"},
+        "panel human/run approval",
+    )
+    if (
+        identity != reference["sha256"]
+        or type(approval["version"]) is not int
+        or approval["version"] != 1
+        or approval["evidence_type"] != "secondary_human_run_approval"
+        or approval["manifest_sha256"] != authority["manifest_file_sha256"]
+        or approval["human_validation_complete"] is not True
+        or approval["run_approved"] is not True
+    ):
+        raise ValueError("human/run approval must bind the exact eligible panel manifest")
+
+
 def _verify_primary_exclusion(root: Path, manifest: dict[str, Any], authority: dict[str, Any]) -> None:
     """Verify the frozen exclusion and its two original manifest/authorization bindings."""
     reference = {key: manifest["primary_exclusion"][key] for key in ("path", "sha256")}
@@ -494,6 +519,7 @@ def _admit_secondary(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[i
         _validate_policy(
             policy, {"path": f"{GATE}/generation-manifest.json", "sha256": authority["manifest_file_sha256"]}
         )
+        _verify_fresh_human_approval(root, authority)
         _verify_primary_exclusion(root, manifest, authority)
         return manifest, authority, {}
     _ordinary_path(root, PRIMARY_PATH)

@@ -18,6 +18,7 @@ from .secondary import (
     _primary_reuse,
     _reject_excluded_primary,
     _reject_recorded_primary_exclusion,
+    _verify_fresh_human_approval,
     _verify_primary_exclusion,
     secondary_manifest_digest,
 )
@@ -146,6 +147,7 @@ def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
         if manifest["version"] == 2:
             if gate != GATE:
                 raise ValueError("fresh panel response must use its separate generation gate")
+            _verify_fresh_human_approval(root, authority)
             _verify_primary_exclusion(root, manifest, authority)
         else:
             reference = {k: manifest["primary_manifest"][k] for k in ("path", "sha256")}
