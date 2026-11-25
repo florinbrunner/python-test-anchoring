@@ -36069,6 +36069,50 @@
         "submission": null,
         "task": "T075"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795571349,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "d272f358-2d3d-4b12-b1fd-f6b5dcc0974c",
+          "base": "main",
+          "epoch": 1,
+          "head": "f1d74ee3f72fd0abbfc01d0be80f7e713a012a97",
+          "merge_commit": "1876e45fb915208f7ec2504dbd70817ef240e6ce",
+          "merged": false,
+          "pr": 214,
+          "same_repository": true,
+          "state": "open",
+          "task": "T075"
+        },
+        "op": "30a43de6-f433-4489-9a09-73227d54f2af",
+        "pr": 214,
+        "session": "d272f358-2d3d-4b12-b1fd-f6b5dcc0974c",
+        "task": "T075"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795574326,
+          "progress": "claimed",
+          "session": "d272f358-2d3d-4b12-b1fd-f6b5dcc0974c",
+          "started_at": 1795570726
+        },
+        "op": "30a43de6-f433-4489-9a09-73227d54f2af",
+        "state": "review",
+        "submission": {
+          "head": "f1d74ee3f72fd0abbfc01d0be80f7e713a012a97",
+          "pr": 214,
+          "submitted_at": 1795571349
+        },
+        "task": "T075"
+      }
     }
   ],
   "intake": {
@@ -47616,6 +47660,28 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "30a43de6-f433-4489-9a09-73227d54f2af": {
+      "fingerprint": "b62fc9799f6a51b7ab19b9125f46ee9a7305e3d8d8c5b9c476eedc01553b4863",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795574326,
+          "progress": "claimed",
+          "session": "d272f358-2d3d-4b12-b1fd-f6b5dcc0974c",
+          "started_at": 1795570726
+        },
+        "op": "30a43de6-f433-4489-9a09-73227d54f2af",
+        "state": "review",
+        "submission": {
+          "head": "f1d74ee3f72fd0abbfc01d0be80f7e713a012a97",
+          "pr": 214,
+          "submitted_at": 1795571349
+        },
+        "task": "T075"
       }
     },
     "30a73e01-20f4-43e2-9987-51dfd2084a66": {
@@ -91204,8 +91270,12 @@
       "resources": [
         "protocol-freeze"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "f1d74ee3f72fd0abbfc01d0be80f7e713a012a97",
+        "pr": 214,
+        "submitted_at": 1795571349
+      },
       "title": "Implement the approved primary-first policy"
     },
     "T076": {
