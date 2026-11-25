@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/602",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-602-upstream.json",
+    "sha256": "sha256:5525a7ef4c70fe7d6a31f46b9a47cf232f4a1311ca685098cb12dee233d437ba"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-602-task.json",
+    "sha256": "sha256:b648c62c94d6ee28a2d6c01bf6629c822dd9232805371277554a498dd6308625"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "eligible_opportunities": [],
+      "reason": "The branch condition is a count endpoint, assigned boundary by precedence; no other non-boundary predicate occurs."
+    },
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "The addition belongs to a slice endpoint and the constant one to a comparison endpoint."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "line": 4,
+      "original": ">",
+      "replacement": ">=",
+      "selection": "first strict/inclusive comparison endpoint"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 105,
+    "total": 108,
+    "proposed_domain": 108,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently track a set of already seen code points and return the first repeated encounter, without prefix count; retain originals plus empty, no-repeat, Unicode and competing-repeat-order controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

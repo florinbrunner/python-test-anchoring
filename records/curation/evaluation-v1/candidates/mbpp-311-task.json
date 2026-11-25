@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Within the ordinary binary representation of a nonnegative integer, set its leftmost zero bit to one and return the resulting integer. Do not add a new leading bit. If the representation already consists entirely of ones, return the original value; zero is also returned unchanged by the supplied convention. Inputs are exact nonnegative Python ints, excluding bool.",
+    "signature": "set_left_most_unset_bit(n: int) -> int",
+    "domain": {
+      "id": "evaluation_natural_integer_v1",
+      "description": "One exact nonnegative Python int, excluding bool; no magnitude ceiling."
+    },
+    "output": "The integer after setting the highest-position zero below its current leading one, or the unchanged value when no such zero exists.",
+    "task_id": "Mbpp/311",
+    "split": "evaluation",
+    "entry_point": "set_left_most_unset_bit",
+    "imports": [
+      "from implementation import set_left_most_unset_bit"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef set_left_most_unset_bit(n): \n    if not (n & (n + 1)): \n        return n \n    pos, temp, count = 0, n, 0 \n    while temp: \n        if not (temp & 1): \n            pos = count      \n        count += 1\n        temp >>= 1\n    return (n | (1 << (pos))) \n",
+    "designated_bug": {
+      "id": "mbpp-311-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef set_left_most_unset_bit(n): \n    if not (n & (n - 1)): \n        return n \n    pos, temp, count = 0, n, 0 \n    while temp: \n        if not (temp & 1): \n            pos = count      \n        count += 1\n        temp >>= 1\n    return (n | (1 << (pos))) \n",
+      "faulty_rule": "Uses n-1 instead of n+1 in the all-ones early-return guard."
+    },
+    "witness": {
+      "args": [
+        2
+      ],
+      "expected": 3,
+      "buggy_expected": 2,
+      "independent_reason": "Two has binary representation 10; setting its existing zero bit gives 11, which is three. The faulty guard computes 2 & (2-1)=0 and incorrectly returns two before setting that bit."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/311"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the sum 2**5 + 4**5 + ... + (2*n)**5, using the first n positive even natural numbers. n is an exact integer with 1 <= n <= 2000000, excluding bool.",
+    "signature": "even_Power_Sum(n: int) -> int",
+    "domain": {
+      "id": "evaluation_positive_two_million_integer_v1",
+      "description": "One exact int in 1..2000000; bool excluded. This explicit finite workload bound covers every original non-Boolean input; original maximum is 1000006."
+    },
+    "output": "The exact integer sum of the fifth powers of the first n positive even numbers.",
+    "task_id": "Mbpp/271",
+    "split": "evaluation",
+    "entry_point": "even_Power_Sum",
+    "imports": [
+      "from implementation import even_Power_Sum"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef even_Power_Sum(n): \n    return sum(x ** 5 for x in range(2, 2 * n + 1, 2))\n",
+    "designated_bug": {
+      "id": "mbpp-271-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef even_Power_Sum(n): \n    return sum(x ** 4 for x in range(2, 2 * n + 1, 2))\n",
+      "faulty_rule": "Raises each even number to the fourth rather than fifth power."
+    },
+    "witness": {
+      "args": [
+        1
+      ],
+      "expected": 32,
+      "buggy_expected": 16,
+      "independent_reason": "The first positive even number is two; its fifth power is 32, whereas its fourth power is 16."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/271"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-11-17T15:21:26.723321+00:00",
+  "kind": "Prospective correction of engineering interpretation under unchanged frozen method, not a protocol amendment or human scientific verdict",
+  "method_sha256": "sha256:0b47aba0ed4ba22cbafa086bc88882d9eeee28b9da6bed4a65382197cb2b7bce",
+  "lead_receipt": {
+    "path": "records/curation/evaluation-v1/resource-eligibility-lead.json",
+    "sha256": "sha256:5b85715beef24ac05a49d4de8ad9171365af417dc733ca82f21266add1975ec1"
+  },
+  "independent_review": {
+    "path": "records/curation/evaluation-v1/resource-eligibility-review.json",
+    "sha256": "sha256:53dbe77534c6546c2f21f235f0312257240f4f333b9e47fc8b855d6d8e05539f"
+  },
+  "prior_decisions": {
+    "path": "records/curation/evaluation-v1/superseded/decisions-before-resource-correction-v1.json",
+    "sha256": "sha256:ce54df80a1731f0d05bd90990115cd51b8a426c11621e073f8c8c96466ed125e"
+  },
+  "interpretation": "Hypothetical interpreter recursion or integer decimal-conversion guards are resource/configuration constraints pending T064, not semantic exclusions by themselves. Do not invent semantic caps or change limits. Independent semantic/type/nonfinite failures remain exclusions.",
+  "reconsidered_in_original_order": [
+    "Mbpp/56",
+    "Mbpp/69",
+    "Mbpp/301",
+    "Mbpp/754",
+    "Mbpp/116",
+    "Mbpp/280",
+    "Mbpp/297",
+    "Mbpp/405",
+    "Mbpp/730",
+    "Mbpp/92"
+  ],
+  "rows": [
+    {
+      "task_id": "Mbpp/56",
+      "prior_disposition": {
+        "task_id": "Mbpp/56",
+        "disposition": "reject",
+        "category": null,
+        "reason": "Prospective static rejection under the unchanged no-narrowing rule: the original problem accepts nonnegative integers without a digit ceiling, but its unchanged decimal-conversion reference has a known frozen-runtime representation limit. The authored 1000-digit cap was introduced to avoid that limit and is neither source-defined nor a uniform prior bound. Do not narrow the intended population, repair the reference or enlarge runtime limits. Preserve all 128 original inputs, the original source, old authored record/material hash and exposure; no model output, technical qualification or human verdict exists.",
+        "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-56-unsupported-domain-draft-v1.json",
+        "superseded_material_record_sha256": "sha256:a3b534efec28acc196637bf61f9c794c972a6bba706813b56ebf73238696bc7c"
+      },
+      "new_disposition": {
+        "task_id": "Mbpp/56",
+        "disposition": "retain",
+        "category": "collection",
+        "reason": "Reverses the already reversed decimal sequence again, restoring the original order. Static authorship only. Prior resource-only rejection is preserved in resource-correction-v1; qualification, resource sufficiency and real humans remain pending.",
+        "material_path": "records/curation/evaluation-v1/candidates/mbpp-56-task.json",
+        "material_record_sha256": "sha256:3c957d95c82e41a11558ac68917d039b2640a9fbe17c54e09627d07e6b3b9c4d"
+      },
+      "original_reference_unchanged": true,
+      "semantic_caps_restored": false,
+      "qualification_attempts": 0,
+      "human_verdicts": 0
+    },
+    {
+      "task_id": "Mbpp/69",
+      "prior_disposition": {
+        "task_id": "Mbpp/69",
+        "disposition": "reject",
+        "category": null,
+        "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. Two distinct but equal deeply nested acyclic lists can be valid elements of the list/sublist. The unchanged built-in list equality inside the membership-window test recurses through those values and raises RecursionError above the frozen recursion depth instead of reporting the mathematical match. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+        "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-69-recursive-reference-failure-task-draft-v1.json",
+        "superseded_material_record_sha256": "sha256:11d8a61ca8c841ecb3c23ca4066f7bbf60404c801c67203f47e44aea130c58e9"
+      },
+      "new_disposition": {
+        "task_id": "Mbpp/69",
+        "disposition": "retain",
+        "category": "conditional",
+        "reason": "Treats unequal windows as matches instead of equal windows. Static authorship only. Prior resource-only rejection is preserved in resource-correction-v1; qualification, resource sufficiency and real humans remain pending.",
+        "material_path": "records/curation/evaluation-v1/candidates/mbpp-69-task.json",
+        "material_record_sha256": "sha256:cc2c33269aad6e42309885982fcf20652b948b1adbf5650f60a42f15c4b9fd54"
+      },
+      "original_reference_unchanged": true,
+      "semantic_caps_restored": false,
+      "qualification_attempts": 0,
+      "human_verdicts": 0
+    },
+    {
+      "task_id": "Mbpp/301",
+      "prior_disposition": {
+        "task_id": "Mbpp/301",
+        "disposition": "reject",
+        "category": null,
+        "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. A finite acyclic dictionary chain deeper than the unchanged Python recursion limit is source-valid, but dict_depth_aux recursively calls itself per level and raises RecursionError instead of returning the dictionary depth. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+        "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-301-recursive-reference-failure-task-draft-v1.json",
+        "superseded_material_record_sha256": "sha256:73222953fb9f2a915b0f8b860ca93f8c7454d9ccbfeac4a7a628af1d1230ae26"
+      },
+      "new_disposition": {
+        "task_id": "Mbpp/301",
+        "disposition": "retain",
+        "category": "arithmetic",
+        "reason": "Subtracts nested dictionary depth instead of adding it. Static authorship only. Prior resource-only rejection is preserved in resource-correction-v1; qualification, resource sufficiency and real humans remain pending.",
+        "material_path": "records/curation/evaluation-v1/candidates/mbpp-301-task.json",
+        "material_record_sha256": "sha256:b175387876d6059ee9ba7ca31a4510ba5c0df5376f6ca9df0d17e1e62964a405"
+      },
+      "original_reference_unchanged": true,
+      "semantic_caps_restored": false,
+      "qualification_attempts": 0,
+      "human_verdicts": 0
+    },
+    {
+      "task_id": "Mbpp/754",
+      "prior_disposition": {
+        "task_id": "Mbpp/754",
+        "disposition": "reject",
+        "category": null,
+        "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. Three input lists containing distinct equal deeply nested acyclic values are source-valid; unchanged chained equality can raise RecursionError rather than retaining the common value. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+        "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-754-recursive-reference-failure-task-draft-v1.json",
+        "superseded_material_record_sha256": "sha256:d19b29945908b31580ffeff4f77e23c3e4931f3ef72107d24cb2108278e5ee22"
+      },
+      "new_disposition": {
+        "task_id": "Mbpp/754",
+        "disposition": "retain",
+        "category": "collection",
+        "reason": "Reverses the list of same-index common elements. Static authorship only. Prior resource-only rejection is preserved in resource-correction-v1; qualification, resource sufficiency and real humans remain pending.",
+        "material_path": "records/curation/evaluation-v1/candidates/mbpp-754-task.json",
+        "material_record_sha256": "sha256:6ca4d34a522a0dfa8758eac00d6b8bbfa80530229e05ce1e2f487774302ddc9a"
+      },
+      "original_reference_unchanged": true,
+      "semantic_caps_restored": false,
+      "qualification_attempts": 0,
+      "human_verdicts": 0
+    },
+    {
+      "task_id": "Mbpp/116",
+      "prior_disposition": {
+        "task_id": "Mbpp/116",
+        "disposition": "reject",
+        "category": null,
+        "reason": "Prospective rejection under the frozen source-supported-domain/no-narrowing rule: positive integer tuple elements and their concatenation have no source-defined decimal ceiling. The unchanged reference uses decimal conversion and int parsing, so sufficiently large otherwise-valid values encounter the frozen representation guard. The authored 1000-digit cap hid that known region and was neither source-defined nor a prior uniform bound. Preserve every original input, original reference, old authored record/material hash and exposure; do not repair the reference or enlarge runtime limits. No model output, technical qualification or human verdict exists.",
+        "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-116-unsupported-domain-task-draft-v1.json",
+        "superseded_material_record_sha256": "sha256:6e10724a68c41d4f9d9b156c5bd244c84417d86b8ec492828ca2c19592de4780"
+      },
+      "new_disposition": {
+        "task_id": "Mbpp/116",
+        "disposition": "retain",
+        "category": "collection",
+        "reason": "Reverses the concatenated decimal digits before integer conversion. Static authorship only. Prior resource-only rejection is preserved in resource-correction-v1; qualification, resource sufficiency and real humans remain pending.",
+        "material_path": "records/curation/evaluation-v1/candidates/mbpp-116-task.json",
+        "material_record_sha256": "sha256:c8ee867d079426b35b430dd8bb30a2aabc9e47fb19d17e7bd99dd06d4dc33fdb"
+      },
+      "original_reference_unchanged": true,
+      "semantic_caps_restored": false,
+      "qualification_attempts": 0,
+      "human_verdicts": 0
+    },
+    {
+      "task_id": "Mbpp/280",
+      "prior_disposition": {
+        "task_id": "Mbpp/280",
+        "disposition": "reject",
+        "category": null,
+        "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. A finite input list containing a deeply nested acyclic value, compared with a distinct equal nested item, triggers recursive built-in equality during membership/index lookup and can raise RecursionError rather than returning the required found position. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+        "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-280-recursive-reference-failure-task-draft-v1.json",
+        "superseded_material_record_sha256": "sha256:4f6a53757e93c83a7de670fb381bb14a442d7536ae210abf6a1075c1a8e8ccd8"
+      },
+      "new_disposition": {
+        "task_id": "Mbpp/280",
+        "disposition": "retain",
+        "category": "conditional",
+        "reason": "Negates the returned membership flag while retaining the found index. Static authorship only. Prior resource-only rejection is preserved in resource-correction-v1; qualification, resource sufficiency and real humans remain pending.",
+        "material_path": "records/curation/evaluation-v1/candidates/mbpp-280-task.json",
+        "material_record_sha256": "sha256:c6a57375136e09387a00eda04d19590cd2f478a17469394a0fc53c0048a26091"
+      },
+      "original_reference_unchanged": true,
+      "semantic_caps_restored": false,
+      "qualification_attempts": 0,
+      "human_verdicts": 0
+    },
+    {
+      "task_id": "Mbpp/297",
+      "prior_disposition": {
+        "task_id": "Mbpp/297",
+        "disposition": "reject",
+        "category": null,
+        "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. A finite acyclic nested-list chain deeper than the unchanged Python recursion limit is source-valid, but flatten_list recursively calls itself per level and raises RecursionError instead of returning its numeric leaves. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+        "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-297-recursive-reference-failure-task-draft-v1.json",
+        "superseded_material_record_sha256": "sha256:f9e181b35026742bd63bfc9e7537c6ce3de5da99d38b8d6a2e49f83f784fd74a"
+      },
+      "new_disposition": {
+        "task_id": "Mbpp/297",
+        "disposition": "retain",
+        "category": "conditional",
+        "reason": "Treats lists as scalar leaves rather than recursively flattening them. Static authorship only. Prior resource-only rejection is preserved in resource-correction-v1; qualification, resource sufficiency and real humans remain pending.",
+        "material_path": "records/curation/evaluation-v1/candidates/mbpp-297-task.json",
+        "material_record_sha256": "sha256:f55590fa57c7b1c983b23dd44bdb6a2f0a20fd7eea96051497e91aa72567eda8"
+      },
+      "original_reference_unchanged": true,
+      "semantic_caps_restored": false,
+      "qualification_attempts": 0,
+      "human_verdicts": 0
+    },
+    {
+      "task_id": "Mbpp/405",
+      "prior_disposition": {
+        "task_id": "Mbpp/405",
+        "disposition": "reject",
+        "category": null,
+        "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. A tuple containing a deeply nested acyclic list and a distinct equal nested comparison value are source-valid; unchanged membership uses recursive equality and can raise RecursionError instead of reporting containment. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+        "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-405-recursive-reference-failure-task-draft-v1.json",
+        "superseded_material_record_sha256": "sha256:e62980c2afd6f103781d6f9e1a5620c28628eeba6d8660315dfd930352c9d1ed"
+      },
+      "new_disposition": {
+        "task_id": "Mbpp/405",
+        "disposition": "retain",
+        "category": "conditional",
+        "reason": "Negates the tuple-membership result. Static authorship only. Prior resource-only rejection is preserved in resource-correction-v1; qualification, resource sufficiency and real humans remain pending.",
+        "material_path": "records/curation/evaluation-v1/candidates/mbpp-405-task.json",
+        "material_record_sha256": "sha256:766f7c89a8cde979df5e49887e0254bce235ed5d87a8897fa4953353f98f7d3a"
+      },
+      "original_reference_unchanged": true,
+      "semantic_caps_restored": false,
+      "qualification_attempts": 0,
+      "human_verdicts": 0
+    },
+    {
+      "task_id": "Mbpp/730",
+      "prior_disposition": {
+        "task_id": "Mbpp/730",
+        "disposition": "reject",
+        "category": null,
+        "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. Two consecutive distinct equal deeply nested acyclic list values are source-valid; unchanged groupby equality can raise RecursionError rather than returning the one consecutive-run representative. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+        "superseded_material_path": "records/curation/evaluation-v1/superseded/mbpp-730-recursive-reference-failure-task-draft-v1.json",
+        "superseded_material_record_sha256": "sha256:35ae4a6e5308f686a741d824b41ffd7c3054e943beb37589e10eebd1c836d6cb"
+      },
+      "new_disposition": {
+        "task_id": "Mbpp/730",
+        "disposition": "retain",
+        "category": "collection",
+        "reason": "Reverses the list of consecutive-run representatives. Static authorship only. Prior resource-only rejection is preserved in resource-correction-v1; qualification, resource sufficiency and real humans remain pending.",
+        "material_path": "records/curation/evaluation-v1/candidates/mbpp-730-task.json",
+        "material_record_sha256": "sha256:0e7a1ea2592e4e9781f224a4863d58197b5ac0472e3b2a82f2d0cefbbef15421"
+      },
+      "original_reference_unchanged": true,
+      "semantic_caps_restored": false,
+      "qualification_attempts": 0,
+      "human_verdicts": 0
+    },
+    {
+      "task_id": "Mbpp/92",
+      "prior_disposition": {
+        "task_id": "Mbpp/92",
+        "disposition": "reject",
+        "category": null,
+        "reason": "The unchanged reference converts unrestricted nonnegative integers with str(n). A valid integer with more than the fixed Python decimal-conversion digit limit raises ValueError instead of deciding its finite alternating-decimal-digit property. This is the same known source-contract failure already excluded for other unrestricted decimal-conversion tasks. Do not impose an unsupported decimal-digit ceiling or change interpreter policy/reference to retain it; preserve all original inputs and exposure. No candidate code was executed."
+      },
+      "new_disposition": {
+        "task_id": "Mbpp/92",
+        "disposition": "retain",
+        "category": "boundary",
+        "reason": "Begins the adjacent-digit comparison suffix at the first digit instead of the second. Static authorship only. Prior resource-only rejection is preserved in resource-correction-v1; qualification, resource sufficiency and real humans remain pending.",
+        "material_path": "records/curation/evaluation-v1/candidates/mbpp-92-task.json",
+        "material_record_sha256": "sha256:7d2fc09e5b18fd200206194341e6e6af3c00b573819764c34ea63ff2c2ebf3c8"
+      },
+      "original_reference_unchanged": true,
+      "semantic_caps_restored": false,
+      "qualification_attempts": 0,
+      "human_verdicts": 0
+    }
+  ],
+  "new_bodies_inspected_during_correction": 0,
+  "model_outputs": 0,
+  "qualification_attempts": 0,
+  "human_verdicts": 0,
+  "next_action": "Complete already-opened425 under same interpretation, continue original fixed order to first100 static eligible, then obtain independent full-material/pre-output review. All previous versions/exposure and actual scientific gates remain."
+}

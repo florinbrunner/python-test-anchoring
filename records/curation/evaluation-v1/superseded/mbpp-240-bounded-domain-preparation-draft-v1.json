@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/240",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-240-upstream.json",
+    "sha256": "sha256:5f08b61373463eb9661e2f20dc7300e76164685854700e465f4ad855433e63f6"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-240-task.json",
+    "sha256": "sha256:e479bf876312a949aba5b6ab0237d39101f869bf52bb99a696a0472132d9bb45"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "The addition concatenates lists and -1 is a slice endpoint, not arithmetic-category computation."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No comparison occurs."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "slice stop -1",
+      "replacement": "-2",
+      "variant_ordinal": 0,
+      "selection": "first explicit endpoint, -1 variant"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 115,
+    "total": 118
+  },
+  "independent_reference_check_plan": "In isolation independently enumerate first-list indexes below len(list1)-1, then append all second-list values, preserving exact types/order; retain originals plus singleton first, empty second and nested-value controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/392",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-392-upstream.json",
+    "sha256": "sha256:2ba85c52343e0452853aabcb5893b23bf52d56afe6deabc2ab819f1a59089902"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-392-task.json",
+    "sha256": "sha256:e0303b015a6c34f6aa4a70d087770a1df965c82cbe277f2d18af78bd805c9ecd"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "The only initial explicit constructed collection is singleton[0], whose reversal/deduplication is equivalent; output is scalar and there is no named collection membership case."
+    },
+    {
+      "category": "conditional",
+      "eligible_opportunities": [],
+      "reason": "max is numeric selection, with no explicit branch/logical predicate in a listed family."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 6,
+      "original": "+",
+      "replacement": "-",
+      "selection": "First binary arithmetic + in source position order; index divisions are not in this family."
+    }
+  ],
+  "displayed_comment_omissions": [
+    "\t# if n = 0, f(0) = max(5(f(0), 0)), so f(0) = 5f(0) or f(0) = 0, for both cases f(0) = 0\n"
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 106,
+    "total": 109
+  },
+  "independent_reference_check_plan": "In isolation independently use memoized recursive recurrence evaluation on the fixed original inputs, preserving all109 originals and Boolean diagnostics. Include zero, small exact recurrence values and the fixed n=10 witness; retain workload/recursion outcomes under unchanged limits and never claim all unrestricted inputs resource-safe.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

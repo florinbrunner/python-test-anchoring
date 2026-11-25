@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/118",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-118-upstream.json",
+    "sha256": "sha256:0e29746b4a6106f0615f36841a801bd23a1b1fe3b292681968867783b1b9df74"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-118-task.json",
+    "sha256": "sha256:e42d9aa1eee32b935b1e60dec810273dc3293442a76d468db17ebcf51b80f81d"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No comparison or existing explicit endpoint occurs."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "string.split(\" \")",
+      "replacement": "string.split(\" \")[::-1]",
+      "selection": "first constructed ordered collection reversal"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 106,
+    "total": 109,
+    "proposed_domain": 109,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation scan code points and cut a field at each literal space without using split, preserving all empty fields; retain originals and separate empty/repeated-space/tab/Unicode controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

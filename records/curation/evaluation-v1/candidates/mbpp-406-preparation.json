@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/406",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-406-upstream.json",
+    "sha256": "sha256:fa2abd104a45b2a908593b592bf4b808db4850c13692f1b785ba938270211fe9"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-406-task.json",
+    "sha256": "sha256:68b566554ce17aaa652d52be7ebab44d49b4846de14bf2bf0b5c7c64b34e8f97"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "No ordered collection or membership-case transform."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "line": 3,
+      "original": "x % 2 != 0",
+      "replacement": "x % 2 == 0",
+      "selection": "first non-boundary inequality predicate; parity is conditional"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 107,
+    "total": 110
+  },
+  "independent_reference_check_plan": "In T064 isolation compare every original with an independent integer divisibility or low-bit parity oracle, preserving Boolean diagnostics separately. Include zero, negative even/odd values and large exact integers without decimal conversion.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

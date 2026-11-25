@@ -7,13 +7,16 @@ A problem being present here does not mean its scientific acceptance is complete
 
 ## Evaluation: 100 problems
 
-The evaluation packet is in [PR #207](https://github.com/florinbrunner/python-test-anchoring/pull/207), pending integration into `main`.
-These links pin the inspected November 23 version so you can browse it now:
+The [primary adoption index](../../records/curation/evaluation-v1/primary-adoption-v1.json)
+lists all 100 current problems in frozen order and binds their technical evidence.
 
-- **[Open all 100 problem files](https://github.com/florinbrunner/python-test-anchoring/tree/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/candidates)**.
-- [Open the ordered index and material bindings](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/materials-v1.json).
-- **[Open the current Mbpp/116 v2 replacement](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/mbpp-116-repair/primary-v2.json)**. This separate record supersedes its v1 reference for the proposed current packet; the original index and v1 files remain historical evidence. [Repair explanation](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/mbpp-116-repair/README.md).
-- [Open the 12 provisional secondary-panel targets](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/secondary-panel/evaluation-v1/panel-v1.json), with the [current Mbpp/116 v2 panel record](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/mbpp-116-repair/panel-v2.json) replacing that task's v1 panel material.
+- [Open the historical v1 problem files](../../records/curation/evaluation-v1/candidates).
+- [Open the historical v1 inventory](../../records/curation/evaluation-v1/materials-v1.json).
+- **[Open the current Mbpp/116 v2 record](../../records/curation/evaluation-v1/mbpp-116-repair/primary-v2.json)**.
+  The [repair explanation](../../records/curation/evaluation-v1/mbpp-116-repair/README.md)
+  gives the lineage. The ordered index uses this replacement at the original position.
+- [Open the 12 provisional secondary-panel targets](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/secondary-panel/evaluation-v1/panel-v1.json)
+  and the [separate Mbpp/116 v2 panel record](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/mbpp-116-repair/panel-v2.json).
 
 The proposed panel adds a second buggy implementation for its targets.
 The final eligible panel still requires material validation, donor matching,

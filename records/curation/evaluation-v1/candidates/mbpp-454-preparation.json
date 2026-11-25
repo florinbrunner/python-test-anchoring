@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/454",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-454-upstream.json",
+    "sha256": "sha256:f5f95123a017020677bbf7ed2b22f5319794426fe169e7631db4c8e8cca0ccd0"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-454-task.json",
+    "sha256": "sha256:5593ac11794993e949ca7e28cdcdd4c6c9325361ca6eb9f55c485ecfda89f33c"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "No ==/!= or and/or occurs."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 4,
+      "original": "'z' in text",
+      "replacement": "not ('z' in text)",
+      "selection": "first non-boundary returned membership predicate"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 103,
+    "total": 106
+  },
+  "independent_reference_check_plan": "In isolation independently scan code points for exact equality to lowercase z; preserve originals plus empty, uppercase Z, punctuation-surrounded z and Unicode controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

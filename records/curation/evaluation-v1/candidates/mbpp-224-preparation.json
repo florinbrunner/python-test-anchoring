@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/224",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-224-upstream.json",
+    "sha256": "sha256:a6af8ba2001e44bcb3ea4e1b45d33cfc25494417e96c3ccff62f65e83c2d0a5a"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-224-task.json",
+    "sha256": "sha256:a3a3e9aacc1c29767af0d0df0295a76e1b678f3abeb7d4cbe324eedc1e948f76"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No comparison occurs."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "slice start 2",
+      "replacement": "1",
+      "variant_ordinal": 0,
+      "disposition": "equivalent: including the b prefix does not change the count of character 1"
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "slice start 2",
+      "replacement": "3",
+      "variant_ordinal": 1,
+      "selection": "first nonequivalent endpoint variant"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 102,
+    "total": 105,
+    "proposed_domain": 103,
+    "separate_outside_domain_indices": [
+      5,
+      6
+    ]
+  },
+  "independent_reference_check_plan": "In isolation independently repeatedly divide the nonnegative integer by two, summing each remainder; retain every original and Boolean diagnostic, plus zero, powers of two and alternating-bit controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

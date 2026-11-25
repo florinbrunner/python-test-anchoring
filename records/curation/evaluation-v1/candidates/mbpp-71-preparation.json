@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/71",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-71-upstream.json",
+    "sha256": "sha256:c007b6777e7eca9187dd8b3f49fc31dc18abd7a17357ed9d6f2a46c2fd7f686e"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-71-task.json",
+    "sha256": "sha256:32081581433facc530bf8711c7c27efa65aa8bed58b15cfe9ad298515b8f161a"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 14,
+      "opportunity": "Implicit tuple on the swap assignment right side",
+      "disposition": "excluded",
+      "reason": "Reversing that swap tuple makes an inverted pair remain unchanged while swapped stays True; known nontermination on the finite out-of-order witness prevents a bounded return-value/exception qualification without changing failure handling or limits."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 16,
+      "selection": "Next eligible ordered collection is the returned list; its reversal has a finite literal output witness."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 108,
+    "total": 111
+  },
+  "independent_reference_check_plan": "In isolation independently use stable insertion ordering for all111 original numeric vectors, preserving original values and Boolean diagnostics. Verify sortedness, multiplicities and the defined in-place mutation behavior; no stability promise is made for equal numeric values of distinct types. Include empty, duplicates and [2,1] witness under unchanged limits.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

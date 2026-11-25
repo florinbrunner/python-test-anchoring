@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/611",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-611-upstream.json",
+    "sha256": "sha256:d9b22f03eb4e4f80d9570c3fad7398cab6cdbdd09b4f319d658450c151ca828e"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-611-task.json",
+    "sha256": "sha256:7f38cc52fbd2877366cdfbdb9c70c309e25686957bd66533e9a59eb5a561e37d"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No strict/inclusive comparison exists in the source body."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "sub[N]",
+      "replacement": "sub[N-1]",
+      "variant_ordinal": 0,
+      "selection": "First explicit index, -1 variant."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104
+  },
+  "independent_reference_check_plan": "In isolation normalize only a declared valid negative index, then independently compare that column across every row. Preserve all104 original inputs and classify invalid index/type diagnostics separately rather than deleting them. Add zero/negative/last-column, tied and mixed-numeric controls and non-mutation. Qualify fixed matrix/index witness.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/9",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-9-upstream.json",
+    "sha256": "sha256:36eb50fa07cc91dfe83a9bb83cc17ab5aca6f5a41b735f1c0b26e41459c03edc"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-9-task.json",
+    "sha256": "sha256:8fbbc5b8ecfad4b4b1fefebfd677498bf40361d628a494a14062076cefa5ab62"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 4,
+      "original": "constructed doubled string",
+      "disposition": "whole reversal preserves the smallest circular period, so no distinct value witness"
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 6,
+      "original": "first constructed comparison window",
+      "replacement": "window[::-1]",
+      "selection": "first nonequivalent ordered string reversal"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104
+  },
+  "independent_reference_check_plan": "In isolation independently test candidate period lengths dividing the string length by comparing each position to the corresponding position in its period, without doubling/rotating the source string; retain originals plus constant, primitive, repeated-period and Unicode controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "domain_correction": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs."
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/427",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-427-upstream.json",
+    "sha256": "sha256:39a5b855f9c457dc249857316ed7bef4b46b5d2023df30fa321e534b70a0eb62"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-427-task.json",
+    "sha256": "sha256:53c8bd801b51361daf10ef488536fdd836fd87e861691715b28c6be6ab295433"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "boundary",
+        "conditional",
+        "arithmetic"
+      ],
+      "eligible_opportunities": [],
+      "reason": "Regex quantifiers/backreference digits are string data, not Python endpoint/arithmetic/predicate sites."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 4,
+      "original": "returned re.sub string",
+      "replacement": "returned string[::-1]",
+      "selection": "first returned ordered collection reversal"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 112,
+    "total": 115
+  },
+  "independent_reference_check_plan": "In isolation independently validate calendar/format and concatenate day, month and year fields by fixed positions without regex substitution. Preserve every original, explicitly retaining one-digit, invalid-calendar or extra-text inputs as diagnostics rather than deleting them; include leap-day controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

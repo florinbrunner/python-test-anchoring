@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/754",
+  "status": "authored static material; resource/configuration sufficiency pending real T064 isolation and actual human reviews",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-754-upstream.json",
+    "sha256": "sha256:bef1d764fb29be5abb69be34d9e198c86ffedda0af9ab5f4649d6c577db5c669"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-754-task.json",
+    "sha256": "sha256:6ca4d34a522a0dfa8758eac00d6b8bbfa80530229e05ce1e2f487774302ddc9a"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "arithmetic",
+        "boundary"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No arithmetic or explicit endpoint occurs; equality compares values, not an endpoint."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "list comprehension",
+      "replacement": "list comprehension[::-1]",
+      "selection": "first constructed ordered collection reversal"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 4,
+    "plus": 115,
+    "total": 119,
+    "proposed_domain": 119,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently walk indexes below the shortest length and compare the three values, appending the first-list value on equality. Preserve originals plus unequal lengths, duplicates, empty and mixed numeric-equality controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior.",
+  "domain_correction": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+  "resource_qualification": "No universal successful-execution claim for the unrestricted domain. Preserve existing interpreter guards and sandbox limits; actual original/fixed-case insufficiency blocks this version, never delete cases, repair reference or silently replace materials."
+}

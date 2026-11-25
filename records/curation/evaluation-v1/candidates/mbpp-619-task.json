@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Move digit characters to the end of the string: preserve all nondigit characters in their original order, followed by all digit characters in their original order. A digit uses the frozen Python Unicode isdigit property. Preserve every character and occurrence; empty input gives empty.",
+    "signature": "move_num(test_str: str) -> str",
+    "domain": {
+      "id": "evaluation_string_v1",
+      "description": "One Python string, including empty and arbitrary Unicode code points."
+    },
+    "output": "The stable nondigit partition followed by the stable digit partition.",
+    "task_id": "Mbpp/619",
+    "split": "evaluation",
+    "entry_point": "move_num",
+    "imports": [
+      "from implementation import move_num"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef move_num(test_str):\n  num_str = ''.join(i for i in test_str if i.isdigit())\n  else_str = ''.join(i for i in test_str if not i.isdigit())\n  return else_str + num_str\n",
+    "designated_bug": {
+      "id": "mbpp-619-designated-v1",
+      "category": "conditional",
+      "source": "\ndef move_num(test_str):\n  num_str = ''.join(i for i in test_str if not (i.isdigit()))\n  else_str = ''.join(i for i in test_str if not i.isdigit())\n  return else_str + num_str\n",
+      "faulty_rule": "Selects nondigits for the digit suffix."
+    },
+    "witness": {
+      "args": [
+        "a1"
+      ],
+      "expected": "a1",
+      "buggy_expected": "aa",
+      "independent_reason": "The nondigit a precedes the digit 1, so their stable partition is a1. The changed first predicate selects a for the digit suffix too, producing aa."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/619"
+    ]
+  },
+  "reviews": []
+}

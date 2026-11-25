@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the sum of cubes of the first n positive even natural numbers: 2**3+4**3+...+(2*n)**3. For n=0, return zero. n is an exact nonnegative Python int, excluding bool.",
+    "signature": "cube_Sum(n: int) -> int",
+    "domain": {
+      "id": "evaluation_natural_integer_v1",
+      "description": "One exact nonnegative Python int, excluding bool; no magnitude ceiling."
+    },
+    "output": "The exact integer cube sum of the first n positive even numbers.",
+    "task_id": "Mbpp/420",
+    "split": "evaluation",
+    "entry_point": "cube_Sum",
+    "imports": [
+      "from implementation import cube_Sum"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef cube_Sum(n): \n    return 2 * (n ** 2) * ((n + 1) ** 2)\n",
+    "designated_bug": {
+      "id": "mbpp-420-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef cube_Sum(n): \n    return (2 + (n ** 2)) * ((n + 1) ** 2)\n",
+      "faulty_rule": "Adds two to n squared instead of multiplying n squared by two."
+    },
+    "witness": {
+      "args": [
+        0
+      ],
+      "expected": 0,
+      "buggy_expected": 2,
+      "independent_reason": "There are no terms among the first zero even numbers, so their cube sum is zero. The altered formula computes (2+0)*(0+1)**2=2."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/420"
+    ]
+  },
+  "reviews": []
+}

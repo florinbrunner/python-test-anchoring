@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the increasing list of lucid numbers no greater than positive integer n. Starting with [1,2,...,n], retain 1, then repeatedly take the next surviving number k and remove every kth later survivor, counting the first removal k positions after that number. The input is an exact positive integer, excluding Boolean values. The result includes 1 and has no duplicates. Resource bounds for finite qualification remain separate from the mathematical domain.",
+    "signature": "get_ludic(n: int) -> list[int]",
+    "domain": {
+      "id": "evaluation_positive_integer_to_integer_list_v1",
+      "description": "One exact positive integer, excluding bool; no semantic upper bound. Output is an exact list of exact integers."
+    },
+    "output": "The surviving positive integers in increasing order.",
+    "task_id": "Mbpp/603",
+    "split": "evaluation",
+    "entry_point": "get_ludic",
+    "imports": [
+      "from implementation import get_ludic"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef get_ludic(n):\n\tludics = []\n\tfor i in range(1, n + 1):\n\t\tludics.append(i)\n\tindex = 1\n\twhile(index != len(ludics)):\n\t\tfirst_ludic = ludics[index]\n\t\tremove_index = index + first_ludic\n\t\twhile(remove_index < len(ludics)):\n\t\t\tludics.remove(ludics[remove_index])\n\t\t\tremove_index = remove_index + first_ludic - 1\n\t\tindex += 1\n\treturn ludics\n",
+    "designated_bug": {
+      "id": "mbpp-603-designated-v1",
+      "category": "boundary",
+      "source": "\ndef get_ludic(n):\n\tludics = []\n\tfor i in range(1, n + 1):\n\t\tludics.append(i)\n\tindex = 1\n\twhile(index != len(ludics)):\n\t\tfirst_ludic = ludics[index]\n\t\tremove_index = index + first_ludic\n\t\twhile(remove_index <= len(ludics)):\n\t\t\tludics.remove(ludics[remove_index])\n\t\t\tremove_index = remove_index + first_ludic - 1\n\t\tindex += 1\n\treturn ludics\n",
+      "faulty_rule": "Includes the one-past-the-end removal index in the survivor-removal loop."
+    },
+    "witness": {
+      "args": [
+        3
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "independent_reason": "For n=3 the initial list is [1,2,3]. The next survivor is 2, whose first later removal position is zero-based index 3, already beyond the list. Thus no removal is made and the result is [1,2,3]. The inclusive mutant instead attempts to read position 3 from a three-element list, causing IndexError.",
+      "buggy_exception": "IndexError"
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "The original Boolean vector at combined index 8 is preserved separately outside the exact-positive-integer domain."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/603"
+    ]
+  },
+  "reviews": []
+}

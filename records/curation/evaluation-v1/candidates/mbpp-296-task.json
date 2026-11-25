@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Count inversions in the nonempty list arr: distinct positions i<j for which arr[i] is strictly greater than arr[j]. Equal values are not inversions; count repeated occurrences by position. Accept exact integers or finite floats, excluding bool, and do not mutate input.",
+    "signature": "get_Inv_Count(arr: list) -> int",
+    "domain": {
+      "id": "evaluation_nonempty_numeric_list_to_integer_v1",
+      "description": "One nonempty exact list of exact integers or finite floats, excluding bool; no semantic length/magnitude bound; exact integer output."
+    },
+    "output": "The number of ordered-position pairs i<j with arr[i]>arr[j].",
+    "task_id": "Mbpp/296",
+    "split": "evaluation",
+    "entry_point": "get_Inv_Count",
+    "imports": [
+      "from implementation import get_Inv_Count"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef get_Inv_Count(arr): \n    # consider use merge sort, but for simplicity, use brute force\n    inv_count = 0\n    for i in range(len(arr)): \n        for j in range(i + 1, len(arr)): \n            if (arr[i] > arr[j]): \n                inv_count += 1\n    return inv_count \n",
+    "designated_bug": {
+      "id": "mbpp-296-designated-v1",
+      "category": "boundary",
+      "source": "\ndef get_Inv_Count(arr): \n    inv_count = 0\n    for i in range(len(arr)): \n        for j in range(i + 1, len(arr)): \n            if (arr[i] >= arr[j]): \n                inv_count += 1\n    return inv_count \n",
+      "faulty_rule": "Counts equality at the inversion comparison boundary."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          1
+        ]
+      ],
+      "expected": 0,
+      "buggy_expected": 1,
+      "independent_reason": "The sole position pair contains equal values and is not a strict inversion, so count zero. Including equality makes that pair count once."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/296"
+    ]
+  },
+  "reviews": []
+}

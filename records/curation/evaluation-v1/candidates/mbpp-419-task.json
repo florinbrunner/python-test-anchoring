@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Round each number in list1 to an integer using Python round semantics (nearest integer, ties to even), sum those integers exactly, and return that sum multiplied by the number of original list elements. The function returns the value rather than printing it, as the interface examples require. Empty input returns zero. Do not mutate the input.",
+    "signature": "round_and_sum(list1: list) -> int",
+    "domain": {
+      "id": "evaluation_numeric_list_to_integer_v1",
+      "description": "One exact list of exact integers or finite floats, excluding bool, without semantic length/magnitude bounds; exact integer output."
+    },
+    "output": "len(list1) times the exact sum of rounded integer values.",
+    "task_id": "Mbpp/419",
+    "split": "evaluation",
+    "entry_point": "round_and_sum",
+    "imports": [
+      "from implementation import round_and_sum"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef round_and_sum(list1):\n  l = len(list1)\n  return sum([round(i) for i in list1]) * l\n",
+    "designated_bug": {
+      "id": "mbpp-419-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef round_and_sum(list1):\n  l = len(list1)\n  return sum([round(i) for i in list1]) + l\n",
+      "faulty_rule": "Adds the list length to the rounded sum instead of multiplying by it."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": 6,
+      "buggy_expected": 5,
+      "independent_reason": "The rounded values are1 and2, their sum is3, and multiplying by two list positions gives6. The mutant adds2 instead and gives5."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/419"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Keep students whose height is at least h and weight is at least w, as established by the equality-threshold example. Return a dictionary preserving each qualifying name and its original (height,weight) tuple. Thresholds are nonnegative; do not mutate input.",
+    "signature": "filter_data(students: dict[str, tuple], h: int | float, w: int | float) -> dict[str, tuple]",
+    "domain": {
+      "id": "evaluation_student_dictionary_v1",
+      "description": "A dictionary of string names to actual two-tuples of exact int or finite float height/weight, plus nonnegative exact int or finite float thresholds h,w; bool excluded."
+    },
+    "output": "The qualifying name-to-original-tuple mapping, with names and value order unchanged.",
+    "task_id": "Mbpp/722",
+    "split": "evaluation",
+    "entry_point": "filter_data",
+    "imports": [
+      "from implementation import filter_data"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef filter_data(students,h,w):\n    return {k: s for k, s in students.items() if s[0] >= h and s[1] >= w}\n",
+    "designated_bug": {
+      "id": "mbpp-722-designated-v1",
+      "category": "collection",
+      "source": "\ndef filter_data(students,h,w):\n    return {k[::-1]: s for k, s in students.items() if s[0] >= h and s[1] >= w}\n",
+      "faulty_rule": "Reverses qualifying student names in the returned mapping."
+    },
+    "witness": {
+      "args": [
+        {
+          "ab": {
+            "tuple": [
+              1,
+              2
+            ]
+          }
+        },
+        0,
+        0
+      ],
+      "expected": {
+        "ab": {
+          "tuple": [
+            1,
+            2
+          ]
+        }
+      },
+      "buggy_expected": {
+        "ba": {
+          "tuple": [
+            1,
+            2
+          ]
+        }
+      },
+      "independent_reason": "Height one and weight two satisfy the zero thresholds, so student ab must remain under that name. Reversing its returned string key relabels it ba."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/722"
+    ]
+  },
+  "reviews": []
+}

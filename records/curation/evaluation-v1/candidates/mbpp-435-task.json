@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the final decimal digit of the magnitude of integer n, ignoring its sign. Zero returns zero. Accept every exact integer, including negatives, excluding bool; no semantic magnitude bound.",
+    "signature": "last_Digit(n: int) -> int",
+    "domain": {
+      "id": "evaluation_integer_to_integer_v1",
+      "description": "One exact Python integer, excluding bool; exact integer output."
+    },
+    "output": "An integer digit0 through9 equal to the ones-place digit of abs(n).",
+    "task_id": "Mbpp/435",
+    "split": "evaluation",
+    "entry_point": "last_Digit",
+    "imports": [
+      "from implementation import last_Digit"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef last_Digit(n) :\n    if n < 0: \n        n = -n\n    return n % 10\n",
+    "designated_bug": {
+      "id": "mbpp-435-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef last_Digit(n) :\n    if n < 0: \n        n = -n\n    return n // 10\n",
+      "faulty_rule": "Returns the decimal prefix quotient instead of the final-digit remainder."
+    },
+    "witness": {
+      "args": [
+        23
+      ],
+      "expected": 3,
+      "buggy_expected": 2,
+      "independent_reason": "The decimal magnitude23 ends in digit3. Replacing remainder by floor quotient returns2."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/435"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/256",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-256-upstream.json",
+    "sha256": "sha256:71ab2d58d8d817df08738e752ea7dd4a014de4bb2c9509831268f9e2fb63e5d8"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-256-task.json",
+    "sha256": "sha256:f683bd782970d442e82e704d71a04e7a42ae7acf036590c0c84684d3fa1d2cff"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "The result is numeric and both generators are iterators, not ordered collection results."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "line": 3,
+      "original": "!=",
+      "replacement": "==",
+      "selection": "first non-boundary divisibility comparison"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104,
+    "proposed_domain": 102,
+    "separate_outside_domain_indices": [
+      8,
+      9
+    ]
+  },
+  "independent_reference_check_plan": "In isolation independently sieve the interval below n, striking out multiples of each prime; retain originals/Boolean diagnostics and zero/one/two plus prime-boundary controls. Qualify the original maximum workload under unchanged limits.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Given a nondecreasing numeric list arr, its exact length n, and a numeric value x, return whether x occurs strictly more than n/2 times. Equality uses ordinary Python numeric equality. Empty input has no majority. Inputs are not mutated.",
+    "signature": "is_majority(arr: list[int | float], n: int, x: int | float) -> bool",
+    "domain": {
+      "id": "evaluation_sorted_numeric_list_length_value_v1",
+      "description": "A nondecreasing list of exact int or finite float values, exact int n == len(arr), and exact int or finite float x; bool excluded."
+    },
+    "output": "True iff twice the number of occurrences of x exceeds n.",
+    "task_id": "Mbpp/223",
+    "split": "evaluation",
+    "entry_point": "is_majority",
+    "imports": [
+      "from implementation import is_majority"
+    ]
+  },
+  "evaluator": {
+    "reference": "\nfrom bisect import bisect_left, bisect_right\ndef is_majority(arr, n, x):\n\tif x not in arr:\n\t\treturn False\n\tl = bisect_left(arr, x)\n\tr = bisect_right(arr, x)\n\treturn r - l > n / 2\n",
+    "designated_bug": {
+      "id": "mbpp-223-designated-v1",
+      "category": "conditional",
+      "source": "\nfrom bisect import bisect_left, bisect_right\ndef is_majority(arr, n, x):\n\tif not (x not in arr):\n\t\treturn False\n\tl = bisect_left(arr, x)\n\tr = bisect_right(arr, x)\n\treturn r - l > n / 2\n",
+      "faulty_rule": "Rejects present values at the membership guard."
+    },
+    "witness": {
+      "args": [
+        [
+          1
+        ],
+        1,
+        1
+      ],
+      "expected": true,
+      "buggy_expected": false,
+      "independent_reason": "The only entry equals x, so one occurrence is more than half of one. The negated guard incorrectly returns false for a present value."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "The prompt explicitly calls n the array length; use n == len(arr). The upstream guard len(arr) <= n is broader and admits inconsistent supplied lengths; all those original cases remain separate diagnostics, never deleted or called valid prompt-domain evidence. Actual human domain review is pending."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/223"
+    ]
+  },
+  "reviews": []
+}

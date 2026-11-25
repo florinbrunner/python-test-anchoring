@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/64",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-64-upstream.json",
+    "sha256": "sha256:6c3902f809e7bf9e01f7cfc3a61e9a15bdbff70acaf69a9c899072e438a1b82c"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-64-task.json",
+    "sha256": "sha256:3bf27d524f5649557186709f7926d8b3dae7ca57e00041a6ea4b072870f30196"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "The only explicit integer literal is a tuple index, excluded from arithmetic classification."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No strict/inclusive comparison."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 4,
+      "original": "x[1]",
+      "replacement": "x[1-1]",
+      "variant_ordinal": 0,
+      "selection": "First explicit index in source order, -1 variant."
+    }
+  ],
+  "displayed_comment_omissions": [
+    "#subject_marks = [('English', 88), ('Science', 90), ('Maths', 97), ('Social sciences', 82)])\n"
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 117,
+    "total": 120,
+    "proposed_domain": 120,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation reconstruct only each original outer tuple from its stored array, retaining nested fields/types. Independently perform stable key-based insertion ordering for all120 original vectors, preserving Boolean diagnostics and exact return/list mutation semantics. Check empty, tied and distinct keys. Witness tuple tags are evaluator-only.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "static_review_correction": "F1: the sorting domain accepts an empty list; the distinct minimum-record domain used by Mbpp/94 remains nonempty. Original reference and designated fault/witness are unchanged."
+}

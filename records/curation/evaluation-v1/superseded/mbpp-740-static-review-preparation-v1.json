@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/740",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-740-upstream.json",
+    "sha256": "sha256:9021982bcfb4f0b5620e9131ea01574032e646392981c4c432d0c3bf4ab3e7a9"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-740-task.json",
+    "sha256": "sha256:f074478fbf6266ad30d0703bb1276b7dbeef669cd9e3c2a02ec5643d17d7a9fe"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "All constants/operators belong to slice/range endpoints or pair grouping, not an arithmetic-category computation."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No comparison occurs."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "disposition": "The source-position endpoint variants either preserve all pairs or yield malformed one/zero/three-entry pairs and an exception for nonempty tuples. Exception-only outcomes cannot be represented by the unchanged value-only DataTask witness contract; no exception-witness API is introduced here."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "original": "returned dictionary",
+      "disposition": "Reordering dictionary entries alone is not a different mapping; no valid value witness."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "adjacent tuple slice",
+      "replacement": "adjacent tuple slice[::-1]",
+      "selection": "first supported nonequivalent ordered-collection reversal with literal primitive mapping witness"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 66,
+    "total": 69,
+    "proposed_domain": 69,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation reconstruct the actual tuple and independently assign adjacent key/value positions in order, retaining last values for equal keys; preserve raw encodings and all originals, and add repeated/mixed-numeric key, empty and nested-value controls. Freeze explicit numeric-key dictionary transport, never stringify keys silently.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "The original first argument array is reconstructed as an actual tuple.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior.",
+  "domain_correction": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs."
+}

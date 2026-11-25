@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return whether text contains a lowercase z strictly inside a word: at least one occurrence has an immediately preceding and immediately following word character. Word characters use Python Unicode regular-expression semantics (Unicode alphanumeric characters or underscore). A z at a word boundary does not qualify. Accept any exact string.",
+    "signature": "text_match_wordz_middle(text: str) -> bool",
+    "domain": {
+      "id": "evaluation_string_to_boolean_v1",
+      "description": "One exact string, including empty and Unicode; no semantic length cap; exact Boolean result."
+    },
+    "output": "True exactly when such an internal lowercase-z occurrence exists.",
+    "task_id": "Mbpp/643",
+    "split": "evaluation",
+    "entry_point": "text_match_wordz_middle",
+    "imports": [
+      "from implementation import text_match_wordz_middle"
+    ]
+  },
+  "evaluator": {
+    "reference": "\nimport re\ndef text_match_wordz_middle(text):\n\treturn re.search(r'\\Bz\\B',  text) is not None\n",
+    "designated_bug": {
+      "id": "mbpp-643-designated-v1",
+      "category": "conditional",
+      "source": "\nimport re\ndef text_match_wordz_middle(text):\n\treturn not (re.search(r'\\Bz\\B',  text) is not None)\n",
+      "faulty_rule": "Negates the internal-z existence predicate."
+    },
+    "witness": {
+      "args": [
+        "aza"
+      ],
+      "expected": true,
+      "buggy_expected": false,
+      "independent_reason": "The z in aza has an a word character on each side and is strictly internal, so the result is True. Negating existence returns False for that same occurrence."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/643"
+    ]
+  },
+  "reviews": []
+}

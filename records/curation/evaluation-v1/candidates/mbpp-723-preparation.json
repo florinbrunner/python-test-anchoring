@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/723",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-723-upstream.json",
+    "sha256": "sha256:6be5e197607877afca4b69b682f8a5d90bae1b4264fbe2ac8b2dd1c4a1098f79"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-723-task.json",
+    "sha256": "sha256:16ea5144c209b26fc080f2cad87a7e7884f42816abd2d5a111018fb917a1472a"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "Only a scalar sum of Boolean comparisons is returned; no ordered collection is constructed."
+    },
+    {
+      "category": "conditional",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "The equality predicate is the supplied operator.eq function, not a written ==/!= or and/or expression."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 4,
+      "selection": "Negate the first mapped comparison predicate, preserving its two arguments, iteration order and endpoints."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 4,
+    "plus": 109,
+    "total": 113
+  },
+  "independent_reference_check_plan": "In isolation independently scan paired positions and increment for builtin equality; preserve all113 original vectors and classify source-admitted incidental cross-type diagnostics explicitly. Include empty, equal, unequal and nested controls. Hypothetical deep equality recursion remains a concrete pending configuration constraint, not a semantic cap. Verify fixed witness with exact integer outcomes.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

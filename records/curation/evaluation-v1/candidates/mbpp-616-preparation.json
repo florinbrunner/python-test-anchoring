@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/616",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-616-upstream.json",
+    "sha256": "sha256:d54d7254c1ecbaee895d1a105b8eb314ebff563cbb5dc63362ea7ac56ee19d11"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-616-task.json",
+    "sha256": "sha256:657f3c09da49383aaecd80c8bb0140a41c081f3c20f42c492b60ae2766c089a7"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "eligible_opportunities": [],
+      "reason": "No branch or selection predicate."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 2,
+      "line": 3,
+      "original": "ele1 % ele2",
+      "replacement": "ele1 // ele2",
+      "selection": "first eligible arithmetic operator; no earlier binary plus/minus/multiplication opportunity"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 105,
+    "total": 108
+  },
+  "independent_reference_check_plan": "In T064 isolation restore both original argument arrays to actual tuples and derive remainder as a-q*b using an independent integer quotient relation, checking 0<=r<b. Preserve all 108 originals, empty tuples, negative dividends, unit divisors, exact multiples and large integers; retain invalid Boolean/divisor/length cases separately.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

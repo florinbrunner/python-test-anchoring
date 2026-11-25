@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the total surface area of a cube with nonnegative edge length l: six square faces, evaluated as the Python left-associated product 6*l*l. Zero is permitted as a degenerate case. Inputs are exact int or finite float in 0..10**100, excluding bool.",
+    "signature": "surfacearea_cube(l: int | float) -> int | float",
+    "domain": {
+      "id": "evaluation_nonnegative_number_to_number_v1",
+      "description": "One exact int or finite float with 0 <= l <= 10**100; bool excluded. Any original negative/nonphysical values remain separate diagnostics."
+    },
+    "output": "The Python numeric value 6*l*l in the declared multiplication order.",
+    "task_id": "Mbpp/441",
+    "split": "evaluation",
+    "entry_point": "surfacearea_cube",
+    "imports": [
+      "from implementation import surfacearea_cube"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef surfacearea_cube(l):\n  return 6 * l * l\n",
+    "designated_bug": {
+      "id": "mbpp-441-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef surfacearea_cube(l):\n  return (6 + l) * l\n",
+      "faulty_rule": "Adds the edge to six instead of multiplying for the first factor."
+    },
+    "witness": {
+      "args": [
+        1
+      ],
+      "expected": 6,
+      "buggy_expected": 7,
+      "independent_reason": "A unit cube has six faces, each of unit area, so its area is six. Replacing the first multiplication by addition while preserving the outer multiplication gives (6+1)*1=7."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "A cube edge is nonnegative; original negative inputs permitted by the broad numeric guard are retained as separate nonphysical diagnostics. This explicit geometry domain and finite representation bound remain subject to actual human review."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/441"
+    ]
+  },
+  "reviews": []
+}

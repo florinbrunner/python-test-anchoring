@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/433",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-433-upstream.json",
+    "sha256": "sha256:cbeff498d2262f8cd0fa5385d56c5a2c38358c7dd12045ec30dae296d8c646ad"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-433-task.json",
+    "sha256": "sha256:1c999cfe15f598fbb0179958b9df255a2f8894e02e94dbbd66adfc39c5a0c811"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "collection",
+        "conditional",
+        "arithmetic"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No ordered collection result or arithmetic; the only predicate is an endpoint comparison, classified boundary."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "line": 3,
+      "original": ">",
+      "replacement": ">=",
+      "selection": "first strict/inclusive endpoint"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 103,
+    "total": 106
+  },
+  "independent_reference_check_plan": "In isolation independently identify the maximum numeric entry and compare the supplied number strictly, with empty input explicitly true; preserve originals and Boolean diagnostics plus tied/negative/mixed numeric controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

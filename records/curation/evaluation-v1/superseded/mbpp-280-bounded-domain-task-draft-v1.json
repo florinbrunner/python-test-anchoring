@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Search the list for the item under ordinary Python equality. Return (True, first zero-based matching index) if present, otherwise (False,-1). The result is an actual tuple and input is not mutated.",
+    "signature": "sequential_search(dlist: list, item) -> tuple[bool, int]",
+    "domain": {
+      "id": "evaluation_json_list_and_value_to_found_index_v1",
+      "description": "One list and one value of finite acyclic JSON-like built-in data, depth <=8 and <=4096 node occurrences per argument."
+    },
+    "output": "A two-tuple containing a Boolean membership flag and the first matching index, or -1 if absent.",
+    "task_id": "Mbpp/280",
+    "split": "evaluation",
+    "entry_point": "sequential_search",
+    "imports": [
+      "from implementation import sequential_search"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef sequential_search(dlist, item):\n    return item in dlist, (dlist.index(item) if item in dlist else -1)\n",
+    "designated_bug": {
+      "id": "mbpp-280-designated-v1",
+      "category": "conditional",
+      "source": "\ndef sequential_search(dlist, item):\n    return not (item in dlist), (dlist.index(item) if item in dlist else -1)\n",
+      "faulty_rule": "Negates the returned membership flag while retaining the found index."
+    },
+    "witness": {
+      "args": [
+        [
+          1
+        ],
+        1
+      ],
+      "expected": {
+        "tuple": [
+          true,
+          0
+        ]
+      },
+      "buggy_expected": {
+        "tuple": [
+          false,
+          0
+        ]
+      },
+      "independent_reason": "The item equals the first and only list element, so the correct tuple is (True,0). The altered first predicate reports False while retaining index zero."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/280"
+    ]
+  },
+  "reviews": []
+}

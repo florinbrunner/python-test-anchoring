@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return, in their original order, exactly the numeric values that occur once in the input list. Remove every occurrence of each repeated value; do not retain one representative of duplicates. Numbers are exact Python ints or finite floats, excluding bool, using ordinary numeric equality for occurrence counts.",
+    "signature": "two_unique_nums(nums: list) -> list",
+    "domain": {
+      "id": "evaluation_numeric_list_to_numeric_list_v1",
+      "description": "One list of exact ints or finite floats, excluding bool; no task-specific length or magnitude bound."
+    },
+    "output": "The stable subsequence of values whose total occurrence count is exactly one.",
+    "task_id": "Mbpp/572",
+    "split": "evaluation",
+    "entry_point": "two_unique_nums",
+    "imports": [
+      "from implementation import two_unique_nums"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef two_unique_nums(nums):\n  return [n for n in nums if nums.count(n)==1]\n",
+    "designated_bug": {
+      "id": "mbpp-572-designated-v1",
+      "category": "collection",
+      "source": "\ndef two_unique_nums(nums):\n  return [n for n in nums if nums.count(n)==1][::-1]\n",
+      "faulty_rule": "Reverses the output subsequence of singly occurring numbers."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "buggy_expected": [
+        2,
+        1
+      ],
+      "independent_reason": "Each input value appears exactly once, so both survive in input order [1,2]. Reversing the constructed subsequence returns [2,1]."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/572"
+    ]
+  },
+  "reviews": []
+}

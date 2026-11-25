@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/603",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-603-upstream.json",
+    "sha256": "sha256:8de6436937b197efb618f2633de3e99d0a120b9af0629fb47d2c4baccd555098"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-603-task.json",
+    "sha256": "sha256:28375d3a1f483913150d2235d6cbc7cd4023bcb1f80a407243537f79fb09d437"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "line": 10,
+      "original": "<",
+      "replacement": "<=",
+      "selection": "First ordered boundary comparison; a valid-input unexpected exception is explicitly permitted by the frozen method. The outer != compares processing progress rather than a boundary operator from this family."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 103,
+    "total": 106,
+    "proposed_domain": 105,
+    "separate_outside_domain_indices": [
+      8
+    ]
+  },
+  "independent_reference_check_plan": "In isolated qualification preserve all 106 original inputs, with the one Boolean input at combined index 8 kept as a separate diagnostic. For proposed-domain inputs independently implement the survivor-sieve definition using sequence filtering rather than the reference remove/index loop; use exact whole-list equality. Qualify the declared n=3 witness against both sources, expecting reference [1,2,3] and mutant call-phase IndexError. No host execution or observed pass is claimed.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "argument_reconstruction": "Original plain-JSON argument values retained; explicit tuple tags occur only in evaluator witness outputs."
+}

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Merge num1, num2 and num3 into one new list sorted in nondecreasing numeric order, preserving every occurrence and original value type. Inputs need not already be sorted; empty lists and duplicates are permitted. Accept three finite exact lists of exact integers or finite floats, excluding bool; do not mutate input lists.",
+    "signature": "merge_sorted_list(num1: list, num2: list, num3: list) -> list",
+    "domain": {
+      "id": "evaluation_numeric_list_triple_to_list_v1",
+      "description": "Three exact lists of exact ints or finite floats, excluding bool; no semantic magnitude/list-length bound; exact numeric-list output."
+    },
+    "output": "All supplied values in nondecreasing order, preserving multiplicity.",
+    "task_id": "Mbpp/108",
+    "split": "evaluation",
+    "entry_point": "merge_sorted_list",
+    "imports": [
+      "from implementation import merge_sorted_list"
+    ]
+  },
+  "evaluator": {
+    "reference": "\nimport heapq\ndef merge_sorted_list(num1,num2,num3):\n  return sorted(num1 + num2 + num3)\n",
+    "designated_bug": {
+      "id": "mbpp-108-designated-v1",
+      "category": "collection",
+      "source": "\nimport heapq\ndef merge_sorted_list(num1,num2,num3):\n  return sorted(num1 + num2 + num3)[::-1]\n",
+      "faulty_rule": "Reverses the ascending merged result."
+    },
+    "witness": {
+      "args": [
+        [
+          2
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "buggy_expected": [
+        2,
+        1
+      ],
+      "independent_reason": "The two supplied numbers one and two must be ordered as [1,2]. Reversing the sorted result gives [2,1]."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/108"
+    ]
+  },
+  "reviews": []
+}

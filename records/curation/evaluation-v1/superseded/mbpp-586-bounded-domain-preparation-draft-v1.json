@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/586",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-586-upstream.json",
+    "sha256": "sha256:4d45845d6fa3baf0d822d9dea89c16b9951ce18af5ce7ea023141ee7d38c7646"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-586-task.json",
+    "sha256": "sha256:27b6a339d3db4f160e718051cbcb61444bdc74c189c6f87e2b529e5c21fa51a9"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "source_start": "l[n:]",
+      "source_candidates": [
+        "complete concatenation result",
+        "suffix slice"
+      ],
+      "tie_rule": "The complete reversal replacement starts with (, preceding l in Unicode when source starts coincide.",
+      "replacement": "(l[n:] + l[:n])[::-1]",
+      "selection": "first source position with final Unicode replacement tie-break"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 104,
+    "total": 107,
+    "proposed_domain": 107,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently enumerate output positions from n through len(l)-1 then zero through n-1 without source slicing, checking exact element types and multiplicities; preserve originals and zero/full/empty/nested controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

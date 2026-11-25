@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Given a nonempty Python string, return its first character whose total occurrence count in the string is exactly one. Return None when every character is repeated. Characters are individual Unicode code points and matching is case-sensitive.",
+    "signature": "first_non_repeating_character(str1: str) -> str | None",
+    "domain": {
+      "id": "evaluation_nonempty_string_to_optional_character_v1",
+      "description": "One nonempty Python string, including arbitrary Unicode code points; no task-specific length ceiling."
+    },
+    "output": "The first singly occurring one-character string, or None.",
+    "task_id": "Mbpp/395",
+    "split": "evaluation",
+    "entry_point": "first_non_repeating_character",
+    "imports": [
+      "from implementation import first_non_repeating_character"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef first_non_repeating_character(str1):\n  for ch in str1:\n    if str1.count(ch) == 1:\n      return ch\n  return None\n",
+    "designated_bug": {
+      "id": "mbpp-395-designated-v1",
+      "category": "conditional",
+      "source": "\ndef first_non_repeating_character(str1):\n  for ch in str1:\n    if str1.count(ch) != 1:\n      return ch\n  return None\n",
+      "faulty_rule": "Selects repeated characters instead of characters occurring once."
+    },
+    "witness": {
+      "args": [
+        "ab"
+      ],
+      "expected": "a",
+      "buggy_expected": null,
+      "independent_reason": "Both a and b occur once, and a is first in the input, so the answer is a. The faulty predicate rejects both singletons and falls through to None."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/395"
+    ]
+  },
+  "reviews": []
+}

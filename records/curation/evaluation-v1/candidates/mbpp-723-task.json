@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Count the positions at which nums1 and nums2 have equal values under ordinary Python builtin value equality. The two lists have equal length and corresponding values have the same exact builtin type. Count positions separately and return zero for two empty lists. Do not mutate either input.",
+    "signature": "count_same_pair(nums1: list, nums2: list) -> int",
+    "domain": {
+      "id": "evaluation_equal_typed_json_lists_to_integer_v1",
+      "description": "Two equal-length exact lists of finite acyclic JSON-like builtin values, with identical exact types at corresponding positions; no semantic depth/size cap; exact integer output."
+    },
+    "output": "The number of equal corresponding-position value pairs.",
+    "task_id": "Mbpp/723",
+    "split": "evaluation",
+    "entry_point": "count_same_pair",
+    "imports": [
+      "from implementation import count_same_pair"
+    ]
+  },
+  "evaluator": {
+    "reference": "\nfrom operator import eq\ndef count_same_pair(nums1, nums2):\n    result = sum(map(eq, nums1, nums2))\n    return result\n",
+    "designated_bug": {
+      "id": "mbpp-723-designated-v1",
+      "category": "conditional",
+      "source": "\nfrom operator import eq\ndef count_same_pair(nums1, nums2):\n    result = sum(map(lambda left, right: not eq(left, right), nums1, nums2))\n    return result\n",
+      "faulty_rule": "Negates the per-position equality predicate supplied to map."
+    },
+    "witness": {
+      "args": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "expected": 1,
+      "buggy_expected": 0,
+      "independent_reason": "The only corresponding pair contains one on both sides and must count once. The negated equality predicate produces False for that pair, so its sum is zero."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/723"
+    ]
+  },
+  "reviews": []
+}

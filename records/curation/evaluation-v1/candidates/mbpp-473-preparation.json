@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/473",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-473-upstream.json",
+    "sha256": "sha256:72b38b31c6c08445a1ad25e21abc4f6ae9e7e2e277e41329fdb9070301a9ee36"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-473-task.json",
+    "sha256": "sha256:bd99ef4836985c8260cb9930ef669e76d9db32b74aca4590b603ca3a7ef73464"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No endpoint comparison or explicit index/slice/range endpoint occurs."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "original": "left constructed tuple-list reversal",
+      "disposition": "equivalent as set membership, ignoring irrelevant representative/order differences"
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "left inner sorted tuple",
+      "replacement": "left inner sorted tuple[::-1]",
+      "selection": "first nonequivalent constructed ordered collection after the outer-list reversal"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 108,
+    "total": 111
+  },
+  "independent_reference_check_plan": "In isolation reconstruct every inner tuple and the actual set output, independently canonicalize each tuple by ordered comparisons and test class presence in both lists without the source set-expression; retain originals and empty/reordered/duplicate controls. Freeze typed set and tuple transport rather than treating JSON arrays as type proof.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

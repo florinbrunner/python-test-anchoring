@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the elementwise modulo of two equally long integer tuples. Each divisor in the second tuple is positive. At position i, the result is the unique integer remainder r with first[i]=q*second[i]+r and 0<=r<second[i] for an integer q. Empty tuples give an empty tuple; bool is excluded.",
+    "signature": "tuple_modulo(test_tup1: tuple, test_tup2: tuple) -> tuple",
+    "domain": {
+      "id": "evaluation_equal_integer_tuples_positive_divisors_v1",
+      "description": "Two actual equally long tuples of exact Python ints, excluding bool, with every second-tuple value positive. Stored outer arrays require tuple restoration; no magnitude or length ceiling."
+    },
+    "output": "An actual tuple of integer remainders in corresponding input order.",
+    "task_id": "Mbpp/616",
+    "split": "evaluation",
+    "entry_point": "tuple_modulo",
+    "imports": [
+      "from implementation import tuple_modulo"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef tuple_modulo(test_tup1, test_tup2):\n  res = tuple(ele1 % ele2 for ele1, ele2 in zip(test_tup1, test_tup2)) \n  return (res) \n",
+    "designated_bug": {
+      "id": "mbpp-616-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef tuple_modulo(test_tup1, test_tup2):\n  res = tuple(ele1 // ele2 for ele1, ele2 in zip(test_tup1, test_tup2)) \n  return (res) \n",
+      "faulty_rule": "Returns elementwise integer quotients instead of remainders."
+    },
+    "witness": {
+      "args": [
+        {
+          "tuple": [
+            5
+          ]
+        },
+        {
+          "tuple": [
+            2
+          ]
+        }
+      ],
+      "expected": {
+        "tuple": [
+          1
+        ]
+      },
+      "buggy_expected": {
+        "tuple": [
+          2
+        ]
+      },
+      "independent_reason": "Five is two times two plus one, so the remainder is one. The mutated operation returns the quotient two instead."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/616"
+    ]
+  },
+  "reviews": []
+}

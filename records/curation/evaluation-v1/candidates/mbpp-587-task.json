@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Convert the supplied list to a tuple containing exactly the same elements in the same order, preserving duplicates. Empty input gives an empty tuple. This is a shallow outer conversion: nested element values are preserved and the input is not mutated.",
+    "signature": "list_tuple(listx: list) -> tuple",
+    "domain": {
+      "id": "evaluation_json_list_to_tuple_v1",
+      "description": "One list of finite built-in JSON-like scalar/container values; nested structures are finite and acyclic."
+    },
+    "output": "A tuple with the identical ordered element values and multiplicities.",
+    "task_id": "Mbpp/587",
+    "split": "evaluation",
+    "entry_point": "list_tuple",
+    "imports": [
+      "from implementation import list_tuple"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef list_tuple(listx):\n  return tuple(listx)\n",
+    "designated_bug": {
+      "id": "mbpp-587-designated-v1",
+      "category": "collection",
+      "source": "\ndef list_tuple(listx):\n  return tuple(listx)[::-1]\n",
+      "faulty_rule": "Reverses the outer tuple instead of preserving the list order."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": {
+        "tuple": [
+          1,
+          2
+        ]
+      },
+      "buggy_expected": {
+        "tuple": [
+          2,
+          1
+        ]
+      },
+      "independent_reason": "Outer conversion changes only the container kind: the first value remains 1 and the second remains 2. Reversing instead produces the opposite order."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending. Supersedes an unqualified declaration-corrupt draft from commit 2c3ae41; the intended return-only reversal is now restored before any execution or model output."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed.",
+      "2026-11-17: Static domain QA removed an unsupported authored workload ceiling before technical qualification or any model output; original reference, inputs and witness remain unchanged."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/587"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return a new dictionary containing exactly the original entries whose value is not None. In this task empty means the None sentinel, as shown by every supplied example; false, zero, empty strings and empty containers are retained. Preserve keys and values without transformation.",
+    "signature": "drop_empty(dict1: dict) -> dict",
+    "domain": {
+      "id": "evaluation_primitive_dictionary_to_dictionary_v1",
+      "description": "One actual dictionary with finite primitive scalar/tuple keys and finite acyclic JSON-like values; no task-specific size or depth ceiling. Tagged evaluator transport preserves nonstring keys."
+    },
+    "output": "The original mapping with precisely the None-valued entries removed.",
+    "task_id": "Mbpp/465",
+    "split": "evaluation",
+    "entry_point": "drop_empty",
+    "imports": [
+      "from implementation import drop_empty"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef drop_empty(dict1):\n  dict1 = {key:value for (key, value) in dict1.items() if value is not None}\n  return dict1\n",
+    "designated_bug": {
+      "id": "mbpp-465-designated-v1",
+      "category": "conditional",
+      "source": "\ndef drop_empty(dict1):\n  dict1 = {key:value for (key, value) in dict1.items() if not (value is not None)}\n  return dict1\n",
+      "faulty_rule": "Keeps only None-valued entries instead of removing them."
+    },
+    "witness": {
+      "args": [
+        {
+          "a": 1,
+          "b": null
+        }
+      ],
+      "expected": {
+        "a": 1
+      },
+      "buggy_expected": {
+        "b": null
+      },
+      "independent_reason": "Entry a has value one and must remain; entry b has value None and must be removed. Negating that predicate retains only b instead."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/465"
+    ]
+  },
+  "reviews": []
+}

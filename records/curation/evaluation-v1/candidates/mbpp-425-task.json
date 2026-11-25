@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Count how many sublists in list1 contain x at least once under ordinary Python builtin value equality. Multiple occurrences within one sublist contribute only one; duplicate sublists count separately. Empty outer list returns zero. Accept a finite list of finite acyclic JSON-like lists and one finite acyclic JSON-like value, without mutating inputs.",
+    "signature": "count_element_in_list(list1: list[list], x) -> int",
+    "domain": {
+      "id": "evaluation_json_sublists_value_to_integer_v1",
+      "description": "One finite exact list of exact lists of finite acyclic JSON-like builtin values, and one such value; no semantic depth/node bound."
+    },
+    "output": "The number of sublists whose membership predicate for x is true.",
+    "task_id": "Mbpp/425",
+    "split": "evaluation",
+    "entry_point": "count_element_in_list",
+    "imports": [
+      "from implementation import count_element_in_list"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef count_element_in_list(list1, x): \n    return sum(x in sublist for sublist in list1)\n",
+    "designated_bug": {
+      "id": "mbpp-425-designated-v1",
+      "category": "conditional",
+      "source": "\ndef count_element_in_list(list1, x): \n    return sum(x not in sublist for sublist in list1)\n",
+      "faulty_rule": "Negates the per-sublist membership selection predicate."
+    },
+    "witness": {
+      "args": [
+        [
+          [
+            1
+          ]
+        ],
+        1
+      ],
+      "expected": 1,
+      "buggy_expected": 0,
+      "independent_reason": "The sole sublist [1] contains one, so exactly one sublist qualifies. Negating membership instead counts sublists not containing one; there are zero."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/425"
+    ]
+  },
+  "reviews": []
+}

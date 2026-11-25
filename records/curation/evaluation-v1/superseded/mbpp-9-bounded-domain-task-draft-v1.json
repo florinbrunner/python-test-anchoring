@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the smallest strictly positive left-rotation distance that restores the exact original string. A distance equal to the string length always restores it. Character positions count Unicode code points; input is nonempty.",
+    "signature": "find_Rotations(s: str) -> int",
+    "domain": {
+      "id": "evaluation_nonempty_string_to_integer_v1",
+      "description": "One nonempty Python string of at most 10000 code points."
+    },
+    "output": "The least positive restoring distance, from one through len(s).",
+    "task_id": "Mbpp/9",
+    "split": "evaluation",
+    "entry_point": "find_Rotations",
+    "imports": [
+      "from implementation import find_Rotations"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef find_Rotations(s): \n    n = len(s)\n    s += s\n    for i in range(1, n + 1):\n        if s[i: i + n] == s[0: n]:\n            return i\n    return n\n",
+    "designated_bug": {
+      "id": "mbpp-9-designated-v1",
+      "category": "collection",
+      "source": "\ndef find_Rotations(s): \n    n = len(s)\n    s += s\n    for i in range(1, n + 1):\n        if s[i: i + n][::-1] == s[0: n]:\n            return i\n    return n\n",
+      "faulty_rule": "Reverses a rotation window before comparing it with the original prefix."
+    },
+    "witness": {
+      "args": [
+        "ab"
+      ],
+      "expected": 2,
+      "buggy_expected": 1,
+      "independent_reason": "A one-place rotation of ab is ba, so only two places restore ab. Reversing the one-place rotated window turns ba back into ab and wrongly accepts distance one."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/9"
+    ]
+  },
+  "reviews": []
+}

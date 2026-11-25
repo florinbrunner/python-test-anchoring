@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/772",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-772-upstream.json",
+    "sha256": "sha256:be1b5afb7fb04fd380b194b481fdd4c19633376a378d3a1ba2f259d8ecc85199"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-772-task.json",
+    "sha256": "sha256:751f581229c57a35a3ee114855d96e1b1a4fc674b99c110d1d6ff1cadf5b7f23"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "complete returned join expression",
+      "replacement": "complete returned join expression followed by [::-1]",
+      "selection": "first returned/constructed ordered string by source start position, before the inner list comprehension"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 106,
+    "total": 109
+  },
+  "independent_reference_check_plan": "In T064 isolation independently tokenize by Unicode whitespace, count code points, retain lengths different from K and reconstruct single-space-separated output. Preserve all 109 originals and empty, all-removed, negative-K, Unicode and repeated-whitespace controls. Verify character and word order separately.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

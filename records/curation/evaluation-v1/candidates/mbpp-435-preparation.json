@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/435",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-435-upstream.json",
+    "sha256": "sha256:c6cf265a1a6729da6d51d9d6e004afd7a55932a9becb4f8705707f37acdd5a3c"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-435-task.json",
+    "sha256": "sha256:cc16776617ac79ed6a091c0e9e43396a230f9ae70075cacb79d3b2ad5121aa09"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "The result is a scalar digit."
+    },
+    {
+      "category": "conditional",
+      "eligible_opportunities": [],
+      "reason": "Only a sign-boundary comparison occurs; negating it would be a boundary mechanism, not a non-boundary predicate."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "The minus is unary sign normalization, not a listed binary operand operator."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 2,
+      "line": 5,
+      "original": "%",
+      "replacement": "//",
+      "selection": "First eligible binary arithmetic operator."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 103,
+    "total": 106
+  },
+  "independent_reference_check_plan": "In isolation independently decompose the nonnegative magnitude into quotient and last decimal digit, preserving all106 original vectors and Boolean diagnostics. Include zero, negatives, multiples of ten and very large integer controls within declared finite resources. Qualify fixed23 witness exactly; no decimal string conversion or candidate host execution.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

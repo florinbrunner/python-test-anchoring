@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return whether n equals one less than twice its decimal digit reversal. Leading zeroes of the reversed digit sequence have no value. Inputs are exact nonnegative integers with at most 1000 decimal digits, excluding bool.",
+    "signature": "check(n: int) -> bool",
+    "domain": {
+      "id": "evaluation_decimal_natural_boolean_v1",
+      "description": "One exact int with 0 <= n < 10**1000; bool excluded. The explicit representation bound stays below Python decimal conversion limits."
+    },
+    "output": "True exactly when n == 2 times the reversed decimal value minus 1.",
+    "task_id": "Mbpp/56",
+    "split": "evaluation",
+    "entry_point": "check",
+    "imports": [
+      "from implementation import check"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef check(n):    \n    return n == 2 * int(str(n)[::-1]) - 1\n",
+    "designated_bug": {
+      "id": "mbpp-56-designated-v1",
+      "category": "collection",
+      "source": "\ndef check(n):    \n    return n == 2 * int(str(n)[::-1][::-1]) - 1\n",
+      "faulty_rule": "Reverses the already reversed decimal sequence again, restoring the original order."
+    },
+    "witness": {
+      "args": [
+        73
+      ],
+      "expected": true,
+      "buggy_expected": false,
+      "independent_reason": "Reversing 73 gives 37, and twice 37 minus one is 73, so the predicate is true. Reversing a second time restores 73 and compares it with 145, which is false."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/56"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/762",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-762-upstream.json",
+    "sha256": "sha256:a795276702968f105b91e9d35b59782c5bb39446bbfcd1ea6bb5285915327a6a"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-762-task.json",
+    "sha256": "sha256:e7891633d99d76436a00ec67c54444b981fb6453899172d82e9dcf462d12d234"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "Calendar month labels in membership cases are not arithmetic constants; no binary arithmetic."
+    },
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "Month equality labels are membership cases rather than boundary comparisons; no endpoints."
+    },
+    {
+      "category": "collection",
+      "operator_family": 3,
+      "line": 3,
+      "original": "monthnum3==4 or subsequent month cases",
+      "replacement": "subsequent month cases only",
+      "selection": "first explicitly named membership case in source order; no ordered collection for earlier reversal/dedup families"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 13,
+    "total": 16
+  },
+  "independent_reference_check_plan": "In T064 isolation enumerate all twelve source-defined month inputs against an independent month-day table, retaining every one of the 16 original cases. Record zero/thirteen/Boolean controls separately as outside-domain diagnostics. No calendar convention or domain range is changed.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

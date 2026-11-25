@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/131",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-131-upstream.json",
+    "sha256": "sha256:b305cab154004626671e30008c6728a757a54162a565f346293a847e8fd14f6d"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-131-task.json",
+    "sha256": "sha256:0b3cfdebd3816077d54d4724c574a85c395f3f85354640b956ad2cbcd33a56f9"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "No equality comparison or and/or predicate."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 3,
+      "selection": "Negate the earliest non-boundary selection predicate, lambda membership in the vowel alphabet."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 102,
+    "total": 105,
+    "proposed_domain": 105,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolated qualification independently extract the ASCII-vowel subsequence and fill its reversed characters into original vowel positions. Preserve all 105 original vectors, exact Unicode characters, empty/single-vowel/no-vowel controls and non-mutation. Verify both fixed witness strings under unchanged resources.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "argument_reconstruction": "Original plain-JSON argument values retained; explicit tuple tags occur only in evaluator witness outputs."
+}

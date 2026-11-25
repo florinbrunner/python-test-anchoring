@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/782",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-782-upstream.json",
+    "sha256": "sha256:3544904f56e7bda18f2f6b8c59e631e567a471989121214dc024b8f6ee02f80b"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-782-task.json",
+    "sha256": "sha256:ca9594a8a14788f34496fd061d24dd4636cea0d9182d1754b0ca24ea3a76ae8b"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "eligible_opportunities": [],
+      "reason": "No branch or selection predicate exists."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 7,
+      "original": "+ in i+1",
+      "replacement": "-",
+      "selection": "first binary numeric occurrence-count operator, not an explicit index or range endpoint"
+    }
+  ],
+  "displayed_comment_omissions": [
+    "        # arr[i] occurs (i + 1) * (n - i) times in all subarrays\n"
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 105,
+    "total": 108,
+    "proposed_domain": 102,
+    "separate_outside_domain_indices": [
+      34,
+      47,
+      59,
+      62,
+      81,
+      94
+    ]
+  },
+  "independent_reference_check_plan": "In isolation independently enumerate each odd-length interval and each contained index to derive integer occurrence counts, then apply the declared left-to-right numeric accumulation. Keep original tolerance metadata and all inputs, plus singleton, negative, zero and even/odd array-length controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

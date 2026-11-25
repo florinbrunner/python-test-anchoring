@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return a tuple of products of consecutive input entries: result index i is input[i] times input[i+1]. Preserve adjacency order. Empty and singleton inputs give an empty tuple. Numeric products use Python int/binary64 arithmetic.",
+    "signature": "multiply_elements(test_tup: tuple[int | float, ...]) -> tuple[int | float, ...]",
+    "domain": {
+      "id": "evaluation_numeric_tuple_to_numeric_tuple_v1",
+      "description": "One actual tuple of at most 4096 exact int or finite float values, excluding bool, each absolute value <=10**100. Stored arrays require tuple reconstruction."
+    },
+    "output": "The ordered tuple of adjacent pair products, with max(len(input)-1,0) entries.",
+    "task_id": "Mbpp/726",
+    "split": "evaluation",
+    "entry_point": "multiply_elements",
+    "imports": [
+      "from implementation import multiply_elements"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef multiply_elements(test_tup):\n  return tuple(i * j for i, j in zip(test_tup, test_tup[1:]))\n",
+    "designated_bug": {
+      "id": "mbpp-726-designated-v1",
+      "category": "collection",
+      "source": "\ndef multiply_elements(test_tup):\n  return tuple(i * j for i, j in zip(test_tup, test_tup[1:]))[::-1]\n",
+      "faulty_rule": "Reverses the adjacent-product tuple."
+    },
+    "witness": {
+      "args": [
+        {
+          "tuple": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "expected": {
+        "tuple": [
+          2,
+          6
+        ]
+      },
+      "buggy_expected": {
+        "tuple": [
+          6,
+          2
+        ]
+      },
+      "independent_reason": "Consecutive pairs (1,2) and (2,3) have products two then six. Reversing the result swaps those adjacency positions."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/726"
+    ]
+  },
+  "reviews": []
+}

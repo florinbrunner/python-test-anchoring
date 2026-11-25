@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/743",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-743-upstream.json",
+    "sha256": "sha256:dc65ecbe730c9c79031410879d2e07ee1c598b365fb270e2e756616fd205dbd1"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-743-task.json",
+    "sha256": "sha256:fc6e6a801a90dd9f1e12fe3d0289bf031e90bbb6c9407da95eaac2a2c5d9a781"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "The minus is a slice endpoint and list addition is concatenation, not arithmetic-category computation."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No comparison occurs."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "first slice start -m",
+      "replacement": "-m-1",
+      "variant_ordinal": 0,
+      "selection": "first explicit endpoint, -1 variant"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 115,
+    "total": 118
+  },
+  "independent_reference_check_plan": "In isolation independently emit positions len(l)-m through len(l)-1 then zero through len(l)-m-1, preserving every typed element; include zero/full/empty and duplicate controls while retaining originals.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "domain_correction": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs."
+}

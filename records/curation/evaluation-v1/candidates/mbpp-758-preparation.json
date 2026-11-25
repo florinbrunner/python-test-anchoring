@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/758",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-758-upstream.json",
+    "sha256": "sha256:c4c3dffbe988c3a6b1130cdca816d86fdd3a987495c66a9ba5154d76caf7ddc1"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-758-task.json",
+    "sha256": "sha256:6185686ddb9f2dfe4406087cc6f85be893aee75d3b1f8688c3da1e6085072bb4"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "conditional",
+        "arithmetic",
+        "boundary"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No predicate, arithmetic operator or explicit endpoint occurs."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "original": "returned dictionary order",
+      "disposition": "reordering mapping entries alone does not change the mapping"
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "first constructed tuple(x) key",
+      "replacement": "tuple(x)[::-1]",
+      "selection": "first nonequivalent ordered collection reversal"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 4,
+    "plus": 112,
+    "total": 116
+  },
+  "independent_reference_check_plan": "In isolation independently group equal inner lists by ordered element comparisons and count each group, then encode keys as actual tuples; preserve all originals (only scalar element kinds), plus duplicates, empty sublists and cross-numeric equality controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

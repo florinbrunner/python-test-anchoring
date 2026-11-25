@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/437",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-437-upstream.json",
+    "sha256": "sha256:6766ba4588e75ba46249f6faf98c9cab8c4866261944cec8a6a4fd5f15627141"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-437-task.json",
+    "sha256": "sha256:4e75a6bf78657ae9e8c564ad06bc5e14de2183fd1cf85578cb6940eb726c29b5"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No comparison endpoint occurs."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "slice start 1",
+      "replacement": "0",
+      "variant_ordinal": 0,
+      "selection": "first explicit endpoint, -1 variant first"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 103,
+    "total": 106,
+    "proposed_domain": 106,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently enumerate one-based character positions and retain those divisible by two; compare all original strings, plus separate empty/singleton/Unicode/odd-even length controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the largest numeric value in column N of the nonempty rectangular matrix test_list. N is an exact valid Python column index: zero refers to the first column and negative indices count from the right. Rows are nonempty and have equal lengths. Preserve the returned original numeric type and do not mutate the matrix.",
+    "signature": "max_of_nth(test_list: list[list], N: int) -> int | float",
+    "domain": {
+      "id": "evaluation_rectangular_numeric_matrix_index_to_number_v1",
+      "description": "A nonempty rectangular exact list of nonempty exact numeric lists, exact int or finite float entries excluding bool; exact int index -width <= N < width, excluding bool. No semantic size/magnitude bound."
+    },
+    "output": "The maximum existing value at the specified column index.",
+    "task_id": "Mbpp/611",
+    "split": "evaluation",
+    "entry_point": "max_of_nth",
+    "imports": [
+      "from implementation import max_of_nth"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef max_of_nth(test_list, N):\n  return max([sub[N] for sub in test_list])\n",
+    "designated_bug": {
+      "id": "mbpp-611-designated-v1",
+      "category": "boundary",
+      "source": "\ndef max_of_nth(test_list, N):\n  return max([sub[N-1] for sub in test_list])\n",
+      "faulty_rule": "Reads the preceding column index, wrapping zero to the final column."
+    },
+    "witness": {
+      "args": [
+        [
+          [
+            1,
+            2
+          ]
+        ],
+        0
+      ],
+      "expected": 1,
+      "buggy_expected": 2,
+      "independent_reason": "Column zero of the one-row matrix contains only one, so its maximum is one. Decrementing the index changes zero to minus one and selects the last-column value two."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/611"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/420",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-420-upstream.json",
+    "sha256": "sha256:0cd439831762826f133413755a4d66ded8fd1c39151180c4cbee38c5b9373cf1"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-420-task.json",
+    "sha256": "sha256:91eb55b15211355fef05e1376eabb06576ff9862696e3862537dd5dd1ff4409c"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 3,
+      "original": "2 * (n ** 2)",
+      "replacement": "2 + (n ** 2)",
+      "selection": "first listed binary arithmetic operator in source order; parentheses preserve subsequent multiplication"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 102,
+    "total": 105
+  },
+  "independent_reference_check_plan": "In T064 isolation independently accumulate cubes of 2*k for k from one through n on the fixed original/reference cases, with an integer closed-form cross-check for large cases. Preserve all 105 originals and zero/one/positive controls; keep finite qualification resource limits separate from the mathematical domain.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

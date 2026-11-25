@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return whether all tuple entries are distinct under ordinary Python equality. Thus numerically equal bool/int/float values count as duplicates. Empty and singleton tuples have no duplicates. Inputs are hashable primitive values, with finite floats.",
+    "signature": "check_distinct(test_tup: tuple) -> bool",
+    "domain": {
+      "id": "evaluation_hashable_tuple_boolean_v1",
+      "description": "One actual tuple of None, bool, exact int, finite float or str values. Stored outer JSON array is reconstructed as a tuple before isolated calls."
+    },
+    "output": "True iff no two positions hold equal values.",
+    "task_id": "Mbpp/394",
+    "split": "evaluation",
+    "entry_point": "check_distinct",
+    "imports": [
+      "from implementation import check_distinct"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef check_distinct(test_tup):\n  return len(test_tup) == len(set(test_tup))\n",
+    "designated_bug": {
+      "id": "mbpp-394-designated-v1",
+      "category": "conditional",
+      "source": "\ndef check_distinct(test_tup):\n  return len(test_tup) != len(set(test_tup))\n",
+      "faulty_rule": "Reports the negation of the distinctness condition."
+    },
+    "witness": {
+      "args": [
+        {
+          "tuple": [
+            1,
+            2
+          ]
+        }
+      ],
+      "expected": true,
+      "buggy_expected": false,
+      "independent_reason": "The two values one and two differ, so there is no duplicate and the predicate is true. Comparing the equal tuple/set lengths with inequality returns false."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "The source serializes required tuple arguments as JSON arrays; preserve all raw values and provide explicit outer-tuple reconstruction plus actual isolated type checks. All original elements are bool, int, float or str; no unsupported mutable elements are dropped."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/394"
+    ]
+  },
+  "reviews": []
+}

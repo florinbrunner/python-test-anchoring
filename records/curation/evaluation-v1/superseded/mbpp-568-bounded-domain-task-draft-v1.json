@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Create a new list containing exactly length empty dictionaries. Each dictionary is newly created rather than shared with another position. Zero gives an empty list. length is an exact integer in 0..10000, excluding bool.",
+    "signature": "empty_list(length: int) -> list[dict]",
+    "domain": {
+      "id": "evaluation_small_natural_to_dictionary_list_v1",
+      "description": "One exact int in 0..10000; bool excluded. The bound covers every original input, whose maximum is 98."
+    },
+    "output": "A list of the requested number of separate empty dictionaries.",
+    "task_id": "Mbpp/568",
+    "split": "evaluation",
+    "entry_point": "empty_list",
+    "imports": [
+      "from implementation import empty_list"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef empty_list(length):\n return [{} for _ in range(length)]\n",
+    "designated_bug": {
+      "id": "mbpp-568-designated-v1",
+      "category": "collection",
+      "source": "\ndef empty_list(length):\n return ([{}] if length else [])\n",
+      "faulty_rule": "Deduplicates equal empty dictionary entries, returning at most one."
+    },
+    "witness": {
+      "args": [
+        2
+      ],
+      "expected": [
+        {},
+        {}
+      ],
+      "buggy_expected": [
+        {}
+      ],
+      "independent_reason": "Requesting two requires two empty dictionary entries. Stable deduplication of identical empty values retains only the first and returns one."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/568"
+    ]
+  },
+  "reviews": []
+}

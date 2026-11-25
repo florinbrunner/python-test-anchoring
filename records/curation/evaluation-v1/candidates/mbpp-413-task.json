@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return a list containing tuple element n from each tuple in list1, in the original row order. n is an exact valid Python index for every tuple, with negative values indexing from the end. Empty outer list returns an empty list for any exact integer n. Preserve every selected value and do not mutate inputs.",
+    "signature": "extract_nth_element(list1: list[tuple], n: int) -> list",
+    "domain": {
+      "id": "evaluation_json_tuple_rows_index_to_list_v1",
+      "description": "One exact list of exact tuples of finite acyclic JSON-like values and one exact integer index valid in each tuple; bool index excluded; no semantic size/depth bound."
+    },
+    "output": "The selected nth elements in original tuple-row order.",
+    "task_id": "Mbpp/413",
+    "split": "evaluation",
+    "entry_point": "extract_nth_element",
+    "imports": [
+      "from implementation import extract_nth_element"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef extract_nth_element(list1, n):\n    return [x[n] for x in list1]\n",
+    "designated_bug": {
+      "id": "mbpp-413-designated-v1",
+      "category": "collection",
+      "source": "\ndef extract_nth_element(list1, n):\n    return [x[n] for x in list1][::-1]\n",
+      "faulty_rule": "Reverses the list of selected tuple fields."
+    },
+    "witness": {
+      "args": [
+        [
+          {
+            "tuple": [
+              1
+            ]
+          },
+          {
+            "tuple": [
+              2
+            ]
+          }
+        ],
+        0
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "buggy_expected": [
+        2,
+        1
+      ],
+      "independent_reason": "Selecting position zero from (1,) then (2,) gives [1,2] in row order. Reversal returns [2,1]."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/413"
+    ]
+  },
+  "reviews": []
+}

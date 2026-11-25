@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Count equal inner lists, using ordinary Python element equality and preserving each inner list order. Return a dictionary whose keys are the corresponding tuples and whose positive integer values count occurrences. Empty input gives an empty dictionary.",
+    "signature": "unique_sublists(list1: list[list]) -> dict[tuple, int]",
+    "domain": {
+      "id": "evaluation_primitive_sublists_to_tuple_counts_v1",
+      "description": "One list of lists of hashable primitive None/bool/int/finite-float/str values. Original scalar types are preserved; result dictionary keys are actual tuples."
+    },
+    "output": "A dictionary mapping each ordered tuple form to its sublist occurrence count.",
+    "task_id": "Mbpp/758",
+    "split": "evaluation",
+    "entry_point": "unique_sublists",
+    "imports": [
+      "from implementation import unique_sublists"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef unique_sublists(list1):\n    return {tuple(x): list1.count(x) for x in list1}\n",
+    "designated_bug": {
+      "id": "mbpp-758-designated-v1",
+      "category": "collection",
+      "source": "\ndef unique_sublists(list1):\n    return {tuple(x)[::-1]: list1.count(x) for x in list1}\n",
+      "faulty_rule": "Reverses each tuple key instead of preserving sublist order."
+    },
+    "witness": {
+      "args": [
+        [
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": {
+        "dict": [
+          [
+            {
+              "tuple": [
+                1,
+                2
+              ]
+            },
+            1
+          ]
+        ]
+      },
+      "buggy_expected": {
+        "dict": [
+          [
+            {
+              "tuple": [
+                2,
+                1
+              ]
+            },
+            1
+          ]
+        ]
+      },
+      "independent_reason": "The only inner list has ordered tuple form (1,2), seen once. Reversing the key instead labels the count with (2,1)."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/758"
+    ]
+  },
+  "reviews": []
+}

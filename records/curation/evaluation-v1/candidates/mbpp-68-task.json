@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return whether the list is nondecreasing or nonincreasing. Equal adjacent values are permitted. Empty and singleton lists are monotonic. Numeric comparisons use the exact int/finite-float values supplied, excluding bool; do not mutate the list.",
+    "signature": "is_Monotonic(A: list[int | float]) -> bool",
+    "domain": {
+      "id": "evaluation_numeric_list_boolean_v1",
+      "description": "One list of exact int or finite float values, including empty; bool excluded."
+    },
+    "output": "A Boolean indicating weak monotonicity in either direction.",
+    "task_id": "Mbpp/68",
+    "split": "evaluation",
+    "entry_point": "is_Monotonic",
+    "imports": [
+      "from implementation import is_Monotonic"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef is_Monotonic(A): \n    return all(a <= b for a, b in zip(A, A[1:])) or all(a >= b for a, b in zip(A, A[1:]))\n",
+    "designated_bug": {
+      "id": "mbpp-68-designated-v1",
+      "category": "boundary",
+      "source": "\ndef is_Monotonic(A): \n    return all(a < b for a, b in zip(A, A[1:])) or all(a >= b for a, b in zip(A, A[1:]))\n",
+      "faulty_rule": "Requires strict increase in the increasing branch, wrongly excluding equal neighbors."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "expected": true,
+      "buggy_expected": false,
+      "independent_reason": "The sequence never decreases, so weak monotonicity is true. Strictly increasing fails at the equal first pair, and nonincreasing fails at the last pair, making the faulty disjunction false."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/68"
+    ]
+  },
+  "reviews": []
+}

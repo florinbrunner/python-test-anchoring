@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "public": {
+    "task_id": "Mbpp/127",
+    "split": "evaluation",
+    "specification": "Return the mathematical product of the two supplied integers. Zero and negative integers are permitted; inputs are exact Python integers, excluding bool. The function does not mutate inputs.",
+    "entry_point": "multiply_int",
+    "signature": "multiply_int(x: int, y: int) -> int",
+    "imports": [
+      "from implementation import multiply_int"
+    ],
+    "domain": {
+      "id": "evaluation_integer_pair_v1",
+      "description": "Exactly two Python int values; bool and other numeric types are excluded."
+    },
+    "output": "The exact integer product x times y."
+  },
+  "evaluator": {
+    "reference": "\ndef multiply_int(x, y):\n    return x * y\n",
+    "designated_bug": {
+      "id": "mbpp-127-multiplication-to-addition-v1",
+      "category": "arithmetic",
+      "source": "\ndef multiply_int(x, y):\n    return x + y\n",
+      "faulty_rule": "Adds the two operands instead of multiplying them."
+    },
+    "witness": {
+      "args": [
+        2,
+        3
+      ],
+      "expected": 6,
+      "buggy_expected": 5,
+      "independent_reason": "Two groups of three contain six elements. The proposed faulty addition instead gives two plus three, five; both arguments are exact integers and the results differ."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0; EvalPlus release Apache-2.0. Credit Austin et al. (2021) and Liu et al. (2023); original notices retained in project provenance.",
+      "changes": "Original source and all base/plus inputs retained byte-for-byte in the upstream record. Project specification clarifies exact integer types. Codex authored one multiplication-to-addition defect and independent witness after the frozen metadata method; no model output informed selection."
+    },
+    "rejected_ambiguities": [
+      "Upstream isinstance(int) incidentally accepts bool; the explicit exact-integer domain excludes those cases as separate diagnostics without deleting them."
+    ],
+    "exposure": [
+      "2026-11-17: T012 inspected this first fixed-order candidate only after metadata commit 6d069ad and the affirmative lead freeze recorded before source inspection. No generated outputs or technical source execution occurred."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/127"
+    ]
+  },
+  "reviews": []
+}

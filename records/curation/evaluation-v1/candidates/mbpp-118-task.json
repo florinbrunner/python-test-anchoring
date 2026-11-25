@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Split the string at each literal ASCII space character and return the resulting substrings in order. Preserve empty fields caused by leading, trailing or repeated spaces; the empty string produces a one-element list containing the empty string. Other whitespace characters are preserved.",
+    "signature": "string_to_list(string: str) -> list[str]",
+    "domain": {
+      "id": "evaluation_string_to_string_list_v1",
+      "description": "One Python string, including empty and arbitrary Unicode code points."
+    },
+    "output": "An ordered list of strings, with exact field multiplicity and empty fields preserved.",
+    "task_id": "Mbpp/118",
+    "split": "evaluation",
+    "entry_point": "string_to_list",
+    "imports": [
+      "from implementation import string_to_list"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef string_to_list(string): \n    return string.split(\" \")\n",
+    "designated_bug": {
+      "id": "mbpp-118-designated-v1",
+      "category": "collection",
+      "source": "\ndef string_to_list(string): \n    return string.split(\" \")[::-1]\n",
+      "faulty_rule": "Reverses the ordered split fields."
+    },
+    "witness": {
+      "args": [
+        "a b"
+      ],
+      "expected": [
+        "a",
+        "b"
+      ],
+      "buggy_expected": [
+        "b",
+        "a"
+      ],
+      "independent_reason": "There is one space separating field a from field b, which occur in that order. Reversing the result swaps them."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/118"
+    ]
+  },
+  "reviews": []
+}

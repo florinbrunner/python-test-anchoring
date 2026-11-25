@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/805",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-805-upstream.json",
+    "sha256": "sha256:70939bd0b432f2e6c1d8327ff72fa22ef8d865d867dabfc6a90ca07cc127d3ad"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-805-task.json",
+    "sha256": "sha256:235dc6944b00e752f215bcff2ddd817482ffda7d219931fe6f397d53eaa15e67"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "conditional",
+        "arithmetic",
+        "boundary"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No predicate, arithmetic operator or endpoint occurs; max/key=sum are not listed operator swaps."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "returned maximum-sum list",
+      "replacement": "returned list[::-1]",
+      "selection": "first returned ordered collection reversal"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 125,
+    "total": 128
+  },
+  "independent_reference_check_plan": "In isolation independently retain the first list at the greatest declared numeric sum, preserving upstream numeric tolerance and frozen Python sum semantics; retain all originals, classify any empty outer input separately, and add tied-sum/empty-inner/negative controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

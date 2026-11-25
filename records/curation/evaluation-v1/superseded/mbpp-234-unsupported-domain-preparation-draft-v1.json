@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/234",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-234-upstream.json",
+    "sha256": "sha256:c563c823d3f35c78e2176298972aba7938a389d2c45f501544fae96b1ebca529"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-234-task.json",
+    "sha256": "sha256:61b1963631fe09a9e7cf97e3bac78e8ff4ed3887277658414193f5c02053cc7c"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "boundary",
+        "collection",
+        "conditional"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No endpoint, ordered collection or predicate occurs."
+    },
+    {
+      "category": "arithmetic",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "Exponentiation is not a listed binary swap."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 3,
+      "line": 3,
+      "original": "3",
+      "replacement": "2",
+      "variant_ordinal": 0,
+      "selection": "first arithmetic integer constant, -1 variant"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104
+  },
+  "independent_reference_check_plan": "In isolation independently derive base area times height and compare with the declared exponentiation semantics, preserving original numeric tolerance and all inputs; include unit, fractional and scaling controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

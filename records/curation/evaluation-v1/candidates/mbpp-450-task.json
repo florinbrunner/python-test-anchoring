@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return all strings in str1 whose length equals integer l, preserving their original order and every occurrence. String length counts Python Unicode code points. Negative l returns an empty list; l=0 selects empty strings. Do not mutate the input.",
+    "signature": "extract_string(str1: list[str], l: int) -> list[str]",
+    "domain": {
+      "id": "evaluation_string_list_length_to_strings_v1",
+      "description": "One exact list of exact strings and one exact integer length selector, excluding bool; no semantic size/magnitude bounds; exact string-list output."
+    },
+    "output": "The order-preserving subsequence of strings with exactly l code points.",
+    "task_id": "Mbpp/450",
+    "split": "evaluation",
+    "entry_point": "extract_string",
+    "imports": [
+      "from implementation import extract_string"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef extract_string(str1, l):\n    return [e for e in str1 if len(e) == l] \n",
+    "designated_bug": {
+      "id": "mbpp-450-designated-v1",
+      "category": "collection",
+      "source": "\ndef extract_string(str1, l):\n    return [e for e in str1 if len(e) == l][::-1] \n",
+      "faulty_rule": "Reverses the order of selected same-length strings."
+    },
+    "witness": {
+      "args": [
+        [
+          "ab",
+          "cd"
+        ],
+        2
+      ],
+      "expected": [
+        "ab",
+        "cd"
+      ],
+      "buggy_expected": [
+        "cd",
+        "ab"
+      ],
+      "independent_reason": "Both ab and cd have two code points, so both must remain in input order. Reversing the selected list returns cd before ab."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/450"
+    ]
+  },
+  "reviews": []
+}

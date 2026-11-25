@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Form adjacent (key,value) pairs from the even-length tuple and return their dictionary. For repeated equal keys, the last pair supplies the value, following ordinary Python dictionary semantics. Key positions contain hashable primitive values; value positions contain finite built-in data. Empty input returns an empty dictionary.",
+    "signature": "tuple_to_dict(test_tup: tuple) -> dict",
+    "domain": {
+      "id": "evaluation_adjacent_tuple_to_dictionary_v1",
+      "description": "One actual even-length tuple; even positions are None/bool/int/finite-float/str keys and odd positions bounded acyclic JSON-like values. Tuple and dictionary-key types require explicit tagged transport."
+    },
+    "output": "The dictionary mapping each adjacent key to its corresponding last value.",
+    "task_id": "Mbpp/740",
+    "split": "evaluation",
+    "entry_point": "tuple_to_dict",
+    "imports": [
+      "from implementation import tuple_to_dict"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef tuple_to_dict(test_tup):\n  return dict(test_tup[idx : idx + 2] for idx in range(0, len(test_tup), 2))\n",
+    "designated_bug": {
+      "id": "mbpp-740-designated-v1",
+      "category": "collection",
+      "source": "\ndef tuple_to_dict(test_tup):\n  return dict(test_tup[idx : idx + 2][::-1] for idx in range(0, len(test_tup), 2))\n",
+      "faulty_rule": "Reverses each adjacent key/value pair before dictionary construction."
+    },
+    "witness": {
+      "args": [
+        {
+          "tuple": [
+            1,
+            2
+          ]
+        }
+      ],
+      "expected": {
+        "dict": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "buggy_expected": {
+        "dict": [
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "independent_reason": "The sole adjacent pair names key 1 with value 2. Reversing the two-entry pair instead maps key 2 to value 1."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "Mapping construction requires hashable keys; this explicit primitive-key domain and all original incompatible-key diagnostics remain subject to actual human review. Current witness is a returned mapping value; unsupported exception-only earlier mutation opportunities are recorded rather than represented as fabricated values."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/740"
+    ]
+  },
+  "reviews": []
+}

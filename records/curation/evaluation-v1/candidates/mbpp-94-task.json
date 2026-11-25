@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Given a nonempty list of tuples, return the first entry of a tuple with the smallest second entry. If several tuples tie for the smallest second entry, use the first such tuple in input order. Second entries are exact Python ints or finite floats, excluding bool; other entries are primitive JSON-like data.",
+    "signature": "index_minimum(test_list: list) -> object",
+    "domain": {
+      "id": "evaluation_numeric_key_records_to_json_v1",
+      "description": "One nonempty list of actual tuples with at least two entries, numeric second entries excluding bool, and acyclic JSON-like contents. Original tuple rows require explicit restoration; bounded witness transport remains separate from semantic input size."
+    },
+    "output": "The first entry of the first input tuple attaining the minimum second entry.",
+    "task_id": "Mbpp/94",
+    "split": "evaluation",
+    "entry_point": "index_minimum",
+    "imports": [
+      "from implementation import index_minimum"
+    ]
+  },
+  "evaluator": {
+    "reference": "\nfrom operator import itemgetter \ndef index_minimum(test_list):\n  res = min(test_list, key = itemgetter(1))[0]\n  return (res) \n",
+    "designated_bug": {
+      "id": "mbpp-94-designated-v1",
+      "category": "boundary",
+      "source": "\nfrom operator import itemgetter \ndef index_minimum(test_list):\n  res = min(test_list, key = itemgetter(0))[0]\n  return (res) \n",
+      "faulty_rule": "Uses tuple index zero instead of index one as the minimum selection key."
+    },
+    "witness": {
+      "args": [
+        [
+          {
+            "tuple": [
+              "b",
+              1
+            ]
+          },
+          {
+            "tuple": [
+              "a",
+              2
+            ]
+          }
+        ]
+      ],
+      "expected": "b",
+      "buggy_expected": "a",
+      "independent_reason": "Second entries 1 and 2 make the tuple beginning with b the unique minimum, so the correct first entry is b. Selecting by first-entry index zero instead compares a and b, chooses a, and returns a."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed.",
+      "2026-11-17: Static domain QA removed an unsupported authored workload ceiling before technical qualification or any model output; original reference, inputs and witness remain unchanged."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/94"
+    ]
+  },
+  "reviews": []
+}
