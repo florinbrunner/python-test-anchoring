@@ -39327,6 +39327,31 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795582107,
+      "command": {
+        "action": "claim",
+        "op": "4238063e-f24f-4d60-81f3-a76da0311156",
+        "session": "7b8fa948-97d4-4e06-a104-8a7104ace228",
+        "task": "T077"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795585707,
+          "progress": "claimed",
+          "session": "7b8fa948-97d4-4e06-a104-8a7104ace228",
+          "started_at": 1795582107
+        },
+        "op": "4238063e-f24f-4d60-81f3-a76da0311156",
+        "state": "leased",
+        "submission": null,
+        "task": "T077"
+      }
     }
   ],
   "intake": {
@@ -54420,6 +54445,24 @@
         },
         "op": "41fffc79-51fd-4659-b181-3f90e1edd808",
         "task": "_intake"
+      }
+    },
+    "4238063e-f24f-4d60-81f3-a76da0311156": {
+      "fingerprint": "bd53a9b1a14f501cc7e220c1dadba5c502222bb7f3b6893e417d973b470c65f2",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795585707,
+          "progress": "claimed",
+          "session": "7b8fa948-97d4-4e06-a104-8a7104ace228",
+          "started_at": 1795582107
+        },
+        "op": "4238063e-f24f-4d60-81f3-a76da0311156",
+        "state": "leased",
+        "submission": null,
+        "task": "T077"
       }
     },
     "423c45e9-c09b-439d-b8e5-605ae473bcb4": {
@@ -94965,19 +95008,25 @@
         "T027",
         "T075"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T077",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795585707,
+        "progress": "claimed",
+        "session": "7b8fa948-97d4-4e06-a104-8a7104ace228",
+        "started_at": 1795582107
+      },
       "milestone": "M3",
       "priority": "P1",
       "resources": [
         "secondary-comparator-preparation"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare separately generated matched-panel comparators"
     },
