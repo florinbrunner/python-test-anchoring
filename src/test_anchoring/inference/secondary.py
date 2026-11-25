@@ -40,6 +40,9 @@ from .manifest import (
 METHOD = "all-feedback-v1"
 GATE = "config/freeze/secondary"
 PRIMARY_PATH = "config/freeze/generation-manifest.json"
+PRIMARY_AUTHORIZATION = "config/freeze/generation-authorization.json"
+PRIMARY_EXCLUSION_PATH = "config/freeze/primary-panel-reuse-exclusion.json"
+PRIMARY_EXCLUSION_EVIDENCE = "primary_panel_reuse_exclusion"
 INDEX_PATH = f"{GATE}/reuse-receipts.json"
 CONDITIONS = ("A", "B1", "U1", "N1", "B2-context", "U2", "N2")
 PREPARED_FIELDS = {
@@ -168,8 +171,9 @@ def make_secondary_manifest(
     model: dict[str, Any],
     panel: list[dict[str, Any]],
     tokenizer: Tokenizer,
-    primary_manifest: dict[str, Any],
-    primary_manifest_file_sha256: str,
+    primary_manifest: dict[str, Any] | None = None,
+    primary_manifest_file_sha256: str | None = None,
+    primary_exclusion: dict[str, str] | None = None,
     shard_size: int = 21,
 ) -> dict[str, Any]:
     """Freeze all 252 cells before outputs; receipt hashes are a later launch record."""
@@ -177,15 +181,23 @@ def make_secondary_manifest(
 
     text(run_id)
     model_contract(model)
-    validate_manifest(primary_manifest)
-    sha(primary_manifest_file_sha256)
+    fresh = primary_exclusion is not None
+    if fresh:
+        if primary_manifest is not None or primary_manifest_file_sha256 is not None:
+            raise ValueError("fresh panel cannot name any primary reuse source")
+        source = {}
+    else:
+        if primary_manifest is None:
+            raise ValueError("legacy panel requires its frozen primary manifest")
+        validate_manifest(primary_manifest)
+        sha(primary_manifest_file_sha256)
+        source = {(r["task_id"], r["condition"], r["seed"]): r for r in primary_manifest["requests"]}
     if type(shard_size) is not int or shard_size < 1:
         raise ValueError("invalid secondary shard size")
-    source = {(r["task_id"], r["condition"], r["seed"]): r for r in primary_manifest["requests"]}
     requests = []
     for ordinal, row in enumerate(_panel_rows(panel, tokenizer)):
         reuse = None
-        if row["condition"] in {"A", "B1"}:
+        if not fresh and row["condition"] in {"A", "B1"}:
             original = source.get((row["task_id"], "A" if row["condition"] == "A" else "B", row["seed"]))
             if original is None:
                 raise ValueError("missing frozen primary A/B request")
@@ -200,7 +212,7 @@ def make_secondary_manifest(
             }
         )
     value = {
-        "version": 1,
+        "version": 2 if fresh else 1,
         "method_id": METHOD,
         "purpose": "evaluation",
         "run_id": run_id,
@@ -210,20 +222,26 @@ def make_secondary_manifest(
         "panel": deepcopy(panel),
         "shard_size": shard_size,
         "requests": requests,
-        "primary_manifest": {
+    }
+    if fresh:
+        value["primary_exclusion"] = deepcopy(primary_exclusion)
+    else:
+        value["primary_manifest"] = {
             "path": PRIMARY_PATH,
             "sha256": primary_manifest_file_sha256,
             "manifest_sha256": digest(primary_manifest),
-        },
-    }
+        }
     validate_secondary_manifest(value)
-    _primary_reuse(value, primary_manifest)
+    if primary_manifest is not None:
+        _primary_reuse(value, primary_manifest)
     return value
 
 
 def validate_secondary_manifest(value: Any) -> None:
     """Validate the separate frozen panel; never broaden the primary A–D validator."""
     instructions = _preparation().instructions
+    version = value.get("version") if type(value) is dict else None
+    source_field = "primary_exclusion" if version == 2 else "primary_manifest"
 
     keys(
         value,
@@ -238,13 +256,13 @@ def validate_secondary_manifest(value: Any) -> None:
             "panel",
             "shard_size",
             "requests",
-            "primary_manifest",
+            source_field,
         },
         "secondary manifest",
     )
     if (
-        type(value["version"]) is not int
-        or value["version"] != 1
+        type(version) is not int
+        or version not in {1, 2}
         or value["method_id"] != METHOD
         or value["purpose"] != "evaluation"
     ):
@@ -253,11 +271,20 @@ def validate_secondary_manifest(value: Any) -> None:
     model_contract(value["model"])
     if canonical(value["settings"]) != canonical(SETTINGS) or value["instructions"] != instructions():
         raise ValueError("secondary settings/instructions differ from versioned preparation")
-    keys(value["primary_manifest"], {"path", "sha256", "manifest_sha256"}, "primary manifest reference")
-    if value["primary_manifest"]["path"] != PRIMARY_PATH:
-        raise ValueError("primary source must use the fixed evaluation freeze path")
-    sha(value["primary_manifest"]["sha256"])
-    sha(value["primary_manifest"]["manifest_sha256"])
+    if version == 1:
+        keys(value["primary_manifest"], {"path", "sha256", "manifest_sha256"}, "primary manifest reference")
+        if value["primary_manifest"]["path"] != PRIMARY_PATH:
+            raise ValueError("primary source must use the fixed evaluation freeze path")
+        sha(value["primary_manifest"]["sha256"])
+        sha(value["primary_manifest"]["manifest_sha256"])
+    else:
+        exclusion = value["primary_exclusion"]
+        keys(exclusion, {"path", "sha256", "run_id", "authorization_sha256"}, "primary exclusion reference")
+        sha(exclusion["sha256"])
+        sha(exclusion["authorization_sha256"])
+        text(exclusion["run_id"])
+        if exclusion["path"] != PRIMARY_EXCLUSION_PATH or exclusion["run_id"] == value["run_id"]:
+            raise ValueError("fresh panel requires a distinct run and fixed primary exclusion record")
     size = value["shard_size"]
     if (
         type(size) is not int
@@ -289,13 +316,13 @@ def validate_secondary_manifest(value: Any) -> None:
         ):
             raise ValueError("secondary request identity differs")
         reuse = row["reuse"]
-        if row["condition"] in {"A", "B1"}:
+        if version == 1 and row["condition"] in {"A", "B1"}:
             keys(reuse, {"request_id", "ordinal"}, "required A/B reuse")
             text(reuse["request_id"])
             if type(reuse["ordinal"]) is not int or reuse["ordinal"] < 0:
                 raise ValueError("invalid primary reuse ordinal")
         elif reuse is not None:
-            raise ValueError("all 180 non-A/B cells require explicit new calls")
+            raise ValueError("this panel cell requires an explicit new call")
         text(row["prompt"])
         tokens = row["prompt_token_ids"]
         if type(tokens) is not list or not tokens or any(type(n) is not int or n < 0 for n in tokens):
@@ -339,12 +366,73 @@ def _ordinary_path(root: Path, relative: str) -> None:
             raise ValueError("symlinked secondary evidence path")
 
 
+def _reject_excluded_primary(authority: dict[str, Any]) -> None:
+    """Refuse the permanent exclusion in retained original generation authority."""
+    if any(ref.get("path") == PRIMARY_EXCLUSION_PATH for ref in authority.get("evidence", [])):
+        raise ValueError("primary run permanently excluded from panel reuse")
+
+
+def _original_primary_authorization(
+    root: Path, primary: dict[str, Any], file_sha: str, *, authorization_sha: str | None = None
+) -> dict[str, Any]:
+    _ordinary_path(root, PRIMARY_AUTHORIZATION)
+    authorization, identity = read_record(root, PRIMARY_AUTHORIZATION)
+    if (
+        type(authorization) is not dict
+        or authorization.get("purpose") != primary["purpose"]
+        or authorization.get("manifest_sha256") != file_sha
+        or (authorization_sha is not None and authorization_sha != identity)
+    ):
+        raise ValueError("original primary authorization differs from manifest")
+    return authorization
+
+
+def _reject_recorded_primary_exclusion(root: Path, primary: dict[str, Any], file_sha: str) -> None:
+    """Use preserved original authority if present without requiring it in legacy layouts."""
+    _ordinary_path(root, PRIMARY_AUTHORIZATION)
+    if (root / PRIMARY_AUTHORIZATION).exists():
+        _reject_excluded_primary(_original_primary_authorization(root, primary, file_sha))
+
+
+def _verify_primary_exclusion(root: Path, manifest: dict[str, Any], authority: dict[str, Any]) -> None:
+    """Verify the frozen exclusion and its two original manifest/authorization bindings."""
+    reference = {key: manifest["primary_exclusion"][key] for key in ("path", "sha256")}
+    if reference not in authority["evidence"]:
+        raise ValueError("fresh panel authorization must bind the primary exclusion record")
+    _ordinary_path(root, PRIMARY_EXCLUSION_PATH)
+    _ordinary_path(root, PRIMARY_PATH)
+    primary, primary_file_sha = read_record(root, PRIMARY_PATH, limit=MANIFEST_LIMIT)
+    validate_manifest(primary)
+    authorization = _original_primary_authorization(
+        root,
+        primary,
+        primary_file_sha,
+        authorization_sha=manifest["primary_exclusion"]["authorization_sha256"],
+    )
+    if reference not in authorization["evidence"]:
+        raise ValueError("exclusion absent from original primary authorization")
+    expected = {
+        "version": 1,
+        "evidence_type": PRIMARY_EXCLUSION_EVIDENCE,
+        "run_id": primary["run_id"],
+        "manifest_sha256": digest(primary),
+    }
+    exclusion, identity = read_record(root, PRIMARY_EXCLUSION_PATH)
+    if (
+        primary["purpose"] != "evaluation"
+        or type(exclusion) is not dict
+        or type(exclusion.get("version")) is not int
+        or exclusion != expected
+        or identity != reference["sha256"]
+        or primary["run_id"] != manifest["primary_exclusion"]["run_id"]
+    ):
+        raise ValueError("primary exclusion must identify the exact frozen run")
+
+
 def _admit_secondary(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[int, dict[str, Any]]]:
     for path in (
         f"{GATE}/generation-authorization.json",
         f"{GATE}/generation-manifest.json",
-        PRIMARY_PATH,
-        INDEX_PATH,
     ):
         _ordinary_path(root, path)
     manifest, authority = _authorize_records(root, "evaluation", GATE, secondary_manifest_digest)
@@ -354,11 +442,6 @@ def _admit_secondary(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[i
         or manifest["model"]["id"] != research["primary"]["model"]
     ):
         raise ValueError("secondary panel must use the registered primary model")
-    primary, primary_file_sha = read_record(root, PRIMARY_PATH, limit=MANIFEST_LIMIT)
-    if primary_file_sha != manifest["primary_manifest"]["sha256"]:
-        raise ValueError("frozen primary manifest bytes changed")
-    _primary_reuse(manifest, primary)
-    primary_identity = digest(primary)
     freeze = []
     references = {ref["path"]: ref["sha256"] for ref in authority["evidence"]}
     for path, expected_sha in references.items():
@@ -378,6 +461,17 @@ def _admit_secondary(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[i
         raise ValueError(
             "reviewed actual secondary freeze, human/run evidence and compute preflight required"
         )
+    if manifest["version"] == 2:
+        _verify_primary_exclusion(root, manifest, authority)
+        return manifest, authority, {}
+    _ordinary_path(root, PRIMARY_PATH)
+    _ordinary_path(root, INDEX_PATH)
+    primary, primary_file_sha = read_record(root, PRIMARY_PATH, limit=MANIFEST_LIMIT)
+    if primary_file_sha != manifest["primary_manifest"]["sha256"]:
+        raise ValueError("frozen primary manifest bytes changed")
+    _reject_recorded_primary_exclusion(root, primary, primary_file_sha)
+    _primary_reuse(manifest, primary)
+    primary_identity = digest(primary)
     index, index_sha = read_record(root, INDEX_PATH)
     if references.get(INDEX_PATH) != index_sha:
         raise ValueError("secondary authorization must bind the post-primary reuse receipt inventory")
@@ -414,6 +508,9 @@ def _admit_secondary(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[i
             raise ValueError("missing primary source receipt")
         relative = f"records/runs/generations/{primary_identity}/{original['ordinal']:08d}"
         _ordinary_path(root, relative)
+        _ordinary_path(root, f"{relative}/attempt.json")
+        attempt, _ = read_record(root, f"{relative}/attempt.json")
+        _reject_excluded_primary(attempt.get("authority", {}))
         receipt = completed(root / relative, original, primary_identity, receipt_sha256=source_sha)
         if receipt["status"] != "completed":
             raise ValueError("primary infrastructure failure cannot be reused or resampled")

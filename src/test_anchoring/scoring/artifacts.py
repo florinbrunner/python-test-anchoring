@@ -23,8 +23,14 @@ from ..analysis.paired import (
 from ..execution.contract import ExecutionEvidence as RunnerEvidence
 from ..inference.adapter import MANIFEST_LIMIT, completed, unique_object
 from ..inference.manifest import CONDITIONS, digest, keys, sha, validate_manifest
+from ..inference.response_envelope import _context
 from ..inference.response_envelope import verify as verify_admission
-from ..inference.secondary import _primary_reuse, validate_secondary_manifest
+from ..inference.secondary import (
+    _primary_reuse,
+    _reject_excluded_primary,
+    _reject_recorded_primary_exclusion,
+    validate_secondary_manifest,
+)
 from .records import EvaluationRecord, ExecutionEvidence, score_suite
 
 LIMIT = 4 * 1024 * 1024
@@ -144,11 +150,19 @@ def collect(
         raise ValueError("primary A/B-only scoring requires a version-3 held-out primary plan")
     if secondary:
         validate_secondary_manifest(manifest)
-        primary, _ = pinned(
-            root, {k: manifest["primary_manifest"][k] for k in ("path", "sha256")}, limit=MANIFEST_LIMIT
-        )
-        _primary_reuse(manifest, primary)
-        originals = {r["request_id"]: r for r in primary["requests"]}
+        if manifest["version"] == 2:
+            if version not in {2, 3} or plan["primary_response_context"] is not None:
+                raise ValueError("fresh panel requires its own prospective response context only")
+            verified, _ = _context(root, plan["response_context"])
+            if verified != manifest:
+                raise ValueError("fresh panel response context differs from scoring manifest")
+            originals = {}
+        else:
+            reference = {k: manifest["primary_manifest"][k] for k in ("path", "sha256")}
+            primary, primary_file_sha = pinned(root, reference, limit=MANIFEST_LIMIT)
+            _reject_recorded_primary_exclusion(root, primary, primary_file_sha)
+            _primary_reuse(manifest, primary)
+            originals = {r["request_id"]: r for r in primary["requests"]}
     else:
         validate_manifest(manifest)
         primary, originals = {}, {}
@@ -229,8 +243,19 @@ def collect(
             source_request = originals[request["reuse"]["request_id"]]
             source_manifest_sha = digest(primary)
         directory = ordinary(root, row["directory"], directory=True)
+        attempt_path = ordinary(root, f"{row['directory']}/attempt.json")
+        if attempt_path.stat().st_size > MANIFEST_LIMIT:
+            raise ValueError("generation artifact size bound")
+        attempt, _ = (
+            pinned(root, {"path": f"{row['directory']}/attempt.json", "sha256": row["attempt_sha256"]})
+            if version in {2, 3}
+            else (json.loads(attempt_path.read_text()), "")
+        )
+        attempt_authority = attempt.get("authority", {})
+        if secondary and request["reuse"] is not None:
+            _reject_excluded_primary(attempt_authority)
         # Bound and reject symlinks before the existing exact completion reader.
-        for name in ("attempt.json", "receipt.json", "backend-output.json"):
+        for name in ("receipt.json", "backend-output.json"):
             file = ordinary(root, f"{row['directory']}/{name}")
             if file.stat().st_size > MANIFEST_LIMIT:
                 raise ValueError("generation artifact size bound")
@@ -251,12 +276,7 @@ def collect(
             if receipt["status"] != "completed"
             else "assessment_missing",
         )
-        attempt, _ = (
-            pinned(root, {"path": f"{row['directory']}/attempt.json", "sha256": row["attempt_sha256"]})
-            if version in {2, 3}
-            else (json.loads((directory / "attempt.json").read_text()), "")
-        )
-        timing = attempt.get("authority", {}).get("review_timing")
+        timing = attempt_authority.get("review_timing")
         if (
             version == 3
             and (type(timing) is not dict or timing.get("freeze") != plan["review_timing"]["freeze"])

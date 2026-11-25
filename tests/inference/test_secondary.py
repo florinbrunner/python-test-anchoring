@@ -16,6 +16,8 @@ from src.test_anchoring.inference.secondary import (
     GATE,
     INDEX_PATH,
     METHOD,
+    PRIMARY_AUTHORIZATION,
+    PRIMARY_EXCLUSION_PATH,
     _preparation,
     authorize_secondary,
     make_secondary_manifest,
@@ -129,6 +131,109 @@ def activate_secondary(root, manifest, primary):
     )
 
 
+def freeze_primary_exclusion(root, primary):
+    approval = json.loads((root / PRIMARY_AUTHORIZATION).read_text())
+    evidence = record(
+        root,
+        PRIMARY_EXCLUSION_PATH,
+        {
+            "version": 1,
+            "evidence_type": "primary_panel_reuse_exclusion",
+            "run_id": primary["run_id"],
+            "manifest_sha256": digest(primary),
+        },
+    )
+    original = record(root, PRIMARY_AUTHORIZATION, approval | {"evidence": [*approval["evidence"], evidence]})
+    return evidence | {"run_id": primary["run_id"], "authorization_sha256": original["sha256"]}
+
+
+def fresh_panel(root):
+    primary, args = panel_fixture()
+    activate_fixture(root, primary)
+    return make_secondary_manifest(
+        run_id=args["run_id"],
+        model=args["model"],
+        panel=args["panel"],
+        tokenizer=args["tokenizer"],
+        shard_size=3,
+        primary_exclusion=freeze_primary_exclusion(root, primary),
+    )
+
+
+def activate_fresh_panel(root, manifest, *, extra_evidence=()):
+    manifest_ref = record(root, f"{GATE}/generation-manifest.json", manifest)
+    primary_approval = json.loads((root / PRIMARY_AUTHORIZATION).read_text())
+    freeze = record(
+        root,
+        f"{GATE}/actual-freeze.json",
+        {
+            "evidence_type": "secondary_freeze",
+            "method_id": METHOD,
+            "frozen": True,
+            "manifest_sha256": manifest_ref["sha256"],
+        },
+    )
+    return record(
+        root,
+        f"{GATE}/generation-authorization.json",
+        primary_approval
+        | {
+            "manifest_sha256": manifest_ref["sha256"],
+            "evidence": [*primary_approval["evidence"], freeze, *extra_evidence],
+        },
+    )
+
+
+class FreshSecondaryTests(unittest.TestCase):
+    def test_a_and_b1_are_own_attempts_with_no_primary_outputs_or_reuse_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = fresh_panel(root)
+            activate_fresh_panel(root, manifest)
+            self.assertEqual(len(manifest["requests"]), 252)
+            self.assertTrue(all(row["reuse"] is None for row in manifest["requests"]))
+            self.assertNotIn("primary_manifest", manifest)
+            backend = FakeBackend()
+            for shard, condition in enumerate(("A", "B1")):
+                receipts = run_secondary_shard(root, shard=shard, backend_factory=lambda _: backend)
+                self.assertEqual(
+                    [r["request_id"] for r in receipts],
+                    [r["request_id"] for r in manifest["requests"] if r["condition"] == condition][:3],
+                )
+                self.assertEqual([r["status"] for r in receipts], ["completed"] * 3)
+            self.assertEqual(len(backend.calls), 6)
+            self.assertFalse((root / "records/runs/generations").exists())
+            self.assertFalse((root / INDEX_PATH).exists())
+            run_secondary_shard(root, shard=0, backend_factory=lambda _: backend)
+            self.assertEqual(len(backend.calls), 6)
+
+    def test_fresh_route_refuses_reuse_and_same_run_id(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = fresh_panel(root)
+            for change in ("reuse", "same run"):
+                tampered = deepcopy(manifest)
+                if change == "reuse":
+                    tampered["requests"][0]["reuse"] = {"request_id": "legacy", "ordinal": 0}
+                else:
+                    tampered["primary_exclusion"]["run_id"] = tampered["run_id"]
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    validate_secondary_manifest(tampered)
+
+    def test_fresh_route_requires_original_primary_authorization_to_bind_exclusion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = fresh_panel(root)
+            activate_fresh_panel(root, manifest)
+            approval = json.loads((root / PRIMARY_AUTHORIZATION).read_text())
+            approval["evidence"] = [
+                ref for ref in approval["evidence"] if ref["path"] != PRIMARY_EXCLUSION_PATH
+            ]
+            record(root, PRIMARY_AUTHORIZATION, approval)
+            with self.assertRaisesRegex(ValueError, "original primary authorization differs"):
+                authorize_secondary(root)
+
+
 class SecondaryTests(unittest.TestCase):
     base: tempfile.TemporaryDirectory[str]
     base_root: Path
@@ -193,6 +298,22 @@ class SecondaryTests(unittest.TestCase):
             (self.output / "00000006/suite.py").read_bytes(), b"```python\nnot valid Python\n```\n"
         )
 
+    def test_legacy_matching_does_not_override_primary_exclusion(self):
+        freeze_primary_exclusion(self.root, self.primary)
+        with self.assertRaisesRegex(ValueError, "permanently excluded"):
+            self.run_panel()
+        self.assertEqual(self.factories, [])
+        self.assertFalse(self.output.exists())
+
+    def test_legacy_blocks_exclusion_retained_in_attempt_authority(self):
+        attempt_file = self.sources / "00000000/attempt.json"
+        attempt = json.loads(attempt_file.read_text())
+        attempt["authority"]["evidence"].append({"path": PRIMARY_EXCLUSION_PATH, "sha256": "a" * 64})
+        attempt_file.write_bytes(canonical(attempt))
+        with self.assertRaisesRegex(ValueError, "permanently excluded"):
+            self.run_panel()
+        self.assertEqual(self.factories, [])
+
     def test_missing_late_primary_completion_blocks_every_new_call(self):
         (self.sources / "00000071/receipt.json").unlink()
         with self.assertRaises(ValueError):
@@ -229,6 +350,9 @@ class SecondaryTests(unittest.TestCase):
     def test_reuse_only_shard_constructs_no_backend_and_primary_path_stays_strict(self):
         manifest = make_secondary_manifest(**(self.args | {"shard_size": 3}))
         activate_secondary(self.root, manifest, self.primary)
+        # Historical reuse layouts retain source attempts and receipts without
+        # necessarily copying the once-reviewed primary authorization file.
+        (self.root / PRIMARY_AUTHORIZATION).unlink()
         self.assertEqual(len(self.run_panel()), 3)
         self.assertEqual(self.factories, [])
         with self.assertRaises(ValueError):
