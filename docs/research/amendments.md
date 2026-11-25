@@ -326,6 +326,13 @@ progress chat on November 24 Eastern time. The
 [approval receipt](../../records/curation/primary-first-amendment/owner-approval.json)
 binds the [exact policy](../../records/curation/primary-first-amendment/policy-v1.md).
 
+The change protects the December 3 primary comparison while matching and donor
+review continue. Development pilot outputs were already observed and retain their
+original scope and request IDs. The held-out evaluation was disabled, with no
+held-out generation or exposure in verified project custody at this decision.
+No existing request IDs are affected. T013 will identify future affected requests
+in the full frozen manifest and bind the exclusion to its exact run and manifest.
+
 Freeze all 1,200 planned Llama cells, then prioritize the 600 registered A/B
 requests. Predeclare that none of the primary run's outputs can supply the panel.
 The separate panel, if feasible after C/D is prioritized, uses fresh A/B
