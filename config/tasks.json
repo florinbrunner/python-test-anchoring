@@ -342,14 +342,14 @@
       "T008",
       "T009",
       "T010",
-      "T012",
       "T027",
       "T040",
       "T041",
       "T060",
       "T067",
-      "T066",
-      "T073"
+      "T073",
+      "T075",
+      "T076"
     ],
     "allowed_paths": [
       "config/research.json",
@@ -364,9 +364,9 @@
     ],
     "acceptance": [
       "Lead approves the complete pre-output technical protocol/material freeze and precise revisions/software/hardware/request shards; T059 permits pending MBPP verdicts only under its prospective freeze and batch quarantine, with T011/T061 actual human acceptance still required before release/final analysis",
-      "Require complete T060 automated technical evidence for all 20 development tasks; T067 reviewed isolated request evidence covering all 100 exact evaluation materials and prepared B2 candidates; and T066 qualification of every applicable actual final-panel B2 and donor. Before adopting T067 evidence, reverify the private checksum and all applicable source, domain, material, input and runtime bindings against the frozen materials. A missing or changed primary binding blocks this freeze pending reviewed technical qualification. T064 remains incomplete, its postflight was not adopted, and T067 supplies neither actual final-panel readiness nor human verdicts.",
-      "Bind T012's actual panel and assignments, T009's versioned prompt contract and T027's reviewed integration to actual tokenizer revisions/files, chat template, fully rendered token counts, matching residuals and environment hashes; verify every prompt fits 8192 total context with 4096 output tokens before generation; actual panel tasks, B2 materials, donors, assignments, counterbalanced order, matching criteria and exact reuse identities must freeze before the earliest original A/B output reused by that panel",
-      "Before the first primary output, freeze secondary methods, scientifically justified targets and caps, deterministic selection, mutation operators, eligibility and exclusions for all promised secondary work; actual hidden-mutant and BugsInPy artifact bytes may follow under the approved staged-freeze quarantine, without reducing scientific scope",
+      "Require T060 automated technical evidence for all 20 development tasks and T076 adoption of all 100 exact primary evaluation materials. Reverify the private T067 checksum and all applicable source, domain, material, input and runtime bindings; require separate reviewed exact qualification for changed materials. Preserve the incomplete T064 attempt. Neither prepared B2 evidence nor final-panel qualification supplies primary material or human acceptance.",
+      "Freeze the full 1200-cell A/B/C/D schedule and its 600-cell primary A/B projection. Bind the model, exact tokenizer files and revision, chat template, rendered prompt bytes and token IDs, context/output limits and environment. Keep A/B and C/D in separate shards. Before any primary output, hash-bind the permanent exclusion of this primary run's outputs from any matched-panel reuse. Panel eligibility, donors, matching and T066 qualification remain prerequisites for later panel generation.",
+      "Before the first primary output, freeze secondary methods, justified targets and caps, deterministic selection, mutation operators, eligibility and exclusions. Preserve blind secondary preparation and record any deferral under the November 24 primary-first amendment. Freeze actual secondary artifacts before their own outputs.",
       "Record any observed development/evaluation data before changes; hash all artifacts",
       "Resolve over-limit collection, nondeterminism, attribution rules and inclusive budget before eval",
       "Enable evaluation only by reviewed config change; unchanged primary or explicit dated deviation"
@@ -377,7 +377,7 @@
   },
   {
     "id": "T014",
-    "title": "Run primary Llama A/B and C/D evaluation",
+    "title": "Run the first 600 held-out Llama A/B requests",
     "lane": "inference",
     "human_owner": "Christopher",
     "priority": "P1",
@@ -392,9 +392,9 @@
       "gpu:ice"
     ],
     "acceptance": [
-      "1200 generation requests (100 x 4 x 3); recorded outputs immutable; one GPU at a time",
+      "Run only the 600 planned Llama A/B requests across all 100 held-out tasks and seeds 11, 22 and 33 from the complete frozen 1200-cell schedule. Keep C/D accounted for and launch only the approved A/B shards on one GPU at a time.",
       "Charge startup, replay and failures; check forecast before every shard",
-      "Complete manifest without outcome-based filtering, no evaluator feedback to generator"
+      "Preserve exact materials, conditions, settings, acquisition order, immutable receipts and all A/B expected cells. Enforce primary exclusion from panel reuse, batch-specific outcome quarantine, and no evaluator feedback or outcome-based filtering. C/D completion is tracked separately."
     ],
     "gate": "Approved evaluation manifest and GPU reservation",
     "milestone": "M3",
@@ -408,7 +408,9 @@
     "priority": "P1",
     "depends_on": [
       "T013",
-      "T014"
+      "T014",
+      "T066",
+      "T077"
     ],
     "allowed_paths": [
       "records/runs/**",
@@ -418,9 +420,10 @@
       "gpu:ice"
     ],
     "acceptance": [
-      "252 panel generations across 7 conditions; reuse 72 exact A/B cells, 180 additional calls if approved 12-task design fits",
+      "Generate 252 separately frozen panel cells across 12 tasks, seven conditions and three seeds, including up to 72 fresh A/B comparators generated for that panel. Never reuse the primary study outputs. Proceed only if measured capacity fits after prioritizing C/D and the separate exact manifest and inclusive budget are approved.",
       "Both matched controls at both doses, variants remain alternative listings with same interface",
-      "Fixed B1 endpoint; separate B2 and task-level means; do not inflate sample size with variants"
+      "Fixed B1 endpoint; separate B2 and task-level means; do not inflate sample size with variants",
+      "Preserve human eligibility and donor suitability, exact tokenizer matching, balanced assignments and blind artifact selection before any panel output. Record deferral if the confirmed capacity does not fit."
     ],
     "gate": "Approved secondary manifest and inclusive budget",
     "milestone": "M3",
@@ -492,7 +495,8 @@
       "T010",
       "T016",
       "T017",
-      "T042"
+      "T042",
+      "T078"
     ],
     "allowed_paths": [
       "records/scores/**",
@@ -1921,8 +1925,8 @@
     "human_owner": "Aarnav",
     "priority": "P1",
     "depends_on": [
-      "T012",
-      "T059"
+      "T059",
+      "T076"
     ],
     "allowed_paths": [
       "records/curation/**",
@@ -1933,7 +1937,7 @@
       "evaluation-human-review"
     ],
     "acceptance": [
-      "Two distinct actual humans independently review all 100 evaluation task specifications/domains, references, designated defects and witnesses bound to immutable T012 materials; agent engineering evidence never substitutes, preserve independent content-bound verdicts before adjudication, and retain every disagreement/exposure record",
+      "Two distinct actual humans independently review all 100 evaluation task specifications/domains, references, designated defects and witnesses bound to immutable adopted primary materials; agent engineering evidence never substitutes, preserve independent content-bound verdicts before adjudication, and retain every disagreement/exposure record",
       "Withhold each pending batch generated suites, scores and outcome summaries through all material verdicts and disputes; record accidental exposure and reject an exposed person as a required blinded reviewer for the affected task, using existing review records and procedural custody",
       "Release original prospective generations only after both authentic approvals of unchanged materials and resolved disputes; critical findings invalidate the entire affected material version across every paired condition/seed/model, stop remaining affected calls, preserve planned/attempted cells and the planned 100-task denominator, and require prospective new versions plus ordinary authority for any revisions",
       "Keep T011 actual 20-task human acceptance, additional BugsInPy reviews and assertion audits mandatory; no final primary estimate with unresolved reviews/eligibility/expected cells, no quiet exclusion/replacement/repair/regeneration or historical promotion, and make check/make audit plus exact-head review"
@@ -2372,5 +2376,122 @@
     "gate": null,
     "milestone": "M3",
     "issue": 208
+  },
+  {
+    "id": "T075",
+    "title": "Implement the approved primary-first policy",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T059",
+      "T062"
+    ],
+    "allowed_paths": [
+      "docs/research/protocol.md",
+      "docs/research/amendments.md",
+      "docs/research/feedback-design.md",
+      "records/curation/primary-first-amendment/**"
+    ],
+    "resources": [
+      "protocol-freeze"
+    ],
+    "acceptance": [
+      "Bind Florin's November 24 native approval to the exact prospective protocol text. Protect all 100 held-out Llama A/B tasks and seeds 11, 22 and 33 as the December 3 priority while freezing all 1200 A/B/C/D requests. Preserve exact materials, prompts, model settings, scoring, decision rule and the existing two-human review overlap and batch quarantine. Permanently exclude primary outputs from matched-panel reuse before generation.",
+      "Prioritize C/D next. Any separately authorized panel retains its 12-task, seven-condition design, human eligibility and donor reviews, exact tokenizer matching and blind preparation. Generate its own up to 72 comparators. Defer panel, Mistral or BugsInPy if measured capacity does not fit and report omissions. A/B alone does not identify a mechanism. Keep automated assistance to evidence preparation and triage.",
+      "Use the December 1 evidence cutoff. If primary expected cells or required verdicts are unresolved, report the verified evidence that can be released as preliminary. Preserve earlier protocols, exposure, raw artifacts and results. This change grants no compute, model download, external correspondence or submission authority. Run make check and make audit and obtain independent exact-head review."
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": null
+  },
+  {
+    "id": "T076",
+    "title": "Adopt the exact qualified primary materials independently of the panel",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T060",
+      "T067"
+    ],
+    "allowed_paths": [
+      "records/curation/evaluation-v1/**",
+      "scripts/curation/**",
+      "src/test_anchoring/data/**",
+      "tests/data/**",
+      "tests/curation/**",
+      "scripts/quality.py",
+      "tests/test_repository_policy.py",
+      "docs/research/dataset.md",
+      "docs/research/data-contract.md",
+      "docs/operations/curation-validation.md"
+    ],
+    "resources": [
+      "primary-material-adoption"
+    ],
+    "acceptance": [
+      "Adopt the exact independently reviewed 100 primary materials and the matching domain and typed-input support from the retained T012 packet on a separate owned branch. Preserve source provenance, original inputs, selection/disjointness, exposure records, allowlists, and rejected or superseded versions. Do not write PR 207 or transfer T012 custody. Coordinate overlapping paths with the current author before any push.",
+      "Reverify exact primary T067 qualification and custody bindings for all unchanged materials. Bind the separately approved, independently technically qualified Mbpp/116 v2 to its exact current material, witness and tokenizer evidence. Stop on any unresolved technical identity or qualification gap. This adoption grants no final-panel status or human scientific verdict, and does not complete T012, T064 or T066.",
+      "Use inert qualification evidence checks and synthetic fixtures. Keep all full freeze, review, quarantine, oracle, isolation and separate budget/launch requirements. Run make check and make audit, and obtain independent exact-head review. No execution or additional compute authority."
+    ],
+    "gate": null,
+    "milestone": "M2",
+    "issue": null
+  },
+  {
+    "id": "T077",
+    "title": "Prepare separately generated matched-panel comparators",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T027",
+      "T075"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/secondary.py",
+      "src/test_anchoring/inference/response_envelope.py",
+      "src/test_anchoring/scoring/artifacts.py",
+      "tests/inference/**",
+      "tests/scoring/**",
+      "docs/research/feedback-design.md",
+      "docs/operations/artifact-scoring.md"
+    ],
+    "resources": [
+      "secondary-comparator-preparation"
+    ],
+    "acceptance": [
+      "Provide a separate panel manifest and immutable response provenance for all 252 cells with fresh A/B comparators. Refuse use of primary-first outputs as reused panel cells, including when their prompt/model identities match. Preserve the historical reuse pathway for historical manifests and artifacts.",
+      "Keep 12 tasks, three per category, seven conditions, three seeds, human eligibility and exact tokenizer matches. Keep separate material and donor qualification, assignments, blind preparation and prospective freeze before panel outputs. Exercise the actual generation and scoring entry points on inert fixtures.",
+      "Do not activate generation or modify primary scoring. Run make check and make audit, and obtain independent exact-head review. Separate exact manifest and inclusive compute approval remain required."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
+  },
+  {
+    "id": "T078",
+    "title": "Run the deferred Llama C/D shards after primary A/B",
+    "lane": "inference",
+    "human_owner": "Christopher",
+    "priority": "P1",
+    "depends_on": [
+      "T014"
+    ],
+    "allowed_paths": [
+      "records/runs/**",
+      "docs/research/run-ledger.md"
+    ],
+    "resources": [
+      "gpu:ice"
+    ],
+    "acceptance": [
+      "Prioritize the 600 C/D requests after A/B. Admit only explicitly approved C/D shards from the same unchanged 1200-cell freeze, on one GPU at a time under a separate inclusive budget decision.",
+      "Preserve materials, settings, prompts, seeds, raw artifacts, provenance and denominators. Record any incomplete or deferred work under the approved primary-first policy. Never backfill an infrastructure failure silently."
+    ],
+    "gate": "Approved C/D shards and inclusive budget",
+    "milestone": "M3",
+    "issue": null
   }
 ]
