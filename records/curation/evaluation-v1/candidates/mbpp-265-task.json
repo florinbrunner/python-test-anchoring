@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Split the input list into step residue-position groups. Return exactly step lists: group i contains the original elements at positions i, i+step, i+2*step, and so on, in order, for i from zero through step-1. Empty groups are retained. step is an exact positive Python int, excluding bool, and list contents are finite acyclic primitive JSON-like data.",
+    "signature": "list_split(S: list, step: int) -> list",
+    "domain": {
+      "id": "evaluation_json_list_positive_stride_v1",
+      "description": "One list of finite acyclic primitive JSON-like values and one exact positive integer stride, excluding bool; mathematical size/stride has no task-specific ceiling, while qualification resources and witness transport remain separate."
+    },
+    "output": "A list of exactly step ordered residue-position sublists.",
+    "task_id": "Mbpp/265",
+    "split": "evaluation",
+    "entry_point": "list_split",
+    "imports": [
+      "from implementation import list_split"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef list_split(S, step):\n    return [S[i::step] for i in range(step)]\n",
+    "designated_bug": {
+      "id": "mbpp-265-designated-v1",
+      "category": "collection",
+      "source": "\ndef list_split(S, step):\n    return [S[i::step] for i in range(step)][::-1]\n",
+      "faulty_rule": "Reverses the order of the residue-position groups."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        2
+      ],
+      "expected": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "buggy_expected": [
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "independent_reason": "Stride two puts positions zero and two in the first group [1,3], and positions one and three in the second [2,4]. Reversing the outer list swaps these groups."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/265"
+    ]
+  },
+  "reviews": []
+}

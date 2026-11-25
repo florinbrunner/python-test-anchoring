@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return whether the product of the integers in nonempty arr is even. Equivalently, return True if any entry is even, including zero; otherwise False. Negative integers follow ordinary divisibility by two. Accept exact integers, excluding bool, and do not mutate input.",
+    "signature": "is_product_even(arr: list[int]) -> bool",
+    "domain": {
+      "id": "evaluation_nonempty_integer_list_to_boolean_v1",
+      "description": "One nonempty exact list of exact integers, excluding bool, without semantic size/magnitude bounds; exact Boolean output."
+    },
+    "output": "True exactly when at least one list entry is divisible by two.",
+    "task_id": "Mbpp/804",
+    "split": "evaluation",
+    "entry_point": "is_product_even",
+    "imports": [
+      "from implementation import is_product_even"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef is_product_even(arr): \n    return any(x % 2 == 0 for x in arr)\n",
+    "designated_bug": {
+      "id": "mbpp-804-designated-v2",
+      "category": "conditional",
+      "source": "\ndef is_product_even(arr): \n    return any(x % 2 != 0 for x in arr)\n",
+      "faulty_rule": "Accepts odd entries instead of even entries in the product-parity predicate."
+    },
+    "witness": {
+      "args": [
+        [
+          2
+        ]
+      ],
+      "expected": true,
+      "buggy_expected": false,
+      "independent_reason": "The singleton product is two, which is even. The changed nonzero-remainder predicate rejects this even entry and therefore returns False."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed.",
+      "2026-11-17: Prospective correction after independent static review under unchanged method; old unqualified material bytes/hashes and exposure retained. No qualification, human verdict or model output supplied."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/804"
+    ]
+  },
+  "reviews": []
+}

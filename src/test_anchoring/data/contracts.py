@@ -25,6 +25,9 @@ from .domains import (
 )
 
 HUMANS = {"AarnavSawant", "clinder2", "florinbrunner"}
+BUGGY_WITNESS_EXCEPTIONS = frozenset(
+    {"IndexError", "KeyError", "ZeroDivisionError", "TypeError", "ValueError", "OverflowError"}
+)
 PUBLIC = {"task_id", "split", "specification", "entry_point", "signature", "imports", "domain", "output"}
 PRIVATE = {
     "reference",
@@ -107,17 +110,25 @@ class DataTask:
             raise ValueError("Unknown defect category")
         source(bug["source"], public["entry_point"], displayed=True)
         witness = evaluator["witness"]
-        exact_keys(witness, {"args", "expected", "buggy_expected", "independent_reason"}, "witness")
+        exception_witness = isinstance(witness, dict) and "buggy_exception" in witness
+        outcome_key = "buggy_exception" if exception_witness else "buggy_expected"
+        exact_keys(witness, {"args", "expected", outcome_key, "independent_reason"}, "witness")
         domain_id = public["domain"]["id"]
         args = decode_witness(domain_id, witness["args"], arguments=True)
         if not self.in_domain(args):
             raise ValueError("Witness is outside the declared domain")
-        outputs = [decode_witness(domain_id, witness[key]) for key in ("expected", "buggy_expected")]
+        output_keys = ("expected",) if exception_witness else ("expected", "buggy_expected")
+        outputs = [decode_witness(domain_id, witness[key]) for key in output_keys]
         if not all(accepts_output(domain_id, value) for value in outputs):
             raise ValueError("Witness outputs must match the registered result type")
-        same = outputs[0] == outputs[1] if domain_id == LEGACY_DOMAIN else same_typed_value(*outputs)
-        if same:
-            raise ValueError("Witness must distinguish reference and designated bug")
+        if exception_witness:
+            exception = witness["buggy_exception"]
+            if type(exception) is not str or exception not in BUGGY_WITNESS_EXCEPTIONS:
+                raise ValueError("Buggy witness exception must be an allowlisted built-in type")
+        else:
+            same = outputs[0] == outputs[1] if domain_id == LEGACY_DOMAIN else same_typed_value(*outputs)
+            if same:
+                raise ValueError("Witness must distinguish reference and designated bug")
         text(witness["independent_reason"], "independent witness reasoning")
         provenance = evaluator["provenance"]
         exact_keys(

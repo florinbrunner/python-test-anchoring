@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Scan the string from left to right and return the first character encountered that has already appeared earlier in the scan. Thus the earliest second occurrence determines the answer. Return None if no character repeats. Character identity and positions use Unicode code points.",
+    "signature": "first_repeated_char(str1: str) -> str | None",
+    "domain": {
+      "id": "evaluation_string_to_optional_character_v1",
+      "description": "One Python string, including empty and arbitrary Unicode code points."
+    },
+    "output": "One repeated character as a length-one string, or None when no repeat exists.",
+    "task_id": "Mbpp/602",
+    "split": "evaluation",
+    "entry_point": "first_repeated_char",
+    "imports": [
+      "from implementation import first_repeated_char"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef first_repeated_char(str1):\n  for index, c in enumerate(str1):\n    if str1[:index + 1].count(c) > 1:\n      return c\n  return None\n",
+    "designated_bug": {
+      "id": "mbpp-602-designated-v1",
+      "category": "boundary",
+      "source": "\ndef first_repeated_char(str1):\n  for index, c in enumerate(str1):\n    if str1[:index + 1].count(c) >= 1:\n      return c\n  return None\n",
+      "faulty_rule": "Accepts one occurrence instead of requiring more than one."
+    },
+    "witness": {
+      "args": [
+        "abb"
+      ],
+      "expected": "b",
+      "buggy_expected": "a",
+      "independent_reason": "Scanning abb first sees a, then b, then a second b; b is the first character detected twice. The inclusive threshold accepts the very first a after one occurrence."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/602"
+    ]
+  },
+  "reviews": []
+}

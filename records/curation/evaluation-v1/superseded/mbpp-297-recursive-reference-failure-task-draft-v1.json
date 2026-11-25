@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Recursively flatten a list whose elements are numbers or lists of the same kind, returning all numeric leaves in left-to-right depth-first order. Preserve every occurrence and numeric value/type. Empty lists contribute no values; input is not mutated.",
+    "signature": "flatten_list(list1: list) -> list[int | float]",
+    "domain": {
+      "id": "evaluation_nested_numeric_list_v1",
+      "description": "One acyclic nested-list tree with exact int or finite float leaves, excluding bool, finite and acyclic with no semantic depth/node ceiling. Witness transport retains primitive nested-list violations without treating them as valid flat outputs."
+    },
+    "output": "A flat ordered list containing the numeric leaves.",
+    "task_id": "Mbpp/297",
+    "split": "evaluation",
+    "entry_point": "flatten_list",
+    "imports": [
+      "from implementation import flatten_list"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef flatten_list(list1):\n\tresult = []\n\tfor item in list1:\n\t\tif isinstance(item, list):\n\t\t\tresult.extend(flatten_list(item))\n\t\telse:\n\t\t\tresult.append(item)\n\treturn result\n",
+    "designated_bug": {
+      "id": "mbpp-297-designated-v1",
+      "category": "conditional",
+      "source": "\ndef flatten_list(list1):\n\tresult = []\n\tfor item in list1:\n\t\tif not (isinstance(item, list)):\n\t\t\tresult.extend(flatten_list(item))\n\t\telse:\n\t\t\tresult.append(item)\n\treturn result\n",
+      "faulty_rule": "Treats lists as scalar leaves rather than recursively flattening them."
+    },
+    "witness": {
+      "args": [
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "buggy_expected": [
+        [
+          1
+        ]
+      ],
+      "independent_reason": "The only nested list contains the numeric leaf one, so flattening produces [1]. The negated type predicate instead appends the entire inner list and returns [[1]]."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed.",
+      "2026-11-17: Static domain QA removed an unsupported authored workload ceiling before technical qualification or any model output; original reference, inputs and witness remain unchanged."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/297"
+    ]
+  },
+  "reviews": []
+}

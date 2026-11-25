@@ -2030,6 +2030,199 @@ def run(args: list[str]) -> None:
     subprocess.run(args, cwd=ROOT, check=True)
 
 
+def evaluation_expected_findings(root: Path) -> dict[str, tuple[str, set[str]]]:
+    """Bind this fixed 100-record handoff and its explicitly retained draft history."""
+    from scripts.curation import evaluation_materials as evaluation
+
+    base = "records/curation/evaluation-v1"
+    if not (root / base / "materials-v1.json").exists():
+        return {}
+    result: dict[str, tuple[str, set[str]]] = {}
+    captured: dict[str, bytes] = {}
+
+    def bound_document(name: str, expected: str) -> Any:
+        if name not in captured:
+            captured[name] = evaluation.read(root, name)
+        raw = captured[name]
+        if evaluation.sha(raw) != expected:
+            raise ValueError("frozen evaluation metadata bytes differ")
+        return evaluation.decode(raw)
+
+    try:
+        # Independently reviewed ed1cfce packet, not a general inventory exemption.
+        fixed = {
+            "materials-v1.json": "sha256:b7797c0eb700e811b5669fd572af3c5b2a066144fad6288e91ec9463aa3c2580",
+            "preinspection-method.json": "sha256:0b47aba0ed4ba22cbafa086bc88882d9eeee28b9da6bed4a65382197cb2b7bce",
+            "exposure.json": "sha256:2cde557e0e5597db1ee28962a581052982ca9b844bc4b3de9b708b2d2d2d1417",
+            "scientific-choices.json": "sha256:3a29b9eec9f21355fc4e8c630031792b0d273c6ae846387a62d0d005e5076e55",
+            "draft-corrections.json": "sha256:60b954ffc7b89ac823955da9ac63b4bac81c93b0679b1336e8d7862772b2910a",
+        }
+        documents = {name: bound_document(f"{base}/{name}", expected) for name, expected in fixed.items()}
+        actual = documents["materials-v1.json"]
+        freeze_name = f"{base}/preinspection-freeze.json"
+        bound_document(freeze_name, "sha256:729e73942c5cb165e9c8baa2c000583a7ad5d8f0bfa18e18efce2cde1ba5f0b6")
+        metadata_fields = {
+            "preinspection-method.json": {
+                "upstream_commit",
+                "compressed_asset_sha256",
+                "id_inventory_canonical_sha256",
+                "proposal_pdf_sha256",
+                "T011_head",
+                "candidate_order_sha256",
+                "decisions_sha256",
+                "development_selector_sha256",
+                "candidate_order_canonical_sha256",
+                "config_secondary_sha256",
+                "revision",
+                "prompt_sha256",
+            },
+            "exposure.json": {"commit"},
+            "scientific-choices.json": {"revision", "prompt_sha256"},
+        }
+        for name, fields in metadata_fields.items():
+            relative = f"{base}/{name}"
+            result[relative] = (fixed[name], fields)
+        for row in actual["materials"]:
+            result[row["record"]["path"]] = (row["record"]["sha256"], {"asset_sha256"})
+
+        def retained_drafts(value: Any) -> None:
+            if type(value) is dict:
+                name, expected = value.get("path"), value.get("sha256")
+                if (
+                    type(name) is str
+                    and name.startswith(f"{base}/superseded/mbpp-")
+                    and type(expected) is str
+                    and name.endswith(".json")
+                ):
+                    record = bound_document(name, expected)
+                    if "evaluator" in record:
+                        result[name] = (expected, {"asset_sha256"})
+                for child in value.values():
+                    retained_drafts(child)
+            elif type(value) is list:
+                for child in value:
+                    retained_drafts(child)
+
+        retained_drafts(documents["draft-corrections.json"])
+        # This exact independently accepted receipt is historical public metadata,
+        # not a general exemption for commit-shaped strings in review documents.
+        review_name = f"{base}/resource-eligibility-review.json"
+        review_sha = "sha256:53dbe77534c6546c2f21f235f0312257240f4f333b9e47fc8b855d6d8e05539f"
+        bound_document(review_name, review_sha)
+        result[review_name] = (
+            review_sha,
+            {
+                "head_observed_at_receipt",
+                "examined_commits",
+                "method_original_commit",
+                "affirmative_freeze_commit",
+            },
+        )
+        static_review_name = f"{base}/static-material-review-v1.json"
+        static_review_sha = "sha256:f90c162f7c52c685f47a7164b09afacace464cbada4d3a99cb259d01c72c2c6e"
+        bound_document(static_review_name, static_review_sha)
+        result[static_review_name] = (static_review_sha, {"reviewed_head"})
+        history_name = f"{base}/historical-data-sources.json"
+        history_sha = "sha256:7636ff65d4ad4252969ec768512906eb93b82167b4ed190e6ee4f6a6ad88585f"
+        history = bound_document(history_name, history_sha)
+        names = {"src/test_anchoring/data/contracts.py", "src/test_anchoring/data/domains.py"}
+        image_binding = history["qualified_image_manifest"]
+        if (
+            history["source_commit"] != "git:50beed7554aed88050cbee77aa01cd934639ed29"
+            or set(history["sources"]) != names
+            or set(history["source_sha256"]) != names
+            or image_binding["path"] != "records/curation/development-small-batch-01-validation/image.json"
+        ):
+            return {}
+        image = bound_document(image_binding["path"], image_binding["sha256"])
+        for name in names:
+            value = hashlib.sha256(history["sources"][name].encode()).hexdigest()
+            if value != history["source_sha256"][name] or value != image["inputs_sha256"][name]:
+                return {}
+        result[history_name] = (history_sha, names)
+
+        repair = f"{base}/mbpp-116-repair"
+        repair_records = {
+            "lineage-v2.json": (
+                "sha256:236b8f07ca9ab218255077813e6569af6ac207d32d96830b8838aea3891572a0",
+                {"source_head"},
+            ),
+            "primary-v2.json": (
+                "sha256:8212516ffc9e488dd47f6ae4d92bf32e336dfb2ec17b5d792c6693fdc4c85458",
+                {"asset_sha256"},
+            ),
+        }
+        for name, (expected, fields) in repair_records.items():
+            path = f"{repair}/{name}"
+            if (root / path).exists():
+                bound_document(path, expected)
+                result[path] = (expected, fields)
+        return result
+    except (OSError, ValueError, KeyError, TypeError, UnicodeError):
+        return {}
+
+
+def verified_evaluation_finding(
+    name: str,
+    entry: dict[str, Any],
+    root: Path,
+    expected: dict[str, tuple[str, set[str]]],
+) -> bool:
+    """Accept only one exact bound public provenance/metadata field and fingerprint."""
+    from scripts.curation import evaluation_materials as evaluation
+
+    if name not in expected or entry.get("type") != "Hex High Entropy String":
+        return False
+    try:
+        raw = evaluation.read(root, name)
+        record_sha, fields = expected[name]
+        if evaluation.sha(raw) != record_sha:
+            return False
+        record = json.loads(raw, object_pairs_hook=unique_json_object)
+        lines = raw.decode().splitlines()
+        line = entry.get("line_number")
+        if type(line) is not int or not 1 <= line <= len(lines):
+            return False
+        match = re.fullmatch(r' *"([^"\n]+)": "([a-f0-9]{40}|[a-f0-9]{64})",?', lines[line - 1])
+        if match is None:
+            if "examined_commits" not in fields:
+                return False
+            item = re.fullmatch(r' *"([a-f0-9]{40})",?', lines[line - 1])
+            if item is None or item[1] not in record["examined_commits"]:
+                return False
+            value = item[1]
+        else:
+            key, value = match[1], match[2]
+            if key not in fields:
+                return False
+            if key == "asset_sha256":
+                provenance = record["evaluator"]["provenance"]
+                if any(
+                    provenance.get(k) != v
+                    for k, v in {
+                        "source_url": MBPP_ASSET_URL,
+                        "version": MBPP_ASSET_VERSION,
+                        "asset_sha256": MBPP_ASSET_SHA256,
+                    }.items()
+                ):
+                    return False
+                if raw.decode().count(MBPP_ASSET_SHA256) != 1:
+                    return False
+        return entry.get("hashed_secret") == hashlib.sha1(value.encode()).hexdigest()
+    except (OSError, ValueError, KeyError, TypeError, UnicodeError):
+        return False
+
+
+# T056: locally reproduced twice from clean commit 87571db and pinned retained inputs.
+# Independent exact-head review must reproduce the archive before trusting these
+# frozen public record identities. CI verifies only these fields in these records.
+ENVELOPE_RECORDS = {
+    "records/pilot/development-envelope-check/package.json": "b04c417821082273ebdb0841f70374b6393d70498bb59d9989d918641a3cf08b",  # pragma: allowlist secret
+    "records/pilot/development-envelope-check/approval-template.json": "a29716c2d1afba307e13f708a9e4795c0a9018133688841d3c654695275da63a",  # pragma: allowlist secret
+    "records/pilot/development-envelope-check/inputs.json": "5302c498cc8899fb293baa2e926e503e47959bbeb00c280e297443ddc50b7f6d",  # pragma: allowlist secret
+}
+
+
 def verified_mbpp429_witness_finding(name: str, finding: dict[str, Any], root: Path = ROOT) -> bool:
     """Recognize only exact Mbpp/429 asset and implementation digest fields."""
     from config.sandbox import mbpp429_witness_entry as witness_entry
@@ -2207,6 +2400,7 @@ def main() -> None:
             public.add(hashlib.sha256((ROOT / name).read_bytes()).hexdigest())
     public.update(json.loads((ROOT / "config/models.json").read_text())["approved_models"].values())
     public_fingerprints = {hashlib.sha1(value.encode()).hexdigest() for value in public}
+    evaluation_expected = evaluation_expected_findings(ROOT)
     batch02_expected = batch02_expected_artifacts(ROOT)
     batch03_expected = batch03_expected_artifacts(ROOT)
     batch04_expected = batch04_expected_artifacts(ROOT)
@@ -2244,6 +2438,7 @@ def main() -> None:
             and not verified_batch04_finding(name, entry, ROOT, batch04_expected)
             and not verified_batch04_admission_finding(name, entry, ROOT, batch04_admission_artifacts)
             and not verified_mbpp429_witness_finding(name, entry, ROOT)
+            and not verified_evaluation_finding(name, entry, ROOT, evaluation_expected)
         ]
         for name, entries in findings.items()
         if name not in mbpp429_remaining

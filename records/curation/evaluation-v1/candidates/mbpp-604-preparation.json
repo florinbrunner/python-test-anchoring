@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/604",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-604-upstream.json",
+    "sha256": "sha256:a663e790a48612b80e828668e8b305afb7c5c5834d1f59e666b4f4fc33ae45f2"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-604-task.json",
+    "sha256": "sha256:9336266af79439560bc8d69d4a40f812f211a8fea93b46c21f11e53a1ab6b485"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "whole returned string",
+      "replacement": "whole returned string[::-1]",
+      "selection": "first returned ordered collection in source position order"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 113,
+    "total": 116,
+    "proposed_domain": 116,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently scan maximal Unicode non-whitespace runs, emit the runs from last to first with one ASCII separator, and compare full strings. Preserve originals plus whitespace-only, mixed whitespace, Unicode and one-word controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

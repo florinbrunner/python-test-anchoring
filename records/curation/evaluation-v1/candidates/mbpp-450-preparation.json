@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/450",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-450-upstream.json",
+    "sha256": "sha256:57312fa1b1bf5c9c69b745f17f056469894827a196a89e495be094a719b4cc23"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-450-task.json",
+    "sha256": "sha256:a2b1f0b1a3d423ce6cd574028373fd35cd6bcd3bac9bda2b5ac8a7bc14fcac19"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "arithmetic",
+        "boundary"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No listed arithmetic operator/constant, strict/inclusive comparison or explicit index/endpoint."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "selection": "Reverse the first constructed ordered collection, the returned filtered list."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 105,
+    "total": 108
+  },
+  "independent_reference_check_plan": "In isolation independently scan every string and append it when its code-point count matches l. Preserve all108 original vectors and Boolean-length diagnostics; include empty, negative-length, duplicate, Unicode-expansion and combining-code-point controls and non-mutation. Verify fixed witness without output-driven changes.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

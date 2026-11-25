@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "status": "inactive metadata-only proposal; no T012 claim, source-body inspection or scientific selection freeze",
+  "created_at_utc": "2026-11-17T06:15:04.297018+00:00",
+  "new_held_out_bodies_inspected": 0,
+  "authority": {
+    "native_answer": "Freeze current choices; prepare in parallel (Recommended)",
+    "turn": "01a1e800-375f-77c0-a300-3c63be1cfddd",
+    "user_item": "01a1e800-3786-7150-bfb7-1e8d67e4baa3",
+    "question_item": "[request_user_input_async,call_ca6a90b6cce34432a567df6a9ee52783,0]",
+    "receipt": ".agent-state/development-tuning-lock/owner-approval-receipt.json",
+    "scope": "Scientific tuning closes now; legitimate engineering and held-out material preparation may proceed. This method is proposed for ordinary independent lead review, not another generic owner decision. No GPU, body inspection or generation permission yet."
+  },
+  "source": {
+    "dataset": "official EvalPlus MBPP+ v0.2.0",
+    "upstream_commit": "64fc4195b858a17cdfdb3324f0baf37939144e14",
+    "asset_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+    "compressed_asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+    "task_count": 378,
+    "id_inventory_method": "Use all 375 canonical IDs in the pinned T011 candidate-order metadata plus Mbpp/2, Mbpp/3 and Mbpp/4; Mbpp/601 is outside this release but remains excluded. Verify the exact compressed release bytes and mechanical ID inventory before first body inspection; no fallback version or download is authorized by this proposal.",
+    "id_inventory_canonical_sha256": "2b797952d7a91bbb9b88589f1a7ccb931e4f0e0f8419e66ed531bfb176ca169f",
+    "canonical_bytes": "UTF-8 json.dumps(value, ensure_ascii=False, separators=(comma,colon)) followed by one LF; lists retain specified order.",
+    "licenses": "Retain underlying MBPP CC-BY-4.0 and EvalPlus release Apache-2.0 notices, Austin et al. and Liu et al. attribution; record original source and each project modification.",
+    "proposal_pdf_sha256": "fa6dee099ae5ec9f3bfb2837784440ad2008237cd7ac4435a8ca76b687166b34"
+  },
+  "preinspection_metadata": {
+    "T011_head": "530299cfe6f33a37b74dd2fe745765f7bff72be2",
+    "candidate_order_path": "records/curation/development-v1/candidate-order.json",
+    "candidate_order_sha256": "152f47b60d518edff009bea3fca6099dd5f50902b17c53017e3f1f79c5675278",
+    "decisions_path": "records/curation/development-v1/decisions.json",
+    "decisions_sha256": "d854b46eb1b7b28d81c05c8a8318cf022633837a063746fb922cf6b0b39eb599",
+    "development_selector_sha256": "7db5b738b42347e05ba9b79ff7095adac857dc5562f3465ece03ad497bb9d977",
+    "source_ids_are_metadata_only": true
+  },
+  "exposure": {
+    "permanent_evaluation_exclusions": [
+      "Mbpp/100",
+      "Mbpp/11",
+      "Mbpp/2",
+      "Mbpp/226",
+      "Mbpp/239",
+      "Mbpp/247",
+      "Mbpp/282",
+      "Mbpp/284",
+      "Mbpp/3",
+      "Mbpp/308",
+      "Mbpp/389",
+      "Mbpp/4",
+      "Mbpp/429",
+      "Mbpp/554",
+      "Mbpp/555",
+      "Mbpp/558",
+      "Mbpp/567",
+      "Mbpp/57",
+      "Mbpp/579",
+      "Mbpp/601",
+      "Mbpp/608",
+      "Mbpp/626",
+      "Mbpp/732",
+      "Mbpp/751",
+      "Mbpp/77",
+      "Mbpp/773",
+      "Mbpp/797",
+      "Mbpp/807",
+      "Mbpp/84",
+      "Mbpp/86"
+    ],
+    "count": 30,
+    "asset_overlap_count": 29,
+    "remaining_source_ids": 349,
+    "basis": "Four legacy exposures Mbpp/2, Mbpp/3, Mbpp/4, Mbpp/601 union every one of the 26 inspected T011 decision IDs, including all seven rejects; never only the final 20. All declared reference batches, pilots and the three-task batch use subsets of this union; the additional Mbpp/567 read is already included. Preserve original records and histories.",
+    "final_development_roster_by_category": {
+      "arithmetic": [
+        "Mbpp/555",
+        "Mbpp/308",
+        "Mbpp/608",
+        "Mbpp/282",
+        "Mbpp/389"
+      ],
+      "boundary": [
+        "Mbpp/100",
+        "Mbpp/226",
+        "Mbpp/11",
+        "Mbpp/239",
+        "Mbpp/797"
+      ],
+      "collection": [
+        "Mbpp/4",
+        "Mbpp/567",
+        "Mbpp/429",
+        "Mbpp/57",
+        "Mbpp/732"
+      ],
+      "conditional": [
+        "Mbpp/77",
+        "Mbpp/554",
+        "Mbpp/284",
+        "Mbpp/751",
+        "Mbpp/807"
+      ]
+    },
+    "future_rule": "Before freezing this method, the lead reconciles any other project exposure against this exact union. Additional known IDs are excluded and the metadata/order refrozen before any new body is read, never concealed. Once inspection starts, every opened evaluation candidate and disposition is durably recorded; rejected evaluation candidates are not repurposed for development tuning."
+  },
+  "primary_selection": {
+    "rank_prefix": "evaluation-v1:42:",
+    "rule": "Sort the 349 remaining IDs by ascending raw SHA256 digest of exact UTF-8 rank_prefix + canonical task ID, then by the opaque task ID in Unicode code-point order. The independent fixed label is not a model seed or a probability-sampling claim. Do not reuse development hash ranks, source order, Python RNG or numeric task sorting.",
+    "candidate_order_canonical_sha256": "c74f1a35f4e613fd268f88918d0246d726abcaa85e04d6823d7f2271ef45e9b9",
+    "first_12_id_metadata": [
+      "Mbpp/127",
+      "Mbpp/564",
+      "Mbpp/476",
+      "Mbpp/437",
+      "Mbpp/587",
+      "Mbpp/224",
+      "Mbpp/56",
+      "Mbpp/68",
+      "Mbpp/101",
+      "Mbpp/69",
+      "Mbpp/784",
+      "Mbpp/133"
+    ],
+    "inspection": "Visit exactly the next uninspected ID. Retain or reject and record a concrete predeclared reason plus category/fault plan before advancing; preserve original source/base/plus cases in exact order and types. A rejected body remains exposed. No gaps, bulk body dumps or model-performance information.",
+    "retain": "Take the first 100 statically eligible candidates, with their explicitly authored defect and witness plan, across all categories. There is no primary per-category quota or 25-per-category reweighting; report the realized category counts. Primary task and repetition weights remain unchanged.",
+    "stop": "Stop immediately at 100 retained candidates; do not inspect the unused suffix. Before opening another body, if uninspected IDs are fewer than 100 minus retained count, stop as infeasible without consuming impossible reserve. Exhaustion, ambiguous eligibility or inability to form the promised panel is reported; no silent sample-size or category change.",
+    "reserve": "The original 100-unexposed-ID development reserve has served its purpose. The evaluation pass may inspect only this fixed 349-ID pool until 100 retains or infeasibility, leaving the unused suffix unopened. Unseen or rejected IDs cannot replace frozen retained tasks after outcomes.",
+    "failed_qualification": "Static retention is not a pass. T064 failure blocks the affected frozen version; retain planned/attempted counts and evidence. Any correction or replacement needs an explicit dated prospective disposition and new frozen version before affected outputs, with the original selection preserved."
+  },
+  "static_eligibility": [
+    "One deterministic, finite function-level task with a source-supported unambiguous specification, explicit input/output domain and safe public interface under the frozen primitive types, isolation and permitted name rules; original imports/dependencies must already be approved and usable without network, credentials, callbacks, I/O, dynamic eval/exec or project setup.",
+    "Write the specification/domain and independent reference-check reasoning from the supplied problem and source tests before choosing a defect; do not make buggy behavior the oracle. Preserve original reference bytes and every original test input. Do not repair a reference, hide a known contract failure or narrow away intended valid cases to retain a task. Explicit incidental-type/out-of-domain diagnostics stay recorded separately.",
+    "Author one clear local designated fault under the fixed taxonomy and a literal in-domain witness with an independent specification-derived expected reference value and reason. Retain exact source version and mutation location. Compile success, reference correctness, witness nonequivalence and resource sufficiency remain provisional until real T064 isolation.",
+    "Reject with explicit reason unresolved semantics/category, unsupported or unsafe interface/types/dependencies, missing rights, nondeterminism, inability to justify a single fault/witness, or inability to prepare bounded qualification without altering existing sandbox limits. No favorable seed, generated suite, model score or detection information enters a decision."
+  ],
+  "designated_defect_method": {
+    "categories": [
+      "arithmetic",
+      "boundary",
+      "collection",
+      "conditional"
+    ],
+    "category_priority": "For each task, rotate this ordered category list left by int(SHA256(UTF-8(evaluation-defect-v1:42: + task_id)).hexdigest()[:8],16) modulo 4. This fixes a task-specific search priority without any category quota. Try the first eligible, independently witnessable local candidate in that order; record every earlier excluded opportunity and its reason.",
+    "candidate_order": "Within a category enumerate operator families in written order, then source position by line and column, then the within-family variant ordinal explicitly listed in the operator description (-1 before +1 where stated), then replacement text in Unicode order only as a final tie-break. The source is inspected as inert text; any AST parsing, compilation or execution occurs only in verified isolation. Record a finite opportunity table before selecting the exact designated edit; do not invent a different class after seeing results.",
+    "operators": {
+      "arithmetic": [
+        "Swap one binary + and - operand operator, or replace one binary * with +.",
+        "Swap one binary / and //, or replace one binary % with //.",
+        "Change one arithmetic integer constant by -1, then +1, outside index/endpoint and multiplicity/order mechanisms."
+      ],
+      "boundary": [
+        "Swap one comparison < with <= or > with >=.",
+        "Change one explicit index, slice endpoint or range endpoint by -1, then +1, leaving other behavior unchanged."
+      ],
+      "collection": [
+        "Reverse one returned or constructed ordered collection while preserving its elements.",
+        "Replace one order-preserving duplicate-preserving collection result with stable first-occurrence deduplication.",
+        "Omit one explicitly named membership case from a collection transformation without changing its iteration endpoints."
+      ],
+      "conditional": [
+        "Swap one non-boundary == and != comparison.",
+        "Swap one logical and and or.",
+        "Negate one non-boundary branch or selection predicate, leaving operands, iteration order and endpoints unchanged."
+      ]
+    },
+    "classification": "The category describes the actual faulty rule, not the source function or the mutation token. Boundary precedes conditional for endpoint comparisons; collection precedes arithmetic for multiplicity/order. A selection-predicate-only parity/logical change remains conditional. Exclude unresolved overlapping mechanisms rather than relabel to fill the panel.",
+    "witness": "Derive one concrete input and expected result independently from the written contract before executing the altered source; record the argument type encoding, full expected value and reasoning. A valid-input unexpected exception can be a designated violation. T064 must establish actual reference pass and bug violation without changing the frozen witness."
+  },
+  "panel_and_donors": {
+    "method_id": "all-feedback-v1",
+    "config_secondary_sha256": "c6187ee2ca40b5619e8348281ab24ed4e60b24fb5503563e4e7f3260d5461945",
+    "panel": "Use only the fixed 100, three tasks in each of four B1 defect categories. Freeze their category labels, versions, finite donor texts and semantic exclusions before matching. Sort category labels and opaque task IDs by Unicode code-point order; take the first three feasible tasks per category. B2 is the next genuinely different eligible faulty rule under the same fixed opportunity ordering, excluding B1 rule identity, with its own independent witness.",
+    "eligibility": "Retain T009 actual two-human B1/B2 validation, actual donor suitability and actual tokenizer feasibility gates; engineering preparation supplies none of those verdicts. All applicable original/reference/B1/B2/witness/donor checks belong to T064 before technical readiness. No synthetic tokenizer or agent signature may satisfy actual panel eligibility.",
+    "donor_inventory": "Use full buggy listings from the frozen development material pool only after its existing suitability approval; IDs are u: + opaque development ID + material digest. Neutral candidates are independent reviewed prose without code, task answers or correctness cues, with stable n: identifiers. No held-out evaluator code may be a donor. Before matching, freeze one finite inventory of complete text bytes, provenance, permission and human semantic-unrelatedness/suitability decisions, including any complete reviewed padding variants. This preinspection method does not approve missing donor texts or permit runtime padding/editing.",
+    "assignment": "Enumerate distinct unrelated pairs (u1,u2) by Unicode IDs, then distinct neutral pairs (n1,n2). Choose the first full assignment passing all three seeds and both orders under the exact T009 prepare_task tokenizer/render checks; one-block dose reuses the first canonical donor body, reuse across tasks is allowed and logged. Preserve all failed assignments. Isolated corresponding block counts AND fully rendered chat token counts must match exactly with zero residual and fit 4096 input + 4096 output within 8192 total.",
+    "order": "Sort category labels, give category/task ranks zero-based; seed indexes for [11,22,33] are [0,1,2]. Reverse canonical B1/B2 slot order iff (category_index + category_rank + seed_index) modulo 2 equals 1, applying the identical permutation to U2/N2. Keep 252 cells, 72 exact original A/B reuses and 180 additional calls.",
+    "failure": "Before outputs, an infeasible panel task is replaced only by the next feasible ID in its frozen category order within the same 100. Exhaustion below three in any category blocks readiness; do not append primary candidates, cut analyses or relax exact matching. A changed donor inventory or material needs a new reviewed pre-output version. All actual panel/B2/donor/order/matching and exact reuse identities freeze before the earliest original A/B output that will be reused."
+  },
+  "fixed_scientific_choices": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "prompt_path": "prompts/standard-v1.json",
+    "prompt_sha256": "d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d",
+    "response_policy": "raw-or-single-fence-v1",
+    "grammar": "restricted-pytest-v1-candidate; unchanged permitted.py and its decision",
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "output_tokens": 4096,
+    "total_context_tokens": 8192,
+    "dtype": "bfloat16",
+    "quantization": null,
+    "max_collected_cases": 10,
+    "suite_timeout_seconds": 10,
+    "primary_decision": "100 equally weighted evaluation tasks, A-B valid detection delta >=5 percentage points and lower95% task-cluster bootstrap CI >0; 10000 resamples, seed42; no pooling secondary outcomes.",
+    "retuning": "The three-task development run is an engineering check only; no later pilot-guided changes to experimental meaning after held-out preparation begins. Legitimate engineering fixes preserve scientific choices, versions and exposure history; consequential scientific changes require prospective disposition."
+  },
+  "bounded_adoption_and_next_gate": {
+    "custody": "Aarnav remains data owner; record one bounded lead-authorized handoff. Preserve T011 PR154, original candidate metadata/source/provenance, decisions and human arrays; no concurrent writes to its branch.",
+    "paths": [
+      "records/curation/evaluation-v1/preinspection-method.json",
+      "records/curation/evaluation-v1/candidate-order.json",
+      "records/curation/evaluation-v1/decisions.json",
+      "src/test_anchoring/data/evaluation.py",
+      "tests/data/test_evaluation.py",
+      "docs/research/dataset.md"
+    ],
+    "helper": "Adopt only the pinned T011 pure identity/order/exposure checking pattern into a small evaluation metadata helper under owned T012; no new framework. Do not reuse its five-per-category quota or approve_panel human gate as an evaluation selection rule. Use existing DataTask/evaluator shapes without host parsing of stored candidate Python.",
+    "before_first_body": "After PR180 integration and fresh verified T012 claim, commit the exact method, all349 ordered candidate IDs, complete30-ID exposure union, final20 development IDs and fixed scientific source hashes; run metadata-only checks and obtain fresh independent exact-head review plus affirmative lead preinspection freeze. Until then the next task ID is metadata only and zero new bodies are inspected.",
+    "later_gates": "T012 authors immutable100/panel materials and complete handoff; T064 supplies real isolated qualification; T060 still closes all20 development technical materials; T013 binds complete pre-output run freeze; T011/T061 and other promised human reviews remain authentic and separate. No generation, GPU, model download, registry or runtime authority follows from this proposal."
+  },
+  "supersedes_proposal_identity": "sha256:cae5051ea159cdb326530fd749ff5b6a29d5314cce1f0b512dc2cc0a7e108267"
+}

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/94",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-94-upstream.json",
+    "sha256": "sha256:ea55ad7c38586a1262e827f18f1a3ed28248e8ee07d298cd3209933ec61d413f"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-94-task.json",
+    "sha256": "sha256:2b0e04f004d07fbd3576fed7bd1905a03034f70a68cc19860e4fd27cc46cb727"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 4,
+      "original": "itemgetter(1)",
+      "replacement": "itemgetter(0)",
+      "selection": "first explicit tuple-index selector in source order; minus-one variant before plus-one, before the later output subscript [0]"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 106,
+    "total": 109
+  },
+  "independent_reference_check_plan": "In T064 isolation restore every original row to an actual tuple and compare with an independently scanned first-minimum-by-second oracle. Retain tie, singleton, negative/numeric-mix and extra-field controls; retain original malformed/type diagnostics separately. Confirm itemgetter(1) is the registered first explicit index opportunity before any generation.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

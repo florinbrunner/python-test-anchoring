@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the kth smallest value, counting duplicates, from the combined values of two nondecreasing numeric lists. k is a one-based rank from one through the total number of values. Lists contain exact Python ints or finite floats, excluding bool. Either list may be empty when the combined list is nonempty.",
+    "signature": "find_kth(arr1: list, arr2: list, k: int) -> int | float",
+    "domain": {
+      "id": "evaluation_sorted_numeric_lists_rank_v1",
+      "description": "Two nondecreasing numeric lists and one exact int rank k in 1..len(arr1)+len(arr2), excluding bool; no task-specific size or magnitude ceiling."
+    },
+    "output": "The combined multiset value at one-based rank k.",
+    "task_id": "Mbpp/597",
+    "split": "evaluation",
+    "entry_point": "find_kth",
+    "imports": [
+      "from implementation import find_kth"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef find_kth(arr1, arr2, k):\n\treturn sorted(arr1 + arr2)[k - 1]\n",
+    "designated_bug": {
+      "id": "mbpp-597-designated-v1",
+      "category": "boundary",
+      "source": "\ndef find_kth(arr1, arr2, k):\n\treturn sorted(arr1 + arr2)[k - 2]\n",
+      "faulty_rule": "Uses a combined-list index one position too early for the requested one-based rank."
+    },
+    "witness": {
+      "args": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        2
+      ],
+      "expected": 2,
+      "buggy_expected": 1,
+      "independent_reason": "Combining the two singleton lists gives ordered values [1,2]. One-based rank two selects 2. Shifting its zero-based index from one to zero selects 1."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/597"
+    ]
+  },
+  "reviews": []
+}

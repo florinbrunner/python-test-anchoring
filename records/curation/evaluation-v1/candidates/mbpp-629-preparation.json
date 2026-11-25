@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/629",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-629-upstream.json",
+    "sha256": "sha256:ea867d50d060ffb5e4d0cb3d49a4ebff5851d06752be44e75d1adda3451b08b9"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-629-task.json",
+    "sha256": "sha256:e7416718be3e58c58bdb96712e540718e90c0b14c4d54b57b8c46cc3b8ec64f6"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "The modulo and its constants solely define the selection parity predicate; changing that rule is conditional under the frozen classifier, not an arithmetic-category opportunity."
+    },
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No strict/inclusive endpoint or existing index/slice/range endpoint occurs."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "filtered list",
+      "replacement": "filtered list[::-1]",
+      "selection": "first constructed ordered collection reversal"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 103,
+    "total": 106,
+    "proposed_domain": 106,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently scan original entries, determine evenness by bit parity, and append every even value in order; retain all originals/Boolean diagnostics plus duplicates, negatives, zero and empty controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

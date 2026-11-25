@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/436",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-436-upstream.json",
+    "sha256": "sha256:11857ab4c3a1fff5606970b21991985d599cfd6ae7b79eced5e700f1afe83cc1"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-436-task.json",
+    "sha256": "sha256:82e5a3c5b51fb993041469238d824e7e95fb75d273568115ab98025a14582319"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "returned list comprehension",
+      "replacement": "list comprehension[::-1]",
+      "selection": "first returned/constructed ordered collection reversal"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 111,
+    "total": 114
+  },
+  "independent_reference_check_plan": "In isolation independently scan input and append each value strictly below zero, preserving type/order; retain originals and typed diagnostics plus negative zero, duplicate, empty and all-positive controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

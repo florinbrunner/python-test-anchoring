@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/612",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-612-upstream.json",
+    "sha256": "sha256:ef1b3d66220216864ac0bb4cee96a550a0750fdaeb51c559fb6ffe1c35c0a428"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-612-task.json",
+    "sha256": "sha256:60dd53ca59ee97e5201ffad9aef3418e2ce1106f14a9eb75e0f5f6156dc86085"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "arithmetic",
+        "boundary"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No eligible arithmetic operator/constant, comparison or explicit index/endpoint; starred zip input is argument unpacking."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "selection": "Reverse first constructed ordered collection in source position order, the outer list."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 104,
+    "total": 107
+  },
+  "independent_reference_check_plan": "In isolation independently scan rows and append row position0 and1 to separate lists, preserving all107 originals and exact nested value types. Include one-row, repeated-value and nested controls; record incidental-type diagnostics separately and verify non-mutation and witness outputs under unchanged resources.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

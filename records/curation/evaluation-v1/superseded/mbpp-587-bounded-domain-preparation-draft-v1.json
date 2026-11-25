@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/587",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-587-upstream.json",
+    "sha256": "sha256:41f80b1573c124e9652201099e289ab42e9c538272c50df4e2b8abcfc323d11e"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-587-task.json",
+    "sha256": "sha256:882d894621e0fb512d40efcf397d477b0683eb629fc90b23dbcf4df54e418f25"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "conditional",
+        "arithmetic",
+        "boundary"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No predicate, arithmetic or existing endpoint appears in the conversion source."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "tuple(listx)",
+      "replacement": "tuple(listx)[::-1]",
+      "selection": "first returned ordered collection reversal"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 113,
+    "total": 116,
+    "proposed_domain": 116,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently compare length and each output tuple element with the corresponding original list position, including type and nested value preservation; retain all original inputs, plus empty, repeated and heterogeneous controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "superseded_unqualified_draft": {
+    "path": "records/curation/evaluation-v1/superseded/mbpp-587-invalid-declaration-draft-v1.json",
+    "sha256": "sha256:4dab1867cee9253bcb601d95bd2268bdc7690519a5e0a9e03c5f06f1b6248a50",
+    "status": "invalid; never qualified, approved or generated from"
+  },
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

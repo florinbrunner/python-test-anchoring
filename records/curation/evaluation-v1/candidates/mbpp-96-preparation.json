@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/96",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-96-upstream.json",
+    "sha256": "sha256:1bbe3b934be20b6c91adc07f3a08c51d8c132d21bb5c5d0e675407815a1ad40b"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-96-task.json",
+    "sha256": "sha256:247cd0650b3d4076df96d115cee5eb7b137b025c17914a1d80d37796a72bf82e"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "The result is a scalar count, not an ordered collection."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "line": 3,
+      "selection": "First non-boundary == predicate, changed to !=."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104,
+    "proposed_domain": 103,
+    "separate_outside_domain_indices": [
+      13
+    ]
+  },
+  "independent_reference_check_plan": "In isolation independently count factor pairs using integer square-root bounds, counting a square root once. Preserve all 104 originals, Boolean diagnostics separately, and add n=1, primes, perfect squares and repeated-factor controls. Keep timeout/limit outcomes visible rather than narrowing the domain.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "argument_reconstruction": "Original plain-JSON argument values retained; explicit tuple tags occur only in evaluator witness outputs."
+}

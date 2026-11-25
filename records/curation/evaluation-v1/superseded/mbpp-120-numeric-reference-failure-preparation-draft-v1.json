@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/120",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-120-upstream.json",
+    "sha256": "sha256:2e95762fe4f7933c5e4e91b01c993a84af8680c1c97c37c95a217254904692ab"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-120-task.json",
+    "sha256": "sha256:4d61cdb1d00cd4f631254640c1f19e7247e3b312f8da8544df87dec4e801491d"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 3,
+      "original": "x * y",
+      "replacement": "x + y",
+      "selection": "first eligible binary arithmetic operator in source order"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 113,
+    "total": 116
+  },
+  "independent_reference_check_plan": "In T064 isolation restore each original pair to an actual tuple and independently multiply both entries, take absolute values, and scan for the largest. Preserve all 116 original cases; count empty/Boolean/type diagnostics separately. Include negative pairs, zero products, singleton and tied maxima; preserve overflow/resource failures without a new ceiling.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

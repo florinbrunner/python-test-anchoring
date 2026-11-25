@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Given a calendar month number from 1 through 12, return whether that month has exactly 30 days. April, June, September and November have 30 days; all other months return False. The input is an exact Python int, excluding bool.",
+    "signature": "check_monthnumber_number(monthnum3: int) -> bool",
+    "domain": {
+      "id": "evaluation_calendar_month_boolean_v1",
+      "description": "One exact int in the source-defined inclusive range 1..12; bool excluded."
+    },
+    "output": "True for months 4,6,9,11 and False otherwise.",
+    "task_id": "Mbpp/762",
+    "split": "evaluation",
+    "entry_point": "check_monthnumber_number",
+    "imports": [
+      "from implementation import check_monthnumber_number"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef check_monthnumber_number(monthnum3):\n  return monthnum3==4 or monthnum3==6 or monthnum3==9 or monthnum3==11\n",
+    "designated_bug": {
+      "id": "mbpp-762-designated-v1",
+      "category": "collection",
+      "source": "\ndef check_monthnumber_number(monthnum3):\n  return monthnum3==6 or monthnum3==9 or monthnum3==11\n",
+      "faulty_rule": "Omits April from the explicitly enumerated thirty-day-month membership cases."
+    },
+    "witness": {
+      "args": [
+        4
+      ],
+      "expected": true,
+      "buggy_expected": false,
+      "independent_reason": "Month four is April, which has thirty days, so True is required. Omitting the explicit April membership case leaves only June, September and November and returns False for four."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/762"
+    ]
+  },
+  "reviews": []
+}

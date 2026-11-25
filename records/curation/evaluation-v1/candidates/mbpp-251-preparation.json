@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/251",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-251-upstream.json",
+    "sha256": "sha256:ecb664725b008d3b44feda0621a3fbb16a4d80cdbc3358a5f238e8d29721c46c"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-251-task.json",
+    "sha256": "sha256:958812190f71e8845fdab508ac44f690866e7f8b42eb9d6172399287bdcf519a"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No comparisons, explicit indices or endpoints."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "selection": "Reverse the first constructed ordered collection, preserving all elements."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 104,
+    "total": 107,
+    "proposed_domain": 107,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "Use isolated independent position-based interleaving for all original proposed-domain inputs, preserving originals and any unsupported-type diagnostic; check empty, duplicate, nested and typed values separately. Preserve input snapshots to test non-mutation. Qualify exact witness values without using the mutant as oracle.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "argument_reconstruction": "Original plain-JSON argument values retained; explicit tuple tags occur only in evaluator witness outputs."
+}

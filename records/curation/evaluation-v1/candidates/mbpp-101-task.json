@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the element at the one-based position k in arr: position 1 is the first element. The list is nonempty and k is an exact integer satisfying 1 <= k <= len(arr). Preserve the selected element value and type; do not mutate arr.",
+    "signature": "kth_element(arr: list, k: int)",
+    "domain": {
+      "id": "evaluation_json_list_position_v1",
+      "description": "A nonempty list of acyclic built-in JSON-like values, finite and acyclic with no semantic depth/node ceiling, plus exact int k in 1..len(arr); bool k excluded."
+    },
+    "output": "The original element value at one-based position k.",
+    "task_id": "Mbpp/101",
+    "split": "evaluation",
+    "entry_point": "kth_element",
+    "imports": [
+      "from implementation import kth_element"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef kth_element(arr, k):\n  return arr[k-1]\n",
+    "designated_bug": {
+      "id": "mbpp-101-designated-v1",
+      "category": "boundary",
+      "source": "\ndef kth_element(arr, k):\n  return arr[k-2]\n",
+      "faulty_rule": "Subtracts two instead of one when converting the one-based position to an index."
+    },
+    "witness": {
+      "args": [
+        [
+          10,
+          20
+        ],
+        1
+      ],
+      "expected": 10,
+      "buggy_expected": 20,
+      "independent_reason": "One-based position one names the first value 10. Subtracting two gives Python index -1 and selects the last value 20."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed.",
+      "2026-11-17: Static domain QA removed an unsupported authored workload ceiling before technical qualification or any model output; original reference, inputs and witness remain unchanged."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/101"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return True if every character in s is the same as every other character; otherwise False. Empty and singleton strings return True. Accept every exact string, including arbitrary Unicode characters.",
+    "signature": "all_Characters_Same(s: str) -> bool",
+    "domain": {
+      "id": "evaluation_string_to_boolean_v1",
+      "description": "One exact string, no semantic length bound; exact Boolean output."
+    },
+    "output": "Whether the string has at most one distinct character.",
+    "task_id": "Mbpp/741",
+    "split": "evaluation",
+    "entry_point": "all_Characters_Same",
+    "imports": [
+      "from implementation import all_Characters_Same"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef all_Characters_Same(s) :\n    return all(ch == s[0] for ch in s[1:])\n",
+    "designated_bug": {
+      "id": "mbpp-741-designated-v1",
+      "category": "boundary",
+      "source": "\ndef all_Characters_Same(s) :\n    return all(ch == s[0-1] for ch in s[1:])\n",
+      "faulty_rule": "Reads the final character instead of the initial character as the comparison anchor."
+    },
+    "witness": {
+      "args": [
+        "ab"
+      ],
+      "expected": false,
+      "buggy_expected": true,
+      "independent_reason": "The two characters a and b differ, so the property is false. The mutant compares only the suffix character b with the final character b and returns True."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/741"
+    ]
+  },
+  "reviews": []
+}

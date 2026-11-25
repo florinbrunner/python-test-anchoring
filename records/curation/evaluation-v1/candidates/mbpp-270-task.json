@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Sum the even integer values at zero-based even indexes 0,2,4 and so on. Count every selected occurrence, including duplicates. Empty input gives zero. Entries are exact Python integers, excluding bool; do not mutate the list.",
+    "signature": "sum_even_and_even_index(arr: list[int]) -> int",
+    "domain": {
+      "id": "evaluation_integer_list_to_integer_v1",
+      "description": "One list of exact Python integers, including empty; bool excluded."
+    },
+    "output": "The integer sum of even-valued entries whose zero-based index is even.",
+    "task_id": "Mbpp/270",
+    "split": "evaluation",
+    "entry_point": "sum_even_and_even_index",
+    "imports": [
+      "from implementation import sum_even_and_even_index"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef sum_even_and_even_index(arr):  \n    return sum(x for x in arr[::2] if x % 2 == 0)\n",
+    "designated_bug": {
+      "id": "mbpp-270-designated-v1",
+      "category": "collection",
+      "source": "\ndef sum_even_and_even_index(arr):  \n    return sum(x for x in list(dict.fromkeys(arr[::2])) if x % 2 == 0)\n",
+      "faulty_rule": "Deduplicates selected even-position values before summation, losing multiplicity."
+    },
+    "witness": {
+      "args": [
+        [
+          2,
+          0,
+          2
+        ]
+      ],
+      "expected": 4,
+      "buggy_expected": 2,
+      "independent_reason": "Indexes zero and two each contain the even value 2, so both occurrences contribute and the sum is 4. Stable deduplication keeps only one and yields 2."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/270"
+    ]
+  },
+  "reviews": []
+}

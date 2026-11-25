@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/722",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-722-upstream.json",
+    "sha256": "sha256:54e6e2ab63860f3795b0c034820616cdd395d31815d809b1a8e34e3413fbc402"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-722-task.json",
+    "sha256": "sha256:c08cf91e78f5f5376e0b9824ada505542e2e3058873bc3eef6ece67f6d0a2622"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "original": "returned mapping entry order",
+      "disposition": "entry reordering alone preserves mapping values and provides no semantic witness"
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "first returned string key k",
+      "replacement": "k[::-1]",
+      "selection": "first returned ordered collection value before the returned tuple value and later items view"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 109,
+    "total": 112
+  },
+  "independent_reference_check_plan": "In isolation reconstruct each height/weight value as an actual tuple and independently check both inclusive thresholds while preserving the exact original name/value pair; retain originals and typed diagnostics plus equality, empty and asymmetric threshold controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

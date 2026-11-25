@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/271",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-271-upstream.json",
+    "sha256": "sha256:0f8649b547b8402ade3bbf1d07ac594186d2a75d50bac53265b88ad739fe5727"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-271-task.json",
+    "sha256": "sha256:f2a67977e13edc65563fe4b1718aad5c747f56b9b5c2134ae0560432235a7eb5"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "collection",
+        "conditional"
+      ],
+      "eligible_opportunities": [],
+      "reason": "Numeric sum over a generator, with no ordered collection result or predicate."
+    },
+    {
+      "category": "arithmetic",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "Binary multiplication/addition occur only inside range endpoints, excluded from arithmetic classification; exponentiation itself is not a listed operator swap."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 3,
+      "line": 3,
+      "original": "5",
+      "replacement": "4",
+      "variant_ordinal": 0,
+      "selection": "first arithmetic constant, -1 variant"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 107,
+    "total": 110,
+    "proposed_domain": 109,
+    "separate_outside_domain_indices": [
+      31
+    ]
+  },
+  "independent_reference_check_plan": "In isolation use the independent exact closed form 32*n*n*(n+1)*(n+1)*(2*n*n+2*n-1)//12; preserve all originals and Boolean diagnostics, and qualify the million-iteration original workload under unchanged limits before any pass claim.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior.",
+  "domain_correction": "Remove an unsupported authored workload ceiling and restore the source-supported positive/nonnegative integer domain. Finite planned qualification cases and unchanged sandbox resource limits remain separate; timeouts/resource failures must remain visible and do not narrow mathematical inputs. No reference repair, source input deletion, model output or observed technical pass occurred."
+}

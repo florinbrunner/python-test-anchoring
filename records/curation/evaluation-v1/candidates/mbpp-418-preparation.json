@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/418",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-418-upstream.json",
+    "sha256": "sha256:ddc59f782702e0fa76ef1c2495ba8c6e854c825c79ccfc471e9683c7892a4c03"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-418-task.json",
+    "sha256": "sha256:7662c0e4d8c38f6e8eccab214ea54b6eabdec4f1f9ad965e9c67ceb7f2b6a516"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "arithmetic",
+        "boundary"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No arithmetic, comparison or existing endpoint occurs."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "max(lst, key = len)",
+      "replacement": "max(lst, key = len)[::-1]",
+      "selection": "first returned ordered collection reversal"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 110,
+    "total": 113,
+    "proposed_domain": 113,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation scan inner lists from left to right, keeping the first whose length exceeds the current maximum; preserve all original empty-outer diagnostics separately. Include singleton, empty-inner, tied-length and heterogeneous element controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior.",
+  "domain_correction": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs."
+}

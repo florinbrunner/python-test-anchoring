@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the number of distinct positive integer divisors of positive integer n, including 1 and n. Accept one exact positive integer, excluding Boolean values; the mathematical domain has no upper bound and finite execution-resource limits remain separate.",
+    "signature": "divisor(n: int) -> int",
+    "domain": {
+      "id": "evaluation_positive_integer_to_integer_v1",
+      "description": "One exact integer n >= 1; bool excluded; exact integer output."
+    },
+    "output": "The count of positive integers d for which n is divisible by d.",
+    "task_id": "Mbpp/96",
+    "split": "evaluation",
+    "entry_point": "divisor",
+    "imports": [
+      "from implementation import divisor"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef divisor(n):\n  return sum(1 for i in range(1, n + 1) if n % i == 0)\n",
+    "designated_bug": {
+      "id": "mbpp-96-designated-v1",
+      "category": "conditional",
+      "source": "\ndef divisor(n):\n  return sum(1 for i in range(1, n + 1) if n % i != 0)\n",
+      "faulty_rule": "Counts positive non-divisors instead of divisors."
+    },
+    "witness": {
+      "args": [
+        1
+      ],
+      "expected": 1,
+      "buggy_expected": 0,
+      "independent_reason": "The only positive divisor of one is one, so the count is one. The mutant counts non-divisors in the singleton range {1}; there are none, so it returns zero."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/96"
+    ]
+  },
+  "reviews": []
+}

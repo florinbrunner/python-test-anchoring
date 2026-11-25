@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/568",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-568-upstream.json",
+    "sha256": "sha256:d5a8acbbc6ae49baef68a4fab03548835207cecbd2b9fdb6fac63e75210f0064"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-568-task.json",
+    "sha256": "sha256:d72031aadf2443d5b69e07dba622672cd45482f37dcefa24b26da75bf7efeffb"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "original": "empty-dictionary list reversal",
+      "disposition": "equivalent as a value, since every entry is empty and pairwise fresh under either order"
+    },
+    {
+      "category": "collection",
+      "operator_family": 2,
+      "line": 3,
+      "original": "[{} for _ in range(length)]",
+      "replacement": "([{}] if length else [])",
+      "selection": "first stable first-occurrence deduplication; for this all-equal output the shown expression is exactly its deduplicated result"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104,
+    "proposed_domain": 102,
+    "separate_outside_domain_indices": [
+      12,
+      13
+    ]
+  },
+  "independent_reference_check_plan": "In isolation verify exact list length, empty dictionary element types and pairwise freshness, retaining every original plus zero/one/two and alias-sensitive controls. Expected output values are independent empty dictionaries, not fabricated execution evidence.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

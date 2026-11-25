@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/75",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-75-upstream.json",
+    "sha256": "sha256:c3a6df44c1bcc73ba193fa77bb3f0e4f59bc3526a054bf6cd3a59c6d0403255c"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-75-task.json",
+    "sha256": "sha256:03e068d16d7e7401469573263fe4647b52a9b6698033e1d6e5971b92d08046bc"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "line": 3,
+      "original": "==",
+      "replacement": "!=",
+      "selection": "First non-boundary equality selection predicate, changed to inequality."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 106,
+    "total": 109
+  },
+  "independent_reference_check_plan": "In isolation reconstruct each original outer tuple, preserve all109 original vectors and separate Boolean diagnostics, and independently reject a tuple as soon as one remainder is nonzero. Add empty tuple/list, negatives, zero elements and duplicate-row controls; compare exact typed tuple-list outputs and non-mutation. Fixed witness values are independent, not observed.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/741",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-741-upstream.json",
+    "sha256": "sha256:2243fa61e0603eff4fc7d06124e073e3bb3744bb5d25e8434c470458fd7bbca0"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-741-task.json",
+    "sha256": "sha256:7de40a5494bdb3dff2ae5f59412435d915638e30ddeafcfd1ba2ee604fa1a73f"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No strict/inclusive comparison."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "s[0]",
+      "replacement": "s[0-1]",
+      "variant_ordinal": 0,
+      "selection": "First explicit index in source order, -1 variant."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104
+  },
+  "independent_reference_check_plan": "In isolation independently count distinct Unicode characters and compare the count with one, including empty and singleton inputs; preserve all104 originals and exact types. Qualify fixed ab witness with Boolean identity; no semantic size cap or universal resource claim.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Count unordered pairs of distinct positions i < j in test_list for which the string at one position is the character reversal of the other. Count occurrences separately, including duplicates and palindromic or empty strings, but never pair a position with itself. Accept any finite exact list of exact strings, including empty; do not mutate input.",
+    "signature": "count_reverse_pairs(test_list: list[str]) -> int",
+    "domain": {
+      "id": "evaluation_string_list_to_integer_v1",
+      "description": "One finite exact list of exact strings, no semantic list/string length bound; exact integer output."
+    },
+    "output": "The number of qualifying pairs of distinct positions.",
+    "task_id": "Mbpp/757",
+    "split": "evaluation",
+    "entry_point": "count_reverse_pairs",
+    "imports": [
+      "from implementation import count_reverse_pairs"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef count_reverse_pairs(test_list):\n  return sum(test_list[i+1:].count(s[::-1]) for i, s in enumerate(test_list))\n",
+    "designated_bug": {
+      "id": "mbpp-757-designated-v1",
+      "category": "boundary",
+      "source": "\ndef count_reverse_pairs(test_list):\n  return sum(test_list[i+1-1:].count(s[::-1]) for i, s in enumerate(test_list))\n",
+      "faulty_rule": "Begins each counted suffix at the current position instead of after it, admitting self-pairs."
+    },
+    "witness": {
+      "args": [
+        [
+          "a"
+        ]
+      ],
+      "expected": 0,
+      "buggy_expected": 1,
+      "independent_reason": "A one-position list has no pair of distinct positions, so the count is zero. Starting the counted suffix at the same position includes a paired with its own reversal, yielding one."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/757"
+    ]
+  },
+  "reviews": []
+}

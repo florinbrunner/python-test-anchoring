@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return whether s occurs as a contiguous sublist of l, preserving order and equality of each element. The empty sublist occurs in every list, including an empty list; a longer sublist cannot occur. Lists are not mutated.",
+    "signature": "is_sublist(l: list, s: list) -> bool",
+    "domain": {
+      "id": "evaluation_json_list_pair_boolean_v1",
+      "description": "Two lists of finite acyclic JSON-like built-in values, with finite and acyclic with no semantic depth/node ceiling."
+    },
+    "output": "A Boolean indicating a contiguous occurrence.",
+    "task_id": "Mbpp/69",
+    "split": "evaluation",
+    "entry_point": "is_sublist",
+    "imports": [
+      "from implementation import is_sublist"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef is_sublist(l, s):\n\tif len(l) < len(s):\n\t\treturn False\n\treturn any(l[i:i+len(s)] == s for i in range(len(l)-len(s)+1))\n",
+    "designated_bug": {
+      "id": "mbpp-69-designated-v1",
+      "category": "conditional",
+      "source": "\ndef is_sublist(l, s):\n\tif len(l) < len(s):\n\t\treturn False\n\treturn any(l[i:i+len(s)] != s for i in range(len(l)-len(s)+1))\n",
+      "faulty_rule": "Treats unequal windows as matches instead of equal windows."
+    },
+    "witness": {
+      "args": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "expected": true,
+      "buggy_expected": false,
+      "independent_reason": "The sole one-element window is exactly the requested one-element sublist, so containment is true. Testing inequality rejects that only window."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed.",
+      "2026-11-17: Static domain QA removed an unsupported authored workload ceiling before technical qualification or any model output; original reference, inputs and witness remain unchanged."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/69"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/280",
+  "status": "authored static material; resource/configuration sufficiency pending real T064 isolation and actual human reviews",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-280-upstream.json",
+    "sha256": "sha256:0bb4fa5978b16ab311d162f3d534e89335836c0befed478af5f33e71c6f9f104"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-280-task.json",
+    "sha256": "sha256:c6a57375136e09387a00eda04d19590cd2f478a17469394a0fc53c0048a26091"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "No ==/!= or and/or occurs."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 3,
+      "original": "first item in dlist predicate",
+      "replacement": "not (item in dlist)",
+      "selection": "first membership predicate in source order, before the conditional index expression"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 108,
+    "total": 111
+  },
+  "independent_reference_check_plan": "In isolation independently scan list positions and stop at the first equal item, returning an actual (bool,int) tuple; preserve all originals plus absent, duplicate, empty and numeric-equality controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "domain_correction": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+  "resource_qualification": "No universal successful-execution claim for the unrestricted domain. Preserve existing interpreter guards and sandbox limits; actual original/fixed-case insufficiency blocks this version, never delete cases, repair reference or silently replace materials."
+}

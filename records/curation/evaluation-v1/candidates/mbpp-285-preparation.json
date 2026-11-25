@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/285",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-285-upstream.json",
+    "sha256": "sha256:7e05405656785b7a53ece585a1d5a8696006e560b7f1aafb497dcba477ba1714"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-285-task.json",
+    "sha256": "sha256:685db7430e5a8b991f08ae11583939b7af293a8544b32e996fef78adbc07d21b"
+  },
+  "opportunity_table": [
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 4,
+      "original": "constructed pattern 'ab{2,3}'",
+      "replacement": "'ab{2,3}'[::-1]",
+      "selection": "first constructed ordered string, before the returned Boolean predicate"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104
+  },
+  "independent_reference_check_plan": "In isolation independently scan for an a followed by at least two b characters, consistent with the explicit longer-run base assertion; preserve originals plus empty, shorter runs, long runs, case and surrounding-character controls. Actual regex/runtime behavior of the changed pattern remains unqualified until T064.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/138",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-138-upstream.json",
+    "sha256": "sha256:cf66b533729271d6a610ffb6ac352b60faefce9b3dbda3b64ae3c67f29206eef"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-138-task.json",
+    "sha256": "sha256:cae3b9772c1b49d357865ec83be406a74b6cca4dd6dba05bba6055295d1d65b6"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "Modulo and arithmetic constants serve only the parity selection predicate or sign boundary; the unchanged classifier excludes these as arithmetic opportunities, consistently with Mbpp/600 and Mbpp/629."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "line": 3,
+      "original": "n > 0",
+      "replacement": "n >= 0",
+      "selection": "First independently witnessable strict/inclusive comparison in source order after arithmetic exclusions."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 103,
+    "total": 106,
+    "proposed_domain": 104,
+    "separate_outside_domain_indices": [
+      12,
+      15
+    ]
+  },
+  "independent_reference_check_plan": "In isolated qualification independently inspect integer sign and low bit, preserving all 106 originals and exact Boolean diagnostics. Explicit source examples 7 False and 10 True establish positive-exponent semantics. Check negatives, zero, one, powers and positive even nonpowers; qualify fixed witness with Boolean identity.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "argument_reconstruction": "Original plain-JSON argument values retained; explicit tuple tags occur only in evaluator witness outputs.",
+  "static_review_correction": "F3: reject the earlier parity-only arithmetic classification; select the earlier boundary category before considering conditional operators. Prior arithmetic source and witness remain retained."
+}

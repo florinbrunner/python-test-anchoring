@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return a string with only the positions containing a,e,i,o,u or their uppercase forms reversed among themselves. Keep every non-vowel character in its original position and preserve the exact character and case of each moved vowel. y is not a vowel. Accept every exact string, including empty.",
+    "signature": "reverse_vowels(str1: str) -> str",
+    "domain": {
+      "id": "evaluation_string_v1",
+      "description": "One exact Python string with no semantic length bound; exact string output."
+    },
+    "output": "The input with the ordered subsequence of ASCII vowels reversed.",
+    "task_id": "Mbpp/131",
+    "split": "evaluation",
+    "entry_point": "reverse_vowels",
+    "imports": [
+      "from implementation import reverse_vowels"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef reverse_vowels(str1):\n\tis_vowel = lambda x: x in 'aeiouAEIOU'\n\tpos = [i for i, c in enumerate(str1) if is_vowel(c)]\n\treturn ''.join(c if not is_vowel(c) else str1[pos.pop()] for c in str1)\n\t\t\n",
+    "designated_bug": {
+      "id": "mbpp-131-designated-v1",
+      "category": "conditional",
+      "source": "\ndef reverse_vowels(str1):\n\tis_vowel = lambda x: not (x in 'aeiouAEIOU')\n\tpos = [i for i, c in enumerate(str1) if is_vowel(c)]\n\treturn ''.join(c if not is_vowel(c) else str1[pos.pop()] for c in str1)\n\t\t\n",
+      "faulty_rule": "Negates the vowel-selection predicate, selecting the complementary positions."
+    },
+    "witness": {
+      "args": [
+        "abec"
+      ],
+      "expected": "ebac",
+      "buggy_expected": "aceb",
+      "independent_reason": "The vowel subsequence a,e reverses to e,a at positions zero and two, giving ebac. Negating the vowel classifier instead reverses consonants b,c at positions one and three, giving aceb."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/131"
+    ]
+  },
+  "reviews": []
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/138",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-138-upstream.json",
+    "sha256": "sha256:cf66b533729271d6a610ffb6ac352b60faefce9b3dbda3b64ae3c67f29206eef"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-138-task.json",
+    "sha256": "sha256:2f379216389badb1eb2d9af0b99c6aae3281f370da6d72877a943e54e1893dba"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No listed binary +,- or * operator."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 2,
+      "line": 3,
+      "original": "%",
+      "replacement": "//",
+      "selection": "First eligible arithmetic operator in source order."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 103,
+    "total": 106,
+    "proposed_domain": 104,
+    "separate_outside_domain_indices": [
+      12,
+      15
+    ]
+  },
+  "independent_reference_check_plan": "In isolated qualification independently inspect integer sign and low bit, preserving all 106 originals and exact Boolean diagnostics. Explicit source examples 7 False and 10 True establish positive-exponent semantics. Check negatives, zero, one, powers and positive even nonpowers; qualify fixed witness with Boolean identity.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "argument_reconstruction": "Original plain-JSON argument values retained; explicit tuple tags occur only in evaluator witness outputs."
+}

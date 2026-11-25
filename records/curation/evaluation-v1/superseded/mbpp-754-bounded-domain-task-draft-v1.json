@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return entries from l1 whose values equal the entries at the same index in both l2 and l3, in increasing index order. Only indexes present in all three lists are considered. Preserve the l1 value and every qualifying occurrence; use ordinary Python equality without mutating inputs.",
+    "signature": "extract_index_list(l1: list, l2: list, l3: list) -> list",
+    "domain": {
+      "id": "evaluation_json_list_triple_to_list_v1",
+      "description": "Three lists of finite acyclic JSON-like built-in values, each depth <=8 and <=4096 nodes; lengths may differ."
+    },
+    "output": "An ordered list of qualifying l1 values, preserving multiplicity and exact first-list values.",
+    "task_id": "Mbpp/754",
+    "split": "evaluation",
+    "entry_point": "extract_index_list",
+    "imports": [
+      "from implementation import extract_index_list"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef extract_index_list(l1, l2, l3):\n    return [a for a, b, c in zip(l1, l2, l3) if a == b == c]\n",
+    "designated_bug": {
+      "id": "mbpp-754-designated-v1",
+      "category": "collection",
+      "source": "\ndef extract_index_list(l1, l2, l3):\n    return [a for a, b, c in zip(l1, l2, l3) if a == b == c][::-1]\n",
+      "faulty_rule": "Reverses the list of same-index common elements."
+    },
+    "witness": {
+      "args": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "buggy_expected": [
+        2,
+        1
+      ],
+      "independent_reason": "Both indexes have equal values in all lists, so the first-list values one then two are retained in index order. Reversal swaps them."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/754"
+    ]
+  },
+  "reviews": []
+}

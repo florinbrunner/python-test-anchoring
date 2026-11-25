@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/301",
+  "status": "authored static material; resource/configuration sufficiency pending real T064 isolation and actual human reviews",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-301-upstream.json",
+    "sha256": "sha256:9331c05e09ccd8834d850a67c3137d7fcb49d1a7f605eb8bac427a33f42ed4e6"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-301-task.json",
+    "sha256": "sha256:b175387876d6059ee9ba7ca31a4510ba5c0df5376f6ca9df0d17e1e62964a405"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 4,
+      "original": "+",
+      "replacement": "-",
+      "selection": "first eligible binary arithmetic operator in source order"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 110,
+    "total": 113,
+    "proposed_domain": 105,
+    "separate_outside_domain_indices": [
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      62,
+      109
+    ]
+  },
+  "independent_reference_check_plan": "In isolation independently traverse dictionaries by depth-first or breadth-first level accounting, visiting only dictionary-valued entries; include empty, sibling, nondictionary-list leaf and deepest bounded-chain controls while retaining all originals.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior.",
+  "domain_correction": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+  "resource_qualification": "No universal successful-execution claim for the unrestricted domain. Preserve existing interpreter guards and sandbox limits; actual original/fixed-case insufficiency blocks this version, never delete cases, repair reference or silently replace materials."
+}

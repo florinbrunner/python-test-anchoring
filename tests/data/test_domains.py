@@ -6,6 +6,7 @@ import unittest
 from typing import Any
 from unittest.mock import patch
 
+from src.test_anchoring.data import evaluation_domains
 from src.test_anchoring.data.domains import (
     DOMAIN_IDS,
     EQUALITY_TREE_DOMAIN,
@@ -45,7 +46,9 @@ CASES = (
 
 class DomainTests(unittest.TestCase):
     def test_registry_is_finite_and_every_family_roundtrips(self):
-        self.assertEqual(DOMAIN_IDS, {case[0] for case in CASES})
+        historical_ids = {case[0] for case in CASES}
+        self.assertFalse(historical_ids & evaluation_domains.DOMAIN_IDS)
+        self.assertEqual(DOMAIN_IDS, historical_ids | evaluation_domains.DOMAIN_IDS)
         for domain, args, expected, buggy in CASES:
             with self.subTest(domain=domain):
                 self.assertTrue(accepts_input(domain, args))
@@ -179,7 +182,7 @@ class DomainTests(unittest.TestCase):
             self.assertFalse(accepts_input(domain, [[IntSubclass(1)]]))
 
     def test_old_families_keep_their_witness_transport(self):
-        for domain in DOMAIN_IDS - {LEGACY_DOMAIN, EQUALITY_TREE_DOMAIN}:
+        for domain in {case[0] for case in CASES} - {LEGACY_DOMAIN, EQUALITY_TREE_DOMAIN}:
             for value in (None, {"unexpected": [1]}, [[[1]]], "x" * 10_001, 1 << 4096):
                 with self.assertRaises(ValueError):
                     decode_witness(domain, value)

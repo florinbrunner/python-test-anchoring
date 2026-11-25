@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/69",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-69-upstream.json",
+    "sha256": "sha256:eceef3375083b5b15629e724efe70d7c45172b8abdc378f23957345a7c21005e"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-69-task.json",
+    "sha256": "sha256:11d8a61ca8c841ecb3c23ca4066f7bbf60404c801c67203f47e44aea130c58e9"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "line": 5,
+      "original": "==",
+      "replacement": "!=",
+      "selection": "first non-boundary equality predicate; preceding length comparison is a boundary and not eligible here"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 102,
+    "total": 105,
+    "proposed_domain": 105,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently compare each candidate starting position element-by-element without source slicing, handling empty and too-long sublists explicitly; retain all originals plus exact-match, overlap, repeated and absent controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior.",
+  "domain_correction": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs."
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/292",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-292-upstream.json",
+    "sha256": "sha256:353787aab2ae7bc929d221db7b765f238fbbc5ab5c9f554b569bed53868dc173"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-292-task.json",
+    "sha256": "sha256:a2273b423cbcd2a56b7694b43d47ae02ef8af6c0cf35456d804841b139f2caf7"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "eligible_opportunities": [],
+      "reason": "No branch or predicate occurs."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No +, - or binary * occurs."
+    },
+    {
+      "category": "arithmetic",
+      "operator_family": 2,
+      "line": 3,
+      "original": "//",
+      "replacement": "/",
+      "selection": "first listed division operator swap"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104,
+    "proposed_domain": 104,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently derive the exact rational floor and verify its bounding inequalities, including negative numerator/divisor cases. Preserve originals/Boolean diagnostics; reference must return an exact int, while the wrong primitive-float buggy result is retained as a violation, not retyped.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

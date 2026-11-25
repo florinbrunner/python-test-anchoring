@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-11-17T17:36:24.374815+00:00",
+  "status": "prospective correction applied; 19 focused inert checks and repository quality gate passed; independent changed-head review and complete regression run remain pending",
+  "review": {
+    "path": "records/curation/evaluation-v1/static-material-review-v1.json",
+    "sha256": "sha256:f90c162f7c52c685f47a7164b09afacace464cbada4d3a99cb259d01c72c2c6e"
+  },
+  "task": "T012",
+  "epoch": 3,
+  "session": "449d91ee-c4f5-488e-b7ca-ca0553da1301",
+  "source_head": "git:8987fbe2ec141103f2bd227b9b03fabd2f361762",
+  "unchanged_method_sha256": "sha256:0b47aba0ed4ba22cbafa086bc88882d9eeee28b9da6bed4a65382197cb2b7bce",
+  "unchanged_preinspection_freeze_sha256": "sha256:729e73942c5cb165e9c8baa2c000583a7ad5d8f0bfa18e18efce2cde1ba5f0b6",
+  "fixed100_ids_unchanged": true,
+  "original_source_bytes_unchanged": true,
+  "original_vectors": 10798,
+  "superseded_artifacts": [
+    {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-64-static-review-task-v1.json",
+      "sha256": "sha256:cc1626393239ca05968a89a9f0b5209c677891e0ab458fece6a9fca123509578"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-64-static-review-preparation-v1.json",
+      "sha256": "sha256:b0d944d1ff44d7d33aede067c316fce3484098cd1f9b68dc3faea3db3a8145cb"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-138-static-review-task-v1.json",
+      "sha256": "sha256:2f379216389badb1eb2d9af0b99c6aae3281f370da6d72877a943e54e1893dba"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-138-static-review-preparation-v1.json",
+      "sha256": "sha256:298377228c742f652e77152678647cf99a45f2d9a81cb5dadcebc2f1369d0d6b"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-740-static-review-task-v1.json",
+      "sha256": "sha256:f074478fbf6266ad30d0703bb1276b7dbeef669cd9e3c2a02ec5643d17d7a9fe"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-740-static-review-preparation-v1.json",
+      "sha256": "sha256:1975b177c62820702be04850c065276f84d7aa4193e4b0f825c28c26b6446ddb"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-804-static-review-task-v1.json",
+      "sha256": "sha256:660b82bf944d6591241c6b8b9bfd995c614a56cceb591b057be997f2f849fefb"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-804-static-review-preparation-v1.json",
+      "sha256": "sha256:a000b4dfcf807d95f4c90453737812ebd993c9c372a44e955f7412d5bf3c84be"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/before-static-review-decisions.json",
+      "sha256": "sha256:388c3e3096da9e8d7995827e36e83454786de3cf23e76e9804b7c48fc39b5cc8"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/before-static-review-materials-v1.json",
+      "sha256": "sha256:a51012fc18a15855352efbd191a6f0dd1d5cc453751925f36903f7e1c61f80f6"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/before-static-review-input-custody-v1.json",
+      "sha256": "sha256:e5b815823f7142f9173516f75f11f6aab620edc9f897a5727b225cf7afece27e"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/before-static-review-T064-handoff-v1.json",
+      "sha256": "sha256:4b1f6a242ad5495fe63bbc932f17775d79b5d1e7dc2f09fc9ba5b7d485b9ba49"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/panel-before-static-review-panel-v1.json",
+      "sha256": "sha256:cc68409f2653a7d937938af1dd1611ba488be4a35ac2881013c72559b1a7f48f"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/panel-before-static-review-b2-mbpp-138.json",
+      "sha256": "sha256:b9ea527f89677ddff0836b7154a54646e086ed5959ce3732352f46f01c8fd91e"
+    },
+    {
+      "path": "records/curation/evaluation-v1/superseded/panel-before-static-review-b2-mbpp-224.json",
+      "sha256": "sha256:e56d12d9341bdd070769847070e4ce88791d5036ba7454161e63b0985fdc5f9e"
+    }
+  ],
+  "planned_dispositions": [
+    "F1: separate empty-allowed Mbpp/64 sorting domain from nonempty Mbpp/94 minimum domain; rebind all original partitions.",
+    "F2: select first independently witnessable Mbpp/740 slice-start -1 boundary fault with ValueError witness; preserve prior collection fault.",
+    "F3: consistently exclude parity-only arithmetic opportunities under unchanged classifier, preserving already-consistent Mbpp/600 and Mbpp/629. Re-evaluate Mbpp/138 and Mbpp/804 in exact fixed category/operator order and rebind panel.",
+    "F4: add concrete recursive-equality valid-input families for Mbpp/425, Mbpp/723 and Mbpp/778 with unchanged environment constraints."
+  ],
+  "actual_qualification_runs": 0,
+  "actual_human_verdicts": 0,
+  "model_outputs": 0,
+  "generation_authorized": false,
+  "corrected_categories": {
+    "arithmetic": 12,
+    "boundary": 23,
+    "collection": 40,
+    "conditional": 25
+  },
+  "original_partition_change": {
+    "task_id": "Mbpp/64",
+    "reason": "One preserved original empty sorting input is in-domain after correcting the trusted predicate; no original value or vector was changed.",
+    "original_vectors": 10798,
+    "prior_proposed_domain_vectors": 10354,
+    "corrected_proposed_domain_vectors": 10355,
+    "prior_outside_domain_diagnostics": 444,
+    "corrected_outside_domain_diagnostics": 443
+  },
+  "consistent_parity_records_unchanged": [
+    {
+      "task_id": "Mbpp/600",
+      "preparation": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-600-preparation.json",
+        "sha256": "sha256:dc20def7f79fc1c5778e5e3b6f713098355cb63af7181f55987a5c0bc67bfee5"
+      }
+    },
+    {
+      "task_id": "Mbpp/629",
+      "preparation": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-629-preparation.json",
+        "sha256": "sha256:6a167e7b4e1bb5f688d77b1e3b978f7b438921a29972c17ee8b7377c34c488f1"
+      }
+    }
+  ],
+  "corrected_primary_records": [
+    {
+      "task_id": "Mbpp/64",
+      "record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-64-task.json",
+        "sha256": "sha256:3bf27d524f5649557186709f7926d8b3dae7ca57e00041a6ea4b072870f30196"
+      }
+    },
+    {
+      "task_id": "Mbpp/138",
+      "record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-138-task.json",
+        "sha256": "sha256:cae3b9772c1b49d357865ec83be406a74b6cca4dd6dba05bba6055295d1d65b6"
+      }
+    },
+    {
+      "task_id": "Mbpp/740",
+      "record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-740-task.json",
+        "sha256": "sha256:c7128dc6c909d1ea74c9e2569f9c6942f925e1ae795bba8752aee04266198648"
+      }
+    },
+    {
+      "task_id": "Mbpp/804",
+      "record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-804-task.json",
+        "sha256": "sha256:3c7812013c4ca3fdb73e141c0c059f7a661d0cf259de16bfa504551edfc873a9"
+      }
+    }
+  ],
+  "rebound_packet_files": [
+    {
+      "path": "records/curation/evaluation-v1/decisions.json",
+      "sha256": "sha256:923bbeee3a8a37c116d93da7d6eb4f2fdd20a2b19d5acd953dc0d92bedfef258"
+    },
+    {
+      "path": "records/curation/evaluation-v1/materials-v1.json",
+      "sha256": "sha256:b7797c0eb700e811b5669fd572af3c5b2a066144fad6288e91ec9463aa3c2580"
+    },
+    {
+      "path": "records/curation/evaluation-v1/input-custody-v1.json",
+      "sha256": "sha256:6c5f1a976198718bf5fba2e425abf978e8dd6e8639681ba768920e3cb42ea7f0"
+    },
+    {
+      "path": "records/curation/evaluation-v1/T064-handoff-v1.json",
+      "sha256": "sha256:e03e6c246d1a84fef1ed99fa35d6cea80cc54c0a8f797067cf198fa580fcdc37"
+    },
+    {
+      "path": "records/secondary-panel/evaluation-v1/panel-v1.json",
+      "sha256": "sha256:6d75b179102366df872b07246c8638c2b4514c310db627e36c084958c1151cac"
+    },
+    {
+      "path": "records/secondary-panel/evaluation-v1/provisional-order-v2.json",
+      "sha256": "sha256:f47cd59d705a7db55c485e5c784d5ca48ead1e979fc00d9151c391c97b22ef43"
+    }
+  ],
+  "inert_validation": {
+    "focused_tests": 19,
+    "passed": true,
+    "candidate_source_hook_disabled_for_data_schema": true,
+    "candidate_AST_compile_and_process_creation_denied_for_custody_checks": true,
+    "actual_qualification_runs": 0,
+    "actual_human_verdicts": 0
+  }
+}

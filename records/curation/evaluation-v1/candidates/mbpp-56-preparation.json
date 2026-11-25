@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/56",
+  "status": "authored static material; resource/configuration sufficiency pending real T064 isolation and actual human reviews",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-56-upstream.json",
+    "sha256": "sha256:c9728a8d781644dead9faae7567b21039e3d38b66868c71387297626c9567027"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-56-task.json",
+    "sha256": "sha256:3c957d95c82e41a11558ac68917d039b2640a9fbe17c54e09627d07e6b3b9c4d"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No strict/inclusive comparison or explicit slice start/stop exists; the slice step is not an endpoint."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 3,
+      "original": "str(n)[::-1]",
+      "replacement": "str(n)[::-1][::-1]",
+      "selection": "first constructed ordered sequence reversal; arithmetic and predicate unchanged"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 125,
+    "total": 128,
+    "proposed_domain": 128,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently construct the reverse by repeated decimal remainder/quotient accumulation and compare n with twice the resulting integer minus one. Retain originals and Boolean diagnostics; include zero, trailing zeroes and true/false controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior.",
+  "resource_qualification": "No universal successful-execution claim for the unrestricted domain. Preserve existing interpreter guards and sandbox limits; actual original/fixed-case insufficiency blocks this version, never delete cases, repair reference or silently replace materials."
+}

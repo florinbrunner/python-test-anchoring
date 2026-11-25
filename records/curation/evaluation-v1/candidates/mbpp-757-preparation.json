@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/757",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-757-upstream.json",
+    "sha256": "sha256:9511a9e0ee88f378580c1cbc53f665393ab3c70dc3f4aa64665e6ded8e3adef2"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-757-task.json",
+    "sha256": "sha256:fc0384bbdc08b6e77340b2f059f21822e2ab89df80a39e6f26b57a6d6eee5bfc"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No explicit comparison."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 3,
+      "original": "i+1",
+      "replacement": "i+1-1",
+      "variant_ordinal": 0,
+      "selection": "First explicit slice endpoint, -1 variant."
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 110,
+    "total": 113,
+    "proposed_domain": 113,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently enumerate all unordered distinct index pairs and compare full reversed character sequences; retain all 113 original vectors and typed diagnostics. Include empty, duplicate and palindromic controls. Verify the fixed one-string witness with exact integer outputs; do not execute candidate code on the host.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "argument_reconstruction": "Original plain-JSON argument values retained; explicit tuple tags occur only in evaluator witness outputs."
+}

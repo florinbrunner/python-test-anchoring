@@ -1,0 +1,4091 @@
+{
+  "version": 2,
+  "evidence_type": "inert_exact_input_set_custody_not_execution",
+  "hash_rule": "SHA256 canonical JSON using contracts.digest; vectors preserve order, numeric types and values. The original upstream arrays remain unchanged; explicit tuple restoration is separately bound by the primary inventory helper.",
+  "primary_inventory": {
+    "path": "records/curation/evaluation-v1/materials-v1.json",
+    "sha256": "sha256:b7797c0eb700e811b5669fd572af3c5b2a066144fad6288e91ec9463aa3c2580"
+  },
+  "tasks": [
+    {
+      "task_id": "Mbpp/127",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-127-task.json",
+        "sha256": "sha256:d11021e9a4d1f3a5ec406e43ceede3476864cdb68d3756b680cefd7fc5905095"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-127-upstream.json",
+        "sha256": "sha256:b3a49c2477a7f861a797276fac91eb6f067eb123ecb47d8488fa819cbdc05367"
+      },
+      "public_bundle_sha256": "sha256:7b8475d4347c469c65c167939dee5c3d0efdab5d3b414545cc053b803ec58312",
+      "entry_point": "multiply_int",
+      "signature": "multiply_int(x: int, y: int) -> int",
+      "domain": {
+        "id": "evaluation_integer_pair_v1",
+        "description": "Exactly two Python int values; bool and other numeric types are excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:b22993af5c7762f20a554c9b7ffbe36dc0ff8e00622676defa4579c137903058",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:ccb4fcc711fdb7fdebf9d120114f58d953050fb133405fb4575f15ddf9030b49",
+          "count": 104,
+          "proposed_domain_count": 103,
+          "outside_domain_indices": [
+            70
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:18b058689d010062a25cd7fb949b2abfea1757d2de45ca3abdda17db956e506b",
+      "witness_record_sha256": "sha256:6d4220ea482a848ea102351a2f812acc7a9b079c55af2f25121170ec700375af"
+    },
+    {
+      "task_id": "Mbpp/437",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-437-task.json",
+        "sha256": "sha256:4e75a6bf78657ae9e8c564ad06bc5e14de2183fd1cf85578cb6940eb726c29b5"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-437-upstream.json",
+        "sha256": "sha256:6766ba4588e75ba46249f6faf98c9cab8c4866261944cec8a6a4fd5f15627141"
+      },
+      "public_bundle_sha256": "sha256:20117a5baa51fa477e2a596ea018a7a3f9c99c5ba56f910763e66788c02ada75",
+      "entry_point": "remove_odd",
+      "signature": "remove_odd(str1: str) -> str",
+      "domain": {
+        "id": "evaluation_string_v1",
+        "description": "One Python string, including the empty string; indexing is by Unicode code point."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:861120fa00810816dbdf83a475cb06e5f07a16fe1c1f63fd9d97b6317d5936b7",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:671a10d3e91a084e6bc3dc7032fa4f321defc68b0f40e4c6f54e7b6ec4cd4268",
+          "count": 103,
+          "proposed_domain_count": 103,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:f9ca6d378adafba7c7de88d13d0e9126503bb6d438f4ae7d8197edbc6e6ef300",
+      "witness_record_sha256": "sha256:fea4105dd9fbb967f2fa5981047db0721239e14b396251aeb1d6627759cc2e16"
+    },
+    {
+      "task_id": "Mbpp/587",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-587-task.json",
+        "sha256": "sha256:e9e4a70201da405927af7f10d2b64e463eddfa69f9b92cfb74a3d2c1fd458d0a"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-587-upstream.json",
+        "sha256": "sha256:41f80b1573c124e9652201099e289ab42e9c538272c50df4e2b8abcfc323d11e"
+      },
+      "public_bundle_sha256": "sha256:86e75292b0a2e97af9b7873c538f4d1a6fe9efea8cc77b4c3ce8a7ba4484e7ac",
+      "entry_point": "list_tuple",
+      "signature": "list_tuple(listx: list) -> tuple",
+      "domain": {
+        "id": "evaluation_json_list_to_tuple_v1",
+        "description": "One list of finite built-in JSON-like scalar/container values; nested structures are finite and acyclic."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:b86c043a0c211adb51871421e4a5c7bdfb18c2218edd68b1b7d9e694b5b46708",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:3a7af9d082b89e664dcc8d345fcbd76d135c96c1e75a7b19e169d78271784bb1",
+          "count": 113,
+          "proposed_domain_count": 113,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:12849a365ef01811c2acec26370164969d77976ec5f6ece5096f4d70ff167427",
+      "witness_record_sha256": "sha256:30380d70668dd1032d32febe9da64416209538279975eb17a7a59206c3baeb59"
+    },
+    {
+      "task_id": "Mbpp/224",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-224-task.json",
+        "sha256": "sha256:a3a3e9aacc1c29767af0d0df0295a76e1b678f3abeb7d4cbe324eedc1e948f76"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-224-upstream.json",
+        "sha256": "sha256:a6af8ba2001e44bcb3ea4e1b45d33cfc25494417e96c3ccff62f65e83c2d0a5a"
+      },
+      "public_bundle_sha256": "sha256:49f251a7ed990f156f81c92c1aeacac0723024c05cd845f36ba46c41f75aec81",
+      "entry_point": "count_Set_Bits",
+      "signature": "count_Set_Bits(n: int) -> int",
+      "domain": {
+        "id": "evaluation_natural_integer_v1",
+        "description": "One exact Python integer n >= 0; bool excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:f90a446d916558d5f3ec29eb1984ed9789018506c2f8e377b8113336385841ff",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:e02bcf953f1ec0ae7f7d08c131f918ecb9cc057f121d18fd89a378a0ff15cbad",
+          "count": 102,
+          "proposed_domain_count": 100,
+          "outside_domain_indices": [
+            2,
+            3
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+      "witness_record_sha256": "sha256:4420c53e4f5dea7740e22e8245ca707e8f44d6e99d8e6f4e1e0a6137cc35329f"
+    },
+    {
+      "task_id": "Mbpp/56",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-56-task.json",
+        "sha256": "sha256:3c957d95c82e41a11558ac68917d039b2640a9fbe17c54e09627d07e6b3b9c4d"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-56-upstream.json",
+        "sha256": "sha256:c9728a8d781644dead9faae7567b21039e3d38b66868c71387297626c9567027"
+      },
+      "public_bundle_sha256": "sha256:ddf0062945cf9a12ea4166f2de328c3a2ede220278d70fb036235e1f7747aa9f",
+      "entry_point": "check",
+      "signature": "check(n: int) -> bool",
+      "domain": {
+        "id": "evaluation_decimal_natural_boolean_v1",
+        "description": "One exact nonnegative integer, excluding bool; no semantic magnitude or decimal-digit ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:21c22bca66c438502be4268614361c32553398a1d593fe8c7ed1a013a265050e",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:a018eb888c363e1dc02165f9d592fa1db30934e7bdb261b5df073fb38ef28994",
+          "count": 125,
+          "proposed_domain_count": 125,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:8b303d7783c79e7b724d41658980d89a22d12d30047bdf1f51f0fb9ca3e0edf9",
+      "witness_record_sha256": "sha256:8f397a1f88dcda3bf61fc1acdc16196ab810060e4ae304e35443718ba56d4065"
+    },
+    {
+      "task_id": "Mbpp/68",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-68-task.json",
+        "sha256": "sha256:7d55a5bd2db6b5b3f0b890536b5c8a576eca31fa2c022559ea84434a4aeb39cf"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-68-upstream.json",
+        "sha256": "sha256:7d83b7f3c8e27bd18f630618c21916b781250b825ae23862ae81fbd1a2bb546c"
+      },
+      "public_bundle_sha256": "sha256:6cea1f67b2b3bdcf7687670423b16f67652fd9eedb7dc9bd3e53ce9f125789a8",
+      "entry_point": "is_Monotonic",
+      "signature": "is_Monotonic(A: list[int | float]) -> bool",
+      "domain": {
+        "id": "evaluation_numeric_list_boolean_v1",
+        "description": "One list of exact int or finite float values, including empty; bool excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:fe8390d8b733ae9ade206322742143a4e8b4ad2944b3afa7fb648e4c6f7ab978",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:73374d4fe000af409f13a1b7f57f66282f2625a56a515db17ea50b7c8edd6c28",
+          "count": 102,
+          "proposed_domain_count": 99,
+          "outside_domain_indices": [
+            32,
+            46,
+            74
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:dd1e540364ea4b0f77dbaefb243eed76f71abdf330b4b3292ab2fc4c8611564d",
+      "witness_record_sha256": "sha256:e633532a484ca8fe201a888a1a71072337ab39d439634a3b21e83144d0dd3670"
+    },
+    {
+      "task_id": "Mbpp/101",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-101-task.json",
+        "sha256": "sha256:273938c5cb03cfa8ff51e5962f0d75178729fe83964eb859f0d9688b28ae925c"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-101-upstream.json",
+        "sha256": "sha256:910272657a39badcd6bcad4f0b0907896e97e10218da9aaedd913f44ab549c80"
+      },
+      "public_bundle_sha256": "sha256:c9215893e3ab009525f734cbff0c77f6f1d5039d4de44bedd29ed6155e81a619",
+      "entry_point": "kth_element",
+      "signature": "kth_element(arr: list, k: int)",
+      "domain": {
+        "id": "evaluation_json_list_position_v1",
+        "description": "A nonempty list of acyclic built-in JSON-like values, finite and acyclic with no semantic depth/node ceiling, plus exact int k in 1..len(arr); bool k excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:94848cc18d055cb336375a0b0f1518c81f04d78a42fcf6967a3b32dbea906e46",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:b7d4d009d18f37a960ec4b749afbefbf74232e6345973d7272c4a4ce0db69b4f",
+          "count": 104,
+          "proposed_domain_count": 104,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:d07d2caceccce4911a423c6d2f833c5e4f0ce5d02be2e9f70de772b4a2f834fb",
+      "witness_record_sha256": "sha256:3b502d77e15c0e02bf4c088d53005ec445245f0b8745f7142a07ec7f4b941718"
+    },
+    {
+      "task_id": "Mbpp/69",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-69-task.json",
+        "sha256": "sha256:cc2c33269aad6e42309885982fcf20652b948b1adbf5650f60a42f15c4b9fd54"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-69-upstream.json",
+        "sha256": "sha256:eceef3375083b5b15629e724efe70d7c45172b8abdc378f23957345a7c21005e"
+      },
+      "public_bundle_sha256": "sha256:6885ae70dd44c08c3b260718d72b75f1613d2ad1887afa93ae50ca1213f82681",
+      "entry_point": "is_sublist",
+      "signature": "is_sublist(l: list, s: list) -> bool",
+      "domain": {
+        "id": "evaluation_json_list_pair_boolean_v1",
+        "description": "Two lists of finite acyclic JSON-like built-in values, with finite and acyclic with no semantic depth/node ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:9aef3f58691fb5306930b27061bed285e17c56fb5864433a200fdd04de162848",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:73cfc580c81df59ec8869262494265f6ee6edbcf24f2a6dcdb23862935d7c484",
+          "count": 102,
+          "proposed_domain_count": 102,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:a4e47e24e4d9ac3d17ffd75a80bf200f45cce816f64efa04e6134fafe0f7542e",
+      "witness_record_sha256": "sha256:33fe3362422d708651e0b611b5270ee4279fb8c34e85ecb03bcb71d9f6e229d8"
+    },
+    {
+      "task_id": "Mbpp/118",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-118-task.json",
+        "sha256": "sha256:e42d9aa1eee32b935b1e60dec810273dc3293442a76d468db17ebcf51b80f81d"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-118-upstream.json",
+        "sha256": "sha256:0e29746b4a6106f0615f36841a801bd23a1b1fe3b292681968867783b1b9df74"
+      },
+      "public_bundle_sha256": "sha256:830b7a45203d624fa9a8594e0c6695a0c8f037d64250bb73434b1f97388e4984",
+      "entry_point": "string_to_list",
+      "signature": "string_to_list(string: str) -> list[str]",
+      "domain": {
+        "id": "evaluation_string_to_string_list_v1",
+        "description": "One Python string, including empty and arbitrary Unicode code points."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:a6e75984cb318dcecdcfdece72d85dfe8637851bc3d82cb7d5f2d22659a1a5df",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:093c6f537849ce4a7b16889ba9c16f6e54d152f4c73c7c456e2255e22fa9a7aa",
+          "count": 106,
+          "proposed_domain_count": 106,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:541e27fe8b978a09c9f563ba3c0e193823e476a11ba911803b7312a51f9c4411",
+      "witness_record_sha256": "sha256:3763e406070a9fad5feba0767937696787512a6e5e00bd25f4239d6ae59a7a49"
+    },
+    {
+      "task_id": "Mbpp/270",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-270-task.json",
+        "sha256": "sha256:2e23915291c921ed13c796cb45f2168b2941273fb1d66cb4589ce3a80fdfb090"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-270-upstream.json",
+        "sha256": "sha256:a13e26a6525a8f0052a8cca54161803d1568d8e9c259be969d98e95633f9ecc7"
+      },
+      "public_bundle_sha256": "sha256:a34c0399179bd6004727a56d2740aba755eabf7a151f24fbcf3dbe385c20ec4c",
+      "entry_point": "sum_even_and_even_index",
+      "signature": "sum_even_and_even_index(arr: list[int]) -> int",
+      "domain": {
+        "id": "evaluation_integer_list_to_integer_v1",
+        "description": "One list of exact Python integers, including empty; bool excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:b3e41ad5b393cb75c956ac42ec265153f901c6638060fd3e818791636f936b90",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:0471a7561a24d0c986f09f796b11686dd5fcb544de35e8ca301db906c3da91a2",
+          "count": 105,
+          "proposed_domain_count": 105,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:d9a9fdb481c4af779e8927629233f1281e1582390c21f13a69e9d5df6a986cb0",
+      "witness_record_sha256": "sha256:acece03465e639389541a4c3993bfd7277d609a04512f08a42dbbff58d1209ee"
+    },
+    {
+      "task_id": "Mbpp/414",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-414-task.json",
+        "sha256": "sha256:297aea6b51ac158e4857b25b95822a95bf8c4cfc612a4afd5f5ba192e68d18d7"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-414-upstream.json",
+        "sha256": "sha256:a83a42c461d6221348d24ee83fb25898f00ae273c2cc5ed52e73fe99db914815"
+      },
+      "public_bundle_sha256": "sha256:8b2703a8c90b63535da09ad69d986722d16ae9cdfa58f836210f89f091d52705",
+      "entry_point": "overlapping",
+      "signature": "overlapping(list1: list[int | float], list2: list[int | float]) -> bool",
+      "domain": {
+        "id": "evaluation_numeric_list_pair_boolean_v1",
+        "description": "Two lists of exact int or finite float values, including empty; bool excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:6206561a0d0aaf847871f602884fd259a7ef0ef417db6a76d5c37f93b50e6c98",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:81a5eea6c547161d0fbc3ccef5babef521108c498a3a744a160961f2f45ebf14",
+          "count": 104,
+          "proposed_domain_count": 90,
+          "outside_domain_indices": [
+            7,
+            10,
+            15,
+            23,
+            25,
+            47,
+            50,
+            58,
+            59,
+            65,
+            79,
+            88,
+            89,
+            90
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:a4e47e24e4d9ac3d17ffd75a80bf200f45cce816f64efa04e6134fafe0f7542e",
+      "witness_record_sha256": "sha256:cee49d2a67bde3002638d7688d53f2fc3a215843f75eedbb6239ae5cc4a12185"
+    },
+    {
+      "task_id": "Mbpp/475",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-475-task.json",
+        "sha256": "sha256:19a2cdbadd2ce278238f332904b450156839159f2449c0e1fbd6b152dda30429"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-475-upstream.json",
+        "sha256": "sha256:6372084f1eee2a59f50058c9bb7f6accc5763363be8443d7b25c9b26b9cdd2f1"
+      },
+      "public_bundle_sha256": "sha256:ed3c6451f138feb149270d2e14aebe5d44cc30d6e12e4d92b00054c9d40cf6c0",
+      "entry_point": "sort_counter",
+      "signature": "sort_counter(dict1: dict[str, int | float]) -> list[tuple[str, int | float]]",
+      "domain": {
+        "id": "evaluation_numeric_dictionary_to_pairs_v1",
+        "description": "One dictionary with string keys and exact int or finite float values; bool values excluded. Empty dictionaries are permitted."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:343ab323995771269bf8ec6c76114583fad881ef855b5b8eea2d4d982ea0f41e",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:03784c536dbd59e7dc752504f129a12873166e6137c6098a351ab08fb02949a8",
+          "count": 111,
+          "proposed_domain_count": 111,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:82c9656ed6aa58d0ca5d00081451bfd33f9edd2a45f27c647781c8783759541d",
+      "witness_record_sha256": "sha256:624d21c2f55a32762ab4cdcb052fe016d5dcfbbf1f5915c832fd1124550abd13"
+    },
+    {
+      "task_id": "Mbpp/629",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-629-task.json",
+        "sha256": "sha256:e7416718be3e58c58bdb96712e540718e90c0b14c4d54b57b8c46cc3b8ec64f6"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-629-upstream.json",
+        "sha256": "sha256:ea867d50d060ffb5e4d0cb3d49a4ebff5851d06752be44e75d1adda3451b08b9"
+      },
+      "public_bundle_sha256": "sha256:4ebbe5f7c7d27349037b4a7500bb94f9d3f8ab29f037423a47c9cf8598dc85af",
+      "entry_point": "Split",
+      "signature": "Split(l: list[int]) -> list[int]",
+      "domain": {
+        "id": "evaluation_integer_list_to_integer_list_v1",
+        "description": "One list of exact Python integers, including empty; bool excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:3f4f456092f43700141a921eedf0e740d1754d6840c0e4cbe939c704cf65130c",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:4f921404a6eee2cb6ac32f4780c2270d06b4f498c5ea8d4aa634e852c29a3647",
+          "count": 103,
+          "proposed_domain_count": 103,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:59dbb8d89ba117e3c15b56ffea917f9180311161ceb17b2a89ae51a00c6270ce",
+      "witness_record_sha256": "sha256:85fdde3757b88d0b6e188507cb5679753b83a2fd33beb4da41b9ba3ab266b2fd"
+    },
+    {
+      "task_id": "Mbpp/418",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-418-task.json",
+        "sha256": "sha256:7662c0e4d8c38f6e8eccab214ea54b6eabdec4f1f9ad965e9c67ceb7f2b6a516"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-418-upstream.json",
+        "sha256": "sha256:ddc59f782702e0fa76ef1c2495ba8c6e854c825c79ccfc471e9683c7892a4c03"
+      },
+      "public_bundle_sha256": "sha256:8e2b99905ae183e4e0035a4c6fb5700ed0bcd0248f713eadee409df8d4ae6096",
+      "entry_point": "Find_Max",
+      "signature": "Find_Max(lst: list[list]) -> list",
+      "domain": {
+        "id": "evaluation_nonempty_list_of_lists_v1",
+        "description": "One nonempty list of lists containing finite acyclic JSON-like values, finite and acyclic with no semantic depth/node ceiling. An empty outer list has no maximum and is outside the stated domain."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:df0b0681f90e70696e875d3d61e8c2c041efb3d874cc227d604ddd1e030bbacb",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:3de94530b687e6edd6c916d031775ac8be408121b727199956a68857989d0d60",
+          "count": 110,
+          "proposed_domain_count": 110,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:08941260602337248dba935a29c7f93e18b330af0e1182b8fcfd64c14fab4058",
+      "witness_record_sha256": "sha256:54b68dc7e605fe32eef9a08e79f4568063bc245cc08c8ca6a6e6778bb994a9b2"
+    },
+    {
+      "task_id": "Mbpp/632",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-632-task.json",
+        "sha256": "sha256:b134a6453b53aa3ec5ca3676c43b7bb4ec54832972d301bcde5b2077e3635118"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-632-upstream.json",
+        "sha256": "sha256:5382a83813005a7ad75912e7360aa8f7acf41f5d7076e2e16d64d90abaea1e26"
+      },
+      "public_bundle_sha256": "sha256:12950464a7d0adb528a6280dcc880fc0277147854756d1f8d413ee194135cef2",
+      "entry_point": "move_zero",
+      "signature": "move_zero(num_list: list[int | float]) -> list[int | float]",
+      "domain": {
+        "id": "evaluation_numeric_list_to_numeric_list_v1",
+        "description": "One list of exact int or finite float values, including empty; bool excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:6cd317fc19f8566069a0c28c4323ab61356e892a1d9841d8f8ebed31d0e2aecd",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:f55b6199ac96c5215ee0a81d910e712b1d9dbb191156b7f485d747f9c921909d",
+          "count": 106,
+          "proposed_domain_count": 104,
+          "outside_domain_indices": [
+            57,
+            70
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:2d351a877768d5162358d401f50a135f152c2208236595248adee9b554879700",
+      "witness_record_sha256": "sha256:30a229041236b997d7000b8ed8debc5efa7e69394237c4fd7881e35b2ef9ec8d"
+    },
+    {
+      "task_id": "Mbpp/586",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-586-task.json",
+        "sha256": "sha256:8354b7e84c1306c934539c06a4908a281473f20fbb427fb68e18540bd91666f9"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-586-upstream.json",
+        "sha256": "sha256:4d45845d6fa3baf0d822d9dea89c16b9951ce18af5ce7ea023141ee7d38c7646"
+      },
+      "public_bundle_sha256": "sha256:6cf848f74772d6fd5800b152ac7e59cc166491f0fd1441434ad5cc4b965b9bb0",
+      "entry_point": "split_Arr",
+      "signature": "split_Arr(l: list, n: int) -> list",
+      "domain": {
+        "id": "evaluation_json_list_split_position_v1",
+        "description": "One list of finite acyclic JSON-like values, finite and acyclic with no semantic depth/node ceiling, plus exact int n in 0..len(l); bool n excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:43be42b5137194d576289797ca4dffab82da197da836fa4b1338f36f9b992aea",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:db725b9b548887e0d7a9720c27de707d1fda1ce3b41f3b8ac61323c726f57044",
+          "count": 104,
+          "proposed_domain_count": 104,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:c811e7117e3ec02d0f4b9e2a69764201b38dd942622442e44469efb44750fbf3",
+      "witness_record_sha256": "sha256:b76a52741fbeecabb26bf7e5cf0770bcafa1e51806212eb2cf0652fd78cdb5cb"
+    },
+    {
+      "task_id": "Mbpp/560",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-560-task.json",
+        "sha256": "sha256:1fc1bb7e2c808d2c8b97a97fec3eeea08f7c99a3bdeb38b54eb44fc9eed64ccd"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-560-upstream.json",
+        "sha256": "sha256:9417df0504fae094209dc437afabe4498c1da8ad5dd4fa30e36839a83f260350"
+      },
+      "public_bundle_sha256": "sha256:6e8f47d1422dc5152c20b54a161dc35335439ec48a855dfa010f0c6473d0268f",
+      "entry_point": "union_elements",
+      "signature": "union_elements(test_tup1: tuple, test_tup2: tuple) -> tuple",
+      "domain": {
+        "id": "evaluation_numeric_tuple_pair_to_tuple_v1",
+        "description": "Two actual tuples of exact int or finite float values, excluding bool. Stored JSON arrays must be reconstructed as tuples before isolated calls; raw arrays are not runtime tuple proof."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:29849b97cbe993bfccd427c19e5195f86e8246f52a5e655564d057a4bbb9a473",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:8fe3149b354c6bea18eec59d20de3c431751e4aa3f18c7dfdb4d66a51c3828df",
+          "count": 129,
+          "proposed_domain_count": 128,
+          "outside_domain_indices": [
+            37
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:fa15118005c845053321e730867ad752ee7b91c3b3b1ecf80fa7988994f22e07",
+      "witness_record_sha256": "sha256:05719c60d2e3ef8f32548a28b2468bb23d67295530971ce4500fe59c431ad639"
+    },
+    {
+      "task_id": "Mbpp/301",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-301-task.json",
+        "sha256": "sha256:b175387876d6059ee9ba7ca31a4510ba5c0df5376f6ca9df0d17e1e62964a405"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-301-upstream.json",
+        "sha256": "sha256:9331c05e09ccd8834d850a67c3137d7fcb49d1a7f605eb8bac427a33f42ed4e6"
+      },
+      "public_bundle_sha256": "sha256:4e7c41ab23448f002009248d5784910db16f2f02dd80cc7c8bc0b3988af0fd58",
+      "entry_point": "dict_depth",
+      "signature": "dict_depth(d: dict) -> int",
+      "domain": {
+        "id": "evaluation_json_dictionary_to_integer_v1",
+        "description": "One finite acyclic dictionary with JSON-like built-in values, nesting finite and acyclic with no semantic depth/node ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:327d104694362f7efe4a8d73afbb7fc4d40fbf1a8a94cfbf2a1122b74f20332f",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:beae887968b9a681d8ae05db29594bc1c68d283bf460423fa304dbb0469c12d0",
+          "count": 110,
+          "proposed_domain_count": 110,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:83623c780eb138b2f86afdbe04b5bdcacf037c595a258a604361363e1463147b",
+      "witness_record_sha256": "sha256:a2859696a4dd0d223fe65e0bf95e7fb1970120433524bedd20345ece7ff5c256"
+    },
+    {
+      "task_id": "Mbpp/604",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-604-task.json",
+        "sha256": "sha256:9336266af79439560bc8d69d4a40f812f211a8fea93b46c21f11e53a1ab6b485"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-604-upstream.json",
+        "sha256": "sha256:a663e790a48612b80e828668e8b305afb7c5c5834d1f59e666b4f4fc33ae45f2"
+      },
+      "public_bundle_sha256": "sha256:aa7bc69657ed1e6e126f8b29f16e0bd8b6d13105207d5cf1484a9e3a319a27fc",
+      "entry_point": "reverse_words",
+      "signature": "reverse_words(s: str) -> str",
+      "domain": {
+        "id": "evaluation_string_v1",
+        "description": "One Python string, including empty and arbitrary Unicode code points."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:f457749491619718a83c9005c77eb9bdbb1817c4d171dc346136e32aae95e0d2",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:6fb3d43c3f22623540e63eb488c428b2cced6a26cffbe30e810547a3dbc82cfd",
+          "count": 113,
+          "proposed_domain_count": 113,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:6444fc843e68769f7fd63ec313fb59aac9388a24a66363c23a6a23a1803ff65f",
+      "witness_record_sha256": "sha256:967e21d49e59efa6fa55649452a8fee4411b43073b4d91ec8325092cb0552fc0"
+    },
+    {
+      "task_id": "Mbpp/271",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-271-task.json",
+        "sha256": "sha256:f2a67977e13edc65563fe4b1718aad5c747f56b9b5c2134ae0560432235a7eb5"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-271-upstream.json",
+        "sha256": "sha256:0f8649b547b8402ade3bbf1d07ac594186d2a75d50bac53265b88ad739fe5727"
+      },
+      "public_bundle_sha256": "sha256:00c2079fc3f2582c713d3d5a1c328b7154c2fe580a2a85e8ba5700995e6c8c1b",
+      "entry_point": "even_Power_Sum",
+      "signature": "even_Power_Sum(n: int) -> int",
+      "domain": {
+        "id": "evaluation_positive_integer_to_integer_v1",
+        "description": "One exact positive Python int, excluding bool; no semantic workload ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:c9eea68c39ea61788b2c610a426bdb98ff3e9f0ea8303f89ebcda9b9fe1c2a20",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:846d1eb39dcd38e1d933dd1a227cae06ad36654a9d7dfc6a45ba62d69e03e360",
+          "count": 107,
+          "proposed_domain_count": 106,
+          "outside_domain_indices": [
+            28
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+      "witness_record_sha256": "sha256:17a76f7b9e9f41bc58f1ed5ed5d42cfbcbce985b19e739f5c9e7692eff907889"
+    },
+    {
+      "task_id": "Mbpp/568",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-568-task.json",
+        "sha256": "sha256:07739f36a521cb6b64a02c3084de4589496a991779fd5f26fcad20c626ad00e1"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-568-upstream.json",
+        "sha256": "sha256:d5a8acbbc6ae49baef68a4fab03548835207cecbd2b9fdb6fac63e75210f0064"
+      },
+      "public_bundle_sha256": "sha256:dd4c9b4297cbdb3f17550cebfb451904d1bba6bd409687949e47c64286a894fd",
+      "entry_point": "empty_list",
+      "signature": "empty_list(length: int) -> list[dict]",
+      "domain": {
+        "id": "evaluation_natural_to_dictionary_list_v1",
+        "description": "One exact nonnegative Python int, excluding bool; no semantic workload ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:44f53b0751aa72b9d58331c0f5fb1b00275c81556a6090f7a30197e3b2921764",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:bbd27569c5fbfa8b83078ff445da7e3b6ed9c44425d781f6de6a14f069590c5e",
+          "count": 101,
+          "proposed_domain_count": 99,
+          "outside_domain_indices": [
+            9,
+            10
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+      "witness_record_sha256": "sha256:d2767aad0895b10276b28de93ab50e477a113e58534d7c98e2760b22c2e48b9e"
+    },
+    {
+      "task_id": "Mbpp/394",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-394-task.json",
+        "sha256": "sha256:c488798e56cd8c72e99c8383625273b640bc66049b204a62431ebfa7204e3f3e"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-394-upstream.json",
+        "sha256": "sha256:fcce0ca0d910aa9e322dea2c5e5a0c598481b5489ca1b7d0475d8a87f5dad29c"
+      },
+      "public_bundle_sha256": "sha256:011606cf883a3445dd0d72886b2d06cf86c7c184e631ffce09c398e43c73da54",
+      "entry_point": "check_distinct",
+      "signature": "check_distinct(test_tup: tuple) -> bool",
+      "domain": {
+        "id": "evaluation_hashable_tuple_boolean_v1",
+        "description": "One actual tuple of None, bool, exact int, finite float or str values. Stored outer JSON array is reconstructed as a tuple before isolated calls."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:98bef36548dbe18b5f887b2e7431d2254cbfa7853138409c0c1f6132bbab8345",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:ee7d4f76d05f721097aeca436c9855eac421830761505abf15af7ff1fe8dc13e",
+          "count": 49,
+          "proposed_domain_count": 49,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:a0a29d5982c7e6dac7a3ab14692bbb5dad1edbee7eae5a55cc3cd7433cb71f6a",
+      "witness_record_sha256": "sha256:ef7b9b343a2d12621c64ad7e3ac4f1d7b871bcf9c4f6095fb0eb996da6aaa4e1"
+    },
+    {
+      "task_id": "Mbpp/792",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-792-task.json",
+        "sha256": "sha256:732a11a74653761465b5b75a089c0c4232b53325fe90079c647eb0fc8432878c"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-792-upstream.json",
+        "sha256": "sha256:497195c8fa2f1ce8e9c9abb45c438b47332d1f16812f72f404a975a032f3bd6c"
+      },
+      "public_bundle_sha256": "sha256:64e03750566cb20d215aee7aaf8be3ce6ef46f0cba41c2ee84913be130003738",
+      "entry_point": "count_list",
+      "signature": "count_list(input_list: list) -> int",
+      "domain": {
+        "id": "evaluation_json_list_to_integer_v1",
+        "description": "One list of finite acyclic JSON-like built-in values, finite and acyclic with no semantic depth/node ceiling; exact built-in container types only."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:323325e4113e82ab1ffb4c46f9f56c3c572a2ace29851f5bd00ca194c92bf7dd",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:5f33632cb51041a259e668ef568917047d8032d65d7bcff0cf2f4014a0f1b11a",
+          "count": 115,
+          "proposed_domain_count": 115,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:33ea8a78f520f45513d314e76cf1b97ee8354c1d6317ec35e7c54cad0c9694f7",
+      "witness_record_sha256": "sha256:fc862061c81f06bae5023618a68deb09903dad14e9a48493ee6f40cc5c48e8d0"
+    },
+    {
+      "task_id": "Mbpp/91",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-91-task.json",
+        "sha256": "sha256:0db4bf912947b6dc17476b614f997e847e89e8a4aaee63b81092359a80b10804"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-91-upstream.json",
+        "sha256": "sha256:aa4dccf3343df56a678f3aa40400196809705d4c2d21326d895a6d155f45af64"
+      },
+      "public_bundle_sha256": "sha256:8e14e34bf7195a95a8b51790620cf3f99ffff0257f54ffdba805f1f9e4266ac9",
+      "entry_point": "find_substring",
+      "signature": "find_substring(str1: list[str], sub_str: str) -> bool",
+      "domain": {
+        "id": "evaluation_string_list_and_string_to_boolean_v1",
+        "description": "One list of Python strings and one Python substring string; empty strings and empty list permitted."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:0bcfdffb126e72cf6cd5fe6ed257eeca2b42a83589e86b73e8afe6db8ccba5df",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:0a9c9aa89f456559f62fd13f560a135c4e5e1782ef4a53a6c143db3b5fb0cadf",
+          "count": 102,
+          "proposed_domain_count": 102,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:5a88db860377e2a45907ada20f834491905624915ffd74d56919cc9dd7a61cc0",
+      "witness_record_sha256": "sha256:9e7c22c6e4e18f386549865c7bc30d6327321ee3b10dc00a6a7223d114cb086e"
+    },
+    {
+      "task_id": "Mbpp/602",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-602-task.json",
+        "sha256": "sha256:b648c62c94d6ee28a2d6c01bf6629c822dd9232805371277554a498dd6308625"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-602-upstream.json",
+        "sha256": "sha256:5525a7ef4c70fe7d6a31f46b9a47cf232f4a1311ca685098cb12dee233d437ba"
+      },
+      "public_bundle_sha256": "sha256:2cff82a5769b6dc7299e67b99ac9a43195b29e3cff8e4c1495aa29af382342c4",
+      "entry_point": "first_repeated_char",
+      "signature": "first_repeated_char(str1: str) -> str | None",
+      "domain": {
+        "id": "evaluation_string_to_optional_character_v1",
+        "description": "One Python string, including empty and arbitrary Unicode code points."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:4d35af816110eb70d384a1ed664a4b9365b385d3517340afb5ce6e4784e279e4",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:a1b81fae2934fcc767f139e069b7ab4c6c7fcc3609419ab2dd43502ecb703d06",
+          "count": 105,
+          "proposed_domain_count": 105,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:868f5614256d40ef1b8061c0ab24b281ae5807a08628242c619da0f53b3696ee",
+      "witness_record_sha256": "sha256:a180a30c658252b3dfbd89fc99348f2ae81dda5c3cee16630f5ad4c3f8482cc8"
+    },
+    {
+      "task_id": "Mbpp/754",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-754-task.json",
+        "sha256": "sha256:6ca4d34a522a0dfa8758eac00d6b8bbfa80530229e05ce1e2f487774302ddc9a"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-754-upstream.json",
+        "sha256": "sha256:bef1d764fb29be5abb69be34d9e198c86ffedda0af9ab5f4649d6c577db5c669"
+      },
+      "public_bundle_sha256": "sha256:0c31c0177f3ddf51ad7fa7db528ed79ca4b359b412116cbe367311e7a1b049ee",
+      "entry_point": "extract_index_list",
+      "signature": "extract_index_list(l1: list, l2: list, l3: list) -> list",
+      "domain": {
+        "id": "evaluation_json_list_triple_to_list_v1",
+        "description": "Three lists of finite acyclic JSON-like built-in values, each finite and acyclic with no semantic depth/node ceiling; lengths may differ."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:7b6d2f5520976f02a19220286ce2b4ee4c246f7116eab59050cc7dee352e14b2",
+          "count": 4,
+          "proposed_domain_count": 4,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:679206373c42e1eb65e782164cb2d22bc2c00ac17ce87883f3662670dac0ca47",
+          "count": 115,
+          "proposed_domain_count": 115,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:6d574d54d1224935286fa804a9fe51aed1991179121d59996465b61c959e6147",
+      "witness_record_sha256": "sha256:4629d5e1de8e7d0f7165ef28d35a44e2bb696609f9b253b277769d0f983e72e6"
+    },
+    {
+      "task_id": "Mbpp/116",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-116-task.json",
+        "sha256": "sha256:c8ee867d079426b35b430dd8bb30a2aabc9e47fb19d17e7bd99dd06d4dc33fdb"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-116-upstream.json",
+        "sha256": "sha256:d919ea8cba2b9f8424e4bbb29e6b14ae97907d7f661db0aab00c347b2ba0a7fe"
+      },
+      "public_bundle_sha256": "sha256:accf35fd61f8bab8f163ec94ec1c1d184ab0d0468609d87215ca5b6cda19a0b4",
+      "entry_point": "tuple_to_int",
+      "signature": "tuple_to_int(nums: tuple[int, ...]) -> int",
+      "domain": {
+        "id": "evaluation_positive_integer_tuple_to_integer_v1",
+        "description": "One nonempty actual tuple of exact positive integers, excluding bool; no semantic decimal-digit or tuple-length ceiling. Stored argument arrays require explicit outer-tuple reconstruction."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:53ee0b7743e6aa466cf18a257d09f25532ae86d30f8d3888393edbf10befee9e",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:dfb1a5f6e99a5afa829930aad461aba8cac329042434238e04cc4858b50c6923",
+          "count": 109,
+          "proposed_domain_count": 109,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:a0a29d5982c7e6dac7a3ab14692bbb5dad1edbee7eae5a55cc3cd7433cb71f6a",
+      "witness_record_sha256": "sha256:421caca2cae8f2b784ff31095f67af87fa36a38a08429577c14a4b6eda5380a6"
+    },
+    {
+      "task_id": "Mbpp/292",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-292-task.json",
+        "sha256": "sha256:a2273b423cbcd2a56b7694b43d47ae02ef8af6c0cf35456d804841b139f2caf7"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-292-upstream.json",
+        "sha256": "sha256:353787aab2ae7bc929d221db7b765f238fbbc5ab5c9f554b569bed53868dc173"
+      },
+      "public_bundle_sha256": "sha256:458c046b87844b30581192ba4513c853b6ffaa90d86a8ebeb73a20a5e1a21712",
+      "entry_point": "find",
+      "signature": "find(n: int, m: int) -> int",
+      "domain": {
+        "id": "evaluation_integer_division_v1",
+        "description": "Two exact Python ints with nonzero second argument, excluding bool; the numeric witness transport admits primitive int/float outcomes so wrong quotient values remain representable."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:25341c2c7ecc2c6eeea5385bc6cb5b7b6475789c2da30fe7e827f4f45d03aa5a",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:bd0123efb1d33f08ea3d20c18ba2765d86b3f82770bd89d9f784baa8e76e1309",
+          "count": 101,
+          "proposed_domain_count": 101,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:19db7d2d989a95d4b91f43658fb685f91a1c195fd1b725d817ed8e40e972cb6a",
+      "witness_record_sha256": "sha256:57209bd0eee4284daa135f9c6fa509709adc0b66a4f718de5cb9730d153bc117"
+    },
+    {
+      "task_id": "Mbpp/223",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-223-task.json",
+        "sha256": "sha256:4ead46b15ecea623aa47ee6e42a5fa1becf67f9b679dbd4935a641e671c21d3c"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-223-upstream.json",
+        "sha256": "sha256:a73adba2e4b25e7edbd4402af730366e7a0ae021f3495e0f877a16ad31614d02"
+      },
+      "public_bundle_sha256": "sha256:891e2435337391050c67ee46fffeceae34644050b811521c17a07c590c789411",
+      "entry_point": "is_majority",
+      "signature": "is_majority(arr: list[int | float], n: int, x: int | float) -> bool",
+      "domain": {
+        "id": "evaluation_sorted_numeric_list_length_value_v1",
+        "description": "A nondecreasing list of exact int or finite float values, exact int n == len(arr), and exact int or finite float x; bool excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:e387d9235773524779519898f0d636a89c78a9fe94711544c8c36abe15809670",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:285b0f792fb11dbcb32d71d6c97b5df24a7566c9686419dae3511b177bc9f016",
+          "count": 101,
+          "proposed_domain_count": 8,
+          "outside_domain_indices": [
+            1,
+            2,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            78,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:ed750b61bdab306e4f2f12c200d303917f830691820b661afdab3298ee4dce5c",
+      "witness_record_sha256": "sha256:ffa636f3a56d73e6a652b68cbc7dab8ecc2476c807943a6199d00735cedc14f5"
+    },
+    {
+      "task_id": "Mbpp/256",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-256-task.json",
+        "sha256": "sha256:cd1be89bda6a15717ee59897b77074aad8d9b8e4558a59067f24412d7f71cec5"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-256-upstream.json",
+        "sha256": "sha256:71ab2d58d8d817df08738e752ea7dd4a014de4bb2c9509831268f9e2fb63e5d8"
+      },
+      "public_bundle_sha256": "sha256:474580d8aede78953f8a7a12054ab073b50d681cc4bbba46dffb02ed4f4eaefb",
+      "entry_point": "count_Primes_nums",
+      "signature": "count_Primes_nums(n: int) -> int",
+      "domain": {
+        "id": "evaluation_natural_integer_v1",
+        "description": "One exact nonnegative Python int, excluding bool; no semantic workload ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:b449d4d8af0fe55d8534d418c12a43964e9a71cfe98877e85f6914fe67322444",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:86c0920e858923ffdc7d64f0016310163112111bb897fc04a185946fad37812d",
+          "count": 101,
+          "proposed_domain_count": 99,
+          "outside_domain_indices": [
+            5,
+            6
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:46b1884167c4edd308bcf0c04163dd02d05c9742b35e86b57b5f7ed1b82f3850",
+      "witness_record_sha256": "sha256:6e7e2418ba5bf1254053ce788ab6b7c9d9fb7c145ff890b1c4dc28adeaecd1e4"
+    },
+    {
+      "task_id": "Mbpp/740",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-740-task.json",
+        "sha256": "sha256:c7128dc6c909d1ea74c9e2569f9c6942f925e1ae795bba8752aee04266198648"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-740-upstream.json",
+        "sha256": "sha256:9021982bcfb4f0b5620e9131ea01574032e646392981c4c432d0c3bf4ab3e7a9"
+      },
+      "public_bundle_sha256": "sha256:724728680b960b524fff17e23b6c635c6cee3c098caa7718aa3b5c8894c3f464",
+      "entry_point": "tuple_to_dict",
+      "signature": "tuple_to_dict(test_tup: tuple) -> dict",
+      "domain": {
+        "id": "evaluation_adjacent_tuple_to_dictionary_v1",
+        "description": "One actual even-length tuple; even positions are None/bool/int/finite-float/str keys and odd positions finite acyclic JSON-like values. Tuple and dictionary-key types require explicit tagged transport."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:d18ec3984b832cb22870c846b7a2155247f3197c1e3149f46650a505ed22606a",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:f9b2f14b8ca7dd4c6daab2369be8299a5d056137c23082205bd48a7f904a24bd",
+          "count": 66,
+          "proposed_domain_count": 66,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:a0a29d5982c7e6dac7a3ab14692bbb5dad1edbee7eae5a55cc3cd7433cb71f6a",
+      "witness_record_sha256": "sha256:7fa2a72bef1700c73019630442678406b2e1ebdafb9698412f311455eab12321"
+    },
+    {
+      "task_id": "Mbpp/135",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-135-task.json",
+        "sha256": "sha256:593a7822a9e454985c63d8daea956750baaf16c9d661dce539e4bcc36ead3829"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-135-upstream.json",
+        "sha256": "sha256:e86008cd7152acc5b2b6f8baba5eb9974b02aabef53e8ff4c65a71b081b1d5e8"
+      },
+      "public_bundle_sha256": "sha256:df2ed13d41b99b9e434a55e6fd2c713acdc91d80a38f132ee02916748a2cb89c",
+      "entry_point": "hexagonal_num",
+      "signature": "hexagonal_num(n: int) -> int",
+      "domain": {
+        "id": "evaluation_natural_integer_v1",
+        "description": "One exact Python integer n >= 0; bool excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:35906f1561243537f47d32fd8b3f9e85f82c48ca58af99ca8b3e786b14098197",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:a95515a72a7cf335fd8256a134f742d0755096b625ab8e2b8118f2ca802266d0",
+          "count": 103,
+          "proposed_domain_count": 101,
+          "outside_domain_indices": [
+            12,
+            22
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+      "witness_record_sha256": "sha256:730032af8ba884e0badf380afb7c8e34a35133fa3b979ac105ed6a8c289c574e"
+    },
+    {
+      "task_id": "Mbpp/477",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-477-task.json",
+        "sha256": "sha256:deff4d0bd073704ac872b2da8f3745597c45fb7acbae51f1dbef211f81b959e1"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-477-upstream.json",
+        "sha256": "sha256:ffc7c2ed78ae6082a8fd5fdec1e98c00810fc35ff8ed29efe046281652d85a89"
+      },
+      "public_bundle_sha256": "sha256:6e89a86b3cc9e05a05168513add4e6f0c84de93e545573b8d2302894bb3dd454",
+      "entry_point": "is_lower",
+      "signature": "is_lower(string: str) -> str",
+      "domain": {
+        "id": "evaluation_string_v1",
+        "description": "One Python string, including empty and arbitrary Unicode code points."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:943f44b5b7d1124ba51b2f82ada2f1866c287b411f2c4d9684e2a03cbddd8a10",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:09167fe9e0a7f683618a6fa483157b8be594a9079c7fe69ad863a5c611578f36",
+          "count": 110,
+          "proposed_domain_count": 110,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:cf587e1419e85c5b0bc63f9822704d7b72b9d3230645a5065f1baa75b008b335",
+      "witness_record_sha256": "sha256:75b998444215af2fc23474deb729b5e8135aab7b3f3ff00d3578a192db978b4d"
+    },
+    {
+      "task_id": "Mbpp/280",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-280-task.json",
+        "sha256": "sha256:c6a57375136e09387a00eda04d19590cd2f478a17469394a0fc53c0048a26091"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-280-upstream.json",
+        "sha256": "sha256:0bb4fa5978b16ab311d162f3d534e89335836c0befed478af5f33e71c6f9f104"
+      },
+      "public_bundle_sha256": "sha256:7665586196aeda70edece331913a615171e3a979f6af5eec7925ee63fc21a624",
+      "entry_point": "sequential_search",
+      "signature": "sequential_search(dlist: list, item) -> tuple[bool, int]",
+      "domain": {
+        "id": "evaluation_json_list_and_value_to_found_index_v1",
+        "description": "One list and one value of finite acyclic JSON-like built-in data, finite and acyclic with no semantic depth/node ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:c20db32e7dba6ceddfa1a78a0a9c212d969b33129caafb610360c6fa708ba5c8",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:555b8cdd0b7e17bcfaa5fdf2e1d5c25af41e1d10022c3c2b91a0a30c0cd63bc5",
+          "count": 108,
+          "proposed_domain_count": 108,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:ac238bfb830a739aab3b1a60adff8dccd64bcd2917c42813e80393ad2fce7b5f",
+      "witness_record_sha256": "sha256:4d8692605c46895baa5fa695796817c259f034f824ba615f91e4aa4affec36e0"
+    },
+    {
+      "task_id": "Mbpp/628",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-628-task.json",
+        "sha256": "sha256:2295d64123d0afe34c027479f71fd89c20cb8c343bc12fd78dcf9d2770badab2"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-628-upstream.json",
+        "sha256": "sha256:75ba8e9625359413a74dcf22d0616ba3081382dc9e68da24556d92d676487b2b"
+      },
+      "public_bundle_sha256": "sha256:d7a5d0b9d98128fd997576f20a3bb67980b6434434538f0fefc0869664f61b6a",
+      "entry_point": "replace_spaces",
+      "signature": "replace_spaces(string: str) -> str",
+      "domain": {
+        "id": "evaluation_string_v1",
+        "description": "One Python string, including empty and arbitrary Unicode code points."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:2d3053f18af9496465076ad23212384017077e3b347469149684e4fc99f7f28a",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:9e579f6006ee18aa0ebd0900d6df5cf9dc76e430ccb278c0a02876f96e91832a",
+          "count": 117,
+          "proposed_domain_count": 117,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:541e27fe8b978a09c9f563ba3c0e193823e476a11ba911803b7312a51f9c4411",
+      "witness_record_sha256": "sha256:d2bc876666a74279e2f226f7e2a746a2f10eba805282addccf072af7d5391c0e"
+    },
+    {
+      "task_id": "Mbpp/433",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-433-task.json",
+        "sha256": "sha256:1c999cfe15f598fbb0179958b9df255a2f8894e02e94dbbd66adfc39c5a0c811"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-433-upstream.json",
+        "sha256": "sha256:cbeff498d2262f8cd0fa5385d56c5a2c38358c7dd12045ec30dae296d8c646ad"
+      },
+      "public_bundle_sha256": "sha256:e9a9d165183b481ee6950e928bb77f5148fffa5494a6043e0623d914e1bc173b",
+      "entry_point": "check_greater",
+      "signature": "check_greater(arr: list[int | float], number: int | float) -> bool",
+      "domain": {
+        "id": "evaluation_numeric_list_and_number_to_boolean_v1",
+        "description": "One numeric list and one numeric scalar, each exact int or finite float, excluding bool."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:1da3d42ea0ba75d26e72a5290119eeb724a795ba4312537c5b934e0170475e73",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:dd544696fde6e3210c0556d5493416b04e85909d88aaa9b4c0f86e07df86b227",
+          "count": 103,
+          "proposed_domain_count": 90,
+          "outside_domain_indices": [
+            7,
+            9,
+            14,
+            24,
+            45,
+            52,
+            62,
+            71,
+            72,
+            79,
+            83,
+            84,
+            85
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:ac238bfb830a739aab3b1a60adff8dccd64bcd2917c42813e80393ad2fce7b5f",
+      "witness_record_sha256": "sha256:f56a30a066809f97e5b085c89e56262c9efd1a33ca4fedd3526488cf81a0f126"
+    },
+    {
+      "task_id": "Mbpp/743",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-743-task.json",
+        "sha256": "sha256:fc6e6a801a90dd9f1e12fe3d0289bf031e90bbb6c9407da95eaac2a2c5d9a781"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-743-upstream.json",
+        "sha256": "sha256:dc65ecbe730c9c79031410879d2e07ee1c598b365fb270e2e756616fd205dbd1"
+      },
+      "public_bundle_sha256": "sha256:092275fefca8caea31bc9a9f81d61b71e6e07b64a7306e5c98eb2dea92359db1",
+      "entry_point": "rotate_right",
+      "signature": "rotate_right(l: list, m: int) -> list",
+      "domain": {
+        "id": "evaluation_json_list_split_position_v1",
+        "description": "One list of finite acyclic JSON-like values, finite and acyclic with no semantic depth/node ceiling, plus exact int m in 0..len(l); bool m excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:b74842f51592156d4ae32e32a3bc2ffce8c24dc81ffd8dc04f17b4d147f07b07",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:2ed6848be1b34e379d2ff07092e99673edbca7f40813aac69bf0186e13bbbb52",
+          "count": 115,
+          "proposed_domain_count": 115,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:1c79fffc0478313a8108a983af8af00e6b71e0fbd7f15a189c99aa69c2d45c00",
+      "witness_record_sha256": "sha256:7e7b3374d273fbfcaab483d9fee38cd14d212ddc6969631a7c0627d3536346e4"
+    },
+    {
+      "task_id": "Mbpp/436",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-436-task.json",
+        "sha256": "sha256:82e5a3c5b51fb993041469238d824e7e95fb75d273568115ab98025a14582319"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-436-upstream.json",
+        "sha256": "sha256:11857ab4c3a1fff5606970b21991985d599cfd6ae7b79eced5e700f1afe83cc1"
+      },
+      "public_bundle_sha256": "sha256:68b52af0e389bc6ff668ea73c0fcf8bc9ca34ee3ac3079c053713583044bd459",
+      "entry_point": "neg_nos",
+      "signature": "neg_nos(list1: list[int | float]) -> list[int | float]",
+      "domain": {
+        "id": "evaluation_numeric_list_to_numeric_list_v1",
+        "description": "One list of exact int or finite float values, including empty; bool excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:5ebc8a221069cd1fb31b20a6c6d4cbff2918656297c2102a24a4d8de1d067d06",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:23e349c1d621d55aca3e517524f8ff1a1b25080d2530929463394b21359eb040",
+          "count": 111,
+          "proposed_domain_count": 111,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:ce262f1a9ee21a85df3d75562e34edfde7e4bc1d276c4707e89ee56577ef1b1c",
+      "witness_record_sha256": "sha256:4bde535d15c3c0617f5a421ff1468e54576201057d7bcdb4ecf0c53c1d1487e0"
+    },
+    {
+      "task_id": "Mbpp/454",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-454-task.json",
+        "sha256": "sha256:5593ac11794993e949ca7e28cdcdd4c6c9325361ca6eb9f55c485ecfda89f33c"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-454-upstream.json",
+        "sha256": "sha256:f5f95123a017020677bbf7ed2b22f5319794426fe169e7631db4c8e8cca0ccd0"
+      },
+      "public_bundle_sha256": "sha256:6720e1c18f03f853eac11cf76b9edcc9566c5ef25397b9e51db71d87bda7ca22",
+      "entry_point": "text_match_wordz",
+      "signature": "text_match_wordz(text: str) -> bool",
+      "domain": {
+        "id": "evaluation_string_to_boolean_v1",
+        "description": "One Python string, including empty and arbitrary Unicode code points."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:e0eddb3c30eeed99d96cf6f278b9c3d195839acd9ddca6c92736a33c732f486b",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:9c13d1e6b264b98f08b885b7485bd81baca5603a4882fcd5a7274f7f92bb18eb",
+          "count": 103,
+          "proposed_domain_count": 103,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:3dc3df41f354cf31193b8b25276760191321f4661a8ce158d5675a7420488d9b",
+      "witness_record_sha256": "sha256:b01eb81d5dd259e30690fab93cbcc300b2a4891f4904824550fe0933315793c3"
+    },
+    {
+      "task_id": "Mbpp/297",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-297-task.json",
+        "sha256": "sha256:f55590fa57c7b1c983b23dd44bdb6a2f0a20fd7eea96051497e91aa72567eda8"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-297-upstream.json",
+        "sha256": "sha256:236d68ecf8af1c1a58268b3cbc6b7096f9d671a0ddbb810fe97290b0f2d5b1c1"
+      },
+      "public_bundle_sha256": "sha256:622ad798583dc0398d0e43929d9f692d6eb7e0108396070b1f9fa91cd3e46c18",
+      "entry_point": "flatten_list",
+      "signature": "flatten_list(list1: list) -> list[int | float]",
+      "domain": {
+        "id": "evaluation_nested_numeric_list_v1",
+        "description": "One acyclic nested-list tree with exact int or finite float leaves, excluding bool, finite and acyclic with no semantic depth/node ceiling. Witness transport retains primitive nested-list violations without treating them as valid flat outputs."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:d52cc6d7714bd5a222516acf074e5979cd95a565f9bd850da02796b89a4a0b33",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:6781ca0053ddd1200186b100e4944febfc5751c63fb8cb00a911d2ba287de80b",
+          "count": 117,
+          "proposed_domain_count": 114,
+          "outside_domain_indices": [
+            38,
+            113,
+            116
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:ae973b0501aa804743d67badc7de3645e565b60a1aa115316bb493a205c13843",
+      "witness_record_sha256": "sha256:dbe9b2ed2f297f11ca7cba2456863cf208cf823b48afcb241377d6f5f469b845"
+    },
+    {
+      "task_id": "Mbpp/619",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-619-task.json",
+        "sha256": "sha256:002991ac2da881c509280792975126b57404516c3906208a044b3e62c20ff54a"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-619-upstream.json",
+        "sha256": "sha256:0cfc93642f18d8c9a51bd02a02f555d1f7fbbd43a840ce9c52821ff37c557e21"
+      },
+      "public_bundle_sha256": "sha256:cab906fde65399d09bd1c269e657a52631624636e1369803ed0875b21e70e8ea",
+      "entry_point": "move_num",
+      "signature": "move_num(test_str: str) -> str",
+      "domain": {
+        "id": "evaluation_string_v1",
+        "description": "One Python string, including empty and arbitrary Unicode code points."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:db08c52fa01f87de0a4546bfef88cb63545ad17ecf994bc22a088d63a7a5e026",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:2c6c04c96df96bfa8266efe20d35d262e6b4bfe58ab642b6a836664ca61667ef",
+          "count": 104,
+          "proposed_domain_count": 104,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:fa17105616474d39a418a895d828febe6b90e2300a6961e295fc9a173e884378",
+      "witness_record_sha256": "sha256:88cfc7507db64129020955509d446659728ed65883c8837b1a560200c4e7c6fb"
+    },
+    {
+      "task_id": "Mbpp/473",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-473-task.json",
+        "sha256": "sha256:bd99ef4836985c8260cb9930ef669e76d9db32b74aca4590b603ca3a7ef73464"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-473-upstream.json",
+        "sha256": "sha256:72b38b31c6c08445a1ad25e21abc4f6ae9e7e2e277e41329fdb9070301a9ee36"
+      },
+      "public_bundle_sha256": "sha256:f01d2499b7b21b40a7049638ef51e931f4ab670af58157aced875b167d139ccc",
+      "entry_point": "tuple_intersection",
+      "signature": "tuple_intersection(test_list1: list[tuple], test_list2: list[tuple]) -> set[tuple]",
+      "domain": {
+        "id": "evaluation_tuple_list_pair_to_tuple_set_v1",
+        "description": "Two lists of actual tuples containing exact int or finite float values, excluding bool. Stored inner arrays require tuple reconstruction; the result is an actual set of tuples."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:5b4245049c5f4605855d67ab749a25a7e408b1aff578cdf2802cf1c0e716f68a",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:a547ac849820ebb42588651edeb6caac646d78e5f8768201caceb4b11cbc96a7",
+          "count": 108,
+          "proposed_domain_count": 108,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:c49a8d2f489f729e2a3e3d1e9a3df3a96f5d5aa55d96c1fcd51383d5c5b5ba23",
+      "witness_record_sha256": "sha256:3e6c8861891189bdc9ce2d1b7160afc52457aed21b99ebf49a3a32a42ace6ff8"
+    },
+    {
+      "task_id": "Mbpp/427",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-427-task.json",
+        "sha256": "sha256:53c8bd801b51361daf10ef488536fdd836fd87e861691715b28c6be6ab295433"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-427-upstream.json",
+        "sha256": "sha256:39a5b855f9c457dc249857316ed7bef4b46b5d2023df30fa321e534b70a0eb62"
+      },
+      "public_bundle_sha256": "sha256:6696146473b375d01e37777e99d88c5419f4abf237492733838b200a0ba7d545",
+      "entry_point": "change_date_format",
+      "signature": "change_date_format(dt: str) -> str",
+      "domain": {
+        "id": "evaluation_iso_date_to_string_v1",
+        "description": "One exact ten-character ASCII Gregorian date YYYY-MM-DD, with a valid calendar month/day and year 0001..9999."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:26301817ca9d09de6332ec725f9bd458d3586d2a574d3040f2a12f5cdd3b1943",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:445ad9f51be3cf1c427e52278a8f53b0b580c7c32d777f207fe674b763a52a01",
+          "count": 112,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": [
+            0,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:fa231af7f723afa610a6407081a183f73c6bc5afe433580fafd8ecf32d62b1d9",
+      "witness_record_sha256": "sha256:f384b2e7a03e7ce85bf0933aaeb1d20ab1d301f81d4f65d931bf0bad3ac6c3e7"
+    },
+    {
+      "task_id": "Mbpp/758",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-758-task.json",
+        "sha256": "sha256:6185686ddb9f2dfe4406087cc6f85be893aee75d3b1f8688c3da1e6085072bb4"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-758-upstream.json",
+        "sha256": "sha256:c4c3dffbe988c3a6b1130cdca816d86fdd3a987495c66a9ba5154d76caf7ddc1"
+      },
+      "public_bundle_sha256": "sha256:2e0de45143f240113b3dd8018c49af5d74641fdb491967b01006cc2f7533a9af",
+      "entry_point": "unique_sublists",
+      "signature": "unique_sublists(list1: list[list]) -> dict[tuple, int]",
+      "domain": {
+        "id": "evaluation_primitive_sublists_to_tuple_counts_v1",
+        "description": "One list of lists of hashable primitive None/bool/int/finite-float/str values. Original scalar types are preserved; result dictionary keys are actual tuples."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:01a76de799d047cd2c13a757e3e770596b012a7c5adb736ae2e1f5199725f597",
+          "count": 4,
+          "proposed_domain_count": 4,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:36acfaa6e37e5089949bbd58380f9e8ef6e3e05ee78dd02a32676fe483dd7149",
+          "count": 112,
+          "proposed_domain_count": 112,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:08941260602337248dba935a29c7f93e18b330af0e1182b8fcfd64c14fab4058",
+      "witness_record_sha256": "sha256:e348cf11a2233731c5827b7781b2e6b04b450ea8528c559d98a7f13ae8f0fafd"
+    },
+    {
+      "task_id": "Mbpp/405",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-405-task.json",
+        "sha256": "sha256:766f7c89a8cde979df5e49887e0254bce235ed5d87a8897fa4953353f98f7d3a"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-405-upstream.json",
+        "sha256": "sha256:66475e5b03367dd70ca78af41774b28696d10828a5526e3ee8552483dd73ce29"
+      },
+      "public_bundle_sha256": "sha256:742677e8526b872448f336603d64760d46b83af1f95d23fbd881f6619a51f0ec",
+      "entry_point": "check_tuplex",
+      "signature": "check_tuplex(tuplex: tuple, element) -> bool",
+      "domain": {
+        "id": "evaluation_json_tuple_and_value_to_boolean_v1",
+        "description": "One actual outer tuple of finite acyclic JSON-like values and one such comparison value, finite and acyclic with no semantic depth/node ceiling. Only the outer tuple is reconstructed; nested stored lists/dictionaries are preserved."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:2a3d7d22eb6e47f71478e74047b70644e84d3bf3736277280f33e693d920b29d",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:b8745328b340fa84a1d482d7a0d6ef53aa75271f5c907e21daa33aadea92fc4a",
+          "count": 107,
+          "proposed_domain_count": 107,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:00d7f7199bff003af719baefb8b9e489c7f3718dc63f578c1e7ffac2c18cbb71",
+      "witness_record_sha256": "sha256:5e1238e9b4ffc99111496271eb52e2c7e249674429137505fd423789767b0ac1"
+    },
+    {
+      "task_id": "Mbpp/753",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-753-task.json",
+        "sha256": "sha256:db30a88837f73c7dfac8d20bf1ca72288f060bf70fbd04e80aead9b8ef09144d"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-753-upstream.json",
+        "sha256": "sha256:7f09aa4897b28e2895dc538cf5481f0d2a3f38999f40a6212a251196b134e5f5"
+      },
+      "public_bundle_sha256": "sha256:d4f5fd9843ce6e1834d5eab9604e15c6c98427357058731bea223b4d33b50faf",
+      "entry_point": "min_k",
+      "signature": "min_k(test_list: list[tuple], K: int) -> list[tuple]",
+      "domain": {
+        "id": "evaluation_numeric_record_list_count_to_records_v1",
+        "description": "A list of actual tuples of at least two finite JSON-like fields, with exact int or finite float second fields excluding bool, plus exact int K from zero to record count. Reconstruct record tuples only, preserving nested JSON values."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:5b013d9169345f7b0ebc893c963760ef0b0e7b65b5653fe207b266b483a05651",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:767590786508d33038ef3fa7d8e6fba91ed808e5b61d4743078fa3063514c882",
+          "count": 103,
+          "proposed_domain_count": 42,
+          "outside_domain_indices": [
+            7,
+            8,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            35,
+            36,
+            37,
+            39,
+            40,
+            41,
+            42,
+            47,
+            48,
+            50,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            60,
+            61,
+            62,
+            63,
+            67,
+            68,
+            69,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            86,
+            88,
+            90,
+            92,
+            93,
+            95,
+            96,
+            98,
+            99
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:1a44eda98def9e304bfae706bb24ae6f9d82aefd3555dadd6dea72e15c4a235a",
+      "witness_record_sha256": "sha256:c60ae157f54474e05e63451ffa59dadcec28dfbef9e8011b72afd9067325f7e7"
+    },
+    {
+      "task_id": "Mbpp/240",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-240-task.json",
+        "sha256": "sha256:8c18c38e113381cb6662a0bea56fbd19179ed19eaaa39eb2a3f8b5a9cffc50eb"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-240-upstream.json",
+        "sha256": "sha256:5f08b61373463eb9661e2f20dc7300e76164685854700e465f4ad855433e63f6"
+      },
+      "public_bundle_sha256": "sha256:bd61ea109acb028713d6e89f9249d2bf7e673da726560f8bfa0ff150a93f0670",
+      "entry_point": "replace_list",
+      "signature": "replace_list(list1: list, list2: list) -> list",
+      "domain": {
+        "id": "evaluation_nonempty_json_list_pair_to_list_v1",
+        "description": "Two lists of finite acyclic JSON-like values, finite and acyclic with no semantic depth/node ceiling; the first list must be nonempty."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:2edd7533b1f14bcb0d1227b863ea40a626755dc60960cb8e7fdab6a513ba1226",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:f0bdeb464f6a3127228d455cbc37236683574d071c82748746d187f544a81fa3",
+          "count": 115,
+          "proposed_domain_count": 115,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:2ce1506f23766b649ef41e6bdfe0fdbe4f0511b691fae88138226d089ed82a4b",
+      "witness_record_sha256": "sha256:fe6055d0176de98720ef3aab16b4a4aa4497ac0c9930ca486a8db91903ce7226"
+    },
+    {
+      "task_id": "Mbpp/9",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-9-task.json",
+        "sha256": "sha256:8fbbc5b8ecfad4b4b1fefebfd677498bf40361d628a494a14062076cefa5ab62"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-9-upstream.json",
+        "sha256": "sha256:36eb50fa07cc91dfe83a9bb83cc17ab5aca6f5a41b735f1c0b26e41459c03edc"
+      },
+      "public_bundle_sha256": "sha256:fa8d46a114d8048595e113e57cf4de75abea95ecf0ca67b3fb62907f4fd9a629",
+      "entry_point": "find_Rotations",
+      "signature": "find_Rotations(s: str) -> int",
+      "domain": {
+        "id": "evaluation_nonempty_string_to_integer_v1",
+        "description": "One nonempty Python string without a semantic length ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:8770c724666550c3c50f5c9b617417e459ceba8198429224ea625014e9db1a88",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:cb9928ef4c2f969e6f119d9aa8d4ae08b1b0151c082d7426bd9b4edaac440667",
+          "count": 101,
+          "proposed_domain_count": 101,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:f9ca6d378adafba7c7de88d13d0e9126503bb6d438f4ae7d8197edbc6e6ef300",
+      "witness_record_sha256": "sha256:7d3ecbc82930bd2fe5ecb9fe2c2db8a0dc3d7dc183df0cb4c84b755c19bb8450"
+    },
+    {
+      "task_id": "Mbpp/285",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-285-task.json",
+        "sha256": "sha256:685db7430e5a8b991f08ae11583939b7af293a8544b32e996fef78adbc07d21b"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-285-upstream.json",
+        "sha256": "sha256:7e05405656785b7a53ece585a1d5a8696006e560b7f1aafb497dcba477ba1714"
+      },
+      "public_bundle_sha256": "sha256:4d929840b946d46b15c9e201b2b74430640163bd7d88f4fe92fbd9f9ba6b58a8",
+      "entry_point": "text_match_two_three",
+      "signature": "text_match_two_three(text: str) -> bool",
+      "domain": {
+        "id": "evaluation_string_to_boolean_v1",
+        "description": "One Python string, including empty and arbitrary Unicode code points."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:3d45739db00ce120f896fc87a51248e64a5ed4ddfe152320fbc3a91f133e2075",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:6b8dcdf53d750df261e94346601c123f767f886f2ea1326504072ddf91380fc4",
+          "count": 101,
+          "proposed_domain_count": 101,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:868f5614256d40ef1b8061c0ab24b281ae5807a08628242c619da0f53b3696ee",
+      "witness_record_sha256": "sha256:2793d4631f1e10bbde83c803e825b3e818700d3ba8a7caff0915f94ffca42b97"
+    },
+    {
+      "task_id": "Mbpp/722",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-722-task.json",
+        "sha256": "sha256:c08cf91e78f5f5376e0b9824ada505542e2e3058873bc3eef6ece67f6d0a2622"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-722-upstream.json",
+        "sha256": "sha256:54e6e2ab63860f3795b0c034820616cdd395d31815d809b1a8e34e3413fbc402"
+      },
+      "public_bundle_sha256": "sha256:8fe4986548b606d04a045c091a69d04a3e22a433d6dcc0a3a586e6ea2db72719",
+      "entry_point": "filter_data",
+      "signature": "filter_data(students: dict[str, tuple], h: int | float, w: int | float) -> dict[str, tuple]",
+      "domain": {
+        "id": "evaluation_student_dictionary_v1",
+        "description": "A dictionary of string names to actual two-tuples of exact int or finite float height/weight, plus nonnegative exact int or finite float thresholds h,w; bool excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:70179047a28c384268eb20e4e3677be3ee5cc6d196c6555c64808aede719acce",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:2f300cae85edf6959024e29a95888c44ec62f2d28af5487e9bbf8a5c3d6c3b9d",
+          "count": 109,
+          "proposed_domain_count": 109,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:d88d872f1d9ecc49b7158ba24e5b81ad19bff07fe3e449b56e332697b214b6d4",
+      "witness_record_sha256": "sha256:878a02665cc0c90afab82bbc3fe1208a76fc118fcb31b503086a50f13dfd15f8"
+    },
+    {
+      "task_id": "Mbpp/94",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-94-task.json",
+        "sha256": "sha256:b771808c92369589fcaf0a4471a7891851fb99374fcf98cb07d2bf28c10b55e2"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-94-upstream.json",
+        "sha256": "sha256:ea55ad7c38586a1262e827f18f1a3ed28248e8ee07d298cd3209933ec61d413f"
+      },
+      "public_bundle_sha256": "sha256:a469edcf29a3d7544aa8650c4a6e7154dae529fbd515eb65a27e8529db2e0577",
+      "entry_point": "index_minimum",
+      "signature": "index_minimum(test_list: list) -> object",
+      "domain": {
+        "id": "evaluation_numeric_key_records_to_json_v1",
+        "description": "One nonempty list of actual tuples with at least two entries, numeric second entries excluding bool, and acyclic JSON-like contents. Original tuple rows require explicit restoration; bounded witness transport remains separate from semantic input size."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:050ba7354c8b639032623739fd09c848e5155653f0cbbe955802098f264466a6",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:01ef211be329f9754c4de60fcc377ec2c1c7895e66f3555aa4f2d5206e501d2e",
+          "count": 106,
+          "proposed_domain_count": 99,
+          "outside_domain_indices": [
+            25,
+            36,
+            43,
+            52,
+            59,
+            70,
+            83
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:6e01658c82a16e5bafa24d045b9dcae56a9ac47be95c37b225d667b4c6be30fa",
+      "witness_record_sha256": "sha256:837a78fef529c0b5cce4cd313717e54ad4b330645d438683a39aada0dd9fa261"
+    },
+    {
+      "task_id": "Mbpp/268",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-268-task.json",
+        "sha256": "sha256:95beb610e847fb7162233ea82a6d500ab7907343ba8ed9bbdf268990bd3fb16c"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-268-upstream.json",
+        "sha256": "sha256:bf0e49288512574368224445c60b8a93dcbc05a9b6b120f9b46077a1dbbd6b06"
+      },
+      "public_bundle_sha256": "sha256:24bba5e8f9ef5c4b380d728af67ab39ec1bce8fe369170257b6eec3c35f781b7",
+      "entry_point": "find_star_num",
+      "signature": "find_star_num(n: int) -> int",
+      "domain": {
+        "id": "evaluation_positive_integer_to_integer_v1",
+        "description": "One exact positive Python int, excluding bool; no task-specific magnitude ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:d8be3b2a39768cdd5310b63bdd119bcdf015d04f711e392c5ca0c9985d7c10ed",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:4c2a5316757470070218a57282daba9a735d9001978da5daa54552339557465f",
+          "count": 103,
+          "proposed_domain_count": 102,
+          "outside_domain_indices": [
+            8
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+      "witness_record_sha256": "sha256:6b007049952b7c7b387892f41eb9533d0fd3fed2d68fb9898df5997224682b53"
+    },
+    {
+      "task_id": "Mbpp/572",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-572-task.json",
+        "sha256": "sha256:b9dcdd2b928f80189dc32d374eae2fe7bb0f797b2e2007fdceacea5689a11bf7"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-572-upstream.json",
+        "sha256": "sha256:56b81e7030f57ef8b0d0af18ef10a2f220a02984656acfc302ef815bfff8bbb0"
+      },
+      "public_bundle_sha256": "sha256:58edab5fbeb919b0009262f5bd30ce91990b232a9c8208962d8dc13ab804b774",
+      "entry_point": "two_unique_nums",
+      "signature": "two_unique_nums(nums: list) -> list",
+      "domain": {
+        "id": "evaluation_numeric_list_to_numeric_list_v1",
+        "description": "One list of exact ints or finite floats, excluding bool; no task-specific length or magnitude bound."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:66711158e5eaa6ec84ef76c914e58b5fcc427865a31687f9dcfe7dab061f3fff",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:c99c4592392ee2414355db0223b5ce4dad99a9b4a896c6c3d05f5ba5d3dd40d3",
+          "count": 106,
+          "proposed_domain_count": 103,
+          "outside_domain_indices": [
+            25,
+            49,
+            50
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:12849a365ef01811c2acec26370164969d77976ec5f6ece5096f4d70ff167427",
+      "witness_record_sha256": "sha256:3e48655e23a936438dbbd1effdea425cc532e496045f7989a9bc22d5822d7ff3"
+    },
+    {
+      "task_id": "Mbpp/594",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-594-task.json",
+        "sha256": "sha256:fbf29cea3647ffe7d5f648d5834c871a2dbaf81cae6491bc450b749608189e1f"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-594-upstream.json",
+        "sha256": "sha256:b0c5c5e5f2de8957447c05e43ea8e5453afd62b2e16abfe981f798bb5f094952"
+      },
+      "public_bundle_sha256": "sha256:011935232360a2588babce19d0c9531823ec260226d3357e00913b1e5974ab56",
+      "entry_point": "diff_even_odd",
+      "signature": "diff_even_odd(list1: list) -> int",
+      "domain": {
+        "id": "evaluation_biparity_integer_list_v1",
+        "description": "One actual list of exact ints, excluding bool, with at least one even and one odd value; no magnitude or size cap."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:300bc4f5f5ecfd54692c9aa687933bcee4afa6975a944fda52137fc6a537ef0e",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:791410ee8a41db0f6cd1d163b27336eb6bba4b27fe3c77cb336a29a31e3e8bcf",
+          "count": 106,
+          "proposed_domain_count": 106,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:7fb2d3bfd3e120ae769d22fcf1abc7708f6405a8139e2440fc4a38ff4800016c",
+      "witness_record_sha256": "sha256:aadacc4cf655f304dbda1344f5f861bf5f371f3d34bd1f1ee7aa838d5449270f"
+    },
+    {
+      "task_id": "Mbpp/788",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-788-task.json",
+        "sha256": "sha256:ab9ce7c8d7c8c946a39329871a32ba62f617384cf9a56eb4ec78d804016452f1"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-788-upstream.json",
+        "sha256": "sha256:327db997b8a2e28454b1d94a8c5374f8d88b3447869e65e406c5943813198bb2"
+      },
+      "public_bundle_sha256": "sha256:7bb725149538c38b21811c4d8eaf9d3d32563102b10b28ebefcc4b8630d61f52",
+      "entry_point": "new_tuple",
+      "signature": "new_tuple(test_list: list, test_str: str) -> tuple",
+      "domain": {
+        "id": "evaluation_json_list_string_to_tuple_v1",
+        "description": "One acyclic JSON-like list and one string. The structural predicate checks finite acyclic primitive values without a semantic size/depth ceiling; it does not execute list contents."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:c9b8b29f50d71c3c6a782b27a81e26ac5cc109c62e5a9ea2a395a60207f028b5",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:e1f96994fd97cf69eda23054ba74d88da37387edd4e360c8c40f1ba607c6a58c",
+          "count": 101,
+          "proposed_domain_count": 101,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:7a5e33c9eb93f66b512f44ccd36c4baef336e654f7e8a1dc527618d5ad3c62c3",
+      "witness_record_sha256": "sha256:95d9df23c4ea33bd3bb2c90bdb2416487b630e226057bacd14b7404cac952de0"
+    },
+    {
+      "task_id": "Mbpp/395",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-395-task.json",
+        "sha256": "sha256:183128bf253b0682dd7b23269666eb25b77da013aa57132dc8291009c12547dc"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-395-upstream.json",
+        "sha256": "sha256:94025d2c332585de2fb9d3bf9ee3238a0d1594d01ba936f7d855be808d9c514b"
+      },
+      "public_bundle_sha256": "sha256:1510994572814112b20e2cf8f4746e79a97be07df3e672a28cbf0ce655c76ab7",
+      "entry_point": "first_non_repeating_character",
+      "signature": "first_non_repeating_character(str1: str) -> str | None",
+      "domain": {
+        "id": "evaluation_nonempty_string_to_optional_character_v1",
+        "description": "One nonempty Python string, including arbitrary Unicode code points; no task-specific length ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:e2e79c308f8719422de71dccf5d398be6af0507de2795ea9d5037c15498bf0f5",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:3d10f103386a1aa7901f3e355b2fb8703381fdbfc7d398ce31965607dd411334",
+          "count": 101,
+          "proposed_domain_count": 101,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:f9ca6d378adafba7c7de88d13d0e9126503bb6d438f4ae7d8197edbc6e6ef300",
+      "witness_record_sha256": "sha256:483dffbb6ba4aee097bf0997b80022068d9f0291b69bd8056fe83392fd91a077"
+    },
+    {
+      "task_id": "Mbpp/406",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-406-task.json",
+        "sha256": "sha256:68b566554ce17aaa652d52be7ebab44d49b4846de14bf2bf0b5c7c64b34e8f97"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-406-upstream.json",
+        "sha256": "sha256:fa2abd104a45b2a908593b592bf4b808db4850c13692f1b785ba938270211fe9"
+      },
+      "public_bundle_sha256": "sha256:f600fa85dc30d3f7165bf75942856f114fdc9778516bb72a72b4f4a88e05bb97",
+      "entry_point": "find_Parity",
+      "signature": "find_Parity(x: int) -> bool",
+      "domain": {
+        "id": "evaluation_integer_to_boolean_v1",
+        "description": "One exact Python int, excluding bool; no magnitude ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:09dc267ac98cd81cbc68703ecdd2739d5543a6d3a5cf9f2344612fdf6e8d9736",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:36733696c8db83996c2b12d982a53632d47e33e72a10a170020f6f7371ec3072",
+          "count": 107,
+          "proposed_domain_count": 105,
+          "outside_domain_indices": [
+            10,
+            13
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+      "witness_record_sha256": "sha256:f15647c822ae0265191a31decf6464302ca09b44a932b3d172650576ee1caa06"
+    },
+    {
+      "task_id": "Mbpp/79",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-79-task.json",
+        "sha256": "sha256:0c3de753312059593a948f86468518f116dcbd9fe7c55a385cbc4762b46d00fa"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-79-upstream.json",
+        "sha256": "sha256:38c5a8621eefbc9e4a8485e4d4ae81b1f3478c272f42e4a09a39ce223b083db0"
+      },
+      "public_bundle_sha256": "sha256:01edb79d0bdc29e65ac2061caf34736c7d0a760443c224d5d6ca2aa4e3d1b18e",
+      "entry_point": "word_len",
+      "signature": "word_len(s: str) -> bool",
+      "domain": {
+        "id": "evaluation_alphabetic_string_to_boolean_v1",
+        "description": "One Python string with isalpha() True; no task-specific length ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:959ec55e9473269a6c341d572e6ee8084d68b3f1669d175d7e87a0b27f76efd3",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:a6b635e759d69c0807d0d6eb184f22923c7688096eab5c4084fb3037b6e98bbf",
+          "count": 102,
+          "proposed_domain_count": 102,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:0eb5b8d6f81bc677da8a08567cc4fa9a06a57e9ec8da85ed73a7f62727996002",
+      "witness_record_sha256": "sha256:a1b70d08eb29436c5a3d466a4cbd793e1dc03fb4b13733eb13ced3a0854fb69d"
+    },
+    {
+      "task_id": "Mbpp/310",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-310-task.json",
+        "sha256": "sha256:e4bf4e3ee73c1419f8857fdaaa980c37e4b94984e2177a2b3eb6917273c8728f"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-310-upstream.json",
+        "sha256": "sha256:088e17d5a7df2e5df5ee8922ff354efb049bef00a778b3d6673d55178c8038b3"
+      },
+      "public_bundle_sha256": "sha256:d8568c872e355d3650c0ef671ac8573c60e280b0226e56d9efa0ed092a97c167",
+      "entry_point": "string_to_tuple",
+      "signature": "string_to_tuple(str1: str) -> tuple",
+      "domain": {
+        "id": "evaluation_string_to_character_tuple_v1",
+        "description": "One Python string, including empty and arbitrary Unicode code points; no task-specific length bound."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:ad440f88fa65bc1a7ea670284acede492c26ac258a236de45a293107c1b14d48",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:dbb353f065806229505eb85e8dc9755e9b7a5ed84c4504d7e3102acead987403",
+          "count": 113,
+          "proposed_domain_count": 113,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:541e27fe8b978a09c9f563ba3c0e193823e476a11ba911803b7312a51f9c4411",
+      "witness_record_sha256": "sha256:5761525809140f9d7ff25171a5b1bad18b6953d8204658b4761c713fdd37a3bc"
+    },
+    {
+      "task_id": "Mbpp/762",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-762-task.json",
+        "sha256": "sha256:e7891633d99d76436a00ec67c54444b981fb6453899172d82e9dcf462d12d234"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-762-upstream.json",
+        "sha256": "sha256:a795276702968f105b91e9d35b59782c5bb39446bbfcd1ea6bb5285915327a6a"
+      },
+      "public_bundle_sha256": "sha256:27b3137640daacbb7e9f674e02558584b3f8d1715794846946c964e664ae6140",
+      "entry_point": "check_monthnumber_number",
+      "signature": "check_monthnumber_number(monthnum3: int) -> bool",
+      "domain": {
+        "id": "evaluation_calendar_month_boolean_v1",
+        "description": "One exact int in the source-defined inclusive range 1..12; bool excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:f539ce343833d7916c6b84eba1569767359977a478c2e18af5ed09a7cfa94c53",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:67dc35165e3570d20fc33954d57e7121e4025fde05136abbaaf8a6b61a139100",
+          "count": 13,
+          "proposed_domain_count": 12,
+          "outside_domain_indices": [
+            1
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:46b1884167c4edd308bcf0c04163dd02d05c9742b35e86b57b5f7ed1b82f3850",
+      "witness_record_sha256": "sha256:1807a640b21d3f0f8fe1402e74d4e9d378228241e3f163763738bfefe487ef72"
+    },
+    {
+      "task_id": "Mbpp/311",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-311-task.json",
+        "sha256": "sha256:e991c27e8043ae8161baff2aeb227f42bfee174415dc5af4a6025259433a4cfd"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-311-upstream.json",
+        "sha256": "sha256:5617b8ab3cf91f6c6d2c157ba40153590b94db862e297f706913814d0f3de184"
+      },
+      "public_bundle_sha256": "sha256:913b9b5459258b260bd94a5c06985321748fa0da811299d8780a4ceddde84db0",
+      "entry_point": "set_left_most_unset_bit",
+      "signature": "set_left_most_unset_bit(n: int) -> int",
+      "domain": {
+        "id": "evaluation_natural_integer_v1",
+        "description": "One exact nonnegative Python int, excluding bool; no magnitude ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:05799cc90f7c3f9adc0c1b95028bf79fe338adaece69c421387fd5c1662f5253",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:b9462e4c26523748d5c2df821703fe397915bbc07f5102b70715745b4f83a872",
+          "count": 109,
+          "proposed_domain_count": 107,
+          "outside_domain_indices": [
+            11,
+            18
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+      "witness_record_sha256": "sha256:f509cbac46c79e81589dd0f487e76dd3b899a0a5ab3cfd4456d78f4a43a62e3e"
+    },
+    {
+      "task_id": "Mbpp/265",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-265-task.json",
+        "sha256": "sha256:31e7930b88a069d2d597878b28c822e72d4f17fca354d0950555ffec301b8955"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-265-upstream.json",
+        "sha256": "sha256:05d0e02aa301a864adfb5ffb812f771c2e5670d2959b47787ad4cde6bb38ef17"
+      },
+      "public_bundle_sha256": "sha256:e57e13a46b031372bd2addc27e390f6cbebabbe1636b6a9a07c24afa0953bdbb",
+      "entry_point": "list_split",
+      "signature": "list_split(S: list, step: int) -> list",
+      "domain": {
+        "id": "evaluation_json_list_positive_stride_v1",
+        "description": "One list of finite acyclic primitive JSON-like values and one exact positive integer stride, excluding bool; mathematical size/stride has no task-specific ceiling, while qualification resources and witness transport remain separate."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:217489fdde4853fb13b80ecf2bfed6c15cb4d38dad2161d40819b32f5aa36565",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:2c74dd0ada736d6ea26fd757d42a79bcc78fd469617b25c5642cd975b9ec2bdf",
+          "count": 111,
+          "proposed_domain_count": 108,
+          "outside_domain_indices": [
+            47,
+            69,
+            90
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:345302d13b41cccca622f17a10d14a35be10883fd3b9dcd37d69618390607f55",
+      "witness_record_sha256": "sha256:b72dfd577849ff7b9c9372c07867bb8ab4e8d2c23c137561b59c0cec490af209"
+    },
+    {
+      "task_id": "Mbpp/597",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-597-task.json",
+        "sha256": "sha256:1b3bfc0510b9a7099273fdf69f4ffea7db78b931c1ee3385f9ddf2620813674d"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-597-upstream.json",
+        "sha256": "sha256:b8be2a3ca4df713793255b05c3043f984f1d2d67f32b772eb32eaad8e1993c8c"
+      },
+      "public_bundle_sha256": "sha256:f3464e2043c7446966a819d113347f568189942f09406648da92aef72ff55873",
+      "entry_point": "find_kth",
+      "signature": "find_kth(arr1: list, arr2: list, k: int) -> int | float",
+      "domain": {
+        "id": "evaluation_sorted_numeric_lists_rank_v1",
+        "description": "Two nondecreasing numeric lists and one exact int rank k in 1..len(arr1)+len(arr2), excluding bool; no task-specific size or magnitude ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:f2429019d518e1c4641a324a696316f08a317053b8da25e6bf274068dc703ddd",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:1ba42215122ff6b7fd94d4344ee7ca7f810f344c99416a809bfaa97379d7b4ca",
+          "count": 104,
+          "proposed_domain_count": 16,
+          "outside_domain_indices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            58,
+            59,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:7d78e08e1125d511ee1ea14ec631c1116d56dafe32ff920e3cdf0df3a0cc0347",
+      "witness_record_sha256": "sha256:5e8fd2b680fc6dc1f5db6a223bfff41161cdd5cfde72e02d023615241bb7efc0"
+    },
+    {
+      "task_id": "Mbpp/772",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-772-task.json",
+        "sha256": "sha256:751f581229c57a35a3ee114855d96e1b1a4fc674b99c110d1d6ff1cadf5b7f23"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-772-upstream.json",
+        "sha256": "sha256:be1b5afb7fb04fd380b194b481fdd4c19633376a378d3a1ba2f259d8ecc85199"
+      },
+      "public_bundle_sha256": "sha256:5889471b8ef3387989db0cd4a1a39f019f3697c2d8c0a8157b7653e484ec68ef",
+      "entry_point": "remove_length",
+      "signature": "remove_length(test_str: str, K: int) -> str",
+      "domain": {
+        "id": "evaluation_string_integer_to_string_v1",
+        "description": "One Python string and one exact Python int, excluding bool; no task-specific length or magnitude ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:0ecb5a67ffbc686fdca14b2b59a5638b98f34c9d67f159045b7570f1f4350976",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:c4b1b93e0a48d0db2a9bd3c829bb58b736a11ea2392eaacf85ee3289ccc744ab",
+          "count": 106,
+          "proposed_domain_count": 106,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:c44843cd525a7b739fc041f535085e0b894e99c5d4e1c6afef06e156f09fe35b",
+      "witness_record_sha256": "sha256:5fbb03efb79a05a30fe58bcaf1daa225611811cfd4e2e7782dcd75969f9c3055"
+    },
+    {
+      "task_id": "Mbpp/730",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-730-task.json",
+        "sha256": "sha256:0e7a1ea2592e4e9781f224a4863d58197b5ac0472e3b2a82f2d0cefbbef15421"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-730-upstream.json",
+        "sha256": "sha256:164ca0140f633aa2e2622a5e2d02e6a2ddafe4448588d65e939c63d4b1356ffd"
+      },
+      "public_bundle_sha256": "sha256:9aa4b56218d1e4c2e9e09d4865ba1135920d8f5d3befd60698f221ba444bb995",
+      "entry_point": "consecutive_duplicates",
+      "signature": "consecutive_duplicates(nums: list) -> list",
+      "domain": {
+        "id": "evaluation_json_list_to_list_v1",
+        "description": "One list of finite acyclic primitive JSON-like values; bounded witness transport and qualification resources are separate from mathematical input size."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:da5634793f842a2b6cbaad4be9b5c3b67ecf7a043316158cfb0900ac2063016c",
+          "count": 4,
+          "proposed_domain_count": 4,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:bbff7edfba57994b320c457c3cd706d38e4cdaa390448c94f82b906efa6f742e",
+          "count": 108,
+          "proposed_domain_count": 108,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:12849a365ef01811c2acec26370164969d77976ec5f6ece5096f4d70ff167427",
+      "witness_record_sha256": "sha256:df6c365f4c58c575bd418b8116418acbea6769d58ed796e6dece963fd1e480d8"
+    },
+    {
+      "task_id": "Mbpp/128",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-128-task.json",
+        "sha256": "sha256:42cf3c955481f07eadd67efdea65216cd25cb6e396b8dcbc0c082260ef62b058"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-128-upstream.json",
+        "sha256": "sha256:0cf96af353d852c3e6ada255c60520570d5e4629457988190651187ef59a2a9a"
+      },
+      "public_bundle_sha256": "sha256:afe3f0eaf2181a9ed9cee719aab5295f40110e06cc61974a3549805e0db3c03a",
+      "entry_point": "long_words",
+      "signature": "long_words(n: int, s: str) -> list",
+      "domain": {
+        "id": "evaluation_natural_string_to_string_list_v1",
+        "description": "One exact nonnegative Python int excluding bool and one Python string; no task-specific length or magnitude cap. Literal-space field convention is explicit and does not exclude any strings."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:43fb234bcf71701f6ba20e1a96e7712feb6d4cd194723834653dd8c86650a147",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:15adc42f828cc13d267005ec0e61a3466e997b2b86b43ca2bce89ef747824377",
+          "count": 104,
+          "proposed_domain_count": 104,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:98b23932ad0dc62941db13ff83b86efa1ee4563440a0e7069b26cc8524409973",
+      "witness_record_sha256": "sha256:bab94f220f3390d302f016e4532813ed1f1acb90ccc36eec82ae0b1f564bc563"
+    },
+    {
+      "task_id": "Mbpp/465",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-465-task.json",
+        "sha256": "sha256:da834fb916a15f20d34a8f7766d470ca0e6bbffeaadf30fb17736c74eb862e94"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-465-upstream.json",
+        "sha256": "sha256:2c8d80a496f61851c257de3bad5a54975c23da59204b966eac044a3c6bb398a0"
+      },
+      "public_bundle_sha256": "sha256:0e51b4b35f308520aa03f83563f6d9cfac9a262d083db944fdf6194d8738f92c",
+      "entry_point": "drop_empty",
+      "signature": "drop_empty(dict1: dict) -> dict",
+      "domain": {
+        "id": "evaluation_primitive_dictionary_to_dictionary_v1",
+        "description": "One actual dictionary with finite primitive scalar/tuple keys and finite acyclic JSON-like values; no task-specific size or depth ceiling. Tagged evaluator transport preserves nonstring keys."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:b5b8c63796868d8ef7bd3731d5ce4dce4aa91079e425b4654bcdf4eb4ad5a66e",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:e1f2b5f7436e2c3d5828405791b4d02d4cf1530e13cd080dc495566106bafb0d",
+          "count": 110,
+          "proposed_domain_count": 110,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:0ba8a602efde8698d024e61772c08832440ba159758b0a4ebc498cdfbae05045",
+      "witness_record_sha256": "sha256:28752eb5a64861aaedd9791b04e4f0126b23d0ce12899bb81b570d570b051a96"
+    },
+    {
+      "task_id": "Mbpp/600",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-600-task.json",
+        "sha256": "sha256:607afadc394660f687e8dc37df6e66a2de042aad541c18ff7cbbcd65749dcb5f"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-600-upstream.json",
+        "sha256": "sha256:bda0e3c958e2562d4f95df0e79f55b60b6a00d2b3d297c5d90d451d3a8dc2e63"
+      },
+      "public_bundle_sha256": "sha256:5a5d0288e1944bf5e53f443b4130ebc59275318bbfbc58c2e5a7194ca59b4ac0",
+      "entry_point": "is_Even",
+      "signature": "is_Even(n: int) -> bool",
+      "domain": {
+        "id": "evaluation_integer_to_boolean_v1",
+        "description": "One exact Python int, excluding bool; no magnitude ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:e067021c0cfe3c84e6672313b98fed3529d255d46d26b15042f053dbbd589a70",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:33e7ba63944d86b4f391c8e5bb36ad57fd55ae4764dce8fd85cd4c0a9f23165d",
+          "count": 104,
+          "proposed_domain_count": 102,
+          "outside_domain_indices": [
+            8,
+            10
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+      "witness_record_sha256": "sha256:8a0b0df173839d803a4a12311a434a078a710ae81ca38a33b757d803e87e2747"
+    },
+    {
+      "task_id": "Mbpp/420",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-420-task.json",
+        "sha256": "sha256:91eb55b15211355fef05e1376eabb06576ff9862696e3862537dd5dd1ff4409c"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-420-upstream.json",
+        "sha256": "sha256:0cd439831762826f133413755a4d66ded8fd1c39151180c4cbee38c5b9373cf1"
+      },
+      "public_bundle_sha256": "sha256:435c12cf2d60dbbb1a3b99526ebf5ecc453a27eda3af8702f15564f3e91b2975",
+      "entry_point": "cube_Sum",
+      "signature": "cube_Sum(n: int) -> int",
+      "domain": {
+        "id": "evaluation_natural_integer_v1",
+        "description": "One exact nonnegative Python int, excluding bool; no magnitude ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:c88ad63b970d5e8e8d1d8069ea740a0bb39eb3e5567adedca40e536bc2e63ad3",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:dbde5bb720ca7a77c1c61d0962fc09d3f4a23ae8c8662bc07f90eef10630669a",
+          "count": 102,
+          "proposed_domain_count": 100,
+          "outside_domain_indices": [
+            2,
+            3
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+      "witness_record_sha256": "sha256:fc92c512cfe27e16d75d44f78aa0b8b62138531026f6b12ed0fc6db6b92b6598"
+    },
+    {
+      "task_id": "Mbpp/616",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-616-task.json",
+        "sha256": "sha256:657f3c09da49383aaecd80c8bb0140a41c081f3c20f42c492b60ae2766c089a7"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-616-upstream.json",
+        "sha256": "sha256:d54d7254c1ecbaee895d1a105b8eb314ebff563cbb5dc63362ea7ac56ee19d11"
+      },
+      "public_bundle_sha256": "sha256:9ca6dd736f8194bb795ba8b8c009ec8a37dd80dd2d2d775a125985b3d51e9a56",
+      "entry_point": "tuple_modulo",
+      "signature": "tuple_modulo(test_tup1: tuple, test_tup2: tuple) -> tuple",
+      "domain": {
+        "id": "evaluation_equal_integer_tuples_positive_divisors_v1",
+        "description": "Two actual equally long tuples of exact Python ints, excluding bool, with every second-tuple value positive. Stored outer arrays require tuple restoration; no magnitude or length ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:757c3fa0ac4e93dd89160e5f0ee73bc8a75710be9b7f9479c502e3a24f7d8d51",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:891965c687f0ae06c52a0efbdb24fc77a9878ddd1982a53c2ff0ce500fe2f960",
+          "count": 105,
+          "proposed_domain_count": 105,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:e0c5df4fad18638400eaecd2c30f47408a7b0221ff74328bb7afb21441772743",
+      "witness_record_sha256": "sha256:8b33f51e998d12d533d3c083fbd456ddc1eddb9f2f9298ed668ba3143f52e555"
+    },
+    {
+      "task_id": "Mbpp/603",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-603-task.json",
+        "sha256": "sha256:28375d3a1f483913150d2235d6cbc7cd4023bcb1f80a407243537f79fb09d437"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-603-upstream.json",
+        "sha256": "sha256:8de6436937b197efb618f2633de3e99d0a120b9af0629fb47d2c4baccd555098"
+      },
+      "public_bundle_sha256": "sha256:dd0634cd3cd72c8bea20568c8c8572a9c376f817bac301596ee3f7ad6fd30901",
+      "entry_point": "get_ludic",
+      "signature": "get_ludic(n: int) -> list[int]",
+      "domain": {
+        "id": "evaluation_positive_integer_to_integer_list_v1",
+        "description": "One exact positive integer, excluding bool; no semantic upper bound. Output is an exact list of exact integers."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:eaa689187466b957c7cd1386f729b5fa0d4411b64ad08a2de65a06d81330317c",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:f9e97f8df3cd984c2c5b9b5a49d1a960a1894dbc4efb56521e6552bd0249e572",
+          "count": 103,
+          "proposed_domain_count": 102,
+          "outside_domain_indices": [
+            5
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:06d033ece6645de592db973644cf7357255f24536ff7b03c3b2ace10736f7636",
+      "witness_record_sha256": "sha256:4e98625a3593b4d81d70d5f1da469a91105ea9741fcc2501852d736c8c41ce62"
+    },
+    {
+      "task_id": "Mbpp/251",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-251-task.json",
+        "sha256": "sha256:958812190f71e8845fdab508ac44f690866e7f8b42eb9d6172399287bdcf519a"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-251-upstream.json",
+        "sha256": "sha256:ecb664725b008d3b44feda0621a3fbb16a4d80cdbc3358a5f238e8d29721c46c"
+      },
+      "public_bundle_sha256": "sha256:40d0ce81c66110f96e25b68d1f962be31c2f38bb21817eaa6cdf576c43142b5d",
+      "entry_point": "insert_element",
+      "signature": "insert_element(list1: list, element) -> list",
+      "domain": {
+        "id": "evaluation_json_list_value_to_list_v1",
+        "description": "One finite acyclic JSON-like list and one finite acyclic JSON-like builtin value; no semantic size/depth bound."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:3583e30195fe6502ed42e50fdedd1186c33197397c510821fef3098445cc572f",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:214f9f93bcf6cc1a597b734597c580580f9999f1afae992b38003989dcbbec36",
+          "count": 104,
+          "proposed_domain_count": 104,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:ecca92e8560a70b7b167a0f83d45172771f22624a1fa24ae7a12a908061da6ef",
+      "witness_record_sha256": "sha256:f0d51b55add8fcd48c516466db7fb5a16be08ccf7282011fdbcc8107c1e26915"
+    },
+    {
+      "task_id": "Mbpp/624",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-624-task.json",
+        "sha256": "sha256:d0ce663a6737983440eab835c92b1dd576efffa0b476683722ce4486364c926d"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-624-upstream.json",
+        "sha256": "sha256:c821fbf56ac2fb0267ace1ed730a312cebf6176a044e7dd1cf3f3ca5bcd5181c"
+      },
+      "public_bundle_sha256": "sha256:769cba64baee161d90e4952e5b351428202550d375dd38975e0dbb4bd97f9994",
+      "entry_point": "is_upper",
+      "signature": "is_upper(string: str) -> str",
+      "domain": {
+        "id": "evaluation_string_v1",
+        "description": "One exact Python string; output an exact string, with no task-specific length bound."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:345ad53cc32bd12b8c90c84d0b24863e472e1176bba72a681dd8e8710c04cf2e",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:54a9957d5fbd17c447db934662612d32b729f052c0428be91181cb679240758b",
+          "count": 109,
+          "proposed_domain_count": 109,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:f9ca6d378adafba7c7de88d13d0e9126503bb6d438f4ae7d8197edbc6e6ef300",
+      "witness_record_sha256": "sha256:86c7347757627d1684b07121dddad57b28e11038681f53beca57c0f96a51f763"
+    },
+    {
+      "task_id": "Mbpp/92",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-92-task.json",
+        "sha256": "sha256:7d2fc09e5b18fd200206194341e6e6af3c00b573819764c34ea63ff2c2ebf3c8"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-92-upstream.json",
+        "sha256": "sha256:29e0f6be2b59e19493af620f74aa79baa3602f351b6f4347e19578885d69a9f4"
+      },
+      "public_bundle_sha256": "sha256:766cb77c9f36a5e19aebcc4831181e882f44013cdbcf0ad06b4d8d30480a4e10",
+      "entry_point": "is_undulating",
+      "signature": "is_undulating(n: int) -> bool",
+      "domain": {
+        "id": "evaluation_decimal_natural_boolean_v1",
+        "description": "One exact nonnegative integer, excluding bool, with no semantic magnitude/digit bound; exact Boolean output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:5e868d342650bb76cde81f8c785fff67197cf07801567b96504d27bdbb5a6968",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:a795620dcefa27e22e665ce178dbf9a5239a01406c68b571446be3f0990e39d8",
+          "count": 101,
+          "proposed_domain_count": 101,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:ed6be4acfc5393a4be9966c7fc2ae828325d39c58759ea6a55d3dcea6d03b9f8",
+      "witness_record_sha256": "sha256:0822ecae59fdb89f06910dd16e1acc4686bd5d4c90f5bf5b1080c9e9d2b9e83b"
+    },
+    {
+      "task_id": "Mbpp/757",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-757-task.json",
+        "sha256": "sha256:fc0384bbdc08b6e77340b2f059f21822e2ab89df80a39e6f26b57a6d6eee5bfc"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-757-upstream.json",
+        "sha256": "sha256:9511a9e0ee88f378580c1cbc53f665393ab3c70dc3f4aa64665e6ded8e3adef2"
+      },
+      "public_bundle_sha256": "sha256:c19d182826f0c6d5614314c795ec834f35417cc4f6b239074176b8d49000f67e",
+      "entry_point": "count_reverse_pairs",
+      "signature": "count_reverse_pairs(test_list: list[str]) -> int",
+      "domain": {
+        "id": "evaluation_string_list_to_integer_v1",
+        "description": "One finite exact list of exact strings, no semantic list/string length bound; exact integer output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:9db4b199183a4505f3f38ea2fce78752e7c3cc995641445c9f1b4383e5eac6c4",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:1043ecb6f8859bcd34ed17ce1ac7c520e4c5d689361ea62e0b7ae53d205c1fd0",
+          "count": 110,
+          "proposed_domain_count": 110,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:c627d6b8b978093b210110371dfce229bf398934563f633e4bd1aa88426a9872",
+      "witness_record_sha256": "sha256:032912fd766612104406b3d0aafde74868e05fbcb7b6942899148678735edd49"
+    },
+    {
+      "task_id": "Mbpp/131",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-131-task.json",
+        "sha256": "sha256:0b3cfdebd3816077d54d4724c574a85c395f3f85354640b956ad2cbcd33a56f9"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-131-upstream.json",
+        "sha256": "sha256:b305cab154004626671e30008c6728a757a54162a565f346293a847e8fd14f6d"
+      },
+      "public_bundle_sha256": "sha256:28868f70c5a45ae06bb2e28f0cf1880307cef606d39c6661f09c503855ba4a93",
+      "entry_point": "reverse_vowels",
+      "signature": "reverse_vowels(str1: str) -> str",
+      "domain": {
+        "id": "evaluation_string_v1",
+        "description": "One exact Python string with no semantic length bound; exact string output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:6785de6977f43bbb324e1a009beb516687bc971b0195a9b12223ddd6eba8864d",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:80ac374b3ee80373ab4e856045eff26c1d5c3e420dd2af0d3b49d6ef02efb00a",
+          "count": 102,
+          "proposed_domain_count": 102,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:9dda3a2205277b7ee02fa7eb31853e8072dc436c0fe5f992d1da1b252d72c2e3",
+      "witness_record_sha256": "sha256:d6353a5a2ca402a7f4004f98bd3a181a79743c829fcb29146e700999a18841b2"
+    },
+    {
+      "task_id": "Mbpp/96",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-96-task.json",
+        "sha256": "sha256:247cd0650b3d4076df96d115cee5eb7b137b025c17914a1d80d37796a72bf82e"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-96-upstream.json",
+        "sha256": "sha256:1bbe3b934be20b6c91adc07f3a08c51d8c132d21bb5c5d0e675407815a1ad40b"
+      },
+      "public_bundle_sha256": "sha256:39ccca5e0cc51b14010dffa4374ec050d276e93ab99eaa26d9bd185e032edfe1",
+      "entry_point": "divisor",
+      "signature": "divisor(n: int) -> int",
+      "domain": {
+        "id": "evaluation_positive_integer_to_integer_v1",
+        "description": "One exact integer n >= 1; bool excluded; exact integer output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:e073c296e0e2965c4b51cf67ee42e016ce4262fac25f8f13242f75791ee24e57",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:c01e9b8be30ab3935fbe61ac7de781c39dc3d275d4a1decb2286b8c7d9103e36",
+          "count": 101,
+          "proposed_domain_count": 100,
+          "outside_domain_indices": [
+            10
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+      "witness_record_sha256": "sha256:c41828a04760a939156ca900606084d2a7e03414017224f518bcbee63f9c04a0"
+    },
+    {
+      "task_id": "Mbpp/766",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-766-task.json",
+        "sha256": "sha256:e926c4575fe4709cd280211fe513976322326b8cdffd82a23db973c5ff8e6434"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-766-upstream.json",
+        "sha256": "sha256:f79395040681cc1eb3ab8a50b8dd6ed0a0e3e6efaaa448f4a0fa2777f217a28d"
+      },
+      "public_bundle_sha256": "sha256:a08112a7f386ef30af5597445ac67fba2cda0950d6c1853942087ef799a17a4f",
+      "entry_point": "pair_wise",
+      "signature": "pair_wise(l1: list) -> list[tuple]",
+      "domain": {
+        "id": "evaluation_json_list_to_tuple_pairs_v1",
+        "description": "One finite acyclic JSON-like list without a semantic size/depth bound; output a list of two-item tuples."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:91eca5629bda907c57f3db45d5efabd6c485d28fb909600eca8374acae3e6dc7",
+          "count": 4,
+          "proposed_domain_count": 4,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:50b4b49b3331dac70120f2e055b03714c8b5c29906cc7a772be813d1285e292c",
+          "count": 111,
+          "proposed_domain_count": 111,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:918c7b1214a69daef0c4287154715aa5658f9daa5691f6987ba76ed2c55bb267",
+      "witness_record_sha256": "sha256:2ab76e644ecb50a81a02daf4b248917e051b510b6ddd6700c306383b0924401a"
+    },
+    {
+      "task_id": "Mbpp/138",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-138-task.json",
+        "sha256": "sha256:cae3b9772c1b49d357865ec83be406a74b6cca4dd6dba05bba6055295d1d65b6"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-138-upstream.json",
+        "sha256": "sha256:cf66b533729271d6a610ffb6ac352b60faefce9b3dbda3b64ae3c67f29206eef"
+      },
+      "public_bundle_sha256": "sha256:60159ec36791be8bd8fefd159b9fbdf54320728d10ad7d7b39a13118c5b5702f",
+      "entry_point": "is_Sum_Of_Powers_Of_Two",
+      "signature": "is_Sum_Of_Powers_Of_Two(n: int) -> bool",
+      "domain": {
+        "id": "evaluation_integer_to_boolean_v1",
+        "description": "One exact integer, including zero and negatives, with no semantic magnitude bound; bool excluded."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:b4c6ac1b99970737070cd73b6c474bcc70cf39e05d9387191ce3bb2a2a09abd9",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:2bcac87e853e111157145a509a97e9dba234036e4697451ede3af851743d7b76",
+          "count": 103,
+          "proposed_domain_count": 101,
+          "outside_domain_indices": [
+            9,
+            12
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+      "witness_record_sha256": "sha256:ac5ee31d2536aad2197b95b5bede74307150f8af570f3cef4e647fde3750a374"
+    },
+    {
+      "task_id": "Mbpp/425",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-425-task.json",
+        "sha256": "sha256:ba9cb85d576a70d36fe6ce1bf1a8569d8f5f8eed082287148e4b1c9046ac1fdf"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-425-upstream.json",
+        "sha256": "sha256:dc727cb7b690f521b3611edaa326de46775c352cb370a30e36af13180ad5ec58"
+      },
+      "public_bundle_sha256": "sha256:391ec0924ae6016ad1144f2da86416c965f796292b2261f82bc0e6394e72b44e",
+      "entry_point": "count_element_in_list",
+      "signature": "count_element_in_list(list1: list[list], x) -> int",
+      "domain": {
+        "id": "evaluation_json_sublists_value_to_integer_v1",
+        "description": "One finite exact list of exact lists of finite acyclic JSON-like builtin values, and one such value; no semantic depth/node bound."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:787479ca70a92051201c85ddc0ba711d99e0660a63f9c8dc7cb9efc278da0086",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:902c3bde9eabdcdf71ce5ef18cbf998b3f8d4667118cb831f4bc98f9a5bf69f2",
+          "count": 108,
+          "proposed_domain_count": 108,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:4031fdc07532e1d7c9e88d7b20c0535f666265d1a96720b7270799fe2a091e53",
+      "witness_record_sha256": "sha256:799c907be6f51f4ac8c6064b37b91f7f9b5a29759d3032b3e94f130d9472a4a0"
+    },
+    {
+      "task_id": "Mbpp/741",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-741-task.json",
+        "sha256": "sha256:7de40a5494bdb3dff2ae5f59412435d915638e30ddeafcfd1ba2ee604fa1a73f"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-741-upstream.json",
+        "sha256": "sha256:2243fa61e0603eff4fc7d06124e073e3bb3744bb5d25e8434c470458fd7bbca0"
+      },
+      "public_bundle_sha256": "sha256:34c8e3ca1b770bc534ad57289182a718d5875bc447b2025b13a96ed38762b67c",
+      "entry_point": "all_Characters_Same",
+      "signature": "all_Characters_Same(s: str) -> bool",
+      "domain": {
+        "id": "evaluation_string_to_boolean_v1",
+        "description": "One exact string, no semantic length bound; exact Boolean output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:519c66a148f9451067b5d47f60fa3dde5586dd8f6ec197308042c292d0fe0cdf",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:2d03920ffd11ccec5c44d73d59a74a22a4e40495d3d839d7b7443b6121799387",
+          "count": 101,
+          "proposed_domain_count": 101,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:f9ca6d378adafba7c7de88d13d0e9126503bb6d438f4ae7d8197edbc6e6ef300",
+      "witness_record_sha256": "sha256:a9364141711890e3a5603644c57ee481b835284a30714af6280f16303899405d"
+    },
+    {
+      "task_id": "Mbpp/778",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-778-task.json",
+        "sha256": "sha256:32c5ead42aa8e6ba2bce7afbae7c183212d5943785323d6b4925e0fd61433622"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-778-upstream.json",
+        "sha256": "sha256:f3d82d7f11d1d509076994eeffe9fd10e2c3026d6befa391b6d177a8c25df943"
+      },
+      "public_bundle_sha256": "sha256:773d6555cfae9c37e622c0247387ea2639deef732d8a799bd0a4bdad3ff05f60",
+      "entry_point": "pack_consecutive_duplicates",
+      "signature": "pack_consecutive_duplicates(list1: list) -> list[list]",
+      "domain": {
+        "id": "evaluation_json_list_to_list_v1",
+        "description": "One finite acyclic JSON-like list, without semantic size/depth cap; output an exact list of lists."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:c13938943d1b4bdc7bb188efed0bd4a1b7098ad44799e277eab581e19ccd7de1",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:329c301edbb443d4be3420446114427af14663655631be7e5806c789bbd1c441",
+          "count": 107,
+          "proposed_domain_count": 107,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:12849a365ef01811c2acec26370164969d77976ec5f6ece5096f4d70ff167427",
+      "witness_record_sha256": "sha256:e84b838f9dea42737fde51a29c9885167c1e10eab92db68948d73c7acb6a1f16"
+    },
+    {
+      "task_id": "Mbpp/388",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-388-task.json",
+        "sha256": "sha256:128e2a106c61115949298aca367caac67a9d532e55733dc5278edec7d78d9946"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-388-upstream.json",
+        "sha256": "sha256:b131691295a3eae8962aa84ea4076fc70b24096976f859a77147a2d708c4c74a"
+      },
+      "public_bundle_sha256": "sha256:f36634471db8026e450f61ae182d728fe966909cdbd2b5f929bb7db310a3e626",
+      "entry_point": "highest_Power_of_2",
+      "signature": "highest_Power_of_2(n: int) -> int",
+      "domain": {
+        "id": "evaluation_positive_integer_to_integer_v1",
+        "description": "One exact positive integer, excluding bool; exact integer output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:d132f19b7997157b485c19e8acda3aa4e55c962b92c08036320bf31f1859876a",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:1e1dbd449ef393ad55c1a46bc57cae4fddeba3e70de856ff211eac8e05718744",
+          "count": 103,
+          "proposed_domain_count": 102,
+          "outside_domain_indices": [
+            16
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+      "witness_record_sha256": "sha256:310686d52e1d2a36a5e59bda50c41a8f28752ae332e8b8081c83e2c20ff611b0"
+    },
+    {
+      "task_id": "Mbpp/108",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-108-task.json",
+        "sha256": "sha256:a3ecfd6a4cb84b89282a29b317e7c35359343149988dacbf7d39815daf6fc064"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-108-upstream.json",
+        "sha256": "sha256:96d2ee94da890bfef8e78866331f4736d72e7cd842292b5cd617e68dc84900dc"
+      },
+      "public_bundle_sha256": "sha256:cc4abadbf81cf8100e069e37d616296ffc2d8fd3e992916ac437b19ea23a74fe",
+      "entry_point": "merge_sorted_list",
+      "signature": "merge_sorted_list(num1: list, num2: list, num3: list) -> list",
+      "domain": {
+        "id": "evaluation_numeric_list_triple_to_list_v1",
+        "description": "Three exact lists of exact ints or finite floats, excluding bool; no semantic magnitude/list-length bound; exact numeric-list output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:131301e0da405ca1cd2821494bd8680f9f9dc16b8230777bd2b75b1bb4111374",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:8a28cdecbdd560ab261e6b32a46970fa0d6c24d04e5ace177ec49a7008a69270",
+          "count": 118,
+          "proposed_domain_count": 118,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:a8a1a2e0bb3c24f86b9a2152201c48cceed4100ea07de1d2e8a3f794d93fa509",
+      "witness_record_sha256": "sha256:c0b391c56e1cac8f46e1aa4968b3d1d210945f51c9c75eef31cb09234f526e97"
+    },
+    {
+      "task_id": "Mbpp/64",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-64-task.json",
+        "sha256": "sha256:3bf27d524f5649557186709f7926d8b3dae7ca57e00041a6ea4b072870f30196"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-64-upstream.json",
+        "sha256": "sha256:6c3902f809e7bf9e01f7cfc3a61e9a15bdbff70acaf69a9c899072e438a1b82c"
+      },
+      "public_bundle_sha256": "sha256:775c93a1b4746dd7180c6de1a13e2151214d4fafeea172cc82cf5dd955498b59",
+      "entry_point": "subject_marks",
+      "signature": "subject_marks(subjectmarks: list[tuple]) -> list[tuple]",
+      "domain": {
+        "id": "evaluation_numeric_key_tuple_records_to_records_v1",
+        "description": "One finite exact list, including empty, of exact tuples of at least 2 finite acyclic JSON-like values, with exact int or finite float second field, excluding bool keys. No semantic size or magnitude ceiling."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:2dc8c9fab05e2e2289c7753b95e7f0144ff1d5379617f2e75a132717d438d69e",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:079fffe08b76a5626a70e6e52d66c4f40424d834cd3d3a838a42d57707facb54",
+          "count": 117,
+          "proposed_domain_count": 117,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:6e01658c82a16e5bafa24d045b9dcae56a9ac47be95c37b225d667b4c6be30fa",
+      "witness_record_sha256": "sha256:8523b5ed75f81214b8d96080ae9ebf8585729a2a017b4acfb635f9404634f74d"
+    },
+    {
+      "task_id": "Mbpp/643",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-643-task.json",
+        "sha256": "sha256:e93f9a5b67ca50f413cf56fa8bff241058854245c2155cc58b280f45ffe75cea"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-643-upstream.json",
+        "sha256": "sha256:199eada7e9c1f552f07d96d3f4aa1ae7f35f37ffcda132a2b1526ec3f5f9b173"
+      },
+      "public_bundle_sha256": "sha256:8104d9ebe4af0a46b9d022067b64f8edd73900f741b1b8f0b7e361358dae6f89",
+      "entry_point": "text_match_wordz_middle",
+      "signature": "text_match_wordz_middle(text: str) -> bool",
+      "domain": {
+        "id": "evaluation_string_to_boolean_v1",
+        "description": "One exact string, including empty and Unicode; no semantic length cap; exact Boolean result."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:d41d617b857b7d3436f1db6d6049dd39d0ce77df6da0879e47a8f6fc42a7e963",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:1a6ab67c9d2fdde4f5d6a8000242063cbf4c656d2862692b72c5398eb06fd3d2",
+          "count": 103,
+          "proposed_domain_count": 103,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:666503e0dff18657aa29ffb6799e21fc9b616cbc40b3f2b7fdafa5c4a46d9676",
+      "witness_record_sha256": "sha256:553c3bf3539cae0a35608b295ad5d1dd0a749329cfcd6a26fd52788afc31c2fa"
+    },
+    {
+      "task_id": "Mbpp/720",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-720-task.json",
+        "sha256": "sha256:8815ed1685d2fad4661feb56ad93ab4a74a15cdf1d8a034ae4c8229494742428"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-720-upstream.json",
+        "sha256": "sha256:8c058779005e1306d0d8573d0a383741fa7bc831570f9d8041051d78192e5e93"
+      },
+      "public_bundle_sha256": "sha256:6e4b17de5f4c5671f11fb05500cf32ee03d2b921b873679c3a48bd6d10d7ed08",
+      "entry_point": "add_dict_to_tuple",
+      "signature": "add_dict_to_tuple(test_tup: tuple, test_dict: dict) -> tuple",
+      "domain": {
+        "id": "evaluation_json_tuple_dictionary_to_tuple_v1",
+        "description": "One exact tuple of finite acyclic JSON-like values and one exact dictionary with supported hashable builtin keys and finite acyclic JSON-like values; no semantic size bound."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:87c3f5dbc5c7ccd34ea3480b499160ac6dc4fc81a9c9e372aff3684611f830bd",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:f02f261193afb5d69c74af1068a9b8f6e050cca5e88edf31a14115819684a3a2",
+          "count": 106,
+          "proposed_domain_count": 106,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:fd303e0579444794f746232dd68e946b865565a92e0035399d2645c2d266a85c",
+      "witness_record_sha256": "sha256:82fec015474a5f552b940c28d49ab1ef7563c28eb83c1c5e85a1c937c2ea1fe6"
+    },
+    {
+      "task_id": "Mbpp/296",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-296-task.json",
+        "sha256": "sha256:2f7a2468f9365bdf874adc7fe9eb6311b3450c439886136904577efdd724651a"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-296-upstream.json",
+        "sha256": "sha256:404a653d16ad5340d19f53f8359789ba8e268b04416cafeaf45bc4eab2b53400"
+      },
+      "public_bundle_sha256": "sha256:3987d21783f91f8e02a53335e08d244ad8dc2da34084b5602477fe7dbfb58a5d",
+      "entry_point": "get_Inv_Count",
+      "signature": "get_Inv_Count(arr: list) -> int",
+      "domain": {
+        "id": "evaluation_nonempty_numeric_list_to_integer_v1",
+        "description": "One nonempty exact list of exact integers or finite floats, excluding bool; no semantic length/magnitude bound; exact integer output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:364a942b71c3eab4edda1b99d0b00e43974402880720741171b2c7099a8b237e",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:91666e63dffec754e032c04970c9fdee77c9bb6dfd4776a79de0699cc33b4615",
+          "count": 106,
+          "proposed_domain_count": 106,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:5cc6a8a697bb6f2fcb468ef02cf2a76e9ad3f5da223682f1ca29288836ee66b3",
+      "witness_record_sha256": "sha256:7473ae30bdb47e935ae13572c318b225b02a70e510566d31a93905c0511ea94c"
+    },
+    {
+      "task_id": "Mbpp/419",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-419-task.json",
+        "sha256": "sha256:b69c663f589b656a73b4cfb7c66d76dd1c841c7f6840bc6f2b019c50afe1f6fd"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-419-upstream.json",
+        "sha256": "sha256:b6bedd67e6695ec92ed04113422b677b2aebcc5a09638232e5f424117679786d"
+      },
+      "public_bundle_sha256": "sha256:da79c596a724603187cb4a0e08a910c471701541f5b62e83d5f8ed453a0d6a58",
+      "entry_point": "round_and_sum",
+      "signature": "round_and_sum(list1: list) -> int",
+      "domain": {
+        "id": "evaluation_numeric_list_to_integer_v1",
+        "description": "One exact list of exact integers or finite floats, excluding bool, without semantic length/magnitude bounds; exact integer output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:f96b4c4aa61040e56df9eba171aacaca580c4a6e4c8369a0d697969a8dbe8df1",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:d794d26c7b931f04762cc7803d3495abff9c6e7a06a19e67ea36c79b46ffb32d",
+          "count": 107,
+          "proposed_domain_count": 93,
+          "outside_domain_indices": [
+            7,
+            9,
+            23,
+            33,
+            39,
+            48,
+            54,
+            68,
+            70,
+            81,
+            84,
+            85,
+            87,
+            92
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:12849a365ef01811c2acec26370164969d77976ec5f6ece5096f4d70ff167427",
+      "witness_record_sha256": "sha256:6aa3ee23b4e8f2808cbd460d3f8f42915ee3efe7b4c06fcbd36ff3560ab78afb"
+    },
+    {
+      "task_id": "Mbpp/611",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-611-task.json",
+        "sha256": "sha256:7f38cc52fbd2877366cdfbdb9c70c309e25686957bd66533e9a59eb5a561e37d"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-611-upstream.json",
+        "sha256": "sha256:d9b22f03eb4e4f80d9570c3fad7398cab6cdbdd09b4f319d658450c151ca828e"
+      },
+      "public_bundle_sha256": "sha256:95086c3ba4acc40f178d6ba794ad4b0aa2579322a82d906b45b20f33a9069917",
+      "entry_point": "max_of_nth",
+      "signature": "max_of_nth(test_list: list[list], N: int) -> int | float",
+      "domain": {
+        "id": "evaluation_rectangular_numeric_matrix_index_to_number_v1",
+        "description": "A nonempty rectangular exact list of nonempty exact numeric lists, exact int or finite float entries excluding bool; exact int index -width <= N < width, excluding bool. No semantic size/magnitude bound."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:fe38284f18b0df7a7b263df1b126e4cf19b419d76a3ee276917d71bf95bc3bbe",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:49f9a11faa4758e59b5854740af986300de7e3404d43f86803522b17b8c80f78",
+          "count": 101,
+          "proposed_domain_count": 101,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:a533a0b4f2e2c50d78749200ffd305317ff76fdbbe7aaad13044aee51be8227b",
+      "witness_record_sha256": "sha256:3f7be5791b8691b951515e2c7ec03cbb5d6248f99a7f59b085d391285ae4720d"
+    },
+    {
+      "task_id": "Mbpp/612",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-612-task.json",
+        "sha256": "sha256:60dd53ca59ee97e5201ffad9aef3418e2ce1106f14a9eb75e0f5f6156dc86085"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-612-upstream.json",
+        "sha256": "sha256:ef1b3d66220216864ac0bb4cee96a550a0750fdaeb51c559fb6ffe1c35c0a428"
+      },
+      "public_bundle_sha256": "sha256:e67ac18b5a5bb25e3a1cc6e0f81143ab9fc21e96c0741f575b749ff2b5a4a41f",
+      "entry_point": "merge",
+      "signature": "merge(lst: list[list]) -> list[list]",
+      "domain": {
+        "id": "evaluation_json_pair_rows_to_lists_v1",
+        "description": "One nonempty exact list of exact two-element lists of finite acyclic JSON-like builtin values; no semantic size/depth cap; list output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:84923c5cbd1bd7fbde5aca927e034ef631af6169a5f672268aec302ddd173816",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:85236bd541c613051d22535bb2b051042c24b5e98ef831d411b6ec7913d3bd84",
+          "count": 104,
+          "proposed_domain_count": 104,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:08941260602337248dba935a29c7f93e18b330af0e1182b8fcfd64c14fab4058",
+      "witness_record_sha256": "sha256:3813074cff931993120875f0e67b028470c25e18715c94154f20cb77278a93f7"
+    },
+    {
+      "task_id": "Mbpp/413",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-413-task.json",
+        "sha256": "sha256:a1e621f2714186395aa6ffcf77e192d5b0a8d3ea6c63b5a039f0ebf17b536321"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-413-upstream.json",
+        "sha256": "sha256:1d1865b76a0d6a711be61dd77fa26f0c8dc2757edab039fd87d08bdc10936783"
+      },
+      "public_bundle_sha256": "sha256:0bee2f70bc85b434a2b26383149506b33cc740bcaae8a7aa858b88a5401c0573",
+      "entry_point": "extract_nth_element",
+      "signature": "extract_nth_element(list1: list[tuple], n: int) -> list",
+      "domain": {
+        "id": "evaluation_json_tuple_rows_index_to_list_v1",
+        "description": "One exact list of exact tuples of finite acyclic JSON-like values and one exact integer index valid in each tuple; bool index excluded; no semantic size/depth bound."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:5d6233702db16ea3e93519c484d7ff9debcefef840f1e1411f9f8af445342831",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:458468ebc2e953cdd12e8f9668bdb6937a0f4bc615cc6a89b4267eedf29a62ad",
+          "count": 105,
+          "proposed_domain_count": 105,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:18edd6d94f2a63bc280bd0db4cd58fc4c941250ef1c872cd5ab2f55b5b18f1ed",
+      "witness_record_sha256": "sha256:9e7f6ebcdec97da6475f3a6757360eb4e25074417a5b0c01d1ad3a781531d6d2"
+    },
+    {
+      "task_id": "Mbpp/723",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-723-task.json",
+        "sha256": "sha256:16ea5144c209b26fc080f2cad87a7e7884f42816abd2d5a111018fb917a1472a"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-723-upstream.json",
+        "sha256": "sha256:6be5e197607877afca4b69b682f8a5d90bae1b4264fbe2ac8b2dd1c4a1098f79"
+      },
+      "public_bundle_sha256": "sha256:73a6e5ece33a65216494cfd4739df0b6a7857686f3f702b20911b61e2ba6880f",
+      "entry_point": "count_same_pair",
+      "signature": "count_same_pair(nums1: list, nums2: list) -> int",
+      "domain": {
+        "id": "evaluation_equal_typed_json_lists_to_integer_v1",
+        "description": "Two equal-length exact lists of finite acyclic JSON-like builtin values, with identical exact types at corresponding positions; no semantic depth/size cap; exact integer output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:06b3637c3514f853c86e1a32323b74770a7db2b178cec29b4623b81e6fd004f5",
+          "count": 4,
+          "proposed_domain_count": 4,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:0584e6102b76571242db72859b05e0facc6ec97f367b8e616a52ebed8c270b6e",
+          "count": 109,
+          "proposed_domain_count": 109,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:a4e47e24e4d9ac3d17ffd75a80bf200f45cce816f64efa04e6134fafe0f7542e",
+      "witness_record_sha256": "sha256:35394006599b3cad319a3e1e1df307aafc7e3efb387a9cd3f7293aeb1417f006"
+    },
+    {
+      "task_id": "Mbpp/75",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-75-task.json",
+        "sha256": "sha256:03e068d16d7e7401469573263fe4647b52a9b6698033e1d6e5971b92d08046bc"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-75-upstream.json",
+        "sha256": "sha256:c3a6df44c1bcc73ba193fa77bb3f0e4f59bc3526a054bf6cd3a59c6d0403255c"
+      },
+      "public_bundle_sha256": "sha256:0e137a515331f3a68b246e67d8f219034beab82ae360929714048ec39b6e97f7",
+      "entry_point": "find_tuples",
+      "signature": "find_tuples(test_list: list[tuple[int,...]], K: int) -> list[tuple[int,...]]",
+      "domain": {
+        "id": "evaluation_integer_tuple_rows_divisor_to_tuples_v1",
+        "description": "One exact list of exact tuples of exact integers, and one exact positive integer K; bool excluded throughout; no semantic magnitude/size cap."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:5ce20d8da0c62bdbce934f4a0cb4ff027adb9f0e7022490b4eda2c9a42a72820",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:239a6ae8b9b1bf0203994b05d787803a4576f31f4c3d60d30ac889e2c32b7df8",
+          "count": 106,
+          "proposed_domain_count": 106,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:8988ecad5008381c4e9697d7acdf152d7253c546f5a8ecd5fee1698d688ffb18",
+      "witness_record_sha256": "sha256:32b7c8949504a9a21272e37bca85749d1a224ae5360d1835efe8edd2e0a628e6"
+    },
+    {
+      "task_id": "Mbpp/435",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-435-task.json",
+        "sha256": "sha256:cc16776617ac79ed6a091c0e9e43396a230f9ae70075cacb79d3b2ad5121aa09"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-435-upstream.json",
+        "sha256": "sha256:c6cf265a1a6729da6d51d9d6e004afd7a55932a9becb4f8705707f37acdd5a3c"
+      },
+      "public_bundle_sha256": "sha256:e2cb89a8435d6792af7a8b28bf185594a8d918238fce4750bd1fe07174a7c8e9",
+      "entry_point": "last_Digit",
+      "signature": "last_Digit(n: int) -> int",
+      "domain": {
+        "id": "evaluation_integer_to_integer_v1",
+        "description": "One exact Python integer, excluding bool; exact integer output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:a01a4a19910297640e5e17bb08ea2a5ec12ed7bbce67ecbb7d11760da9422381",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:df68d2e322b29206d1c8c379c111a50d1ef398db193704fb50246991b744471a",
+          "count": 103,
+          "proposed_domain_count": 101,
+          "outside_domain_indices": [
+            8,
+            9
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:2dbe74fef49e2e8390183a9bc0e94501bb4a3486e9dfec32a7b685e86acefbab",
+      "witness_record_sha256": "sha256:77a69e9ab949ac210a8e9b64a12d7566e1f0eb79696b60e11dd777ecb663c58a"
+    },
+    {
+      "task_id": "Mbpp/392",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-392-task.json",
+        "sha256": "sha256:e0303b015a6c34f6aa4a70d087770a1df965c82cbe277f2d18af78bd805c9ecd"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-392-upstream.json",
+        "sha256": "sha256:2ba85c52343e0452853aabcb5893b23bf52d56afe6deabc2ab819f1a59089902"
+      },
+      "public_bundle_sha256": "sha256:d1319fe087d7a0dcbd6db827c73b3fe2d8e0981f6e9e1f9714e6df1444a37e45",
+      "entry_point": "get_max_sum",
+      "signature": "get_max_sum(n: int) -> int",
+      "domain": {
+        "id": "evaluation_natural_integer_v1",
+        "description": "One exact nonnegative integer, excluding bool; no semantic magnitude bound; exact integer output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:66cd695603c618543e0d06fdbbb615b0344b238d7147347edcd7b1a0e7343f35",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:a03512cbb4aec868f349f6a09007b0a0ff5030d908c41e72e65a51c2725b9860",
+          "count": 106,
+          "proposed_domain_count": 104,
+          "outside_domain_indices": [
+            10,
+            14
+          ]
+        }
+      ],
+      "witness_args_sha256": "sha256:41164c427f4cf681cc1b50eaf1a175e3574a1d015c6c90fbdaf77aea39d24086",
+      "witness_record_sha256": "sha256:9e755d4ec83d494e8069c0fc3a17fa08277bcb804d64eb66aeca8010ce673de3"
+    },
+    {
+      "task_id": "Mbpp/71",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-71-task.json",
+        "sha256": "sha256:32081581433facc530bf8711c7c27efa65aa8bed58b15cfe9ad298515b8f161a"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-71-upstream.json",
+        "sha256": "sha256:c007b6777e7eca9187dd8b3f49fc31dc18abd7a17357ed9d6f2a46c2fd7f686e"
+      },
+      "public_bundle_sha256": "sha256:50b2ddf9d6da43d6c6c758d99d6b05ff8ed6ccf90a298f8763685394526c6ae4",
+      "entry_point": "comb_sort",
+      "signature": "comb_sort(nums: list) -> list",
+      "domain": {
+        "id": "evaluation_numeric_list_to_numeric_list_v1",
+        "description": "One exact list of exact integers or finite floats, excluding bool, without semantic size/magnitude bound; exact numeric-list output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:aafd93ce0dc5148169d2596ed7352a7d9ef6f04dfda0ec00b1ccdb661cac3007",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:fa53311d19b8a200ef9afec3d7e5453ea1d2efe23d2a3d80ce74aca147f28be8",
+          "count": 108,
+          "proposed_domain_count": 108,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:7fb2d3bfd3e120ae769d22fcf1abc7708f6405a8139e2440fc4a38ff4800016c",
+      "witness_record_sha256": "sha256:98c2c0402d7053015e87ca3324f1871e73970fe9eb4794a6552bc27aa0de0b9c"
+    },
+    {
+      "task_id": "Mbpp/450",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-450-task.json",
+        "sha256": "sha256:a2b1f0b1a3d423ce6cd574028373fd35cd6bcd3bac9bda2b5ac8a7bc14fcac19"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-450-upstream.json",
+        "sha256": "sha256:57312fa1b1bf5c9c69b745f17f056469894827a196a89e495be094a719b4cc23"
+      },
+      "public_bundle_sha256": "sha256:37507717715129ccf254a5f91d663f6e3e5a9b8ccab885423e73296b43487eb6",
+      "entry_point": "extract_string",
+      "signature": "extract_string(str1: list[str], l: int) -> list[str]",
+      "domain": {
+        "id": "evaluation_string_list_length_to_strings_v1",
+        "description": "One exact list of exact strings and one exact integer length selector, excluding bool; no semantic size/magnitude bounds; exact string-list output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:a4cff42944c9f435dbe4b9f2a426e6a88cfd27a6f8f1d101b27083bda9cf587e",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:adb5bc33cff797f76e800d0562f77730c2663f293fdf7b3b6a3a06beb5a8faab",
+          "count": 105,
+          "proposed_domain_count": 105,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:62e39222561ff9aec96d17258a9d3494e9a987d8373effa04876216ad767d5f0",
+      "witness_record_sha256": "sha256:b349065d6ccac1d70b6f8fb20dd0471c215b8783335140f4747e88253775a79e"
+    },
+    {
+      "task_id": "Mbpp/565",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-565-task.json",
+        "sha256": "sha256:1faa27c9d200acc13be28060ab68b93466b7cd3961a7f86897f032adbe634484"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-565-upstream.json",
+        "sha256": "sha256:f1715cdf191e9b5b85dc7eab44084396c7bbfa46466a4684ce8cd90dbe18293f"
+      },
+      "public_bundle_sha256": "sha256:a491334c11f173eee1a845f55d65981a22701ac72147281fd010f06b266d8088",
+      "entry_point": "split",
+      "signature": "split(word: str) -> list[str]",
+      "domain": {
+        "id": "evaluation_string_to_string_list_v1",
+        "description": "One exact string, including empty and Unicode, without semantic length bound; exact list of strings output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:bf021896f8c3dcc028cb64f4f1477231f04f26320d18ea4faada6e2c174b0102",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:4614d0210d10482255a9bf32e0da65127e2e852f1b01310eb4442ab366ca34e5",
+          "count": 109,
+          "proposed_domain_count": 109,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:f9ca6d378adafba7c7de88d13d0e9126503bb6d438f4ae7d8197edbc6e6ef300",
+      "witness_record_sha256": "sha256:d7e4044a250d3902e2fc175d2f3fdd189a2288317fd2e9b16b6ead62a36b4b14"
+    },
+    {
+      "task_id": "Mbpp/804",
+      "material_record": {
+        "path": "records/curation/evaluation-v1/candidates/mbpp-804-task.json",
+        "sha256": "sha256:3c7812013c4ca3fdb73e141c0c059f7a661d0cf259de16bfa504551edfc873a9"
+      },
+      "source_record": {
+        "path": "records/curation/evaluation-v1/sources/mbpp-804-upstream.json",
+        "sha256": "sha256:5cda0ac070b64cdee36cf91c15634c92f13d345b0824a35af7cded727acaa28f"
+      },
+      "public_bundle_sha256": "sha256:6fa0516912cf719be44f0b4847ade537ada055695ea0f4a8fe4b048515324be7",
+      "entry_point": "is_product_even",
+      "signature": "is_product_even(arr: list[int]) -> bool",
+      "domain": {
+        "id": "evaluation_nonempty_integer_list_to_boolean_v1",
+        "description": "One nonempty exact list of exact integers, excluding bool, without semantic size/magnitude bounds; exact Boolean output."
+      },
+      "ordered_input_partitions": [
+        {
+          "source_field": "base_input",
+          "ordered_vectors_sha256": "sha256:63c5faa77400fe614d4bdd7121d423e1f73e08efcbc51369577ecc6c28776725",
+          "count": 3,
+          "proposed_domain_count": 3,
+          "outside_domain_indices": []
+        },
+        {
+          "source_field": "plus_input",
+          "ordered_vectors_sha256": "sha256:abc77a71a92fbc9568fbb5668b805459615bfc28a2cddad719c344636864abd5",
+          "count": 109,
+          "proposed_domain_count": 109,
+          "outside_domain_indices": []
+        }
+      ],
+      "witness_args_sha256": "sha256:24227028f5989317de063afa979c6b34bfd191537b8fd2ed796a820bf47b2024",
+      "witness_record_sha256": "sha256:e65832261b549c791b1bb5a71305c235fb2c3c4295618f189265926210667787"
+    }
+  ],
+  "original_vectors": 10798,
+  "proposed_domain_vectors": 10355,
+  "outside_domain_diagnostics": 443,
+  "actual_qualification_runs": 0,
+  "generation_authorized": false
+}

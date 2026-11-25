@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Return the tuples from test_list whose every integer element is divisible by positive integer K. Preserve original tuple order, all duplicates, tuple element order and exact integer values. An empty tuple satisfies the every-element condition and is retained. Empty outer list returns an empty list; do not mutate inputs.",
+    "signature": "find_tuples(test_list: list[tuple[int,...]], K: int) -> list[tuple[int,...]]",
+    "domain": {
+      "id": "evaluation_integer_tuple_rows_divisor_to_tuples_v1",
+      "description": "One exact list of exact tuples of exact integers, and one exact positive integer K; bool excluded throughout; no semantic magnitude/size cap."
+    },
+    "output": "The ordered subsequence of tuples satisfying divisibility for every element.",
+    "task_id": "Mbpp/75",
+    "split": "evaluation",
+    "entry_point": "find_tuples",
+    "imports": [
+      "from implementation import find_tuples"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef find_tuples(test_list, K):\n  res = [sub for sub in test_list if all(ele % K == 0 for ele in sub)]\n  return res\n",
+    "designated_bug": {
+      "id": "mbpp-75-designated-v1",
+      "category": "conditional",
+      "source": "\ndef find_tuples(test_list, K):\n  res = [sub for sub in test_list if all(ele % K != 0 for ele in sub)]\n  return res\n",
+      "faulty_rule": "Selects tuples whose every element is nondivisible instead of divisible."
+    },
+    "witness": {
+      "args": [
+        [
+          {
+            "tuple": [
+              2
+            ]
+          }
+        ],
+        2
+      ],
+      "expected": [
+        {
+          "tuple": [
+            2
+          ]
+        }
+      ],
+      "buggy_expected": [],
+      "independent_reason": "Two is divisible by two, so the sole tuple(2,) is retained. Requiring each remainder to be nonzero rejects it."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/75"
+    ]
+  },
+  "reviews": []
+}

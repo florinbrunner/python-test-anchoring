@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/600",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-600-upstream.json",
+    "sha256": "sha256:bda0e3c958e2562d4f95df0e79f55b60b6a00d2b3d297c5d90d451d3a8dc2e63"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-600-task.json",
+    "sha256": "sha256:607afadc394660f687e8dc37df6e66a2de042aad541c18ff7cbbcd65749dcb5f"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "Changing a remainder or constant only inside this parity predicate is a selection-predicate-only parity mechanism, classified conditional by the frozen rule rather than arithmetic."
+    },
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "Parity equality is not an endpoint and no explicit index exists."
+    },
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "No ordered collection or named membership cases."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "line": 3,
+      "original": "n % 2 == 0",
+      "replacement": "n % 2 != 0",
+      "selection": "first non-boundary equality predicate"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 104,
+    "total": 107
+  },
+  "independent_reference_check_plan": "In T064 isolation compare all 107 originals with an independent low-bit or divisibility parity oracle. Include zero, negative even/odd and large integer controls; preserve Boolean diagnostics without decimal conversion or magnitude limits.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

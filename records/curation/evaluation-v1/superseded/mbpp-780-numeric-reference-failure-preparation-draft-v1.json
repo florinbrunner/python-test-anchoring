@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/780",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-780-upstream.json",
+    "sha256": "sha256:66a85febd1c40c8216aa67298e7a46e80a045da32037030e843858783e6ea7de"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-780-task.json",
+    "sha256": "sha256:c1ab3958666b624d2c3e95fa77307acbcb632dd9bc84c3cbea0bbb26e8d878f7"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "sum is a library aggregation, not a listed binary arithmetic edit; the combinations arity two is collection multiplicity rather than an arithmetic constant."
+    },
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No explicit index/slice/range endpoint or strict comparison."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 4,
+      "original": "outer list comprehension",
+      "replacement": "outer list comprehension followed by [::-1]",
+      "selection": "first constructed ordered collection by source start position, before its inner tuple constructor"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 4,
+    "plus": 119,
+    "total": 123
+  },
+  "independent_reference_check_plan": "In T064 isolation restore original tuple rows and independently enumerate i<j index pairs, then add corresponding coordinates by indexed iteration. Preserve all 123 source cases, the original malformed contract-comment punctuation as inert provenance, singleton/zero-coordinate/repeated-position-value controls, and any numeric/resource failures. Original reference bytes remain unchanged.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

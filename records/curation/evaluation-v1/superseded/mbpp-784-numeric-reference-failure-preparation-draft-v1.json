@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/784",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-784-upstream.json",
+    "sha256": "sha256:e24842d47c7c63506f41e1057f06e6417937917f626f2bb177826c78cf205284"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-784-task.json",
+    "sha256": "sha256:b221e0e8cff67ed981e1543802e76bc7d6d1362bf58539f3abec3679528e6e29"
+  },
+  "opportunity_table": [
+    {
+      "categories": [
+        "boundary",
+        "collection"
+      ],
+      "eligible_opportunities": [],
+      "reason": "No endpoint comparison/index and no returned or constructed ordered collection occurs."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 1,
+      "line": 3,
+      "original": "==",
+      "replacement": "!=",
+      "selection": "first non-boundary equality predicate"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 102,
+    "total": 105,
+    "proposed_domain": 105,
+    "separate_outside_domain_indices": []
+  },
+  "independent_reference_check_plan": "In isolation independently scan from the front to record first even/odd entries and multiply using declared numeric semantics; retain all original values (none are nonintegral floats), typed Boolean diagnostics and separate negative/zero/order controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

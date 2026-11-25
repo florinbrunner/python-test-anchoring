@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/92",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-92-upstream.json",
+    "sha256": "sha256:29e0f6be2b59e19493af620f74aa79baa3602f351b6f4347e19578885d69a9f4"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "eligible_opportunities": [],
+      "reason": "No <,<=,>,>= comparison exists."
+    },
+    {
+      "category": "boundary",
+      "operator_family": 2,
+      "line": 6,
+      "original": "digits[1:]",
+      "replacement": "digits[1-1:]",
+      "variant_ordinal": 0,
+      "selection": "First explicit slice endpoint, -1 variant."
+    }
+  ],
+  "independent_reference_check_plan": "In isolation derive digits by repeated integer remainder/division, then independently check two distinct values and parity-position equality. Preserve all104 originals and Boolean diagnostics. Test zero, repeated digits, odd/even lengths and the explicit two-digit definition; do not treat finite tests as exhaustive or change decimal-conversion policy.",
+  "original_counts": {
+    "base": 3,
+    "plus": 101,
+    "total": 104
+  },
+  "argument_reconstruction": "Preserve original plain-JSON argument types.",
+  "witness_expected_values": "independently derived; not observed",
+  "status": "authored static material; resource/configuration sufficiency pending real T064 isolation and actual human reviews",
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-92-task.json",
+    "sha256": "sha256:7d2fc09e5b18fd200206194341e6e6af3c00b573819764c34ea63ff2c2ebf3c8"
+  },
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "resource_qualification": "No universal successful-execution claim for the unrestricted domain. Preserve existing interpreter guards and sandbox limits; actual original/fixed-case insufficiency blocks this version, never delete cases, repair reference or silently replace materials."
+}

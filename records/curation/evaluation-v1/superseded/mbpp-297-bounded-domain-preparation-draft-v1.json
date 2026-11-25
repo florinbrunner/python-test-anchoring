@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/297",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-297-upstream.json",
+    "sha256": "sha256:236d68ecf8af1c1a58268b3cbc6b7096f9d671a0ddbb810fe97290b0f2d5b1c1"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-297-task.json",
+    "sha256": "sha256:5fba501c863886185e807d19d26ac68262c061e7ec2f9c91c6ade0fa2b1f3165"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "No ==/!= or and/or occurs."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 5,
+      "original": "isinstance(item, list)",
+      "replacement": "not (isinstance(item, list))",
+      "selection": "first non-boundary branch predicate"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 117,
+    "total": 120
+  },
+  "independent_reference_check_plan": "In isolation independently traverse the nested list with an explicit stack, appending numeric leaves in order without calling the recursive source; preserve originals/Boolean diagnostics plus empty nested lists, singleton depth and shared acyclic value controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

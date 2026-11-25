@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/465",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-465-upstream.json",
+    "sha256": "sha256:2c8d80a496f61851c257de3bad5a54975c23da59204b966eac044a3c6bb398a0"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-465-task.json",
+    "sha256": "sha256:da834fb916a15f20d34a8f7766d470ca0e6bbffeaadf30fb17736c74eb862e94"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No endpoint or strict/inclusive comparison."
+    },
+    {
+      "category": "collection",
+      "eligible_opportunities": [],
+      "reason": "The result is a mapping, not an ordered collection; mapping-order reversal/deduplication does not remove a named membership case."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 3,
+      "original": "value is not None",
+      "replacement": "not (value is not None)",
+      "selection": "first branch/selection predicate negation; identity comparison is not the earlier ==/!= family, and no and/or exists"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 110,
+    "total": 113
+  },
+  "independent_reference_check_plan": "In T064 isolation independently traverse original key/value pairs and copy precisely non-None values, comparing mapping contents/types. Preserve all 113 originals and zero/False/empty-container/empty-string, nonstring-key, tuple-key and nested-value controls; do not collapse false-like values into None.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

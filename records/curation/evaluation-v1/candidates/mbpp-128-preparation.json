@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/128",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-128-upstream.json",
+    "sha256": "sha256:0cf96af353d852c3e6ada255c60520570d5e4629457988190651187ef59a2a9a"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-128-task.json",
+    "sha256": "sha256:42cf3c955481f07eadd67efdea65216cd25cb6e396b8dcbc0c082260ef62b058"
+  },
+  "opportunity_table": [
+    {
+      "category": "boundary",
+      "operator_family": 1,
+      "line": 3,
+      "original": "len(x) > n",
+      "replacement": "len(x) >= n",
+      "selection": "first strict/inclusive length-threshold comparison"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 104,
+    "total": 107
+  },
+  "independent_reference_check_plan": "In T064 isolation independently identify literal-space-delimited fields, count their code points, and retain exactly lengths greater than n. Preserve all 107 originals and zero/equal/greater boundaries, empty input, repeated spaces, tabs and Unicode controls. The proposed separator convention requires actual human semantic review; static preparation is not acceptance.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

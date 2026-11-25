@@ -1,0 +1,1161 @@
+[
+  {
+    "task_id": "Mbpp/587",
+    "recorded_at_utc": "2026-11-17T07:02:46.766807+00:00",
+    "reason": "Early literal replacement hit the function declaration substring rather than its return expression; found by independent engineering QA before qualification.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-587-invalid-declaration-draft-v1.json",
+      "sha256": "sha256:4dab1867cee9253bcb601d95bd2268bdc7690519a5e0a9e03c5f06f1b6248a50",
+      "status": "invalid and excluded from qualification"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-587-task.json",
+      "sha256": "sha256:882d894621e0fb512d40efcf397d477b0683eb629fc90b23dbcf4df54e418f25"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/56",
+    "recorded_at_utc": "2026-11-17T08:15:30.651459+00:00",
+    "reason": "Prospective static rejection under the unchanged no-narrowing rule: the original problem accepts nonnegative integers without a digit ceiling, but its unchanged decimal-conversion reference has a known frozen-runtime representation limit. The authored 1000-digit cap was introduced to avoid that limit and is neither source-defined nor a uniform prior bound. Do not narrow the intended population, repair the reference or enlarge runtime limits. Preserve all 128 original inputs, the original source, old authored record/material hash and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-56-unsupported-domain-draft-v1.json",
+      "sha256": "sha256:a3b534efec28acc196637bf61f9c794c972a6bba706813b56ebf73238696bc7c",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-56-unsupported-domain-preparation-v1.json",
+      "sha256": "sha256:e2d28c052aac4feff9808fa5479edce921774b4544d816193b0dfbf60b4c6139"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 128,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0,
+    "lead_review": "representation-domain-review.json; reviewer 0e1da1d3-c5b6-4868-8d9c-deafcd038d0b"
+  },
+  {
+    "task_id": "Mbpp/116",
+    "recorded_at_utc": "2026-11-17T08:17:00.449028+00:00",
+    "reason": "Prospective rejection under the frozen source-supported-domain/no-narrowing rule: positive integer tuple elements and their concatenation have no source-defined decimal ceiling. The unchanged reference uses decimal conversion and int parsing, so sufficiently large otherwise-valid values encounter the frozen representation guard. The authored 1000-digit cap hid that known region and was neither source-defined nor a prior uniform bound. Preserve every original input, original reference, old authored record/material hash and exposure; do not repair the reference or enlarge runtime limits. No model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-116-unsupported-domain-task-draft-v1.json",
+      "sha256": "sha256:6e10724a68c41d4f9d9b156c5bd244c84417d86b8ec492828ca2c19592de4780",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-116-unsupported-domain-preparation-draft-v1.json",
+      "sha256": "sha256:5a9fabffda37ba006cbce190afeb5316dc7596a86041c4be981f39275217bf96",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 112,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/271",
+    "recorded_at_utc": "2026-11-17T08:20:50.652705+00:00",
+    "reason": "Remove an unsupported authored workload ceiling and restore the source-supported positive/nonnegative integer domain. Finite planned qualification cases and unchanged sandbox resource limits remain separate; timeouts/resource failures must remain visible and do not narrow mathematical inputs. No reference repair, source input deletion, model output or observed technical pass occurred.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-271-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:01c3af9ae038c77ff16cefcd7953618434eeda5f4046b21e92aa029fccf03d89",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-271-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:49ff9efa5a314dc91ea2330385ff42bd56ff4c072f5ddaf6fd2c63a18adf2704"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-271-task.json",
+      "sha256": "sha256:f2a67977e13edc65563fe4b1718aad5c747f56b9b5c2134ae0560432235a7eb5"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/256",
+    "recorded_at_utc": "2026-11-17T08:20:50.653941+00:00",
+    "reason": "Remove an unsupported authored workload ceiling and restore the source-supported positive/nonnegative integer domain. Finite planned qualification cases and unchanged sandbox resource limits remain separate; timeouts/resource failures must remain visible and do not narrow mathematical inputs. No reference repair, source input deletion, model output or observed technical pass occurred.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-256-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:f683bd782970d442e82e704d71a04e7a42ae7acf036590c0c84684d3fa1d2cff",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-256-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:50c241855b6e20f2dc700ca36ee840b4fb964d7cdf986a763fd9b8674a1b54a4"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-256-task.json",
+      "sha256": "sha256:cd1be89bda6a15717ee59897b77074aad8d9b8e4558a59067f24412d7f71cec5"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/568",
+    "recorded_at_utc": "2026-11-17T08:20:50.655430+00:00",
+    "reason": "Remove an unsupported authored workload ceiling and restore the source-supported positive/nonnegative integer domain. Finite planned qualification cases and unchanged sandbox resource limits remain separate; timeouts/resource failures must remain visible and do not narrow mathematical inputs. No reference repair, source input deletion, model output or observed technical pass occurred.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-568-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:d72031aadf2443d5b69e07dba622672cd45482f37dcefa24b26da75bf7efeffb",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-568-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:cbaa8db08f98713ff628114ba765cb8257ee9d418b88dba80c8379094a3526df"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-568-task.json",
+      "sha256": "sha256:07739f36a521cb6b64a02c3084de4589496a991779fd5f26fcad20c626ad00e1"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/742",
+    "recorded_at_utc": "2026-11-17T08:25:13.878909+00:00",
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. For positive finite side=1e308, side*side overflows the finite-float output domain to infinity; arbitrarily large positive ints also cannot be converted into the binary64 multiplication with sqrt(3). The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-742-unsupported-domain-task-draft-v1.json",
+      "sha256": "sha256:3042781a3c9f1cd51f0045bd3db3e7565f96857d0a5595c98db07814a0d186e6",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-742-unsupported-domain-preparation-draft-v1.json",
+      "sha256": "sha256:37821058d1b1ab5e57159f796f28535dfd095754bef62399895c705db2e159fd",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 107,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/85",
+    "recorded_at_utc": "2026-11-17T08:25:13.880163+00:00",
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. The source permits positive finite radius, but radius=1e200 makes the unchanged floating power r**2 overflow; arbitrarily large positive ints also exceed the binary64 product with pi. The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-85-unsupported-domain-task-draft-v1.json",
+      "sha256": "sha256:7d6341e9711695fe6a15600824cb8b9c472a7b52911e8d2d4a750314b00b1b62",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-85-unsupported-domain-preparation-draft-v1.json",
+      "sha256": "sha256:0cff426e0eaee9649ecf6dd597b2df962cb40e4c66951be90341dca5a931a9c1",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 108,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/276",
+    "recorded_at_utc": "2026-11-17T08:25:13.881152+00:00",
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. The source permits positive integers without a ceiling, but r=10**400 and h=1 require an unrepresentable int-to-float conversion in math.pi*r; finite float magnitudes can also produce infinity. The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-276-unsupported-domain-task-draft-v1.json",
+      "sha256": "sha256:e19c5f025911f7f30a200e92614bfdf3152d7d9a64a1736608b961875da41af0",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-276-unsupported-domain-preparation-draft-v1.json",
+      "sha256": "sha256:61eb6b3f8e1eeda382aec1e89b8f75592c559b31c96298aa6136380a9a35b364",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 108,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/606",
+    "recorded_at_utc": "2026-11-17T08:25:13.881980+00:00",
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. The original contract permits any integer, but degree=10**400 cannot be converted to the binary64 operand in degree*math.pi; the unchanged reference raises rather than returning the required finite radian value. The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-606-unsupported-domain-task-draft-v1.json",
+      "sha256": "sha256:034c63365e2531ad049929fb5ff57d71a6fb60efcc9bd19c84c04e271d436596",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-606-unsupported-domain-preparation-draft-v1.json",
+      "sha256": "sha256:0c835ada24f8f202afbc4fb877a1d8779584574d969771028a06e46f46216d74",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 107,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/234",
+    "recorded_at_utc": "2026-11-17T08:25:13.882966+00:00",
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. The original contract permits positive finite floats, but l=1e200 makes the unchanged float power l**3 overflow instead of returning a supported finite numeric result. The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-234-unsupported-domain-task-draft-v1.json",
+      "sha256": "sha256:61b1963631fe09a9e7cf97e3bac78e8ff4ed3887277658414193f5c02053cc7c",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-234-unsupported-domain-preparation-draft-v1.json",
+      "sha256": "sha256:6e2b213319bb9aff04175fddd8423f214b27da19790e42424eec0d38d7754d54",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 104,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/441",
+    "recorded_at_utc": "2026-11-17T08:25:13.883877+00:00",
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. A positive finite side l=1e308 is physically valid under the prompt and original numeric contract, but 6*l*l overflows to infinity, outside the authored finite numeric output semantics. The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-441-unsupported-domain-task-draft-v1.json",
+      "sha256": "sha256:3f4d0f5c71e8540ecbe38ef2ab524e9a627e6e95b13a2be440af83ac88d5efaf",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-441-unsupported-domain-preparation-draft-v1.json",
+      "sha256": "sha256:1f18506a82239d4cafc463d3137737db9be6d0e7b2d59982da40acf3abbc8062",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 124,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/422",
+    "recorded_at_utc": "2026-11-17T08:25:13.884698+00:00",
+    "reason": "Prospective rejection under the unchanged source-supported-domain/no-narrowing rule. The original source contract explicitly permits n=0, but the unchanged reference divides the empty cube sum by zero. The prompt supplies no average for an empty population. The authored positive-only domain and workload ceiling would hide this known contract/semantic failure. The authored task-specific ceiling was not source-defined or uniformly fixed before inspection. Do not invent an overflow population, reinterpret output semantics, repair the reference or alter runtime limits. Preserve all original source/input bytes, authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-422-unsupported-domain-task-draft-v1.json",
+      "sha256": "sha256:29814738379a510be314a85fab3e4ec9c8990c6997c26e18117dc983d7274d50",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-422-unsupported-domain-preparation-draft-v1.json",
+      "sha256": "sha256:ddc4b1e11a847c69a294b4ee27e52469ca30d2f00d56c1f8ba87bd43b0cc9e4d",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 106,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/476",
+    "recorded_at_utc": "2026-11-17T08:26:24.876841+00:00",
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid finite singleton numeric list [1e308] requires max+min, which overflows to infinity rather than the supported finite numeric output. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-476-numeric-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:41366d29a2d3b51dacf2e40e2296c0c2d2249996fe492c0d4debf7a032465fa4",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-476-numeric-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:015405e611fb627d1dc67b47608d8f6673a973cbc69e29b76f4bda1446004325",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 104,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/784",
+    "recorded_at_utc": "2026-11-17T08:26:24.882741+00:00",
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid mixed integral-numeric list [1e308,3] has an even first value and odd second value; their product overflows to infinity, outside the finite numeric output semantics. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-784-numeric-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:b221e0e8cff67ed981e1543802e76bc7d6d1362bf58539f3abec3679528e6e29",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-784-numeric-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:77d2a07e099b4a8d8c31d63a99e7ac70348dead9c8b8796858b91943b55a67e1",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 105,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/145",
+    "recorded_at_utc": "2026-11-17T08:26:24.887396+00:00",
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid finite sequence [-1e308,1e308] has an absolute range whose unchanged subtraction overflows to infinity, outside the supported finite numeric result. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-145-numeric-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:1a3dd69896df218a7980dda615213aaac032a5e4779ff29829bda36ca477b68d",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-145-numeric-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:7055b9395c86542767d738844f377d496baf4dd02a50e2e80aaec7ed43f44926",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 109,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/782",
+    "recorded_at_utc": "2026-11-17T08:26:24.892154+00:00",
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid finite list [1e308,0] gives the first element multiplicity two among odd-length subarrays; unchanged multiplication/accumulation overflows to infinity. The authored 10**100 ceiling hid this region. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-782-numeric-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:ca9594a8a14788f34496fd061d24dd4636cea0d9182d1754b0ca24ea3a76ae8b",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-782-numeric-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:8a6e8e65a1f32aec97273b280d66860c84ac5dbb4b96d191bf2afedf7444d6f6",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 108,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/805",
+    "recorded_at_utc": "2026-11-17T08:26:24.895954+00:00",
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. Without the invented magnitude ceiling, valid finite numeric list entries such as a huge integer 10**400 followed by 1.0 require sum to convert an unrepresentable int to float and raise; finite float sums can also overflow and misorder mathematical sums. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-805-numeric-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:235dc6944b00e752f215bcff2ddd817482ffda7d219931fe6f397d53eaa15e67",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-805-numeric-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:f344966051607dcfeba21320309704f16dab6b23ebfd5a14de63f430cb307932",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 128,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/726",
+    "recorded_at_utc": "2026-11-17T08:26:24.898965+00:00",
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. Without the invented ceiling, valid adjacent finite values (1e308,2.0) overflow their product to infinity, unsupported by the numeric tuple output semantics. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-726-numeric-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:80e5996946df9ccef7ec44d9455365f9a075d47bae22e18fb62cd8735c3e139d",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-726-numeric-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:62046ad6aa8d9bea59049f720934c883e5d6d0beaa8f5c5a9768f854b7ae43be",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 110,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/728",
+    "recorded_at_utc": "2026-11-17T08:26:24.901061+00:00",
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid pair of singleton lists [1e308] and [1e308] overflows their unchanged pairwise addition to infinity, outside the supported finite numeric list output. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-728-numeric-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:4dcc87de5fc77512fcfacab4d3914c89d595b3980c0499534ad5d5c8a0dbf949",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-728-numeric-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:79102fe24a4767d2fdcdfe22139c6bb388ff5b8c36593ee9eb4ea2804ecb2062",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 112,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/409",
+    "recorded_at_utc": "2026-11-17T08:26:24.903252+00:00",
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid one-pair list [(1e308,2.0)] overflows its unchanged pair product to infinity, outside the supported finite numeric minimum output. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-409-numeric-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:560cb6ceffed3674a4b227e76e3273fd4e08a73c2b0e3beb1ae5a03e01b0ff3d",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-409-numeric-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:ac68de05817e3e41080165bf934c218b6feb9e1d9022e8e9fd7eff2ba6b72734",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 114,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/120",
+    "recorded_at_utc": "2026-11-17T08:26:24.905619+00:00",
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid one-pair list [(1e308,2.0)] overflows its unchanged absolute pair product to infinity, outside the supported finite numeric maximum output. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-120-numeric-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:4d61cdb1d00cd4f631254640c1f19e7247e3b312f8da8544df87dec4e801491d",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-120-numeric-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:ac26103d10a8d03fd0e1d8b536217ee336889ec9e168eff183e23711e0738282",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 116,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/780",
+    "recorded_at_utc": "2026-11-17T08:26:24.907941+00:00",
+    "reason": "Prospective rejection under the same frozen no-known-reference-failure and no-narrowing rule. The valid equal-arity tuple list [(1e308,),(1e308,)] overflows its unchanged coordinate sum to infinity, outside the supported finite numeric tuple output. These are static source/type/arithmetic deductions, not observed executions. Do not invent task-specific numeric ceilings or IEEE-overflow output semantics to retain the task. Preserve all original input/source bytes, exact authored draft/preparation hashes and exposure; no model output, technical qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-780-numeric-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:c1ab3958666b624d2c3e95fa77307acbcb632dd9bc84c3cbea0bbb26e8d878f7",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-780-numeric-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:c11f7f497ad929293bbbf8fd8173753a656d0631c72279137abc6037d93ec137",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 123,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/587",
+    "recorded_at_utc": "2026-11-17T08:33:06.195161+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-587-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:882d894621e0fb512d40efcf397d477b0683eb629fc90b23dbcf4df54e418f25",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-587-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:552c9ca3a0134490a41a7a6236f7e7a30e8008ccfa98d6b0c3e839d384e7dd4e"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-587-task.json",
+      "sha256": "sha256:e9e4a70201da405927af7f10d2b64e463eddfa69f9b92cfb74a3d2c1fd458d0a"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/101",
+    "recorded_at_utc": "2026-11-17T08:33:06.206380+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-101-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:9abe839fe6dfb52938974ea32b1be41ecb1e2cb26fcc5540c42e62496b387318",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-101-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:106e8e5b027e3930babd1c16edb1b67a54f39f183262002184db2ce55569c828"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-101-task.json",
+      "sha256": "sha256:273938c5cb03cfa8ff51e5962f0d75178729fe83964eb859f0d9688b28ae925c"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/69",
+    "recorded_at_utc": "2026-11-17T08:33:06.217716+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-69-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:ca161479b9057aec22bdc4fb75c275b4a0026cd6260f71cdeb46e7a7a6722ee4",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-69-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:270aa0b291fef5611e5165df5ce2738589c8bd1d7f8bf0b2d525c4263dc1700b"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-69-task.json",
+      "sha256": "sha256:11d8a61ca8c841ecb3c23ca4066f7bbf60404c801c67203f47e44aea130c58e9"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/418",
+    "recorded_at_utc": "2026-11-17T08:33:06.227392+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-418-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:41db5a69207800ed038f7353cbb7fe7e221ac44fd6fc85db01024f71f454e5d4",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-418-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:1a6b02223d087a081ed5ac9db9d7f04d0e632c74b0bedbc3d045f7b7593afa1c"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-418-task.json",
+      "sha256": "sha256:7662c0e4d8c38f6e8eccab214ea54b6eabdec4f1f9ad965e9c67ceb7f2b6a516"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/586",
+    "recorded_at_utc": "2026-11-17T08:33:06.236455+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-586-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:27b6a339d3db4f160e718051cbcb61444bdc74c189c6f87e2b529e5c21fa51a9",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-586-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:29120df2b97fea668d0ac93887e11d539dc3db7c825311b52a9e2673a81333db"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-586-task.json",
+      "sha256": "sha256:8354b7e84c1306c934539c06a4908a281473f20fbb427fb68e18540bd91666f9"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/301",
+    "recorded_at_utc": "2026-11-17T08:33:06.245710+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-301-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:1278b45b2d41c150a2a6324ed91b94a0cfa88d7b2a76ede50b7c3207ac5a8356",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-301-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:6c6b97ab12ec6282df5e881f26293fa0850ab290d0268d236c2eb5c631aa7544"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-301-task.json",
+      "sha256": "sha256:73222953fb9f2a915b0f8b860ca93f8c7454d9ccbfeac4a7a628af1d1230ae26"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/792",
+    "recorded_at_utc": "2026-11-17T08:33:06.255038+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-792-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:2da05481db00c29129cda33aa0635f33e2ebdd45cb343493b8ebddc01f1bc0f0",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-792-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:3f323447477aa0c297bfe08c5ae1c014397d8c6313412fff08733c38f5de26ea"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-792-task.json",
+      "sha256": "sha256:732a11a74653761465b5b75a089c0c4232b53325fe90079c647eb0fc8432878c"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/754",
+    "recorded_at_utc": "2026-11-17T08:33:06.263469+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-754-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:91a04b52d8e3071a3614256327b3aaddc7a0d39a19d302adc723b6cdb61634f0",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-754-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:43757b20cbe82a22296a12b3ff8d1b5b846bb09c0da71158fa6f957ce5236b03"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-754-task.json",
+      "sha256": "sha256:d19b29945908b31580ffeff4f77e23c3e4931f3ef72107d24cb2108278e5ee22"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/740",
+    "recorded_at_utc": "2026-11-17T08:33:06.272217+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-740-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:b8a8876f7ebd8ba31c81d28efafc1ce24a19a5bbed721207b47ab26fca5ca79b",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-740-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:accd56466463185387f324a9db66aef848752ed44dc38bc048c2b82723cc558c"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-740-task.json",
+      "sha256": "sha256:f074478fbf6266ad30d0703bb1276b7dbeef669cd9e3c2a02ec5643d17d7a9fe"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/280",
+    "recorded_at_utc": "2026-11-17T08:33:06.280282+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-280-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:e2fddd33b6e7374a00c394aa3744d684915536139164efeec0a0a3964da70e69",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-280-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:879cf6e1e195eb869beaa3a2c924b217f7037abb1da3912cffa5160341dfb8a6"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-280-task.json",
+      "sha256": "sha256:4f6a53757e93c83a7de670fb381bb14a442d7536ae210abf6a1075c1a8e8ccd8"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/743",
+    "recorded_at_utc": "2026-11-17T08:33:06.289155+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-743-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:a0cefe883cd76de8050c38a9686bfbca2beeaed0ca2c642f8264cd02e8912cf4",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-743-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:d2efb0bfe60dcff1b3819e134203ee25dc4a5fb5fc28cb3a14321bbc0b84ace6"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-743-task.json",
+      "sha256": "sha256:fc6e6a801a90dd9f1e12fe3d0289bf031e90bbb6c9407da95eaac2a2c5d9a781"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/297",
+    "recorded_at_utc": "2026-11-17T08:33:06.298581+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-297-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:5fba501c863886185e807d19d26ac68262c061e7ec2f9c91c6ade0fa2b1f3165",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-297-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:33558437654a32be921a24b46fe260c488182901d6264c8db51d019bef1f7252"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-297-task.json",
+      "sha256": "sha256:f9e181b35026742bd63bfc9e7537c6ce3de5da99d38b8d6a2e49f83f784fd74a"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/405",
+    "recorded_at_utc": "2026-11-17T08:33:06.308883+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-405-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:5379aeaebde5d217659d0b1d2fdfca490f3159d5144efc338035a747d0a6ce26",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-405-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:bb4f0297a1e9bd7d8eeaffbb2928d48a434bc6ce861b194a7ccd0eb654161fb5"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-405-task.json",
+      "sha256": "sha256:e62980c2afd6f103781d6f9e1a5620c28628eeba6d8660315dfd930352c9d1ed"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/240",
+    "recorded_at_utc": "2026-11-17T08:33:06.316633+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-240-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:e479bf876312a949aba5b6ab0237d39101f869bf52bb99a696a0472132d9bb45",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-240-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:9e4e3f096cd66d1025f89deaf80c6b12b870aed8649c738f81186ea073e18522"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-240-task.json",
+      "sha256": "sha256:8c18c38e113381cb6662a0bea56fbd19179ed19eaaa39eb2a3f8b5a9cffc50eb"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/9",
+    "recorded_at_utc": "2026-11-17T08:33:06.325825+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-9-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:77a2ca24b90b2000326d887f03b006110663b477e025212d6b696a3b2b7bd688",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-9-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:edc8dd76ab587df55fe1c13e38007192c50291e7a66e77589d0bdd914a8afddf"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-9-task.json",
+      "sha256": "sha256:8fbbc5b8ecfad4b4b1fefebfd677498bf40361d628a494a14062076cefa5ab62"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/94",
+    "recorded_at_utc": "2026-11-17T08:33:06.333367+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-94-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:2b0e04f004d07fbd3576fed7bd1905a03034f70a68cc19860e4fd27cc46cb727",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-94-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:74caa71424dd3e300380aa98789145ef47cc45815e186eab5023df1cf2cb0f33"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-94-task.json",
+      "sha256": "sha256:b771808c92369589fcaf0a4471a7891851fb99374fcf98cb07d2bf28c10b55e2"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/788",
+    "recorded_at_utc": "2026-11-17T08:33:06.341997+00:00",
+    "reason": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-788-bounded-domain-task-draft-v1.json",
+      "sha256": "sha256:963dea1b8bf334b25f26ef972300ed88785df113f2010fbc266a80129d45d09a",
+      "status": "superseded; unsupported workload ceiling removed"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-788-bounded-domain-preparation-draft-v1.json",
+      "sha256": "sha256:847773ecf49c8cbb5dda9bd00920d81b3f07b7633167b47ec3f2b7036df84a0c"
+    },
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-788-task.json",
+      "sha256": "sha256:ab9ce7c8d7c8c946a39329871a32ba62f617384cf9a56eb4ec78d804016452f1"
+    },
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/297",
+    "recorded_at_utc": "2026-11-17T08:34:06.896491+00:00",
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. A finite acyclic nested-list chain deeper than the unchanged Python recursion limit is source-valid, but flatten_list recursively calls itself per level and raises RecursionError instead of returning its numeric leaves. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-297-recursive-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:f9e181b35026742bd63bfc9e7537c6ce3de5da99d38b8d6a2e49f83f784fd74a",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-297-recursive-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:c753696fe56d3e085986222e343f901472d1a368692c51e7cee55754612b9580",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 120,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/301",
+    "recorded_at_utc": "2026-11-17T08:34:06.905733+00:00",
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. A finite acyclic dictionary chain deeper than the unchanged Python recursion limit is source-valid, but dict_depth_aux recursively calls itself per level and raises RecursionError instead of returning the dictionary depth. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-301-recursive-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:73222953fb9f2a915b0f8b860ca93f8c7454d9ccbfeac4a7a628af1d1230ae26",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-301-recursive-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:d2a39eb13c54873bc71356264c39b1918631e35f58c58f34f074d664f50eca6d",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 113,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/69",
+    "recorded_at_utc": "2026-11-17T08:34:06.911292+00:00",
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. Two distinct but equal deeply nested acyclic lists can be valid elements of the list/sublist. The unchanged built-in list equality inside the membership-window test recurses through those values and raises RecursionError above the frozen recursion depth instead of reporting the mathematical match. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-69-recursive-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:11d8a61ca8c841ecb3c23ca4066f7bbf60404c801c67203f47e44aea130c58e9",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-69-recursive-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:060f5a95b5b7ff5bb2c832ba9c8b17ed917251183664a7c6f5c790c60d8a8503",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 105,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/280",
+    "recorded_at_utc": "2026-11-17T08:34:06.914894+00:00",
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. A finite input list containing a deeply nested acyclic value, compared with a distinct equal nested item, triggers recursive built-in equality during membership/index lookup and can raise RecursionError rather than returning the required found position. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-280-recursive-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:4f6a53757e93c83a7de670fb381bb14a442d7536ae210abf6a1075c1a8e8ccd8",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-280-recursive-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:992384e0fe226f56bbaa7f2e196a3ca622b49e900ce22eee5aeba7264d471145",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 111,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/405",
+    "recorded_at_utc": "2026-11-17T08:34:06.921635+00:00",
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. A tuple containing a deeply nested acyclic list and a distinct equal nested comparison value are source-valid; unchanged membership uses recursive equality and can raise RecursionError instead of reporting containment. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-405-recursive-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:e62980c2afd6f103781d6f9e1a5620c28628eeba6d8660315dfd930352c9d1ed",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-405-recursive-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:e74d6f889870ec2373bbbbb25e81f2755faaa63d2e34e44cfb04f47114631620",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 110,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/754",
+    "recorded_at_utc": "2026-11-17T08:34:06.933949+00:00",
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. Three input lists containing distinct equal deeply nested acyclic values are source-valid; unchanged chained equality can raise RecursionError rather than retaining the common value. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-754-recursive-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:d19b29945908b31580ffeff4f77e23c3e4931f3ef72107d24cb2108278e5ee22",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-754-recursive-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:d2d64b23e4e9b8bca4beea5740aa97b46e55f42f2a687c76c76aee82f4f3b5ef",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 119,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/730",
+    "recorded_at_utc": "2026-11-17T08:34:06.940390+00:00",
+    "reason": "Prospective static rejection under the unchanged no-narrowing/known-reference-failure rule after removing the unsupported authored depth ceiling. Two consecutive distinct equal deeply nested acyclic list values are source-valid; unchanged groupby equality can raise RecursionError rather than returning the one consecutive-run representative. No observed execution is claimed. Do not restore an arbitrary shallow population cap, raise runtime recursion limits or repair the reference. Preserve every original, earlier draft version/hash and exposure; no model output, qualification or human verdict exists.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-730-recursive-reference-failure-task-draft-v1.json",
+      "sha256": "sha256:35ae4a6e5308f686a741d824b41ffd7c3054e943beb37589e10eebd1c836d6cb",
+      "status": "rejected; excluded from qualification"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-730-recursive-reference-failure-preparation-draft-v1.json",
+      "sha256": "sha256:8fdcc83ce263168f508d136bb372728e952e2ed9959bce5764e9d1d988b6223b",
+      "status": "rejected; excluded from qualification"
+    },
+    "corrected_disposition": "reject",
+    "original_reference_unchanged": true,
+    "original_inputs_preserved": 112,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0
+  },
+  {
+    "task_id": "Mbpp/64",
+    "recorded_at_utc": "2026-11-17T17:36:24.374815+00:00",
+    "reason": "Prospective correction of consolidated static review F1-F3 under unchanged method; prior unqualified versions retained before correction.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-64-static-review-task-v1.json",
+      "sha256": "sha256:cc1626393239ca05968a89a9f0b5209c677891e0ab458fece6a9fca123509578"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-64-static-review-preparation-v1.json",
+      "sha256": "sha256:b0d944d1ff44d7d33aede067c316fce3484098cd1f9b68dc3faea3db3a8145cb"
+    },
+    "corrected_disposition": "retain same fixed ID with corrected prospective version",
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0,
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-64-task.json",
+      "sha256": "sha256:3bf27d524f5649557186709f7926d8b3dae7ca57e00041a6ea4b072870f30196"
+    },
+    "corrected_preparation": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-64-preparation.json",
+      "sha256": "sha256:f7a7c1a1562e6ac7ac94f2e41dcb7671d2d4915170266eb06cf2201523aa4bc9"
+    }
+  },
+  {
+    "task_id": "Mbpp/138",
+    "recorded_at_utc": "2026-11-17T17:36:24.374815+00:00",
+    "reason": "Prospective correction of consolidated static review F1-F3 under unchanged method; prior unqualified versions retained before correction.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-138-static-review-task-v1.json",
+      "sha256": "sha256:2f379216389badb1eb2d9af0b99c6aae3281f370da6d72877a943e54e1893dba"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-138-static-review-preparation-v1.json",
+      "sha256": "sha256:298377228c742f652e77152678647cf99a45f2d9a81cb5dadcebc2f1369d0d6b"
+    },
+    "corrected_disposition": "retain same fixed ID with corrected prospective version",
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0,
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-138-task.json",
+      "sha256": "sha256:cae3b9772c1b49d357865ec83be406a74b6cca4dd6dba05bba6055295d1d65b6"
+    },
+    "corrected_preparation": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-138-preparation.json",
+      "sha256": "sha256:28a3990fb892ea5af04374c55488ce2d2a8814f512fd0419be5ce7b0afc627ce"
+    }
+  },
+  {
+    "task_id": "Mbpp/740",
+    "recorded_at_utc": "2026-11-17T17:36:24.374815+00:00",
+    "reason": "Prospective correction of consolidated static review F1-F3 under unchanged method; prior unqualified versions retained before correction.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-740-static-review-task-v1.json",
+      "sha256": "sha256:f074478fbf6266ad30d0703bb1276b7dbeef669cd9e3c2a02ec5643d17d7a9fe"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-740-static-review-preparation-v1.json",
+      "sha256": "sha256:1975b177c62820702be04850c065276f84d7aa4193e4b0f825c28c26b6446ddb"
+    },
+    "corrected_disposition": "retain same fixed ID with corrected prospective version",
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0,
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-740-task.json",
+      "sha256": "sha256:c7128dc6c909d1ea74c9e2569f9c6942f925e1ae795bba8752aee04266198648"
+    },
+    "corrected_preparation": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-740-preparation.json",
+      "sha256": "sha256:710ccb0acaac8b4e68de332b98158e07ff7925d3d637d414be956c26794c6706"
+    }
+  },
+  {
+    "task_id": "Mbpp/804",
+    "recorded_at_utc": "2026-11-17T17:36:24.374815+00:00",
+    "reason": "Prospective correction of consolidated static review F1-F3 under unchanged method; prior unqualified versions retained before correction.",
+    "old_unqualified_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-804-static-review-task-v1.json",
+      "sha256": "sha256:660b82bf944d6591241c6b8b9bfd995c614a56cceb591b057be997f2f849fefb"
+    },
+    "old_preparation_record": {
+      "path": "records/curation/evaluation-v1/superseded/mbpp-804-static-review-preparation-v1.json",
+      "sha256": "sha256:a000b4dfcf807d95f4c90453737812ebd993c9c372a44e955f7412d5bf3c84be"
+    },
+    "corrected_disposition": "retain same fixed ID with corrected prospective version",
+    "original_reference_unchanged": true,
+    "method_unchanged": true,
+    "affected_model_outputs": 0,
+    "technical_qualification_attempts": 0,
+    "human_verdicts": 0,
+    "corrected_record": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-804-task.json",
+      "sha256": "sha256:3c7812013c4ca3fdb73e141c0c059f7a661d0cf259de16bfa504551edfc873a9"
+    },
+    "corrected_preparation": {
+      "path": "records/curation/evaluation-v1/candidates/mbpp-804-preparation.json",
+      "sha256": "sha256:563e1720801bd4f19be29a2bec976e2558c7d234983a3315b2f330d5ac3f8b16"
+    }
+  }
+]

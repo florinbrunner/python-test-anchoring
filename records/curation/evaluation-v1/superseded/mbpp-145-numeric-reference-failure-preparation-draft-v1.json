@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/145",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-145-upstream.json",
+    "sha256": "sha256:b8d577bd9ea693bb0df08ed7a9f3b1ef17a2f0ab75ed3082664bf7f9cfe50ee9"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-145-task.json",
+    "sha256": "sha256:1a3dd69896df218a7980dda615213aaac032a5e4779ff29829bda36ca477b68d"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "operator_family": 1,
+      "line": 3,
+      "original": "-",
+      "replacement": "+",
+      "selection": "first binary arithmetic operator"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 106,
+    "total": 109,
+    "proposed_domain": 108,
+    "separate_outside_domain_indices": [
+      103
+    ]
+  },
+  "independent_reference_check_plan": "In isolation independently scan extrema and derive their difference, with actual list and tuple type controls. Preserve raw original encodings and the base assertion tuple forms; resolve and pin per-case reconstruction before qualification rather than claiming JSON arrays prove tuples.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Known base assertion arguments are tuples; plus arrays retain their stored list form under the explicitly dual-container contract. Add separately counted tuple/list controls and retain raw source representation; no original runtime type proof is claimed.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}

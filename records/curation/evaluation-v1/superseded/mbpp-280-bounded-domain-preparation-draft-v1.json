@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/280",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-280-upstream.json",
+    "sha256": "sha256:0bb4fa5978b16ab311d162f3d534e89335836c0befed478af5f33e71c6f9f104"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-280-task.json",
+    "sha256": "sha256:e2fddd33b6e7374a00c394aa3744d684915536139164efeec0a0a3964da70e69"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "No ==/!= or and/or occurs."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 3,
+      "original": "first item in dlist predicate",
+      "replacement": "not (item in dlist)",
+      "selection": "first membership predicate in source order, before the conditional index expression"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 108,
+    "total": 111
+  },
+  "independent_reference_check_plan": "In isolation independently scan list positions and stop at the first equal item, returning an actual (bool,int) tuple; preserve all originals plus absent, duplicate, empty and numeric-equality controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/297",
+  "status": "authored static material; domain registration, isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-297-upstream.json",
+    "sha256": "sha256:236d68ecf8af1c1a58268b3cbc6b7096f9d671a0ddbb810fe97290b0f2d5b1c1"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-297-task.json",
+    "sha256": "sha256:f9e181b35026742bd63bfc9e7537c6ce3de5da99d38b8d6a2e49f83f784fd74a"
+  },
+  "opportunity_table": [
+    {
+      "category": "conditional",
+      "operator_families": [
+        1,
+        2
+      ],
+      "eligible_opportunities": [],
+      "reason": "No ==/!= or and/or occurs."
+    },
+    {
+      "category": "conditional",
+      "operator_family": 3,
+      "line": 5,
+      "original": "isinstance(item, list)",
+      "replacement": "not (isinstance(item, list))",
+      "selection": "first non-boundary branch predicate"
+    }
+  ],
+  "displayed_comment_omissions": [],
+  "original_counts": {
+    "base": 3,
+    "plus": 117,
+    "total": 120
+  },
+  "independent_reference_check_plan": "In isolation independently traverse the nested list with an explicit stack, appending numeric leaves in order without calling the recursive source; preserve originals/Boolean diagnostics plus empty nested lists, singleton depth and shared acyclic value controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "domain_correction": "Remove newly authored structural/length ceilings unsupported by the original problem. The trusted inert predicate now checks finite acyclic primitive shapes with an explicit traversal stack; bounded witness encoding and finite T064 cases/resources remain separate. Original reference, original cases, shape constraints and witness are unchanged. Any actual source recursion or resource failure remains visible for prospective disposition, not a reason to silently narrow inputs."
+}

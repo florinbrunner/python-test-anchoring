@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "status": "existing scientific choices fixed by verified native owner decision; complete affected run freeze remains incomplete",
+  "method": {
+    "path": "records/curation/evaluation-v1/preinspection-method.json",
+    "sha256": "sha256:0b47aba0ed4ba22cbafa086bc88882d9eeee28b9da6bed4a65382197cb2b7bce"
+  },
+  "choices": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "prompt_path": "prompts/standard-v1.json",
+    "prompt_sha256": "d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d",
+    "response_policy": "raw-or-single-fence-v1",
+    "grammar": "restricted-pytest-v1-candidate; unchanged permitted.py and its decision",
+    "seeds": [
+      11,
+      22,
+      33
+    ],
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "output_tokens": 4096,
+    "total_context_tokens": 8192,
+    "dtype": "bfloat16",
+    "quantization": null,
+    "max_collected_cases": 10,
+    "suite_timeout_seconds": 10,
+    "primary_decision": "100 equally weighted evaluation tasks, A-B valid detection delta >=5 percentage points and lower95% task-cluster bootstrap CI >0; 10000 resamples, seed42; no pooling secondary outcomes.",
+    "retuning": "The three-task development run is an engineering check only; no later pilot-guided changes to experimental meaning after held-out preparation begins. Legitimate engineering fixes preserve scientific choices, versions and exposure history; consequential scientific changes require prospective disposition."
+  },
+  "source_sha256": {
+    "config/models.json": "sha256:c0f1beb60e1a91ca412305a85617e05467354de3b96d15febdb0fc9028b0c859",
+    "config/research.json": "sha256:ef974e656b106329a0f51778ac5b8a3783a8c005f811770873d0322d921b67d3",
+    "prompts/standard-v1.json": "sha256:d431d2bf1de8f50ca0ec8b8e5d517f08e24e742d39fa2857b4710159d7b7787d",
+    "config/secondary.json": "sha256:c6187ee2ca40b5619e8348281ab24ed4e60b24fb5503563e4e7f3260d5461945",
+    "src/test_anchoring/execution/permitted.py": "sha256:b01a2469713397a84580fc679552eab01ea8f6bb7f701b635b408ceef730e94b",
+    "config/sandbox/permitted-suite-decision.json": "sha256:e10492f18d4be35809c1537c7b28f1d17ce6fd7c1374ca0f0def5c95e3b53695",
+    "src/test_anchoring/inference/manifest.py": "sha256:30250150a1279b056fc9d4d0ac70e7dfbcb96192f839268aa702776c414aeeed",
+    "src/test_anchoring/inference/response_envelope.py": "sha256:1089c72961ed2bad1bf6331143696def423e1b5ee009a947984ec353f9570242"
+  },
+  "native_owner_choice": {
+    "answer": "Freeze current choices; prepare in parallel (Recommended)",
+    "source_thread": "01a1b51d-4859-7783-9bc7-5c9a02469e3c",
+    "source_turn": "01a1e800-375f-77c0-a300-3c63be1cfddd",
+    "source_item": "01a1e800-3786-7150-bfb7-1e8d67e4baa3",
+    "question_item": "[request_user_input_async,call_ca6a90b6cce34432a567df6a9ee52783,0]",
+    "verified_by": "Lead directly read original native source; this record is an agent-authored binding, not a scientific human verdict",
+    "retained_owner_receipt_sha256": "sha256:e2cec9b8e09384bc22ce2bec758247142e0b43f23d92b25a446bf36a0090aeae",
+    "issue_mirror": "https://github.com/florinbrunner/python-test-anchoring/issues/11#issuecomment-6939477889"
+  },
+  "new_gpu_launch_authority": false,
+  "human_verdicts_supplied": false
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "public": {
+    "specification": "Sum the sums of every contiguous subarray whose length is odd. Count each subarray separately. Empty input gives zero. For finite numeric values use occurrence counts for each index, multiply each entry by its odd-subarray count, and accumulate from left to right with Python numeric arithmetic.",
+    "signature": "odd_length_sum(arr: list[int | float]) -> int | float",
+    "domain": {
+      "id": "evaluation_numeric_list_to_number_v1",
+      "description": "One list of exact int or finite float values, excluding bool; at most 4096 entries with absolute value <=10**100."
+    },
+    "output": "The total over all odd-length contiguous subarrays, using the declared numeric accumulation.",
+    "task_id": "Mbpp/782",
+    "split": "evaluation",
+    "entry_point": "odd_length_sum",
+    "imports": [
+      "from implementation import odd_length_sum"
+    ]
+  },
+  "evaluator": {
+    "reference": "\ndef odd_length_sum(arr):\n    sum_ = 0\n    n = len(arr)\n    for i in range(n):\n        # arr[i] occurs (i + 1) * (n - i) times in all subarrays\n        times = ((i + 1) * (n - i) + 1) // 2\n        sum_ += arr[i] * times\n    return sum_\n",
+    "designated_bug": {
+      "id": "mbpp-782-designated-v1",
+      "category": "arithmetic",
+      "source": "\ndef odd_length_sum(arr):\n    sum_ = 0\n    n = len(arr)\n    for i in range(n):\n        times = ((i - 1) * (n - i) + 1) // 2\n        sum_ += arr[i] * times\n    return sum_\n",
+      "faulty_rule": "Subtracts one instead of adding one in the left-choice occurrence count."
+    },
+    "witness": {
+      "args": [
+        [
+          2
+        ]
+      ],
+      "expected": 2,
+      "buggy_expected": 0,
+      "independent_reason": "A singleton array has exactly one odd-length subarray containing its value 2, so the sum is 2. The altered count computes zero occurrences for that first position and returns zero."
+    },
+    "provenance": {
+      "dataset": "EvalPlus MBPP+",
+      "version": "v0.2.0 at commit 64fc4195b858a17cdfdb3324f0baf37939144e14",
+      "source_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+      "asset_sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+      "license": "MBPP CC-BY-4.0 and release Apache-2.0; credit Austin et al. (2021) and Liu et al. (2023); retained project source notices apply.",
+      "changes": "Original source and all inputs retained unchanged; Codex authored explicit domain, one local designated fault and independent witness after prospective metadata freeze. Actual qualification and human reviews remain pending."
+    },
+    "rejected_ambiguities": [
+      "No unresolved specification ambiguity adopted; typed domain and all original diagnostics remain explicit."
+    ],
+    "exposure": [
+      "2026-11-17: Opened sequentially after exact committed metadata and affirmative lead preinspection freeze; no model outputs used or candidate Python executed."
+    ],
+    "exposed_task_ids": [
+      "Mbpp/782"
+    ]
+  },
+  "reviews": []
+}

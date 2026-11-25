@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "task_id": "Mbpp/632",
+  "status": "authored static material with registered inert predicate/codec; isolated qualification and actual human reviews pending",
+  "source_record": {
+    "path": "records/curation/evaluation-v1/sources/mbpp-632-upstream.json",
+    "sha256": "sha256:5382a83813005a7ad75912e7360aa8f7acf41f5d7076e2e16d64d90abaea1e26"
+  },
+  "material_record": {
+    "path": "records/curation/evaluation-v1/candidates/mbpp-632-task.json",
+    "sha256": "sha256:b134a6453b53aa3ec5ca3676c43b7bb4ec54832972d301bcde5b2077e3635118"
+  },
+  "opportunity_table": [
+    {
+      "category": "arithmetic",
+      "eligible_opportunities": [],
+      "reason": "Multiplication repeats a list and addition concatenates lists; these are collection multiplicity/order operations, not arithmetic-category sites. The zeros are data constants, not arithmetic constants."
+    },
+    {
+      "category": "boundary",
+      "eligible_opportunities": [],
+      "reason": "No endpoint comparison or explicit index/slice/range endpoint occurs."
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "original": "[0] and repeated-zero list reversals",
+      "disposition": "equivalent, because all elements are equal zeros"
+    },
+    {
+      "category": "collection",
+      "operator_family": 1,
+      "line": 4,
+      "original": "nonzero list comprehension",
+      "replacement": "nonzero list comprehension[::-1]",
+      "selection": "first nonequivalent constructed ordered collection reversal"
+    }
+  ],
+  "original_counts": {
+    "base": 3,
+    "plus": 106,
+    "total": 109,
+    "proposed_domain": 107,
+    "separate_outside_domain_indices": [
+      60,
+      73
+    ]
+  },
+  "independent_reference_check_plan": "In isolation independently scan once, recording nonzeros and a zero count, then append that many integer zeros; retain original type information and inputs plus signed-zero, duplicate, empty and all-zero controls.",
+  "witness_expected_values": "independently derived; not observed",
+  "technical_validation_complete": false,
+  "human_reviews_complete": false,
+  "domain_registration_pending": false,
+  "generation_authorized": false,
+  "original_numeric_atol": 0,
+  "argument_reconstruction": "Preserve ordinary stored JSON argument types; explicit tuple/dictionary tags apply only to typed witness records.",
+  "predicate_checks": "Data-only structural/witness checks pass with candidate source parsing and compilation prohibited; this supplies no observed reference/bug behavior."
+}
