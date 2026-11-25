@@ -39398,6 +39398,50 @@
         "submission": null,
         "task": "T077"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795583517,
+      "command": {
+        "action": "submit",
+        "epoch": 2,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "3d8493ca-773d-493b-a85b-8516ef03ecbd",
+          "base": "main",
+          "epoch": 2,
+          "head": "186fde5d808488531d32a87d9bfdafceffab4d81",
+          "merge_commit": "1c80b5570c1b12ffe9da6cbe0acd9a4948641cfe",
+          "merged": false,
+          "pr": 218,
+          "same_repository": true,
+          "state": "open",
+          "task": "T077"
+        },
+        "op": "c6c30d58-0769-4f1d-91b3-7a482ad32867",
+        "pr": 218,
+        "session": "3d8493ca-773d-493b-a85b-8516ef03ecbd",
+        "task": "T077"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795586531,
+          "progress": "claimed",
+          "session": "3d8493ca-773d-493b-a85b-8516ef03ecbd",
+          "started_at": 1795582931
+        },
+        "op": "c6c30d58-0769-4f1d-91b3-7a482ad32867",
+        "state": "review",
+        "submission": {
+          "head": "186fde5d808488531d32a87d9bfdafceffab4d81",
+          "pr": 218,
+          "submitted_at": 1795583517
+        },
+        "task": "T077"
+      }
     }
   ],
   "intake": {
@@ -79474,6 +79518,28 @@
         "task": "T060"
       }
     },
+    "c6c30d58-0769-4f1d-91b3-7a482ad32867": {
+      "fingerprint": "79a9a11512462bde1e9ebb4203d14b35bfb7404e3ef7f67c309cfabb26b68ca4",
+      "result": {
+        "action": "submit",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795586531,
+          "progress": "claimed",
+          "session": "3d8493ca-773d-493b-a85b-8516ef03ecbd",
+          "started_at": 1795582931
+        },
+        "op": "c6c30d58-0769-4f1d-91b3-7a482ad32867",
+        "state": "review",
+        "submission": {
+          "head": "186fde5d808488531d32a87d9bfdafceffab4d81",
+          "pr": 218,
+          "submitted_at": 1795583517
+        },
+        "task": "T077"
+      }
+    },
     "c71a293a-1fa6-4734-9e5a-8e96658abcf5": {
       "fingerprint": "d8e132ee4564aa0ee1d76558b1aa689e53926a5e9e3aa06697a40f3303a17dd8",
       "result": {
@@ -95102,8 +95168,12 @@
       "resources": [
         "secondary-comparator-preparation"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "186fde5d808488531d32a87d9bfdafceffab4d81",
+        "pr": 218,
+        "submitted_at": 1795583517
+      },
       "title": "Prepare separately generated matched-panel comparators"
     },
     "T078": {
