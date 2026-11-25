@@ -36224,6 +36224,27 @@
         "submission": null,
         "task": "T076"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795572744,
+      "command": {
+        "action": "release",
+        "epoch": 1,
+        "note": "Bounded no-push checkpoint 32c4cfc596aedcae5780f4662dd9c875f99e21ac verifies exact primary adoption; lead coordinates overlapping paths with #207 author, adopts checkpoint under a fresh claim, and finishes full validation before submission.",
+        "op": "7bb24efc-92f6-48b0-b05f-ff8242852479",
+        "session": "2c2899ed-0b85-4eeb-8890-fd138a2525b9",
+        "task": "T076"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 1,
+        "lease": null,
+        "op": "7bb24efc-92f6-48b0-b05f-ff8242852479",
+        "state": "ready",
+        "submission": null,
+        "task": "T076"
+      }
     }
   ],
   "intake": {
@@ -62499,6 +62520,18 @@
         "state": "leased",
         "submission": null,
         "task": "T064"
+      }
+    },
+    "7bb24efc-92f6-48b0-b05f-ff8242852479": {
+      "fingerprint": "cc8268184d2d97a48d7c28078f13bb7f27f1524ed8bd7a6ccf676106d91e7f55",
+      "result": {
+        "action": "release",
+        "epoch": 1,
+        "lease": null,
+        "op": "7bb24efc-92f6-48b0-b05f-ff8242852479",
+        "state": "ready",
+        "submission": null,
+        "task": "T076"
       }
     },
     "7bbde102-821a-4f5d-9df7-e5c94ac6c68f": {
@@ -91490,19 +91523,13 @@
       "id": "T076",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795575775,
-        "progress": "claimed",
-        "session": "2c2899ed-0b85-4eeb-8890-fd138a2525b9",
-        "started_at": 1795572175
-      },
+      "lease": null,
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "primary-material-adoption"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Adopt the exact qualified primary materials independently of the panel"
     },
