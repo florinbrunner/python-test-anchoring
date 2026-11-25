@@ -39306,6 +39306,27 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795578144,
+      "command": {
+        "action": "release",
+        "epoch": 1,
+        "note": "Local checkpoint 11559e55850c2dc1dc683ae25f9a4b8e93896f33 (work/florinbrunner/T079-e1-0107c9eb); 18 pilot scores replayed. Florin lead next: reconcile Dec 1 release, independent human replay and grader access.",
+        "op": "ec50ba85-9085-404e-90ff-3ac02afe3b04",
+        "session": "0107c9eb-9a6a-4b05-a82f-6ffb09588ea7",
+        "task": "T079"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 1,
+        "lease": null,
+        "op": "ec50ba85-9085-404e-90ff-3ac02afe3b04",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
     }
   ],
   "intake": {
@@ -85907,6 +85928,18 @@
         "task": "_review"
       }
     },
+    "ec50ba85-9085-404e-90ff-3ac02afe3b04": {
+      "fingerprint": "a1be52ffebcfa280a0242953f1478e438b7ea13fb65210cb1807854ef14d2965",
+      "result": {
+        "action": "release",
+        "epoch": 1,
+        "lease": null,
+        "op": "ec50ba85-9085-404e-90ff-3ac02afe3b04",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
+    },
     "ed02b5bc-ee5c-4ed9-8b07-c9153d19e314": {
       "fingerprint": "22c19b6192eb173657cb6a3cddea27fb28b8c1699b3eac0632ef00a92668aa98",
       "result": {
@@ -94996,19 +95029,13 @@
       "id": "T079",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795581492,
-        "progress": "claimed",
-        "session": "0107c9eb-9a6a-4b05-a82f-6ffb09588ea7",
-        "started_at": 1795577892
-      },
+      "lease": null,
       "milestone": "M4",
       "priority": "P0",
       "resources": [
         "deadline-evidence-package"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare the December 3 evidence package at the approved cutoff"
     },
