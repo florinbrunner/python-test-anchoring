@@ -38969,6 +38969,50 @@
         "task": "_catalog",
         "task_count": 80
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795575187,
+      "command": {
+        "action": "submit",
+        "epoch": 2,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "fe37e13c-e9a8-4a08-b214-ed2c995d1eb3",
+          "base": "main",
+          "epoch": 2,
+          "head": "a9574d2ede12f36ae1b2f6b59d63ce9894c80467",
+          "merge_commit": "9e0e26fea9d3ac9d42e7e437ce32e74edc7f08d9",
+          "merged": false,
+          "pr": 216,
+          "same_repository": true,
+          "state": "open",
+          "task": "T076"
+        },
+        "op": "930ca469-dc1f-4135-adf7-82b7fc90900a",
+        "pr": 216,
+        "session": "fe37e13c-e9a8-4a08-b214-ed2c995d1eb3",
+        "task": "T076"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795576802,
+          "progress": "claimed",
+          "session": "fe37e13c-e9a8-4a08-b214-ed2c995d1eb3",
+          "started_at": 1795573202
+        },
+        "op": "930ca469-dc1f-4135-adf7-82b7fc90900a",
+        "state": "review",
+        "submission": {
+          "head": "a9574d2ede12f36ae1b2f6b59d63ce9894c80467",
+          "pr": 216,
+          "submitted_at": 1795575187
+        },
+        "task": "T076"
+      }
     }
   ],
   "intake": {
@@ -70152,6 +70196,28 @@
         "task": "T060"
       }
     },
+    "930ca469-dc1f-4135-adf7-82b7fc90900a": {
+      "fingerprint": "44e870ae8b73acba6cce2d1860e3e96b9f84751aa9ea94721e7d1ae9b1927b7f",
+      "result": {
+        "action": "submit",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795576802,
+          "progress": "claimed",
+          "session": "fe37e13c-e9a8-4a08-b214-ed2c995d1eb3",
+          "started_at": 1795573202
+        },
+        "op": "930ca469-dc1f-4135-adf7-82b7fc90900a",
+        "state": "review",
+        "submission": {
+          "head": "a9574d2ede12f36ae1b2f6b59d63ce9894c80467",
+          "pr": 216,
+          "submitted_at": 1795575187
+        },
+        "task": "T076"
+      }
+    },
     "931c8d7e-859d-4e81-bfbe-64a04449b2ff": {
       "fingerprint": "66fce4e819ec5ae6b9ab1abfb74ed35bd91cafb999c6cb1e0206456b93a3e574",
       "result": {
@@ -94375,9 +94441,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "8b856c7aa39b413525bd355d4c1da9bf091b8216",
+        "head": "a9574d2ede12f36ae1b2f6b59d63ce9894c80467",
         "pr": 216,
-        "submitted_at": 1795574106
+        "submitted_at": 1795575187
       },
       "title": "Adopt the exact qualified primary materials independently of the panel"
     },
