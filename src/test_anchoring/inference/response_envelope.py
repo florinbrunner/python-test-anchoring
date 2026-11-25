@@ -13,7 +13,15 @@ from typing import Any
 
 from .adapter import LIMIT, MANIFEST_LIMIT, _authorize_records, completed, unique_object, write_once
 from .manifest import canonical, digest, keys, manifest_digest, sha
-from .secondary import _primary_reuse, secondary_manifest_digest
+from .secondary import (
+    GATE,
+    _primary_reuse,
+    _reject_excluded_primary,
+    _reject_recorded_primary_exclusion,
+    _verify_fresh_human_approval,
+    _verify_primary_exclusion,
+    secondary_manifest_digest,
+)
 
 POLICY = "raw-or-single-fence-v1"
 # Public approved proposal digest, independently checked in T052; not a credential.
@@ -93,10 +101,7 @@ def extract(raw: bytes) -> dict[str, Any]:
     )
 
 
-def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
-    keys(context, {"manifest", "policy", "authorization"}, "response context")
-    manifest = pinned(root, context["manifest"], limit=MANIFEST_LIMIT)
-    policy = pinned(root, context["policy"])
+def _validate_policy(policy: Any, manifest_ref: dict[str, str]) -> None:
     keys(
         policy,
         {"version", "evidence_type", "policy_id", "proposal_sha256", "manifest", "scope"},
@@ -108,10 +113,17 @@ def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
         or policy["evidence_type"] != "response_policy_freeze"
         or policy["policy_id"] != POLICY
         or policy["proposal_sha256"] != PROPOSAL
-        or policy["manifest"] != context["manifest"]
+        or policy["manifest"] != manifest_ref
         or policy["scope"] != "all_requests_conditions_seeds_models"
     ):
         raise ValueError("incompatible run-global response policy")
+
+
+def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
+    keys(context, {"manifest", "policy", "authorization"}, "response context")
+    manifest = pinned(root, context["manifest"], limit=MANIFEST_LIMIT)
+    policy = pinned(root, context["policy"])
+    _validate_policy(policy, context["manifest"])
     approval = pinned(root, context["authorization"])
     gate = str(PurePosixPath(context["authorization"]["path"]).parent)
     if (
@@ -132,10 +144,16 @@ def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
     if verified != manifest or authority["authorization_sha256"] != context["authorization"]["sha256"]:
         raise ValueError("original authorization changed")
     if "method_id" in manifest:
-        primary = pinned(
-            root, {k: manifest["primary_manifest"][k] for k in ("path", "sha256")}, limit=MANIFEST_LIMIT
-        )
-        _primary_reuse(manifest, primary)
+        if manifest["version"] == 2:
+            if gate != GATE:
+                raise ValueError("fresh panel response must use its separate generation gate")
+            _verify_fresh_human_approval(root, authority)
+            _verify_primary_exclusion(root, manifest, authority)
+        else:
+            reference = {k: manifest["primary_manifest"][k] for k in ("path", "sha256")}
+            primary = pinned(root, reference, limit=MANIFEST_LIMIT)
+            _reject_recorded_primary_exclusion(root, primary, reference["sha256"])
+            _primary_reuse(manifest, primary)
     return manifest, authority
 
 
@@ -158,6 +176,7 @@ def _derive(
         if source_context is None:
             raise ValueError("original primary prospective policy required")
         primary, authority = _context(root, source_context)
+        _reject_excluded_primary(authority)
         if {k: manifest["primary_manifest"][k] for k in ("path", "sha256")} != source_context["manifest"]:
             raise ValueError("primary manifest reference mismatch")
         _primary_reuse(manifest, primary)

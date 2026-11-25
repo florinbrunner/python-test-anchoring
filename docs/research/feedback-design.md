@@ -53,6 +53,29 @@ identities, seeds and all provenance before the first panel output. Keep separat
 run and response identities. Human eligibility and donor judgments, isolation,
 blind preparation and separate compute authorization still apply.
 
+The separately authorized `all-feedback-v1` manifest version 2 schedules all
+252 cells with fresh generation, including A and B1 for each task and seed.
+It uses a distinct run ID and carries no primary response or reuse mappings.
+Its `primary_exclusion` reference pins the original run ID, exclusion path and
+file SHA-256, and the original primary generation authorization SHA-256.
+Retain the original primary manifest and authorization as pre-output evidence
+without granting access to its results. The original authorization binds
+`config/freeze/primary-panel-reuse-exclusion.json`, with exactly `version: 1`,
+`evidence_type: primary_panel_reuse_exclusion`, `run_id`, and
+`manifest_sha256` (the canonical full primary manifest digest). The panel
+authorization binds the same exclusion. Before any panel call, all 72 A/B
+inputs must match their frozen task, material, condition mapping, seed, exact
+messages, rendered prompt, token identity, model and settings. Only inputs
+are compared. The panel generates and retains its own outputs under its own
+request identities. The panel's generation authorization also pins separate
+human eligibility and run approval at
+`config/freeze/secondary/human-run-approval.json`. This version-1 evidence
+record has `evidence_type: secondary_human_run_approval`, the panel manifest
+file SHA-256 as `manifest_sha256`, and affirmative `human_validation_complete`
+and `run_approved` fields. The lead verifies the underlying panel judgments
+and run decision before publication. Legacy version-1 reuse refuses a source
+with the primary exclusion, even when all prompt and model identities match.
+
 ## Panel and deterministic preparation
 
 Use 12 tasks from the fixed 100-task evaluation roster, three per registered defect

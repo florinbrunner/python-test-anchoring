@@ -14,12 +14,20 @@ from src.test_anchoring.analysis.paired import IncompleteAnalysis
 from src.test_anchoring.data.contracts import DataTask
 from src.test_anchoring.data.review_timing import FROZEN, POLICY, PROPOSAL
 from src.test_anchoring.inference.manifest import digest, make_manifest
-from src.test_anchoring.inference.secondary import make_secondary_manifest
+from src.test_anchoring.inference.secondary import (
+    PRIMARY_EXCLUSION_PATH,
+    make_secondary_manifest,
+    run_secondary_shard,
+)
 from src.test_anchoring.scoring.artifacts import collect, primary_estimate
 from tests.data.test_review_timing import approvals, material
-from tests.inference.test_inference import fixtures, record
+from tests.inference.test_inference import FakeBackend, fixtures, record
 from tests.inference.test_response_envelope import EnvelopeFixture
-from tests.inference.test_secondary import panel_fixture
+from tests.inference.test_secondary import (
+    activate_fresh_panel,
+    fresh_panel,
+    panel_fixture,
+)
 from tests.scoring.test_records import execution
 
 
@@ -251,6 +259,62 @@ class ArtifactTests(unittest.TestCase):
         self.fixture.plan_sha = record(self.root, "plan.json", self.fixture.plan)["sha256"]
         with self.assertRaisesRegex(ValueError, "evidence label"):
             self.fixture.collect()
+
+    def test_fresh_panel_scores_own_back_end_receipt_through_response_admission(self):
+        manifest = fresh_panel(self.root)
+        f = ArtifactsFixture(self.root, manifest)
+        envelope = EnvelopeFixture(self.root, manifest, gate="config/freeze/secondary", activate=False)
+        envelope.context["authorization"] = activate_fresh_panel(
+            self.root, manifest, extra_evidence=(envelope.context["policy"],)
+        )
+        f.plan.update(
+            version=2,
+            manifest=envelope.context["manifest"],
+            response_context=envelope.context,
+            primary_response_context=None,
+        )
+        f.plan_sha = record(self.root, "plan.json", f.plan)["sha256"]
+        f.snapshot["plan_sha256"] = f.plan_sha
+        run_secondary_shard(self.root, shard=0, backend_factory=lambda _: FakeBackend())
+        relative = f"records/runs/secondary-generations/{digest(manifest)}/00000000"
+        row = {
+            "directory": relative,
+            "attempt_sha256": hashlib.sha256(
+                (self.root / relative / "attempt.json").read_bytes()
+            ).hexdigest(),
+            "receipt_sha256": hashlib.sha256(
+                (self.root / relative / "receipt.json").read_bytes()
+            ).hexdigest(),
+        }
+        admission = envelope.prepare(row)
+        request_id = manifest["requests"][0]["request_id"]
+        f.snapshot["generations"].append(row | {"request_id": request_id, "admission": admission})
+        result = f.collect()
+        self.assertEqual(result["expected_cells"], 252)
+        self.assertEqual(result["cells"][0]["generation_request_id"], request_id)
+        self.assertEqual(result["cells"][0]["response_disposition"], "accepted")
+        self.assertEqual(result["cells"][0]["status"], "assessment_missing")
+        self.assertFalse((self.root / "records/runs/generations").exists())
+
+    def test_legacy_scoring_refuses_excluded_primary_even_with_exact_prompts(self):
+        primary, args = panel_fixture()
+        fresh_panel(self.root)
+        old = ArtifactsFixture(self.root, make_secondary_manifest(**args), primary)
+        with self.assertRaisesRegex(ValueError, "permanently excluded"):
+            old.collect()
+
+    def test_legacy_scoring_refuses_excluded_attempt_before_reading_raw_artifacts(self):
+        primary, args = panel_fixture()
+        old = ArtifactsFixture(self.root, make_secondary_manifest(**args), primary)
+        old.add(0)
+        directory = old.snapshot["generations"][0]["directory"]
+        attempt_file = self.root / directory / "attempt.json"
+        attempt = json.loads(attempt_file.read_text())
+        attempt["authority"]["evidence"] = [{"path": PRIMARY_EXCLUSION_PATH, "sha256": "a" * 64}]
+        record(self.root, f"{directory}/attempt.json", attempt)
+        (self.root / directory / "backend-output.json").unlink()
+        with self.assertRaisesRegex(ValueError, "permanently excluded"):
+            old.collect()
 
     def test_secondary_exact_reuse_retains_logical_and_source_identities(self):
         primary, args = panel_fixture()

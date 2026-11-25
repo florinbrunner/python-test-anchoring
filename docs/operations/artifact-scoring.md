@@ -56,6 +56,17 @@ primary reuse: logical panel IDs and original generation IDs are both retained.
 The secondary manifest's pinned primary file must also be present. Model families
 and primary/secondary analyses are never pooled automatically.
 
+A prospective [version-2 panel manifest](../research/feedback-design.md#separate-panel-generation-under-the-primary-first-amendment)
+uses its own version-2 or version-3 scoring plan, with a panel
+`response_context` and a null `primary_response_context`. It verifies
+the original pre-output exclusion binding and reads only its own response
+artifacts. A and B1 receipt identities therefore refer to their own panel
+calls. All 252 cells, including unattempted cells, stay in the panel
+denominator. The version-1 exact-reuse route still verifies the original
+primary freeze and refuses a permanently excluded source. Its older custody
+layouts can lack a separate copy of the primary authorization. Preserve and
+review the original attempt bytes and their authority in those layouts.
+
 ```sh
 python -m scripts.scoring --root "$ARTIFACT_ROOT" \
   --plan plan.json --reviewed-plan-sha256 "$PLAN_SHA" \
