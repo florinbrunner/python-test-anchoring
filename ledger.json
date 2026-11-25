@@ -39013,6 +39013,50 @@
         },
         "task": "T076"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795575221,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "fe37e13c-e9a8-4a08-b214-ed2c995d1eb3",
+          "base": "main",
+          "epoch": 2,
+          "head": "a9574d2ede12f36ae1b2f6b59d63ce9894c80467",
+          "merge_commit": "9e0e26fea9d3ac9d42e7e437ce32e74edc7f08d9",
+          "merged": false,
+          "pr": 216,
+          "same_repository": true,
+          "state": "open",
+          "task": "T076"
+        },
+        "head": "a9574d2ede12f36ae1b2f6b59d63ce9894c80467",
+        "note": "Independent reviewer verified exact ordinary up-to-date merge with cc65887, and the previous 535-path binary full-index patch and all 100 materials are unchanged. All 637 full local tests pass at this head and pinned dependency inputs are unchanged from the audited head. No additional approval or enablement.",
+        "op": "25c10d47-ffc2-4a3b-8444-98d128e80e80",
+        "pr": 216,
+        "session": "1fb6065f-9e76-4342-a91c-8542e00af670",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "25c10d47-ffc2-4a3b-8444-98d128e80e80",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795575221,
+          "fix_rounds": 0,
+          "head": "a9574d2ede12f36ae1b2f6b59d63ce9894c80467",
+          "note": "Independent reviewer verified exact ordinary up-to-date merge with cc65887, and the previous 535-path binary full-index patch and all 100 materials are unchanged. All 637 full local tests pass at this head and pinned dependency inputs are unchanged from the audited head. No additional approval or enablement.",
+          "pr": 216,
+          "recoveries": 0,
+          "session": "1fb6065f-9e76-4342-a91c-8542e00af670",
+          "task": "T076",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -48028,6 +48072,26 @@
           "recoveries": 0,
           "session": "931c795b-d4ba-49df-8b45-b7db395371fb",
           "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
+    "25c10d47-ffc2-4a3b-8444-98d128e80e80": {
+      "fingerprint": "80146dc17cca114d9ff8f908ca0a01cb77ec082417cc8639eec697839edb6e72",
+      "result": {
+        "action": "review",
+        "op": "25c10d47-ffc2-4a3b-8444-98d128e80e80",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795575221,
+          "fix_rounds": 0,
+          "head": "a9574d2ede12f36ae1b2f6b59d63ce9894c80467",
+          "note": "Independent reviewer verified exact ordinary up-to-date merge with cc65887, and the previous 535-path binary full-index patch and all 100 materials are unchanged. All 637 full local tests pass at this head and pinned dependency inputs are unchanged from the audited head. No additional approval or enablement.",
+          "pr": 216,
+          "recoveries": 0,
+          "session": "1fb6065f-9e76-4342-a91c-8542e00af670",
+          "task": "T076",
           "verdict": "accept"
         },
         "task": "_review"
@@ -90397,10 +90461,10 @@
     },
     "216": {
       "actor": "florinbrunner",
-      "at": 1795574143,
+      "at": 1795575221,
       "fix_rounds": 0,
-      "head": "8b856c7aa39b413525bd355d4c1da9bf091b8216",
-      "note": "Independent exact-head review verified 100 ordered primary records, exact source and qualification bindings, separate Mbpp/116 v2 evidence, unchanged historical development source pins, typed evaluator contracts, and no panel, human or compute approval. Full checks passed 637 tests and four audits. Separate admission wiring remains in T080.",
+      "head": "a9574d2ede12f36ae1b2f6b59d63ce9894c80467",
+      "note": "Independent reviewer verified exact ordinary up-to-date merge with cc65887, and the previous 535-path binary full-index patch and all 100 materials are unchanged. All 637 full local tests pass at this head and pinned dependency inputs are unchanged from the audited head. No additional approval or enablement.",
       "pr": 216,
       "recoveries": 0,
       "session": "1fb6065f-9e76-4342-a91c-8542e00af670",
