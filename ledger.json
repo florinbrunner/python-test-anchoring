@@ -39195,6 +39195,50 @@
         },
         "task": "T080"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795577005,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "831a30ec-e147-4c4f-abbf-53bbef195c3c",
+          "base": "main",
+          "epoch": 1,
+          "head": "e6db7cb565feeebd3b3c2851473271cabc78f41e",
+          "merge_commit": "f6eb7312cfdf26572df998557d44aa5fad5e88e0",
+          "merged": false,
+          "pr": 217,
+          "same_repository": true,
+          "state": "open",
+          "task": "T080"
+        },
+        "head": "e6db7cb565feeebd3b3c2851473271cabc78f41e",
+        "note": "Independent exact-head review verified the shared generation/scoring verifier uses EvaluationDataTask only for registered held-out split records and retains the legacy route, all freeze, identity, release, two-human and quarantine checks. Three frozen legacy sources are unchanged. Passed 641 full tests and all four dependency audits.",
+        "op": "c193c6f5-3cb4-4c43-9fef-eaa2b3b6ef77",
+        "pr": 217,
+        "session": "41bda877-d50c-4327-b6b3-31296614772c",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "c193c6f5-3cb4-4c43-9fef-eaa2b3b6ef77",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795577005,
+          "fix_rounds": 0,
+          "head": "e6db7cb565feeebd3b3c2851473271cabc78f41e",
+          "note": "Independent exact-head review verified the shared generation/scoring verifier uses EvaluationDataTask only for registered held-out split records and retains the legacy route, all freeze, identity, release, two-human and quarantine checks. Three frozen legacy sources are unchanged. Passed 641 full tests and all four dependency audits.",
+          "pr": 217,
+          "recoveries": 0,
+          "session": "41bda877-d50c-4327-b6b3-31296614772c",
+          "task": "T080",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -78122,6 +78166,26 @@
         "task": "_intake"
       }
     },
+    "c193c6f5-3cb4-4c43-9fef-eaa2b3b6ef77": {
+      "fingerprint": "899489cee1cd52855ee1aef5ca20346daa55e556a5967d822695149eaf713784",
+      "result": {
+        "action": "review",
+        "op": "c193c6f5-3cb4-4c43-9fef-eaa2b3b6ef77",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795577005,
+          "fix_rounds": 0,
+          "head": "e6db7cb565feeebd3b3c2851473271cabc78f41e",
+          "note": "Independent exact-head review verified the shared generation/scoring verifier uses EvaluationDataTask only for registered held-out split records and retains the legacy route, all freeze, identity, release, two-human and quarantine checks. Three frozen legacy sources are unchanged. Passed 641 full tests and all four dependency audits.",
+          "pr": 217,
+          "recoveries": 0,
+          "session": "41bda877-d50c-4327-b6b3-31296614772c",
+          "task": "T080",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "c1affedf-4f3f-4c7c-922c-2f6d4f5e219e": {
       "fingerprint": "b1f18a7f88f23069c8f3adecb8d3b1ac28683e4663cdbf49f78273827ed4ae5e",
       "result": {
@@ -90687,6 +90751,18 @@
       "recoveries": 0,
       "session": "1fb6065f-9e76-4342-a91c-8542e00af670",
       "task": "T076",
+      "verdict": "accept"
+    },
+    "217": {
+      "actor": "florinbrunner",
+      "at": 1795577005,
+      "fix_rounds": 0,
+      "head": "e6db7cb565feeebd3b3c2851473271cabc78f41e",
+      "note": "Independent exact-head review verified the shared generation/scoring verifier uses EvaluationDataTask only for registered held-out split records and retains the legacy route, all freeze, identity, release, two-human and quarantine checks. Three frozen legacy sources are unchanged. Passed 641 full tests and all four dependency audits.",
+      "pr": 217,
+      "recoveries": 0,
+      "session": "41bda877-d50c-4327-b6b3-31296614772c",
+      "task": "T080",
       "verdict": "accept"
     },
     "32": {
