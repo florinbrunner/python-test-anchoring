@@ -36044,6 +36044,31 @@
         "task": "_catalog",
         "task_count": 79
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795570726,
+      "command": {
+        "action": "claim",
+        "op": "03255be0-296b-420e-8261-bed632465245",
+        "session": "d272f358-2d3d-4b12-b1fd-f6b5dcc0974c",
+        "task": "T075"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795574326,
+          "progress": "claimed",
+          "session": "d272f358-2d3d-4b12-b1fd-f6b5dcc0974c",
+          "started_at": 1795570726
+        },
+        "op": "03255be0-296b-420e-8261-bed632465245",
+        "state": "leased",
+        "submission": null,
+        "task": "T075"
+      }
     }
   ],
   "intake": {
@@ -39125,6 +39150,24 @@
         "state": "leased",
         "submission": null,
         "task": "T060"
+      }
+    },
+    "03255be0-296b-420e-8261-bed632465245": {
+      "fingerprint": "0512f185bf651aa13cb610369d5fffecb5461a659b17877c8abc9a407d592fda",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795574326,
+          "progress": "claimed",
+          "session": "d272f358-2d3d-4b12-b1fd-f6b5dcc0974c",
+          "started_at": 1795570726
+        },
+        "op": "03255be0-296b-420e-8261-bed632465245",
+        "state": "leased",
+        "submission": null,
+        "task": "T075"
       }
     },
     "03422d8e-ef4e-49ad-859b-70a8dab3bd41": {
@@ -91143,19 +91186,25 @@
         "T059",
         "T062"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T075",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795574326,
+        "progress": "claimed",
+        "session": "d272f358-2d3d-4b12-b1fd-f6b5dcc0974c",
+        "started_at": 1795570726
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "protocol-freeze"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Implement the approved primary-first policy"
     },
