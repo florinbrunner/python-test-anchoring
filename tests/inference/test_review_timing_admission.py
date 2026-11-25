@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
+from typing import Any
 
 from src.test_anchoring.data.contracts import DataTask
 from src.test_anchoring.data.evaluation_contracts import EvaluationDataTask
@@ -116,12 +117,13 @@ class HeldOutReviewTimingTests(unittest.TestCase):
     def test_malformed_or_foreign_domain_routes_refuse(self):
         f = self.f
         original = deepcopy(f.task_record)
-        for override in (
+        overrides: tuple[dict[str, Any], ...] = (
             {"split": "development"},
             {"domain": []},
             {"domain": {"id": ["not text"], "description": "Malformed."}},
             {"domain": {"id": "evaluation_unknown_v1", "description": "Unregistered."}},
-        ):
+        )
+        for override in overrides:
             with self.subTest(override=override):
                 f.task_record = deepcopy(original)
                 f.task_record["public"].update(override)
