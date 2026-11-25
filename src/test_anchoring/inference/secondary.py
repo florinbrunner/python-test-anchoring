@@ -427,14 +427,27 @@ def _verify_primary_exclusion(root: Path, manifest: dict[str, Any], authority: d
         or primary["run_id"] != manifest["primary_exclusion"]["run_id"]
     ):
         raise ValueError("primary exclusion must identify the exact frozen run")
-    primary_materials = {
-        row["task_id"]: row["material_sha256"] for row in primary["requests"] if row["condition"] == "A"
+    primary_comparators = {
+        (row["task_id"], row["condition"], row["seed"]): row
+        for row in primary["requests"]
+        if row["condition"] in {"A", "B"}
     }
-    if any(
-        primary_materials.get(item["public"]["task_id"]) != item["material_sha256"]
-        for item in manifest["panel"]
-    ):
-        raise ValueError("panel tasks and primary materials must belong to the frozen primary roster")
+    require_exact_reuse = _preparation().require_exact_reuse
+    for row in manifest["requests"]:
+        if row["condition"] not in {"A", "B1"}:
+            continue
+        condition = "A" if row["condition"] == "A" else "B"
+        original = primary_comparators.get((row["task_id"], condition, row["seed"]))
+        if original is None or original["material_sha256"] != row["material_sha256"]:
+            raise ValueError("panel tasks and primary materials must belong to the frozen primary roster")
+        require_exact_reuse(
+            original,
+            row,
+            primary_model=primary["model"],
+            secondary_model=manifest["model"],
+            primary_settings=primary["settings"],
+            secondary_settings=manifest["settings"],
+        )
 
 
 def _admit_secondary(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[int, dict[str, Any]]]:
@@ -475,7 +488,9 @@ def _admit_secondary(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[i
         policy_path = f"{GATE}/response-policy.json"
         if policy_path not in references:
             raise ValueError("fresh panel authorization requires its original response policy")
-        policy, _ = read_record(root, policy_path)
+        policy, policy_sha = read_record(root, policy_path)
+        if policy_sha != references[policy_path]:
+            raise ValueError("fresh panel response policy changed during admission")
         _validate_policy(
             policy, {"path": f"{GATE}/generation-manifest.json", "sha256": authority["manifest_file_sha256"]}
         )

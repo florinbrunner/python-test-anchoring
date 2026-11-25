@@ -253,6 +253,27 @@ class FreshSecondaryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "frozen primary roster"):
                 authorize_secondary(root)
 
+    def test_each_comparator_dose_requires_exact_inputs_even_outside_selected_shard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = fresh_panel(root)
+            for condition in ("A", "B1"):
+                with self.subTest(condition=condition):
+                    changed = deepcopy(manifest)
+                    request = next(
+                        row for row in reversed(changed["requests"]) if row["condition"] == condition
+                    )
+                    self.assertGreater(request["shard"], 0)
+                    # The shape, prompt bytes, token count and manifest hashes all
+                    # still pass locally. Only the frozen comparator inputs differ.
+                    request["prompt_token_ids"][-1] += 1
+                    activate_fresh_panel(root, changed)
+                    backend = FakeBackend()
+                    with self.assertRaisesRegex(ValueError, "exact prompt/model/settings/seed identity"):
+                        run_secondary_shard(root, shard=0, backend_factory=lambda _, backend=backend: backend)
+                    self.assertEqual(backend.calls, [])
+                    self.assertFalse((root / "records/runs/secondary-generations").exists())
+
     def test_fresh_route_refuses_reuse_and_same_run_id(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

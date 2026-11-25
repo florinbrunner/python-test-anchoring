@@ -63,7 +63,11 @@ without granting access to its results. The original authorization binds
 `config/freeze/primary-panel-reuse-exclusion.json`, with exactly `version: 1`,
 `evidence_type: primary_panel_reuse_exclusion`, `run_id`, and
 `manifest_sha256` (the canonical full primary manifest digest). The panel
-authorization binds the same exclusion. Legacy version-1 reuse refuses a
+authorization binds the same exclusion. Before any panel call, all 72 A/B
+inputs must match their frozen task, material, condition mapping, seed, exact
+messages, rendered prompt, token identity, model and settings. Only inputs
+are compared. The panel generates and retains its own outputs under its own
+request identities. Legacy version-1 reuse refuses a
 source with that exclusion, even when all prompt and model identities match.
 
 ## Panel and deterministic preparation
