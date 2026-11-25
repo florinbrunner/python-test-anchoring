@@ -91,10 +91,33 @@ reviews, independent assertion audits, primary A–B and its decision rule, isol
 and individual run/budget authority remain required. All twelve historical zeros
 and their original policies remain unchanged.
 
+## Primary-first held-out generation
+
+The [November 24 amendment](amendments.md#primary-first-held-out-generation--november-24-2026)
+prioritizes the registered 600 Llama A/B requests across the fixed 100 held-out
+tasks and three seeds. Preserve the full 1,200-cell frozen schedule and admit
+only the reviewed A/B shards for this phase. Keep the two-human material review
+and batch quarantine rules above. C/D follows A/B when authorized.
+
+Before the first primary output, the reviewed freeze must permanently exclude
+that run's outputs from matched-panel reuse. T013 therefore uses the independently
+adopted and qualified primary materials, with the existing pre-output technical
+and secondary-method freezes. T015 still requires the actual panel qualification
+and exact donor matching. Its separate manifest freezes its own A/B comparator
+cells before any panel output. Secondary artifact selectors, including agents,
+remain blind to relevant outputs and outcome summaries until their artifacts freeze.
+
+The December 1 evidence cutoff applies the existing release rules. If expected
+A/B cells or required material verdicts remain unresolved, report only verified
+evidence that can be released and label the held-out findings preliminary.
+
 ## Staged primary and secondary freezes
 
 The November 17, 2026 [amendment](amendments.md#staged-primary-and-secondary-freezes--november-17-2026)
-changes the timing of hidden-mutant and BugsInPy artifact preparation. The
+changes the timing of hidden-mutant and BugsInPy artifact preparation.
+The panel reuse rules in this section describe the original route. Under the
+November 24 primary-first amendment, the separate panel freezes its own
+comparators before panel generation. The
 [exact owner-approved four clauses](../../records/curation/staged-freeze-amendment/proposal-v1.md)
 remain authoritative; the original proposal's inactive header is retained as history.
 This change supplies no missing materials, human verdicts or run authorization.

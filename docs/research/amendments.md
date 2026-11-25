@@ -318,3 +318,33 @@ new generation, GPU launch, additional budget, download, license or shared-servi
 authority. Codex supplied engineering and prose; actual humans still verify and
 understand their contributions and revise submission-facing prose before coursework
 submission. November 19 readiness and November 26 recovery remain targets.
+
+## Primary-first held-out generation — November 24, 2026
+
+Florin approved the primary-first sequencing and December delivery policy in the
+progress chat on November 24 Eastern time. The
+[approval receipt](../../records/curation/primary-first-amendment/owner-approval.json)
+binds the [exact policy](../../records/curation/primary-first-amendment/policy-v1.md).
+
+The change protects the December 3 primary comparison while matching and donor
+review continue. Development pilot outputs were already observed and retain their
+original scope and request IDs. The held-out evaluation was disabled, with no
+held-out generation or exposure to held-out outcomes in verified project custody.
+No existing request IDs are affected. T013 will identify future affected requests
+in the full frozen manifest and bind the exclusion to its exact run and manifest.
+
+Freeze all 1,200 planned Llama cells, then prioritize the 600 registered A/B
+requests. Predeclare that none of the primary run's outputs can supply the panel.
+The separate panel, if feasible after C/D is prioritized, uses fresh A/B
+comparators from its own frozen manifest. Preserve the existing qualification,
+human-review timing, quarantine, exact matching and blind secondary preparation.
+This supersedes the earlier reuse-based primary dependency on the panel for this
+prospective route. Historical T012 and T064 requirements describe the original
+reuse plan. Preserve their attempts and evidence, and route later panel work
+through T066, T077 and T015 with separate comparators. The earlier
+staged-freeze record and all historical results retain their original scope.
+
+Apply the December 1 evidence cutoff and disclose deferrals. Incomplete or
+unreleased held-out evidence cannot support a final A/B estimate. This decision
+does not activate a run or approve compute. Codex prepared the engineering and
+records. Human review, reproduction and coursework responsibilities remain.

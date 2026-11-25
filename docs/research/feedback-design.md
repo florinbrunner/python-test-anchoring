@@ -41,6 +41,18 @@ exact rendered requests and token IDs, both-order feasibility, request schedule,
 scoring and approved budget before outputs. None of those stages is complete here.
 No model download, GPU job, authorization or human signature follows from this file.
 
+## Separate panel generation under the primary-first amendment
+
+The [November 24 amendment](amendments.md#primary-first-held-out-generation--november-24-2026)
+permanently excludes the deadline-priority primary run's outputs from panel
+reuse. The exact-reuse counts below describe the earlier design. A prospective
+panel uses its own A/B comparator runs, with up to 72 additional calls relative
+to that design and 252 panel cells total. Freeze the actual eligible task and
+donor versions, zero-residual tokenizer matches, balanced order, exact comparator
+identities, seeds and all provenance before the first panel output. Keep separate
+run and response identities. Human eligibility and donor judgments, isolation,
+blind preparation and separate compute authorization still apply.
+
 ## Panel and deterministic preparation
 
 Use 12 tasks from the fixed 100-task evaluation roster, three per registered defect
