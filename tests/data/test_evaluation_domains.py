@@ -37,11 +37,27 @@ class EvaluationDomainTests(unittest.TestCase):
         witness = fixture["evaluator"]["witness"]
         witness.pop("buggy_expected")
         witness["buggy_exception"] = "IndexError"
+        legacy = deepcopy(fixture)
+        fixture["public"]["task_id"] = "inert-exception-fixture"
+        fixture["evaluator"]["exposed_task_ids"] = [fixture["public"]["task_id"]]
+        fixture["public"]["split"] = "evaluation"
+        fixture["public"]["domain"]["id"] = "evaluation_integer_to_integer_v1"
+        witness["args"] = [1]
+        witness["expected"] = 7
         with (
             patch.object(contracts, "source"),
             patch("ast.parse", side_effect=AssertionError("No candidate AST parsing")),
             patch("builtins.compile", side_effect=AssertionError("No candidate compilation")),
         ):
+            with self.assertRaisesRegex(ValueError, "registered held-out"):
+                contracts.DataTask(legacy)
+            legacy["public"]["split"] = "evaluation"
+            with self.assertRaisesRegex(ValueError, "registered held-out"):
+                contracts.DataTask(legacy)
+            development = deepcopy(fixture)
+            development["public"]["split"] = "development"
+            with self.assertRaisesRegex(ValueError, "registered held-out"):
+                contracts.DataTask(development)
             for name in contracts.BUGGY_WITNESS_EXCEPTIONS:
                 witness["buggy_exception"] = name
                 task = contracts.DataTask(fixture)

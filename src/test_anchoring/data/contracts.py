@@ -15,6 +15,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from . import evaluation_domains
 from .domains import (
     LEGACY_DOMAIN,
     accepts_input,
@@ -110,10 +111,14 @@ class DataTask:
             raise ValueError("Unknown defect category")
         source(bug["source"], public["entry_point"], displayed=True)
         witness = evaluator["witness"]
+        domain_id = public["domain"]["id"]
         exception_witness = isinstance(witness, dict) and "buggy_exception" in witness
+        if exception_witness and (
+            public["split"] != "evaluation" or domain_id not in evaluation_domains.DOMAIN_IDS
+        ):
+            raise ValueError("Buggy witness exceptions require a registered held-out evaluation domain")
         outcome_key = "buggy_exception" if exception_witness else "buggy_expected"
         exact_keys(witness, {"args", "expected", outcome_key, "independent_reason"}, "witness")
-        domain_id = public["domain"]["id"]
         args = decode_witness(domain_id, witness["args"], arguments=True)
         if not self.in_domain(args):
             raise ValueError("Witness is outside the declared domain")

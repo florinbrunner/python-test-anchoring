@@ -2216,13 +2216,6 @@ def verified_evaluation_finding(
 # T056: locally reproduced twice from clean commit 87571db and pinned retained inputs.
 # Independent exact-head review must reproduce the archive before trusting these
 # frozen public record identities. CI verifies only these fields in these records.
-ENVELOPE_RECORDS = {
-    "records/pilot/development-envelope-check/package.json": "b04c417821082273ebdb0841f70374b6393d70498bb59d9989d918641a3cf08b",  # pragma: allowlist secret
-    "records/pilot/development-envelope-check/approval-template.json": "a29716c2d1afba307e13f708a9e4795c0a9018133688841d3c654695275da63a",  # pragma: allowlist secret
-    "records/pilot/development-envelope-check/inputs.json": "5302c498cc8899fb293baa2e926e503e47959bbeb00c280e297443ddc50b7f6d",  # pragma: allowlist secret
-}
-
-
 def verified_mbpp429_witness_finding(name: str, finding: dict[str, Any], root: Path = ROOT) -> bool:
     """Recognize only exact Mbpp/429 asset and implementation digest fields."""
     from config.sandbox import mbpp429_witness_entry as witness_entry
