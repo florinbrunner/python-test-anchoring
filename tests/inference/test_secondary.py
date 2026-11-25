@@ -8,6 +8,7 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
+from unittest.mock import Mock
 
 from src.test_anchoring.inference import make_manifest, run_shard
 from src.test_anchoring.inference.adapter import BackendOutput, authorize
@@ -268,10 +269,10 @@ class FreshSecondaryTests(unittest.TestCase):
                     # still pass locally. Only the frozen comparator inputs differ.
                     request["prompt_token_ids"][-1] += 1
                     activate_fresh_panel(root, changed)
-                    backend = FakeBackend()
+                    factory = Mock()
                     with self.assertRaisesRegex(ValueError, "exact prompt/model/settings/seed identity"):
-                        run_secondary_shard(root, shard=0, backend_factory=lambda _, backend=backend: backend)
-                    self.assertEqual(backend.calls, [])
+                        run_secondary_shard(root, shard=0, backend_factory=factory)
+                    factory.assert_not_called()
                     self.assertFalse((root / "records/runs/secondary-generations").exists())
 
     def test_fresh_route_refuses_reuse_and_same_run_id(self):
