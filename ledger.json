@@ -39352,6 +39352,27 @@
         "submission": null,
         "task": "T077"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795582661,
+      "command": {
+        "action": "release",
+        "epoch": 1,
+        "note": "Retain local checkpoint 6ba04da and focused evidence. Added review fixes for mandatory panel response policy and primary roster binding. Fresh complete exact checks and independent review before pushing.",
+        "op": "c859ffcb-c757-4556-9659-1eb40fc95082",
+        "session": "7b8fa948-97d4-4e06-a104-8a7104ace228",
+        "task": "T077"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 1,
+        "lease": null,
+        "op": "c859ffcb-c757-4556-9659-1eb40fc95082",
+        "state": "ready",
+        "submission": null,
+        "task": "T077"
+      }
     }
   ],
   "intake": {
@@ -79675,6 +79696,18 @@
         "task_count": 79
       }
     },
+    "c859ffcb-c757-4556-9659-1eb40fc95082": {
+      "fingerprint": "85c48e7996fa07a9854c126f198428a17a88df2971be96f6590de438c9bd787f",
+      "result": {
+        "action": "release",
+        "epoch": 1,
+        "lease": null,
+        "op": "c859ffcb-c757-4556-9659-1eb40fc95082",
+        "state": "ready",
+        "submission": null,
+        "task": "T077"
+      }
+    },
     "c87e214e-7e27-4bb4-9e86-75a56ffeb848": {
       "fingerprint": "2a149bb953dc6b83fb1c2ac105c887a37d5a4665d540c1d670db7f2ecd31c91d",
       "result": {
@@ -95014,19 +95047,13 @@
       "id": "T077",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795585707,
-        "progress": "claimed",
-        "session": "7b8fa948-97d4-4e06-a104-8a7104ace228",
-        "started_at": 1795582107
-      },
+      "lease": null,
       "milestone": "M3",
       "priority": "P1",
       "resources": [
         "secondary-comparator-preparation"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare separately generated matched-panel comparators"
     },
