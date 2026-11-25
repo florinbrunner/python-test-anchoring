@@ -36199,6 +36199,31 @@
         },
         "task": "T075"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795572175,
+      "command": {
+        "action": "claim",
+        "op": "11808538-4b72-446b-bd8e-1d191a5b10a1",
+        "session": "2c2899ed-0b85-4eeb-8890-fd138a2525b9",
+        "task": "T076"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795575775,
+          "progress": "claimed",
+          "session": "2c2899ed-0b85-4eeb-8890-fd138a2525b9",
+          "started_at": 1795572175
+        },
+        "op": "11808538-4b72-446b-bd8e-1d191a5b10a1",
+        "state": "leased",
+        "submission": null,
+        "task": "T076"
+      }
     }
   ],
   "intake": {
@@ -40918,6 +40943,24 @@
           "submitted_at": 1794458635
         },
         "task": "T006"
+      }
+    },
+    "11808538-4b72-446b-bd8e-1d191a5b10a1": {
+      "fingerprint": "129f38fe369f0ea5b71c9b9142ea7cc7a487f143382fb0611a617e694b51f0af",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795575775,
+          "progress": "claimed",
+          "session": "2c2899ed-0b85-4eeb-8890-fd138a2525b9",
+          "started_at": 1795572175
+        },
+        "op": "11808538-4b72-446b-bd8e-1d191a5b10a1",
+        "state": "leased",
+        "submission": null,
+        "task": "T076"
       }
     },
     "118fc7eb-4608-46e8-923b-64e22caf15fb": {
@@ -91441,19 +91484,25 @@
         "T060",
         "T067"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T076",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795575775,
+        "progress": "claimed",
+        "session": "2c2899ed-0b85-4eeb-8890-fd138a2525b9",
+        "started_at": 1795572175
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "primary-material-adoption"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Adopt the exact qualified primary materials independently of the panel"
     },
