@@ -39099,6 +39099,31 @@
         },
         "task": "T076"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795576001,
+      "command": {
+        "action": "claim",
+        "op": "b7e6b04f-c4f3-42eb-8f5b-89d998ed4a14",
+        "session": "831a30ec-e147-4c4f-abbf-53bbef195c3c",
+        "task": "T080"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795579601,
+          "progress": "claimed",
+          "session": "831a30ec-e147-4c4f-abbf-53bbef195c3c",
+          "started_at": 1795576001
+        },
+        "op": "b7e6b04f-c4f3-42eb-8f5b-89d998ed4a14",
+        "state": "leased",
+        "submission": null,
+        "task": "T080"
+      }
     }
   ],
   "intake": {
@@ -76199,6 +76224,24 @@
         "task": "T030"
       }
     },
+    "b7e6b04f-c4f3-42eb-8f5b-89d998ed4a14": {
+      "fingerprint": "ca397664cbd302cf28fc2ff988685767c53e36c24fda29c5315291d66eb5dfec",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795579601,
+          "progress": "claimed",
+          "session": "831a30ec-e147-4c4f-abbf-53bbef195c3c",
+          "started_at": 1795576001
+        },
+        "op": "b7e6b04f-c4f3-42eb-8f5b-89d998ed4a14",
+        "state": "leased",
+        "submission": null,
+        "task": "T080"
+      }
+    },
     "b7e7833b-56c7-425c-859a-808160859354": {
       "fingerprint": "a85414946482d7ba1b68ad11a102ae993adbd46f6a3711a7942bca3703a1f074",
       "result": {
@@ -94684,19 +94727,25 @@
         "T059",
         "T076"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T080",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795579601,
+        "progress": "claimed",
+        "session": "831a30ec-e147-4c4f-abbf-53bbef195c3c",
+        "started_at": 1795576001
+      },
       "milestone": "M2",
       "priority": "P0",
       "resources": [
         "evaluation-review-admission"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Wire held-out review timing to the qualified evaluation data contract"
     }
