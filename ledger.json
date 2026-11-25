@@ -39528,6 +39528,69 @@
         },
         "task": "T077"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795646812,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 13,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "64bbcc0c9914acac090ca0168898aae8d10bf744ed92deff670a705ea4a3cba2",
+              "id": "issue:13",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "c66e75ad8fc2f2eb87bd831fb4df212d0297c2f4a27c0f828e8f0575e19326a1",
+              "id": 7176508086,
+              "updated_at": "2026-11-25T22:33:19Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13#issuecomment-7176508086"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+          "version": "0bb0a4a45cb7b61717eda5c73c5bf559c7428fd707a8ac5edd22f43bee046472"
+        },
+        "issue": 13,
+        "op": "dca9d9cc-9dac-4f90-a8cf-46f12200fff1",
+        "session": "0dc338a0-048d-48a6-afde-92b02e0bd6c2",
+        "task": "_intake",
+        "version": "0bb0a4a45cb7b61717eda5c73c5bf559c7428fd707a8ac5edd22f43bee046472"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795647712,
+            "session": "0dc338a0-048d-48a6-afde-92b02e0bd6c2",
+            "version": "0bb0a4a45cb7b61717eda5c73c5bf559c7428fd707a8ac5edd22f43bee046472"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794927983,
+            "disposition": "handled",
+            "issue": 13,
+            "note": "Reviewed PR180 managed scope: T013 still requires all-20 T060 and all-100/panel T064 technical evidence, full pre-output freeze and actual human gates. Next owner Florin executes freeze after dependencies; no owner approval inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "64bbcc0c9914acac090ca0168898aae8d10bf744ed92deff670a705ea4a3cba2",
+                "id": "issue:13",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+            "version": "4182c21cdca303097de8e9bcab33e9ee2eed7bb8312299d110e9c88d09fd55a0"
+          }
+        },
+        "op": "dca9d9cc-9dac-4f90-a8cf-46f12200fff1",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -40085,8 +40148,13 @@
       }
     },
     "13": {
-      "epoch": 2,
-      "lease": null,
+      "epoch": 3,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795647712,
+        "session": "0dc338a0-048d-48a6-afde-92b02e0bd6c2",
+        "version": "0bb0a4a45cb7b61717eda5c73c5bf559c7428fd707a8ac5edd22f43bee046472"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794927983,
@@ -82726,6 +82794,40 @@
           "submitted_at": 1794544009
         },
         "task": "T006"
+      }
+    },
+    "dca9d9cc-9dac-4f90-a8cf-46f12200fff1": {
+      "fingerprint": "8679393a6e1083180d5a7bbd4ef35aa18694e09df8d0e236329240f3ed881cf2",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795647712,
+            "session": "0dc338a0-048d-48a6-afde-92b02e0bd6c2",
+            "version": "0bb0a4a45cb7b61717eda5c73c5bf559c7428fd707a8ac5edd22f43bee046472"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794927983,
+            "disposition": "handled",
+            "issue": 13,
+            "note": "Reviewed PR180 managed scope: T013 still requires all-20 T060 and all-100/panel T064 technical evidence, full pre-output freeze and actual human gates. Next owner Florin executes freeze after dependencies; no owner approval inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "64bbcc0c9914acac090ca0168898aae8d10bf744ed92deff670a705ea4a3cba2",
+                "id": "issue:13",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+            "version": "4182c21cdca303097de8e9bcab33e9ee2eed7bb8312299d110e9c88d09fd55a0"
+          }
+        },
+        "op": "dca9d9cc-9dac-4f90-a8cf-46f12200fff1",
+        "task": "_intake"
       }
     },
     "dcd45f98-c639-4290-941b-2ad5d058368c": {
