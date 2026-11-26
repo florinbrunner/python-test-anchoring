@@ -39833,6 +39833,76 @@
         },
         "task": "T013"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795658075,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 13,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "dc08e9accdb7ad916354748fdcf5c4596373174d2748168690b13a0031bb09b2",
+              "id": "issue:13",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "c66e75ad8fc2f2eb87bd831fb4df212d0297c2f4a27c0f828e8f0575e19326a1",
+              "id": 7176508086,
+              "updated_at": "2026-11-25T22:33:19Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13#issuecomment-7176508086"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+          "version": "543a68a16c425ce60710bc47daa45e0a09a52239e19bd2e804993248d56f1f5c"
+        },
+        "issue": 13,
+        "op": "1ea7b9fa-360f-41ba-b7d9-d0499e0cb51e",
+        "session": "70b0d8d0-fce7-4dfa-830a-e51609441e25",
+        "task": "_intake",
+        "version": "543a68a16c425ce60710bc47daa45e0a09a52239e19bd2e804993248d56f1f5c"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795658975,
+            "session": "70b0d8d0-fce7-4dfa-830a-e51609441e25",
+            "version": "543a68a16c425ce60710bc47daa45e0a09a52239e19bd2e804993248d56f1f5c"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795646852,
+            "disposition": "waiting",
+            "issue": 13,
+            "note": "Agent-authored scope recorded at issuecomment-7176508086. Florin owns the pending conditional one-shard GPU decision. Lead continues T013 freeze and custody preparation. No approval or submission inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "64bbcc0c9914acac090ca0168898aae8d10bf744ed92deff670a705ea4a3cba2",
+                "id": "issue:13",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "c66e75ad8fc2f2eb87bd831fb4df212d0297c2f4a27c0f828e8f0575e19326a1",
+                "id": 7176508086,
+                "updated_at": "2026-11-25T22:33:19Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13#issuecomment-7176508086"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+            "version": "0bb0a4a45cb7b61717eda5c73c5bf559c7428fd707a8ac5edd22f43bee046472"
+          }
+        },
+        "op": "1ea7b9fa-360f-41ba-b7d9-d0499e0cb51e",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -40390,8 +40460,13 @@
       }
     },
     "13": {
-      "epoch": 3,
-      "lease": null,
+      "epoch": 4,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795658975,
+        "session": "70b0d8d0-fce7-4dfa-830a-e51609441e25",
+        "version": "543a68a16c425ce60710bc47daa45e0a09a52239e19bd2e804993248d56f1f5c"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1795646852,
@@ -47506,6 +47581,47 @@
           }
         },
         "op": "1ea5f0e3-afaf-42c5-bef6-f0a79d86e093",
+        "task": "_intake"
+      }
+    },
+    "1ea7b9fa-360f-41ba-b7d9-d0499e0cb51e": {
+      "fingerprint": "9f586bb568b69259197b7d13297ba820f3e3aad973ced53957cbf99f1306ea25",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795658975,
+            "session": "70b0d8d0-fce7-4dfa-830a-e51609441e25",
+            "version": "543a68a16c425ce60710bc47daa45e0a09a52239e19bd2e804993248d56f1f5c"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795646852,
+            "disposition": "waiting",
+            "issue": 13,
+            "note": "Agent-authored scope recorded at issuecomment-7176508086. Florin owns the pending conditional one-shard GPU decision. Lead continues T013 freeze and custody preparation. No approval or submission inferred.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "64bbcc0c9914acac090ca0168898aae8d10bf744ed92deff670a705ea4a3cba2",
+                "id": "issue:13",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "c66e75ad8fc2f2eb87bd831fb4df212d0297c2f4a27c0f828e8f0575e19326a1",
+                "id": 7176508086,
+                "updated_at": "2026-11-25T22:33:19Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13#issuecomment-7176508086"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+            "version": "0bb0a4a45cb7b61717eda5c73c5bf559c7428fd707a8ac5edd22f43bee046472"
+          }
+        },
+        "op": "1ea7b9fa-360f-41ba-b7d9-d0499e0cb51e",
         "task": "_intake"
       }
     },
