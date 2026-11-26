@@ -39678,6 +39678,31 @@
         "submission": null,
         "task": "T013"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795656153,
+      "command": {
+        "action": "claim",
+        "op": "33f6d1c5-16b6-4ff0-951b-76a611ea9e5b",
+        "session": "7823ec8b-94e5-4b4b-991a-771c0f0d5afc",
+        "task": "T013"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795659753,
+          "progress": "claimed",
+          "session": "7823ec8b-94e5-4b4b-991a-771c0f0d5afc",
+          "started_at": 1795656153
+        },
+        "op": "33f6d1c5-16b6-4ff0-951b-76a611ea9e5b",
+        "state": "leased",
+        "submission": null,
+        "task": "T013"
+      }
     }
   ],
   "intake": {
@@ -51842,6 +51867,24 @@
           "submitted_at": 1794732672
         },
         "task": "T047"
+      }
+    },
+    "33f6d1c5-16b6-4ff0-951b-76a611ea9e5b": {
+      "fingerprint": "eead9d548c385d0f8afd86a1cefc9b9d1363fe8a02b9e7d25854ace14caade31",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795659753,
+          "progress": "claimed",
+          "session": "7823ec8b-94e5-4b4b-991a-771c0f0d5afc",
+          "started_at": 1795656153
+        },
+        "op": "33f6d1c5-16b6-4ff0-951b-76a611ea9e5b",
+        "state": "leased",
+        "submission": null,
+        "task": "T013"
       }
     },
     "34053fe0-5ce6-49e9-991b-e6edc60c550b": {
@@ -92625,19 +92668,25 @@
         "T076",
         "T080"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T013",
       "issue": 13,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795659753,
+        "progress": "claimed",
+        "session": "7823ec8b-94e5-4b4b-991a-771c0f0d5afc",
+        "started_at": 1795656153
+      },
       "milestone": "M2",
       "priority": "P1",
       "resources": [
         "protocol-freeze"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Freeze protocol, dependencies, prompts, manifests and exposure history"
     },
