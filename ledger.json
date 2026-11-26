@@ -39903,6 +39903,74 @@
         "op": "1ea7b9fa-360f-41ba-b7d9-d0499e0cb51e",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795658114,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 4,
+        "evidence": {
+          "issue": 13,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "dc08e9accdb7ad916354748fdcf5c4596373174d2748168690b13a0031bb09b2",
+              "id": "issue:13",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "c66e75ad8fc2f2eb87bd831fb4df212d0297c2f4a27c0f828e8f0575e19326a1",
+              "id": 7176508086,
+              "updated_at": "2026-11-25T22:33:19Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13#issuecomment-7176508086"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+          "version": "543a68a16c425ce60710bc47daa45e0a09a52239e19bd2e804993248d56f1f5c"
+        },
+        "issue": 13,
+        "note": "Exact closed Issue revision reconciled with T013 done and PR #219 merged. Prior agent request in issuecomment-7176508086 is resolved by Florin\u2019s separately verified native conditional shard-0 approval. Florin owns the single PACE submission using the checked staging and final preflight; lead awaits the actual job ID for T014. No job identity or output release claimed.",
+        "op": "a84f9153-e978-46f0-98a3-85636f254e86",
+        "session": "70b0d8d0-fce7-4dfa-830a-e51609441e25",
+        "task": "_intake",
+        "version": "543a68a16c425ce60710bc47daa45e0a09a52239e19bd2e804993248d56f1f5c"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 4,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795658114,
+            "disposition": "handled",
+            "issue": 13,
+            "note": "Exact closed Issue revision reconciled with T013 done and PR #219 merged. Prior agent request in issuecomment-7176508086 is resolved by Florin\u2019s separately verified native conditional shard-0 approval. Florin owns the single PACE submission using the checked staging and final preflight; lead awaits the actual job ID for T014. No job identity or output release claimed.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "dc08e9accdb7ad916354748fdcf5c4596373174d2748168690b13a0031bb09b2",
+                "id": "issue:13",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "c66e75ad8fc2f2eb87bd831fb4df212d0297c2f4a27c0f828e8f0575e19326a1",
+                "id": 7176508086,
+                "updated_at": "2026-11-25T22:33:19Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13#issuecomment-7176508086"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+            "version": "543a68a16c425ce60710bc47daa45e0a09a52239e19bd2e804993248d56f1f5c"
+          }
+        },
+        "op": "a84f9153-e978-46f0-98a3-85636f254e86",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -40461,22 +40529,17 @@
     },
     "13": {
       "epoch": 4,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795658975,
-        "session": "70b0d8d0-fce7-4dfa-830a-e51609441e25",
-        "version": "543a68a16c425ce60710bc47daa45e0a09a52239e19bd2e804993248d56f1f5c"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1795646852,
-        "disposition": "waiting",
+        "at": 1795658114,
+        "disposition": "handled",
         "issue": 13,
-        "note": "Agent-authored scope recorded at issuecomment-7176508086. Florin owns the pending conditional one-shard GPU decision. Lead continues T013 freeze and custody preparation. No approval or submission inferred.",
+        "note": "Exact closed Issue revision reconciled with T013 done and PR #219 merged. Prior agent request in issuecomment-7176508086 is resolved by Florin\u2019s separately verified native conditional shard-0 approval. Florin owns the single PACE submission using the checked staging and final preflight; lead awaits the actual job ID for T014. No job identity or output release claimed.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "64bbcc0c9914acac090ca0168898aae8d10bf744ed92deff670a705ea4a3cba2",
+            "hash": "dc08e9accdb7ad916354748fdcf5c4596373174d2748168690b13a0031bb09b2",
             "id": "issue:13",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
           },
@@ -40489,7 +40552,7 @@
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
-        "version": "0bb0a4a45cb7b61717eda5c73c5bf559c7428fd707a8ac5edd22f43bee046472"
+        "version": "543a68a16c425ce60710bc47daa45e0a09a52239e19bd2e804993248d56f1f5c"
       }
     },
     "130": {
@@ -74971,6 +75034,42 @@
         "state": "leased",
         "submission": null,
         "task": "T057"
+      }
+    },
+    "a84f9153-e978-46f0-98a3-85636f254e86": {
+      "fingerprint": "7493f26785e6db71d3a34e62ba3378edd86a4f43843ab70da10529fe6e7da426",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 4,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795658114,
+            "disposition": "handled",
+            "issue": 13,
+            "note": "Exact closed Issue revision reconciled with T013 done and PR #219 merged. Prior agent request in issuecomment-7176508086 is resolved by Florin\u2019s separately verified native conditional shard-0 approval. Florin owns the single PACE submission using the checked staging and final preflight; lead awaits the actual job ID for T014. No job identity or output release claimed.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "dc08e9accdb7ad916354748fdcf5c4596373174d2748168690b13a0031bb09b2",
+                "id": "issue:13",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "c66e75ad8fc2f2eb87bd831fb4df212d0297c2f4a27c0f828e8f0575e19326a1",
+                "id": 7176508086,
+                "updated_at": "2026-11-25T22:33:19Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13#issuecomment-7176508086"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/13",
+            "version": "543a68a16c425ce60710bc47daa45e0a09a52239e19bd2e804993248d56f1f5c"
+          }
+        },
+        "op": "a84f9153-e978-46f0-98a3-85636f254e86",
+        "task": "_intake"
       }
     },
     "a8559bcf-64e9-4594-8b72-e96fb09a4af8": {
