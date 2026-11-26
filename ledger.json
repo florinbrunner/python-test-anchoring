@@ -39703,6 +39703,50 @@
         "submission": null,
         "task": "T013"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795656656,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "7823ec8b-94e5-4b4b-991a-771c0f0d5afc",
+          "base": "main",
+          "epoch": 1,
+          "head": "9f7017d184f1a4708bb89b4dd0176f2179164123",
+          "merge_commit": null,
+          "merged": false,
+          "pr": 219,
+          "same_repository": true,
+          "state": "open",
+          "task": "T013"
+        },
+        "op": "e45869f5-e8f7-48e8-abd3-53016b5f204d",
+        "pr": 219,
+        "session": "7823ec8b-94e5-4b4b-991a-771c0f0d5afc",
+        "task": "T013"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795659753,
+          "progress": "claimed",
+          "session": "7823ec8b-94e5-4b4b-991a-771c0f0d5afc",
+          "started_at": 1795656153
+        },
+        "op": "e45869f5-e8f7-48e8-abd3-53016b5f204d",
+        "state": "review",
+        "submission": {
+          "head": "9f7017d184f1a4708bb89b4dd0176f2179164123",
+          "pr": 219,
+          "submitted_at": 1795656656
+        },
+        "task": "T013"
+      }
     }
   ],
   "intake": {
@@ -84822,6 +84866,28 @@
         "task": "_intake"
       }
     },
+    "e45869f5-e8f7-48e8-abd3-53016b5f204d": {
+      "fingerprint": "ccd482398d79b37d73f8b9dc32020cd7624c3d33030a0567012065990c487151",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795659753,
+          "progress": "claimed",
+          "session": "7823ec8b-94e5-4b4b-991a-771c0f0d5afc",
+          "started_at": 1795656153
+        },
+        "op": "e45869f5-e8f7-48e8-abd3-53016b5f204d",
+        "state": "review",
+        "submission": {
+          "head": "9f7017d184f1a4708bb89b4dd0176f2179164123",
+          "pr": 219,
+          "submitted_at": 1795656656
+        },
+        "task": "T013"
+      }
+    },
     "e46f5dd8-6a38-4510-b286-a26fb3b553bf": {
       "fingerprint": "a6d3bb37e981e199f6c82c6b172e12c5ea670a6b0eadfc37a0c4875f0d65d51f",
       "result": {
@@ -92686,8 +92752,12 @@
       "resources": [
         "protocol-freeze"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "9f7017d184f1a4708bb89b4dd0176f2179164123",
+        "pr": 219,
+        "submitted_at": 1795656656
+      },
       "title": "Freeze protocol, dependencies, prompts, manifests and exposure history"
     },
     "T014": {
