@@ -58046,6 +58046,31 @@
         "task": "_catalog",
         "task_count": 86
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795822888,
+      "command": {
+        "action": "claim",
+        "op": "f64392f0-f681-4a47-9bbc-32afd5412c68",
+        "session": "f7061e9f-41d5-4867-870f-8be17d9928c8",
+        "task": "T086"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795826488,
+          "progress": "claimed",
+          "session": "f7061e9f-41d5-4867-870f-8be17d9928c8",
+          "started_at": 1795822888
+        },
+        "op": "f64392f0-f681-4a47-9bbc-32afd5412c68",
+        "state": "leased",
+        "submission": null,
+        "task": "T086"
+      }
     }
   ],
   "intake": {
@@ -108350,6 +108375,24 @@
         "task": "_intake"
       }
     },
+    "f64392f0-f681-4a47-9bbc-32afd5412c68": {
+      "fingerprint": "931682a34a30e937b8ee87cad2d37bb478b86c4c079a4e6e8b69b4a294c97ac8",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795826488,
+          "progress": "claimed",
+          "session": "f7061e9f-41d5-4867-870f-8be17d9928c8",
+          "started_at": 1795822888
+        },
+        "op": "f64392f0-f681-4a47-9bbc-32afd5412c68",
+        "state": "leased",
+        "submission": null,
+        "task": "T086"
+      }
+    },
     "f67aa77f-83ff-45e2-b5ba-7790456b22ec": {
       "fingerprint": "05dd22ed1c0c5c8792f75cebb514702c56121ec2b9a280a305af9acb98d289f6",
       "result": {
@@ -115720,17 +115763,23 @@
         "T084",
         "T085"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T086",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795826488,
+        "progress": "claimed",
+        "session": "f7061e9f-41d5-4867-870f-8be17d9928c8",
+        "started_at": 1795822888
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Admit and replay the exact six-cell Mbpp/56 v2 successor"
     }
