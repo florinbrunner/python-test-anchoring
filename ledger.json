@@ -49213,6 +49213,50 @@
         },
         "task": "T083"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795772484,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c638dd7c-be27-46fa-b830-d1998832f535",
+          "base": "main",
+          "epoch": null,
+          "head": "5ecd7c429a593ac1f04304264cbe4ab691b81a1e",
+          "merge_commit": "108630a90ddd9f84a250443e58cb18fc959e554f",
+          "merged": false,
+          "pr": 226,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "5ecd7c429a593ac1f04304264cbe4ab691b81a1e",
+        "note": "Fresh review verified append-only 32-line catalog and exact ADMIN authority under #47; all four prerequisites complete. Single-allocation collector/provenance verified as the gap. T084 preserves original review gates and fixed A/B denominator, with no real outcome access or compute. Repo and policy checks and 12 focused inert tests passed. Hosted CI remains required.",
+        "op": "9d43876a-ada0-415c-995a-3492168319cf",
+        "pr": 226,
+        "session": "5a421d23-de28-4816-b4eb-3b6fef1f026a",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "9d43876a-ada0-415c-995a-3492168319cf",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795772484,
+          "fix_rounds": 0,
+          "head": "5ecd7c429a593ac1f04304264cbe4ab691b81a1e",
+          "note": "Fresh review verified append-only 32-line catalog and exact ADMIN authority under #47; all four prerequisites complete. Single-allocation collector/provenance verified as the gap. T084 preserves original review gates and fixed A/B denominator, with no real outcome access or compute. Repo and policy checks and 12 focused inert tests passed. Hosted CI remains required.",
+          "pr": 226,
+          "recoveries": 0,
+          "session": "5a421d23-de28-4816-b4eb-3b6fef1f026a",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -82681,6 +82725,26 @@
         "task": "_intake"
       }
     },
+    "9d43876a-ada0-415c-995a-3492168319cf": {
+      "fingerprint": "c43125b86094beb0587725e21296345c62ac58d34ffbd86092265871bf40232d",
+      "result": {
+        "action": "review",
+        "op": "9d43876a-ada0-415c-995a-3492168319cf",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795772484,
+          "fix_rounds": 0,
+          "head": "5ecd7c429a593ac1f04304264cbe4ab691b81a1e",
+          "note": "Fresh review verified append-only 32-line catalog and exact ADMIN authority under #47; all four prerequisites complete. Single-allocation collector/provenance verified as the gap. T084 preserves original review gates and fixed A/B denominator, with no real outcome access or compute. Repo and policy checks and 12 focused inert tests passed. Hosted CI remains required.",
+          "pr": 226,
+          "recoveries": 0,
+          "session": "5a421d23-de28-4816-b4eb-3b6fef1f026a",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "9d558c97-eb59-40a2-a059-4b0a33dc0d96": {
       "fingerprint": "d6ee9a9883aef6b8249c2bfaa7cfeb5ad37bb0e75b27f97e2b769b507276238e",
       "result": {
@@ -101984,6 +102048,18 @@
       "recoveries": 0,
       "session": "f9a8376a-46e9-4aa6-aae6-b772bab5012e",
       "task": "T083",
+      "verdict": "accept"
+    },
+    "226": {
+      "actor": "florinbrunner",
+      "at": 1795772484,
+      "fix_rounds": 0,
+      "head": "5ecd7c429a593ac1f04304264cbe4ab691b81a1e",
+      "note": "Fresh review verified append-only 32-line catalog and exact ADMIN authority under #47; all four prerequisites complete. Single-allocation collector/provenance verified as the gap. T084 preserves original review gates and fixed A/B denominator, with no real outcome access or compute. Repo and policy checks and 12 focused inert tests passed. Hosted CI remains required.",
+      "pr": 226,
+      "recoveries": 0,
+      "session": "5a421d23-de28-4816-b4eb-3b6fef1f026a",
+      "task": "ADMIN",
       "verdict": "accept"
     },
     "32": {
