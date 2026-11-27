@@ -43,6 +43,18 @@ LLAMA_CACHE = Path(
 )
 STARTUP = "bind-at-startup"
 HARDWARE = {"gpu_type": "a100", "gpus": 1, "cpus": 8, "memory_mb": 32768}
+TERMINAL_STATES = {
+    "BOOT_FAIL",
+    "CANCELLED",
+    "COMPLETED",
+    "DEADLINE",
+    "FAILED",
+    "NODE_FAIL",
+    "OUT_OF_MEMORY",
+    "PREEMPTED",
+    "REVOKED",
+    "TIMEOUT",
+}
 
 
 def validate_job(job: Any) -> None:
@@ -65,6 +77,63 @@ def validate_job(job: Any) -> None:
         or any(type(job[k]) is not type(v) or job[k] != v for k, v in HARDWARE.items())
     ):
         raise ValueError("job differs from the bounded one-GPU evaluation profile")
+
+
+def predecessor_accounting(
+    root: Path, references: Any, *, authority: list[dict[str, Any]] | None = None
+) -> dict[str, dict[str, Any]]:
+    """Read exact, separately reviewed terminal accounting for prior reservations."""
+    if type(references) is not list:
+        raise ValueError("predecessor accounting must be a list of evidence references")
+    receipts = {}
+    for ref in references:
+        keys(ref, {"path", "sha256"}, "predecessor accounting reference")
+        if authority is not None and ref not in authority:
+            raise ValueError("T013 must separately bind predecessor accounting evidence")
+        receipt, identity = read_record(root, ref["path"])
+        if identity != ref["sha256"]:
+            raise ValueError("reviewed predecessor accounting changed")
+        keys(
+            receipt,
+            {
+                "version",
+                "evidence_type",
+                "approved",
+                "job_id",
+                "reservation_sha256",
+                "scheduler_accounting_sha256",
+                "terminal_state",
+                "exit_code",
+                "elapsed_seconds",
+                "reserved_gpu_seconds",
+            },
+            "predecessor accounting",
+        )
+        job_id = receipt["job_id"]
+        if (
+            type(receipt["version"]) is not int
+            or receipt["version"] != 1
+            or receipt["evidence_type"] != "evaluation_reservation_accounting"
+            or receipt["approved"] is not True
+            or type(job_id) is not str
+            or not re.fullmatch(r"[1-9][0-9]*", job_id)
+            or type(receipt["terminal_state"]) is not str
+            or receipt["terminal_state"] not in TERMINAL_STATES
+            or type(receipt["exit_code"]) is not str
+            or not re.fullmatch(r"[0-9]+:[0-9]+", receipt["exit_code"])
+            or type(receipt["reserved_gpu_seconds"]) is not int
+            or not 60 <= receipt["reserved_gpu_seconds"] <= 3600
+            or type(receipt["elapsed_seconds"]) is not int
+            or not 0 <= receipt["elapsed_seconds"] <= receipt["reserved_gpu_seconds"]
+            or (receipt["terminal_state"] == "COMPLETED" and receipt["exit_code"] != "0:0")
+        ):
+            raise ValueError("approved terminal predecessor accounting required")
+        sha(receipt["reservation_sha256"])
+        sha(receipt["scheduler_accounting_sha256"])
+        if job_id in receipts:
+            raise ValueError("duplicate predecessor job accounting")
+        receipts[job_id] = receipt
+    return receipts
 
 
 def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
@@ -146,6 +215,13 @@ def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
         if file_sha != ref["sha256"]:
             raise ValueError(f"reviewed {name} changed")
         if name == "budget":
+            if (
+                type(value) is not dict
+                or type(value.get("version")) is not int
+                or value["version"] not in {1, 2}
+            ):
+                raise ValueError("unsupported evaluation budget version")
+            successor = value["version"] == 2
             keys(
                 value,
                 {
@@ -155,13 +231,12 @@ def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
                     "inclusive",
                     "total_gpu_seconds",
                     "prior_gpu_seconds",
-                },
+                }
+                | ({"predecessor_accounting"} if successor else set()),
                 "evaluation budget",
             )
             if (
-                type(value["version"]) is not int
-                or value["version"] != 1
-                or value["evidence_type"] != "evaluation_budget"
+                value["evidence_type"] != "evaluation_budget"
                 or value["approved"] is not True
                 or value["inclusive"] is not True
                 or type(value["total_gpu_seconds"]) is not int
@@ -171,6 +246,10 @@ def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
                 or value["prior_gpu_seconds"] + job["seconds"] > value["total_gpu_seconds"]
             ):
                 raise ValueError("separately approved inclusive evaluation budget required")
+            if successor and not predecessor_accounting(
+                root, value["predecessor_accounting"], authority=authority["evidence"]
+            ):
+                raise ValueError("successor budget requires predecessor accounting")
         elif (
             type(value) is not dict
             or type(value.get("version")) is not int
@@ -345,6 +424,77 @@ class GuardedBackend:
         return self.backend.generate(request)
 
 
+def reservation_lock() -> tuple[Path, Path]:
+    state = ordinary(COURSE / "state", COURSE)
+    if not state.is_dir():
+        raise ValueError("course state directory must already exist")
+    return state, ordinary(state / "evaluation.lock", COURSE)
+
+
+def reservation_usage(root: Path, runtime: dict[str, Any], runtime_sha: str, state: Path) -> dict[str, int]:
+    """Apply the same inclusive accounting under the shared course lock."""
+    budget_ref = runtime["budget"]
+    budget, budget_sha = read_record(root, budget_ref["path"])
+    if budget_sha != budget_ref["sha256"]:
+        raise ValueError("reviewed budget changed before checking reservations")
+    predecessors = predecessor_accounting(root, budget.get("predecessor_accounting", []))
+    retained = 0
+    for path in state.glob("evaluation-job-*.json"):
+        ordinary(path, COURSE)
+        saved, saved_sha = read_record(state, path.name)
+        keys(saved, {"version", "runtime_sha256", "budget_sha256", "job"}, "reservation")
+        validate_job(saved["job"])
+        sha(saved["runtime_sha256"])
+        sha(saved["budget_sha256"])
+        job_id, seconds = saved["job"]["id"], saved["job"]["seconds"]
+        if (
+            type(saved["version"]) is not int
+            or saved["version"] != 1
+            or path.name != f"evaluation-job-{job_id}.json"
+        ):
+            raise ValueError("invalid retained allocation identity")
+        if saved["budget_sha256"] != budget_sha:
+            receipt = predecessors.pop(job_id, None)
+            if receipt is None:
+                raise ValueError("previous evaluation budget requires lead reconciliation")
+            if receipt["reservation_sha256"] != saved_sha or receipt["reserved_gpu_seconds"] != seconds:
+                raise ValueError("predecessor accounting differs from the retained reservation")
+        if runtime["version"] == 2 and saved["runtime_sha256"] == runtime_sha:
+            raise ValueError("startup allocation already reserved; retain uncertain binding without retry")
+        retained += seconds
+    if predecessors:
+        raise ValueError("approved predecessor is missing its earlier-budget reservation")
+    prior, proposed, limit = (
+        budget["prior_gpu_seconds"],
+        runtime["job"]["seconds"],
+        budget["total_gpu_seconds"],
+    )
+    if prior + retained + proposed > limit:
+        raise ValueError("inclusive evaluation budget exhausted")
+    return {
+        "prior_gpu_seconds": prior,
+        "retained_gpu_seconds": retained,
+        "proposed_gpu_seconds": proposed,
+        "total_gpu_seconds": limit,
+    }
+
+
+def check_reservations(root: Path) -> dict[str, Any]:
+    """Check an admitted successor under a read-only lock without consulting Slurm."""
+    runtime, _, runtime_sha = admitted_runtime(root)
+    state, lock_path = reservation_lock()
+    if not lock_path.is_file():
+        raise ValueError("read-only reservation check requires an existing course lock")
+    with lock_path.open("rb") as lock:
+        fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        if runtime["version"] == 2 and ordinary(root / BINDING, COURSE).exists():
+            raise ValueError("startup job already bound; never restart or rebind this checkout")
+        job_id = runtime["job"]["id"]
+        if runtime["version"] == 1 and ordinary(state / f"evaluation-job-{job_id}.json", COURSE).exists():
+            raise ValueError("evaluation job already reserved")
+        return {"runtime_sha256": runtime_sha, **reservation_usage(root, runtime, runtime_sha, state)}
+
+
 def execute(
     root: Path,
     *,
@@ -364,10 +514,7 @@ def execute(
         or os.environ.get("SLURM_JOB_NAME") != job["name"]
     ):
         raise ValueError("not in the bound one-GPU course batch job")
-    state = ordinary(COURSE / "state", COURSE)
-    if not state.is_dir():
-        raise ValueError("course state directory must already exist")
-    lock_path = ordinary(state / "evaluation.lock", COURSE)
+    state, lock_path = reservation_lock()
     with lock_path.open("a+b") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         binding = None
@@ -385,33 +532,7 @@ def execute(
                 "manifest_sha256": hashlib.sha256(canonical(manifest)).hexdigest(),
                 "job": job,
             }
-        budget, _ = read_record(root, runtime["budget"]["path"])
-        reservations = []
-        for path in state.glob("evaluation-job-*.json"):
-            ordinary(path, COURSE)
-            saved, _ = read_record(state, path.name)
-            keys(saved, {"version", "runtime_sha256", "budget_sha256", "job"}, "reservation")
-            validate_job(saved["job"])
-            sha(saved["runtime_sha256"])
-            sha(saved["budget_sha256"])
-            if (
-                type(saved["version"]) is not int
-                or saved["version"] != 1
-                or path.name != f"evaluation-job-{saved['job']['id']}.json"
-            ):
-                raise ValueError("invalid retained allocation identity")
-            if saved["budget_sha256"] != runtime["budget"]["sha256"]:
-                raise ValueError("previous evaluation budget requires lead reconciliation")
-            seconds = saved["job"].get("seconds")
-            if type(seconds) is not int or seconds <= 0:
-                raise ValueError("invalid retained allocation charge")
-            if startup and saved["runtime_sha256"] == runtime_sha:
-                raise ValueError(
-                    "startup allocation already reserved; retain uncertain binding without retry"
-                )
-            reservations.append(seconds)
-        if budget["prior_gpu_seconds"] + sum(reservations) + job["seconds"] > budget["total_gpu_seconds"]:
-            raise ValueError("inclusive evaluation budget exhausted")
+        reservation_usage(root, runtime, runtime_sha, state)
         # Exclusive publication forbids a second invocation of this allocation,
         # including startup failure. Full reserved time includes every failure.
         reservation = ordinary(state / f"evaluation-job-{job['id']}.json", COURSE)
