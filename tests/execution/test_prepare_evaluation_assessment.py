@@ -21,11 +21,20 @@ class PrepareAssessmentTests(unittest.TestCase):
             image = destination / "context"
             for source, target in restricted_image.SOURCE_MAP.items():
                 data = (image / target).read_bytes()
-                selected = preparation.PROJECTED_REGISTRY if source == preparation.REGISTRY else source
-                self.assertEqual(data, (restricted_image.ROOT / selected).read_bytes())
+                if source != preparation.REGISTRY:
+                    self.assertEqual(data, (restricted_image.ROOT / source).read_bytes())
                 self.assertEqual(result["image_inputs_sha256"][source], hashlib.sha256(data).hexdigest())
             registry = parse_registry((image / preparation.REGISTRY).read_bytes())
             self.assertEqual(len(registry), 225)
+            historical = json.loads((restricted_image.ROOT / preparation.REGISTRY).read_bytes())
+            projected = json.loads((image / preparation.REGISTRY).read_bytes())
+            self.assertEqual(projected["entries"][:25], historical["entries"])
+            bindings = json.loads((restricted_image.ROOT / preparation.BINDINGS).read_bytes())
+            self.assertEqual("sha256:" + registry[0].registry_sha256, bindings["projected_registry_sha256"])
+            projection = (destination / "registry-projection.json").read_bytes()
+            self.assertEqual(
+                "sha256:" + hashlib.sha256(projection).hexdigest(), bindings["projection_sha256"]
+            )
             self.assertEqual(result["materials"]["registered_task_count"], 100)
             held = result["materials"]["held"]["Mbpp/56"]
             self.assertEqual(held["material_version"], 1)

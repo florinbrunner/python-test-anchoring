@@ -17,9 +17,8 @@ from src.test_anchoring.scoring.artifacts import ordinary
 
 ADOPTION = "records/curation/evaluation-v1/primary-adoption-v1.json"
 REGISTRY = "config/sandbox/implementation-registry.json"
-PROJECTED_REGISTRY = "config/sandbox/evaluation-assessment/implementation-registry-v1.json"
-PROJECTION = "records/freeze/held-out-assessment/registry-projection-v1.json"
-HELD = {"Mbpp/56": "unresolved evaluator decimal digit-limit concern"}
+HISTORICAL_IMAGE = "config/sandbox/reusable-image.json"
+BINDINGS = "records/freeze/held-out-assessment/registry-bindings-v1.json"
 
 
 def _sha(raw: bytes) -> str:
@@ -34,29 +33,31 @@ def _bytes(root: Path, path: str, limit: int = REGISTRY_LIMIT) -> bytes:
     return raw
 
 
-def verify_registry(root: Path) -> tuple[bytes, dict[str, Any]]:
+def _json_bytes(value: Any) -> bytes:
+    return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode("utf-8")
+
+
+def verify_registry(root: Path) -> tuple[bytes, bytes, dict[str, Any]]:
     """Reconcile the complete registry against the exact T076 material inventory."""
     adoption_raw = _bytes(root, ADOPTION)
     adoption = json.loads(adoption_raw, object_pairs_hook=unique_object)
-    projection_raw = _bytes(root, PROJECTION)
-    projection = json.loads(projection_raw, object_pairs_hook=unique_object)
+    bindings_raw = _bytes(root, BINDINGS)
+    bindings = json.loads(bindings_raw, object_pairs_hook=unique_object)
     historical_raw = _bytes(root, REGISTRY)
-    projected_raw = _bytes(root, PROJECTED_REGISTRY)
+    historical_image_raw = _bytes(root, HISTORICAL_IMAGE)
     historical = parse_registry(historical_raw)
-    projected = parse_registry(projected_raw)
     if (
         adoption["task"] != "T076"
         or adoption["version"] != 1
-        or _sha(adoption_raw) != projection["ordered_primary_adoption_sha256"]
-        or _sha(historical_raw) != projection["historical_registry_sha256"]
-        or _sha(projected_raw) != projection["projected_registry_sha256"]
+        or bindings["version"] != 1
+        or "sha256:" + _sha(adoption_raw) != bindings["ordered_primary_adoption_sha256"]
+        or "sha256:" + _sha(historical_raw) != bindings["historical_registry_sha256"]
+        or "sha256:" + _sha(historical_image_raw) != bindings["historical_image_manifest_sha256"]
         or len(historical) != 25
-        or len(projected) != 225
-        or projection["historical_registry_entries"] != len(historical)
-        or projection["projected_registry_entries"] != len(projected)
     ):
         raise ValueError("Assessment registry or adoption binding differs")
-    expected = {entry.implementation_sha256: entry.public_functions for entry in historical}
+    historical_ids = {entry.implementation_sha256 for entry in historical}
+    implementations: dict[str, str] = {}
     materials: dict[str, Any] = {}
     versions: dict[str, int] = {}
     for item in adoption["materials"]:
@@ -73,9 +74,9 @@ def verify_registry(root: Path) -> tuple[bytes, dict[str, Any]]:
         reference = _sha(evaluator["reference"].encode("utf-8"))
         defect = _sha(evaluator["designated_bug"]["source"].encode("utf-8"))
         for identity in (reference, defect):
-            if identity in expected:
+            if identity in historical_ids or identity in implementations:
                 raise ValueError("Duplicate assessment implementation identity")
-            expected[identity] = (public["entry_point"],)
+            implementations[identity] = public["entry_point"]
         materials[task_id] = {
             "material_version": version,
             "material_sha256": task.material_sha256,
@@ -84,28 +85,57 @@ def verify_registry(root: Path) -> tuple[bytes, dict[str, Any]]:
             "designated_bug_sha256": defect,
         }
         versions[str(version)] = versions.get(str(version), 0) + 1
+    held = bindings["held"]
+    if len(materials) != 100 or not held.keys() <= materials.keys():
+        raise ValueError("Assessment material scope or hold differs")
+    historical_entries = json.loads(historical_raw, object_pairs_hook=unique_object)["entries"]
+    new_entries = [
+        {"implementation_sha256": identity, "public_functions": [name]}
+        for identity, name in sorted(implementations.items())
+    ]
+    projected_raw = _json_bytes({"version": 1, "entries": historical_entries + new_entries})
+    if len(parse_registry(projected_raw)) != 225:
+        raise ValueError("Assessment registry must have 225 finite entries")
+    projection_raw = _json_bytes(
+        {
+            "evaluation_task_versions": versions,
+            "historical_image_id": json.loads(historical_image_raw, object_pairs_hook=unique_object)[
+                "image_id"
+            ],
+            "historical_image_manifest_sha256": _sha(historical_image_raw),
+            "historical_registry_entries": len(historical),
+            "historical_registry_sha256": _sha(historical_raw),
+            "ordered_primary_adoption_sha256": _sha(adoption_raw),
+            "projected_registry_entries": len(historical_entries) + len(new_entries),
+            "projected_registry_sha256": _sha(projected_raw),
+            "status": "inactive_offline_projection_no_build_or_execution_authority",
+            "tasks": materials,
+        }
+    )
     if (
-        len(materials) != 100
-        or materials != projection["tasks"]
-        or versions != projection["evaluation_task_versions"]
-        or {entry.implementation_sha256: entry.public_functions for entry in projected} != expected
-        or not HELD.keys() <= materials.keys()
+        "sha256:" + _sha(projected_raw) != bindings["projected_registry_sha256"]
+        or "sha256:" + _sha(projection_raw) != bindings["projection_sha256"]
     ):
-        raise ValueError("Assessment projection does not match the 100 registered material pairs")
-    return projected_raw, {
-        "adoption_sha256": _sha(adoption_raw),
-        "projection_sha256": _sha(projection_raw),
-        "historical_registry_sha256": _sha(historical_raw),
-        "implementation_registry_sha256": _sha(projected_raw),
-        "registered_task_count": len(materials),
-        "held": {task_id: {"reason": reason, **materials[task_id]} for task_id, reason in HELD.items()},
-    }
+        raise ValueError("Assessment registry or projection differs from the reviewed bytes")
+    return (
+        projected_raw,
+        projection_raw,
+        {
+            "adoption_sha256": _sha(adoption_raw),
+            "bindings_sha256": _sha(bindings_raw),
+            "projection_sha256": _sha(projection_raw),
+            "historical_registry_sha256": _sha(historical_raw),
+            "implementation_registry_sha256": _sha(projected_raw),
+            "registered_task_count": len(materials),
+            "held": {task_id: {"reason": reason, **materials[task_id]} for task_id, reason in held.items()},
+        },
+    )
 
 
 def prepare(destination: Path) -> dict[str, Any]:
     """Write an inert context and source receipt into a new owned directory."""
     root = restricted_image.ROOT
-    projected, evidence = verify_registry(root)
+    projected, projection, evidence = verify_registry(root)
     destination.mkdir(mode=0o700)
     context = destination / "context"
     context.mkdir(mode=0o700)
@@ -143,7 +173,8 @@ def prepare(destination: Path) -> dict[str, Any]:
         "profile_sha256": _sha(_bytes(root, "config/sandbox/seccomp.json")),
         "materials": evidence,
     }
-    (destination / "preparation.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    (destination / "registry-projection.json").write_bytes(projection)
+    (destination / "preparation.json").write_bytes(_json_bytes(result))
     return result
 
 

@@ -317,7 +317,9 @@ python -m scripts.evaluation.prepare_assessment "$OUT"
 ```
 
 The context uses the existing restricted image recipe and reviewed local dependency
-base. The registry is the only substituted image input. `preparation.json` binds
+base. The registry is the only substituted image input. Preparation reproduces
+the reviewed registry and projection from exact adopted bytes before writing them.
+`preparation.json` binds
 the context inputs, host inputs, profile, registry, adopted materials and exact
 hold. It has an empty admission set and no image ID, authorization, schedule or
 input index. The preparation CLI only copies and verifies known source bytes.
