@@ -41,6 +41,38 @@ generation authorization from its retained checkout. Keep other allocations'
 artifacts outside that snapshot. A partial replay cannot produce the 600-cell
 headline.
 
+To replay a complete November 27 prospective campaign retained in separate
+allocation checkouts, use the independently reviewed campaign index.
+
+```sh
+python -m scripts.reproduce --root "$CAMPAIGN_ROOT" \
+  --campaign campaign.json --reviewed-campaign-sha256 "$CAMPAIGN_SHA256"
+```
+
+The campaign root contains the index and its distinct, nonnested allocation
+directories. A version-1 campaign index has these fields.
+
+- `version` is 1. `manifest_sha256` is the canonical SHA-256 of the full
+  1,200-request prospective manifest.
+- `review_timing` contains the exact `freeze` and current `state` file references
+  shared by the scoring plans in all listed checkouts.
+- `allocations` lists the retained checkouts in frozen batch order. Each entry
+  has a campaign-relative `checkout`, its exact `shards` list, and `plan` and
+  `snapshot` references relative to that checkout. `execution` is null when
+  the snapshot has no assessments. Otherwise it contains the original
+  `authorization` and `inputs` file references for evaluation execution.
+
+All file references contain `path` and `sha256`. Verify original custody and
+publication authority before accepting the index. The reader checks every
+selected checkout, release, shard group and attempt before opening outcomes.
+The execution schedule must bind the frozen reference and defect. Every indexed
+input must match the selected response admission and suite digest, and execution
+receipts must match that checkout's authorization and input index. Omitting a
+held or missing allocation still leaves its cells
+in the fixed denominator and blocks the headline. The replay cannot execute
+suites or activate research. The reported result binds the campaign and
+manifest digests and uses the existing paired estimator.
+
 ## Inert fixture rehearsal
 
 Use the pinned development environment described in
