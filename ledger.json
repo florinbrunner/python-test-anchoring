@@ -43229,6 +43229,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795766165,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "35a0de5d-6915-440e-9764-bec171cc4a46",
+          "base": "main",
+          "epoch": null,
+          "head": "ff1f0731bce44a7bff78508e85aad8c33a0ace31",
+          "merge_commit": "504031de9616757f2e9b6ed73737e28aa46b8d42",
+          "merged": false,
+          "pr": 222,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "ff1f0731bce44a7bff78508e85aad8c33a0ace31",
+        "note": "Fresh reviewer verified the entire catalog diff, exact ADMIN gate and live-ledger sync simulation. All 81 prior tasks and T014 eligibility are preserved, and T082 is eligible. Verified the production scorer needs first-class batch scoping for the new policy. Old frozen policies, gates, scientific endpoints and compute authority remain unchanged.",
+        "op": "b4a756d0-9090-48c8-8f1f-204e19edf79a",
+        "pr": 222,
+        "session": "265a9383-e2e8-4563-878e-c9d7a405423e",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "b4a756d0-9090-48c8-8f1f-204e19edf79a",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795766165,
+          "fix_rounds": 0,
+          "head": "ff1f0731bce44a7bff78508e85aad8c33a0ace31",
+          "note": "Fresh reviewer verified the entire catalog diff, exact ADMIN gate and live-ledger sync simulation. All 81 prior tasks and T014 eligibility are preserved, and T082 is eligible. Verified the production scorer needs first-class batch scoping for the new policy. Old frozen policies, gates, scientific endpoints and compute authority remain unchanged.",
+          "pr": 222,
+          "recoveries": 0,
+          "session": "265a9383-e2e8-4563-878e-c9d7a405423e",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -80594,6 +80638,26 @@
         "task": "T060"
       }
     },
+    "b4a756d0-9090-48c8-8f1f-204e19edf79a": {
+      "fingerprint": "67f247e234108eefdab1ad8a60531fefaad7c1a44cb8971af6d6b2f2dd284768",
+      "result": {
+        "action": "review",
+        "op": "b4a756d0-9090-48c8-8f1f-204e19edf79a",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795766165,
+          "fix_rounds": 0,
+          "head": "ff1f0731bce44a7bff78508e85aad8c33a0ace31",
+          "note": "Fresh reviewer verified the entire catalog diff, exact ADMIN gate and live-ledger sync simulation. All 81 prior tasks and T014 eligibility are preserved, and T082 is eligible. Verified the production scorer needs first-class batch scoping for the new policy. Old frozen policies, gates, scientific endpoints and compute authority remain unchanged.",
+          "pr": 222,
+          "recoveries": 0,
+          "session": "265a9383-e2e8-4563-878e-c9d7a405423e",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "b55dc3ad-94ac-468f-a7a4-b3c6d223538f": {
       "fingerprint": "3309d1107f1fbe53bf7ead4f97ad7f6a01cabdf620e82d2888f2c230bd50ece9",
       "result": {
@@ -95588,13 +95652,13 @@
     },
     "222": {
       "actor": "florinbrunner",
-      "at": 1795766028,
+      "at": 1795766165,
       "fix_rounds": 0,
-      "head": "dd8e4ec11fca8d8c27a9a0130e620f553918ae59",
-      "note": "Fresh reviewer verified the whole catalog diff and simulated sync from the real ledger. All 81 existing records and T014 authority are unchanged; T082 alone is added and ready. Exact-head ADMIN governance simulation passed. Satisfies the owner-approved prospective A/B scope, with no retrospective release, changed scientific endpoints or compute authority.",
+      "head": "ff1f0731bce44a7bff78508e85aad8c33a0ace31",
+      "note": "Fresh reviewer verified the entire catalog diff, exact ADMIN gate and live-ledger sync simulation. All 81 prior tasks and T014 eligibility are preserved, and T082 is eligible. Verified the production scorer needs first-class batch scoping for the new policy. Old frozen policies, gates, scientific endpoints and compute authority remain unchanged.",
       "pr": 222,
       "recoveries": 0,
-      "session": "1aa08fc1-71a0-4e49-9423-094a58fb5d88",
+      "session": "265a9383-e2e8-4563-878e-c9d7a405423e",
       "task": "ADMIN",
       "verdict": "accept"
     },
