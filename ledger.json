@@ -48997,6 +48997,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795770415,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "5ad72f51-e1fb-41d7-ac76-5102471f11ab",
+          "base": "main",
+          "epoch": 1,
+          "head": "5b75462d42c87cae0afa01983633adaa8f1b3a86",
+          "merge_commit": "34daf0d9555e44bb7ea62712011795f419242545",
+          "merged": false,
+          "pr": 224,
+          "same_repository": true,
+          "state": "open",
+          "task": "T082"
+        },
+        "head": "5b75462d42c87cae0afa01983633adaa8f1b3a86",
+        "note": "Reviewed complete T082 source, evidence, and tests at the exact current head. Independently replayed the actual 1200-cell manifest, seven admitted A/B groups, held Mbpp/56, and final refusal. Original release rules remain in force and gated score paths verify historical/current allocation authority. Worker 663 native tests and exact production adapter smoke passed. Current head adds typed fixtures and a byte-identical update to protected main. Required hosted CI remains a merge gate. No live allocation or outcome access.",
+        "op": "0a3905fa-0814-4f8e-b885-d3a0af0c8187",
+        "pr": 224,
+        "session": "cb946c42-1eec-42b9-a951-2a6e1a507251",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "0a3905fa-0814-4f8e-b885-d3a0af0c8187",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795770415,
+          "fix_rounds": 1,
+          "head": "5b75462d42c87cae0afa01983633adaa8f1b3a86",
+          "note": "Reviewed complete T082 source, evidence, and tests at the exact current head. Independently replayed the actual 1200-cell manifest, seven admitted A/B groups, held Mbpp/56, and final refusal. Original release rules remain in force and gated score paths verify historical/current allocation authority. Worker 663 native tests and exact production adapter smoke passed. Current head adds typed fixtures and a byte-identical update to protected main. Required hosted CI remains a merge gate. No live allocation or outcome access.",
+          "pr": 224,
+          "recoveries": 0,
+          "session": "cb946c42-1eec-42b9-a951-2a6e1a507251",
+          "task": "T082",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -52944,6 +52988,26 @@
           "submitted_at": 1795770243
         },
         "task": "T082"
+      }
+    },
+    "0a3905fa-0814-4f8e-b885-d3a0af0c8187": {
+      "fingerprint": "594164a8f62dfa5ee01ca9a02162cbeaa6a7d351b93651170d867381e27e6b2e",
+      "result": {
+        "action": "review",
+        "op": "0a3905fa-0814-4f8e-b885-d3a0af0c8187",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795770415,
+          "fix_rounds": 1,
+          "head": "5b75462d42c87cae0afa01983633adaa8f1b3a86",
+          "note": "Reviewed complete T082 source, evidence, and tests at the exact current head. Independently replayed the actual 1200-cell manifest, seven admitted A/B groups, held Mbpp/56, and final refusal. Original release rules remain in force and gated score paths verify historical/current allocation authority. Worker 663 native tests and exact production adapter smoke passed. Current head adds typed fixtures and a byte-identical update to protected main. Required hosted CI remains a merge gate. No live allocation or outcome access.",
+          "pr": 224,
+          "recoveries": 0,
+          "session": "cb946c42-1eec-42b9-a951-2a6e1a507251",
+          "task": "T082",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "0a42bcc6-7094-425f-8b3a-5c60ecc0a5c7": {
@@ -101642,15 +101706,15 @@
     },
     "224": {
       "actor": "florinbrunner",
-      "at": 1795770126,
+      "at": 1795770415,
       "fix_rounds": 1,
-      "head": "d05cb0b7b7cccb8a6e0babf404539774ce12f2d2",
-      "note": "Complete the single outstanding quality correction: explicitly annotate the flagged-resolution fixture row at tests/data/test_automated_review.py line 73. The exact Task, Epoch and Session metadata are now valid. Full pinned native suite and actual production admission passed for the unchanged implementation. Resubmit exact corrected head; no scientific or application change needed.",
+      "head": "5b75462d42c87cae0afa01983633adaa8f1b3a86",
+      "note": "Reviewed complete T082 source, evidence, and tests at the exact current head. Independently replayed the actual 1200-cell manifest, seven admitted A/B groups, held Mbpp/56, and final refusal. Original release rules remain in force and gated score paths verify historical/current allocation authority. Worker 663 native tests and exact production adapter smoke passed. Current head adds typed fixtures and a byte-identical update to protected main. Required hosted CI remains a merge gate. No live allocation or outcome access.",
       "pr": 224,
       "recoveries": 0,
-      "session": "0f67179a-f1df-4b67-978c-9a714ec196cd",
+      "session": "cb946c42-1eec-42b9-a951-2a6e1a507251",
       "task": "T082",
-      "verdict": "changes"
+      "verdict": "accept"
     },
     "225": {
       "actor": "florinbrunner",
