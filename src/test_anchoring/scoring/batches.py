@@ -74,7 +74,7 @@ def _execution_bindings(
     for item in (schedule, input_index):
         if type(item["version"]) is not int or item["version"] != 1:
             raise ValueError("unsupported allocation execution record version")
-    scheduled = _index(schedule["requests"], "request_id", set(generations))
+    scheduled = _index(schedule["requests"], "request_id", set(expected_pairs))
     for request_id, row in scheduled.items():
         keys(row, {"request_id", "implementation_sha256s"}, "execution schedule row")
         pair = row["implementation_sha256s"]
@@ -85,7 +85,7 @@ def _execution_bindings(
             or set(pair) != expected_pairs[request_id]
         ):
             raise ValueError("execution schedule does not bind the frozen reference and defect")
-    inputs_by_request = _index(input_index["inputs"], "request_id", set(scheduled))
+    inputs_by_request = _index(input_index["inputs"], "request_id", set(scheduled) & set(generations))
     if not assessments <= set(inputs_by_request):
         raise ValueError("assessment is absent from its original execution input index")
     for request_id, row in inputs_by_request.items():

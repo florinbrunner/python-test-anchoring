@@ -290,6 +290,21 @@ class BatchReplayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "original allocation authority"):
             self.replay()
 
+        absent = first.snapshot["generations"].pop(1)["request_id"]
+        schedule_path = "config/freeze/execution-schedule.json"
+        schedule = json.loads((first.root / schedule_path).read_bytes())
+        schedule["requests"].append(schedule["requests"][0] | {"request_id": absent})
+        schedule_ref = record(first.root, schedule_path, schedule)
+        approval_path = execution["authorization"]["path"]
+        approval = json.loads((first.root / approval_path).read_bytes())
+        approval["schedule_sha256"] = schedule_ref["sha256"]
+        execution["authorization"] = record(first.root, approval_path, approval)
+        self.selections[0]["snapshot"] = record(first.root, "snapshot.json", first.snapshot)
+        with patch.object(batches, "collect") as collect, self.assertRaises(IncompleteAnalysis) as failure:
+            self.replay()
+        collect.assert_not_called()
+        self.assertEqual(failure.exception.missing, [("fixture-000", "A", 22)])
+
     def test_held_absent_shard_keeps_exact_six_missing_cells_and_opens_no_outcomes(self):
         self.state["statuses"]["fixture-099"] = "validation_pending"
         self.make_allocation(0, outcomes=True)
