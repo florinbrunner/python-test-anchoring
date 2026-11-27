@@ -70,7 +70,7 @@ class AutomatedQualificationTests(unittest.TestCase):
         task = _task_from_record(json.loads((ROOT / source).read_text()))
         material = task.material_sha256
         flag = qualification_flag(self.basis, "Mbpp/56", material, "evaluation")
-        row = {
+        row: dict[str, Any] = {
             "task_id": "Mbpp/56",
             "material_sha256": material,
             "task": None,
