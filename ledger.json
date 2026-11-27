@@ -52141,6 +52141,50 @@
         },
         "task": "T084"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795776471,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "3e53ed5e-d863-4ec7-a2d6-f56ca617403d",
+          "base": "main",
+          "epoch": 1,
+          "head": "fcf91dcf609ba20c6b5ad400f5cdf2910c057d48",
+          "merge_commit": "0646e30eab95e186724f075d01c7eef6f4485c62",
+          "merged": false,
+          "pr": 228,
+          "same_repository": true,
+          "state": "open",
+          "task": "T084"
+        },
+        "head": "fcf91dcf609ba20c6b5ad400f5cdf2910c057d48",
+        "note": "Independent exact source and four inert campaign tests passed after binding real execution rows and preserving missing cells. Hosted mypy reports four remaining diagnostics: artifacts.py lines 120 and 125 optional authorization dict not narrowed; scoring CLI line 41 optional campaign hash type not narrowed; test_batches.py line 145 SimpleNamespace mismatches ProspectiveArtifactTests. Fix these together on the same branch and rerun the targeted tests. Governance ran before review and is not a second source issue.",
+        "op": "2c95b08c-daf9-479c-808c-b5354c17d546",
+        "pr": 228,
+        "session": "27d16902-d298-4d6a-afe0-b009f604a319",
+        "task": "_review",
+        "verdict": "changes"
+      },
+      "result": {
+        "action": "review",
+        "op": "2c95b08c-daf9-479c-808c-b5354c17d546",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795776471,
+          "fix_rounds": 1,
+          "head": "fcf91dcf609ba20c6b5ad400f5cdf2910c057d48",
+          "note": "Independent exact source and four inert campaign tests passed after binding real execution rows and preserving missing cells. Hosted mypy reports four remaining diagnostics: artifacts.py lines 120 and 125 optional authorization dict not narrowed; scoring CLI line 41 optional campaign hash type not narrowed; test_batches.py line 145 SimpleNamespace mismatches ProspectiveArtifactTests. Fix these together on the same branch and rerun the targeted tests. Governance ran before review and is not a second source issue.",
+          "pr": 228,
+          "recoveries": 0,
+          "session": "27d16902-d298-4d6a-afe0-b009f604a319",
+          "task": "T084",
+          "verdict": "changes"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -63621,6 +63665,26 @@
           "submitted_at": 1794798818
         },
         "task": "T051"
+      }
+    },
+    "2c95b08c-daf9-479c-808c-b5354c17d546": {
+      "fingerprint": "c24306278e0ef003e5200b6768bb8b8ad5785953946f2c1ee79f112ec4ae174d",
+      "result": {
+        "action": "review",
+        "op": "2c95b08c-daf9-479c-808c-b5354c17d546",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795776471,
+          "fix_rounds": 1,
+          "head": "fcf91dcf609ba20c6b5ad400f5cdf2910c057d48",
+          "note": "Independent exact source and four inert campaign tests passed after binding real execution rows and preserving missing cells. Hosted mypy reports four remaining diagnostics: artifacts.py lines 120 and 125 optional authorization dict not narrowed; scoring CLI line 41 optional campaign hash type not narrowed; test_batches.py line 145 SimpleNamespace mismatches ProspectiveArtifactTests. Fix these together on the same branch and rerun the targeted tests. Governance ran before review and is not a second source issue.",
+          "pr": 228,
+          "recoveries": 0,
+          "session": "27d16902-d298-4d6a-afe0-b009f604a319",
+          "task": "T084",
+          "verdict": "changes"
+        },
+        "task": "_review"
       }
     },
     "2cbeabea-2428-4b29-86e3-e362f774e538": {
@@ -105080,6 +105144,18 @@
       "session": "5a421d23-de28-4816-b4eb-3b6fef1f026a",
       "task": "ADMIN",
       "verdict": "accept"
+    },
+    "228": {
+      "actor": "florinbrunner",
+      "at": 1795776471,
+      "fix_rounds": 1,
+      "head": "fcf91dcf609ba20c6b5ad400f5cdf2910c057d48",
+      "note": "Independent exact source and four inert campaign tests passed after binding real execution rows and preserving missing cells. Hosted mypy reports four remaining diagnostics: artifacts.py lines 120 and 125 optional authorization dict not narrowed; scoring CLI line 41 optional campaign hash type not narrowed; test_batches.py line 145 SimpleNamespace mismatches ProspectiveArtifactTests. Fix these together on the same branch and rerun the targeted tests. Governance ran before review and is not a second source issue.",
+      "pr": 228,
+      "recoveries": 0,
+      "session": "27d16902-d298-4d6a-afe0-b009f604a319",
+      "task": "T084",
+      "verdict": "changes"
     },
     "32": {
       "actor": "florinbrunner",
