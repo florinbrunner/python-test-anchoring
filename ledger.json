@@ -52045,6 +52045,31 @@
         "op": "d376b67d-895b-4c49-bd45-d4a82b629c77",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795775405,
+      "command": {
+        "action": "claim",
+        "op": "e12e169f-a687-44ba-bf78-b0928d365b54",
+        "session": "3e53ed5e-d863-4ec7-a2d6-f56ca617403d",
+        "task": "T084"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795779005,
+          "progress": "claimed",
+          "session": "3e53ed5e-d863-4ec7-a2d6-f56ca617403d",
+          "started_at": 1795775405
+        },
+        "op": "e12e169f-a687-44ba-bf78-b0928d365b54",
+        "state": "leased",
+        "submission": null,
+        "task": "T084"
+      }
     }
   ],
   "intake": {
@@ -97203,6 +97228,24 @@
         "task": "T064"
       }
     },
+    "e12e169f-a687-44ba-bf78-b0928d365b54": {
+      "fingerprint": "6f5922f8956429364c7017c71d37d5d95af4764204a38ce1c81b2ff123f184a0",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795779005,
+          "progress": "claimed",
+          "session": "3e53ed5e-d863-4ec7-a2d6-f56ca617403d",
+          "started_at": 1795775405
+        },
+        "op": "e12e169f-a687-44ba-bf78-b0928d365b54",
+        "state": "leased",
+        "submission": null,
+        "task": "T084"
+      }
+    },
     "e1304352-bef4-4f99-bd3a-fad4cb0ca1cd": {
       "fingerprint": "d55d2f164b7e88fb51e0e87dc4b739017db09dd4d5d585dcf8c8d82f0d07b254",
       "result": {
@@ -109287,17 +109330,23 @@
         "T082",
         "T083"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T084",
       "issue": null,
       "lane": "analysis",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795779005,
+        "progress": "claimed",
+        "session": "3e53ed5e-d863-4ec7-a2d6-f56ca617403d",
+        "started_at": 1795775405
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Replay the prospective primary A/B estimate across independently verified allocations"
     }
