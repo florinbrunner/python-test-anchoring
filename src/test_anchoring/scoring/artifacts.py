@@ -85,12 +85,47 @@ def _index(rows: Any, field: str, expected: set[str]) -> dict[str, dict[str, Any
     return result
 
 
-def _execution(root: Path, reference: Any, suite: str, implementation: str) -> ExecutionEvidence | None:
+def _implementations(rows: Any, tasks: set[str]) -> dict[str, dict[str, Any]]:
+    implementations = _index(rows, "task_id", tasks)
+    if set(implementations) != tasks:
+        raise ValueError("every expected task needs pinned implementations")
+    for item in implementations.values():
+        keys(item, {"task_id", "material_sha256", "reference_sha256", "defect_sha256"}, "implementations")
+        for field in ("material_sha256", "reference_sha256", "defect_sha256"):
+            sha(item[field])
+        if item["reference_sha256"] == item["defect_sha256"]:
+            raise ValueError("reference and designated defect must differ")
+    return implementations
+
+
+def _execution(
+    root: Path,
+    reference: Any,
+    suite: str,
+    implementation: str,
+    expected_authority: dict[str, str] | None = None,
+) -> ExecutionEvidence | None:
     if reference is None:
         return None
     receipt, identity = pinned(root, reference)
     if type(receipt) is not dict or type(receipt.get("outcome")) is not dict:
         raise ValueError("retained outer receipt required")
+    if expected_authority is not None:
+        authority = receipt.get("authorization")
+        keys(
+            authority,
+            expected_authority.keys() - {"request_id"} | {"authorized_request_ids"},
+            "execution authority",
+        )
+        request_ids = authority["authorized_request_ids"]
+        if (
+            type(request_ids) is not list
+            or expected_authority["request_id"] not in request_ids
+            or any(
+                authority[key] != value for key, value in expected_authority.items() if key != "request_id"
+            )
+        ):
+            raise ValueError("execution receipt is outside its original allocation authority")
     outcome = RunnerEvidence(**receipt["outcome"])
     if outcome.suite_sha256 != suite or outcome.implementation_sha256 != implementation:
         raise ValueError("execution belongs to another suite/implementation")
@@ -125,6 +160,7 @@ def collect(
     snapshot_sha256: str,
     *,
     primary_ab_only: bool = False,
+    execution_bindings: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Inspect an externally reviewed snapshot, including absent expected cells.
 
@@ -190,15 +226,7 @@ def collect(
     ):
         # The manifest validator enforces unique cells and all seeds for each task/condition.
         raise ValueError("primary A/B-only scoring requires the full 1,200-cell held-out Llama manifest")
-    implementations = _index(plan["implementations"], "task_id", tasks)
-    if set(implementations) != tasks:
-        raise ValueError("every expected task needs pinned implementations")
-    for item in implementations.values():
-        keys(item, {"task_id", "material_sha256", "reference_sha256", "defect_sha256"}, "implementations")
-        for field in ("material_sha256", "reference_sha256", "defect_sha256"):
-            sha(item[field])
-        if item["reference_sha256"] == item["defect_sha256"]:
-            raise ValueError("reference and designated defect must differ")
+    implementations = _implementations(plan["implementations"], tasks)
     snapshot, _ = pinned(root, {"path": snapshot_path, "sha256": snapshot_sha256})
     keys(snapshot, {"version", "plan_sha256", "generations", "assessments"}, "reviewed snapshot")
     if (
@@ -425,6 +453,11 @@ def collect(
                 ):
                     raise ValueError("attribution identity/reason mismatch")
                 attribution, attribution_path = value["verdict"], assessment["attribution"]["path"]
+            expected_authority = (
+                execution_bindings | {"purpose": "evaluation", "request_id": request_id}
+                if execution_bindings is not None
+                else None
+            )
             record = EvaluationRecord(
                 record.run_id,
                 record.task_id,
@@ -434,8 +467,12 @@ def collect(
                 record.generation_record,
                 permitted=assessment["permitted"],
                 invalid_reason=assessment["invalid_reason"],
-                reference=_execution(root, assessment["reference"], suite, impl["reference_sha256"]),
-                defect=_execution(root, assessment["defect"], suite, impl["defect_sha256"]),
+                reference=_execution(
+                    root, assessment["reference"], suite, impl["reference_sha256"], expected_authority
+                ),
+                defect=_execution(
+                    root, assessment["defect"], suite, impl["defect_sha256"], expected_authority
+                ),
                 attribution=attribution,
                 attribution_evidence=attribution_path,
             )
