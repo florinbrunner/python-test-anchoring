@@ -49127,6 +49127,50 @@
         },
         "task": "T083"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795771324,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "bffec301-8c5e-456b-ae5b-f4a029216f75",
+          "base": "main",
+          "epoch": 1,
+          "head": "570d424b831960b704a15fbbfb27cbd3aad967fa",
+          "merge_commit": "3ee4fbe38bf8c44b296a00eb77069c19c425638e",
+          "merged": false,
+          "pr": 225,
+          "same_repository": true,
+          "state": "open",
+          "task": "T083"
+        },
+        "head": "570d424b831960b704a15fbbfb27cbd3aad967fa",
+        "note": "Reverified exact current sync head. Its complete four-file T083 patch is byte-identical to the previously reviewed fed5348 patch, SHA-256 a2266379a28886c43d3808beda0b72424f495ebaf4751294a0e37c3caddb16c8. The sole new parent is merged T082. Prior independent preparation replay and tests remain applicable. Required CI on this up-to-date head remains the merge gate.",
+        "op": "f71a8b5e-1a67-44c7-88db-df0b1f4d45a4",
+        "pr": 225,
+        "session": "f9a8376a-46e9-4aa6-aae6-b772bab5012e",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "f71a8b5e-1a67-44c7-88db-df0b1f4d45a4",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795771324,
+          "fix_rounds": 0,
+          "head": "570d424b831960b704a15fbbfb27cbd3aad967fa",
+          "note": "Reverified exact current sync head. Its complete four-file T083 patch is byte-identical to the previously reviewed fed5348 patch, SHA-256 a2266379a28886c43d3808beda0b72424f495ebaf4751294a0e37c3caddb16c8. The sole new parent is merged T082. Prior independent preparation replay and tests remain applicable. Required CI on this up-to-date head remains the merge gate.",
+          "pr": 225,
+          "recoveries": 0,
+          "session": "f9a8376a-46e9-4aa6-aae6-b772bab5012e",
+          "task": "T083",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -99172,6 +99216,26 @@
         "task": "_intake"
       }
     },
+    "f71a8b5e-1a67-44c7-88db-df0b1f4d45a4": {
+      "fingerprint": "17c1439adbeda2d4efaaa9e79fb4be74845f3109ece8fdfd644e8a6419f7260d",
+      "result": {
+        "action": "review",
+        "op": "f71a8b5e-1a67-44c7-88db-df0b1f4d45a4",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795771324,
+          "fix_rounds": 0,
+          "head": "570d424b831960b704a15fbbfb27cbd3aad967fa",
+          "note": "Reverified exact current sync head. Its complete four-file T083 patch is byte-identical to the previously reviewed fed5348 patch, SHA-256 a2266379a28886c43d3808beda0b72424f495ebaf4751294a0e37c3caddb16c8. The sole new parent is merged T082. Prior independent preparation replay and tests remain applicable. Required CI on this up-to-date head remains the merge gate.",
+          "pr": 225,
+          "recoveries": 0,
+          "session": "f9a8376a-46e9-4aa6-aae6-b772bab5012e",
+          "task": "T083",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "f7627d8a-829b-421a-936e-c2ac68f66c1b": {
       "fingerprint": "b990e5f0e3a058a2aad67253d63416f2f2a3dbed0e0b207b6d82bede69f94d58",
       "result": {
@@ -101848,13 +101912,13 @@
     },
     "225": {
       "actor": "florinbrunner",
-      "at": 1795770374,
+      "at": 1795771324,
       "fix_rounds": 0,
-      "head": "fed5348a6b35ab5fb75a28189f17b96c81a457d8",
-      "note": "Reviewed the full four-file T083 diff and independently reproduced the exact inactive assessment receipt from pinned Python 3.12. All 100 material pairs bind the 225-entry registry, preserving 25 historical entries; 22 image and 22 host sources verified, eight focused checks passed. Mbpp/56 is held, and no image, execution schedule, authorization, or admission is emitted. Hosted quality, audit and other required checks remain merge gates.",
+      "head": "570d424b831960b704a15fbbfb27cbd3aad967fa",
+      "note": "Reverified exact current sync head. Its complete four-file T083 patch is byte-identical to the previously reviewed fed5348 patch, SHA-256 a2266379a28886c43d3808beda0b72424f495ebaf4751294a0e37c3caddb16c8. The sole new parent is merged T082. Prior independent preparation replay and tests remain applicable. Required CI on this up-to-date head remains the merge gate.",
       "pr": 225,
       "recoveries": 0,
-      "session": "80287d2f-3e37-4736-9c65-1a078205bf75",
+      "session": "f9a8376a-46e9-4aa6-aae6-b772bab5012e",
       "task": "T083",
       "verdict": "accept"
     },
