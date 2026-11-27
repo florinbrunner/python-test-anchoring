@@ -298,3 +298,44 @@ batch disposition controls release. Missing or unresolved A/B cells stay in
 the denominator and block [headline replay](reproduction.md#held-out-primary-ab-headline).
 The frozen C/D workload, assertion audit, secondary analyses and final delivery
 remain separately required. Use the default command to inspect all manifest cells.
+
+## Inactive held-out assessment preparation
+
+T083 prepares a private context for the existing restricted runner. It binds
+all 100 adopted T076 versions and their exact reference and B1 source hashes to
+the finite registry. The new registry includes the 25 historical entries without
+changing their implementation bytes or entry points. The historical registry and
+images are preserved. All 100 proposed pairs remain in the preparation evidence.
+Mbpp/56 has an unresolved evaluator digit-limit concern and remains outside the
+assessment admission scope pending an exact disposition. Any updated material
+requires a new projection and binding before assessment.
+
+From an owned T083 worktree, choose a new directory in its private temporary root.
+
+```sh
+python -m scripts.evaluation.prepare_assessment "$OUT"
+```
+
+The context uses the existing restricted image recipe and reviewed local dependency
+base. The registry is the only substituted image input. `preparation.json` binds
+the context inputs, host inputs, profile, registry, adopted materials and exact
+hold. It has an empty admission set and no image ID, authorization, schedule or
+input index. The preparation CLI only copies and verifies known source bytes.
+
+A separate decision would cover one `linux/arm64` build within five minutes with
+no pulls, no build network and the exact cached dependency base. Before any
+activation, verify the resulting image ID and source and profile bindings on an
+owned assessment checkout. Capture fresh isolation and cleanup evidence using
+one fixed boundary probe and the fixed reference and defect engineering requests
+serially at the existing memory, input, output, time and filesystem bounds. Retain
+actual reviewed source, image, environment and outer runner receipts. Stop on any
+failed check, missing cache, unresolved cleanup or changed material.
+
+Activation needs its own exact approved records and review of every release scope.
+Use only released batches after verifying the applicable original review policy,
+prefer the existing response-envelope verification and execution input projection,
+and match the admitted bytes against the original generation, fixed schedule and
+approved image registry. An image registry entry supplies no material verdict or
+batch release. Leave sealed and flagged material outside the execution schedule.
+Assessment results must retain the exact reference and B1 receipts and independently
+supported designated-defect attribution for T042 scoring.
