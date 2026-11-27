@@ -2546,5 +2546,33 @@
     "gate": null,
     "milestone": "M2",
     "issue": null
+  },
+  {
+    "id": "T081",
+    "title": "Reconcile immutable prior evaluation reservations across approved budgets",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T013",
+      "T047"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/evaluation_runtime.py",
+      "scripts/evaluation/run.py",
+      "tests/inference/test_evaluation_runtime.py",
+      "docs/operations/evaluation-runtime.md"
+    ],
+    "resources": [
+      "inference-runtime"
+    ],
+    "acceptance": [
+      "Support a backward-compatible, explicitly approved inclusive budget for later evaluation allocations. When a retained reservation belongs to an earlier budget, bind its exact job identity, immutable bytes and separately reviewed predecessor accounting to the new budget. Preserve the original reservation and charge its full amount exactly once under the existing shared course lock. Keep prior_gpu_seconds for separately reconciled charges outside retained reservation state.",
+      "Refuse missing, extra, duplicate, changed or unauthenticated predecessor records and any insufficient inclusive cap before publishing a successor reservation or invoking a model. Preserve current budget behavior, original startup and failure charges, finite expiry, unchanged route identity, ownership, anti-retry and single-writer behavior. Provide a metadata-only pre-submit check for the same reservation rules without altering scheduler or reservation state.",
+      "Use inert tests for exact-cap admission, predecessor tampering, extra or missing records, double accounting, failed or repeated startup, and unchanged current behavior. Run make check and make audit and obtain independent exact-head review. No new run, spend, policy change, held-out output access, Mistral or panel change, or change to T013 or T014 authority."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
