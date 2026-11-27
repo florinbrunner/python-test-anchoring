@@ -2595,6 +2595,9 @@
       "src/test_anchoring/data/review_timing.py",
       "src/test_anchoring/inference/review_timing.py",
       "src/test_anchoring/inference/adapter.py",
+      "src/test_anchoring/scoring/artifacts.py",
+      "docs/operations/reproduction.md",
+      "tests/scoring/test_artifacts.py",
       "tests/data/test_automated_review.py",
       "tests/inference/test_review_timing_admission.py",
       "tests/inference/fixtures/amended-research.json",
@@ -2603,7 +2606,7 @@
     "resources": [],
     "acceptance": [
       "Implement Florin's November 27 prospective automated-validation decision for the next primary Llama A/B run. Preserve the fixed 100-task A/B comparison, registered seeds, prompts, scoring and decision rule. Current runs and release states keep their exact prior policy. Preserve C/D, matched controls, assertion analysis, and the separate oracle requirement.",
-      "Adapt the useful engineering from draft PR #212 to the production held-out loader. Verify receipt semantics against exact task ID, material version and digest, qualifying check and outcome using the reviewed T060, T067 and Mbpp/116 v2 evidence where exact. Generic hash-only attachment or unproven positive attestations cannot release a task. Missing, failed, ambiguous or conflicting material evidence stays held for a blinded human decision.",
+      "Adapt the useful engineering from draft PR #212 to the production held-out loader. Verify receipt semantics against exact task ID, material version and digest, qualifying check and outcome using the reviewed T060, T067 and Mbpp/116 v2 evidence where exact. Generic hash-only attachment or unproven positive attestations cannot release a task. Missing, failed, ambiguous or conflicting material evidence stays held for a blinded human decision. In new runs, retain independent release of fully qualified batches and keep the complete fixed denominator for the final estimate.",
       "Record the dated decision and prospective method before any affected output. Exercise exact production inputs through admission and the scoring boundary with isolated or inert evidence, including refusal for wrong-task, stale-version, wrong-check, failed and unresolved receipts. Keep historical quarantines, assets and replays unchanged. No output access, new spend, job submission, policy change for existing runs or coursework submission."
     ],
     "gate": null,
