@@ -5,6 +5,7 @@ import json
 import unittest
 from copy import deepcopy
 from pathlib import Path
+from typing import Any, ClassVar
 
 from src.test_anchoring.data.review_timing import (
     AUTOMATED_PROPOSAL,
@@ -18,8 +19,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class AutomatedQualificationTests(unittest.TestCase):
+    basis: ClassVar[dict[str, Any]]
+
     @classmethod
-    def setUpClass(cls):
+    def setUpClass(cls) -> None:
         raw = (ROOT / AUTOMATED_RECORDS / "decision.json").read_bytes()
         assert hashlib.sha256(raw).hexdigest() == AUTOMATED_PROPOSAL
         projection = json.loads(raw)["qualification"]
@@ -38,7 +41,7 @@ class AutomatedQualificationTests(unittest.TestCase):
         self.assertEqual({task for task, flag in flags.items() if flag is not None}, {"Mbpp/56"})
 
     def test_different_task_stale_version_wrong_check_failed_and_missing_are_refused(self):
-        row = self.basis["evaluation"]["Mbpp/101"]
+        row: dict[str, Any] = self.basis["evaluation"]["Mbpp/101"]
         material = row["material_sha256"].removeprefix("sha256:")
         for edit in (
             self.basis["evaluation"]["Mbpp/108"],
