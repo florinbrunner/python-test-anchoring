@@ -2673,5 +2673,33 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T085",
+    "title": "Prepare released held-out allocation assessment and scoring handoff",
+    "lane": "execution",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T042",
+      "T076",
+      "T082",
+      "T083",
+      "T084"
+    ],
+    "allowed_paths": [
+      "scripts/evaluation/assess.py",
+      "tests/execution/test_evaluation_assessment.py",
+      "docs/operations/artifact-scoring.md"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Prepare one reusable per-allocation assessment coordinator for the T082 prospective A/B run. Verify the exact original allocation authorization, manifest, declared shards, current released batch, and immutable attempt/receipt identifiers before opening any outcome. Keep each original allocation in a distinct owned local assessor worktree with the unchanged generation authority and T083's exact runtime registry and qualified image bindings. A caller path must not bypass the execution package's actual worktree root.",
+      "Reuse existing response admission, exact BODY input index and finite reference/B1 execution schedule, the verified restricted evaluation request backend after its actual separate authorization, and T084's plan and snapshot schema. Keep planned request IDs in the schedule if generation is missing and omit inputs for missing or rejected cells. Keep output bytes private and immutable. Require source/registry/image and receipt verification, fresh isolation and cleanup; preserve historical quarantine, budgets, methods, original task/version identities and the fixed 600-cell denominator. Defect attribution remains separately evidenced and reviewed.",
+      "Test the production boundary with inert allowed-scope and refusal fixtures, including a held or wrong scope before raw access, stale authority, nonmatching runtime or backend root, and an exact read-only handoff to T084. This engineering task grants no actual output access, image build, assessment activation, model, PACE, checkpoint download, spend, or submission. Run make check and make audit and obtain independent exact-head review."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
