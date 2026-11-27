@@ -2612,5 +2612,34 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T083",
+    "title": "Prepare exact isolated held-out assessment runtime and freeze inputs",
+    "lane": "execution",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T002",
+      "T042",
+      "T067",
+      "T076"
+    ],
+    "allowed_paths": [
+      "config/sandbox/evaluation-assessment/**",
+      "records/freeze/held-out-assessment/**",
+      "scripts/evaluation/prepare_assessment.py",
+      "tests/execution/test_prepare_evaluation_assessment.py",
+      "docs/operations/artifact-scoring.md"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Prepare one inactive versioned held-out assessment package with the exact 100 adopted reference/B1 pairs, finite reviewed entry-point imports, source and registry byte identities, and compatible core restricted runner inputs. Preserve all 25 historical registry entries and all original pilot images, evidence, inputs and replays. Carry exact material-version and implementation hashes; exclude flagged/rejected material from admission and require rebind if it changes.",
+      "Reuse the existing bounded read-only image verification, runtime isolation and request-schedule contract. Exercise an inert registry and exact binding check against the selected source. Prepare the exact image build and qualification bounds and fresh isolation evidence requirements, with a fail-closed inactive execution plan. No container build, model access, generation, stored/generated Python, Docker/shared-host mutation, scoring or output access under this preparation task.",
+      "Preserve both historical quarantine and prospective automated release gates. Execution authorizations, image promotion, actual schedule/inputs, and released-assessment receipt custody require their existing separate authority and exact checks. Use focused regression, make check and make audit, fresh review and required CI. No new paid service, compute allocation or coursework submission."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
