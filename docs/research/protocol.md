@@ -49,6 +49,12 @@ proof that tests ran. Exact failure attribution rules belong in T002/T005.
 
 ## Prospective human review timing
 
+The [November 27 amendment](amendments.md#prospective-automated-primary-material-validation--november-27-2026-utc)
+separately governs the new, specifically bound held-out Llama A/B run. Its exact
+technical qualifications replace blanket material sign-off for that run, with
+blinded human decisions for flagged cases. The earlier policy below still applies
+to the historical held-out runs and their outcomes.
+
 The November 16, 2026 [amendment](amendments.md#prospective-human-review-timing--november-16-2026)
 changes when final material verdicts are required for future runs. The
 [exact owner-approved six clauses](../../records/curation/review-timing-amendment/proposal-v1.md)
