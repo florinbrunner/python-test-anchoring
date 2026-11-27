@@ -341,3 +341,61 @@ approved image registry. An image registry entry supplies no material verdict or
 batch release. Leave sealed and flagged material outside the execution schedule.
 Assessment results must retain the exact reference and B1 receipts and independently
 supported designated-defect attribution for T042 scoring.
+
+## Released prospective allocation assessment
+
+Run each allocation from its own private, owned linked worktree. The assessor
+must import the execution backend from that worktree. Retain the original
+generation authorization and place the exact T083 projected registry and
+reviewed image manifest in their normal evaluation paths.
+
+The independent reviewer pins a version-1 selection containing
+`response_context`, `review_timing`, the original ordered `shards`, `runtime`
+and `generations`. Review timing contains the current pinned `freeze` and
+`state`. Runtime contains the reviewed T083 `preparation` and `projection`
+references, the `image` reference to `config/freeze/sandbox-image.json` and
+a separate reviewed `qualification` reference with that exact image ID.
+Each retained generation lists its `request_id`, original `directory`,
+`attempt_sha256` and `receipt_sha256`. Include retained infrastructure
+receipts and leave absent attempts out of the generation index. File
+references use `path` and `sha256`.
+
+```sh
+python -m scripts.evaluation.assess prepare "$SELECTION_PATH" "$SELECTION_SHA256"
+```
+
+Preparation preflights the release, original attempts, receipt metadata, and
+source and image identities before reading outcome bytes. It writes the plan
+and response admissions in `records/runs/private-assessment/`, the exact
+reference and B1 schedule at `config/freeze/execution-schedule.json`, and
+`records/runs/execution-inputs.json` for accepted BODY bytes only. The schedule
+retains all planned request IDs in the allocation, including missing ones.
+The returned hash pins `records/runs/private-assessment/prepared.json`.
+
+After independent review, execution requires the existing evaluation
+authorization at `config/freeze/execution-authorization.json`. The reviewer
+pins that authorization and includes the exact prepared record, original
+generation authorization and that same image qualification reference. The
+assessor uses the restricted backend for each cited BODY and implementation,
+keeping its fresh boundary and cleanup evidence. A failed or partial run
+retains its receipts without retrying or overwriting them.
+
+```sh
+python -m scripts.evaluation.assess execute "$PREPARED_SHA256" "$EXECUTION_SHA256"
+```
+
+Independent scoring review supplies a version-1 index containing
+`prepared_sha256`, `receipt_index`, and `assessments`. The receipt index is the
+pinned restricted execution index when assessments are present. Each
+assessment entry supplies the `request_id` and pinned version-2 `artifact`
+described above. Keep unresolved defect attribution separate. The coordinator
+retains the independent attribution decision from that artifact.
+
+```sh
+python -m scripts.evaluation.assess snapshot "$PREPARED_SHA256" "$REVIEW_PATH" "$REVIEW_SHA256"
+```
+
+Use the returned shard, plan, snapshot and execution references in the
+allocation entry of the [primary campaign replay](reproduction.md#held-out-primary-ab-headline).
+Set `checkout` relative to the privately retained campaign root. The handoff
+preserves missing cells for the fixed 600-cell estimate.
