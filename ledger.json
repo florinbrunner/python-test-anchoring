@@ -51991,6 +51991,60 @@
         "op": "0d4d5252-22d0-4a93-84b2-1cf9786dba8a",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795773870,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "waiting",
+        "epoch": 1,
+        "evidence": {
+          "issue": 227,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "0ef0373ff6cd4f1fb498d1cec3134899ad8194d99bed35ebd9181817e9bfccef",
+              "id": "issue:227",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/227"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/227",
+          "version": "fb9e87bd83c8baf4d57ea9d89c3a824bd486820a27b02e99b3eff2636190df02"
+        },
+        "issue": 227,
+        "note": "Agent-authored tracking note only. Florin owns approval or hold of exact cache-only local scoring image qualification; Codex continues independent T084 replay. No approval recorded.",
+        "op": "d376b67d-895b-4c49-bd45-d4a82b629c77",
+        "session": "2a84cc57-b9bc-4eb3-b926-d9b80f10a8a3",
+        "task": "_intake",
+        "version": "fb9e87bd83c8baf4d57ea9d89c3a824bd486820a27b02e99b3eff2636190df02"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795773870,
+            "disposition": "waiting",
+            "issue": 227,
+            "note": "Agent-authored tracking note only. Florin owns approval or hold of exact cache-only local scoring image qualification; Codex continues independent T084 replay. No approval recorded.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "0ef0373ff6cd4f1fb498d1cec3134899ad8194d99bed35ebd9181817e9bfccef",
+                "id": "issue:227",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/227"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/227",
+            "version": "fb9e87bd83c8baf4d57ea9d89c3a824bd486820a27b02e99b3eff2636190df02"
+          }
+        },
+        "op": "d376b67d-895b-4c49-bd45-d4a82b629c77",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -53011,13 +53065,24 @@
     },
     "227": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1795774744,
-        "session": "2a84cc57-b9bc-4eb3-b926-d9b80f10a8a3",
+        "at": 1795773870,
+        "disposition": "waiting",
+        "issue": 227,
+        "note": "Agent-authored tracking note only. Florin owns approval or hold of exact cache-only local scoring image qualification; Codex continues independent T084 replay. No approval recorded.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "0ef0373ff6cd4f1fb498d1cec3134899ad8194d99bed35ebd9181817e9bfccef",
+            "id": "issue:227",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/227"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/227",
         "version": "fb9e87bd83c8baf4d57ea9d89c3a824bd486820a27b02e99b3eff2636190df02"
-      },
-      "receipt": null
+      }
     },
     "23": {
       "epoch": 8,
@@ -94614,6 +94679,35 @@
         "state": "leased",
         "submission": null,
         "task": "T012"
+      }
+    },
+    "d376b67d-895b-4c49-bd45-d4a82b629c77": {
+      "fingerprint": "51e37e55f4a56eb582018b9f3647bb1b21972878b8ab8ea31a493f448091d691",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795773870,
+            "disposition": "waiting",
+            "issue": 227,
+            "note": "Agent-authored tracking note only. Florin owns approval or hold of exact cache-only local scoring image qualification; Codex continues independent T084 replay. No approval recorded.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "0ef0373ff6cd4f1fb498d1cec3134899ad8194d99bed35ebd9181817e9bfccef",
+                "id": "issue:227",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/227"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/227",
+            "version": "fb9e87bd83c8baf4d57ea9d89c3a824bd486820a27b02e99b3eff2636190df02"
+          }
+        },
+        "op": "d376b67d-895b-4c49-bd45-d4a82b629c77",
+        "task": "_intake"
       }
     },
     "d4078eab-0784-4661-856a-656f73bbb338": {
