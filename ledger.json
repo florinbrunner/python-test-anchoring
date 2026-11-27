@@ -39971,6 +39971,50 @@
         "op": "a84f9153-e978-46f0-98a3-85636f254e86",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795744884,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "31f52d7c-80e9-4156-a13e-e9ce0873de1c",
+          "base": "main",
+          "epoch": null,
+          "head": "16711cd62614bb1551adaae5bd80bd6942b9c35f",
+          "merge_commit": "24796974bcb020b81626421eb04e702e9c6beaab",
+          "merged": false,
+          "pr": 220,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "16711cd62614bb1551adaae5bd80bd6942b9c35f",
+        "note": "Independent exact-head review: T081 is the sole catalog addition, all 80 prior records and T014 gate preserved, T013/T047 prerequisites verified; ADMIN checks and 15 focused tests passed.",
+        "op": "117639fb-b69d-40d7-819b-e426edee28b5",
+        "pr": 220,
+        "session": "412cad78-4c8d-4fff-ad9b-394d2065417b",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "117639fb-b69d-40d7-819b-e426edee28b5",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795744884,
+          "fix_rounds": 0,
+          "head": "16711cd62614bb1551adaae5bd80bd6942b9c35f",
+          "note": "Independent exact-head review: T081 is the sole catalog addition, all 80 prior records and T014 gate preserved, T013/T047 prerequisites verified; ADMIN checks and 15 focused tests passed.",
+          "pr": 220,
+          "recoveries": 0,
+          "session": "412cad78-4c8d-4fff-ad9b-394d2065417b",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -44715,6 +44759,26 @@
           "submitted_at": 1794458635
         },
         "task": "T006"
+      }
+    },
+    "117639fb-b69d-40d7-819b-e426edee28b5": {
+      "fingerprint": "9e3c0904c70806f6c3c0b46be71904ba2857e856978468b713d8753acccf8350",
+      "result": {
+        "action": "review",
+        "op": "117639fb-b69d-40d7-819b-e426edee28b5",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795744884,
+          "fix_rounds": 0,
+          "head": "16711cd62614bb1551adaae5bd80bd6942b9c35f",
+          "note": "Independent exact-head review: T081 is the sole catalog addition, all 80 prior records and T014 gate preserved, T013/T047 prerequisites verified; ADMIN checks and 15 focused tests passed.",
+          "pr": 220,
+          "recoveries": 0,
+          "session": "412cad78-4c8d-4fff-ad9b-394d2065417b",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "11808538-4b72-446b-bd8e-1d191a5b10a1": {
@@ -91931,6 +91995,18 @@
       "recoveries": 0,
       "session": "397ec49b-70f9-4ca1-82da-9cb2ba278f9a",
       "task": "T013",
+      "verdict": "accept"
+    },
+    "220": {
+      "actor": "florinbrunner",
+      "at": 1795744884,
+      "fix_rounds": 0,
+      "head": "16711cd62614bb1551adaae5bd80bd6942b9c35f",
+      "note": "Independent exact-head review: T081 is the sole catalog addition, all 80 prior records and T014 gate preserved, T013/T047 prerequisites verified; ADMIN checks and 15 focused tests passed.",
+      "pr": 220,
+      "recoveries": 0,
+      "session": "412cad78-4c8d-4fff-ad9b-394d2065417b",
+      "task": "ADMIN",
       "verdict": "accept"
     },
     "32": {
