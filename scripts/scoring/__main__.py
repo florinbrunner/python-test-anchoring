@@ -38,6 +38,7 @@ def main(*, estimate: bool = False) -> None:
         parser.error("single-allocation replay requires a plan and a snapshot with both reviewed hashes")
     try:
         if campaign is not None:
+            assert campaign_sha is not None
             result = primary_batch_estimate(args.root, campaign, campaign_sha)
         else:
             operation = primary_estimate if estimate else collect

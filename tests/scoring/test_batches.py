@@ -8,7 +8,6 @@ import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Any
 from unittest.mock import patch
 
@@ -141,9 +140,9 @@ class BatchReplayTests(unittest.TestCase):
             requests = [r for r in self.manifest["requests"] if r["shard"] in self.groups[group]]
             for i, request in enumerate(requests):
                 if i == 0 and assess_first:
-                    test_artifacts.ProspectiveArtifactTests.add(
-                        SimpleNamespace(f=fixture, root=root, envelope=envelope), request["ordinal"]
-                    )
+                    case = test_artifacts.ProspectiveArtifactTests()
+                    case.f, case.root, case.envelope = fixture, root, envelope
+                    case.add(request["ordinal"])
                     execution = self.bind_execution(fixture)
                 else:
                     fixture.snapshot["generations"].append(self.rejected(envelope, request, authority))

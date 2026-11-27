@@ -112,6 +112,8 @@ def _execution(
         raise ValueError("retained outer receipt required")
     if expected_authority is not None:
         authority = receipt.get("authorization")
+        if not isinstance(authority, dict):
+            raise ValueError("execution authority: unexpected fields")
         keys(
             authority,
             expected_authority.keys() - {"request_id"} | {"authorized_request_ids"},
