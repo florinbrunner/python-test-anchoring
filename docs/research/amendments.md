@@ -348,3 +348,32 @@ Apply the December 1 evidence cutoff and disclose deferrals. Incomplete or
 unreleased held-out evidence cannot support a final A/B estimate. This decision
 does not activate a run or approve compute. Codex prepared the engineering and
 records. Human review, reproduction and coursework responsibilities remain.
+
+## Prospective automated primary material validation — November 27, 2026 UTC
+
+Florin approved exact automated validation with human decisions for flagged cases
+for a new held-out Llama A/B run. The [dated decision and source hashes][automated-decision]
+bind the prospective manifest and its separately reviewed qualification index.
+The two prior held-out allocations retained 24 generation receipts. Their policies
+and quarantine still apply. The automated decision was made before any affected
+prospective output. It grants no launch budget or approval.
+
+The [qualification projection][automated-qualification] binds each task version
+and material digest to its qualifying check and observed result. The projection
+uses the reviewed T060 dispositions for 20 development materials, 1,403 exact
+isolated T067 receipts for the original cases and designated-defect witness on 99
+held-out materials, and the separate Mbpp/116 v2 qualification. The T067 B1 witness
+receipt passes when the harness confirms the declared mismatch or typed exception.
+Missing, changed, failed, or conflicting evidence holds the affected material.
+Mbpp/56 remains flagged for the unresolved decimal conversion limit.
+
+The frozen allocation partition covers the original 600 A/B cells. An allocation
+with a held material is withheld as a unit before generation and artifact
+assessment. A disjoint fully qualified allocation can proceed with its own
+reviewed compute authority. The primary estimate still requires all 600 scored
+cells, the fixed task-paired estimator and all required flag resolutions. Report
+incomplete evidence explicitly. C/D, the matched controls, the assertion analysis
+and the separate oracle requirement retain their existing scope.
+
+[automated-decision]: ../../records/curation/automated-review-amendment/decision.json
+[automated-qualification]: ../../records/curation/automated-review-amendment/qualification.json

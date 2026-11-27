@@ -589,6 +589,56 @@ class ReviewTimingArtifactTests(unittest.TestCase):
             self.f.estimate()
 
 
+class AutomatedReviewArtifactTests(unittest.TestCase):
+    def test_hold_and_wrong_allocation_stop_before_raw_generation_access(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            args = fixtures(purpose="evaluation")
+            args["run_id"] = "team18-primary-prospective-inert"
+            manifest = make_manifest(**args)
+            fixture = ArtifactsFixture(root, manifest)
+            request = manifest["requests"][0]
+            freeze = record(root, "freeze.json", {"version": 2})
+            state = record(root, "state.json", {"version": 2})
+            fixture.plan |= {
+                "version": 3,
+                "evidence_kind": "heldout",
+                "review_timing": {"freeze": freeze, "state": state},
+                "response_context": {"manifest": fixture.plan["manifest"]},
+                "primary_response_context": None,
+            }
+            fixture.plan_sha = record(root, "plan.json", fixture.plan)["sha256"]
+            fixture.snapshot["plan_sha256"] = fixture.plan_sha
+            authority = {"review_timing": {"freeze": freeze, "shards": [request["shard"]]}}
+            attempt = record(root, "candidate/attempt.json", {"request": request, "authority": authority})
+            fixture.snapshot["generations"].append(
+                {
+                    "request_id": request["request_id"],
+                    "directory": "candidate",
+                    "attempt_sha256": attempt["sha256"],
+                    "receipt_sha256": digest("missing on purpose"),
+                    "admission": None,
+                }
+            )
+            # The source directory contains attempt metadata only. Either deny path
+            # would fail on missing raw paths if the collector accessed them early.
+            statuses = {request["task_id"]: "validation_pending"}
+            with (
+                patch("src.test_anchoring.inference.review_timing.verify", return_value=(statuses, state)),
+                patch(
+                    "src.test_anchoring.inference.review_timing.automated_batches",
+                    return_value=[[request["shard"]]],
+                ),
+                patch("src.test_anchoring.scoring.artifacts._context") as context,
+            ):
+                self.assertEqual(fixture.collect()["cells"][0]["status"], "validation_pending")
+                context.assert_not_called()
+                statuses[request["task_id"]] = "released"
+                context.return_value = (manifest, authority | {"authorization_sha256": digest("different")})
+                with self.assertRaisesRegex(ValueError, "original allocation authorization"):
+                    fixture.collect()
+
+
 class PrimaryABArtifactTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
