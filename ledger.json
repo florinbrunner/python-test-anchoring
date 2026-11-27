@@ -42679,6 +42679,50 @@
         },
         "task": "T081"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795746174,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e997fc24-d3af-45e4-bfc3-666f81f88936",
+          "base": "main",
+          "epoch": 1,
+          "head": "8dd3cea200253c93eaa42b9d1b11047fdd37a6c4",
+          "merge_commit": "ea223e19bac34975cc8e8fc69e15a089887fe4ea",
+          "merged": false,
+          "pr": 221,
+          "same_repository": true,
+          "state": "open",
+          "task": "T081"
+        },
+        "head": "8dd3cea200253c93eaa42b9d1b11047fdd37a6c4",
+        "note": "Independent exact-head review: seven pinned CPython 3.12.16 regressions passed, including the full inert 72-reuse panel, metadata refusal before panel admission, and exact predecessor budget/lock/binding paths.",
+        "op": "8639540d-30bf-49c1-a43c-2021aa1d6278",
+        "pr": 221,
+        "session": "e2511fc1-6263-46a1-ac54-f01eba34787b",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "8639540d-30bf-49c1-a43c-2021aa1d6278",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795746174,
+          "fix_rounds": 0,
+          "head": "8dd3cea200253c93eaa42b9d1b11047fdd37a6c4",
+          "note": "Independent exact-head review: seven pinned CPython 3.12.16 regressions passed, including the full inert 72-reuse panel, metadata refusal before panel admission, and exact predecessor budget/lock/binding paths.",
+          "pr": 221,
+          "recoveries": 0,
+          "session": "e2511fc1-6263-46a1-ac54-f01eba34787b",
+          "task": "T081",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -70754,6 +70798,26 @@
         "task": "_review"
       }
     },
+    "8639540d-30bf-49c1-a43c-2021aa1d6278": {
+      "fingerprint": "94aa31ac68b15fced18a7c9e87cda4bc2febe9be7bb56004c836b4772d76be99",
+      "result": {
+        "action": "review",
+        "op": "8639540d-30bf-49c1-a43c-2021aa1d6278",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795746174,
+          "fix_rounds": 0,
+          "head": "8dd3cea200253c93eaa42b9d1b11047fdd37a6c4",
+          "note": "Independent exact-head review: seven pinned CPython 3.12.16 regressions passed, including the full inert 72-reuse panel, metadata refusal before panel admission, and exact predecessor budget/lock/binding paths.",
+          "pr": 221,
+          "recoveries": 0,
+          "session": "e2511fc1-6263-46a1-ac54-f01eba34787b",
+          "task": "T081",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "863f35e9-ea46-498d-9e71-2080fd87c8a7": {
       "fingerprint": "eb12ad355374195a5d407ee3099352c7b73ddce02ff2015e57ed088745dc726d",
       "result": {
@@ -94720,6 +94784,18 @@
       "recoveries": 0,
       "session": "412cad78-4c8d-4fff-ad9b-394d2065417b",
       "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "221": {
+      "actor": "florinbrunner",
+      "at": 1795746174,
+      "fix_rounds": 0,
+      "head": "8dd3cea200253c93eaa42b9d1b11047fdd37a6c4",
+      "note": "Independent exact-head review: seven pinned CPython 3.12.16 regressions passed, including the full inert 72-reuse panel, metadata refusal before panel admission, and exact predecessor budget/lock/binding paths.",
+      "pr": 221,
+      "recoveries": 0,
+      "session": "e2511fc1-6263-46a1-ac54-f01eba34787b",
+      "task": "T081",
       "verdict": "accept"
     },
     "32": {
