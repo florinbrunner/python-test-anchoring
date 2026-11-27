@@ -49083,6 +49083,50 @@
         },
         "task": "T082"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795771253,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "bffec301-8c5e-456b-ae5b-f4a029216f75",
+          "base": "main",
+          "epoch": 1,
+          "head": "570d424b831960b704a15fbbfb27cbd3aad967fa",
+          "merge_commit": "3ee4fbe38bf8c44b296a00eb77069c19c425638e",
+          "merged": false,
+          "pr": 225,
+          "same_repository": true,
+          "state": "open",
+          "task": "T083"
+        },
+        "op": "43bc3bb1-2a16-43c6-839e-87753671248d",
+        "pr": 225,
+        "session": "bffec301-8c5e-456b-ae5b-f4a029216f75",
+        "task": "T083"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795773267,
+          "progress": "claimed",
+          "session": "bffec301-8c5e-456b-ae5b-f4a029216f75",
+          "started_at": 1795769667
+        },
+        "op": "43bc3bb1-2a16-43c6-839e-87753671248d",
+        "state": "review",
+        "submission": {
+          "head": "570d424b831960b704a15fbbfb27cbd3aad967fa",
+          "pr": 225,
+          "submitted_at": 1795771253
+        },
+        "task": "T083"
+      }
     }
   ],
   "intake": {
@@ -64887,6 +64931,28 @@
         },
         "op": "42ef3136-abe5-4586-a17a-3bcb313a8dbc",
         "task": "_intake"
+      }
+    },
+    "43bc3bb1-2a16-43c6-839e-87753671248d": {
+      "fingerprint": "9d372cd9b12cb5cb6a41f9aa05011a9302def05c1af8966e313f88cd515c57fd",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795773267,
+          "progress": "claimed",
+          "session": "bffec301-8c5e-456b-ae5b-f4a029216f75",
+          "started_at": 1795769667
+        },
+        "op": "43bc3bb1-2a16-43c6-839e-87753671248d",
+        "state": "review",
+        "submission": {
+          "head": "570d424b831960b704a15fbbfb27cbd3aad967fa",
+          "pr": 225,
+          "submitted_at": 1795771253
+        },
+        "task": "T083"
       }
     },
     "43e252aa-c356-4adf-b97b-c6f75b6da177": {
@@ -106123,9 +106189,9 @@
       "resources": [],
       "state": "review",
       "submission": {
-        "head": "fed5348a6b35ab5fb75a28189f17b96c81a457d8",
+        "head": "570d424b831960b704a15fbbfb27cbd3aad967fa",
         "pr": 225,
-        "submitted_at": 1795770270
+        "submitted_at": 1795771253
       },
       "title": "Prepare exact isolated held-out assessment runtime and freeze inputs"
     }
