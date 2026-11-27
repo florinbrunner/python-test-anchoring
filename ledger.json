@@ -42635,6 +42635,50 @@
         "submission": null,
         "task": "T081"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795746156,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e997fc24-d3af-45e4-bfc3-666f81f88936",
+          "base": "main",
+          "epoch": 1,
+          "head": "8dd3cea200253c93eaa42b9d1b11047fdd37a6c4",
+          "merge_commit": "ea223e19bac34975cc8e8fc69e15a089887fe4ea",
+          "merged": false,
+          "pr": 221,
+          "same_repository": true,
+          "state": "open",
+          "task": "T081"
+        },
+        "op": "d8a9f941-e0d5-410e-b448-03d94f3adaaf",
+        "pr": 221,
+        "session": "e997fc24-d3af-45e4-bfc3-666f81f88936",
+        "task": "T081"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795749180,
+          "progress": "claimed",
+          "session": "e997fc24-d3af-45e4-bfc3-666f81f88936",
+          "started_at": 1795745580
+        },
+        "op": "d8a9f941-e0d5-410e-b448-03d94f3adaaf",
+        "state": "review",
+        "submission": {
+          "head": "8dd3cea200253c93eaa42b9d1b11047fdd37a6c4",
+          "pr": 221,
+          "submitted_at": 1795746156
+        },
+        "task": "T081"
+      }
     }
   ],
   "intake": {
@@ -85356,6 +85400,28 @@
         "task": "_intake"
       }
     },
+    "d8a9f941-e0d5-410e-b448-03d94f3adaaf": {
+      "fingerprint": "dcd85725aa80d5c14370ff5fac027f22cd40c06af566497910a627246fbb872d",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795749180,
+          "progress": "claimed",
+          "session": "e997fc24-d3af-45e4-bfc3-666f81f88936",
+          "started_at": 1795745580
+        },
+        "op": "d8a9f941-e0d5-410e-b448-03d94f3adaaf",
+        "state": "review",
+        "submission": {
+          "head": "8dd3cea200253c93eaa42b9d1b11047fdd37a6c4",
+          "pr": 221,
+          "submitted_at": 1795746156
+        },
+        "task": "T081"
+      }
+    },
     "d8be1666-9711-4d0e-885e-38858db6390b": {
       "fingerprint": "5d5f42375e02a5438a9c6fd0e0e408452b386e3696ee753507d2420127691937",
       "result": {
@@ -98888,8 +98954,12 @@
       "resources": [
         "inference-runtime"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "8dd3cea200253c93eaa42b9d1b11047fdd37a6c4",
+        "pr": 221,
+        "submitted_at": 1795746156
+      },
       "title": "Reconcile immutable prior evaluation reservations across approved budgets"
     }
   }
