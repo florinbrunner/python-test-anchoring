@@ -48689,6 +48689,50 @@
         "submission": null,
         "task": "T083"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795769906,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": null,
+          "base": "main",
+          "epoch": null,
+          "head": "e03289ac77cce696b3408ddc0f69c9aa59e4997a",
+          "merge_commit": "086da688ed26ddef641cd557f893ca4dde391649",
+          "merged": false,
+          "pr": 224,
+          "same_repository": true,
+          "state": "open",
+          "task": null
+        },
+        "op": "fac488a9-7871-4376-becd-f9845538bc96",
+        "pr": 224,
+        "session": "5ad72f51-e1fb-41d7-ac76-5102471f11ab",
+        "task": "T082"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795772942,
+          "progress": "Exact receipt qualification, prospective scoped admission, and early scoring quarantine implemented; 39 focused inert tests passed and lead replay confirmed 119 qualified, Mbpp/56 held; finishing full checks and original-batch provenance.",
+          "session": "5ad72f51-e1fb-41d7-ac76-5102471f11ab",
+          "started_at": 1795768417
+        },
+        "op": "fac488a9-7871-4376-becd-f9845538bc96",
+        "state": "review",
+        "submission": {
+          "head": "e03289ac77cce696b3408ddc0f69c9aa59e4997a",
+          "pr": 224,
+          "submitted_at": 1795769906
+        },
+        "task": "T082"
+      }
     }
   ],
   "intake": {
@@ -99218,6 +99262,28 @@
         "task": "T059"
       }
     },
+    "fac488a9-7871-4376-becd-f9845538bc96": {
+      "fingerprint": "7cb1831abf53661668f0733536f04fa1c11b058979f5b78d84dc62252e75d2d6",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795772942,
+          "progress": "Exact receipt qualification, prospective scoped admission, and early scoring quarantine implemented; 39 focused inert tests passed and lead replay confirmed 119 qualified, Mbpp/56 held; finishing full checks and original-batch provenance.",
+          "session": "5ad72f51-e1fb-41d7-ac76-5102471f11ab",
+          "started_at": 1795768417
+        },
+        "op": "fac488a9-7871-4376-becd-f9845538bc96",
+        "state": "review",
+        "submission": {
+          "head": "e03289ac77cce696b3408ddc0f69c9aa59e4997a",
+          "pr": 224,
+          "submitted_at": 1795769906
+        },
+        "task": "T082"
+      }
+    },
     "faebf8d4-7717-48c0-8b0c-de4be1fcdd06": {
       "fingerprint": "2a3e5f20c37940378164a171845cebc4189ff7c3c30276df6a307d1f719b8678",
       "result": {
@@ -105467,8 +105533,12 @@
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "e03289ac77cce696b3408ddc0f69c9aa59e4997a",
+        "pr": 224,
+        "submitted_at": 1795769906
+      },
       "title": "Admit prospectively frozen A/B runs from exact automated qualification"
     },
     "T083": {
