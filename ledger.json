@@ -52185,6 +52185,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795776589,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "3e53ed5e-d863-4ec7-a2d6-f56ca617403d",
+          "base": "main",
+          "epoch": 1,
+          "head": "0a3679cf9ab7eab92382f1e575fcf76d27da7142",
+          "merge_commit": "eca13589fd2c7fb0afd90a5e83c30e55b381ddbb",
+          "merged": false,
+          "pr": 228,
+          "same_repository": true,
+          "state": "open",
+          "task": "T084"
+        },
+        "op": "eb52f848-847b-4964-900f-bbc7b7edcc27",
+        "pr": 228,
+        "session": "3e53ed5e-d863-4ec7-a2d6-f56ca617403d",
+        "task": "T084"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795779905,
+          "progress": "PR #228 opened after 30 scoped tests passed; validating lead\u2019s planned-but-missing allocation edge before pinning the final head.",
+          "session": "3e53ed5e-d863-4ec7-a2d6-f56ca617403d",
+          "started_at": 1795775405
+        },
+        "op": "eb52f848-847b-4964-900f-bbc7b7edcc27",
+        "state": "review",
+        "submission": {
+          "head": "0a3679cf9ab7eab92382f1e575fcf76d27da7142",
+          "pr": 228,
+          "submitted_at": 1795776589
+        },
+        "task": "T084"
+      }
     }
   ],
   "intake": {
@@ -99841,6 +99885,28 @@
         "task": "T006"
       }
     },
+    "eb52f848-847b-4964-900f-bbc7b7edcc27": {
+      "fingerprint": "206fb899b326e8c2f04ee259633603494e5a09ffc84f0e48cd3505a403dc3d0e",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795779905,
+          "progress": "PR #228 opened after 30 scoped tests passed; validating lead\u2019s planned-but-missing allocation edge before pinning the final head.",
+          "session": "3e53ed5e-d863-4ec7-a2d6-f56ca617403d",
+          "started_at": 1795775405
+        },
+        "op": "eb52f848-847b-4964-900f-bbc7b7edcc27",
+        "state": "review",
+        "submission": {
+          "head": "0a3679cf9ab7eab92382f1e575fcf76d27da7142",
+          "pr": 228,
+          "submitted_at": 1795776589
+        },
+        "task": "T084"
+      }
+    },
     "eb8e30bb-e6a7-4246-a2f5-8328b9d33316": {
       "fingerprint": "df5e085a623606cb3ba952099cad14ad6950cd963e2346fdc954e6924c573808",
       "result": {
@@ -109535,9 +109601,9 @@
       "resources": [],
       "state": "review",
       "submission": {
-        "head": "fcf91dcf609ba20c6b5ad400f5cdf2910c057d48",
+        "head": "0a3679cf9ab7eab92382f1e575fcf76d27da7142",
         "pr": 228,
-        "submitted_at": 1795776391
+        "submitted_at": 1795776589
       },
       "title": "Replay the prospective primary A/B estimate across independently verified allocations"
     }
