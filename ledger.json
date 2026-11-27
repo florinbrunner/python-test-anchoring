@@ -48664,6 +48664,31 @@
         "task": "_catalog",
         "task_count": 83
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795769667,
+      "command": {
+        "action": "claim",
+        "op": "54ff7b31-872a-4a0a-ac66-de832ce8b025",
+        "session": "bffec301-8c5e-456b-ae5b-f4a029216f75",
+        "task": "T083"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795773267,
+          "progress": "claimed",
+          "session": "bffec301-8c5e-456b-ae5b-f4a029216f75",
+          "started_at": 1795769667
+        },
+        "op": "54ff7b31-872a-4a0a-ac66-de832ce8b025",
+        "state": "leased",
+        "submission": null,
+        "task": "T083"
+      }
     }
   ],
   "intake": {
@@ -67116,6 +67141,24 @@
         "state": "leased",
         "submission": null,
         "task": "T028"
+      }
+    },
+    "54ff7b31-872a-4a0a-ac66-de832ce8b025": {
+      "fingerprint": "736555bd2608fbc4d8ff4b6da05cf2f5a5a19b365251c3a0c1985e4347f6c6a8",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795773267,
+          "progress": "claimed",
+          "session": "bffec301-8c5e-456b-ae5b-f4a029216f75",
+          "started_at": 1795769667
+        },
+        "op": "54ff7b31-872a-4a0a-ac66-de832ce8b025",
+        "state": "leased",
+        "submission": null,
+        "task": "T083"
       }
     },
     "5514fb65-484e-4583-bb6b-41c7e3465a3f": {
@@ -105447,17 +105490,23 @@
         "T067",
         "T076"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T083",
       "issue": null,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795773267,
+        "progress": "claimed",
+        "session": "bffec301-8c5e-456b-ae5b-f4a029216f75",
+        "started_at": 1795769667
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare exact isolated held-out assessment runtime and freeze inputs"
     }
