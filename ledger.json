@@ -55081,6 +55081,31 @@
         "task": "_catalog",
         "task_count": 85
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795779309,
+      "command": {
+        "action": "claim",
+        "op": "d66b7192-9af2-4741-8ee5-d8ba207e2c0c",
+        "session": "289a94c6-1c25-45cd-ad8b-5ac96b76ad5c",
+        "task": "T085"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795782909,
+          "progress": "claimed",
+          "session": "289a94c6-1c25-45cd-ad8b-5ac96b76ad5c",
+          "started_at": 1795779309
+        },
+        "op": "d66b7192-9af2-4741-8ee5-d8ba207e2c0c",
+        "state": "leased",
+        "submission": null,
+        "task": "T085"
+      }
     }
   ],
   "intake": {
@@ -98214,6 +98239,24 @@
         "task": "_intake"
       }
     },
+    "d66b7192-9af2-4741-8ee5-d8ba207e2c0c": {
+      "fingerprint": "751972d8f02efad3b5bee5081a15110331f41ab3b3847e909bc7421a5599550c",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795782909,
+          "progress": "claimed",
+          "session": "289a94c6-1c25-45cd-ad8b-5ac96b76ad5c",
+          "started_at": 1795779309
+        },
+        "op": "d66b7192-9af2-4741-8ee5-d8ba207e2c0c",
+        "state": "leased",
+        "submission": null,
+        "task": "T085"
+      }
+    },
     "d6c530c1-0283-4b5e-8cb6-7e6ae4fa06d6": {
       "fingerprint": "0dd2ffb0308850d9a70f58659b96bf716b1c81b2bb49260793ff18d26135c095",
       "result": {
@@ -112561,17 +112604,23 @@
         "T083",
         "T084"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T085",
       "issue": null,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795782909,
+        "progress": "claimed",
+        "session": "289a94c6-1c25-45cd-ad8b-5ac96b76ad5c",
+        "started_at": 1795779309
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare released held-out allocation assessment and scoring handoff"
     }
