@@ -136,7 +136,9 @@ def predecessor_accounting(
     return receipts
 
 
-def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
+def admitted_runtime(
+    root: Path, *, metadata_only: bool = False
+) -> tuple[dict[str, Any], dict[str, Any], str]:
     """All records are lead-published evidence, never approval inferred from hashes."""
     runtime, runtime_sha = read_record(root, RUNTIME)
     keys(
@@ -160,6 +162,8 @@ def admitted_runtime(root: Path) -> tuple[dict[str, Any], dict[str, Any], str]:
     route = runtime["route"]
     if route not in {"primary", "secondary", "second-model"}:
         raise ValueError("unsupported evaluation route")
+    if metadata_only and route == "secondary":
+        raise ValueError("reservation metadata check is limited to primary and second-model routes")
     manifest, authority = authorize_secondary(root) if route == "secondary" else authorize(root, "evaluation")
     if {"path": RUNTIME, "sha256": runtime_sha} not in authority["evidence"]:
         raise ValueError("T013 generation authorization must bind this runtime")
@@ -481,7 +485,7 @@ def reservation_usage(root: Path, runtime: dict[str, Any], runtime_sha: str, sta
 
 def check_reservations(root: Path) -> dict[str, Any]:
     """Check an admitted successor under a read-only lock without consulting Slurm."""
-    runtime, _, runtime_sha = admitted_runtime(root)
+    runtime, _, runtime_sha = admitted_runtime(root, metadata_only=True)
     state, lock_path = reservation_lock()
     if not lock_path.is_file():
         raise ValueError("read-only reservation check requires an existing course lock")

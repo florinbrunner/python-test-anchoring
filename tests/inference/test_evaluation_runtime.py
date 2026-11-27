@@ -844,8 +844,8 @@ class EvaluationRuntimeTests(unittest.TestCase):
         budget_path = self.root / self.settings["budget"]["path"]
         frozen = budget_path.read_bytes()
 
-        def after_admission(root):
-            result = admit(root)
+        def after_admission(root, **options):
+            result = admit(root, **options)
             budget_path.write_bytes(frozen + b"\n")
             return result
 
@@ -857,6 +857,16 @@ class EvaluationRuntimeTests(unittest.TestCase):
         self.observer.assert_not_called()
         self.assertEqual(list(old.parent.glob("evaluation-job-*.json")), [old])
         self.assertFalse((self.root / runtime.BINDING).exists())
+
+    def test_reservation_metadata_check_refuses_panel_before_authorizing_reuse(self):
+        self.startup()
+        record(self.root, runtime.RUNTIME, self.settings | {"route": "secondary"})
+        with patch.object(
+            runtime, "authorize_secondary", side_effect=AssertionError("panel data read")
+        ) as gate:
+            with self.assertRaisesRegex(ValueError, "limited to primary and second-model"):
+                runtime.check_reservations(self.root)
+        gate.assert_not_called()
 
     def test_checkpoint_bytes_upstream_index_and_symlinks_are_verified(self):
         self.activate()

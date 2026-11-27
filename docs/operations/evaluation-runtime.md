@@ -135,10 +135,11 @@ the existing read-only course lock before owner submission.
 python -m scripts.evaluation.run check-reservations --root "$EVALUATION_CHECKOUT"
 ```
 
-This reports prior, retained, proposed and inclusive limit seconds. It
-requires an existing lock file and refuses an active writer. It makes no
-Slurm request and writes no reservation or binding. Job startup repeats the
-budget check under the exclusive lock.
+For primary and second-model checkouts, this reports prior, retained,
+proposed and inclusive limit seconds. It reads the existing lock and fails
+while a writer holds it. The panel uses its existing admission path, which
+can examine retained suites for reuse. Job startup repeats the budget check
+under the exclusive lock and publishes the new reservation if it passes.
 
 ## Ordinary bounded batch execution
 
