@@ -2701,5 +2701,49 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T086",
+    "title": "Admit and replay the exact six-cell Mbpp/56 v2 successor",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T076",
+      "T080",
+      "T082",
+      "T084",
+      "T085"
+    ],
+    "allowed_paths": [
+      "records/curation/evaluation-v1/mbpp-56-repair/**",
+      "records/freeze/mbpp-56-successor/**",
+      "src/test_anchoring/data/review_timing.py",
+      "src/test_anchoring/inference/adapter.py",
+      "src/test_anchoring/inference/review_timing.py",
+      "src/test_anchoring/inference/evaluation_runtime.py",
+      "src/test_anchoring/inference/primary_successor.py",
+      "src/test_anchoring/scoring/artifacts.py",
+      "src/test_anchoring/scoring/batches.py",
+      "scripts/evaluation/assess.py",
+      "scripts/scoring/__main__.py",
+      "tests/data/test_automated_review.py",
+      "tests/inference/test_primary_successor.py",
+      "tests/scoring/test_batches.py",
+      "tests/execution/test_evaluation_assessment.py",
+      "docs/research/amendments.md",
+      "docs/operations/reproduction.md",
+      "docs/operations/artifact-scoring.md"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Bind Florin's scoped prospective Mbpp/56 v2 decision, exact v1 and v2 materials, unchanged no-digit-ceiling public contract and B1 double reversal, passed independent offline VM qualification and the exact blinded v2 material disposition. Preserve v1, the original 594 request and allocation identities, original scopes, review freezes, quarantine, scoring and all historical evidence. Treat missing or unverified inputs as held.",
+      "Admit only a new exact six-request Mbpp/56 v2 Llama A/B-only successor, on the same model, settings, contract and three seeds. Require reviewed lineage to the six unattempted v1 cells, byte-identical A rendering and newly measured exact B tokens with the frozen tokenizer. Preserve separate authorization, pre-output freeze, combined budget with prior reservations, batch release, and isolated assessment gates. Integrate through the real runtime and assessor with no path accepting arbitrary partial manifests.",
+      "Replay the unchanged paired primary estimator only after validating original and successor allocations under their individual manifests, material versions, response, execution and release records. Require exactly 594 original logical cells plus six approved replacements, fixed 600 denominator, no duplicates or v1/v2 substitution outside Mbpp/56, and no access to outcomes while still held. Retain source lineage in the replay output and exercise genuine entry points with inert refusal regressions.",
+      "This task implements reviewed engineering only. It does not start a model, submit jobs, spend, download, change the campaign, access sealed outcomes, manufacture a human verdict or reopen shared infrastructure. Run meaningful checks, make check and make audit; obtain independent exact-head review and required CI."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
