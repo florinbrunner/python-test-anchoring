@@ -6,12 +6,12 @@ import argparse
 import json
 from pathlib import Path
 
-from src.test_anchoring.inference.evaluation_runtime import admitted_runtime, execute
+from src.test_anchoring.inference.evaluation_runtime import admitted_runtime, check_reservations, execute
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("check", "run"))
+    parser.add_argument("action", choices=("check", "check-reservations", "run"))
     parser.add_argument("--root", type=Path, required=True)
     args = parser.parse_args()
     if args.action == "check":
@@ -26,6 +26,8 @@ def main() -> None:
                 }
             )
         )
+    elif args.action == "check-reservations":
+        print(json.dumps(check_reservations(args.root), indent=2))
     else:
         result = execute(args.root)
         print(json.dumps(result, indent=2))

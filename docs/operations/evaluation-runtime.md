@@ -110,6 +110,37 @@ must cover startup, failed allocations and all selected evaluation allocations.
 All three routes share this budget and the same course state directory. An uncertain
 or changed budget requires lead reconciliation; the command never grants more time.
 
+A successor with retained reservations under an earlier budget uses budget
+version 2. It has the same fields and a nonempty `predecessor_accounting` list
+of ordinary `{path, sha256}` evidence references. T013 independently reviews
+and binds every referenced record to the successor generation authorization.
+Each record has `version: 1`, `evidence_type: evaluation_reservation_accounting`,
+`approved: true`, `job_id`, `reservation_sha256`, `scheduler_accounting_sha256`,
+`terminal_state`, `exit_code`, `elapsed_seconds` and `reserved_gpu_seconds`.
+The scheduler digest identifies the independently checked terminal Slurm
+accounting kept in private custody. The reservation digest covers the exact
+retained file, including its original job, runtime and budget identities.
+
+Under the existing course lock, every earlier-budget reservation must match
+one reviewed record. Each contributes its full reserved seconds, including
+failed allocations. `prior_gpu_seconds` covers separately reviewed charges
+outside the retained reservations. Include each charge once. The runtime
+checks the same approved budget digest under the lock before reserving any
+successor time. Keep all predecessor files in place.
+
+After staging approved successor records, run the metadata-only check under
+the existing read-only course lock before owner submission.
+
+```sh
+python -m scripts.evaluation.run check-reservations --root "$EVALUATION_CHECKOUT"
+```
+
+For primary and second-model checkouts, this reports prior, retained,
+proposed and inclusive limit seconds. It reads the existing lock and fails
+while a writer holds it. The panel uses its existing admission path, which
+can examine retained suites for reuse. Job startup repeats the budget check
+under the exclusive lock and publishes the new reservation if it passes.
+
 ## Ordinary bounded batch execution
 
 The prepared [batch file](../../scripts/evaluation/evaluation.sbatch) requests one

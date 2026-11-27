@@ -702,7 +702,171 @@ class EvaluationRuntimeTests(unittest.TestCase):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             with self.assertRaises(BlockingIOError):
                 self.execute()
+            with self.assertRaises(BlockingIOError):
+                runtime.check_reservations(self.root)
         self.assertEqual(self.models, [])
+
+    def retain_predecessor(self, job_id="100"):
+        state = self.course / "state"
+        path = state / f"evaluation-job-{job_id}.json"
+        saved = record(
+            state,
+            path.name,
+            {
+                "version": 1,
+                "runtime_sha256": digest("earlier runtime"),
+                "budget_sha256": digest("earlier approved budget"),
+                "job": self.settings["job"] | {"id": job_id},
+            },
+        )
+        (state / "evaluation.lock").touch()
+        return path, {
+            "version": 1,
+            "evidence_type": "evaluation_reservation_accounting",
+            "approved": True,
+            "job_id": job_id,
+            "reservation_sha256": saved["sha256"],
+            "scheduler_accounting_sha256": digest("retained inert accounting"),
+            "terminal_state": "COMPLETED",
+            "exit_code": "0:0",
+            "elapsed_seconds": 384,
+            "reserved_gpu_seconds": 3600,
+        }
+
+    def successor_budget(self, receipts, *, prior=0, cap=7200, bind=True):
+        refs = [
+            record(self.root, f"records/compute/predecessor-{index}.json", receipt)
+            for index, receipt in enumerate(receipts)
+        ]
+        path = self.settings["budget"]["path"]
+        value, _ = read_record(self.root, path)
+        budget = record(
+            self.root,
+            path,
+            value
+            | {
+                "version": 2,
+                "prior_gpu_seconds": prior,
+                "total_gpu_seconds": cap,
+                "predecessor_accounting": refs,
+            },
+        )
+        authority_path = f"{self.gate}/generation-authorization.json"
+        authority, _ = read_record(self.root, authority_path)
+        authority["evidence"] = (
+            [
+                ref
+                for ref in authority["evidence"]
+                if ref["path"] != path and not ref["path"].startswith("records/compute/predecessor-")
+            ]
+            + [budget]
+            + (refs if bind else [])
+        )
+        record(self.root, authority_path, authority)
+        self.settings["budget"] = budget
+        self.rebind()
+
+    def test_successor_counts_exact_terminal_predecessor_once_and_retains_bytes(self):
+        self.startup()
+        old, receipt = self.retain_predecessor()
+        frozen = old.read_bytes()
+        self.successor_budget([receipt])
+        summary = runtime.check_reservations(self.root)
+        self.assertEqual(
+            {k: v for k, v in summary.items() if k != "runtime_sha256"},
+            {
+                "prior_gpu_seconds": 0,
+                "retained_gpu_seconds": 3600,
+                "proposed_gpu_seconds": 3600,
+                "total_gpu_seconds": 7200,
+            },
+        )
+        self.observer.assert_not_called()
+        self.assertFalse((self.root / runtime.BINDING).exists())
+        self.assertEqual(list(old.parent.glob("evaluation-job-*.json")), [old])
+        self.assertEqual(self.execute()["infrastructure_errors"], 0)
+        self.assertEqual(old.read_bytes(), frozen)
+        self.assertTrue((old.parent / "evaluation-job-123.json").is_file())
+        with self.assertRaisesRegex(ValueError, "already bound"):
+            runtime.check_reservations(self.root)
+        with self.assertRaisesRegex(ValueError, "already bound"):
+            self.execute()
+
+    def test_successor_requires_independent_terminal_and_unique_accounting(self):
+        self.startup()
+        old, receipt = self.retain_predecessor()
+        for refs, bind, error in (
+            ([receipt], False, "separately bind"),
+            ([receipt, receipt], True, "duplicate predecessor"),
+            ([receipt | {"terminal_state": "RUNNING"}], True, "approved terminal"),
+            ([receipt | {"approved": False}], True, "approved terminal"),
+            ([receipt | {"reserved_gpu_seconds": 3599}], True, "differs from the retained"),
+            ([receipt | {"reservation_sha256": digest("other bytes")}], True, "differs from the retained"),
+        ):
+            with self.subTest(error=error, refs=refs, bind=bind):
+                self.successor_budget(refs, bind=bind)
+                with self.assertRaisesRegex(ValueError, error):
+                    runtime.check_reservations(self.root)
+                with self.assertRaisesRegex(ValueError, error):
+                    self.execute()
+        self.observer.assert_not_called()
+        self.assertEqual(list(old.parent.glob("evaluation-job-*.json")), [old])
+        self.assertFalse((self.root / runtime.BINDING).exists())
+
+    def test_successor_refuses_missing_extra_and_over_budget_reservations(self):
+        self.startup()
+        old, receipt = self.retain_predecessor()
+        self.successor_budget([receipt])
+        extra, _ = self.retain_predecessor("101")
+        with self.assertRaisesRegex(ValueError, "requires lead reconciliation"):
+            self.execute()
+        extra.unlink()
+        original = old.read_bytes()
+        old.unlink()
+        with self.assertRaisesRegex(ValueError, "approved predecessor is missing"):
+            self.execute()
+        old.write_bytes(original)
+        for prior, cap in ((0, 7199), (3600, 7200)):
+            self.successor_budget([receipt], prior=prior, cap=cap)
+            with self.assertRaisesRegex(ValueError, "budget exhausted"):
+                runtime.check_reservations(self.root)
+            with self.assertRaisesRegex(ValueError, "budget exhausted"):
+                self.execute()
+        self.observer.assert_not_called()
+        self.assertEqual(list(old.parent.glob("evaluation-job-*.json")), [old])
+        self.assertFalse((self.root / runtime.BINDING).exists())
+
+    def test_successor_rechecks_budget_bytes_at_use_time(self):
+        self.startup()
+        old, receipt = self.retain_predecessor()
+        self.successor_budget([receipt])
+        admit = runtime.admitted_runtime
+        budget_path = self.root / self.settings["budget"]["path"]
+        frozen = budget_path.read_bytes()
+
+        def after_admission(root, **options):
+            result = admit(root, **options)
+            budget_path.write_bytes(frozen + b"\n")
+            return result
+
+        with patch.object(runtime, "admitted_runtime", side_effect=after_admission):
+            for action in (runtime.check_reservations, runtime.execute):
+                budget_path.write_bytes(frozen)
+                with self.assertRaisesRegex(ValueError, "reviewed budget changed before"):
+                    action(self.root)
+        self.observer.assert_not_called()
+        self.assertEqual(list(old.parent.glob("evaluation-job-*.json")), [old])
+        self.assertFalse((self.root / runtime.BINDING).exists())
+
+    def test_reservation_metadata_check_refuses_panel_before_authorizing_reuse(self):
+        self.startup()
+        record(self.root, runtime.RUNTIME, self.settings | {"route": "secondary"})
+        with patch.object(
+            runtime, "authorize_secondary", side_effect=AssertionError("panel data read")
+        ) as gate:
+            with self.assertRaisesRegex(ValueError, "limited to primary and second-model"):
+                runtime.check_reservations(self.root)
+        gate.assert_not_called()
 
     def test_checkpoint_bytes_upstream_index_and_symlinks_are_verified(self):
         self.activate()
