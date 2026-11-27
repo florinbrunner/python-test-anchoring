@@ -115,16 +115,51 @@ def _authorize_records(
             timing.append(ref)
     if len(preflights) != 1 or preflights[0].get("launch_authorized") is not True:
         raise ValueError("exactly one reviewed affirmative compute preflight required")
+    from ..data.review_timing import AUTOMATED_RUN_PREFIX, automated
+
+    automated_run = manifest["run_id"].startswith(AUTOMATED_RUN_PREFIX)
+    if automated_run and len(timing) != 1:
+        raise ValueError("registered prospective run requires its automated-review freeze")
     timing_authority = {}
     if timing:
-        from .review_timing import verify
+        from .review_timing import automated_batches, bound, released_batch, verify
 
         if len(timing) != 1:
             raise ValueError("exactly one prospective review timing freeze required")
+        freeze = bound(root, timing[0])
+        if automated(freeze) != automated_run:
+            raise ValueError("automation is reserved for its registered prospective run")
         statuses, _ = verify(root, manifest, timing[0])
-        if "invalidated" in statuses.values():
-            raise ValueError("critical finding stops all remaining affected task-version calls")
         timing_authority = {"review_timing": {"freeze": timing[0]}}
+        if automated(freeze):
+            from .secondary import PRIMARY_EXCLUSION_EVIDENCE, PRIMARY_EXCLUSION_PATH
+
+            exclusion_ref = next((ref for ref in references if ref["path"] == PRIMARY_EXCLUSION_PATH), None)
+            if exclusion_ref is None or bound(root, exclusion_ref) != {
+                "version": 1,
+                "evidence_type": PRIMARY_EXCLUSION_EVIDENCE,
+                "run_id": manifest["run_id"],
+                "manifest_sha256": identity,
+            }:
+                raise ValueError("automated primary generation requires exact panel reuse exclusion")
+            runtime = next(
+                (ref for ref in references if ref["path"] == "config/freeze/evaluation-runtime.json"), None
+            )
+            if runtime is None:
+                raise ValueError("automated review requires an exact reviewed allocation")
+            allocation = bound(root, runtime)
+            if (
+                type(allocation) is not dict
+                or allocation.get("route") != "primary"
+                or allocation.get("approved") is not True
+                or not released_batch(
+                    manifest, automated_batches(freeze, manifest), allocation.get("shards"), statuses
+                )
+            ):
+                raise ValueError("selected automated-review batch has unresolved material evidence")
+            timing_authority["review_timing"]["shards"] = allocation["shards"]
+        elif "invalidated" in statuses.values():
+            raise ValueError("critical finding stops all remaining affected task-version calls")
     return manifest, {
         **timing_authority,
         "authorization_sha256": approval_sha,
@@ -266,6 +301,9 @@ def _run_shard(
     manifest, authority, reused = admit()
     if type(shard) is not int or shard < 0:
         raise ValueError("invalid shard")
+    timing = authority.get("review_timing", {})
+    if "shards" in timing and shard not in timing["shards"]:
+        raise ValueError("shard outside the reviewed automated allocation")
     requests = [row for row in manifest["requests"] if row["shard"] == shard]
     if not requests:
         raise ValueError("shard absent from manifest")

@@ -145,6 +145,13 @@ def collect(
     if plan["evidence_kind"] not in {"fixture", "development", "heldout"}:
         raise ValueError("unrecognized evidence kind")
     manifest, _ = pinned(root, plan["manifest"], limit=MANIFEST_LIMIT)
+    from ..data.review_timing import AUTOMATED_RUN_PREFIX
+
+    automated_run = type(manifest) is dict and str(manifest.get("run_id", "")).startswith(
+        AUTOMATED_RUN_PREFIX
+    )
+    if automated_run and (version != 3 or plan["evidence_kind"] != "heldout"):
+        raise ValueError("registered prospective run requires its automated-review scoring plan")
     secondary = "method_id" in manifest
     if primary_ab_only and (version != 3 or plan["evidence_kind"] != "heldout" or secondary):
         raise ValueError("primary A/B-only scoring requires a version-3 held-out primary plan")
@@ -201,12 +208,19 @@ def collect(
     ):
         raise ValueError("snapshot is not bound to this plan")
     statuses: dict[str, str] = {}
+    automated_batches_for_run = []
     if version == 3:
-        from ..inference.review_timing import verify
+        from ..data.review_timing import automated
+        from ..inference.review_timing import automated_batches, bound, verify
 
         keys(plan["review_timing"], {"freeze", "state"}, "scoring review timing")
         statuses, _ = verify(root, manifest, plan["review_timing"]["freeze"], plan["review_timing"]["state"])
         statuses = {task_id: status for task_id, status in statuses.items() if task_id in tasks}
+        freeze = bound(root, plan["review_timing"]["freeze"])
+        if automated(freeze) != automated_run:
+            raise ValueError("automation is reserved for its registered prospective run")
+        if automated_run:
+            automated_batches_for_run = automated_batches(freeze, manifest)
     generations = _index(snapshot["generations"], "request_id", set(requests))
     assessments = _index(snapshot["assessments"], "request_id", set(requests))
     if not set(assessments) <= set(generations):
@@ -254,6 +268,28 @@ def collect(
         attempt_authority = attempt.get("authority", {})
         if secondary and request["reuse"] is not None:
             _reject_excluded_primary(attempt_authority)
+        timing = attempt_authority.get("review_timing")
+        if (
+            version == 3
+            and (type(timing) is not dict or timing.get("freeze") != plan["review_timing"]["freeze"])
+        ) or (version != 3 and timing is not None):
+            raise ValueError("prospective timing must bind original attempt and scoring plan")
+        if automated_batches_for_run:
+            from ..inference.review_timing import released_batch
+
+            shards = timing.get("shards")
+            released = released_batch(manifest, automated_batches_for_run, shards, statuses)
+            if request["shard"] not in shards:
+                raise ValueError("attempt is outside its frozen automated-review batch")
+            if not released:
+                status = statuses[request["task_id"]]
+                cell.update(status="validation_pending" if status == "released" else status)
+                continue
+            verified, exact_authority = _context(root, plan["response_context"])
+            if verified != manifest or attempt_authority != exact_authority:
+                raise ValueError(
+                    "automated-review attempt differs from its original allocation authorization"
+                )
         # Bound and reject symlinks before the existing exact completion reader.
         for name in ("receipt.json", "backend-output.json"):
             file = ordinary(root, f"{row['directory']}/{name}")
@@ -276,13 +312,11 @@ def collect(
             if receipt["status"] != "completed"
             else "assessment_missing",
         )
-        timing = attempt_authority.get("review_timing")
         if (
             version == 3
-            and (type(timing) is not dict or timing.get("freeze") != plan["review_timing"]["freeze"])
-        ) or (version != 3 and timing is not None):
-            raise ValueError("prospective timing must bind original attempt and scoring plan")
-        if version == 3 and any(status != "released" for status in statuses.values()):
+            and not automated_batches_for_run
+            and any(status != "released" for status in statuses.values())
+        ):
             status = statuses[request["task_id"]]
             cell.update(status="validation_pending" if status == "released" else status, score=None)
             continue

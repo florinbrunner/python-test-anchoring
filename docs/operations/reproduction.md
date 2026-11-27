@@ -31,6 +31,16 @@ headline. The existing metric, seed pairing, bootstrap and interpretation rule
 apply. T072 covers independent A/B replay. Assertion audit, C/D and secondary
 analyses, the final package and sign-off have their own requirements.
 
+For the specifically registered November 27 prospective Llama A/B run, use a
+version-3 scoring plan with the version-2 review timing freeze and current
+version-2 disposition snapshot. The snapshot identifies the same frozen
+automated qualification or exact blinded flag resolution used for generation.
+The collector checks the entire frozen allocation before accessing backend
+output or suites. An eligible allocation must replay against its own original
+generation authorization from its retained checkout. Keep other allocations'
+artifacts outside that snapshot. A partial replay cannot produce the 600-cell
+headline.
+
 ## Inert fixture rehearsal
 
 Use the pinned development environment described in
