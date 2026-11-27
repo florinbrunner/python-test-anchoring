@@ -2641,5 +2641,37 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T084",
+    "title": "Replay the prospective primary A/B estimate across independently verified allocations",
+    "lane": "analysis",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T071",
+      "T081",
+      "T082",
+      "T083"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/scoring/artifacts.py",
+      "src/test_anchoring/scoring/batches.py",
+      "scripts/scoring/__main__.py",
+      "tests/scoring/test_artifacts.py",
+      "tests/scoring/test_batches.py",
+      "tests/reproduction/test_cli.py",
+      "docs/operations/artifact-scoring.md",
+      "docs/operations/reproduction.md"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Build a read-only exact replay over the prospective T082 manifest and its original allocation checkouts. Reuse the existing verified artifact collector per allocation, with the original review freeze, disposition, response and execution authority, and immutable attempt and assessment receipts. Bind each retained allocation root and permission to the corresponding ordered, disjoint frozen shard set. Keep historical single-allocation paths and outcomes under their original rules.",
+      "Verify identical manifest and current review bindings across selected allocations. Refuse duplicate, wrong-allocation, foreign-run and stale authorities before opening unqualified outcomes. Leave missing, flagged and unreleased cells in the fixed denominator and refuse a final headline until all 100 tasks and 600 A/B cells are resolved. Reuse the existing paired estimator, attribution and decision rule. Keep prospective outputs excluded from matched-panel reuse.",
+      "Exercise current scoring boundaries with inert separate-allocation fixtures, complete and incomplete compositions, and refusal cases. Do not activate assessment or generation, open real outcomes, execute generated Python, launch jobs, download models, or spend. Run make check and make audit and obtain independent exact-head review."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
