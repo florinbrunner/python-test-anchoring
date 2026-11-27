@@ -55106,6 +55106,50 @@
         "submission": null,
         "task": "T085"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795780119,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "289a94c6-1c25-45cd-ad8b-5ac96b76ad5c",
+          "base": "main",
+          "epoch": 1,
+          "head": "7394f47903d0b56ef4f6c8631178f85459e503d7",
+          "merge_commit": "ffbc833faecb7196d4ba58826c7ba6793d9a9d4c",
+          "merged": false,
+          "pr": 230,
+          "same_repository": true,
+          "state": "open",
+          "task": "T085"
+        },
+        "op": "b901ba71-84cf-4fdf-b792-b91855b46314",
+        "pr": 230,
+        "session": "289a94c6-1c25-45cd-ad8b-5ac96b76ad5c",
+        "task": "T085"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795782909,
+          "progress": "claimed",
+          "session": "289a94c6-1c25-45cd-ad8b-5ac96b76ad5c",
+          "started_at": 1795779309
+        },
+        "op": "b901ba71-84cf-4fdf-b792-b91855b46314",
+        "state": "review",
+        "submission": {
+          "head": "7394f47903d0b56ef4f6c8631178f85459e503d7",
+          "pr": 230,
+          "submitted_at": 1795780119
+        },
+        "task": "T085"
+      }
     }
   ],
   "intake": {
@@ -93391,6 +93435,28 @@
         "task": "_intake"
       }
     },
+    "b901ba71-84cf-4fdf-b792-b91855b46314": {
+      "fingerprint": "692a02ebc9a8f43b16b1172c70d617e3dda984f30bb767b90608f6208944f40a",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795782909,
+          "progress": "claimed",
+          "session": "289a94c6-1c25-45cd-ad8b-5ac96b76ad5c",
+          "started_at": 1795779309
+        },
+        "op": "b901ba71-84cf-4fdf-b792-b91855b46314",
+        "state": "review",
+        "submission": {
+          "head": "7394f47903d0b56ef4f6c8631178f85459e503d7",
+          "pr": 230,
+          "submitted_at": 1795780119
+        },
+        "task": "T085"
+      }
+    },
     "b90c4d6c-512e-4e1e-91e9-e7659ad6b8f1": {
       "fingerprint": "3142b0a8f571cda8089cca77f18d4a0ac84fe1c9668842be2abdfe59d8617bb8",
       "result": {
@@ -112620,8 +112686,12 @@
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "7394f47903d0b56ef4f6c8631178f85459e503d7",
+        "pr": 230,
+        "submitted_at": 1795780119
+      },
       "title": "Prepare released held-out allocation assessment and scoring handoff"
     }
   }
