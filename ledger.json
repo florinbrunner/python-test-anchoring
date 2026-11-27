@@ -43185,6 +43185,50 @@
         "op": "0be10073-9363-47a1-913f-193a8ec04689",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795766028,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "35a0de5d-6915-440e-9764-bec171cc4a46",
+          "base": "main",
+          "epoch": null,
+          "head": "dd8e4ec11fca8d8c27a9a0130e620f553918ae59",
+          "merge_commit": "da53fae9d1e53e890f002bbbb829dcfa02f98bcc",
+          "merged": false,
+          "pr": 222,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "dd8e4ec11fca8d8c27a9a0130e620f553918ae59",
+        "note": "Fresh reviewer verified the whole catalog diff and simulated sync from the real ledger. All 81 existing records and T014 authority are unchanged; T082 alone is added and ready. Exact-head ADMIN governance simulation passed. Satisfies the owner-approved prospective A/B scope, with no retrospective release, changed scientific endpoints or compute authority.",
+        "op": "2642a60b-5693-43b3-b7a6-3eeff931547b",
+        "pr": 222,
+        "session": "1aa08fc1-71a0-4e49-9423-094a58fb5d88",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "2642a60b-5693-43b3-b7a6-3eeff931547b",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795766028,
+          "fix_rounds": 0,
+          "head": "dd8e4ec11fca8d8c27a9a0130e620f553918ae59",
+          "note": "Fresh reviewer verified the whole catalog diff and simulated sync from the real ledger. All 81 existing records and T014 authority are unchanged; T082 alone is added and ready. Exact-head ADMIN governance simulation passed. Satisfies the owner-approved prospective A/B scope, with no retrospective release, changed scientific endpoints or compute authority.",
+          "pr": 222,
+          "recoveries": 0,
+          "session": "1aa08fc1-71a0-4e49-9423-094a58fb5d88",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -52531,6 +52575,26 @@
         },
         "op": "2609c182-92bd-4fc6-b6f8-7cee97f5c65b",
         "task": "_intake"
+      }
+    },
+    "2642a60b-5693-43b3-b7a6-3eeff931547b": {
+      "fingerprint": "01c5dcd0ff65cb208d153c149f8d345041d440e5fd99fa43b51e178cea0b9074",
+      "result": {
+        "action": "review",
+        "op": "2642a60b-5693-43b3-b7a6-3eeff931547b",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795766028,
+          "fix_rounds": 0,
+          "head": "dd8e4ec11fca8d8c27a9a0130e620f553918ae59",
+          "note": "Fresh reviewer verified the whole catalog diff and simulated sync from the real ledger. All 81 existing records and T014 authority are unchanged; T082 alone is added and ready. Exact-head ADMIN governance simulation passed. Satisfies the owner-approved prospective A/B scope, with no retrospective release, changed scientific endpoints or compute authority.",
+          "pr": 222,
+          "recoveries": 0,
+          "session": "1aa08fc1-71a0-4e49-9423-094a58fb5d88",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "26ab2495-539b-4ac6-af30-98e94d904c15": {
@@ -95520,6 +95584,18 @@
       "recoveries": 0,
       "session": "e2511fc1-6263-46a1-ac54-f01eba34787b",
       "task": "T081",
+      "verdict": "accept"
+    },
+    "222": {
+      "actor": "florinbrunner",
+      "at": 1795766028,
+      "fix_rounds": 0,
+      "head": "dd8e4ec11fca8d8c27a9a0130e620f553918ae59",
+      "note": "Fresh reviewer verified the whole catalog diff and simulated sync from the real ledger. All 81 existing records and T014 authority are unchanged; T082 alone is added and ready. Exact-head ADMIN governance simulation passed. Satisfies the owner-approved prospective A/B scope, with no retrospective release, changed scientific endpoints or compute authority.",
+      "pr": 222,
+      "recoveries": 0,
+      "session": "1aa08fc1-71a0-4e49-9423-094a58fb5d88",
+      "task": "ADMIN",
       "verdict": "accept"
     },
     "32": {
