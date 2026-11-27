@@ -42610,6 +42610,31 @@
         "task": "_catalog",
         "task_count": 81
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795745580,
+      "command": {
+        "action": "claim",
+        "op": "9cc1b056-75bd-4cbe-a05b-4bd43a35dbb6",
+        "session": "e997fc24-d3af-45e4-bfc3-666f81f88936",
+        "task": "T081"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795749180,
+          "progress": "claimed",
+          "session": "e997fc24-d3af-45e4-bfc3-666f81f88936",
+          "started_at": 1795745580
+        },
+        "op": "9cc1b056-75bd-4cbe-a05b-4bd43a35dbb6",
+        "state": "leased",
+        "submission": null,
+        "task": "T081"
+      }
     }
   ],
   "intake": {
@@ -75448,6 +75473,24 @@
         "task": "_intake"
       }
     },
+    "9cc1b056-75bd-4cbe-a05b-4bd43a35dbb6": {
+      "fingerprint": "37e79e8b033a8ee28708c0f138c11b4536b2d44af091262ab70dc629cc8f3688",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795749180,
+          "progress": "claimed",
+          "session": "e997fc24-d3af-45e4-bfc3-666f81f88936",
+          "started_at": 1795745580
+        },
+        "op": "9cc1b056-75bd-4cbe-a05b-4bd43a35dbb6",
+        "state": "leased",
+        "submission": null,
+        "task": "T081"
+      }
+    },
     "9cf94b8b-1781-40cb-a77b-b8a13c4e7d9f": {
       "fingerprint": "0c5f003374855a9933d280c3578a170f4ec4c7c89f149299ab6202da3cddda02",
       "result": {
@@ -98827,19 +98870,25 @@
         "T013",
         "T047"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T081",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795749180,
+        "progress": "claimed",
+        "session": "e997fc24-d3af-45e4-bfc3-666f81f88936",
+        "started_at": 1795745580
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [
         "inference-runtime"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Reconcile immutable prior evaluation reservations across approved budgets"
     }
