@@ -45906,6 +45906,31 @@
         "task": "_catalog",
         "task_count": 82
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795768417,
+      "command": {
+        "action": "claim",
+        "op": "f363306a-91ba-47ed-8c4a-50fbdb3fb702",
+        "session": "5ad72f51-e1fb-41d7-ac76-5102471f11ab",
+        "task": "T082"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795772017,
+          "progress": "claimed",
+          "session": "5ad72f51-e1fb-41d7-ac76-5102471f11ab",
+          "started_at": 1795768417
+        },
+        "op": "f363306a-91ba-47ed-8c4a-50fbdb3fb702",
+        "state": "leased",
+        "submission": null,
+        "task": "T082"
+      }
     }
   ],
   "intake": {
@@ -94621,6 +94646,24 @@
         "task": "_review"
       }
     },
+    "f363306a-91ba-47ed-8c4a-50fbdb3fb702": {
+      "fingerprint": "d3ff5743b4c38276516b2a0bbe7c5836b1776868ae3969a55abfa54b63f737dd",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795772017,
+          "progress": "claimed",
+          "session": "5ad72f51-e1fb-41d7-ac76-5102471f11ab",
+          "started_at": 1795768417
+        },
+        "op": "f363306a-91ba-47ed-8c4a-50fbdb3fb702",
+        "state": "leased",
+        "submission": null,
+        "task": "T082"
+      }
+    },
     "f366377b-6a24-40a0-b416-943d0727d252": {
       "fingerprint": "28edad3943f396b68a2bcbaafbeb546fd9650f071a4dde3a56a78933a44a368a",
       "result": {
@@ -102573,17 +102616,23 @@
         "T076",
         "T080"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T082",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795772017,
+        "progress": "claimed",
+        "session": "5ad72f51-e1fb-41d7-ac76-5102471f11ab",
+        "started_at": 1795768417
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Admit prospectively frozen A/B runs from exact automated qualification"
     }
