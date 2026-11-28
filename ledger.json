@@ -67979,6 +67979,50 @@
         },
         "task": "T090"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795900478,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "73af00ce-25cb-453f-9758-c57c37caf611",
+          "base": "main",
+          "epoch": 1,
+          "head": "b0ab0cdadcd89eadedc4b4699ca35de93813e699",
+          "merge_commit": "f882357a9a1eb0fd007ff44cec80d364f54735be",
+          "merged": false,
+          "pr": 240,
+          "same_repository": true,
+          "state": "open",
+          "task": "T090"
+        },
+        "head": "b0ab0cdadcd89eadedc4b4699ca35de93813e699",
+        "note": "Independent review verified the one-file sanitized provenance scope, all 161 archive members, exact recovered v2 qualification and cleanup controls, six released request identities, 12 isolated exact receipt bindings and all six unchanged-rule forbidden zeros. Verified published plan/snapshot and independent acceptance identities. Added the missing verified PR task metadata without changing the code head. No blocking findings; complete required checks before merging.",
+        "op": "aad5a805-a686-4275-be2d-bf9c8b70c851",
+        "pr": 240,
+        "session": "69473af9-47a5-4a45-a55c-b6fb20c5455e",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "aad5a805-a686-4275-be2d-bf9c8b70c851",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795900478,
+          "fix_rounds": 0,
+          "head": "b0ab0cdadcd89eadedc4b4699ca35de93813e699",
+          "note": "Independent review verified the one-file sanitized provenance scope, all 161 archive members, exact recovered v2 qualification and cleanup controls, six released request identities, 12 isolated exact receipt bindings and all six unchanged-rule forbidden zeros. Verified published plan/snapshot and independent acceptance identities. Added the missing verified PR task metadata without changing the code head. No blocking findings; complete required checks before merging.",
+          "pr": 240,
+          "recoveries": 0,
+          "session": "69473af9-47a5-4a45-a55c-b6fb20c5455e",
+          "task": "T090",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -104742,6 +104786,26 @@
         "task": "_intake"
       }
     },
+    "aad5a805-a686-4275-be2d-bf9c8b70c851": {
+      "fingerprint": "cd673cae6d236677935e34ab07a4abacfbc8facb603b386a36517b328fd6321b",
+      "result": {
+        "action": "review",
+        "op": "aad5a805-a686-4275-be2d-bf9c8b70c851",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795900478,
+          "fix_rounds": 0,
+          "head": "b0ab0cdadcd89eadedc4b4699ca35de93813e699",
+          "note": "Independent review verified the one-file sanitized provenance scope, all 161 archive members, exact recovered v2 qualification and cleanup controls, six released request identities, 12 isolated exact receipt bindings and all six unchanged-rule forbidden zeros. Verified published plan/snapshot and independent acceptance identities. Added the missing verified PR task metadata without changing the code head. No blocking findings; complete required checks before merging.",
+          "pr": 240,
+          "recoveries": 0,
+          "session": "69473af9-47a5-4a45-a55c-b6fb20c5455e",
+          "task": "T090",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "aaeb0e08-9fd1-4907-8c31-7a08ba4da6ac": {
       "fingerprint": "f8d0d1930280d758ff99f22d7b5f7e90aeaf880a0f0a0365cdde4e3ded22bdaf",
       "result": {
@@ -122111,6 +122175,18 @@
       "recoveries": 0,
       "session": "ad9f040c-6f1c-4916-82b0-55b6dc1f9093",
       "task": "T089",
+      "verdict": "accept"
+    },
+    "240": {
+      "actor": "florinbrunner",
+      "at": 1795900478,
+      "fix_rounds": 0,
+      "head": "b0ab0cdadcd89eadedc4b4699ca35de93813e699",
+      "note": "Independent review verified the one-file sanitized provenance scope, all 161 archive members, exact recovered v2 qualification and cleanup controls, six released request identities, 12 isolated exact receipt bindings and all six unchanged-rule forbidden zeros. Verified published plan/snapshot and independent acceptance identities. Added the missing verified PR task metadata without changing the code head. No blocking findings; complete required checks before merging.",
+      "pr": 240,
+      "recoveries": 0,
+      "session": "69473af9-47a5-4a45-a55c-b6fb20c5455e",
+      "task": "T090",
       "verdict": "accept"
     },
     "32": {
