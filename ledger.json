@@ -58393,6 +58393,27 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795829607,
+      "command": {
+        "action": "release",
+        "epoch": 4,
+        "note": "Updated current private pilot-submission HANDOFF with verified Nov 27 7:57 p.m. ET scheduler snapshot (two campaign jobs terminal, five pending, exact generation unverified) and returned CPU prompt (six successor slots held). No tracked source or submission payload changes. Final cutoff and human delivery evidence remain open.",
+        "op": "56149651-6bd8-41a1-bec7-3c432b72ee32",
+        "session": "6587f850-3229-4fea-b640-62738ec66bc6",
+        "task": "T079"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 4,
+        "lease": null,
+        "op": "56149651-6bd8-41a1-bec7-3c432b72ee32",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
     }
   ],
   "intake": {
@@ -77755,6 +77776,18 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "56149651-6bd8-41a1-bec7-3c432b72ee32": {
+      "fingerprint": "a1f5d6fb95c6b9f16c98219168498dc188b935a738b7f261694c86205d39d7a7",
+      "result": {
+        "action": "release",
+        "epoch": 4,
+        "lease": null,
+        "op": "56149651-6bd8-41a1-bec7-3c432b72ee32",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
       }
     },
     "561d9e19-51c0-45ff-91ca-6b0c1b3b5ef0": {
@@ -115979,19 +116012,13 @@
       "id": "T079",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795833160,
-        "progress": "claimed",
-        "session": "6587f850-3229-4fea-b640-62738ec66bc6",
-        "started_at": 1795829560
-      },
+      "lease": null,
       "milestone": "M4",
       "priority": "P0",
       "resources": [
         "deadline-evidence-package"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare the December 3 evidence package at the approved cutoff"
     },
