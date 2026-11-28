@@ -64677,6 +64677,50 @@
         "submission": null,
         "task": "T088"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795896132,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "3769ebad-6596-492e-a4f2-169c8fc90c37",
+          "base": "main",
+          "epoch": 1,
+          "head": "2c7036bce5d785e7c6de2b28bc802b01fe0a3b95",
+          "merge_commit": "c0f5535fff2d03331c48fdc7cafcee7e3fd11020",
+          "merged": false,
+          "pr": 237,
+          "same_repository": true,
+          "state": "open",
+          "task": "T088"
+        },
+        "op": "55706b09-321f-4e1c-a6b1-fe167c1b9b1e",
+        "pr": 237,
+        "session": "3769ebad-6596-492e-a4f2-169c8fc90c37",
+        "task": "T088"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795899696,
+          "progress": "All seven official score replays passed. Verified private archive and exact review sidecars are retained, 498 determinate and 96 attribution-unresolved. Project checks and dependency audit passed.",
+          "session": "3769ebad-6596-492e-a4f2-169c8fc90c37",
+          "started_at": 1795892777
+        },
+        "op": "55706b09-321f-4e1c-a6b1-fe167c1b9b1e",
+        "state": "review",
+        "submission": {
+          "head": "2c7036bce5d785e7c6de2b28bc802b01fe0a3b95",
+          "pr": 237,
+          "submitted_at": 1795896132
+        },
+        "task": "T088"
+      }
     }
   ],
   "intake": {
@@ -83768,6 +83812,28 @@
         "state": "leased",
         "submission": null,
         "task": "T055"
+      }
+    },
+    "55706b09-321f-4e1c-a6b1-fe167c1b9b1e": {
+      "fingerprint": "d9e7ee1196c7ca6cf64bedc5f0e5a30fad06322208dde283ddf28845585cd0ef",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795899696,
+          "progress": "All seven official score replays passed. Verified private archive and exact review sidecars are retained, 498 determinate and 96 attribution-unresolved. Project checks and dependency audit passed.",
+          "session": "3769ebad-6596-492e-a4f2-169c8fc90c37",
+          "started_at": 1795892777
+        },
+        "op": "55706b09-321f-4e1c-a6b1-fe167c1b9b1e",
+        "state": "review",
+        "submission": {
+          "head": "2c7036bce5d785e7c6de2b28bc802b01fe0a3b95",
+          "pr": 237,
+          "submitted_at": 1795896132
+        },
+        "task": "T088"
       }
     },
     "559b1cd6-73df-4100-8036-f81801b7b89d": {
@@ -123106,8 +123172,12 @@
       "resources": [
         "held-out-assessment-execution"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "2c7036bce5d785e7c6de2b28bc802b01fe0a3b95",
+        "pr": 237,
+        "submitted_at": 1795896132
+      },
       "title": "Run the authorized isolated assessment of the seven released original A/B allocations"
     }
   }
