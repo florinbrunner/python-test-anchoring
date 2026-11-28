@@ -67822,6 +67822,50 @@
         },
         "task": "T089"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795899622,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "a012a36e-a4ca-4cc8-a4a7-7188f6b645cf",
+          "base": "main",
+          "epoch": 1,
+          "head": "726718ed5e8c9b5dd8f6e5e34b7407dd337a10f0",
+          "merge_commit": "5b831907827d1a133a485a5acd697a45db702b7f",
+          "merged": false,
+          "pr": 239,
+          "same_repository": true,
+          "state": "open",
+          "task": "T089"
+        },
+        "head": "726718ed5e8c9b5dd8f6e5e34b7407dd337a10f0",
+        "note": "Verified the scope-only provenance diff, all eight artifact pins and 210 custody members. Independent frozen-source review checked 47 material pairs and every eligible proof class; read-only replay retains original snapshots and applies exactly 96 supported annotations through the unchanged score rule. The reviewed private accounting covers 594 distinct originals, retains the six successor slots and all 600 planned cells, and computes no primary headline. Full 682-test local check and dependency audit passed. No blocking findings.",
+        "op": "a1c874ee-fd98-4e86-81c1-ab04d3d521d8",
+        "pr": 239,
+        "session": "ad9f040c-6f1c-4916-82b0-55b6dc1f9093",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "a1c874ee-fd98-4e86-81c1-ab04d3d521d8",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795899622,
+          "fix_rounds": 0,
+          "head": "726718ed5e8c9b5dd8f6e5e34b7407dd337a10f0",
+          "note": "Verified the scope-only provenance diff, all eight artifact pins and 210 custody members. Independent frozen-source review checked 47 material pairs and every eligible proof class; read-only replay retains original snapshots and applies exactly 96 supported annotations through the unchanged score rule. The reviewed private accounting covers 594 distinct originals, retains the six successor slots and all 600 planned cells, and computes no primary headline. Full 682-test local check and dependency audit passed. No blocking findings.",
+          "pr": 239,
+          "recoveries": 0,
+          "session": "ad9f040c-6f1c-4916-82b0-55b6dc1f9093",
+          "task": "T089",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -103099,6 +103143,26 @@
         "task": "_intake"
       }
     },
+    "a1c874ee-fd98-4e86-81c1-ab04d3d521d8": {
+      "fingerprint": "b1bff254d68006098c3b2f6ddbc6ee51bc57c280c5a3f4882830b011a20b012b",
+      "result": {
+        "action": "review",
+        "op": "a1c874ee-fd98-4e86-81c1-ab04d3d521d8",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795899622,
+          "fix_rounds": 0,
+          "head": "726718ed5e8c9b5dd8f6e5e34b7407dd337a10f0",
+          "note": "Verified the scope-only provenance diff, all eight artifact pins and 210 custody members. Independent frozen-source review checked 47 material pairs and every eligible proof class; read-only replay retains original snapshots and applies exactly 96 supported annotations through the unchanged score rule. The reviewed private accounting covers 594 distinct originals, retains the six successor slots and all 600 planned cells, and computes no primary headline. Full 682-test local check and dependency audit passed. No blocking findings.",
+          "pr": 239,
+          "recoveries": 0,
+          "session": "ad9f040c-6f1c-4916-82b0-55b6dc1f9093",
+          "task": "T089",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "a2609d47-72ec-46a7-a7e4-c215d88b1571": {
       "fingerprint": "114d368c11ad838ff9e1aa8a4f0c9f295d9376acb32a65b3893d965add385147",
       "result": {
@@ -121860,6 +121924,18 @@
       "recoveries": 0,
       "session": "b0416e84-0f31-42e8-a326-18239c971686",
       "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "239": {
+      "actor": "florinbrunner",
+      "at": 1795899622,
+      "fix_rounds": 0,
+      "head": "726718ed5e8c9b5dd8f6e5e34b7407dd337a10f0",
+      "note": "Verified the scope-only provenance diff, all eight artifact pins and 210 custody members. Independent frozen-source review checked 47 material pairs and every eligible proof class; read-only replay retains original snapshots and applies exactly 96 supported annotations through the unchanged score rule. The reviewed private accounting covers 594 distinct originals, retains the six successor slots and all 600 planned cells, and computes no primary headline. Full 682-test local check and dependency audit passed. No blocking findings.",
+      "pr": 239,
+      "recoveries": 0,
+      "session": "ad9f040c-6f1c-4916-82b0-55b6dc1f9093",
+      "task": "T089",
       "verdict": "accept"
     },
     "32": {
