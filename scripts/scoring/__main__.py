@@ -20,7 +20,7 @@ def main(*, estimate: bool = False) -> None:
     parser.add_argument("--snapshot")
     parser.add_argument("--reviewed-snapshot-sha256")
     if estimate:
-        mode.add_argument("--campaign", help="Replay from the pinned index of original A/B allocations.")
+        mode.add_argument("--campaign", help="Replay the pinned index of held-out A/B allocations.")
         parser.add_argument("--reviewed-campaign-sha256")
     parser.add_argument(
         "--primary-ab-only",

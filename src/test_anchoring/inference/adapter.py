@@ -116,8 +116,12 @@ def _authorize_records(
     if len(preflights) != 1 or preflights[0].get("launch_authorized") is not True:
         raise ValueError("exactly one reviewed affirmative compute preflight required")
     from ..data.review_timing import AUTOMATED_RUN_PREFIX, automated
+    from .primary_successor import RUN_ID as SUCCESSOR_RUN_ID
 
-    automated_run = manifest["run_id"].startswith(AUTOMATED_RUN_PREFIX)
+    successor = manifest["run_id"] == SUCCESSOR_RUN_ID
+    automated_run = successor or manifest["run_id"].startswith(AUTOMATED_RUN_PREFIX)
+    if successor and gate != GATES["evaluation"]:
+        raise ValueError("Mbpp/56 successor requires its owned primary evaluation gate")
     if automated_run and len(timing) != 1:
         raise ValueError("registered prospective run requires its automated-review freeze")
     timing_authority = {}
@@ -127,11 +131,11 @@ def _authorize_records(
         if len(timing) != 1:
             raise ValueError("exactly one prospective review timing freeze required")
         freeze = bound(root, timing[0])
-        if automated(freeze) != automated_run:
+        if (successor or automated(freeze)) != automated_run:
             raise ValueError("automation is reserved for its registered prospective run")
         statuses, _ = verify(root, manifest, timing[0])
         timing_authority = {"review_timing": {"freeze": timing[0]}}
-        if automated(freeze):
+        if automated_run:
             from .secondary import PRIMARY_EXCLUSION_EVIDENCE, PRIMARY_EXCLUSION_PATH
 
             exclusion_ref = next((ref for ref in references if ref["path"] == PRIMARY_EXCLUSION_PATH), None)

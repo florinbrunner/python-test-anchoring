@@ -162,6 +162,7 @@ def collect(
     snapshot_sha256: str,
     *,
     primary_ab_only: bool = False,
+    primary_successor: bool = False,
     execution_bindings: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Inspect an externally reviewed snapshot, including absent expected cells.
@@ -184,10 +185,15 @@ def collect(
         raise ValueError("unrecognized evidence kind")
     manifest, _ = pinned(root, plan["manifest"], limit=MANIFEST_LIMIT)
     from ..data.review_timing import AUTOMATED_RUN_PREFIX
+    from ..inference.primary_successor import RUN_ID as SUCCESSOR_RUN_ID
+    from ..inference.primary_successor import TASK_ID as SUCCESSOR_TASK
+    from ..inference.primary_successor import assessment_material
 
-    automated_run = type(manifest) is dict and str(manifest.get("run_id", "")).startswith(
-        AUTOMATED_RUN_PREFIX
-    )
+    run_id = manifest.get("run_id") if type(manifest) is dict else None
+    successor = run_id == SUCCESSOR_RUN_ID
+    automated_run = successor or str(run_id).startswith(AUTOMATED_RUN_PREFIX)
+    if successor != primary_successor or (successor and not primary_ab_only):
+        raise ValueError("Mbpp/56 successor may only be collected in the primary A/B replay")
     if automated_run and (version != 3 or plan["evidence_kind"] != "heldout"):
         raise ValueError("registered prospective run requires its automated-review scoring plan")
     secondary = "method_id" in manifest
@@ -220,15 +226,21 @@ def collect(
     manifest_sha = digest(manifest)
     requests = {r["request_id"]: r for r in manifest["requests"]}
     tasks = {r["task_id"] for r in requests.values()}
-    if primary_ab_only and (
-        manifest["model"]["id"] != PRIMARY_MODEL
-        or len(tasks) != 100
-        or len(requests) != 100 * len(CONDITIONS) * len(PRIMARY_SEEDS)
-        or {r["seed"] for r in requests.values()} != set(PRIMARY_SEEDS)
+    if (
+        primary_ab_only
+        and not successor
+        and (
+            manifest["model"]["id"] != PRIMARY_MODEL
+            or len(tasks) != 100
+            or len(requests) != 100 * len(CONDITIONS) * len(PRIMARY_SEEDS)
+            or {r["seed"] for r in requests.values()} != set(PRIMARY_SEEDS)
+        )
     ):
         # The manifest validator enforces unique cells and all seeds for each task/condition.
         raise ValueError("primary A/B-only scoring requires the full 1,200-cell held-out Llama manifest")
     implementations = _implementations(plan["implementations"], tasks)
+    if successor and implementations[SUCCESSOR_TASK] != assessment_material(root)[0]:
+        raise ValueError("assessment does not bind the repaired Mbpp/56 reference and B1")
     snapshot, _ = pinned(root, {"path": snapshot_path, "sha256": snapshot_sha256})
     keys(snapshot, {"version", "plan_sha256", "generations", "assessments"}, "reviewed snapshot")
     if (
@@ -247,7 +259,7 @@ def collect(
         statuses, _ = verify(root, manifest, plan["review_timing"]["freeze"], plan["review_timing"]["state"])
         statuses = {task_id: status for task_id, status in statuses.items() if task_id in tasks}
         freeze = bound(root, plan["review_timing"]["freeze"])
-        if automated(freeze) != automated_run:
+        if (successor or automated(freeze)) != automated_run:
             raise ValueError("automation is reserved for its registered prospective run")
         if automated_run:
             automated_batches_for_run = automated_batches(freeze, manifest)

@@ -377,3 +377,26 @@ and the separate oracle requirement retain their existing scope.
 
 [automated-decision]: ../../records/curation/automated-review-amendment/decision.json
 [automated-qualification]: ../../records/curation/automated-review-amendment/qualification.json
+
+## Mbpp/56 prospective reference and B1 repair (November 27, 2026)
+
+Florin approved a repair for Mbpp/56 only in the native Codex conversation
+`01a21e1c-5fab-70f0-baf2-02efa17abe50`, user item
+`01a21f1d-68a8-7d01-bdd1-1aefc49ad8be`. The isolated rebuild reproduced the
+decimal-conversion failure on a valid in-domain input. Version 2 removes the
+decimal string conversion and preserves the public contract, the B1
+double-reversal fault, the original witness, and all 128 original inputs. The
+isolated qualification records 135 matching observations for each listing,
+including a 4,301-digit control and clean shutdown. The original source, material
+version, and failure evidence remain in custody.
+
+The seven already authorized prospective allocations, their 594 requests, and
+their review and scoring evidence keep their original identities. The six
+already held Mbpp/56 slots remain in the primary denominator. A distinct
+successor may fill those slots with version 2 at A/B × seeds 11, 22, and 33
+after exact tokenizer rendering, an outcome-blind human disposition and a
+separate approved run budget. Repair and qualification alone grant no
+generation or outcome access. The lineage replay requires all 600 logical
+observations under their own evidence and release records before applying the
+unchanged paired estimator. The successor's outputs cannot serve as matched-panel
+comparators.

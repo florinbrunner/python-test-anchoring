@@ -7,6 +7,7 @@ scientific verdict is supplied here.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from .contracts import HUMANS, DataTask, exact_keys, text
@@ -145,7 +146,9 @@ def qualification_flag(basis: Any, task_id: str, material: str, split: str) -> s
     return row["flag"]
 
 
-def automated_disposition(task: DataTask, row: Any, flag: str | None, resolution: Any) -> str:
+def automated_disposition(
+    task: DataTask, row: Any, flag: str | None, resolution: Any, *, material_version: int | None = None
+) -> str:
     """Release qualified material, with explicit blinded decisions for any flags."""
     legacy = {k: v for k, v in row.items() if k not in {"material_flag", "human_resolution"}}
     status = disposition(task, legacy)
@@ -163,6 +166,9 @@ def automated_disposition(task: DataTask, row: Any, flag: str | None, resolution
         return "released"
     if resolution is None or legacy["disputes_resolved"] is not True:
         return "validation_pending"
+    native = material_version is not None
+    if material_version is None:
+        material_version = 2 if row["task_id"] == "Mbpp/116" else 1
     exact_keys(
         resolution,
         {
@@ -172,29 +178,39 @@ def automated_disposition(task: DataTask, row: Any, flag: str | None, resolution
             "material_sha256",
             "flag",
             "human",
-            "evidence_url",
             "decisions",
-        },
+        }
+        | ({"native_evidence"} if native else {"evidence_url"}),
         "automated review flag resolution",
     )
     exact_keys(
         resolution["decisions"], {"specification_domain", "reference", "defect", "witness"}, "flag verdicts"
     )
+    if native:
+        source = resolution["native_evidence"]
+        exact_keys(source, {"thread", "turn", "item"}, "native human evidence")
+        evidence_bound = all(
+            type(value) is str
+            and re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", value)
+            for value in source.values()
+        )
+    else:
+        url = resolution["evidence_url"]
+        evidence_bound = type(url) is str and url.startswith(
+            "https://github.com/florinbrunner/python-test-anchoring/"
+        )
     if (
         type(resolution["version"]) is not int
         or resolution["version"] != 1
         or type(resolution["material_version"]) is not int
-        or resolution["material_version"] != (2 if row["task_id"] == "Mbpp/116" else 1)
+        or resolution["material_version"] != material_version
         or resolution["task_id"] != row["task_id"]
         or resolution["material_sha256"] != task.material_sha256
         or resolution["flag"] != reason
         or type(resolution["human"]) is not str
         or resolution["human"] not in HUMANS
         or resolution["human"] in legacy["outcome_exposed_humans"]
-        or type(resolution["evidence_url"]) is not str
-        or not resolution["evidence_url"].startswith(
-            "https://github.com/florinbrunner/python-test-anchoring/"
-        )
+        or not evidence_bound
         or any(value is not True for value in resolution["decisions"].values())
     ):
         return "validation_pending"

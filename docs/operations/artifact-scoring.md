@@ -399,3 +399,20 @@ Use the returned shard, plan, snapshot and execution references in the
 allocation entry of the [primary campaign replay](reproduction.md#held-out-primary-ab-headline).
 Set `checkout` relative to the privately retained campaign root. The handoff
 preserves missing cells for the fixed 600-cell estimate.
+
+## Six-request Mbpp/56 successor
+
+The Mbpp/56 v2 successor uses its own approved checkout, reviewed review-timing
+state, exact shard 0 and response context. Its assessment requires a distinct
+image qualification for the exact runtime with both v2 implementations in the
+registry. Run `python -m scripts.evaluation.assess prepare-successor-image DEST`
+from the isolated successor source checkout to create an inactive build context
+and its preparation record. The command only copies sources and adds the two
+pinned implementations for that image. Follow the existing reviewed image
+qualification, isolated execution and snapshot steps. Keep the original
+assessment checkout and image records in custody.
+
+The ordinary single-manifest scoring entry point refuses the successor. Use the
+[version 2 primary batch replay](reproduction.md) to combine the six results with
+the exact original 594. Both run-level review states must be current before any
+scoring artifact is read.

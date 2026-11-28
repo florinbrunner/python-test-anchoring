@@ -22,11 +22,14 @@ from ..data.review_timing import (
     require_task,
     validate_freeze,
 )
-from .adapter import read_record
+from .adapter import LIMIT, read_record
 from .manifest import digest
+from .primary_successor import RUN_ID as SUCCESSOR_RUN_ID
+from .primary_successor import validate as validate_successor
+from .primary_successor import validate_schedule as validate_successor_schedule
 
 
-def bound(root: Path, ref: Any) -> Any:
+def bound(root: Path, ref: Any, *, limit: int = LIMIT) -> Any:
     exact_keys(ref, {"path", "sha256"}, "review timing reference")
     if type(ref["path"]) is not str:
         raise ValueError("review timing path must be text")
@@ -36,7 +39,7 @@ def bound(root: Path, ref: Any) -> Any:
         cursor = cursor / part
         if cursor.is_symlink():
             raise ValueError("symlinked review timing evidence")
-    value, identity = read_record(root, ref["path"])
+    value, identity = read_record(root, ref["path"], limit=limit)
     if identity != ref["sha256"]:
         raise ValueError("review timing evidence changed")
     return value
@@ -54,7 +57,12 @@ def _task_from_record(record: Any) -> DataTask:
 
 
 def automated_batches(freeze: Any, manifest: dict[str, Any]) -> list[list[int]]:
-    """Require disjoint frozen allocations covering precisely the 600 primary cells."""
+    """Require disjoint frozen allocations covering the exact primary scopes."""
+    if manifest["run_id"] == SUCCESSOR_RUN_ID:
+        validate_successor_schedule(manifest)
+        if freeze["batches"] != [[0]]:
+            raise ValueError("successor requires its single frozen allocation")
+        return [[0]]
     if (
         manifest["purpose"] != "evaluation"
         or manifest["model"]["id"] != "meta-llama/Llama-3.1-8B-Instruct"
@@ -123,6 +131,11 @@ def _qualification(root: Path, freeze: dict[str, Any], manifest: dict[str, Any])
 def verify(
     root: Path, manifest: dict[str, Any], freeze_ref: Any, state_ref: Any = None, *, final: bool = False
 ) -> tuple[dict[str, str], dict[str, Any]]:
+    if manifest["run_id"] == SUCCESSOR_RUN_ID:
+        statuses, live_ref = validate_successor(root, manifest, freeze_ref, state_ref)
+        if final and set(statuses.values()) != {"released"}:
+            raise ValueError("final primary estimate requires released Mbpp/56 v2 material")
+        return statuses, live_ref
     freeze = bound(root, freeze_ref)
     materials = validate_freeze(freeze)
     if freeze["manifest_sha256"] != digest(manifest):

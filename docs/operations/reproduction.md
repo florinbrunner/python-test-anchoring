@@ -73,6 +73,24 @@ in the fixed denominator and blocks the headline. The replay cannot execute
 suites or activate research. The reported result binds the campaign and
 manifest digests and uses the existing paired estimator.
 
+### Mbpp/56 successor replay
+
+Use the same command with a reviewed version-2 campaign index for the approved
+Mbpp/56 repair. The top-level `manifest_sha256` and `review_timing` pin the
+original campaign. `allocations` lists the seven released original scopes in
+frozen order and omits the held Mbpp/56 v1 shard. The `successor` object holds
+its own `manifest_sha256`, `review_timing` and a single `allocation` in the
+same format as the original entries. Its checkout retains the separately
+frozen six-cell Mbpp/56 v2 run with its exact qualification, disposition,
+generation and assessment evidence.
+
+Replay requires 594 original A/B cells and the six corresponding successor
+cells. Every other original task, including development, must meet its
+original release requirement. The successor must meet its own release
+requirement. The replay returns the two source manifest and allocation
+identities and the six request and material replacements alongside the same
+600-cell primary estimate. A missing or unresolved cell blocks the estimate.
+
 ## Inert fixture rehearsal
 
 Use the pinned development environment described in

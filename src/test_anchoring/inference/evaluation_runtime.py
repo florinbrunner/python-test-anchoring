@@ -30,6 +30,7 @@ from scripts.slurm.pilot import (
 
 from .adapter import Backend, BackendOutput, GenerationInput, authorize, read_record, run_shard, write_once
 from .manifest import CONDITIONS, canonical, keys, sha
+from .primary_successor import RUN_ID as SUCCESSOR_RUN_ID
 from .secondary import authorize_secondary, run_secondary_shard
 from .vllm_backend import ChatTokenizer, VllmBackend
 
@@ -192,7 +193,10 @@ def admitted_runtime(
     expected = research["secondary_model"] if route == "second-model" else research["primary"]["model"]
     if model["id"] != expected or model["id"] != (MISTRAL if route == "second-model" else LLAMA):
         raise ValueError("model family differs from the explicit evaluation route")
-    if route != "secondary":
+    if manifest["run_id"] == SUCCESSOR_RUN_ID:
+        if route != "primary" or shards != [0] or runtime["version"] != 2:
+            raise ValueError("Mbpp/56 successor requires its exact version-2 primary allocation")
+    elif route != "secondary":
         tasks = {r["task_id"] for r in manifest["requests"]}
         # The research conditions name the headline contrast. Generation covers all four conditions.
         cells = {(r["task_id"], r["condition"]) for r in manifest["requests"]}
