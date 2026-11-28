@@ -58098,6 +58098,50 @@
         "submission": null,
         "task": "T086"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795824463,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "f7061e9f-41d5-4867-870f-8be17d9928c8",
+          "base": "main",
+          "epoch": 1,
+          "head": "464beaf11b65f3c22a40d4f273c3150a1f2d7e6b",
+          "merge_commit": "eda5d9c3616c68189aa9123a31420f0b6e224996",
+          "merged": false,
+          "pr": 233,
+          "same_repository": true,
+          "state": "open",
+          "task": "T086"
+        },
+        "op": "633e48b6-4f1e-4313-bdba-08dfd67fff22",
+        "pr": 233,
+        "session": "f7061e9f-41d5-4867-870f-8be17d9928c8",
+        "task": "T086"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795827357,
+          "progress": "Implemented exact six-cell admission, isolated assessment preparation and lineage-aware 594+6 replay. Early independent review and scoped tests passed. Full checks and reviewed handoff in progress. CPU B-render receipt and genuine blind v2 disposition pending.",
+          "session": "f7061e9f-41d5-4867-870f-8be17d9928c8",
+          "started_at": 1795822888
+        },
+        "op": "633e48b6-4f1e-4313-bdba-08dfd67fff22",
+        "state": "review",
+        "submission": {
+          "head": "464beaf11b65f3c22a40d4f273c3150a1f2d7e6b",
+          "pr": 233,
+          "submitted_at": 1795824463
+        },
+        "task": "T086"
+      }
     }
   ],
   "intake": {
@@ -79942,6 +79986,28 @@
         },
         "op": "62e095eb-bce6-4e6c-9960-bc09d6b65487",
         "task": "_intake"
+      }
+    },
+    "633e48b6-4f1e-4313-bdba-08dfd67fff22": {
+      "fingerprint": "81c2bc99fad2ae5b4a44919603b5e13b94e56378e3752d8911af2cdd6eccbd65",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795827357,
+          "progress": "Implemented exact six-cell admission, isolated assessment preparation and lineage-aware 594+6 replay. Early independent review and scoped tests passed. Full checks and reviewed handoff in progress. CPU B-render receipt and genuine blind v2 disposition pending.",
+          "session": "f7061e9f-41d5-4867-870f-8be17d9928c8",
+          "started_at": 1795822888
+        },
+        "op": "633e48b6-4f1e-4313-bdba-08dfd67fff22",
+        "state": "review",
+        "submission": {
+          "head": "464beaf11b65f3c22a40d4f273c3150a1f2d7e6b",
+          "pr": 233,
+          "submitted_at": 1795824463
+        },
+        "task": "T086"
       }
     },
     "6351c60c-38f8-4625-9d14-b3739d35537b": {
@@ -115824,8 +115890,12 @@
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "464beaf11b65f3c22a40d4f273c3150a1f2d7e6b",
+        "pr": 233,
+        "submitted_at": 1795824463
+      },
       "title": "Admit and replay the exact six-cell Mbpp/56 v2 successor"
     }
   }
