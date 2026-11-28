@@ -68564,6 +68564,83 @@
         "op": "c487f28e-f80f-4e9d-a280-08fc6f233f52",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795910236,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 21,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "5293fe997b6576d205bc56efe72c957ab2a7f6ef7232541f0b3a51905f13e98e",
+              "id": "issue:21",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "1f74f1f7d98a8105c205890ec954b6e9f6bca58ec59db513f507a6b650bfe0dc",
+              "id": 7246893182,
+              "updated_at": "2026-11-28T22:39:46Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7246893182"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "91d5f52168d3044d711fe5dbab3b3fda5228ebf826121c20fc6c78a71ea1966f",
+              "id": 7247707451,
+              "updated_at": "2026-11-28T23:55:51Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7247707451"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21",
+          "version": "635dba931455b94e3da1b14f8c30f552aaa2b3f187fc2f2c621affec726a241d"
+        },
+        "issue": 21,
+        "op": "66045682-e091-4a41-be4c-d56b1ca005d9",
+        "session": "49019be0-dafb-4933-b18c-b8b6e47bc5df",
+        "task": "_intake",
+        "version": "635dba931455b94e3da1b14f8c30f552aaa2b3f187fc2f2c621affec726a241d"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795911136,
+            "session": "49019be0-dafb-4933-b18c-b8b6e47bc5df",
+            "version": "635dba931455b94e3da1b14f8c30f552aaa2b3f187fc2f2c621affec726a241d"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795907270,
+            "disposition": "waiting",
+            "issue": 21,
+            "note": "Existing owner-authorized private handoff at https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7246893182 pins the exact 3c6ae217 ZIP and requests a human replay and course-authorized grader access. Next action is Christopher\u2019s reply with the exact hash and access evidence. This comment supplies neither human acceptance nor approval to exchange the draft for the newer local sensitivity packet. Do not duplicate the request or treat collaborator visibility as grader access.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5293fe997b6576d205bc56efe72c957ab2a7f6ef7232541f0b3a51905f13e98e",
+                "id": "issue:21",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "1f74f1f7d98a8105c205890ec954b6e9f6bca58ec59db513f507a6b650bfe0dc",
+                "id": 7246893182,
+                "updated_at": "2026-11-28T22:39:46Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7246893182"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21",
+            "version": "ccd3ddbe8aabf8106ca66b48adcd757d50bb38eee377b0e0ed2e876a91560a6e"
+          }
+        },
+        "op": "66045682-e091-4a41-be4c-d56b1ca005d9",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -69541,8 +69618,13 @@
       }
     },
     "21": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795911136,
+        "session": "49019be0-dafb-4933-b18c-b8b6e47bc5df",
+        "version": "635dba931455b94e3da1b14f8c30f552aaa2b3f187fc2f2c621affec726a241d"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1795907270,
@@ -92203,6 +92285,47 @@
           }
         },
         "op": "65cbb442-8e87-4a1f-93fb-6fb89c68956c",
+        "task": "_intake"
+      }
+    },
+    "66045682-e091-4a41-be4c-d56b1ca005d9": {
+      "fingerprint": "5a983a6f7183fb73841196a1b4aff3ab5443cde2a16a64869b8c19527e6c952b",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1795911136,
+            "session": "49019be0-dafb-4933-b18c-b8b6e47bc5df",
+            "version": "635dba931455b94e3da1b14f8c30f552aaa2b3f187fc2f2c621affec726a241d"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795907270,
+            "disposition": "waiting",
+            "issue": 21,
+            "note": "Existing owner-authorized private handoff at https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7246893182 pins the exact 3c6ae217 ZIP and requests a human replay and course-authorized grader access. Next action is Christopher\u2019s reply with the exact hash and access evidence. This comment supplies neither human acceptance nor approval to exchange the draft for the newer local sensitivity packet. Do not duplicate the request or treat collaborator visibility as grader access.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5293fe997b6576d205bc56efe72c957ab2a7f6ef7232541f0b3a51905f13e98e",
+                "id": "issue:21",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "1f74f1f7d98a8105c205890ec954b6e9f6bca58ec59db513f507a6b650bfe0dc",
+                "id": 7246893182,
+                "updated_at": "2026-11-28T22:39:46Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7246893182"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21",
+            "version": "ccd3ddbe8aabf8106ca66b48adcd757d50bb38eee377b0e0ed2e876a91560a6e"
+          }
+        },
+        "op": "66045682-e091-4a41-be4c-d56b1ca005d9",
         "task": "_intake"
       }
     },
