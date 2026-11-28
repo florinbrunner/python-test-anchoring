@@ -2801,5 +2801,60 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T089",
+    "title": "Check the 96 unresolved original A/B defect attributions",
+    "lane": "evaluation",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T082",
+      "T088"
+    ],
+    "allowed_paths": [
+      "records/reproduction/released-prospective-attribution/**",
+      "scripts/scoring/attribute_original.py",
+      "tests/scoring/test_attribute_original.py"
+    ],
+    "resources": [
+      "original-ab-attribution"
+    ],
+    "acceptance": [
+      "Under the November 28 owner direction, use only the 96 already released original A/B suites left unresolved by T088. Bind all exact request, suite, B1, assessment and paired execution receipt identities to the reviewed original archive and material versions. Keep all 594 originals and the fixed 600 denominator. Preserve the old snapshots, released scopes, six successor slots and all quarantines.",
+      "Use retained evidence and deterministic read-only checks for the frozen valid-input and designated-defect attribution rule. Require a concrete in-domain input and evidence linking the observed failure to the exact designated B1 behavior. Reference pass and B1 failure alone are insufficient. Keep the review arm-blind where feasible; leave ambiguous and unsupported cases unscored and flag them with specific evidence gaps for human review.",
+      "Deliver independently reviewed, checksummed attribution evidence in the existing scorer format and a replay or exact partial accounting through the unchanged scorer. Keep raw suites, material and outcomes out of Git. Publish only covered provenance, method and test coverage. Do not change the study rule, rerun generated code, touch the successor or claim a final headline."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
+  },
+  {
+    "id": "T090",
+    "title": "Assess the six cleared Mbpp/56 v2 successor requests",
+    "lane": "execution",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T083",
+      "T084",
+      "T085",
+      "T086",
+      "T087"
+    ],
+    "allowed_paths": [
+      "records/reproduction/mbpp-56-successor-assessment/**"
+    ],
+    "resources": [
+      "held-out-assessment-execution"
+    ],
+    "acceptance": [
+      "Under the November 28 owner direction, assess only the six exact Mbpp/56 v2 successor A/B requests from PACE job 7403847 if their live release, lineage, generation, response policy and private custody verify. Match the approved successor manifest and original six unattempted logical slots. Preserve the seven original allocations and full 600-cell denominator.",
+      "Use the existing restricted evaluator only after independently verifying the applicable image qualification and exact v2 source, reference, B1, material and registry bindings. Require current reviewed preparation and operation authority, fresh isolation checks, bounded execution and cleanup. Hold if current release, qualification or execution authority fails. This task adds no image build, download, GPU launch, new attempt, sealed access or other compute authority.",
+      "Deliver all six dispositions and actual reference/B1 receipt bindings, independently supported attribution or explicit unresolved evidence, and exact replay pointers. Preserve original and successor quarantines and all missing cells. Publish only sanitized checksummed provenance in Git. Assessment does not authorize a final estimate or coursework submission."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
