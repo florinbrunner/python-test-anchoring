@@ -67728,6 +67728,31 @@
         "task": "_catalog",
         "task_count": 90
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795898800,
+      "command": {
+        "action": "claim",
+        "op": "46ddb61f-9385-44d5-a01e-d70acc38718d",
+        "session": "a012a36e-a4ca-4cc8-a4a7-7188f6b645cf",
+        "task": "T089"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795902400,
+          "progress": "claimed",
+          "session": "a012a36e-a4ca-4cc8-a4a7-7188f6b645cf",
+          "started_at": 1795898800
+        },
+        "op": "46ddb61f-9385-44d5-a01e-d70acc38718d",
+        "state": "leased",
+        "submission": null,
+        "task": "T089"
+      }
     }
   ],
   "intake": {
@@ -84352,6 +84377,24 @@
         },
         "op": "46c20220-5229-4163-b04e-f572e1a6827c",
         "task": "_intake"
+      }
+    },
+    "46ddb61f-9385-44d5-a01e-d70acc38718d": {
+      "fingerprint": "6192198d01788172d84c735c26df7746c731108e74720384ba4920a64802dec6",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795902400,
+          "progress": "claimed",
+          "session": "a012a36e-a4ca-4cc8-a4a7-7188f6b645cf",
+          "started_at": 1795898800
+        },
+        "op": "46ddb61f-9385-44d5-a01e-d70acc38718d",
+        "state": "leased",
+        "submission": null,
+        "task": "T089"
       }
     },
     "472f4b5b-6447-4eab-91a2-3a9513dd37ec": {
@@ -126298,19 +126341,25 @@
         "T082",
         "T088"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T089",
       "issue": null,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795902400,
+        "progress": "claimed",
+        "session": "a012a36e-a4ca-4cc8-a4a7-7188f6b645cf",
+        "started_at": 1795898800
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [
         "original-ab-attribution"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Check the 96 unresolved original A/B defect attributions"
     },
