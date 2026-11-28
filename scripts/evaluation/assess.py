@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from scripts.evaluation.prepare_assessment import ADOPTION, BINDINGS, REGISTRY
+from scripts.evaluation.prepare_assessment import prepare as prepare_image
 from scripts.pilot.assess_amended import isolated, record
 from src.test_anchoring.data.evaluation_contracts import EvaluationDataTask
 from src.test_anchoring.data.review_timing import AUTOMATED_RUN_PREFIX, automated
@@ -18,6 +19,20 @@ from src.test_anchoring.execution import request_backend, restricted_image
 from src.test_anchoring.execution.preparation import MAX_INPUT_BYTES, ExecutionRequest
 from src.test_anchoring.inference import response_envelope as envelope
 from src.test_anchoring.inference.manifest import digest, keys, sha
+from src.test_anchoring.inference.primary_successor import (
+    ASSESSMENT_REGISTRY_SHA256,
+    MATERIAL,
+    assessment_material,
+)
+from src.test_anchoring.inference.primary_successor import (
+    QUALIFICATION as MATERIAL_QUALIFICATION,
+)
+from src.test_anchoring.inference.primary_successor import (
+    RUN_ID as SUCCESSOR_RUN_ID,
+)
+from src.test_anchoring.inference.primary_successor import (
+    TASK_ID as SUCCESSOR_TASK,
+)
 from src.test_anchoring.inference.review_timing import automated_batches, bound, released_batch, verify
 from src.test_anchoring.scoring.artifacts import _index, collect, ordinary, pinned
 
@@ -44,6 +59,7 @@ class Scope:
     registry_sha256: str
     image_id: str
     live_state: dict[str, str]
+    successor: bool
 
 
 def _root(path: Path) -> Path:
@@ -73,6 +89,8 @@ def _present(root: Path, path: str) -> bool:
 def _runtime(
     root: Path, evidence: Any, manifest: dict[str, Any], requests: dict[str, dict[str, Any]]
 ) -> tuple[list[dict[str, str]], dict[str, dict[str, bytes]], str, str]:
+    if manifest["run_id"] == SUCCESSOR_RUN_ID:
+        return _successor_runtime(root, evidence, requests)
     keys(evidence, {"preparation", "projection", "image", "qualification"}, "T083 runtime evidence")
     if evidence["image"]["path"] != IMAGE:
         raise ValueError("assessment must use the execution gate image manifest")
@@ -169,6 +187,82 @@ def _runtime(
     return implementations, sources, registry_sha, image_id
 
 
+def _successor_runtime(
+    root: Path, evidence: Any, requests: dict[str, dict[str, Any]]
+) -> tuple[list[dict[str, str]], dict[str, dict[str, bytes]], str, str]:
+    keys(evidence, {"preparation", "image", "qualification"}, "successor assessment evidence")
+    if evidence["image"]["path"] != IMAGE:
+        raise ValueError("successor assessment requires the execution gate image")
+    preparation, _ = pinned(root, evidence["preparation"])
+    image, image_sha = pinned(root, evidence["image"])
+    qualification, qualification_sha = pinned(root, evidence["qualification"])
+    material, bodies = assessment_material(root)
+    registry_sha = _bytes_sha(_raw(root, REGISTRY, 4 * 1024 * 1024))
+    if (
+        len(requests) != 6
+        or {r["task_id"]: r["material_sha256"] for r in requests.values()}
+        != {SUCCESSOR_TASK: material["material_sha256"]}
+        or any(len(body) > MAX_INPUT_BYTES for body in bodies.values())
+        or preparation["evidence_type"] != "inactive-mbpp56-successor-assessment-preparation"
+        or preparation["image_id"] is not None
+        or preparation["material"] != MATERIAL
+        or preparation["material_qualification"] != MATERIAL_QUALIFICATION
+        or registry_sha != ASSESSMENT_REGISTRY_SHA256
+        or image["inputs_sha256"].get(REGISTRY) != registry_sha
+        or any(
+            image[k] != preparation[k]
+            for k in (
+                "base_image",
+                "dependency_base",
+                "inputs_sha256",
+                "host_inputs_sha256",
+                "profile_sha256",
+            )
+        )
+        or qualification_sha == image_sha
+        or not isinstance(qualification, dict)
+        or qualification.get("image_id") != image["image_id"]
+        or qualification.get("material") != MATERIAL
+        or qualification.get("status") != "qualified"
+    ):
+        raise ValueError(
+            "successor assessment requires reviewed exact registry, material and image qualification"
+        )
+    return [material], {SUCCESSOR_TASK: bodies}, registry_sha, restricted_image.verify_inputs(image)
+
+
+def prepare_successor_image(root: Path, destination: Path) -> dict[str, Any]:
+    """Prepare an inert copy of the assessment context with just the two v2 listings added."""
+    if root.resolve() != ROOT:
+        raise ValueError("successor image preparation requires this owned source checkout")
+    value = prepare_image(destination)
+    registry_path = destination / "context" / restricted_image.SOURCE_MAP[REGISTRY]
+    registry = json.loads(registry_path.read_bytes())
+    material, _ = assessment_material(root)
+    task, _ = pinned(root, MATERIAL)
+    registry["entries"].extend(
+        {
+            "implementation_sha256": material[f"{role}_sha256"],
+            "public_functions": [task["public"]["entry_point"]],
+        }
+        for role in ROLES
+    )
+    raw = (json.dumps(registry, indent=2, sort_keys=True) + "\n").encode()
+    if _bytes_sha(raw) != ASSESSMENT_REGISTRY_SHA256:
+        raise ValueError("successor registry differs from the reviewed addition")
+    registry_path.write_bytes(raw)
+    inputs = value.pop("image_inputs_sha256")
+    inputs[REGISTRY] = ASSESSMENT_REGISTRY_SHA256
+    value.update(
+        evidence_type="inactive-mbpp56-successor-assessment-preparation",
+        material=MATERIAL,
+        material_qualification=MATERIAL_QUALIFICATION,
+        inputs_sha256=inputs,
+    )
+    (destination / "preparation.json").write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+    return value
+
+
 def _preflight(root: Path, reference: dict[str, str]) -> Scope:
     selection, _ = pinned(root, reference)
     keys(
@@ -186,14 +280,15 @@ def _preflight(root: Path, reference: dict[str, str]) -> Scope:
     ):
         raise ValueError("assessment must use the original generation gate")
     manifest, authority = envelope._context(root, context)
+    successor = manifest["run_id"] == SUCCESSOR_RUN_ID
     if (
         "method_id" in manifest
-        or not manifest["run_id"].startswith(AUTOMATED_RUN_PREFIX)
+        or not (manifest["run_id"].startswith(AUTOMATED_RUN_PREFIX) or successor)
         or authority.get("review_timing") != {"freeze": timing["freeze"], "shards": shards}
     ):
         raise ValueError("assessment scope differs from the original prospective allocation")
     freeze = bound(root, timing["freeze"])
-    if not automated(freeze):
+    if not (automated(freeze) or successor):
         raise ValueError("assessment requires the prospective automated review freeze")
     disposition, _ = verify(root, manifest, timing["freeze"], timing["state"])
     if not released_batch(manifest, automated_batches(freeze, manifest), shards, disposition):
@@ -232,7 +327,16 @@ def _preflight(root: Path, reference: dict[str, str]) -> Scope:
     live_state = {"path": freeze["review_state_path"], "sha256": timing["state"]["sha256"]}
     bound(root, live_state)
     return Scope(
-        selection, requests, generations, statuses, implementations, sources, registry, image_id, live_state
+        selection,
+        requests,
+        generations,
+        statuses,
+        implementations,
+        sources,
+        registry,
+        image_id,
+        live_state,
+        successor,
     )
 
 
@@ -553,6 +657,7 @@ def snapshot(
             reference["path"],
             reference["sha256"],
             primary_ab_only=True,
+            primary_successor=scope.successor,
             execution_bindings=binding,
         )
     return {
@@ -570,6 +675,8 @@ def main() -> None:
     build = commands.add_parser("prepare")
     build.add_argument("selection")
     build.add_argument("reviewed_selection_sha256")
+    image = commands.add_parser("prepare-successor-image")
+    image.add_argument("destination", type=Path)
     run = commands.add_parser("execute")
     run.add_argument("prepared_sha256")
     run.add_argument("reviewed_execution_sha256")
@@ -580,6 +687,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.action == "prepare":
         result = prepare(args.root, args.selection, args.reviewed_selection_sha256)
+    elif args.action == "prepare-successor-image":
+        result = prepare_successor_image(args.root, args.destination)
     elif args.action == "execute":
         result = execute(args.root, args.prepared_sha256, args.reviewed_execution_sha256)
     else:

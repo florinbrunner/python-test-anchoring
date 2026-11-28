@@ -4,14 +4,19 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from copy import deepcopy
+from io import StringIO
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
+from scripts.scoring.__main__ import main
 from src.test_anchoring.analysis.paired import IncompleteAnalysis
+from src.test_anchoring.inference import primary_successor
 from src.test_anchoring.inference.manifest import digest, make_manifest
 from src.test_anchoring.inference.response_envelope import _context, execution_input
 from src.test_anchoring.inference.review_timing import bound
@@ -58,8 +63,15 @@ class BatchReplayTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
         self.authorities: dict[Path, tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = {}
+        self.review_states: dict[Path, dict[str, str]] = {}
         self.selections: list[dict[str, Any]] = []
-        self.state: dict[str, Any] = {"version": 2, "statuses": dict.fromkeys(self.tasks, "released")}
+        self.development = {f"development-{i:02}" for i in range(20)}
+        self.state: dict[str, Any] = {
+            "version": 2,
+            "statuses": dict.fromkeys(self.tasks | self.development, "released"),
+        }
+        self.successor_manifest: dict[str, Any] | None = None
+        self.successor_selection: dict[str, Any] | None = None
         review = self.enterContext(
             patch("src.test_anchoring.inference.review_timing.verify", side_effect=self.inert_review)
         )
@@ -72,10 +84,11 @@ class BatchReplayTests(unittest.TestCase):
         )
 
     def inert_review(self, root, manifest, freeze, state_ref=None, *, final=False):
-        self.assertEqual(manifest, self.manifest)
+        successor = manifest["run_id"] == primary_successor.RUN_ID
+        self.assertEqual(manifest, self.successor_manifest if successor else self.manifest)
         bound(root, freeze)
         if state_ref is None:
-            state_ref = {"path": "state.json", "sha256": digest(self.state)}
+            state_ref = self.review_states[root]
         statuses = bound(root, state_ref)["statuses"]
         if final and any(status != "released" for status in statuses.values()):
             raise ValueError("unreleased inert fixture")
@@ -93,15 +106,17 @@ class BatchReplayTests(unittest.TestCase):
         envelope = EnvelopeFixture(root, self.manifest)
         freeze = record(
             root,
-            "config/freeze/timing.json",
+            "config/freeze/review-timing.json",
             {
                 "version": 2,
                 "evidence_type": "review_timing_freeze",
                 "evaluation": dict.fromkeys(self.tasks),
+                "development": dict.fromkeys(self.development),
                 "batches": self.groups,
             },
         )
         self.timing = {"freeze": freeze, "state": record(root, "state.json", self.state)}
+        self.review_states[root] = self.timing["state"]
         authorization = envelope.context["authorization"]["path"]
         auth = json.loads((root / authorization).read_bytes())
         auth["evidence"] += [
@@ -160,7 +175,8 @@ class BatchReplayTests(unittest.TestCase):
 
     def rejected(self, envelope, request, authority):
         root = envelope.root
-        directory = f"inert-{request['ordinal']}"
+        manifest_sha = digest(envelope.manifest)
+        directory = f"records/runs/generations/{manifest_sha}/{request['ordinal']:08d}"
         attempt = record(root, f"{directory}/attempt.json", {"request": request, "authority": authority})
         fence = chr(96) * 3
         raw = f"{fence}other\ninert fixture\n{fence}\n"
@@ -170,9 +186,10 @@ class BatchReplayTests(unittest.TestCase):
             root,
             f"{directory}/receipt.json",
             {
+                "version": 1,
                 "request_id": request["request_id"],
                 "request_sha256": digest(request),
-                "manifest_sha256": digest(self.manifest),
+                "manifest_sha256": manifest_sha,
                 "status": "completed",
                 "suite_sha256": hashlib.sha256(raw.encode()).hexdigest(),
                 "backend_output_sha256": output["sha256"],
@@ -183,7 +200,7 @@ class BatchReplayTests(unittest.TestCase):
             "receipt_sha256": receipt["sha256"],
             "attempt_sha256": attempt["sha256"],
         }
-        admission = envelope.prepare(generation, f"derived-{directory}", request["ordinal"])
+        admission = envelope.prepare(generation, f"derived-{request['ordinal']}", request["ordinal"])
         return generation | {"request_id": request["request_id"], "admission": admission}
 
     def bind_execution(self, fixture):
@@ -240,17 +257,65 @@ class BatchReplayTests(unittest.TestCase):
         row["artifact"] = record(root, row["artifact"]["path"], assessment)
         return {"authorization": auth, "inputs": inputs}
 
-    def replay(self, *, manifest_sha=None):
-        campaign = record(
-            self.root,
-            "campaign.json",
-            {
-                "version": 1,
-                "manifest_sha256": manifest_sha or digest(self.manifest),
-                "review_timing": self.timing,
-                "allocations": self.selections,
-            },
+    def make_successor(self, task_id, *, released=True, outcomes=True):
+        args = fixtures(conditions=("A", "B"), purpose="evaluation")
+        args.update(run_id=primary_successor.RUN_ID, tokenizer=CompactTokenizer(), shard_size=6)
+        for row in args["bundles"]:
+            row["bundle"]["task_id"] = task_id
+            row["material_sha256"] = digest("inert successor material")
+        self.successor_manifest = manifest = make_manifest(**args)
+        root = self.root / "successor"
+        fixture = test_artifacts.ArtifactsFixture(root, manifest)
+        envelope = EnvelopeFixture(root, manifest)
+        freeze = record(root, "config/freeze/timing.json", {"version": 3, "batches": [[0]]})
+        status = "released" if released else "validation_pending"
+        state = record(root, "state.json", {"statuses": {task_id: status}})
+        self.review_states[root] = state
+        timing = {"freeze": freeze, "state": state}
+        authority = {
+            "manifest_sha256": digest(manifest),
+            "review_timing": {"freeze": freeze, "shards": [0]},
+        }
+        self.authorities[root] = manifest, authority, envelope.context
+        fixture.plan.update(
+            version=3,
+            evidence_kind="heldout",
+            manifest=envelope.context["manifest"],
+            response_context=envelope.context,
+            primary_response_context=None,
+            review_timing=timing,
         )
+        plan = record(root, "plan.json", fixture.plan)
+        fixture.snapshot["plan_sha256"] = plan["sha256"]
+        if outcomes:
+            for request in manifest["requests"]:
+                fixture.snapshot["generations"].append(self.rejected(envelope, request, authority))
+        self.successor_selection = {
+            "manifest_sha256": digest(manifest),
+            "review_timing": timing,
+            "allocation": {
+                "checkout": root.name,
+                "shards": [0],
+                "plan": plan,
+                "snapshot": record(root, "snapshot.json", fixture.snapshot),
+                "execution": None,
+            },
+        }
+        return fixture
+
+    def campaign(self, *, manifest_sha=None):
+        value = {
+            "version": 1,
+            "manifest_sha256": manifest_sha or digest(self.manifest),
+            "review_timing": self.timing,
+            "allocations": self.selections,
+        }
+        if self.successor_selection is not None:
+            value.update(version=2, successor=self.successor_selection)
+        return record(self.root, "campaign.json", value)
+
+    def replay(self, *, manifest_sha=None):
+        campaign = self.campaign(manifest_sha=manifest_sha)
         return batches.primary_batch_estimate(self.root, campaign["path"], campaign["sha256"])
 
     def test_complete_separate_allocations_use_existing_estimator_and_execution_authority(self):
@@ -341,5 +406,115 @@ class BatchReplayTests(unittest.TestCase):
             self.selections.reverse()
             record(self.root / self.selections[1]["checkout"], "state.json", {"version": 2, "statuses": {}})
             with self.assertRaisesRegex(ValueError, "evidence changed"):
+                self.replay()
+            collect.assert_not_called()
+
+    def test_successor_cli_uses_fixed_pairing_and_rejects_a_missing_replacement(self):
+        held = "fixture-099"
+        self.state["statuses"][held] = "validation_pending"
+        shards = list(range(0, 198, 2))
+        self.groups = [
+            shards[:6],
+            shards[6:22],
+            shards[22:38],
+            shards[38:54],
+            [198],
+            shards[54:70],
+            shards[70:86],
+            shards[86:],
+        ]
+        for group in (0, 1, 2, 3, 5, 6, 7):
+            self.make_allocation(group, outcomes=True)
+        successor = self.make_successor(held)
+        selection = self.successor_selection
+        assert selection is not None
+
+        with (
+            patch.object(primary_successor, "PARENT_MANIFEST_SHA256", digest(self.manifest)),
+            patch.object(batches, "PARENT_FREEZE", self.timing["freeze"]),
+            patch.object(primary_successor, "TASK_ID", held),
+            patch.object(batches, "_context", side_effect=self.context),
+            patch.object(
+                primary_successor,
+                "assessment_material",
+                return_value=(successor.plan["implementations"][0], {}),
+            ),
+        ):
+            campaign = self.campaign()
+            argv = [
+                "scripts.reproduce",
+                "--root",
+                str(self.root),
+                "--campaign",
+                campaign["path"],
+                "--reviewed-campaign-sha256",
+                campaign["sha256"],
+            ]
+            output = StringIO()
+            with patch.object(sys, "argv", argv), redirect_stdout(output):
+                main(estimate=True)
+            result = json.loads(output.getvalue())
+            self.assertEqual(result["expected_primary_cells"], 600)
+            self.assertEqual(result["estimate"]["denominator_per_condition"], 300)
+            self.assertEqual(result["estimate"]["task_count"], 100)
+            self.assertEqual((result["estimate"]["bdr_a"], result["estimate"]["bdr_b"]), (0, 0))
+            lineage = result["source_lineage"]
+            self.assertEqual(lineage["original"]["primary_cells"], 594)
+            self.assertEqual(lineage["successor"]["primary_cells"], 6)
+            self.assertEqual(lineage["successor"]["allocations"], [selection["allocation"]])
+            self.assertEqual(len(lineage["replacements"]), 6)
+            self.assertEqual({row["task_id"] for row in lineage["replacements"]}, {held})
+            self.assertTrue(
+                all(
+                    row["original_request_id"] != row["successor_request_id"]
+                    for row in lineage["replacements"]
+                )
+            )
+
+            generation = successor.snapshot["generations"][-1]
+            receipt = f"{generation['directory']}/receipt.json"
+            saved = json.loads((successor.root / receipt).read_bytes())
+            generation["receipt_sha256"] = record(
+                successor.root, receipt, saved | {"manifest_sha256": digest(self.manifest)}
+            )["sha256"]
+            selection["allocation"]["snapshot"] = record(successor.root, "snapshot.json", successor.snapshot)
+            with patch.object(batches, "collect") as collect:
+                with self.assertRaisesRegex(ValueError, "generation receipt differs"):
+                    self.replay()
+                collect.assert_not_called()
+
+            successor.snapshot["generations"].pop()
+            selection["allocation"]["snapshot"] = record(successor.root, "snapshot.json", successor.snapshot)
+            with patch.object(batches, "collect") as collect, self.assertRaises(IncompleteAnalysis) as error:
+                self.replay()
+            self.assertEqual(error.exception.missing, [(held, "B", 33)])
+            collect.assert_not_called()
+
+    def test_successor_refuses_unreleased_or_foreign_scope_before_collection(self):
+        held = "fixture-099"
+        self.state["statuses"][held] = "validation_pending"
+        self.make_allocation(0)
+        self.make_successor(held, released=False, outcomes=False)
+        selection = self.successor_selection
+        assert selection is not None
+
+        with (
+            patch.object(primary_successor, "PARENT_MANIFEST_SHA256", digest(self.manifest)),
+            patch.object(batches, "PARENT_FREEZE", self.timing["freeze"]),
+            patch.object(primary_successor, "TASK_ID", held),
+            patch.object(batches, "_context", side_effect=self.context),
+            patch.object(batches, "collect") as collect,
+        ):
+            with self.assertRaisesRegex(ValueError, "exact registered parent"):
+                self.replay(manifest_sha=digest("foreign parent"))
+            with self.assertRaisesRegex(ValueError, "not released"):
+                self.replay()
+            selection["allocation"]["checkout"] = self.selections[0]["checkout"]
+            with self.assertRaisesRegex(ValueError, "distinct"):
+                self.replay()
+            self.state["statuses"][held] = "released"
+            self.selections.clear()
+            self.make_allocation(2)
+            with self.assertRaisesRegex(ValueError, "superseded Mbpp/56 v1 shard"):
                 self.replay()
             collect.assert_not_called()
