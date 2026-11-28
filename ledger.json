@@ -68023,6 +68023,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795901940,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "73af00ce-25cb-453f-9758-c57c37caf611",
+          "base": "main",
+          "epoch": 1,
+          "head": "8d496bf036cc4eb80c9f3a88f569f61cb8da3c67",
+          "merge_commit": "858e4c8a81c612a77eea54371adb8de62469e968",
+          "merged": false,
+          "pr": 240,
+          "same_repository": true,
+          "state": "open",
+          "task": "T090"
+        },
+        "head": "8d496bf036cc4eb80c9f3a88f569f61cb8da3c67",
+        "note": "T090 owner handed the non-force base refresh to the lead. Independent exact-head reviewer verified both parents and that the one allowed provenance file is byte-for-byte and mode-identical to the accepted prior artifact. No scope or qualification changes. Both local make check (682 tests) and pinned dependency audit passed. No blocking findings.",
+        "op": "7ac02299-11cb-419d-aa29-ed95525cade5",
+        "pr": 240,
+        "session": "74e03090-8ed4-4809-810b-040fb576a28f",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "7ac02299-11cb-419d-aa29-ed95525cade5",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795901940,
+          "fix_rounds": 0,
+          "head": "8d496bf036cc4eb80c9f3a88f569f61cb8da3c67",
+          "note": "T090 owner handed the non-force base refresh to the lead. Independent exact-head reviewer verified both parents and that the one allowed provenance file is byte-for-byte and mode-identical to the accepted prior artifact. No scope or qualification changes. Both local make check (682 tests) and pinned dependency audit passed. No blocking findings.",
+          "pr": 240,
+          "recoveries": 0,
+          "session": "74e03090-8ed4-4809-810b-040fb576a28f",
+          "task": "T090",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -95507,6 +95551,26 @@
         "task": "T069"
       }
     },
+    "7ac02299-11cb-419d-aa29-ed95525cade5": {
+      "fingerprint": "74ac2e7c6f3290d689d17b4149459b0bb7ee0add134eca41f39df07e91de8479",
+      "result": {
+        "action": "review",
+        "op": "7ac02299-11cb-419d-aa29-ed95525cade5",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795901940,
+          "fix_rounds": 0,
+          "head": "8d496bf036cc4eb80c9f3a88f569f61cb8da3c67",
+          "note": "T090 owner handed the non-force base refresh to the lead. Independent exact-head reviewer verified both parents and that the one allowed provenance file is byte-for-byte and mode-identical to the accepted prior artifact. No scope or qualification changes. Both local make check (682 tests) and pinned dependency audit passed. No blocking findings.",
+          "pr": 240,
+          "recoveries": 0,
+          "session": "74e03090-8ed4-4809-810b-040fb576a28f",
+          "task": "T090",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "7ace19b9-a738-46cb-a3f6-bb8f05ac2fe7": {
       "fingerprint": "9ff6b9151c5d5022f51986273ced3a5b81d0613bac5ce91c4020ab83eebf791c",
       "result": {
@@ -122179,13 +122243,13 @@
     },
     "240": {
       "actor": "florinbrunner",
-      "at": 1795900478,
+      "at": 1795901940,
       "fix_rounds": 0,
-      "head": "b0ab0cdadcd89eadedc4b4699ca35de93813e699",
-      "note": "Independent review verified the one-file sanitized provenance scope, all 161 archive members, exact recovered v2 qualification and cleanup controls, six released request identities, 12 isolated exact receipt bindings and all six unchanged-rule forbidden zeros. Verified published plan/snapshot and independent acceptance identities. Added the missing verified PR task metadata without changing the code head. No blocking findings; complete required checks before merging.",
+      "head": "8d496bf036cc4eb80c9f3a88f569f61cb8da3c67",
+      "note": "T090 owner handed the non-force base refresh to the lead. Independent exact-head reviewer verified both parents and that the one allowed provenance file is byte-for-byte and mode-identical to the accepted prior artifact. No scope or qualification changes. Both local make check (682 tests) and pinned dependency audit passed. No blocking findings.",
       "pr": 240,
       "recoveries": 0,
-      "session": "69473af9-47a5-4a45-a55c-b6fb20c5455e",
+      "session": "74e03090-8ed4-4809-810b-040fb576a28f",
       "task": "T090",
       "verdict": "accept"
     },
@@ -126840,7 +126904,7 @@
       ],
       "state": "review",
       "submission": {
-        "head": "b0ab0cdadcd89eadedc4b4699ca35de93813e699",
+        "head": "8d496bf036cc4eb80c9f3a88f569f61cb8da3c67",
         "pr": 240,
         "submitted_at": 1795900351
       },
