@@ -64544,6 +64544,31 @@
         "task": "_catalog",
         "task_count": 88
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795892777,
+      "command": {
+        "action": "claim",
+        "op": "845cb6fa-3337-4633-90cb-26b3484b2159",
+        "session": "3769ebad-6596-492e-a4f2-169c8fc90c37",
+        "task": "T088"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795896377,
+          "progress": "claimed",
+          "session": "3769ebad-6596-492e-a4f2-169c8fc90c37",
+          "started_at": 1795892777
+        },
+        "op": "845cb6fa-3337-4633-90cb-26b3484b2159",
+        "state": "leased",
+        "submission": null,
+        "task": "T088"
+      }
     }
   ],
   "intake": {
@@ -93378,6 +93403,24 @@
           "submitted_at": 1794293629
         },
         "task": "T030"
+      }
+    },
+    "845cb6fa-3337-4633-90cb-26b3484b2159": {
+      "fingerprint": "ab236b20980285f675c8209c58a5b6d0da7c9532489b460a6e4c2ae5ea3ccf31",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795896377,
+          "progress": "claimed",
+          "session": "3769ebad-6596-492e-a4f2-169c8fc90c37",
+          "started_at": 1795892777
+        },
+        "op": "845cb6fa-3337-4633-90cb-26b3484b2159",
+        "state": "leased",
+        "submission": null,
+        "task": "T088"
       }
     },
     "851aef16-c5a4-48a1-9033-a45386cfc033": {
@@ -122865,19 +122908,25 @@
         "T085",
         "T087"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T088",
       "issue": null,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795896377,
+        "progress": "claimed",
+        "session": "3769ebad-6596-492e-a4f2-169c8fc90c37",
+        "started_at": 1795892777
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [
         "held-out-assessment-execution"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Run the authorized isolated assessment of the seven released original A/B allocations"
     }
