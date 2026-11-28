@@ -349,6 +349,16 @@ must import the execution backend from that worktree. Retain the original
 generation authorization and place the exact T083 projected registry and
 reviewed image manifest in their normal evaluation paths.
 
+The seven original prospective A/B allocations recorded the approved response
+policy indirectly through their compute preflight, owner approval and
+pre-output technical freeze. For these exact allocations, retain the reviewed
+policy at `config/freeze/response-policy.json` and the original
+`approval-proposal.json` and `technical-freeze.zip` at
+`records/runs/campaign-provenance/`. The assessor verifies the original
+authorization and proposal before checking the exact policy member in that
+archive. The original authorization, attempts and all release checks still
+apply. The Mbpp/56 successor and other runs use their direct policy binding.
+
 The independent reviewer pins a version-1 selection containing
 `response_context`, `review_timing`, the original ordered `shards`, `runtime`
 and `generations`. Review timing contains the current pinned `freeze` and

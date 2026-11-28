@@ -6,9 +6,14 @@ import hashlib
 import json
 import tempfile
 import unittest
+import warnings
 from copy import deepcopy
+from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
+from zipfile import ZipFile
 
+from src.test_anchoring.inference import response_envelope as envelope
 from src.test_anchoring.inference.adapter import _authorize_records
 from src.test_anchoring.inference.manifest import digest, make_manifest, manifest_digest
 from src.test_anchoring.inference.response_envelope import (
@@ -145,6 +150,92 @@ class ByteTests(unittest.TestCase):
                 self.assertEqual(result["disposition"], "rejected")
                 self.assertIsNone(result["start"])
         self.assertEqual(extract(cases[-1])["reason"], "over_limit")
+
+
+class OriginalCampaignPolicyTests(unittest.TestCase):
+    def test_indirect_policy_requires_the_exact_pre_output_chain(self):
+        for change, message in (
+            ("none", None),
+            ("wrong_run", "policy absent"),
+            ("other_owner", "exact original campaign approval"),
+            ("other_proposal", "does not bind"),
+            ("other_manifest", "does not bind"),
+            ("corrupt_archive", "technical freeze changed"),
+            ("missing_member", "missing or ambiguous"),
+            ("duplicate_member", "missing or ambiguous"),
+            ("changed_policy", "differs from pre-output"),
+        ):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as work:
+                root = Path(work)
+                fixture = EnvelopeFixture(root, make_manifest(**fixtures(purpose="evaluation")))
+                context = fixture.context
+                auth_path = context["authorization"]["path"]
+                authority = json.loads((root / auth_path).read_bytes())
+                authority["evidence"].remove(context["policy"])
+                policy_bytes = (root / context["policy"]["path"]).read_bytes()
+                run_id = fixture.manifest["run_id"]
+                manifest_sha = context["manifest"]["sha256"]
+                package = BytesIO()
+                with ZipFile(package, "w") as archive, warnings.catch_warnings():
+                    warnings.filterwarnings("ignore", "Duplicate name:", UserWarning)
+                    if change != "missing_member":
+                        archive.writestr(
+                            context["policy"]["path"],
+                            policy_bytes + (b" " if change == "changed_policy" else b""),
+                        )
+                    if change == "duplicate_member":
+                        archive.writestr(context["policy"]["path"], policy_bytes)
+                archive_bytes = package.getvalue()
+                provenance = root / envelope.CAMPAIGN_PROVENANCE
+                provenance.mkdir(parents=True)
+                (provenance / "technical-freeze.zip").write_bytes(
+                    b"changed" if change == "corrupt_archive" else archive_bytes
+                )
+                proposal = record(
+                    root,
+                    f"{envelope.CAMPAIGN_PROVENANCE}/approval-proposal.json",
+                    {
+                        "run_id": run_id,
+                        "manifest": {"file_sha256": manifest_sha},
+                        "technical_freeze_archive_sha256": hashlib.sha256(archive_bytes).hexdigest(),
+                    },
+                )
+                owner = record(
+                    root,
+                    envelope.CAMPAIGN_OWNER,
+                    {"approved": True, "proposal_sha256": proposal["sha256"], "run_id": run_id},
+                )
+                preflight = record(
+                    root,
+                    envelope.CAMPAIGN_PREFLIGHT,
+                    {
+                        "approval_proposal_sha256": digest("other")
+                        if change == "other_proposal"
+                        else proposal["sha256"],
+                        "owner_approval_sha256": owner["sha256"],
+                        "run_id": run_id,
+                    },
+                )
+                authority["evidence"].extend([owner, preflight])
+                context["authorization"] = record(root, auth_path, authority)
+                original = (root / auth_path).read_bytes()
+                with patch.multiple(
+                    envelope,
+                    PARENT_RUN_ID="other-run" if change == "wrong_run" else run_id,
+                    PARENT_SCOPE_SHA256=proposal["sha256"],
+                    PARENT_MANIFEST_FILE_SHA256=digest("other")
+                    if change == "other_manifest"
+                    else manifest_sha,
+                    CAMPAIGN_OWNER_SHA256=digest("other") if change == "other_owner" else owner["sha256"],
+                ):
+                    if message:
+                        with self.assertRaisesRegex(ValueError, message):
+                            envelope._context(root, context)
+                    else:
+                        manifest, admitted = envelope._context(root, context)
+                        self.assertEqual(manifest, fixture.manifest)
+                        self.assertEqual(admitted["authorization_sha256"], context["authorization"]["sha256"])
+                self.assertEqual(original, (root / auth_path).read_bytes())
 
 
 class ProvenanceTests(unittest.TestCase):

@@ -8,11 +8,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+from io import BytesIO
 from pathlib import Path, PurePosixPath
 from typing import Any
+from zipfile import BadZipFile, ZipFile
 
 from .adapter import LIMIT, MANIFEST_LIMIT, _authorize_records, completed, unique_object, write_once
 from .manifest import canonical, digest, keys, manifest_digest, sha
+from .primary_successor import PARENT_MANIFEST_FILE_SHA256, PARENT_RUN_ID, PARENT_SCOPE_SHA256
 from .secondary import (
     GATE,
     _primary_reuse,
@@ -27,6 +30,12 @@ POLICY = "raw-or-single-fence-v1"
 # Public approved proposal digest, independently checked in T052; not a credential.
 PROPOSAL = "adf18198ef6a9828e264086c605631db988598899f739c37a8a6c3c9513865fb"  # pragma: allowlist secret
 RAW_LIMIT = 131_072  # Existing execution input byte bound, applied BEFORE extraction.
+CAMPAIGN_OWNER_SHA256 = (
+    "657b6b88ab0525fb6b9d5a42e17f5d10cd9f6b4e871dee0d48585b07a7f7c172"  # pragma: allowlist secret
+)
+CAMPAIGN_PREFLIGHT = "records/freeze/campaign-compute-preflight.json"
+CAMPAIGN_OWNER = "records/freeze/campaign-owner-approval.json"
+CAMPAIGN_PROVENANCE = "records/runs/campaign-provenance"
 
 
 def ordinary(root: Path, name: str, *, directory: bool = False) -> Path:
@@ -119,6 +128,53 @@ def _validate_policy(policy: Any, manifest_ref: dict[str, str]) -> None:
         raise ValueError("incompatible run-global response policy")
 
 
+def _verify_original_campaign_policy(root: Path, context: Any, evidence: Any) -> None:
+    """Recover the indirect pre-output binding without editing generation authority."""
+    refs = {ref["path"]: ref for ref in evidence}
+    owner_ref = {"path": CAMPAIGN_OWNER, "sha256": CAMPAIGN_OWNER_SHA256}
+    if CAMPAIGN_PREFLIGHT not in refs or refs.get(CAMPAIGN_OWNER) != owner_ref:
+        raise ValueError("exact original campaign approval evidence required")
+    preflight = pinned(root, refs[CAMPAIGN_PREFLIGHT])
+    owner = pinned(root, owner_ref)
+    if (
+        preflight.get("owner_approval_sha256") != CAMPAIGN_OWNER_SHA256
+        or preflight.get("approval_proposal_sha256") != PARENT_SCOPE_SHA256
+        or owner.get("approved") is not True
+        or owner.get("proposal_sha256") != PARENT_SCOPE_SHA256
+        or any(record.get("run_id") != PARENT_RUN_ID for record in (preflight, owner))
+        or context["manifest"]["sha256"] != PARENT_MANIFEST_FILE_SHA256
+        or context["policy"]["path"] != "config/freeze/response-policy.json"
+    ):
+        raise ValueError("original campaign approval does not bind this manifest and policy")
+    proposal = pinned(
+        root, {"path": f"{CAMPAIGN_PROVENANCE}/approval-proposal.json", "sha256": PARENT_SCOPE_SHA256}
+    )
+    if (
+        proposal.get("run_id") != PARENT_RUN_ID
+        or proposal.get("manifest", {}).get("file_sha256") != PARENT_MANIFEST_FILE_SHA256
+    ):
+        raise ValueError("original campaign proposal differs from the frozen manifest")
+    archive_path = ordinary(root, f"{CAMPAIGN_PROVENANCE}/technical-freeze.zip")
+    with archive_path.open("rb") as stream:
+        archive = stream.read(LIMIT + 1)
+    if (
+        len(archive) > LIMIT
+        or hashlib.sha256(archive).hexdigest() != proposal["technical_freeze_archive_sha256"]
+    ):
+        raise ValueError("original campaign technical freeze changed")
+    try:
+        with ZipFile(BytesIO(archive)) as bundle:
+            name = context["policy"]["path"]
+            members = [member for member in bundle.infolist() if member.filename == name]
+            if len(members) != 1 or members[0].file_size > LIMIT:
+                raise ValueError("original campaign policy member is missing or ambiguous")
+            archived_policy = bundle.read(members[0])
+    except BadZipFile as error:
+        raise ValueError("invalid original campaign technical freeze") from error
+    if hashlib.sha256(archived_policy).hexdigest() != context["policy"]["sha256"]:
+        raise ValueError("response policy differs from pre-output campaign archive")
+
+
 def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
     keys(context, {"manifest", "policy", "authorization"}, "response context")
     manifest = pinned(root, context["manifest"], limit=MANIFEST_LIMIT)
@@ -131,8 +187,6 @@ def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
         or context["manifest"]["path"] != f"{gate}/generation-manifest.json"
     ):
         raise ValueError("original generation gate required")
-    if context["policy"] not in approval.get("evidence", []):
-        raise ValueError("policy absent from original generation authorization")
     # Verify every original evidence byte and refuse all symlink components before
     # invoking the existing complete authorization/settings/model validator.
     for ref in approval["evidence"]:
@@ -143,6 +197,10 @@ def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
     verified, authority = _authorize_records(root, manifest["purpose"], gate, identify)
     if verified != manifest or authority["authorization_sha256"] != context["authorization"]["sha256"]:
         raise ValueError("original authorization changed")
+    if context["policy"] not in approval["evidence"]:
+        if manifest["run_id"] != PARENT_RUN_ID or gate != "config/freeze" or "method_id" in manifest:
+            raise ValueError("policy absent from original generation authorization")
+        _verify_original_campaign_policy(root, context, approval["evidence"])
     if "method_id" in manifest:
         if manifest["version"] == 2:
             if gate != GATE:
