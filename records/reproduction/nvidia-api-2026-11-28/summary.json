@@ -1,0 +1,73 @@
+{
+  "experiment": "Separate NVIDIA Nemotron API experiment; exploratory operational scoring, not original PACE estimate or human assertion audit",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "prepared_outputs": 594,
+  "planned_outputs": 600,
+  "scored": 594,
+  "unresolved": 0,
+  "held": [
+    {
+      "task_id": "Mbpp/56",
+      "expected_cells": 6,
+      "reason": "Exact qualified v2 material is private and unavailable locally; v1 is flagged."
+    }
+  ],
+  "execution_receipts": 1188,
+  "execution_statuses": {
+    "passed": 343,
+    "failed": 701,
+    "invalid": 144
+  },
+  "image_id": "sha256:0178ed5d28f1686394f2c123e4a5996ef5582fe1f9a73f0200cc0f6125196b54",
+  "scoring_manifest_sha256": "sha256:a985ed213cbe983b9b34f14323c07b9ac132ae3aec186fe14a11422093d1ff10",
+  "reason_counts": {
+    "valid_input_defect_detected": 324,
+    "reference_failed": 198,
+    "reference_invalid": 72
+  },
+  "conditions": {
+    "A": {
+      "resolved": 297,
+      "prepared": 297,
+      "detections": 183,
+      "detection_rate": 0.6161616161616161,
+      "reference_passed": 183,
+      "out_of_domain_suites": 16,
+      "reasons": {
+        "valid_input_defect_detected": 183,
+        "reference_failed": 78,
+        "reference_invalid": 36
+      }
+    },
+    "B": {
+      "resolved": 297,
+      "prepared": 297,
+      "detections": 141,
+      "detection_rate": 0.47474747474747475,
+      "reference_passed": 141,
+      "out_of_domain_suites": 34,
+      "reasons": {
+        "valid_input_defect_detected": 141,
+        "reference_failed": 120,
+        "reference_invalid": 36
+      }
+    }
+  },
+  "scoring_rule": "Score1 only if suite is permitted, all reference cases pass, bug fails a case with at least one public-function call and all observed inputs to that failed case valid under registered domain; same case set and no skips. Reference failure, forbidden syntax, no designated valid-input failure score0. Infrastructure errors unresolved. Also report any observed out-of-domain inputs separately. Not a human assertion audit or anchoring proof.",
+  "all_calls_domain_compliant_detection": {
+    "A": 175,
+    "B": 131
+  },
+  "created_at": 1795904136.792356,
+  "paired_analysis_99_complete_tasks": {
+    "A_minus_B_percentage_points": 14.14141414141414,
+    "confidence_interval_95_percentage_points": [
+      5.723905723905723,
+      22.895622895622893
+    ],
+    "bootstrap_unit": "task, preserving both conditions and three seeds",
+    "resamples": 10000,
+    "bootstrap_seed": 42,
+    "interpretation_limit": "Detection loss alone does not establish anchoring; six planned Mbpp/56 outputs remain missing. No complete 100-task primary estimate."
+  }
+}

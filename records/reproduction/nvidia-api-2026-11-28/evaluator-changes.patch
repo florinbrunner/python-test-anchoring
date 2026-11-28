@@ -1,0 +1,119 @@
+--- a/src/test_anchoring/execution/restricted_runtime.py
++++ b/src/test_anchoring/execution/restricted_runtime.py
+@@ -15,6 +15,8 @@
+ import sys
+ from pathlib import Path
+ from typing import Any
++import pytest
++from ..data.evaluation_domains import accepts_input
+ 
+ from .curation_diagnostics import WitnessObserver, diagnostic_request
+ from .curation_types import (
+@@ -36,6 +38,37 @@
+ )
+ 
+ 
++class DomainAudit:
++    def __init__(self, domain, entry):
++        self.domain, self.entry = domain, entry
++        self.rows = []
++        self.current = None
++    def profile(self, frame, event, arg):
++        if event != 'call' or self.current is None:
++            return
++        if (frame.f_code.co_filename != '/tmp/implementation.py' or frame.f_code.co_name != self.entry
++            or frame.f_back is None or frame.f_back.f_code.co_filename != '/tmp/test_suite.py'):
++            return
++        self.current['calls'] += 1
++        try:
++            args = tuple(frame.f_locals[n] for n in frame.f_code.co_varnames[:frame.f_code.co_argcount])
++            valid = accepts_input(self.domain, args) if self.domain is not None else True
++            if not valid:
++                self.current['out_of_domain'] += 1
++        except Exception:
++            self.current['errors'] += 1
++    @pytest.hookimpl(hookwrapper=True)
++    def pytest_runtest_call(self, item):
++        self.current = {'nodeid': item.nodeid, 'calls': 0, 'out_of_domain': 0, 'errors': 0}
++        self.rows.append(self.current)
++        previous = sys.getprofile()
++        sys.setprofile(self.profile)
++        try:
++            yield
++        finally:
++            sys.setprofile(previous)
++            self.current = None
++
+ class Reporter:
+     """Image-owned plugin inaccessible through the restricted source grammar."""
+ 
+@@ -116,7 +149,8 @@
+         {
+             "disposition": "limited",
+             "reason": reason,
+-            "predicted": [],
++            "api_domain_audit": [],
++        "predicted": [],
+             "collection": [],
+             "reports": [],
+             "collection_failures": [],
+@@ -166,6 +200,7 @@
+         "pytest_version": PYTEST_VERSION,
+         "disposition": "rejected",
+         "reason": "grammar_rejected",
++        "api_domain_audit": [],
+         "predicted": [],
+         "collection": [],
+         "reports": [],
+@@ -191,6 +226,8 @@
+             file.write("[pytest]\npython_functions = test_*\n")
+         sys.path.insert(0, "/tmp")
+         reporter = Reporter(admission.tests)
++        domain_map = json.loads(Path('/opt/team18/config/api-domains.json').read_text())
++        audit = DomainAudit(domain_map.get(prepared.implementation_sha256), entry.public_functions[0])
+         output = BoundedOutput()
+         arguments = [
+             "-q",
+@@ -211,7 +248,7 @@
+                 contextlib.redirect_stderr(output),
+                 observer.observe() if observer is not None else contextlib.nullcontext(),
+             ):
+-                exit_code = int(pytest.main(arguments, plugins=[reporter]))
++                exit_code = int(pytest.main(arguments, plugins=[reporter, audit]))
+         except TranscriptLimit:
+             pass
+         transcript = output.getvalue()
+@@ -219,6 +256,7 @@
+             {
+                 "disposition": "collection_invalid" if reporter.collection_failures else "completed",
+                 "reason": "suite_collection_error" if reporter.collection_failures else None,
++                "api_domain_audit": audit.rows,
+                 "predicted": [{"name": name, "cases": count} for name, count in admission.tests],
+                 "collection": reporter.collection,
+                 "reports": reporter.reports,
+--- a/src/test_anchoring/execution/restricted_report.py
++++ b/src/test_anchoring/execution/restricted_report.py
+@@ -25,6 +25,7 @@
+ RECEIPT_LIMIT = 1024
+ TRANSCRIPT_LIMIT = 16_384
+ REPORT_KEYS = {
++    "api_domain_audit",
+     "kind",
+     "grammar_version",
+     "registry_sha256",
+@@ -125,6 +126,15 @@
+         ("pytest_version", PYTEST_VERSION),
+     ):
+         _require(report[key] == expected, "report identity mismatch")
++    audit = report['api_domain_audit']
++    _require(type(audit) is list and len(audit) <= 10, 'API audit bound')
++    for row in audit:
++        _keys(row, {'nodeid', 'calls', 'out_of_domain', 'errors'})
++        _require(type(row['nodeid']) is str, 'audit node')
++        _require(all(type(row[k]) is int and row[k] >= 0 for k in ('calls', 'out_of_domain', 'errors')), 'audit counts')
++        _require(row['out_of_domain'] + row['errors'] <= row['calls'], 'audit count consistency')
++    if report['disposition'] == 'completed':
++        _require([r['nodeid'] for r in audit] == [r['nodeid'] for r in report['collection']], 'audit case binding')
+     transcript = report["transcript"]
+     _require(type(transcript) is str, "transcript type")
+     transcript_bytes = transcript.encode("utf-8")
