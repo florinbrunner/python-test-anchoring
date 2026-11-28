@@ -67753,6 +67753,31 @@
         "submission": null,
         "task": "T089"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795899137,
+      "command": {
+        "action": "claim",
+        "op": "c4ec42d1-2d4c-4fe8-a887-b8e029a1371a",
+        "session": "73af00ce-25cb-453f-9758-c57c37caf611",
+        "task": "T090"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795902737,
+          "progress": "claimed",
+          "session": "73af00ce-25cb-453f-9758-c57c37caf611",
+          "started_at": 1795899137
+        },
+        "op": "c4ec42d1-2d4c-4fe8-a887-b8e029a1371a",
+        "state": "leased",
+        "submission": null,
+        "task": "T090"
+      }
     }
   ],
   "intake": {
@@ -108669,6 +108694,24 @@
         "task": "_review"
       }
     },
+    "c4ec42d1-2d4c-4fe8-a887-b8e029a1371a": {
+      "fingerprint": "754087efa4a95b0f1d1a015c68b41881b99e21c664378aed88914644f6944ec6",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795902737,
+          "progress": "claimed",
+          "session": "73af00ce-25cb-453f-9758-c57c37caf611",
+          "started_at": 1795899137
+        },
+        "op": "c4ec42d1-2d4c-4fe8-a887-b8e029a1371a",
+        "state": "leased",
+        "submission": null,
+        "task": "T090"
+      }
+    },
     "c5385f88-a171-4be2-be9a-67e636ec546b": {
       "fingerprint": "583feedeaa65dec36b4d47550dddf1769164d2964080779dd219ec47dd5d08b6",
       "result": {
@@ -126379,19 +126422,25 @@
         "T086",
         "T087"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T090",
       "issue": null,
       "lane": "execution",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795902737,
+        "progress": "claimed",
+        "session": "73af00ce-25cb-453f-9758-c57c37caf611",
+        "started_at": 1795899137
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [
         "held-out-assessment-execution"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Assess the six cleared Mbpp/56 v2 successor requests"
     }
