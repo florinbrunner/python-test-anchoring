@@ -67935,6 +67935,50 @@
         },
         "task": "T089"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795900351,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": null,
+          "base": "main",
+          "epoch": null,
+          "head": "b0ab0cdadcd89eadedc4b4699ca35de93813e699",
+          "merge_commit": "f882357a9a1eb0fd007ff44cec80d364f54735be",
+          "merged": false,
+          "pr": 240,
+          "same_repository": true,
+          "state": "open",
+          "task": null
+        },
+        "op": "9c025efb-bef3-402b-9a91-f8a93a433de7",
+        "pr": 240,
+        "session": "73af00ce-25cb-453f-9758-c57c37caf611",
+        "task": "T090"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795903533,
+          "progress": "Qualified the exact v2 evaluator and completed 12 isolated original runs. Independently reviewing all six dispositions before saving official snapshot and private evidence.",
+          "session": "73af00ce-25cb-453f-9758-c57c37caf611",
+          "started_at": 1795899137
+        },
+        "op": "9c025efb-bef3-402b-9a91-f8a93a433de7",
+        "state": "review",
+        "submission": {
+          "head": "b0ab0cdadcd89eadedc4b4699ca35de93813e699",
+          "pr": 240,
+          "submitted_at": 1795900351
+        },
+        "task": "T090"
+      }
     }
   ],
   "intake": {
@@ -102106,6 +102150,28 @@
         "task": "_intake"
       }
     },
+    "9c025efb-bef3-402b-9a91-f8a93a433de7": {
+      "fingerprint": "8cc816bed53bcadd24073cead95cff7ac73aa41f94d48106cbc30ce8b792a17b",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795903533,
+          "progress": "Qualified the exact v2 evaluator and completed 12 isolated original runs. Independently reviewing all six dispositions before saving official snapshot and private evidence.",
+          "session": "73af00ce-25cb-453f-9758-c57c37caf611",
+          "started_at": 1795899137
+        },
+        "op": "9c025efb-bef3-402b-9a91-f8a93a433de7",
+        "state": "review",
+        "submission": {
+          "head": "b0ab0cdadcd89eadedc4b4699ca35de93813e699",
+          "pr": 240,
+          "submitted_at": 1795900351
+        },
+        "task": "T090"
+      }
+    },
     "9cc1b056-75bd-4cbe-a05b-4bd43a35dbb6": {
       "fingerprint": "37e79e8b033a8ee28708c0f138c11b4536b2d44af091262ab70dc629cc8f3688",
       "result": {
@@ -126696,8 +126762,12 @@
       "resources": [
         "held-out-assessment-execution"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "b0ab0cdadcd89eadedc4b4699ca35de93813e699",
+        "pr": 240,
+        "submitted_at": 1795900351
+      },
       "title": "Assess the six cleared Mbpp/56 v2 successor requests"
     }
   }
