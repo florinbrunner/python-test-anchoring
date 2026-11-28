@@ -68113,6 +68113,48 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795902715,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "73af00ce-25cb-453f-9758-c57c37caf611",
+          "base": "main",
+          "epoch": 1,
+          "head": "8d496bf036cc4eb80c9f3a88f569f61cb8da3c67",
+          "merge_commit": "4e290679c46c010a7db636c4598c623f697b29ca",
+          "merged": true,
+          "pr": 240,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T090"
+        },
+        "op": "45dde068-080f-44b4-9934-9f8609fe0e6b",
+        "pr": 240,
+        "task": "T090"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795903533,
+          "progress": "Qualified the exact v2 evaluator and completed 12 isolated original runs. Independently reviewing all six dispositions before saving official snapshot and private evidence.",
+          "session": "73af00ce-25cb-453f-9758-c57c37caf611",
+          "started_at": 1795899137
+        },
+        "op": "45dde068-080f-44b4-9934-9f8609fe0e6b",
+        "state": "done",
+        "submission": {
+          "head": "8d496bf036cc4eb80c9f3a88f569f61cb8da3c67",
+          "pr": 240,
+          "submitted_at": 1795900351
+        },
+        "task": "T090"
+      }
     }
   ],
   "intake": {
@@ -84660,6 +84702,28 @@
         },
         "op": "45b56552-6abc-49e0-bdbc-c72b98fa2cf4",
         "task": "_intake"
+      }
+    },
+    "45dde068-080f-44b4-9934-9f8609fe0e6b": {
+      "fingerprint": "09197936ab61ba9854fecaf22fe7b4515f1eabf3c24396a30259d23ff65c7c29",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795903533,
+          "progress": "Qualified the exact v2 evaluator and completed 12 isolated original runs. Independently reviewing all six dispositions before saving official snapshot and private evidence.",
+          "session": "73af00ce-25cb-453f-9758-c57c37caf611",
+          "started_at": 1795899137
+        },
+        "op": "45dde068-080f-44b4-9934-9f8609fe0e6b",
+        "state": "done",
+        "submission": {
+          "head": "8d496bf036cc4eb80c9f3a88f569f61cb8da3c67",
+          "pr": 240,
+          "submitted_at": 1795900351
+        },
+        "task": "T090"
       }
     },
     "461c4a36-e4c7-44b1-96d1-dea4b3d3eb2b": {
@@ -126973,12 +127037,13 @@
         "session": "73af00ce-25cb-453f-9758-c57c37caf611",
         "started_at": 1795899137
       },
+      "merge_commit": "4e290679c46c010a7db636c4598c623f697b29ca",
       "milestone": "M3",
       "priority": "P0",
       "resources": [
         "held-out-assessment-execution"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "8d496bf036cc4eb80c9f3a88f569f61cb8da3c67",
         "pr": 240,
