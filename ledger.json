@@ -68092,6 +68092,27 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795902558,
+      "command": {
+        "action": "release",
+        "epoch": 5,
+        "note": "T079 delivery handoff at main 1dba2c8. Exact verified 600-request result is incorporated into the abstract, Table 2 and conclusion of the approved private working-copy path .agent-state/T079-held-out-report, PDF 46db84cc72fdec79eff237f6607767d320e6fdac3d9c613e07e1f929fac5ae42 and inventory b9f3f89fe0b45657d26690c28122041c16e3a27e85c19e0dd044929a56ccc27e. Compiled and rendered all 10 pages, including eight body pages; independent technical review matched the reproduced statistics. The handoff includes Nov 28 to Dec 3 team inputs. Next Florin substantive revision and sign-off; Christopher independent human replay and grader access; Aarnav team video and verified link. Existing reproduction lane continues separately. No coursework submitted.",
+        "op": "4243c689-b697-46a0-88c5-3e9447c274f1",
+        "session": "cfc420fe-98e7-46a9-9671-e68c63138e00",
+        "task": "T079"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 5,
+        "lease": null,
+        "op": "4243c689-b697-46a0-88c5-3e9447c274f1",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
     }
   ],
   "intake": {
@@ -84088,6 +84109,18 @@
         "state": "leased",
         "submission": null,
         "task": "T035"
+      }
+    },
+    "4243c689-b697-46a0-88c5-3e9447c274f1": {
+      "fingerprint": "3d00748c316bb0b89e3fb1a5a953eb81212c4e9688a2ae8c27990d903d1f3fc1",
+      "result": {
+        "action": "release",
+        "epoch": 5,
+        "lease": null,
+        "op": "4243c689-b697-46a0-88c5-3e9447c274f1",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
       }
     },
     "42501535-e6f9-491e-b9e6-bc31bf7e50db": {
@@ -126442,19 +126475,13 @@
       "id": "T079",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795905572,
-        "progress": "claimed",
-        "session": "cfc420fe-98e7-46a9-9671-e68c63138e00",
-        "started_at": 1795901972
-      },
+      "lease": null,
       "milestone": "M4",
       "priority": "P0",
       "resources": [
         "deadline-evidence-package"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare the December 3 evidence package at the approved cutoff"
     },
