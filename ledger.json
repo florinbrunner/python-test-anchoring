@@ -67778,6 +67778,50 @@
         "submission": null,
         "task": "T090"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795899367,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "a012a36e-a4ca-4cc8-a4a7-7188f6b645cf",
+          "base": "main",
+          "epoch": 1,
+          "head": "726718ed5e8c9b5dd8f6e5e34b7407dd337a10f0",
+          "merge_commit": null,
+          "merged": false,
+          "pr": 239,
+          "same_repository": true,
+          "state": "open",
+          "task": "T089"
+        },
+        "op": "5d66fbb3-b4e9-47fb-a9bb-f7cca0fe42e2",
+        "pr": 239,
+        "session": "a012a36e-a4ca-4cc8-a4a7-7188f6b645cf",
+        "task": "T089"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795902400,
+          "progress": "claimed",
+          "session": "a012a36e-a4ca-4cc8-a4a7-7188f6b645cf",
+          "started_at": 1795898800
+        },
+        "op": "5d66fbb3-b4e9-47fb-a9bb-f7cca0fe42e2",
+        "state": "review",
+        "submission": {
+          "head": "726718ed5e8c9b5dd8f6e5e34b7407dd337a10f0",
+          "pr": 239,
+          "submitted_at": 1795899367
+        },
+        "task": "T089"
+      }
     }
   ],
   "intake": {
@@ -88965,6 +89009,28 @@
         },
         "op": "5d01aae0-c854-4d94-98cc-1a7f3a44e93e",
         "task": "_intake"
+      }
+    },
+    "5d66fbb3-b4e9-47fb-a9bb-f7cca0fe42e2": {
+      "fingerprint": "57c3b8131c450c4bf9f07a157d3ecba51fda2de4a4ca23f7069996758c616617",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795902400,
+          "progress": "claimed",
+          "session": "a012a36e-a4ca-4cc8-a4a7-7188f6b645cf",
+          "started_at": 1795898800
+        },
+        "op": "5d66fbb3-b4e9-47fb-a9bb-f7cca0fe42e2",
+        "state": "review",
+        "submission": {
+          "head": "726718ed5e8c9b5dd8f6e5e34b7407dd337a10f0",
+          "pr": 239,
+          "submitted_at": 1795899367
+        },
+        "task": "T089"
       }
     },
     "5d87343b-5aa0-4b53-bbc7-b78f6b1cf985": {
@@ -126402,8 +126468,12 @@
       "resources": [
         "original-ab-attribution"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "726718ed5e8c9b5dd8f6e5e34b7407dd337a10f0",
+        "pr": 239,
+        "submitted_at": 1795899367
+      },
       "title": "Check the 96 unresolved original A/B defect attributions"
     },
     "T090": {
