@@ -64765,6 +64765,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795896989,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "3769ebad-6596-492e-a4f2-169c8fc90c37",
+          "base": "main",
+          "epoch": 1,
+          "head": "2c7036bce5d785e7c6de2b28bc802b01fe0a3b95",
+          "merge_commit": "fd796b3a8cb02d87e87999c781b248d2d8b11e5a",
+          "merged": true,
+          "pr": 237,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T088"
+        },
+        "op": "017c4edf-1bbd-4532-b9b5-409e560e9764",
+        "pr": 237,
+        "task": "T088"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795899696,
+          "progress": "All seven official score replays passed. Verified private archive and exact review sidecars are retained, 498 determinate and 96 attribution-unresolved. Project checks and dependency audit passed.",
+          "session": "3769ebad-6596-492e-a4f2-169c8fc90c37",
+          "started_at": 1795892777
+        },
+        "op": "017c4edf-1bbd-4532-b9b5-409e560e9764",
+        "state": "done",
+        "submission": {
+          "head": "2c7036bce5d785e7c6de2b28bc802b01fe0a3b95",
+          "pr": 237,
+          "submitted_at": 1795896132
+        },
+        "task": "T088"
+      }
     }
   ],
   "intake": {
@@ -67391,6 +67433,28 @@
           "submitted_at": 1795251167
         },
         "task": "T069"
+      }
+    },
+    "017c4edf-1bbd-4532-b9b5-409e560e9764": {
+      "fingerprint": "df8c553ca3d947738b264830dff489e934dc307e9c7ed71afc797b18f2f70b90",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795899696,
+          "progress": "All seven official score replays passed. Verified private archive and exact review sidecars are retained, 498 determinate and 96 attribution-unresolved. Project checks and dependency audit passed.",
+          "session": "3769ebad-6596-492e-a4f2-169c8fc90c37",
+          "started_at": 1795892777
+        },
+        "op": "017c4edf-1bbd-4532-b9b5-409e560e9764",
+        "state": "done",
+        "submission": {
+          "head": "2c7036bce5d785e7c6de2b28bc802b01fe0a3b95",
+          "pr": 237,
+          "submitted_at": 1795896132
+        },
+        "task": "T088"
       }
     },
     "0192a380-a2db-492f-a6f5-e7d71e9ec6cd": {
@@ -123243,12 +123307,13 @@
         "session": "3769ebad-6596-492e-a4f2-169c8fc90c37",
         "started_at": 1795892777
       },
+      "merge_commit": "fd796b3a8cb02d87e87999c781b248d2d8b11e5a",
       "milestone": "M3",
       "priority": "P0",
       "resources": [
         "held-out-assessment-execution"
       ],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "2c7036bce5d785e7c6de2b28bc802b01fe0a3b95",
         "pr": 237,
