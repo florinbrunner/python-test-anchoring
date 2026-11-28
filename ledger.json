@@ -61523,6 +61523,31 @@
         "task": "_catalog",
         "task_count": 87
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795863735,
+      "command": {
+        "action": "claim",
+        "op": "b0e33bf6-b028-47b8-abdc-8fd7429512e8",
+        "session": "80c1df96-2af4-4355-873c-b1c7d7105103",
+        "task": "T087"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795867335,
+          "progress": "claimed",
+          "session": "80c1df96-2af4-4355-873c-b1c7d7105103",
+          "started_at": 1795863735
+        },
+        "op": "b0e33bf6-b028-47b8-abdc-8fd7429512e8",
+        "state": "leased",
+        "submission": null,
+        "task": "T087"
+      }
     }
   ],
   "intake": {
@@ -99337,6 +99362,24 @@
         "task": "T063"
       }
     },
+    "b0e33bf6-b028-47b8-abdc-8fd7429512e8": {
+      "fingerprint": "0d328805d4b377eaf9596f286ab3d061b8c217ea8ce6c4c29b75b1f76a63048b",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795867335,
+          "progress": "claimed",
+          "session": "80c1df96-2af4-4355-873c-b1c7d7105103",
+          "started_at": 1795863735
+        },
+        "op": "b0e33bf6-b028-47b8-abdc-8fd7429512e8",
+        "state": "leased",
+        "submission": null,
+        "task": "T087"
+      }
+    },
     "b1169019-06f1-42bb-96fc-bb1f9c07bea0": {
       "fingerprint": "7aae4b29bc8b61cdd610ef6c4008efb549181c558a689f60281a515c56d720da",
       "result": {
@@ -119668,17 +119711,23 @@
         "T085",
         "T086"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T087",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795867335,
+        "progress": "claimed",
+        "session": "80c1df96-2af4-4355-873c-b1c7d7105103",
+        "started_at": 1795863735
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Recover the exact pre-output response policy for the seven original allocations"
     }
