@@ -2773,5 +2773,33 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T088",
+    "title": "Run the authorized isolated assessment of the seven released original A/B allocations",
+    "lane": "execution",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T082",
+      "T083",
+      "T084",
+      "T085",
+      "T087"
+    ],
+    "allowed_paths": [
+      "records/reproduction/released-prospective-assessment/**"
+    ],
+    "resources": [
+      "held-out-assessment-execution"
+    ],
+    "acceptance": [
+      "Under Florin's separate approval, assess only the 594 verified and currently released requests from the seven original Llama A/B allocations, PACE jobs 7386269 through 7386275. Use the exact original manifests, shards, attempts, release and T087 response policy plus the reviewed T083 image qualification. Keep each allocation in a distinct owned private linked worktree and independently pin selections and prepared execution records before running.",
+      "Use only the existing restricted isolated evaluator and retain actual receipts, immutable inputs, timeouts, failures and missing cells. Recheck actual image, current isolation, resource headroom and authority. Do not alter shared Docker services, run generated code on the host, retry attempted generated runs or read unreleased outputs. Retain the 600 planned denominator including the six separately held Mbpp/56 requests, and keep unverified attribution separate.",
+      "Deliver a checksummed private allocation assessment index for the primary replay and a sanitized repository provenance record without raw generated outputs or hidden materials. Preserve applicable independent scientific review and report gates. This task grants no new compute, image build, model access, GPU launch, release, coursework submission or change to existing owner approval."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
