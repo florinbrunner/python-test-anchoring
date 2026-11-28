@@ -58268,6 +58268,60 @@
         "op": "3a3e2004-f972-430c-a727-65ae8480569e",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795826148,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "waiting",
+        "epoch": 1,
+        "evidence": {
+          "issue": 232,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "11e58590050516b653f2362df302d339404a144a0cde56db63a0c54d1d26cc51",
+              "id": "issue:232",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/232"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/232",
+          "version": "e02fa91b021ef93684dd37a331f47d109f46b1555abb85fba8706ab078dd1a79"
+        },
+        "issue": 232,
+        "note": "Native owner approval for exact CPU scope is already bound in private T086 custody; owner already submitted PACE CPU job 7391356. No second ask. Wait for its genuine returned receipt and the separately handled outcome-blind v2 disposition; lead verifies the receipt and side review owns the material decision. Six-generation decision remains separate.",
+        "op": "1381302e-dab1-4d98-8063-946e7987c339",
+        "session": "5afc1ea7-0cee-4beb-a878-a3b86fb70904",
+        "task": "_intake",
+        "version": "e02fa91b021ef93684dd37a331f47d109f46b1555abb85fba8706ab078dd1a79"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795826148,
+            "disposition": "waiting",
+            "issue": 232,
+            "note": "Native owner approval for exact CPU scope is already bound in private T086 custody; owner already submitted PACE CPU job 7391356. No second ask. Wait for its genuine returned receipt and the separately handled outcome-blind v2 disposition; lead verifies the receipt and side review owns the material decision. Six-generation decision remains separate.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "11e58590050516b653f2362df302d339404a144a0cde56db63a0c54d1d26cc51",
+                "id": "issue:232",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/232"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/232",
+            "version": "e02fa91b021ef93684dd37a331f47d109f46b1555abb85fba8706ab078dd1a79"
+          }
+        },
+        "op": "1381302e-dab1-4d98-8063-946e7987c339",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -59351,13 +59405,24 @@
     },
     "232": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1795826998,
-        "session": "5afc1ea7-0cee-4beb-a878-a3b86fb70904",
+        "at": 1795826148,
+        "disposition": "waiting",
+        "issue": 232,
+        "note": "Native owner approval for exact CPU scope is already bound in private T086 custody; owner already submitted PACE CPU job 7391356. No second ask. Wait for its genuine returned receipt and the separately handled outcome-blind v2 disposition; lead verifies the receipt and side review owns the material decision. Six-generation decision remains separate.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "11e58590050516b653f2362df302d339404a144a0cde56db63a0c54d1d26cc51",
+            "id": "issue:232",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/232"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/232",
         "version": "e02fa91b021ef93684dd37a331f47d109f46b1555abb85fba8706ab078dd1a79"
-      },
-      "receipt": null
+      }
     },
     "24": {
       "epoch": 2,
@@ -63616,6 +63681,35 @@
           }
         },
         "op": "133d7507-11c4-4184-84ee-5ccfab581232",
+        "task": "_intake"
+      }
+    },
+    "1381302e-dab1-4d98-8063-946e7987c339": {
+      "fingerprint": "886c0fa9c7cd4c35560db4fd6cad33ad29441783a95fad03b31b68877480f794",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795826148,
+            "disposition": "waiting",
+            "issue": 232,
+            "note": "Native owner approval for exact CPU scope is already bound in private T086 custody; owner already submitted PACE CPU job 7391356. No second ask. Wait for its genuine returned receipt and the separately handled outcome-blind v2 disposition; lead verifies the receipt and side review owns the material decision. Six-generation decision remains separate.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "11e58590050516b653f2362df302d339404a144a0cde56db63a0c54d1d26cc51",
+                "id": "issue:232",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/232"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/232",
+            "version": "e02fa91b021ef93684dd37a331f47d109f46b1555abb85fba8706ab078dd1a79"
+          }
+        },
+        "op": "1381302e-dab1-4d98-8063-946e7987c339",
         "task": "_intake"
       }
     },
