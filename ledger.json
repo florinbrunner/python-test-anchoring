@@ -61548,6 +61548,50 @@
         "submission": null,
         "task": "T087"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795863987,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "80c1df96-2af4-4355-873c-b1c7d7105103",
+          "base": "main",
+          "epoch": 1,
+          "head": "2fedb24ef30cad8c234c9c03b687a986c9bde2b0",
+          "merge_commit": null,
+          "merged": false,
+          "pr": 235,
+          "same_repository": true,
+          "state": "open",
+          "task": "T087"
+        },
+        "op": "beaf6026-8cb5-4035-b155-b2ea275e1f24",
+        "pr": 235,
+        "session": "80c1df96-2af4-4355-873c-b1c7d7105103",
+        "task": "T087"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795867335,
+          "progress": "claimed",
+          "session": "80c1df96-2af4-4355-873c-b1c7d7105103",
+          "started_at": 1795863735
+        },
+        "op": "beaf6026-8cb5-4035-b155-b2ea275e1f24",
+        "state": "review",
+        "submission": {
+          "head": "2fedb24ef30cad8c234c9c03b687a986c9bde2b0",
+          "pr": 235,
+          "submitted_at": 1795863987
+        },
+        "task": "T087"
+      }
     }
   ],
   "intake": {
@@ -101510,6 +101554,28 @@
         "task": "T036"
       }
     },
+    "beaf6026-8cb5-4035-b155-b2ea275e1f24": {
+      "fingerprint": "e0c4a602d74ab9485bbac0c58edff0a3719172890739ff972a1b5ccab65a6e64",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795867335,
+          "progress": "claimed",
+          "session": "80c1df96-2af4-4355-873c-b1c7d7105103",
+          "started_at": 1795863735
+        },
+        "op": "beaf6026-8cb5-4035-b155-b2ea275e1f24",
+        "state": "review",
+        "submission": {
+          "head": "2fedb24ef30cad8c234c9c03b687a986c9bde2b0",
+          "pr": 235,
+          "submitted_at": 1795863987
+        },
+        "task": "T087"
+      }
+    },
     "bf11ea68-8a42-4fbc-800d-449df2605066": {
       "fingerprint": "b7b92bdc628f9af00979cf817387d6d15fde215450bc78bdc840e1ac7d9bb38e",
       "result": {
@@ -119727,8 +119793,12 @@
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "2fedb24ef30cad8c234c9c03b687a986c9bde2b0",
+        "pr": 235,
+        "submitted_at": 1795863987
+      },
       "title": "Recover the exact pre-output response policy for the seven original allocations"
     }
   }
