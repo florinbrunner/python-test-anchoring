@@ -58347,6 +58347,27 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795826289,
+      "command": {
+        "action": "release",
+        "epoch": 3,
+        "note": "Reconciled current private pilot-submission HANDOFF: 24 completed quarantined original generations, separate 594-request campaign and six held slots under fixed 600, zero verified releases; verified staged PDF and replay ZIP checksums. No tracked changes. Final owner evidence inventory, human report/replay/access and cutover remain for Dec 1.",
+        "op": "90dbae99-7e0b-4885-80a1-a095f28bfd8e",
+        "session": "cc4a42d7-2ffc-4482-b529-30fde5b64674",
+        "task": "T079"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 3,
+        "lease": null,
+        "op": "90dbae99-7e0b-4885-80a1-a095f28bfd8e",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
     }
   ],
   "intake": {
@@ -89816,6 +89837,18 @@
         "task": "T030"
       }
     },
+    "90dbae99-7e0b-4885-80a1-a095f28bfd8e": {
+      "fingerprint": "7a55f1698c1f4095b8b0e00ee266fe43fe8a87c6bd665b0ff6d18b404f4b737c",
+      "result": {
+        "action": "release",
+        "epoch": 3,
+        "lease": null,
+        "op": "90dbae99-7e0b-4885-80a1-a095f28bfd8e",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
+    },
     "90f6393a-9059-4a64-ae84-6bf949c03721": {
       "fingerprint": "797b19d4121c141a23e2a751be2a5e73defc28357979ac16e7649b545bf26eb5",
       "result": {
@@ -115903,19 +115936,13 @@
       "id": "T079",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795829810,
-        "progress": "claimed",
-        "session": "cc4a42d7-2ffc-4482-b529-30fde5b64674",
-        "started_at": 1795826210
-      },
+      "lease": null,
       "milestone": "M4",
       "priority": "P0",
       "resources": [
         "deadline-evidence-package"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare the December 3 evidence package at the approved cutoff"
     },
