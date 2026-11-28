@@ -2745,5 +2745,33 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T087",
+    "title": "Recover the exact pre-output response policy for the seven original allocations",
+    "lane": "integration",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T082",
+      "T084",
+      "T085",
+      "T086"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/response_envelope.py",
+      "tests/inference/test_response_envelope.py",
+      "tests/execution/test_evaluation_assessment.py",
+      "docs/operations/artifact-scoring.md"
+    ],
+    "resources": [],
+    "acceptance": [
+      "The exact approved original A/B campaign has seven persisted generation authorities whose direct response-policy reference is absent. Recover only the existing run-global policy from the exact owner-approved pre-output proposal and technical archive, binding the tracked parent run, manifest and proposal identities. Verify original authority before accepting indirect evidence. Preserve original attempt and authority bytes, the seven allocation scopes, fixed 600 denominator, original quarantine, and the identical existing response-envelope rule.",
+      "Keep all other runs, including the six-cell Mbpp/56 successor, on existing direct-policy and release rules. Refuse absent, changed or ambiguous archive members, mismatched original owner evidence, mismatched manifest or policy, and release failures before reading outcomes. Do not edit source inputs, reinterpret outputs, or change scientific or compute authority.",
+      "Exercise the actual assessment preflight on all seven exact metadata-only allocation fixtures, and focused inert negative and unchanged-direct-path cases. Run make check and make audit and obtain independent exact-head review. This implementation grants no model, GPU, outcome access, Docker work or assessment activation."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
