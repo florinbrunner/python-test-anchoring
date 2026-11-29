@@ -82914,6 +82914,50 @@
         "op": "223fd907-a014-4608-83d4-f4fdb0129e1a",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795928402,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "f80aede2-c676-4618-9ff6-c3eb91c1dd0b",
+          "base": "main",
+          "epoch": 1,
+          "head": "f14e3014cb885dcd0eefd273851fedf32318969d",
+          "merge_commit": "b91cfaceab0fe27ad5a08f2037715c059c72602e",
+          "merged": false,
+          "pr": 251,
+          "same_repository": true,
+          "state": "open",
+          "task": "T072"
+        },
+        "op": "58dd87ca-17c0-43b4-af2f-3693f52c1529",
+        "pr": 251,
+        "session": "f80aede2-c676-4618-9ff6-c3eb91c1dd0b",
+        "task": "T072"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795929445,
+          "progress": "Verified the primary-only archive, all 600 immutable generation attempts and scored cells, seven original releases and the separate Mbpp/56 v2 state. Independent receipt-level counts and task bootstrap match the sealed estimate. Exact pinned registered scorer is running in a fresh checkout. No T010 audit or generated-code execution.",
+          "session": "f80aede2-c676-4618-9ff6-c3eb91c1dd0b",
+          "started_at": 1795924953
+        },
+        "op": "58dd87ca-17c0-43b4-af2f-3693f52c1529",
+        "state": "review",
+        "submission": {
+          "head": "f14e3014cb885dcd0eefd273851fedf32318969d",
+          "pr": 251,
+          "submitted_at": 1795928402
+        },
+        "task": "T072"
+      }
     }
   ],
   "intake": {
@@ -104408,6 +104452,28 @@
         "state": "leased",
         "submission": null,
         "task": "T068"
+      }
+    },
+    "58dd87ca-17c0-43b4-af2f-3693f52c1529": {
+      "fingerprint": "524e5a8f02c88fbd407b7fad9d99f377a6ecca7c12e2a326b7f63458c0e0c342",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795929445,
+          "progress": "Verified the primary-only archive, all 600 immutable generation attempts and scored cells, seven original releases and the separate Mbpp/56 v2 state. Independent receipt-level counts and task bootstrap match the sealed estimate. Exact pinned registered scorer is running in a fresh checkout. No T010 audit or generated-code execution.",
+          "session": "f80aede2-c676-4618-9ff6-c3eb91c1dd0b",
+          "started_at": 1795924953
+        },
+        "op": "58dd87ca-17c0-43b4-af2f-3693f52c1529",
+        "state": "review",
+        "submission": {
+          "head": "f14e3014cb885dcd0eefd273851fedf32318969d",
+          "pr": 251,
+          "submitted_at": 1795928402
+        },
+        "task": "T072"
       }
     },
     "592aa654-8d7d-40ee-9cab-a8a225ef830b": {
@@ -142761,9 +142827,9 @@
       ],
       "state": "review",
       "submission": {
-        "head": "133263acdaf298be657bc0c933f0a86713cbde84",
+        "head": "f14e3014cb885dcd0eefd273851fedf32318969d",
         "pr": 251,
-        "submitted_at": 1795926407
+        "submitted_at": 1795928402
       },
       "title": "Score and independently replay the registered primary A/B headline"
     },
