@@ -2967,5 +2967,35 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T095",
+    "title": "Prepare standalone Mbpp/135 matched-context pilot admission and assessment",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T059",
+      "T067",
+      "T094"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/one_block_pilot.py",
+      "src/test_anchoring/inference/evaluation_runtime.py",
+      "src/test_anchoring/inference/response_envelope.py",
+      "src/test_anchoring/execution/one_block_pilot.py",
+      "tests/inference/test_one_block_pilot.py",
+      "tests/execution/test_one_block_pilot.py",
+      "records/runs/mbpp135-one-block-pilot/readiness.md"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Bind only the locked exploratory Mbpp/135 v1 inputs, material, checkpoint, tokenizer and generation settings to the 12 fresh A/B1/U1/N1 cells at seeds 11, 22 and 33. Keep admission distinct from the full matched panel and registered primary. Require two verified exact blinded material decisions before activation and forbid any output reuse.",
+      "Reuse existing startup identity, immutable response capture, checkpoint/environment validation and the shared PACE reservation cap. Require a separately approved exact run, inclusive budget, one A100 allocation and expiry. Reject tampering, missing approvals and repeat execution before the first model call.",
+      "Use the qualified evaluator, supported response extraction, exact reference/B1 bindings and isolated implementation receipts. Keep every scheduled cell, distinguish zero, missing, infrastructure failure and pending attribution, and require independent engineering review with inert fixtures. This task authorizes preparation only and grants no human verdict, download, resource reservation, launch, scoring execution or change to December 3 deliverables."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
