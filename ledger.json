@@ -75441,6 +75441,102 @@
         "op": "443ddd49-a3d6-40bc-b406-05be71705fb9",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795919975,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "waiting",
+        "epoch": 3,
+        "evidence": {
+          "issue": 21,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "5293fe997b6576d205bc56efe72c957ab2a7f6ef7232541f0b3a51905f13e98e",
+              "id": "issue:21",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "1f74f1f7d98a8105c205890ec954b6e9f6bca58ec59db513f507a6b650bfe0dc",
+              "id": 7246893182,
+              "updated_at": "2026-11-28T22:39:46Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7246893182"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "91d5f52168d3044d711fe5dbab3b3fda5228ebf826121c20fc6c78a71ea1966f",
+              "id": 7247707451,
+              "updated_at": "2026-11-28T23:55:51Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7247707451"
+            },
+            {
+              "author": "clinder2",
+              "hash": "6a4e643dd982a7ac802abf3ddffed4b9f94174bab7a15164051e36f35b3b1b6d",
+              "id": 7249389037,
+              "updated_at": "2026-11-29T02:22:41Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21",
+          "version": "d76febcd6cd516820f1080836dc8d93f4400f33fddae5101154c9461d02e9fa1"
+        },
+        "issue": 21,
+        "note": "Independent engineering replay on macOS arm64 and Python 3.12.3 matches the combined packet and both result hashes at https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037. The reply is agent-marked. Christopher owns personal confirmation of the exact replay; Florin or authorized staff owns actual grader-role access verification through the Canvas route. Keep the private draft and no duplicate outreach or submission.",
+        "op": "2f599518-b3e0-495e-9057-701e363273d5",
+        "session": "3b5328f5-5544-4a38-89f0-fd3476f946dc",
+        "task": "_intake",
+        "version": "d76febcd6cd516820f1080836dc8d93f4400f33fddae5101154c9461d02e9fa1"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795919975,
+            "disposition": "waiting",
+            "issue": 21,
+            "note": "Independent engineering replay on macOS arm64 and Python 3.12.3 matches the combined packet and both result hashes at https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037. The reply is agent-marked. Christopher owns personal confirmation of the exact replay; Florin or authorized staff owns actual grader-role access verification through the Canvas route. Keep the private draft and no duplicate outreach or submission.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5293fe997b6576d205bc56efe72c957ab2a7f6ef7232541f0b3a51905f13e98e",
+                "id": "issue:21",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "1f74f1f7d98a8105c205890ec954b6e9f6bca58ec59db513f507a6b650bfe0dc",
+                "id": 7246893182,
+                "updated_at": "2026-11-28T22:39:46Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7246893182"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "91d5f52168d3044d711fe5dbab3b3fda5228ebf826121c20fc6c78a71ea1966f",
+                "id": 7247707451,
+                "updated_at": "2026-11-28T23:55:51Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7247707451"
+              },
+              {
+                "author": "clinder2",
+                "hash": "6a4e643dd982a7ac802abf3ddffed4b9f94174bab7a15164051e36f35b3b1b6d",
+                "id": 7249389037,
+                "updated_at": "2026-11-29T02:22:41Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21",
+            "version": "d76febcd6cd516820f1080836dc8d93f4400f33fddae5101154c9461d02e9fa1"
+          }
+        },
+        "op": "2f599518-b3e0-495e-9057-701e363273d5",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -76419,18 +76515,13 @@
     },
     "21": {
       "epoch": 3,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795920830,
-        "session": "3b5328f5-5544-4a38-89f0-fd3476f946dc",
-        "version": "d76febcd6cd516820f1080836dc8d93f4400f33fddae5101154c9461d02e9fa1"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1795910254,
+        "at": 1795919975,
         "disposition": "waiting",
         "issue": 21,
-        "note": "Final-packet handoff at https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7247707451 pins exact SHA-256 059fcde0baddc68bf301d3b931f70422ddc7d75aa52f2c424038aece7fc58d6c and both replay hashes. Christopher owns the independent receipt. The live Canvas assignment and instructor announcement confirm the PDF-plus-ZIP submission route. Actual grader-role download requires an authorized preview or later receipt after the designated human submits. Preserve both private draft assets, avoid duplicate contact and do not submit.",
+        "note": "Independent engineering replay on macOS arm64 and Python 3.12.3 matches the combined packet and both result hashes at https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037. The reply is agent-marked. Christopher owns personal confirmation of the exact replay; Florin or authorized staff owns actual grader-role access verification through the Canvas route. Keep the private draft and no duplicate outreach or submission.",
         "sources": [
           {
             "author": "florinbrunner",
@@ -76451,10 +76542,17 @@
             "id": 7247707451,
             "updated_at": "2026-11-28T23:55:51Z",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7247707451"
+          },
+          {
+            "author": "clinder2",
+            "hash": "6a4e643dd982a7ac802abf3ddffed4b9f94174bab7a15164051e36f35b3b1b6d",
+            "id": 7249389037,
+            "updated_at": "2026-11-29T02:22:41Z",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21",
-        "version": "635dba931455b94e3da1b14f8c30f552aaa2b3f187fc2f2c621affec726a241d"
+        "version": "d76febcd6cd516820f1080836dc8d93f4400f33fddae5101154c9461d02e9fa1"
       }
     },
     "22": {
@@ -87788,6 +87886,56 @@
           }
         },
         "op": "2f234dc7-0a02-49f6-8f80-3fa5a6b506d5",
+        "task": "_intake"
+      }
+    },
+    "2f599518-b3e0-495e-9057-701e363273d5": {
+      "fingerprint": "3891e3de681f4514dc85211d8563739d38ebfbdea5921a45b269c7a56b7a0a7c",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795919975,
+            "disposition": "waiting",
+            "issue": 21,
+            "note": "Independent engineering replay on macOS arm64 and Python 3.12.3 matches the combined packet and both result hashes at https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037. The reply is agent-marked. Christopher owns personal confirmation of the exact replay; Florin or authorized staff owns actual grader-role access verification through the Canvas route. Keep the private draft and no duplicate outreach or submission.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5293fe997b6576d205bc56efe72c957ab2a7f6ef7232541f0b3a51905f13e98e",
+                "id": "issue:21",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "1f74f1f7d98a8105c205890ec954b6e9f6bca58ec59db513f507a6b650bfe0dc",
+                "id": 7246893182,
+                "updated_at": "2026-11-28T22:39:46Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7246893182"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "91d5f52168d3044d711fe5dbab3b3fda5228ebf826121c20fc6c78a71ea1966f",
+                "id": 7247707451,
+                "updated_at": "2026-11-28T23:55:51Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7247707451"
+              },
+              {
+                "author": "clinder2",
+                "hash": "6a4e643dd982a7ac802abf3ddffed4b9f94174bab7a15164051e36f35b3b1b6d",
+                "id": 7249389037,
+                "updated_at": "2026-11-29T02:22:41Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21",
+            "version": "d76febcd6cd516820f1080836dc8d93f4400f33fddae5101154c9461d02e9fa1"
+          }
+        },
+        "op": "2f599518-b3e0-495e-9057-701e363273d5",
         "task": "_intake"
       }
     },
