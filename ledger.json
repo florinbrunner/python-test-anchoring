@@ -79372,6 +79372,31 @@
         },
         "task": "T093"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795924953,
+      "command": {
+        "action": "claim",
+        "op": "78221cf9-8fee-4f52-81d5-218868fe090c",
+        "session": "f80aede2-c676-4618-9ff6-c3eb91c1dd0b",
+        "task": "T072"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795928553,
+          "progress": "claimed",
+          "session": "f80aede2-c676-4618-9ff6-c3eb91c1dd0b",
+          "started_at": 1795924953
+        },
+        "op": "78221cf9-8fee-4f52-81d5-218868fe090c",
+        "state": "leased",
+        "submission": null,
+        "task": "T072"
+      }
     }
   ],
   "intake": {
@@ -107524,6 +107549,24 @@
           "submitted_at": 1794290986
         },
         "task": "T030"
+      }
+    },
+    "78221cf9-8fee-4f52-81d5-218868fe090c": {
+      "fingerprint": "c630236f450ef4585fc82d40c451ef421886eda10002ad969eacdecce88bb7f2",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795928553,
+          "progress": "claimed",
+          "session": "f80aede2-c676-4618-9ff6-c3eb91c1dd0b",
+          "started_at": 1795924953
+        },
+        "op": "78221cf9-8fee-4f52-81d5-218868fe090c",
+        "state": "leased",
+        "submission": null,
+        "task": "T072"
       }
     },
     "782a2386-5061-4532-9803-108fbc272b93": {
@@ -138867,13 +138910,19 @@
         "T090",
         "T093"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T072",
       "issue": null,
       "lane": "evaluation",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795928553,
+        "progress": "claimed",
+        "session": "f80aede2-c676-4618-9ff6-c3eb91c1dd0b",
+        "started_at": 1795924953
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [
@@ -138881,7 +138930,7 @@
         "analysis-run",
         "reproduction"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Score and independently replay the registered primary A/B headline"
     },
