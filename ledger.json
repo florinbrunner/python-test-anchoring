@@ -75092,6 +75092,31 @@
         "task": "_catalog",
         "task_count": 92
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795915152,
+      "command": {
+        "action": "claim",
+        "op": "a1965d4d-bc39-414d-9cbb-0b3cc3e6cd83",
+        "session": "0d530fda-a41f-41ce-b81c-e960695d3d0e",
+        "task": "T092"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795918752,
+          "progress": "claimed",
+          "session": "0d530fda-a41f-41ce-b81c-e960695d3d0e",
+          "started_at": 1795915152
+        },
+        "op": "a1965d4d-bc39-414d-9cbb-0b3cc3e6cd83",
+        "state": "leased",
+        "submission": null,
+        "task": "T092"
+      }
     }
   ],
   "intake": {
@@ -111012,6 +111037,24 @@
         "task": "_intake"
       }
     },
+    "a1965d4d-bc39-414d-9cbb-0b3cc3e6cd83": {
+      "fingerprint": "cd2a2124ec07527a95678cd8e1aa7b11cdf6781587ad929693d923212ac16546",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795918752,
+          "progress": "claimed",
+          "session": "0d530fda-a41f-41ce-b81c-e960695d3d0e",
+          "started_at": 1795915152
+        },
+        "op": "a1965d4d-bc39-414d-9cbb-0b3cc3e6cd83",
+        "state": "leased",
+        "submission": null,
+        "task": "T092"
+      }
+    },
     "a1c874ee-fd98-4e86-81c1-ab04d3d521d8": {
       "fingerprint": "b1bff254d68006098c3b2f6ddbc6ee51bc57c280c5a3f4882830b011a20b012b",
       "result": {
@@ -134695,17 +134738,23 @@
         "T087",
         "T090"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T092",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795918752,
+        "progress": "claimed",
+        "session": "0d530fda-a41f-41ce-b81c-e960695d3d0e",
+        "started_at": 1795915152
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Wire the exact approved Llama C/D runtime and assessment"
     }
