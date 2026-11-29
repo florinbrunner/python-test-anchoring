@@ -79129,6 +79129,50 @@
         "op": "c96930ea-bc60-4f83-816d-38da3835f623",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795923462,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "655b9c9f-096f-4072-ada2-a3ab87de9525",
+          "base": "main",
+          "epoch": null,
+          "head": "42b584bf8240d8d5e8714a34356b340fa70b61ce",
+          "merge_commit": "88ff24563b8643db40b1d3672c8097361d032312",
+          "merged": false,
+          "pr": 247,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "42b584bf8240d8d5e8714a34356b340fa70b61ce",
+        "note": "Independent exact-head catalog check passed. Native owner item 01a2255d-a344-7c01-900b-e1d568600dde authorizes local tokenizer verification. T094 changes no PACE accounting, compute or release authority. Repository contract and task DAG checked.",
+        "op": "86e62fc7-6a05-46e4-964b-de7538576742",
+        "pr": 247,
+        "session": "b710e287-b06a-4a23-916f-cec64c2de5d4",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "86e62fc7-6a05-46e4-964b-de7538576742",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795923462,
+          "fix_rounds": 0,
+          "head": "42b584bf8240d8d5e8714a34356b340fa70b61ce",
+          "note": "Independent exact-head catalog check passed. Native owner item 01a2255d-a344-7c01-900b-e1d568600dde authorizes local tokenizer verification. T094 changes no PACE accounting, compute or release authority. Repository contract and task DAG checked.",
+          "pr": 247,
+          "recoveries": 0,
+          "session": "b710e287-b06a-4a23-916f-cec64c2de5d4",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -109671,6 +109715,26 @@
         "task": "T030"
       }
     },
+    "86e62fc7-6a05-46e4-964b-de7538576742": {
+      "fingerprint": "22b4646a3fb262ce9e3f3b7bc91b0f14909fc9991a4ed168b515d2f3ae8ce9f1",
+      "result": {
+        "action": "review",
+        "op": "86e62fc7-6a05-46e4-964b-de7538576742",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795923462,
+          "fix_rounds": 0,
+          "head": "42b584bf8240d8d5e8714a34356b340fa70b61ce",
+          "note": "Independent exact-head catalog check passed. Native owner item 01a2255d-a344-7c01-900b-e1d568600dde authorizes local tokenizer verification. T094 changes no PACE accounting, compute or release authority. Repository contract and task DAG checked.",
+          "pr": 247,
+          "recoveries": 0,
+          "session": "b710e287-b06a-4a23-916f-cec64c2de5d4",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "86f220dd-e980-478b-a980-a1f24f92ae97": {
       "fingerprint": "2a653f0a342280d9b99c944918f5ab21122e72a8d2a03f4e9101497bbef21661",
       "result": {
@@ -134599,6 +134663,18 @@
       "pr": 246,
       "recoveries": 0,
       "session": "7b442d7d-bce7-43b1-8c90-28c886883492",
+      "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "247": {
+      "actor": "florinbrunner",
+      "at": 1795923462,
+      "fix_rounds": 0,
+      "head": "42b584bf8240d8d5e8714a34356b340fa70b61ce",
+      "note": "Independent exact-head catalog check passed. Native owner item 01a2255d-a344-7c01-900b-e1d568600dde authorizes local tokenizer verification. T094 changes no PACE accounting, compute or release authority. Repository contract and task DAG checked.",
+      "pr": 247,
+      "recoveries": 0,
+      "session": "b710e287-b06a-4a23-916f-cec64c2de5d4",
       "task": "ADMIN",
       "verdict": "accept"
     },
