@@ -86248,6 +86248,50 @@
         },
         "task": "T095"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795936639,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
+          "base": "main",
+          "epoch": 1,
+          "head": "81385cf6fca188538a4d4e7388de9ce9d57cb5c4",
+          "merge_commit": "6675aba77b893ef6505d19095e3922030e464d8a",
+          "merged": false,
+          "pr": 253,
+          "same_repository": true,
+          "state": "open",
+          "task": "T095"
+        },
+        "head": "81385cf6fca188538a4d4e7388de9ce9d57cb5c4",
+        "note": "Independent review verified the type-only staged_path rename and exact inactive bundle delta. Earlier functional fixes and focused tests still apply. No live run authority.",
+        "op": "dcc16086-a4fc-4b27-9946-039c1ac9e094",
+        "pr": 253,
+        "session": "6d620a18-b8c1-42f6-b577-448348beaf9d",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "dcc16086-a4fc-4b27-9946-039c1ac9e094",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795936639,
+          "fix_rounds": 0,
+          "head": "81385cf6fca188538a4d4e7388de9ce9d57cb5c4",
+          "note": "Independent review verified the type-only staged_path rename and exact inactive bundle delta. Earlier functional fixes and focused tests still apply. No live run authority.",
+          "pr": 253,
+          "recoveries": 0,
+          "session": "6d620a18-b8c1-42f6-b577-448348beaf9d",
+          "task": "T095",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -133034,6 +133078,26 @@
         "task": "_intake"
       }
     },
+    "dcc16086-a4fc-4b27-9946-039c1ac9e094": {
+      "fingerprint": "63b9fa6fd7f45e09d4b20f85188adeb979224287d9c8156c0da4c31517bfac63",
+      "result": {
+        "action": "review",
+        "op": "dcc16086-a4fc-4b27-9946-039c1ac9e094",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795936639,
+          "fix_rounds": 0,
+          "head": "81385cf6fca188538a4d4e7388de9ce9d57cb5c4",
+          "note": "Independent review verified the type-only staged_path rename and exact inactive bundle delta. Earlier functional fixes and focused tests still apply. No live run authority.",
+          "pr": 253,
+          "recoveries": 0,
+          "session": "6d620a18-b8c1-42f6-b577-448348beaf9d",
+          "task": "T095",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "dcd45f98-c639-4290-941b-2ad5d058368c": {
       "fingerprint": "3e5e50fc846fa0e90b28dbd1abfe2aa6acd5f1177348107deebb39f6e31c544e",
       "result": {
@@ -142394,13 +142458,13 @@
     },
     "253": {
       "actor": "florinbrunner",
-      "at": 1795936204,
+      "at": 1795936639,
       "fix_rounds": 0,
-      "head": "fb03a42558aa3cee577de93f6c524d0085982895",
-      "note": "Independent reviewer verified all initial blockers are fixed: original UTC submission window, full runnable staging inventory with exact private bytecode-disabled wrapper, and complete successful terminal result. Exact local suite passed 51 focused inert checks. Package and live run authority remain separate.",
+      "head": "81385cf6fca188538a4d4e7388de9ce9d57cb5c4",
+      "note": "Independent review verified the type-only staged_path rename and exact inactive bundle delta. Earlier functional fixes and focused tests still apply. No live run authority.",
       "pr": 253,
       "recoveries": 0,
-      "session": "bd02a56c-734d-4411-bf7e-4877a0688fe6",
+      "session": "6d620a18-b8c1-42f6-b577-448348beaf9d",
       "task": "T095",
       "verdict": "accept"
     },
