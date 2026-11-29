@@ -387,7 +387,13 @@ class SuccessorTests(unittest.TestCase):
         )
         self._cd_approval()
 
-    def _cd_approval(self):
+    def _cd_approval(self, preflight=None):
+        if preflight is None:
+            preflight = {
+                "prior_budget_verified": True,
+                "remote_receipt_sha256": digest(self.cd_return),
+                "remote_receipt": self.cd_return,
+            }
         self.cd_budget = {"version": 2, "prior_gpu_seconds": 0, "total_gpu_seconds": 64800}
         self.cd_owner = {
             "version": 1,
@@ -396,14 +402,7 @@ class SuccessorTests(unittest.TestCase):
             "scope_sha256": self.freeze["cd_scope"]["sha256"],
             "owner_item": successor.CD_OWNER_ITEM,
             "budget": self._write("records/budget.json", self.cd_budget),
-            "pace_preflight": self._write(
-                "records/cd-preflight.json",
-                {
-                    "prior_budget_verified": True,
-                    "remote_receipt_sha256": digest(self.cd_return),
-                    "remote_receipt": self.cd_return,
-                },
-            ),
+            "pace_preflight": self._write("records/cd-preflight.json", preflight),
             "expires_at": successor.CD_EXPIRY,
         }
         self.freeze["cd_approval"] = self._write("records/cd-owner.json", self.cd_owner)
@@ -430,6 +429,36 @@ class SuccessorTests(unittest.TestCase):
         self._state()
         with self.assertRaisesRegex(ValueError, "snapshot is not current"):
             verify(self.root, self.manifest, self.freeze_ref, state, final=True)
+
+    def test_cd_accepts_only_exact_local_tokenizer_and_separate_accounting(self):
+        self._cd_fixture()
+        self._resolve()
+        local = self._write("records/local-tokenizer.json", {"tokenizer": self.cpu_receipt})
+        self._replace_constant("CD_LOCAL_TOKENIZER_SHA256", local["sha256"])
+        accounting = self.cd_return["accounting"]
+        preflight = {
+            "prior_budget_verified": True,
+            "remote_receipt_sha256": digest(accounting),
+            "remote_receipt": {"accounting": accounting},
+            "local_tokenizer": local,
+        }
+        self._cd_approval(preflight)
+        self.assertEqual(self._authorize()[1]["cd_allocation"], 8)
+        for invalid, error in (
+            (preflight | {"remote_receipt": self.cd_return}, "C/D PACE return"),
+            (
+                preflight | {"remote_receipt_sha256": digest(preflight["remote_receipt"])},
+                "verified PACE return",
+            ),
+            (
+                preflight | {"local_tokenizer": self._write("records/other-local.json", {"tokenizer": {}})},
+                "reviewed local tokenizer receipt",
+            ),
+        ):
+            with self.subTest(error=error):
+                self._cd_approval(invalid)
+                with self.assertRaisesRegex(ValueError, error):
+                    self._authorize()
 
     def test_cd_response_refuses_equivalent_secondary_policy_reference(self):
         self._cd_fixture()

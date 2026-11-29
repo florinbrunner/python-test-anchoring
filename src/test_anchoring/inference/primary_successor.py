@@ -57,6 +57,11 @@ CD_SUCCESSOR_SHA256 = (
 CD_TOKENIZER_INPUT_SHA256 = (
     "99ef04994d6d73efce29521397439453749c8c6c8e1592596049047025148d52"  # pragma: allowlist secret
 )
+# Exact independently reviewed offline readback, authorized in owner item
+# 01a2255d-a344-7c01-900b-e1d568600dde. It has no PACE job identifier.
+CD_LOCAL_TOKENIZER_SHA256 = (
+    "474f3e2c0fd4e21de3d69473bbfbc8314453dc3763ea4e61d6810bd218ccff04"  # pragma: allowlist secret
+)
 CD_OWNER_ITEM = "01a224aa-cea1-7ef3-b339-2103f446b151"
 CD_EXPIRY = 1796144400  # 2026-12-01 12:00 ET
 CD_OWNER_AT = 1795911503
@@ -160,19 +165,25 @@ def cd_approval(root: Path, records: dict[str, Any]) -> tuple[dict[str, Any], di
     ):
         raise ValueError("exact affirmative C/D owner scope required")
     preflight = bound(root, owner["pace_preflight"])
-    keys(
-        preflight, {"prior_budget_verified", "remote_receipt_sha256", "remote_receipt"}, "verified C/D return"
-    )
+    local = type(preflight) is dict and "local_tokenizer" in preflight
+    fields = {"prior_budget_verified", "remote_receipt_sha256", "remote_receipt"}
+    keys(preflight, fields | ({"local_tokenizer"} if local else set()), "verified C/D return")
     remote = preflight["remote_receipt"]
-    keys(remote, {"accounting", "cpu_job_id", "tokenizer"}, "C/D PACE return")
+    keys(remote, {"accounting"} if local else {"accounting", "cpu_job_id", "tokenizer"}, "C/D PACE return")
+    accounting = remote["accounting"]
     if (
         preflight["prior_budget_verified"] is not True
-        or digest(remote) != preflight["remote_receipt_sha256"]
-        or type(remote["cpu_job_id"]) is not str
-        or re.fullmatch(r"[1-9][0-9]*", remote["cpu_job_id"]) is None
+        or digest(accounting if local else remote) != preflight["remote_receipt_sha256"]
     ):
         raise ValueError("C/D requires the exact verified PACE return")
-    accounting = remote["accounting"]
+    if local:
+        reference = preflight["local_tokenizer"]
+        keys(reference, {"path", "sha256"}, "C/D local tokenizer reference")
+        if reference["sha256"] != CD_LOCAL_TOKENIZER_SHA256:
+            raise ValueError("C/D requires the exact reviewed local tokenizer receipt")
+        remote = {"accounting": accounting, "tokenizer": bound(root, reference)["tokenizer"]}
+    elif type(remote["cpu_job_id"]) is not str or re.fullmatch(r"[1-9][0-9]*", remote["cpu_job_id"]) is None:
+        raise ValueError("C/D requires the exact verified PACE return")
     keys(
         accounting,
         {
