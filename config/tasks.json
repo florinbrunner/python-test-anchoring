@@ -2856,5 +2856,28 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T091",
+    "title": "Independently replay the retained exploratory Nemotron A/B evidence",
+    "lane": "evaluation",
+    "human_owner": "Aarnav",
+    "priority": "P1",
+    "depends_on": [
+      "T090"
+    ],
+    "allowed_paths": [
+      "records/reproduction/nvidia-api-2026-11-28/**"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Pin a private evidence bundle for draft PR #241 unambiguously linking each original request, provider response, extracted suite, material, reference and designated defect implementation, environment, and two execution receipts. Bind the domain map, exact evaluator and scorer source, and environment receipts. Keep the original 594 retained suites across 99 complete paired tasks and all six held Mbpp/56 cells visible.",
+      "Provide an offline replay of the retained evidence and have an independent reviewer verify domain coverage for both implementations and link every positive score to a concrete in-domain failure caused by the designated defect. Fail closed on missing domain records. Keep unsupported cases unresolved and record which evidence is missing. Pin task order, bootstrap sampler, seed, and result digest.",
+      "Record the exploratory scoring chronology, known exposure and hosted revision, tokenizer and seed limitations. Keep raw suites, materials and receipts in authorized private custody and place only sanitized provenance and replay instructions in Git. Preserve the registered Llama results and release package. Any exploratory inclusion requires independent replay, scientific release eligibility and exact-version delivery verification by the December 1 cutoff.",
+      "Use only authorized access and read-only replay from retained artifacts. Obtain separate authorization and verified isolation for any generated-code re-execution, model call, download or new compute. Integrate through the normal exact-head review and required checks."
+    ],
+    "gate": null,
+    "milestone": "M4",
+    "issue": null
   }
 ]
