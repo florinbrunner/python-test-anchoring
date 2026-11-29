@@ -82429,6 +82429,31 @@
         "task": "_catalog",
         "task_count": 94
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795925484,
+      "command": {
+        "action": "claim",
+        "op": "bf3ccc94-c4da-4bc6-9f81-e24406fefc0b",
+        "session": "f81e5be4-0049-4440-b0eb-bb471d3b3bd4",
+        "task": "T094"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795929084,
+          "progress": "claimed",
+          "session": "f81e5be4-0049-4440-b0eb-bb471d3b3bd4",
+          "started_at": 1795925484
+        },
+        "op": "bf3ccc94-c4da-4bc6-9f81-e24406fefc0b",
+        "state": "leased",
+        "submission": null,
+        "task": "T094"
+      }
     }
   ],
   "intake": {
@@ -123904,6 +123929,24 @@
         "task": "_intake"
       }
     },
+    "bf3ccc94-c4da-4bc6-9f81-e24406fefc0b": {
+      "fingerprint": "d86acdd0aa87ae4e62eab8d1c2d8c4247fafd11adceabd1a90fbeac80674a9a5",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795929084,
+          "progress": "claimed",
+          "session": "f81e5be4-0049-4440-b0eb-bb471d3b3bd4",
+          "started_at": 1795925484
+        },
+        "op": "bf3ccc94-c4da-4bc6-9f81-e24406fefc0b",
+        "state": "leased",
+        "submission": null,
+        "task": "T094"
+      }
+    },
     "bfdc4b8e-8431-48ec-a944-ed0046e942c4": {
       "fingerprint": "76d69d6c8f797639133ef37fdc4e2fede55b0b15f0011c023da3e8caa58299e2",
       "result": {
@@ -142907,17 +142950,23 @@
       "depends_on": [
         "T092"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T094",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795929084,
+        "progress": "claimed",
+        "session": "f81e5be4-0049-4440-b0eb-bb471d3b3bd4",
+        "started_at": 1795925484
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Admit separately verified local C/D tokenizer evidence"
     }
