@@ -115,16 +115,17 @@ def _authorize_records(
             timing.append(ref)
     if len(preflights) != 1 or preflights[0].get("launch_authorized") is not True:
         raise ValueError("exactly one reviewed affirmative compute preflight required")
-    from ..data.review_timing import AUTOMATED_RUN_PREFIX, automated
+    from ..data.review_timing import AUTOMATED_RUN_PREFIX, CD_PROPOSAL, automated, cd_review
+    from .primary_successor import CD_RUN_ID, CD_SUCCESSOR_SHA256, PARENT_MANIFEST_FILE_SHA256, PARENT_RUN_ID
     from .primary_successor import RUN_ID as SUCCESSOR_RUN_ID
 
-    successor = manifest["run_id"] == SUCCESSOR_RUN_ID
+    successor = manifest["run_id"] in {SUCCESSOR_RUN_ID, CD_RUN_ID}
     automated_run = successor or manifest["run_id"].startswith(AUTOMATED_RUN_PREFIX)
     if successor and gate != GATES["evaluation"]:
         raise ValueError("Mbpp/56 successor requires its owned primary evaluation gate")
     if automated_run and len(timing) != 1:
         raise ValueError("registered prospective run requires its automated-review freeze")
-    timing_authority = {}
+    timing_authority: dict[str, Any] = {}
     if timing:
         from .review_timing import automated_batches, bound, released_batch, verify
 
@@ -135,6 +136,27 @@ def _authorize_records(
             raise ValueError("automation is reserved for its registered prospective run")
         statuses, _ = verify(root, manifest, timing[0])
         timing_authority = {"review_timing": {"freeze": timing[0]}}
+        if cd_review(freeze):
+            from .response_envelope import _validate_policy
+
+            if preflights[0].get("task") != "T078" or preflights[0].get("scope_sha256") != CD_PROPOSAL:
+                raise ValueError("C/D requires its own affirmative T078 compute preflight")
+            target = manifest["run_id"]
+            if {PARENT_RUN_ID: PARENT_MANIFEST_FILE_SHA256, CD_RUN_ID: CD_SUCCESSOR_SHA256}.get(
+                target
+            ) != file_sha:
+                raise ValueError("C/D authorization requires exact immutable manifest bytes")
+            policy = next((ref for ref in references if ref["path"] == f"{gate}/response-policy.json"), None)
+            if policy is None:
+                raise ValueError("C/D requires a directly bound response policy")
+            _validate_policy(
+                bound(root, policy), {"path": f"{gate}/generation-manifest.json", "sha256": file_sha}
+            )
+            records = freeze if target == CD_RUN_ID else freeze["frozen"]
+            cd_owner = bound(root, records["cd_approval"])
+            timing_authority.update(
+                cd_budget=cd_owner["budget"], cd_pace_preflight=cd_owner["pace_preflight"]
+            )
         if automated_run:
             from .secondary import PRIMARY_EXCLUSION_EVIDENCE, PRIMARY_EXCLUSION_PATH
 
@@ -152,16 +174,19 @@ def _authorize_records(
             if runtime is None:
                 raise ValueError("automated review requires an exact reviewed allocation")
             allocation = bound(root, runtime)
+            batches = automated_batches(freeze, manifest, root=root)
             if (
                 type(allocation) is not dict
                 or allocation.get("route") != "primary"
                 or allocation.get("approved") is not True
-                or not released_batch(
-                    manifest, automated_batches(freeze, manifest), allocation.get("shards"), statuses
-                )
+                or not released_batch(manifest, batches, allocation.get("shards"), statuses)
             ):
                 raise ValueError("selected automated-review batch has unresolved material evidence")
             timing_authority["review_timing"]["shards"] = allocation["shards"]
+            if cd_review(freeze):
+                timing_authority["cd_allocation"] = (
+                    8 if manifest["run_id"] == CD_RUN_ID else batches.index(allocation["shards"]) + 1
+                )
         elif "invalidated" in statuses.values():
             raise ValueError("critical finding stops all remaining affected task-version calls")
     return manifest, {

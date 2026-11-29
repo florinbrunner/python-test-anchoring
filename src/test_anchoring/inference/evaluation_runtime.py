@@ -30,6 +30,7 @@ from scripts.slurm.pilot import (
 
 from .adapter import Backend, BackendOutput, GenerationInput, authorize, read_record, run_shard, write_once
 from .manifest import CONDITIONS, canonical, keys, sha
+from .primary_successor import CD_EXPIRY, CD_PREDECESSORS, CD_RUN_ID
 from .primary_successor import RUN_ID as SUCCESSOR_RUN_ID
 from .secondary import authorize_secondary, run_secondary_shard
 from .vllm_backend import ChatTokenizer, VllmBackend
@@ -137,6 +138,32 @@ def predecessor_accounting(
     return receipts
 
 
+def _verify_cd_budget(
+    root: Path, authority: dict[str, Any], budget: dict[str, Any], receipts: dict[str, dict[str, Any]]
+) -> None:
+    from .review_timing import bound
+
+    preflight = bound(root, authority["cd_pace_preflight"])
+    accounting = preflight["remote_receipt"]["accounting"]
+    rows = {row[0]: row for row in accounting["scheduler_rows"]}
+    if (
+        budget["version"] != 2
+        or budget["prior_gpu_seconds"] != 0
+        or budget["total_gpu_seconds"] != 64800
+        or set(receipts) != set(CD_PREDECESSORS)
+        or any(
+            receipt["reserved_gpu_seconds"] != 3600
+            or receipt["reservation_sha256"] != CD_PREDECESSORS[job]
+            or receipt["elapsed_seconds"] != int(rows[job][7])
+            or receipt["scheduler_accounting_sha256"] != hashlib.sha256(canonical(rows[job])).hexdigest()
+            or receipt["terminal_state"] != rows[job][5]
+            or receipt["exit_code"] != rows[job][6]
+            for job, receipt in receipts.items()
+        )
+    ):
+        raise ValueError("C/D budget must charge the ten verified reservations once within 64,800 seconds")
+
+
 def admitted_runtime(
     root: Path, *, metadata_only: bool = False
 ) -> tuple[dict[str, Any], dict[str, Any], str]:
@@ -193,7 +220,20 @@ def admitted_runtime(
     expected = research["secondary_model"] if route == "second-model" else research["primary"]["model"]
     if model["id"] != expected or model["id"] != (MISTRAL if route == "second-model" else LLAMA):
         raise ValueError("model family differs from the explicit evaluation route")
-    if manifest["run_id"] == SUCCESSOR_RUN_ID:
+    cd_budget = authority.get("cd_budget")
+    if cd_budget is not None:
+        batch = authority["cd_allocation"]
+        checkout = COURSE / "checkouts" / f"evaluation-{manifest['run_id']}-cd-allocation-{batch:02d}"
+        if (
+            route != "primary"
+            or runtime["version"] != 2
+            or runtime["budget"] != cd_budget
+            or runtime["expires_at"] != CD_EXPIRY
+            or runtime["job"].get("seconds") != 3600
+            or root != checkout
+        ):
+            raise ValueError("C/D requires the exact approved version-2 checkout, cap and expiry")
+    if manifest["run_id"] in {SUCCESSOR_RUN_ID, CD_RUN_ID}:
         if route != "primary" or shards != [0] or runtime["version"] != 2:
             raise ValueError("Mbpp/56 successor requires its exact version-2 primary allocation")
     elif route != "secondary":
@@ -254,10 +294,15 @@ def admitted_runtime(
                 or value["prior_gpu_seconds"] + job["seconds"] > value["total_gpu_seconds"]
             ):
                 raise ValueError("separately approved inclusive evaluation budget required")
-            if successor and not predecessor_accounting(
-                root, value["predecessor_accounting"], authority=authority["evidence"]
-            ):
+            receipts = (
+                predecessor_accounting(root, value["predecessor_accounting"], authority=authority["evidence"])
+                if successor
+                else {}
+            )
+            if successor and not receipts:
                 raise ValueError("successor budget requires predecessor accounting")
+            if cd_budget is not None:
+                _verify_cd_budget(root, authority, value, receipts)
         elif (
             type(value) is not dict
             or type(value.get("version")) is not int

@@ -14,13 +14,14 @@ from scripts.evaluation.prepare_assessment import ADOPTION, BINDINGS, REGISTRY
 from scripts.evaluation.prepare_assessment import prepare as prepare_image
 from scripts.pilot.assess_amended import isolated, record
 from src.test_anchoring.data.evaluation_contracts import EvaluationDataTask
-from src.test_anchoring.data.review_timing import AUTOMATED_RUN_PREFIX, automated
+from src.test_anchoring.data.review_timing import AUTOMATED_RUN_PREFIX, automated, cd_review
 from src.test_anchoring.execution import request_backend, restricted_image
 from src.test_anchoring.execution.preparation import MAX_INPUT_BYTES, ExecutionRequest
 from src.test_anchoring.inference import response_envelope as envelope
 from src.test_anchoring.inference.manifest import digest, keys, sha
 from src.test_anchoring.inference.primary_successor import (
     ASSESSMENT_REGISTRY_SHA256,
+    CD_RUN_ID,
     MATERIAL,
     assessment_material,
 )
@@ -60,6 +61,7 @@ class Scope:
     image_id: str
     live_state: dict[str, str]
     successor: bool
+    cd: bool = False
 
 
 def _root(path: Path) -> Path:
@@ -89,7 +91,7 @@ def _present(root: Path, path: str) -> bool:
 def _runtime(
     root: Path, evidence: Any, manifest: dict[str, Any], requests: dict[str, dict[str, Any]]
 ) -> tuple[list[dict[str, str]], dict[str, dict[str, bytes]], str, str]:
-    if manifest["run_id"] == SUCCESSOR_RUN_ID:
+    if manifest["run_id"] in {SUCCESSOR_RUN_ID, CD_RUN_ID}:
         return _successor_runtime(root, evidence, requests)
     keys(evidence, {"preparation", "projection", "image", "qualification"}, "T083 runtime evidence")
     if evidence["image"]["path"] != IMAGE:
@@ -280,7 +282,7 @@ def _preflight(root: Path, reference: dict[str, str]) -> Scope:
     ):
         raise ValueError("assessment must use the original generation gate")
     manifest, authority = envelope._context(root, context)
-    successor = manifest["run_id"] == SUCCESSOR_RUN_ID
+    successor = manifest["run_id"] in {SUCCESSOR_RUN_ID, CD_RUN_ID}
     if (
         "method_id" in manifest
         or not (manifest["run_id"].startswith(AUTOMATED_RUN_PREFIX) or successor)
@@ -291,7 +293,7 @@ def _preflight(root: Path, reference: dict[str, str]) -> Scope:
     if not (automated(freeze) or successor):
         raise ValueError("assessment requires the prospective automated review freeze")
     disposition, _ = verify(root, manifest, timing["freeze"], timing["state"])
-    if not released_batch(manifest, automated_batches(freeze, manifest), shards, disposition):
+    if not released_batch(manifest, automated_batches(freeze, manifest, root=root), shards, disposition):
         raise ValueError("assessment allocation remains on hold")
 
     requests = {r["request_id"]: r for r in manifest["requests"] if r["shard"] in shards}
@@ -337,6 +339,7 @@ def _preflight(root: Path, reference: dict[str, str]) -> Scope:
         image_id,
         live_state,
         successor,
+        cd_review(freeze),
     )
 
 
@@ -656,8 +659,9 @@ def snapshot(
             prepared["plan"]["sha256"],
             reference["path"],
             reference["sha256"],
-            primary_ab_only=True,
+            primary_ab_only=not scope.cd,
             primary_successor=scope.successor,
+            primary_cd_only=scope.cd,
             execution_bindings=binding,
         )
     return {
