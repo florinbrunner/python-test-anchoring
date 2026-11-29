@@ -75232,6 +75232,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795917373,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "0d530fda-a41f-41ce-b81c-e960695d3d0e",
+          "base": "main",
+          "epoch": 1,
+          "head": "61bf47f83a4dfd3e3e7f3615e721ced61c58fa1e",
+          "merge_commit": "a32095f4905958bd4690976927fad9f2485e9e0f",
+          "merged": true,
+          "pr": 245,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T092"
+        },
+        "op": "a7e1a07a-a077-4927-a47e-961c4113db44",
+        "pr": 245,
+        "task": "T092"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795919666,
+          "progress": "Exact C/D admission and scoring implemented. Archived seven A/B authorities unchanged. Actual original metadata and synthetic receipt passed all readiness stages. T078 preflight negative regression passed before independent review.",
+          "session": "0d530fda-a41f-41ce-b81c-e960695d3d0e",
+          "started_at": 1795915152
+        },
+        "op": "a7e1a07a-a077-4927-a47e-961c4113db44",
+        "state": "done",
+        "submission": {
+          "head": "61bf47f83a4dfd3e3e7f3615e721ced61c58fa1e",
+          "pr": 245,
+          "submitted_at": 1795916626
+        },
+        "task": "T092"
+      }
     }
   ],
   "intake": {
@@ -112251,6 +112293,28 @@
         "task": "_intake"
       }
     },
+    "a7e1a07a-a077-4927-a47e-961c4113db44": {
+      "fingerprint": "1240b8d79e9108beae50376f0966b380f0403f040719e86b3edbdcf227147608",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795919666,
+          "progress": "Exact C/D admission and scoring implemented. Archived seven A/B authorities unchanged. Actual original metadata and synthetic receipt passed all readiness stages. T078 preflight negative regression passed before independent review.",
+          "session": "0d530fda-a41f-41ce-b81c-e960695d3d0e",
+          "started_at": 1795915152
+        },
+        "op": "a7e1a07a-a077-4927-a47e-961c4113db44",
+        "state": "done",
+        "submission": {
+          "head": "61bf47f83a4dfd3e3e7f3615e721ced61c58fa1e",
+          "pr": 245,
+          "submitted_at": 1795916626
+        },
+        "task": "T092"
+      }
+    },
     "a801000c-fef0-41b5-af7b-b9573e6d6477": {
       "fingerprint": "cb7c767d93b5baec75a70fa27b75308b4f701529fad2381e875ed611a02d953a",
       "result": {
@@ -134938,10 +135002,11 @@
         "session": "0d530fda-a41f-41ce-b81c-e960695d3d0e",
         "started_at": 1795915152
       },
+      "merge_commit": "a32095f4905958bd4690976927fad9f2485e9e0f",
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "61bf47f83a4dfd3e3e7f3615e721ced61c58fa1e",
         "pr": 245,
