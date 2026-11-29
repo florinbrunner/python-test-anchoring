@@ -72087,6 +72087,74 @@
         "op": "5f1697eb-ee4d-42a0-9a26-3aca03455d67",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795914261,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 3,
+        "evidence": {
+          "issue": 14,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "8c922f4e47ec40f1f61faecbd1ea3b0408f0bdacfc79c0c3a5e3fe36da74ee8c",
+              "id": "issue:14",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/14"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "3a5a68bdc5f230734a8361a7ac4795f9e3c0b807261bbd38b4cd54767b82e5c0",
+              "id": 7211899998,
+              "updated_at": "2026-11-27T06:50:44Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/14#issuecomment-7211899998"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/14",
+          "version": "fbe69c6deb2a2d9c9597a36b41b7518fa44b01669f8948f05e21bbfad89843cc"
+        },
+        "issue": 14,
+        "note": "Ledger-driven closure of the completed historical A/B reconciliation, T014 via merged #243. Existing agent comment is unchanged. Lead owns separate C/D T092 registration and T078 readiness. No new decision in this revision.",
+        "op": "368ced23-ee0a-48bf-a70f-c41fa3f8f385",
+        "session": "52136d20-1c92-4f4f-a165-657ff4ea6567",
+        "task": "_intake",
+        "version": "fbe69c6deb2a2d9c9597a36b41b7518fa44b01669f8948f05e21bbfad89843cc"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795914261,
+            "disposition": "handled",
+            "issue": 14,
+            "note": "Ledger-driven closure of the completed historical A/B reconciliation, T014 via merged #243. Existing agent comment is unchanged. Lead owns separate C/D T092 registration and T078 readiness. No new decision in this revision.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "8c922f4e47ec40f1f61faecbd1ea3b0408f0bdacfc79c0c3a5e3fe36da74ee8c",
+                "id": "issue:14",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/14"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "3a5a68bdc5f230734a8361a7ac4795f9e3c0b807261bbd38b4cd54767b82e5c0",
+                "id": 7211899998,
+                "updated_at": "2026-11-27T06:50:44Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/14#issuecomment-7211899998"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/14",
+            "version": "fbe69c6deb2a2d9c9597a36b41b7518fa44b01669f8948f05e21bbfad89843cc"
+          }
+        },
+        "op": "368ced23-ee0a-48bf-a70f-c41fa3f8f385",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -72694,22 +72762,17 @@
     },
     "14": {
       "epoch": 3,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795915134,
-        "session": "52136d20-1c92-4f4f-a165-657ff4ea6567",
-        "version": "fbe69c6deb2a2d9c9597a36b41b7518fa44b01669f8948f05e21bbfad89843cc"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1795762919,
+        "at": 1795914261,
         "disposition": "handled",
         "issue": 14,
-        "note": "Reconciled the already-posted agent reminder in Issue #14 comment 7211899998 with Florin\u2019s original request and the private version-bound Mbpp/118 v1 intake. Aarnav and Christopher own the six outstanding independent material reviews, beginning with Mbpp/101. Lead owns terminal receipt and batch-release reconciliation. No new verdict, launch authority or release.",
+        "note": "Ledger-driven closure of the completed historical A/B reconciliation, T014 via merged #243. Existing agent comment is unchanged. Lead owns separate C/D T092 registration and T078 readiness. No new decision in this revision.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "4bf349b36a9067ed3d29b63ac81588cca9510e7321fa75c70b0f098f253a0aaf",
+            "hash": "8c922f4e47ec40f1f61faecbd1ea3b0408f0bdacfc79c0c3a5e3fe36da74ee8c",
             "id": "issue:14",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/14"
           },
@@ -72722,7 +72785,7 @@
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/14",
-        "version": "ca1be3b12daf65d1a974a6f7e62d141779b99adfc92e9e2ec0bfa63d4fad14cb"
+        "version": "fbe69c6deb2a2d9c9597a36b41b7518fa44b01669f8948f05e21bbfad89843cc"
       }
     },
     "15": {
@@ -85854,6 +85917,42 @@
           }
         },
         "op": "366485ae-7421-48c7-928e-dd309ffdc7ff",
+        "task": "_intake"
+      }
+    },
+    "368ced23-ee0a-48bf-a70f-c41fa3f8f385": {
+      "fingerprint": "7da5c7c93c029615d84edc1f23890bae2ae6bb9ea779e84ae7a5e644e75604af",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 3,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795914261,
+            "disposition": "handled",
+            "issue": 14,
+            "note": "Ledger-driven closure of the completed historical A/B reconciliation, T014 via merged #243. Existing agent comment is unchanged. Lead owns separate C/D T092 registration and T078 readiness. No new decision in this revision.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "8c922f4e47ec40f1f61faecbd1ea3b0408f0bdacfc79c0c3a5e3fe36da74ee8c",
+                "id": "issue:14",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/14"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "3a5a68bdc5f230734a8361a7ac4795f9e3c0b807261bbd38b4cd54767b82e5c0",
+                "id": 7211899998,
+                "updated_at": "2026-11-27T06:50:44Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/14#issuecomment-7211899998"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/14",
+            "version": "fbe69c6deb2a2d9c9597a36b41b7518fa44b01669f8948f05e21bbfad89843cc"
+          }
+        },
+        "op": "368ced23-ee0a-48bf-a70f-c41fa3f8f385",
         "task": "_intake"
       }
     },
