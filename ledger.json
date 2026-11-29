@@ -86758,6 +86758,27 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795993936,
+      "command": {
+        "action": "release",
+        "epoch": 6,
+        "note": "Pinned the privately reviewed pre-cutoff exception audit report and reproduction packet. Fresh follow-up and cap replays passed and prior registered inner ZIP is byte-identical. Prior author approval and human replay request retain exact earlier artifact scope. Final author review, exact human replay/access and verified video URL remain pending.",
+        "op": "7b87d737-3a31-4dd9-8a00-7a515861d0e5",
+        "session": "bb84f853-57de-4f99-ac14-e3e785b54421",
+        "task": "T079"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 6,
+        "lease": null,
+        "op": "7b87d737-3a31-4dd9-8a00-7a515861d0e5",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
     }
   ],
   "intake": {
@@ -115762,6 +115783,18 @@
         },
         "op": "7b4648a6-abf6-4e59-a26a-8a8965f72113",
         "task": "_intake"
+      }
+    },
+    "7b87d737-3a31-4dd9-8a00-7a515861d0e5": {
+      "fingerprint": "9dee8f2111207afcaacd75be788c17049c963eba8d08ac7143201a5f39262e90",
+      "result": {
+        "action": "release",
+        "epoch": 6,
+        "lease": null,
+        "op": "7b87d737-3a31-4dd9-8a00-7a515861d0e5",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
       }
     },
     "7bafd749-7a5d-4c58-b94c-736b872d9fec": {
@@ -147396,19 +147429,13 @@
       "id": "T079",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795997384,
-        "progress": "claimed",
-        "session": "bb84f853-57de-4f99-ac14-e3e785b54421",
-        "started_at": 1795993784
-      },
+      "lease": null,
       "milestone": "M4",
       "priority": "P0",
       "resources": [
         "deadline-evidence-package"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare the December 3 evidence package at the approved cutoff"
     },
