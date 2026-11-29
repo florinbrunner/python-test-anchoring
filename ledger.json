@@ -68855,6 +68855,50 @@
         },
         "task": "T014"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795912061,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "370f6138-2bd5-4020-8745-968440ff0e58",
+          "base": "main",
+          "epoch": 1,
+          "head": "8d302e9b0cf116e14ffe81f5a841f1e5fd8c8a13",
+          "merge_commit": "48702ec91a90bf3d8564ab5810aa39097b9f19fa",
+          "merged": false,
+          "pr": 243,
+          "same_repository": true,
+          "state": "open",
+          "task": "T014"
+        },
+        "head": "8d302e9b0cf116e14ffe81f5a841f1e5fd8c8a13",
+        "note": "Independent exact-head review verified the only allowed record, eight original job and release identities, 594 plus six mapped and released A/B requests, both canonical manifest digests, 600-slot campaign and result hashes, and separate elapsed and inclusive reserved GPU evidence. T078 controls remain in force. Merge requires current required CI and repository checks.",
+        "op": "65df83a6-dbc8-4d6e-affb-92490c97d348",
+        "pr": 243,
+        "session": "6ba8edc9-aeaf-45b0-8b2c-399b841d1d20",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "65df83a6-dbc8-4d6e-affb-92490c97d348",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795912061,
+          "fix_rounds": 0,
+          "head": "8d302e9b0cf116e14ffe81f5a841f1e5fd8c8a13",
+          "note": "Independent exact-head review verified the only allowed record, eight original job and release identities, 594 plus six mapped and released A/B requests, both canonical manifest digests, 600-slot campaign and result hashes, and separate elapsed and inclusive reserved GPU evidence. T078 controls remain in force. Merge requires current required CI and repository checks.",
+          "pr": 243,
+          "recoveries": 0,
+          "session": "6ba8edc9-aeaf-45b0-8b2c-399b841d1d20",
+          "task": "T014",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -92542,6 +92586,26 @@
         },
         "op": "65cbb442-8e87-4a1f-93fb-6fb89c68956c",
         "task": "_intake"
+      }
+    },
+    "65df83a6-dbc8-4d6e-affb-92490c97d348": {
+      "fingerprint": "055cfc2a8bacfb05fae9465ffbad9bb9670a4b016c9e4ec375c02338c2bc303e",
+      "result": {
+        "action": "review",
+        "op": "65df83a6-dbc8-4d6e-affb-92490c97d348",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795912061,
+          "fix_rounds": 0,
+          "head": "8d302e9b0cf116e14ffe81f5a841f1e5fd8c8a13",
+          "note": "Independent exact-head review verified the only allowed record, eight original job and release identities, 594 plus six mapped and released A/B requests, both canonical manifest digests, 600-slot campaign and result hashes, and separate elapsed and inclusive reserved GPU evidence. T078 controls remain in force. Merge requires current required CI and repository checks.",
+          "pr": 243,
+          "recoveries": 0,
+          "session": "6ba8edc9-aeaf-45b0-8b2c-399b841d1d20",
+          "task": "T014",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "66045682-e091-4a41-be4c-d56b1ca005d9": {
@@ -123490,6 +123554,18 @@
       "recoveries": 0,
       "session": "b188225c-3bc8-4ef0-9344-6716b9c085bc",
       "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "243": {
+      "actor": "florinbrunner",
+      "at": 1795912061,
+      "fix_rounds": 0,
+      "head": "8d302e9b0cf116e14ffe81f5a841f1e5fd8c8a13",
+      "note": "Independent exact-head review verified the only allowed record, eight original job and release identities, 594 plus six mapped and released A/B requests, both canonical manifest digests, 600-slot campaign and result hashes, and separate elapsed and inclusive reserved GPU evidence. T078 controls remain in force. Merge requires current required CI and repository checks.",
+      "pr": 243,
+      "recoveries": 0,
+      "session": "6ba8edc9-aeaf-45b0-8b2c-399b841d1d20",
+      "task": "T014",
       "verdict": "accept"
     },
     "32": {
