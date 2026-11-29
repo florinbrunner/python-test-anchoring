@@ -86831,6 +86831,27 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795994505,
+      "command": {
+        "action": "release",
+        "epoch": 7,
+        "note": "Pinned the independently accepted new PDF and source ZIP with guided pilot material provenance in Section 3.1, pilot replay in A.3 and exception replay in A.4. The prior evidence packet is byte-identical. Exact final author sign-off, human verification, grader access and video URL remain pending.",
+        "op": "cbac6c72-2168-4bb8-bf0a-55edf393fa59",
+        "session": "935ba824-f2b2-4575-afb5-3444158ba864",
+        "task": "T079"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 7,
+        "lease": null,
+        "op": "cbac6c72-2168-4bb8-bf0a-55edf393fa59",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
     }
   ],
   "intake": {
@@ -131017,6 +131038,18 @@
         "task_count": 24
       }
     },
+    "cbac6c72-2168-4bb8-bf0a-55edf393fa59": {
+      "fingerprint": "aa05be87da9b990cff5bf14d239e7860522ed87b71d51f676343b46f5fb9da1d",
+      "result": {
+        "action": "release",
+        "epoch": 7,
+        "lease": null,
+        "op": "cbac6c72-2168-4bb8-bf0a-55edf393fa59",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
+    },
     "cbc19437-5a67-40ee-a060-61139c888df6": {
       "fingerprint": "b23387505df89d58b4d1b2ed9ef77332a9874c866cc868c0bfd364bf7915835f",
       "result": {
@@ -147517,19 +147550,13 @@
       "id": "T079",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795997852,
-        "progress": "claimed",
-        "session": "935ba824-f2b2-4575-afb5-3444158ba864",
-        "started_at": 1795994252
-      },
+      "lease": null,
       "milestone": "M4",
       "priority": "P0",
       "resources": [
         "deadline-evidence-package"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare the December 3 evidence package at the approved cutoff"
     },
