@@ -78501,6 +78501,48 @@
         "task": "_catalog",
         "task_count": 93
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795920612,
+      "command": {
+        "action": "cancel",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "8466038b-8959-4c24-b4cb-990a08f265ff",
+          "base": "main",
+          "epoch": 3,
+          "head": "530299cfe6f33a37b74dd2fe745765f7bff72be2",
+          "merge_commit": null,
+          "merged": false,
+          "pr": 154,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T011"
+        },
+        "note": "Superseded by T093 under merged PR #246 and the approved flagged-case policies for exact Llama A/B and C/D scopes. #154 is closed unmerged at 530299cfe6f33a37b74dd2fe745765f7bff72be2. Its branch, historical criteria and review evidence are retained. The active continuation retains the same 20 materials and keeps the T010 assertion audit separate.",
+        "op": "f6ce06c6-9056-41b2-875b-6b8a024e70f2",
+        "task": "T011"
+      },
+      "result": {
+        "action": "cancel",
+        "epoch": 4,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794784635,
+          "progress": "All bounded continuation content remains accepted at 6f572e4 and reviewed replacement PR body is ready; source/order/domain/exposure checks, five selector tests and four audits passed. Lead requires accepted scanner maintenance to merge before final check/push; remote main still 2b44cdb, branch paused, no additional exposure or research execution. Waiting on that external CI dependency before normal incorporation and exact-head draft submission",
+          "session": "8466038b-8959-4c24-b4cb-990a08f265ff",
+          "started_at": 1794777724
+        },
+        "op": "f6ce06c6-9056-41b2-875b-6b8a024e70f2",
+        "state": "cancelled",
+        "submission": {
+          "head": "530299cfe6f33a37b74dd2fe745765f7bff72be2",
+          "pr": 154,
+          "submitted_at": 1794855602
+        },
+        "task": "T011"
+      }
     }
   ],
   "intake": {
@@ -130676,6 +130718,28 @@
         "task": "_intake"
       }
     },
+    "f6ce06c6-9056-41b2-875b-6b8a024e70f2": {
+      "fingerprint": "70cf2dfed349bc90f4e90dd2c938315e0cac2a70da7a9dce5b2a9f55affb0090",
+      "result": {
+        "action": "cancel",
+        "epoch": 4,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1794784635,
+          "progress": "All bounded continuation content remains accepted at 6f572e4 and reviewed replacement PR body is ready; source/order/domain/exposure checks, five selector tests and four audits passed. Lead requires accepted scanner maintenance to merge before final check/push; remote main still 2b44cdb, branch paused, no additional exposure or research execution. Waiting on that external CI dependency before normal incorporation and exact-head draft submission",
+          "session": "8466038b-8959-4c24-b4cb-990a08f265ff",
+          "started_at": 1794777724
+        },
+        "op": "f6ce06c6-9056-41b2-875b-6b8a024e70f2",
+        "state": "cancelled",
+        "submission": {
+          "head": "530299cfe6f33a37b74dd2fe745765f7bff72be2",
+          "pr": 154,
+          "submitted_at": 1794855602
+        },
+        "task": "T011"
+      }
+    },
     "f6dd1ea6-41a5-4a47-8055-396f3a78f03e": {
       "fingerprint": "6c14186c832e81c4a176ba825c951818e33bf057c2de9c4dc4cc6db1069ded80",
       "result": {
@@ -134691,7 +134755,7 @@
       "depends_on": [
         "T001"
       ],
-      "epoch": 3,
+      "epoch": 4,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T011",
@@ -134709,7 +134773,7 @@
       "resources": [
         "data-contract"
       ],
-      "state": "review",
+      "state": "cancelled",
       "submission": {
         "head": "530299cfe6f33a37b74dd2fe745765f7bff72be2",
         "pr": 154,
