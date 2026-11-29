@@ -102,12 +102,12 @@ def staged_files(root: Path, evidence: list[dict[str, str]]) -> dict[str, str]:
             relative_name = (base / name).relative_to(root).as_posix()
             if relative_name == ".git":
                 continue
-            path = ordinary(root, relative_name)
+            staged_path = ordinary(root, relative_name)
             if relative_name in active:
                 continue
-            if path.suffix in {".pyc", ".pyo"}:
+            if staged_path.suffix in {".pyc", ".pyo"}:
                 raise ValueError("Unexpected staged bytecode")
-            with path.open("rb") as stream:
+            with staged_path.open("rb") as stream:
                 raw = stream.read(LIMIT + 1)
             if len(raw) > LIMIT:
                 raise ValueError("Staged file exceeds the inventory bound")
