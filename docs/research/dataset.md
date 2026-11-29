@@ -32,11 +32,12 @@ explains the inventory; it is not an assigned reviewer worksheet.
 
 These are the actual problem records already on `main`, listed once per task.
 Development problems are used to build and debug the experiment and are excluded
-from the held-out evaluation. Some acceptance and qualification work remains;
-this index grants no run authority. Mbpp/429 retains its separate oracle-before-use gate.
-Required independent human acceptance remains separate from technical preparation.
-Pending evaluation outcomes stay quarantined until the applicable review and release
-requirements are met; preparation does not authorize generation or final analysis.
+from the held-out evaluation. The [T093 reconciliation](../../records/curation/development-review-reconciliation/README.md)
+corrects the retained selection count to 26 dispositions and verifies all 20
+material versions under the approved A/B and C/D flagged-case policy. Mbpp/429
+retains its separate oracle-before-use requirement. Historical human verdicts
+and applicable evaluation quarantine and release rules retain their scope.
+This index grants no run authority.
 
 | Problem | Material |
 | --- | --- |
