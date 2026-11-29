@@ -68723,6 +68723,25 @@
         "op": "9a38d488-29a5-4daf-8f4a-0f372f3a3ada",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795911651,
+      "command": {
+        "action": "enable",
+        "note": "Retrospective A/B provenance reconciliation only. Prior owner-authorized original and successor allocations completed all 600 slots and released evidence is retained under reviewed PRs #237, #239 and #240. No new A/B execution or GPU allocation. C/D retains its separate conditional authority and release gates.",
+        "op": "f1c3c5cd-b268-435c-ab4f-94d138713525",
+        "task": "T014"
+      },
+      "result": {
+        "action": "enable",
+        "epoch": 0,
+        "lease": null,
+        "op": "f1c3c5cd-b268-435c-ab4f-94d138713525",
+        "state": "ready",
+        "submission": null,
+        "task": "T014"
+      }
     }
   ],
   "intake": {
@@ -119171,6 +119190,18 @@
         "task": "_intake"
       }
     },
+    "f1c3c5cd-b268-435c-ab4f-94d138713525": {
+      "fingerprint": "e07fa1d82a27c12efa4e8f0a957d70d9e524d699b31b1432713d9fa83485dd23",
+      "result": {
+        "action": "enable",
+        "epoch": 0,
+        "lease": null,
+        "op": "f1c3c5cd-b268-435c-ab4f-94d138713525",
+        "state": "ready",
+        "submission": null,
+        "task": "T014"
+      }
+    },
     "f1cb4c19-35c4-4b27-9106-3f65477b9361": {
       "fingerprint": "2db73ebe8cb511af0962c687002b9eb2a76e248831e7dbdc6c7ded9f8b4afb40",
       "result": {
@@ -124473,7 +124504,7 @@
         "T013"
       ],
       "epoch": 0,
-      "gate": "Approved evaluation manifest and GPU reservation",
+      "gate": null,
       "human_owner": "Christopher",
       "id": "T014",
       "issue": 14,
