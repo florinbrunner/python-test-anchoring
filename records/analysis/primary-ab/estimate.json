@@ -1,0 +1,36 @@
+{
+  "bdr_a": 0.19666666666666666,
+  "bdr_b": 0.12333333333333334,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 42,
+  "bootstrap_unit": "task; retain every seed and both paired conditions",
+  "ci_lower_pp": 2.3333333333333335,
+  "ci_upper_pp": 12.333333333333334,
+  "confidence_level": 0.95,
+  "decision_rule_met": true,
+  "delta_pp": 7.333333333333333,
+  "denominator_per_condition": 300,
+  "evidence_kind": "heldout_primary",
+  "interpretation": "supported",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "percentile_method": "linear interpolation at (n - 1) * p",
+  "repetitions_per_task": 3,
+  "run_id": "team18-primary-prospective-103fed88c1a2b47f",
+  "score_reasons": {
+    "A": {
+      "defect_passed": 1,
+      "designated_defect_on_valid_input": 59,
+      "forbidden": 108,
+      "malformed": 2,
+      "reference_failed": 130
+    },
+    "B": {
+      "designated_defect_on_valid_input": 37,
+      "forbidden": 137,
+      "malformed": 1,
+      "reference_failed": 124,
+      "reference_timeout": 1
+    }
+  },
+  "task_count": 100
+}
