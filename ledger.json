@@ -86116,6 +86116,50 @@
         "submission": null,
         "task": "T095"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795936161,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
+          "base": "main",
+          "epoch": 1,
+          "head": "fb03a42558aa3cee577de93f6c524d0085982895",
+          "merge_commit": "f7c1a3fb32b168d9e59e72f006515a4d52667ffe",
+          "merged": false,
+          "pr": 253,
+          "same_repository": true,
+          "state": "open",
+          "task": "T095"
+        },
+        "op": "5742c061-095f-4585-a1d7-1c092f4b4dc0",
+        "pr": 253,
+        "session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
+        "task": "T095"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795939415,
+          "progress": "Local candidate and 46 inert tests passed; reviewing original PACE submission freshness and full staged source integrity before submission",
+          "session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
+          "started_at": 1795934896
+        },
+        "op": "5742c061-095f-4585-a1d7-1c092f4b4dc0",
+        "state": "review",
+        "submission": {
+          "head": "fb03a42558aa3cee577de93f6c524d0085982895",
+          "pr": 253,
+          "submitted_at": 1795936161
+        },
+        "task": "T095"
+      }
     }
   ],
   "intake": {
@@ -107197,6 +107241,28 @@
         "state": "leased",
         "submission": null,
         "task": "T032"
+      }
+    },
+    "5742c061-095f-4585-a1d7-1c092f4b4dc0": {
+      "fingerprint": "27a87e1bcfcc75d80b57cb85072f94811a54609ed92550133b6b9c833fdde625",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795939415,
+          "progress": "Local candidate and 46 inert tests passed; reviewing original PACE submission freshness and full staged source integrity before submission",
+          "session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
+          "started_at": 1795934896
+        },
+        "op": "5742c061-095f-4585-a1d7-1c092f4b4dc0",
+        "state": "review",
+        "submission": {
+          "head": "fb03a42558aa3cee577de93f6c524d0085982895",
+          "pr": 253,
+          "submitted_at": 1795936161
+        },
+        "task": "T095"
       }
     },
     "574c8a47-f453-46c5-be43-72b733322a16": {
@@ -147067,8 +147133,12 @@
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "fb03a42558aa3cee577de93f6c524d0085982895",
+        "pr": 253,
+        "submitted_at": 1795936161
+      },
       "title": "Prepare standalone Mbpp/135 matched-context pilot admission and assessment"
     }
   }
