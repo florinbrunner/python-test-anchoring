@@ -82454,6 +82454,50 @@
         "submission": null,
         "task": "T094"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795925747,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "f81e5be4-0049-4440-b0eb-bb471d3b3bd4",
+          "base": "main",
+          "epoch": 1,
+          "head": "c84b86bbc849d4c9eaa8d19541cf77816b17bbbe",
+          "merge_commit": "e90c32ad157168927c43dce08783760365e0c267",
+          "merged": false,
+          "pr": 250,
+          "same_repository": true,
+          "state": "open",
+          "task": "T094"
+        },
+        "op": "22da3629-f6dc-4880-9f02-6ff8254c35f7",
+        "pr": 250,
+        "session": "f81e5be4-0049-4440-b0eb-bb471d3b3bd4",
+        "task": "T094"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795929084,
+          "progress": "claimed",
+          "session": "f81e5be4-0049-4440-b0eb-bb471d3b3bd4",
+          "started_at": 1795925484
+        },
+        "op": "22da3629-f6dc-4880-9f02-6ff8254c35f7",
+        "state": "review",
+        "submission": {
+          "head": "c84b86bbc849d4c9eaa8d19541cf77816b17bbbe",
+          "pr": 250,
+          "submitted_at": 1795925747
+        },
+        "task": "T094"
+      }
     }
   ],
   "intake": {
@@ -91694,6 +91738,28 @@
         },
         "op": "22d95641-fd7c-48a2-a3a9-ed36bcdf8d4f",
         "task": "_intake"
+      }
+    },
+    "22da3629-f6dc-4880-9f02-6ff8254c35f7": {
+      "fingerprint": "56bc7652a36673a32909f823da4010859ef909131c85b038a2d218491c1a9f13",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795929084,
+          "progress": "claimed",
+          "session": "f81e5be4-0049-4440-b0eb-bb471d3b3bd4",
+          "started_at": 1795925484
+        },
+        "op": "22da3629-f6dc-4880-9f02-6ff8254c35f7",
+        "state": "review",
+        "submission": {
+          "head": "c84b86bbc849d4c9eaa8d19541cf77816b17bbbe",
+          "pr": 250,
+          "submitted_at": 1795925747
+        },
+        "task": "T094"
       }
     },
     "22fe4ada-cc30-4c56-b69e-707d6eaf1f18": {
@@ -142966,8 +143032,12 @@
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "c84b86bbc849d4c9eaa8d19541cf77816b17bbbe",
+        "pr": 250,
+        "submitted_at": 1795925747
+      },
       "title": "Admit separately verified local C/D tokenizer evidence"
     }
   }
