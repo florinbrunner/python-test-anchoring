@@ -22,6 +22,15 @@ reservation, and the reported elapsed seconds. Those reservations contribute
 zero additional prior seconds and caps the combined total at 64,800
 GPU-seconds.
 
+The owner authorized the same pinned tokenizer check on a local machine after
+PACE jobs `7408272` and `7408388` ended without a tokenizer result. The reviewed
+local receipt pins the original verifier, four tokenizer files, matching software,
+and all five byte and token-vector matches. A local receipt is independently
+checksum-bound in `pace_preflight.local_tokenizer`. In this path the verified
+PACE return contains accounting alone and its checksum covers the canonical
+accounting object. The failed PACE jobs remain in the audit history. The
+original combined PACE receipt path remains valid.
+
 Each allocation has a distinct checkout named
 `evaluation-<run-id>-cd-allocation-<NN>` under the course checkouts directory.
 Numbers 01–07 select the exact original C/D schedules and 08 selects the

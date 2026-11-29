@@ -2943,5 +2943,29 @@
     "gate": null,
     "milestone": "M2",
     "issue": null
+  },
+  {
+    "id": "T094",
+    "title": "Admit separately verified local C/D tokenizer evidence",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T092"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/primary_successor.py",
+      "tests/inference/test_primary_successor.py",
+      "records/runs/heldout-llama-cd-2026-11-28/readiness.md"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Under the November 28 owner decision, accept a separately checksummed and reviewed local-machine readback of the exact five C/D renders with the frozen tokenizer. Preserve the authentic accounting-only PACE receipt and original failed-job history; never assign those job IDs to the local check.",
+      "Preserve the original remote-evidence path, exact manifest, material review, all ten predecessor charges, empty evaluation queue and fresh PACE accounting. Do not expand the approved scope, GPU ceiling, expiry or execution authority. Reject mixed, substituted, stale or incomplete evidence before admission.",
+      "Independently review and test the new receipt path and historical behavior with inert metadata fixtures. This task confers no tokenizer download, CPU/GPU submissions, generation or scoring approval."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
