@@ -2306,8 +2306,8 @@
     "depends_on": [
       "T014",
       "T071",
-      "T011",
-      "T061"
+      "T090",
+      "T093"
     ],
     "allowed_paths": [
       "records/scores/primary-ab/**",
@@ -2321,7 +2321,7 @@
     ],
     "acceptance": [
       "Use the same reviewed frozen primary Llama manifest, registered scoring and existing isolated execution controls. Reconcile all 600 expected A/B cells across 100 tasks and three seeds, exact attribution, infrastructure failures and attempts. Keep the 1200-cell workload and the other 600 cells separately accounted for; preserve outcomes and denominators.",
-      "Respect current two-human material release and quarantine for all 120 frozen materials at final analysis. Recompute the registered paired estimate through T071 from the reviewed immutable input and snapshot; require a fresh checkout and independent human verification of the headline replay.",
+      "For the exact approved automated-validation campaign and its registered Mbpp/56 successor, use T093's development disposition and the exact held-out qualification, flagged-case decisions and current release evidence for all materials. Preserve other campaigns' original review policies and quarantine. Recompute the registered paired estimate through T071 from the reviewed immutable input and snapshot. Require a fresh checkout and independent human verification of the headline replay.",
       "Record checksums and reviewed provenance for T019 and T021 to reuse. Preserve all other planned analyses, assertion audits, whole-package replay, report, submission and final sign-off requirements. This task grants no additional execution or compute authority."
     ],
     "gate": null,
@@ -2915,6 +2915,33 @@
     ],
     "gate": null,
     "milestone": "M3",
+    "issue": null
+  },
+  {
+    "id": "T093",
+    "title": "Reconcile the 20 development materials under approved flagged-case review",
+    "lane": "data",
+    "human_owner": "Aarnav",
+    "priority": "P1",
+    "depends_on": [
+      "T060",
+      "T082",
+      "T092"
+    ],
+    "allowed_paths": [
+      "records/curation/development-review-reconciliation/**",
+      "docs/research/dataset.md"
+    ],
+    "resources": [
+      "data-contract"
+    ],
+    "acceptance": [
+      "Carry forward the frozen 20-task roster, category rules, original source provenance, exclusions and exposure history from T011 and draft #154 at 530299cfe6f33a37b74dd2fe745765f7bff72be2. Verify development and evaluation disjointness against the exact adopted rosters. Preserve source bytes and authentic historical verdicts, with no new candidate inspection or outcome-based selection.",
+      "Bind each of the 20 exact task IDs, material versions and digests to its T060 technical evidence and the reviewed qualification projection used by the separately approved Llama A/B and C/D scopes. Record the automated disposition and evidence for every material, including zero flags if verified. Reserve blinded human disposition for missing, changed, failed, ambiguous or conflicting evidence. Hold unresolved flagged material and preserve the separate oracle requirement and its evidence.",
+      "Publish only scoped provenance and dispositions. Retain evidence of historical review requirements, quarantine and authorized private custody. Keep T010's random-sample and screen-positive assertion audit separate. Supply the approved development disposition to T072 without expanding run or release authority, altering material, changing scientific endpoints or launching execution."
+    ],
+    "gate": null,
+    "milestone": "M2",
     "issue": null
   }
 ]
