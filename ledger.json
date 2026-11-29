@@ -79173,6 +79173,31 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795923781,
+      "command": {
+        "action": "claim",
+        "op": "132ae27f-48e9-40b4-852d-126519402516",
+        "session": "12f68833-41f7-45f3-9ad2-9f376e7b51c8",
+        "task": "T093"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795927381,
+          "progress": "claimed",
+          "session": "12f68833-41f7-45f3-9ad2-9f376e7b51c8",
+          "started_at": 1795923781
+        },
+        "op": "132ae27f-48e9-40b4-852d-126519402516",
+        "state": "leased",
+        "submission": null,
+        "task": "T093"
+      }
     }
   ],
   "intake": {
@@ -84693,6 +84718,24 @@
         },
         "op": "131b5bc0-5e42-4225-8798-605b83d2d997",
         "task": "_intake"
+      }
+    },
+    "132ae27f-48e9-40b4-852d-126519402516": {
+      "fingerprint": "a5bbaddc9b428bd107f4a6d0d84f6b05ddaf3543caac887363f5441cbc345a6c",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795927381,
+          "progress": "claimed",
+          "session": "12f68833-41f7-45f3-9ad2-9f376e7b51c8",
+          "started_at": 1795923781
+        },
+        "op": "132ae27f-48e9-40b4-852d-126519402516",
+        "state": "leased",
+        "submission": null,
+        "task": "T093"
       }
     },
     "13310d06-eea1-406a-8daf-a2028e616499": {
@@ -139431,19 +139474,25 @@
         "T082",
         "T092"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Aarnav",
       "id": "T093",
       "issue": null,
       "lane": "data",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795927381,
+        "progress": "claimed",
+        "session": "12f68833-41f7-45f3-9ad2-9f376e7b51c8",
+        "started_at": 1795923781
+      },
       "milestone": "M2",
       "priority": "P1",
       "resources": [
         "data-contract"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Reconcile the 20 development materials under approved flagged-case review"
     }
