@@ -86064,6 +86064,31 @@
         "task": "_catalog",
         "task_count": 95
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795934896,
+      "command": {
+        "action": "claim",
+        "op": "faf3944e-ddcb-451f-aad6-d1a29aeb0d1a",
+        "session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
+        "task": "T095"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795938496,
+          "progress": "claimed",
+          "session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
+          "started_at": 1795934896
+        },
+        "op": "faf3944e-ddcb-451f-aad6-d1a29aeb0d1a",
+        "state": "leased",
+        "submission": null,
+        "task": "T095"
+      }
     }
   ],
   "intake": {
@@ -139844,6 +139869,24 @@
         "task": "_review"
       }
     },
+    "faf3944e-ddcb-451f-aad6-d1a29aeb0d1a": {
+      "fingerprint": "964d5de0ae4024adcecbe8b82014818ef2a117d397a9184a5cd1c78a875678de",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795938496,
+          "progress": "claimed",
+          "session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
+          "started_at": 1795934896
+        },
+        "op": "faf3944e-ddcb-451f-aad6-d1a29aeb0d1a",
+        "state": "leased",
+        "submission": null,
+        "task": "T095"
+      }
+    },
     "fb121e06-24d3-482d-80a4-ee724408ca13": {
       "fingerprint": "1c369455f9738f9c1e6dc7a9f749a65b055856adeaf210666653efa1ce2c06a7",
       "result": {
@@ -146963,17 +147006,23 @@
         "T067",
         "T094"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T095",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795938496,
+        "progress": "claimed",
+        "session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
+        "started_at": 1795934896
+      },
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare standalone Mbpp/135 matched-context pilot admission and assessment"
     }
