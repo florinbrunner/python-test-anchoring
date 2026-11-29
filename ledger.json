@@ -82804,6 +82804,116 @@
         "op": "99a5f04a-4955-4376-9c9e-a10d8720aba0",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795926873,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "waiting",
+        "epoch": 4,
+        "evidence": {
+          "issue": 21,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "5293fe997b6576d205bc56efe72c957ab2a7f6ef7232541f0b3a51905f13e98e",
+              "id": "issue:21",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "1f74f1f7d98a8105c205890ec954b6e9f6bca58ec59db513f507a6b650bfe0dc",
+              "id": 7246893182,
+              "updated_at": "2026-11-28T22:39:46Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7246893182"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "91d5f52168d3044d711fe5dbab3b3fda5228ebf826121c20fc6c78a71ea1966f",
+              "id": 7247707451,
+              "updated_at": "2026-11-28T23:55:51Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7247707451"
+            },
+            {
+              "author": "clinder2",
+              "hash": "6a4e643dd982a7ac802abf3ddffed4b9f94174bab7a15164051e36f35b3b1b6d",
+              "id": 7249389037,
+              "updated_at": "2026-11-29T02:22:41Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "7855c853cd63c37022814082048643f6d4eb4146db900d6947adffd31117d0a4",
+              "id": 7250717126,
+              "updated_at": "2026-11-29T04:32:49Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7250717126"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21",
+          "version": "063e9cc89c26563ca95d1446765f4545ebe636784db419a47bdfec0c4cf5ccc7"
+        },
+        "issue": 21,
+        "note": "T072 is waiting for Christopher personally to verify the registered 600-cell A/B replay and provide the observed hashes. The exact A/B-only follow-up is https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7250717126. The previous agent receipt is engineering corroboration. On a new human reply, verify its exact revision and evidence, update draft #251 against current main, obtain independent exact-head engineering review and all required CI, then merge and complete T072. T010 remains separate.",
+        "op": "223fd907-a014-4608-83d4-f4fdb0129e1a",
+        "session": "75076b09-a407-4209-8078-ab81608fb385",
+        "task": "_intake",
+        "version": "063e9cc89c26563ca95d1446765f4545ebe636784db419a47bdfec0c4cf5ccc7"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 4,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795926873,
+            "disposition": "waiting",
+            "issue": 21,
+            "note": "T072 is waiting for Christopher personally to verify the registered 600-cell A/B replay and provide the observed hashes. The exact A/B-only follow-up is https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7250717126. The previous agent receipt is engineering corroboration. On a new human reply, verify its exact revision and evidence, update draft #251 against current main, obtain independent exact-head engineering review and all required CI, then merge and complete T072. T010 remains separate.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5293fe997b6576d205bc56efe72c957ab2a7f6ef7232541f0b3a51905f13e98e",
+                "id": "issue:21",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "1f74f1f7d98a8105c205890ec954b6e9f6bca58ec59db513f507a6b650bfe0dc",
+                "id": 7246893182,
+                "updated_at": "2026-11-28T22:39:46Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7246893182"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "91d5f52168d3044d711fe5dbab3b3fda5228ebf826121c20fc6c78a71ea1966f",
+                "id": 7247707451,
+                "updated_at": "2026-11-28T23:55:51Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7247707451"
+              },
+              {
+                "author": "clinder2",
+                "hash": "6a4e643dd982a7ac802abf3ddffed4b9f94174bab7a15164051e36f35b3b1b6d",
+                "id": 7249389037,
+                "updated_at": "2026-11-29T02:22:41Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "7855c853cd63c37022814082048643f6d4eb4146db900d6947adffd31117d0a4",
+                "id": 7250717126,
+                "updated_at": "2026-11-29T04:32:49Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7250717126"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21",
+            "version": "063e9cc89c26563ca95d1446765f4545ebe636784db419a47bdfec0c4cf5ccc7"
+          }
+        },
+        "op": "223fd907-a014-4608-83d4-f4fdb0129e1a",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -83782,18 +83892,13 @@
     },
     "21": {
       "epoch": 4,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1795927757,
-        "session": "75076b09-a407-4209-8078-ab81608fb385",
-        "version": "063e9cc89c26563ca95d1446765f4545ebe636784db419a47bdfec0c4cf5ccc7"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1795919975,
+        "at": 1795926873,
         "disposition": "waiting",
         "issue": 21,
-        "note": "Independent engineering replay on macOS arm64 and Python 3.12.3 matches the combined packet and both result hashes at https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037. The reply is agent-marked. Christopher owns personal confirmation of the exact replay; Florin or authorized staff owns actual grader-role access verification through the Canvas route. Keep the private draft and no duplicate outreach or submission.",
+        "note": "T072 is waiting for Christopher personally to verify the registered 600-cell A/B replay and provide the observed hashes. The exact A/B-only follow-up is https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7250717126. The previous agent receipt is engineering corroboration. On a new human reply, verify its exact revision and evidence, update draft #251 against current main, obtain independent exact-head engineering review and all required CI, then merge and complete T072. T010 remains separate.",
         "sources": [
           {
             "author": "florinbrunner",
@@ -83821,10 +83926,17 @@
             "id": 7249389037,
             "updated_at": "2026-11-29T02:22:41Z",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037"
+          },
+          {
+            "author": "florinbrunner",
+            "hash": "7855c853cd63c37022814082048643f6d4eb4146db900d6947adffd31117d0a4",
+            "id": 7250717126,
+            "updated_at": "2026-11-29T04:32:49Z",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7250717126"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21",
-        "version": "d76febcd6cd516820f1080836dc8d93f4400f33fddae5101154c9461d02e9fa1"
+        "version": "063e9cc89c26563ca95d1446765f4545ebe636784db419a47bdfec0c4cf5ccc7"
       }
     },
     "22": {
@@ -91914,6 +92026,63 @@
           "submitted_at": 1794096092
         },
         "task": "T034"
+      }
+    },
+    "223fd907-a014-4608-83d4-f4fdb0129e1a": {
+      "fingerprint": "6d996797c94386ee57c48c6768c0f1a1c61b6975baf83071bc9a261375d3a90b",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 4,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1795926873,
+            "disposition": "waiting",
+            "issue": 21,
+            "note": "T072 is waiting for Christopher personally to verify the registered 600-cell A/B replay and provide the observed hashes. The exact A/B-only follow-up is https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7250717126. The previous agent receipt is engineering corroboration. On a new human reply, verify its exact revision and evidence, update draft #251 against current main, obtain independent exact-head engineering review and all required CI, then merge and complete T072. T010 remains separate.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5293fe997b6576d205bc56efe72c957ab2a7f6ef7232541f0b3a51905f13e98e",
+                "id": "issue:21",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "1f74f1f7d98a8105c205890ec954b6e9f6bca58ec59db513f507a6b650bfe0dc",
+                "id": 7246893182,
+                "updated_at": "2026-11-28T22:39:46Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7246893182"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "91d5f52168d3044d711fe5dbab3b3fda5228ebf826121c20fc6c78a71ea1966f",
+                "id": 7247707451,
+                "updated_at": "2026-11-28T23:55:51Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7247707451"
+              },
+              {
+                "author": "clinder2",
+                "hash": "6a4e643dd982a7ac802abf3ddffed4b9f94174bab7a15164051e36f35b3b1b6d",
+                "id": 7249389037,
+                "updated_at": "2026-11-29T02:22:41Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "7855c853cd63c37022814082048643f6d4eb4146db900d6947adffd31117d0a4",
+                "id": 7250717126,
+                "updated_at": "2026-11-29T04:32:49Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7250717126"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/21",
+            "version": "063e9cc89c26563ca95d1446765f4545ebe636784db419a47bdfec0c4cf5ccc7"
+          }
+        },
+        "op": "223fd907-a014-4608-83d4-f4fdb0129e1a",
+        "task": "_intake"
       }
     },
     "226d8d61-cb9e-40ba-a874-16cc04d69f78": {
