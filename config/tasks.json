@@ -2477,7 +2477,8 @@
     "human_owner": "Christopher",
     "priority": "P1",
     "depends_on": [
-      "T014"
+      "T014",
+      "T092"
     ],
     "allowed_paths": [
       "records/runs/**",
@@ -2487,8 +2488,9 @@
       "gpu:ice"
     ],
     "acceptance": [
-      "Prioritize the 600 C/D requests after A/B. Admit only explicitly approved C/D shards from the same unchanged 1200-cell freeze, on one GPU at a time under a separate inclusive budget decision.",
-      "Preserve materials, settings, prompts, seeds, raw artifacts, provenance and denominators. Record any incomplete or deferred work under the approved primary-first policy. Never backfill an infrastructure failure silently."
+      "Admit only the eight owner-approved Llama C/D allocations in the November 28 scope: 594 unchanged original requests and the six Mbpp/56 v2 C/D successors for the held shard 99 slots. Preserve 300 planned requests per arm and the original A/B lineage.",
+      "Use the reviewed C/D runtime, exact pinned-tokenizer readback, current automated material disposition and live PACE reconciliation before admission. Allow one serial A100 job and one attempt per allocation under the exact approved expiry and 64,800 inclusive GPU-second cap only if fresh accounting confirms 36,000 prior. Keep generation, release and assessment evidence separate.",
+      "Preserve inputs, settings, raw artifacts, provenance and denominators. Report missingness and infrastructure states. Record cutoff or deferral without altering the registered A/B result, rerunning completed requests or reusing them in the matched panel."
     ],
     "gate": "Approved C/D shards and inclusive budget",
     "milestone": "M3",
@@ -2878,6 +2880,41 @@
     ],
     "gate": null,
     "milestone": "M4",
+    "issue": null
+  },
+  {
+    "id": "T092",
+    "title": "Wire the exact approved Llama C/D runtime and assessment",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P0",
+    "depends_on": [
+      "T086",
+      "T087",
+      "T090"
+    ],
+    "allowed_paths": [
+      "config/research.json",
+      "src/test_anchoring/data/review_timing.py",
+      "src/test_anchoring/inference/adapter.py",
+      "src/test_anchoring/inference/evaluation_runtime.py",
+      "src/test_anchoring/inference/primary_successor.py",
+      "src/test_anchoring/inference/review_timing.py",
+      "src/test_anchoring/inference/response_envelope.py",
+      "src/test_anchoring/scoring/artifacts.py",
+      "scripts/evaluation/assess.py",
+      "tests/inference/**",
+      "tests/scoring/**",
+      "records/runs/heldout-llama-cd-2026-11-28/**"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Bind the November 28 owner-approved C/D scope to the immutable 1,200-cell manifest and the separate Mbpp/56 v2 C/D-only successor. Admit only the seven disjoint odd-shard batches that exclude held shard 99 and one separate six-cell successor at shard 0. Reuse exact v1 and v2 qualification and the version-bound v2 human disposition, with fresh pinned C/D tokenizer proof and exposure-safe release.",
+      "Bind C/D allocation, response policy, predecessor accounting and direct approval independently from A/B. Retain the shared course reservation lock, exact ten predecessor charges counted once, no additional compute authority, and the separate T078 cumulative cap, expiry and launch controls.",
+      "Support isolated assessment of only released C/D requests and fail closed on mixed scopes, incorrect slot lineage, stale or unresolved material, scope changes, and missing or substituted response evidence. Preserve the fixed 600 denominator and preregistered A/B estimate. Exercise exact production metadata and focused inert tests for positive C/D admission and unchanged historical A/B. No generation or assessment activation is authorized by this registration."
+    ],
+    "gate": null,
+    "milestone": "M3",
     "issue": null
   }
 ]
