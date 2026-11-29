@@ -21,6 +21,9 @@ AUTOMATED_PROPOSAL = (
 )
 AUTOMATED_RECORDS = "records/curation/automated-review-amendment"
 AUTOMATED_RUN_PREFIX = "team18-primary-prospective-"
+CD_POLICY = "prospective-automated-primary-cd-v1"
+CD_PROPOSAL = "c8b6e910c529d38c58ff9d652936e621e27704ac67c4c58c9d83cf05364a99b8"  # pragma: allowlist secret
+CD_FREEZE_EVIDENCE = {"cd_scope", "cd_approval", "cd_tokenizer_input"}
 FROZEN = {
     "materials",
     "technical_validation",
@@ -39,7 +42,11 @@ def sha(value: Any) -> None:
 
 
 def automated(freeze: Any) -> bool:
-    return type(freeze) is dict and type(freeze.get("version")) is int and freeze["version"] == 2
+    return type(freeze) is dict and type(freeze.get("version")) is int and freeze["version"] in {2, 4}
+
+
+def cd_review(freeze: Any) -> bool:
+    return type(freeze) is dict and type(freeze.get("version")) is int and freeze["version"] == 4
 
 
 def validate_freeze(freeze: Any) -> dict[str, str]:
@@ -61,7 +68,12 @@ def validate_freeze(freeze: Any) -> dict[str, str]:
         | ({"batches"} if automated(freeze) else set()),
         "review timing freeze",
     )
-    expected = (2, AUTOMATED_POLICY, AUTOMATED_PROPOSAL) if automated(freeze) else (1, POLICY, PROPOSAL)
+    if cd_review(freeze):
+        expected = (4, CD_POLICY, CD_PROPOSAL)
+    elif automated(freeze):
+        expected = (2, AUTOMATED_POLICY, AUTOMATED_PROPOSAL)
+    else:
+        expected = (1, POLICY, PROPOSAL)
     if (
         type(freeze["version"]) is not int
         or (freeze["version"], freeze["policy_id"], freeze["proposal_sha256"]) != expected
@@ -70,7 +82,11 @@ def validate_freeze(freeze: Any) -> dict[str, str]:
         raise ValueError("unapproved prospective review timing policy")
     sha(freeze["manifest_sha256"])
     exact_keys(
-        freeze["frozen"], FROZEN | ({"automated_decision"} if automated(freeze) else set()), "frozen evidence"
+        freeze["frozen"],
+        FROZEN
+        | ({"automated_decision"} if automated(freeze) else set())
+        | (CD_FREEZE_EVIDENCE if cd_review(freeze) else set()),
+        "frozen evidence",
     )
     for ref in freeze["frozen"].values():
         exact_keys(ref, {"path", "sha256"}, "frozen evidence reference")

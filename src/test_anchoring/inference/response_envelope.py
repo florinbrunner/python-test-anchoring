@@ -197,6 +197,12 @@ def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
     verified, authority = _authorize_records(root, manifest["purpose"], gate, identify)
     if verified != manifest or authority["authorization_sha256"] != context["authorization"]["sha256"]:
         raise ValueError("original authorization changed")
+    if "cd_budget" in authority:
+        cd_policy = next(
+            (ref for ref in approval["evidence"] if ref["path"] == f"{gate}/response-policy.json"), None
+        )
+        if context["policy"] != cd_policy:
+            raise ValueError("C/D response context must bind the canonical allocation policy")
     if context["policy"] not in approval["evidence"]:
         if manifest["run_id"] != PARENT_RUN_ID or gate != "config/freeze" or "method_id" in manifest:
             raise ValueError("policy absent from original generation authorization")
@@ -228,6 +234,8 @@ def _derive(
     if request_id not in requests:
         raise ValueError("foreign logical request")
     request = requests[request_id]
+    if "cd_budget" in authority and request["shard"] not in authority["review_timing"]["shards"]:
+        raise ValueError("response request is outside the reviewed C/D allocation")
     source = request
     original_context = context
     if request.get("reuse") is not None:

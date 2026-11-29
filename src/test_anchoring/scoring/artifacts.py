@@ -163,6 +163,7 @@ def collect(
     *,
     primary_ab_only: bool = False,
     primary_successor: bool = False,
+    primary_cd_only: bool = False,
     execution_bindings: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Inspect an externally reviewed snapshot, including absent expected cells.
@@ -185,20 +186,28 @@ def collect(
         raise ValueError("unrecognized evidence kind")
     manifest, _ = pinned(root, plan["manifest"], limit=MANIFEST_LIMIT)
     from ..data.review_timing import AUTOMATED_RUN_PREFIX
+    from ..inference.primary_successor import CD_ARMS, CD_RUN_ID, assessment_material
     from ..inference.primary_successor import RUN_ID as SUCCESSOR_RUN_ID
     from ..inference.primary_successor import TASK_ID as SUCCESSOR_TASK
-    from ..inference.primary_successor import assessment_material
 
     run_id = manifest.get("run_id") if type(manifest) is dict else None
-    successor = run_id == SUCCESSOR_RUN_ID
+    successor = run_id in {SUCCESSOR_RUN_ID, CD_RUN_ID}
     automated_run = successor or str(run_id).startswith(AUTOMATED_RUN_PREFIX)
-    if successor != primary_successor or (successor and not primary_ab_only):
+    if primary_ab_only and primary_cd_only:
+        raise ValueError("A/B and C/D scoring scopes are mutually exclusive")
+    if successor != primary_successor or (
+        successor and not (primary_cd_only if run_id == CD_RUN_ID else primary_ab_only)
+    ):
+        if run_id == CD_RUN_ID:
+            raise ValueError("Mbpp/56 C/D successor requires its reviewed C/D scoring scope")
         raise ValueError("Mbpp/56 successor may only be collected in the primary A/B replay")
     if automated_run and (version != 3 or plan["evidence_kind"] != "heldout"):
         raise ValueError("registered prospective run requires its automated-review scoring plan")
     secondary = "method_id" in manifest
-    if primary_ab_only and (version != 3 or plan["evidence_kind"] != "heldout" or secondary):
-        raise ValueError("primary A/B-only scoring requires a version-3 held-out primary plan")
+    if (primary_ab_only or primary_cd_only) and (
+        version != 3 or plan["evidence_kind"] != "heldout" or secondary
+    ):
+        raise ValueError("condition-scoped scoring requires a version-3 held-out primary plan")
     if secondary:
         validate_secondary_manifest(manifest)
         if manifest["version"] == 2:
@@ -227,7 +236,7 @@ def collect(
     requests = {r["request_id"]: r for r in manifest["requests"]}
     tasks = {r["task_id"] for r in requests.values()}
     if (
-        primary_ab_only
+        (primary_ab_only or primary_cd_only)
         and not successor
         and (
             manifest["model"]["id"] != PRIMARY_MODEL
@@ -252,19 +261,33 @@ def collect(
     statuses: dict[str, str] = {}
     automated_batches_for_run = []
     if version == 3:
-        from ..data.review_timing import automated
+        from ..data.review_timing import automated, cd_review
         from ..inference.review_timing import automated_batches, bound, verify
 
         keys(plan["review_timing"], {"freeze", "state"}, "scoring review timing")
         statuses, _ = verify(root, manifest, plan["review_timing"]["freeze"], plan["review_timing"]["state"])
         statuses = {task_id: status for task_id, status in statuses.items() if task_id in tasks}
         freeze = bound(root, plan["review_timing"]["freeze"])
+        if cd_review(freeze) != primary_cd_only:
+            raise ValueError("scoring plan and C/D condition scope differ")
         if (successor or automated(freeze)) != automated_run:
             raise ValueError("automation is reserved for its registered prospective run")
         if automated_run:
-            automated_batches_for_run = automated_batches(freeze, manifest)
+            automated_batches_for_run = automated_batches(freeze, manifest, root=root)
     generations = _index(snapshot["generations"], "request_id", set(requests))
     assessments = _index(snapshot["assessments"], "request_id", set(requests))
+    if primary_cd_only:
+        verified, authority = _context(root, plan["response_context"])
+        if verified != manifest or "cd_budget" not in authority:
+            raise ValueError("C/D assessment requires exact independent generation authority")
+        shards = authority["review_timing"]["shards"]
+        scope = {
+            request_id
+            for request_id, row in requests.items()
+            if row["shard"] in shards and row["condition"] in CD_ARMS
+        }
+        if (set(generations) | set(assessments)) - scope:
+            raise ValueError("C/D snapshot contains a mixed or foreign allocation")
     if not set(assessments) <= set(generations):
         raise ValueError("assessment has no retained generation")
     cells, records = [], []
@@ -273,7 +296,9 @@ def collect(
         impl = implementations[request["task_id"]]
         if impl["material_sha256"] != request["material_sha256"]:
             raise ValueError("implementation plan differs from generation material")
-        if primary_ab_only and request["condition"] not in PRIMARY_AB:
+        if (primary_ab_only and request["condition"] not in PRIMARY_AB) or (
+            primary_cd_only and request["condition"] not in CD_ARMS
+        ):
             continue
         cell: dict[str, Any] = {
             "request_id": request_id,
@@ -516,6 +541,8 @@ def collect(
     }
     if primary_ab_only:
         result.update(scoring_scope="primary_ab", manifest_expected_cells=len(requests))
+    elif primary_cd_only:
+        result.update(scoring_scope="primary_cd", manifest_expected_cells=len(requests))
     return result
 
 

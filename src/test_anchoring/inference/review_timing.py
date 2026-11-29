@@ -17,6 +17,7 @@ from ..data.review_timing import (
     AUTOMATED_RECORDS,
     automated,
     automated_disposition,
+    cd_review,
     disposition,
     qualification_flag,
     require_task,
@@ -24,7 +25,9 @@ from ..data.review_timing import (
 )
 from .adapter import LIMIT, read_record
 from .manifest import digest
+from .primary_successor import CD_RUN_ID, CD_STATES, PARENT_RUN_ID, cd_approval, cd_batches, cd_tokenizer
 from .primary_successor import RUN_ID as SUCCESSOR_RUN_ID
+from .primary_successor import TASK_ID as SUCCESSOR_TASK_ID
 from .primary_successor import validate as validate_successor
 from .primary_successor import validate_schedule as validate_successor_schedule
 
@@ -56,8 +59,17 @@ def _task_from_record(record: Any) -> DataTask:
     return DataTask(record)
 
 
-def automated_batches(freeze: Any, manifest: dict[str, Any]) -> list[list[int]]:
+def automated_batches(freeze: Any, manifest: dict[str, Any], *, root: Path | None = None) -> list[list[int]]:
     """Require disjoint frozen allocations covering the exact primary scopes."""
+    if cd_review(freeze) or manifest["run_id"] == CD_RUN_ID:
+        run = manifest["run_id"]
+        if root is None or run not in CD_STATES or not cd_review(freeze):
+            raise ValueError("C/D requires its exact distinct reviewed freeze")
+        records = freeze if run == CD_RUN_ID else freeze["frozen"]
+        batches = cd_batches(root, records["cd_scope"], manifest)
+        if freeze["batches"] != batches or freeze["review_state_path"] != CD_STATES[run]:
+            raise ValueError("C/D reviewed freeze differs from its exact batches or state path")
+        return batches
     if manifest["run_id"] == SUCCESSOR_RUN_ID:
         validate_successor_schedule(manifest)
         if freeze["batches"] != [[0]]:
@@ -108,7 +120,7 @@ def released_batch(
 
 
 def _qualification(root: Path, freeze: dict[str, Any], manifest: dict[str, Any]) -> dict[str, Any]:
-    automated_batches(freeze, manifest)
+    automated_batches(freeze, manifest, root=root)
     decision_ref = freeze["frozen"]["automated_decision"]
     if decision_ref != {"path": f"{AUTOMATED_RECORDS}/decision.json", "sha256": AUTOMATED_PROPOSAL}:
         raise ValueError("automated review requires the approved dated decision")
@@ -131,7 +143,7 @@ def _qualification(root: Path, freeze: dict[str, Any], manifest: dict[str, Any])
 def verify(
     root: Path, manifest: dict[str, Any], freeze_ref: Any, state_ref: Any = None, *, final: bool = False
 ) -> tuple[dict[str, str], dict[str, Any]]:
-    if manifest["run_id"] == SUCCESSOR_RUN_ID:
+    if manifest["run_id"] in {SUCCESSOR_RUN_ID, CD_RUN_ID}:
         statuses, live_ref = validate_successor(root, manifest, freeze_ref, state_ref)
         if final and set(statuses.values()) != {"released"}:
             raise ValueError("final primary estimate requires released Mbpp/56 v2 material")
@@ -145,6 +157,11 @@ def verify(
     if manifest["purpose"] == "evaluation" and freeze["development_closed"] is not True:
         raise ValueError("development tuning and exposure must close before held-out generation")
     basis = _qualification(root, freeze, manifest) if automated(freeze) else None
+    if cd_review(freeze):
+        if manifest["run_id"] != PARENT_RUN_ID:
+            raise ValueError("C/D original release requires the registered parent manifest")
+        _, remote = cd_approval(root, freeze["frozen"])
+        cd_tokenizer(root, freeze["frozen"], manifest, remote["tokenizer"])
     _, identity = read_record(root, freeze["review_state_path"])
     live_ref = {"path": freeze["review_state_path"], "sha256": identity}
     bound(root, live_ref)
@@ -197,6 +214,8 @@ def verify(
             statuses[task_id] = "validation_pending"
     if not set(requests) <= set(statuses):
         raise ValueError("every expected task requires a review disposition")
+    if cd_review(freeze) and statuses.get(SUCCESSOR_TASK_ID) == "released":
+        raise ValueError("Mbpp/56 v1 must remain held in the original C/D release")
     if final and (set(statuses) != set(materials) or any(s != "released" for s in statuses.values())):
         if basis is not None:
             raise ValueError(
