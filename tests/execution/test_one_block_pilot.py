@@ -80,8 +80,10 @@ class PilotAssessmentTests(unittest.TestCase):
                         "state": "FAILED" if interrupt else "COMPLETED",
                         "exit_code": "1:0" if interrupt else "0:0",
                         "elapsed_seconds": 54,
+                        "submit_time": fixture.submitted_utc,
                     },
                 ),
+                "submission": fixture.reference(fixture.root / pilot.SUBMISSION_RECORD),
                 "result": fixture.record("records/attached-result.json", result),
                 "generations": {key: row["generation"] for key, row in cells.items()},
             },
@@ -252,3 +254,15 @@ class PilotAssessmentTests(unittest.TestCase):
         ):
             assessment.execute(fixture.root, prepared, scope)
         isolated.assert_not_called()
+
+    def test_completed_scheduler_state_cannot_hide_partial_generation(self):
+        fixture = PilotFixture(self)
+        snapshot = self.prepare(fixture, interrupt=True)
+        release = envelope.pinned(fixture.root, snapshot["release"])
+        terminal = envelope.pinned(fixture.root, release["terminal_accounting"])
+        release["terminal_accounting"] = fixture.record(
+            "records/contradictory-terminal.json", terminal | {"state": "COMPLETED", "exit_code": "0:0"}
+        )
+        snapshot["release"] = fixture.record("records/contradictory-release.json", release)
+        with self.assertRaisesRegex(ValueError, "must complete all twelve"):
+            assessment.replay(fixture.root, fixture.record("records/contradictory-snapshot.json", snapshot))

@@ -25,11 +25,27 @@ and checks the authenticated PACE course queue and accounting capture. Publish
 those separate digest-bound records only after these steps. The binding records
 name the exact run, proposed inclusive cap, runtime, budget, one-A100 allocation,
 and expiry. Engineering acceptance binds the same proposal and exact staged
-code inventory. Before submission, verify the published checkout and the live
-queue in the authenticated PACE shell, then use the existing read-only
-reservation check. A stale preflight, pending C/D job, unresolved scheduler
-record, already-bound checkout, or budget mismatch blocks admission. The shared
-reservation lock and runtime's startup binding apply again at job start.
+code inventory and every other staged file, including the batch entry point,
+shared imports, and static config. The gate excludes its separately pinned
+JSON evidence and the immutable output namespace. It refuses symlinks,
+unexpected files, and bytecode. Use `-B` for Python packaging and review readback.
+In the private pilot stage only, add `-B` to the final exec in the otherwise
+unchanged evaluation batch launcher. Hash the staged launcher with the other
+files, then review those exact bytes. Its final line is:
+
+```bash
+exec "$inference_python" -s -B -m scripts.evaluation.run run --root "$evaluation_checkout"
+```
+
+Before submission, verify the published checkout and live queue in the
+authenticated PACE shell, then use the existing read-only reservation check.
+A stale preflight, pending C/D job, unresolved scheduler record, already-bound
+checkout, or budget mismatch blocks admission. The shared reservation lock and
+runtime's startup binding apply again at job start. The running job must have
+an authenticated UTC SubmitTime inside the original 15-minute PACE observation
+window, after the independent check and before the owner expiry. Valid queue
+dwell does not reopen or shorten that submission window. The normal runtime
+expiry still limits generation, and an unresolved startup is never retried.
 
 Reconcile the ten earlier reservations and all eight submitted C/D allocations
 first. The conditional 68,400 GPU-second combined ceiling assumes every C/D
@@ -43,10 +59,11 @@ before publication in trusted course custody.
 ## Release and assessment
 
 After terminal accounting, retain the published startup binding, exact
-reservation and terminal scheduler row. The separately reviewed generation
+reservation, UTC submission proof and terminal scheduler row. The separately reviewed generation
 release binds those records, the runtime result when published, and the
 immutable receipt locator or explicit missing disposition for each of the
-twelve request IDs. A successful terminal job requires its runtime result.
+twelve request IDs. A successful terminal job requires its runtime result and
+all twelve completed requests.
 Missing and infrastructure-failed slots remain unresolved.
 
 Prepare response admissions using the frozen response policy. Independently

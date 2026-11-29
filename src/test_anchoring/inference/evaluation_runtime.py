@@ -166,7 +166,10 @@ def _verify_cd_budget(
 
 
 def admitted_runtime(
-    root: Path, *, metadata_only: bool = False
+    root: Path,
+    *,
+    metadata_only: bool = False,
+    verify_pilot_staging: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any], str]:
     """All records are lead-published evidence, never approval inferred from hashes."""
     runtime, runtime_sha = read_record(root, RUNTIME)
@@ -196,7 +199,7 @@ def admitted_runtime(
             "reservation metadata check is limited to primary and second-model routes and the standalone one-block pilot"
         )
     if route == one_block_pilot.ROUTE:
-        manifest, authority = one_block_pilot.authorize_once(root)
+        manifest, authority = one_block_pilot.authorize_once(root, verify_staging=verify_pilot_staging)
     elif route == "secondary":
         manifest, authority = authorize_secondary(root)
     else:
@@ -254,7 +257,7 @@ def admitted_runtime(
             or not authority["pilot_checked_at"] <= time.time()
             or (
                 metadata_only
-                and time.time() - authority["pilot_checked_at"] > one_block_pilot.PREFLIGHT_SECONDS
+                and time.time() - authority["pilot_observed_at"] > one_block_pilot.PREFLIGHT_SECONDS
             )
         ):
             raise ValueError("Mbpp/135 pilot requires its distinct approved one-shot allocation")
@@ -643,7 +646,7 @@ def execute(
         backend: Backend | None = None
 
         def check() -> None:
-            current, current_manifest, current_sha = admitted_runtime(root)
+            current, current_manifest, current_sha = admitted_runtime(root, verify_pilot_staging=False)
             if startup:
                 saved_binding, saved_sha = read_record(root, BINDING)
                 _, current_authority_sha = read_record(root, f"{gate}/generation-authorization.json")

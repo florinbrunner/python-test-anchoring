@@ -146,6 +146,7 @@ def _released(
             "startup",
             "reservation",
             "terminal_accounting",
+            "submission",
             "result",
             "generations",
         },
@@ -170,7 +171,11 @@ def _released(
         {"version", "runtime_sha256", "generation_authorization_sha256", "manifest_sha256", "job"},
         "pilot startup binding",
     )
-    keys(terminal, {"job", "state", "exit_code", "elapsed_seconds"}, "authenticated pilot terminal row")
+    keys(
+        terminal,
+        {"job", "state", "exit_code", "elapsed_seconds", "submit_time"},
+        "authenticated pilot terminal row",
+    )
     job = startup["job"]
     validate_job(job)
     if (
@@ -224,10 +229,51 @@ def _released(
                 root, {"path": f"{relative}/receipt.json", "sha256": generation["receipt_sha256"]}
             )
         )
+    if release["submission"] is not None:
+        if release["submission"]["path"] != pilot.SUBMISSION_RECORD:
+            raise ValueError("Pilot submission receipt lives outside its write-once path")
+        submitted = envelope.pinned(root, release["submission"])
+        keys(
+            submitted,
+            {
+                "version",
+                "job",
+                "runtime",
+                "submitted_at_utc",
+                "submitted_at_unix",
+                "scheduler_capture_sha256",
+            },
+            "pilot submit-time receipt",
+        )
+        sha(submitted["scheduler_capture_sha256"])
+        if (
+            submitted["version"] != 1
+            or submitted["job"] != job
+            or submitted["runtime"] != authority["pilot_runtime"]
+            or submitted["submitted_at_unix"]
+            != pilot.validate_submission(
+                submitted["submitted_at_utc"],
+                authority["pilot_observed_at"],
+                authority["pilot_checked_at"],
+                authority["pilot_expiry"],
+            )
+            or submitted["submitted_at_unix"]
+            != pilot.validate_submission(
+                terminal["submit_time"],
+                authority["pilot_observed_at"],
+                authority["pilot_checked_at"],
+                authority["pilot_expiry"],
+            )
+        ):
+            raise ValueError("Independent terminal accounting and authenticated submission differ")
+    elif retained or terminal["state"] == "COMPLETED":
+        raise ValueError("Outputs require authenticated original submission proof")
     if release["result"] is not None:
         result = envelope.pinned(root, release["result"])
         received = len(retained)
         completed_count = sum(row["status"] == "completed" for row in retained)
+        if terminal["state"] == "COMPLETED" and completed_count != 12:
+            raise ValueError("Successful terminal job must complete all twelve pilot cells")
         if result != {
             "version": 1,
             "runtime_sha256": startup["runtime_sha256"],

@@ -3,6 +3,7 @@
 import time
 import unittest
 from copy import deepcopy
+from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -20,7 +21,7 @@ HEAD = "a" * 40
 
 
 class PilotFixture:
-    def __init__(self, case, *, pending=False, stale=False):
+    def __init__(self, case, *, pending=False, stale=False, late=False, unknown=False):
         self.test = shared.EvaluationRuntimeTests()
         self.test.setUp()
         case.addCleanup(self.test.doCleanups)
@@ -121,9 +122,14 @@ class PilotFixture:
                 "scope": "all_requests_conditions_seeds_models",
             },
         )
-        code = {
-            name: self.record(name, {"synthetic inert file": name})["sha256"] for name in pilot.STAGED_CODE
-        }
+        for name in pilot.STAGED_ENTRYPOINTS:
+            if not (self.root / name).exists():
+                self.record(name, {"synthetic inert file": name})
+        original_launcher = (Path(__file__).resolve().parents[2] / pilot.BATCH).read_bytes()
+        (self.root / pilot.BATCH).write_bytes(
+            original_launcher.replace(pilot.BATCH_EXEC.replace(b" -B ", b" "), pilot.BATCH_EXEC, 1)
+        )
+        code = pilot.staged_files(self.root, refs + [material, conditional, policy, manifest_ref])
         inventory = self.record(f"{pilot.GATE}/staged-inventory.json", {"source_head": HEAD, "files": code})
         proposal = {
             "run_id": pilot.RUN_ID,
@@ -137,7 +143,7 @@ class PilotFixture:
             "allocation": pilot.SCHEDULE,
             "total_gpu_seconds": (self.retained + 1) * pilot.WALL_SECONDS,
         }
-        checked = int(time.time()) - (pilot.PREFLIGHT_SECONDS + 5 if stale else 2)
+        checked = int(time.time()) - (pilot.PREFLIGHT_SECONDS + 5 if stale else 400 if late else 2)
         owner = self.record(
             f"{pilot.GATE}/owner-decision.json",
             {
@@ -145,7 +151,7 @@ class PilotFixture:
                 "kind": "verified_native_pilot_decision",
                 "owner": "florinbrunner",
                 "native_item": OWNER_ITEM,
-                "approved_at": checked - 5,
+                "approved_at": checked - (601 if late else 5),
                 "expires_at": self.test.settings["expires_at"],
                 "approved": True,
                 "proposal": proposal,
@@ -163,7 +169,17 @@ class PilotFixture:
                 "accepted": True,
             },
         )
-        rows = {"observed_at": checked - 1, "queue": [], "jobs": jobs}
+        observed = checked - (600 if late else 1)
+        submitted = observed + pilot.PREFLIGHT_SECONDS + 1 if late else checked
+        self.submitted_utc = "Unknown" if unknown else datetime.fromtimestamp(submitted, UTC).isoformat()
+        case.enterContext(
+            patch.object(
+                pilot,
+                "observe_job_utc",
+                return_value=(self.test.job_observation() + f" SubmitTime={self.submitted_utc}"),
+            )
+        )
+        rows = {"observed_at": observed, "queue": [], "jobs": jobs}
         capture = self.record(f"{pilot.GATE}/pace-readonly-capture.json", rows)
         pace = self.record(
             f"{pilot.GATE}/pace-accounting.json",
@@ -248,7 +264,39 @@ class PilotRuntimeTests(unittest.TestCase):
         fixture = PilotFixture(self, stale=True)
         with self.assertRaisesRegex(ValueError, "approved one-shot"):
             runtime.check_reservations(fixture.root)
-        fixture.record(sorted(pilot.STAGED_CODE)[0], {"different": True})
-        with self.assertRaisesRegex(ValueError, "staged source changed"):
+        launcher = fixture.root / pilot.BATCH
+        launcher.write_bytes(launcher.read_bytes() + b"\n# drift\n")
+        with self.assertRaisesRegex(ValueError, "bytecode-free exact batch"):
+            fixture.run()
+        self.assertEqual(fixture.test.backend.calls, [])
+
+    def test_queue_dwell_does_not_reset_the_submission_window(self):
+        fixture = PilotFixture(self, stale=True)
+        with self.assertRaisesRegex(ValueError, "approved one-shot"):
+            runtime.check_reservations(fixture.root)
+        self.assertEqual(fixture.run()["completed_cells"], 12)
+
+    def test_late_or_unknown_actual_submit_retains_charge_without_backend(self):
+        for flags in ({"late": True}, {"unknown": True}):
+            with self.subTest(flags=flags), self.assertRaisesRegex(ValueError, "SubmitTime|submission falls"):
+                fixture = PilotFixture(self, **flags)
+                try:
+                    fixture.run()
+                finally:
+                    self.assertEqual(fixture.test.backend.calls, [])
+                    self.assertTrue((fixture.test.course / "state/evaluation-job-123.json").is_file())
+                    self.assertFalse((fixture.root / pilot.SUBMISSION_RECORD).exists())
+
+    def test_extra_runnable_member_refuses_start(self):
+        fixture = PilotFixture(self)
+        fixture.record("scripts/unreviewed-helper.py", {"inert": True})
+        with self.assertRaisesRegex(ValueError, "unexpected members"):
+            fixture.run()
+        self.assertEqual(fixture.test.backend.calls, [])
+
+    def test_original_non_bytecode_free_batch_requires_reviewed_stage_overlay(self):
+        fixture = PilotFixture(self)
+        (fixture.root / pilot.BATCH).write_bytes(pilot.BATCH_EXEC.replace(b" -B ", b" ") + b"\n")
+        with self.assertRaisesRegex(ValueError, "bytecode-free exact batch"):
             fixture.run()
         self.assertEqual(fixture.test.backend.calls, [])
