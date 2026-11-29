@@ -86779,6 +86779,33 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795994184,
+      "command": {
+        "action": "renew",
+        "epoch": 2,
+        "note": "Owner restored the PACE collector. Authenticated job 7408967 release and local intake verify all 78 frozen allocation-07 requests with zero missing or infrastructure failures. Owner read back no replacement submission journal; original 7408968 was queued at last authenticated poll.",
+        "op": "2ae3be58-6d47-44c6-b60f-920498006321",
+        "session": "39e4d1e0-33a3-4f47-a52d-4ffce5e696a9",
+        "task": "T078"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795997784,
+          "progress": "Owner restored the PACE collector. Authenticated job 7408967 release and local intake verify all 78 frozen allocation-07 requests with zero missing or infrastructure failures. Owner read back no replacement submission journal; original 7408968 was queued at last authenticated poll.",
+          "session": "39e4d1e0-33a3-4f47-a52d-4ffce5e696a9",
+          "started_at": 1795978536
+        },
+        "op": "2ae3be58-6d47-44c6-b60f-920498006321",
+        "state": "leased",
+        "submission": null,
+        "task": "T078"
+      }
     }
   ],
   "intake": {
@@ -98658,6 +98685,24 @@
         },
         "op": "2adabd07-64b9-4528-b19c-5a24db992840",
         "task": "_intake"
+      }
+    },
+    "2ae3be58-6d47-44c6-b60f-920498006321": {
+      "fingerprint": "2e281b6627d97ca5ce89e19893014f3074d9d84843369d7595da4bcadf528699",
+      "result": {
+        "action": "renew",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795997784,
+          "progress": "Owner restored the PACE collector. Authenticated job 7408967 release and local intake verify all 78 frozen allocation-07 requests with zero missing or infrastructure failures. Owner read back no replacement submission journal; original 7408968 was queued at last authenticated poll.",
+          "session": "39e4d1e0-33a3-4f47-a52d-4ffce5e696a9",
+          "started_at": 1795978536
+        },
+        "op": "2ae3be58-6d47-44c6-b60f-920498006321",
+        "state": "leased",
+        "submission": null,
+        "task": "T078"
       }
     },
     "2aed4d67-58c5-4f2b-91db-1c5e258db205": {
@@ -147395,8 +147440,8 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1795996884,
-        "progress": "Completed independent attribution and exact final replay for allocation 06. Verified 480 of 600 fixed slots in the official five-allocation join; 36/78/6 remain pending. Collector session ended after its 22:33Z readback, without a verified release for either pending allocation.",
+        "expires_at": 1795997784,
+        "progress": "Owner restored the PACE collector. Authenticated job 7408967 release and local intake verify all 78 frozen allocation-07 requests with zero missing or infrastructure failures. Owner read back no replacement submission journal; original 7408968 was queued at last authenticated poll.",
         "session": "39e4d1e0-33a3-4f47-a52d-4ffce5e696a9",
         "started_at": 1795978536
       },
