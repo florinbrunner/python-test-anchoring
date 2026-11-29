@@ -75274,6 +75274,38 @@
         },
         "task": "T092"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795918499,
+      "command": {
+        "action": "reopen",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "948f604c-8383-4eac-bd27-302c040cb862",
+          "base": "main",
+          "epoch": 1,
+          "head": "6e0051a0a5434c16c2541a5637f1421051bbc21c",
+          "merge_commit": "742a42060c78ba2fa7750e6f06ca545f2b6742ad",
+          "merged": false,
+          "pr": 54,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T020"
+        },
+        "note": "Closed draft #54 unmerged at 6e0051a0a5434c16c2541a5637f1421051bbc21c and retained its outline, evidence map and source/AI records. Reopen T020 for the current formatted report from reviewed main, using verified and releasable December 1 evidence and required human verification and revision.",
+        "op": "5b418b70-1f02-49be-9b22-0a32a9a20a9e",
+        "task": "T020"
+      },
+      "result": {
+        "action": "reopen",
+        "epoch": 2,
+        "lease": null,
+        "op": "5b418b70-1f02-49be-9b22-0a32a9a20a9e",
+        "state": "ready",
+        "submission": null,
+        "task": "T020"
+      }
     }
   ],
   "intake": {
@@ -96599,6 +96631,18 @@
         "state": "leased",
         "submission": null,
         "task": "T065"
+      }
+    },
+    "5b418b70-1f02-49be-9b22-0a32a9a20a9e": {
+      "fingerprint": "18024f17170bbb4d5b9bf71614a0c8ae38d580a873495d7d829350ad9871530f",
+      "result": {
+        "action": "reopen",
+        "epoch": 2,
+        "lease": null,
+        "op": "5b418b70-1f02-49be-9b22-0a32a9a20a9e",
+        "state": "ready",
+        "submission": null,
+        "task": "T020"
       }
     },
     "5b44f37e-3d27-46fd-932a-2f80209bf7d3": {
@@ -131664,30 +131708,20 @@
         "records/attribution/**"
       ],
       "depends_on": [],
-      "epoch": 1,
+      "epoch": 2,
       "gate": null,
       "human_owner": "Florin",
       "id": "T020",
       "issue": 20,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1794013530,
-        "progress": "claimed",
-        "session": "948f604c-8383-4eac-bd27-302c040cb862",
-        "started_at": 1794009930
-      },
+      "lease": null,
       "milestone": "M4",
       "priority": "P1",
       "resources": [
         "report"
       ],
-      "state": "review",
-      "submission": {
-        "head": "6e0051a0a5434c16c2541a5637f1421051bbc21c",
-        "pr": 54,
-        "submitted_at": 1794017189
-      },
+      "state": "ready",
+      "submission": null,
       "title": "Draft 8-10-page report and AI/attribution appendix"
     },
     "T021": {
