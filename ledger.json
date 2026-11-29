@@ -82655,6 +82655,25 @@
         },
         "task": "T072"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795926481,
+      "command": {
+        "action": "enable",
+        "note": "Exact C/D scope c8b6e910c529d38c58ff9d652936e621e27704ac67c4c58c9d83cf05364a99b8, native owner approvals 01a224aa-cea1-7ef3-b339-2103f446b151 and 01a22577-4bc1-7371-be14-dd0826e293fb. T094 merged 1694d761 with independent review and CI. Verified local tokenizer 474f3e2c and authentic PACE accounting 6f8713f5 show 36,000 retained and empty course GPU queue. One exact final owner submission awaits private package review and fresh shell checks, 28,800 additional, 64,800 inclusive, Dec 1 noon ET.",
+        "op": "22986635-8c53-4d9c-897d-3491344f0e89",
+        "task": "T078"
+      },
+      "result": {
+        "action": "enable",
+        "epoch": 0,
+        "lease": null,
+        "op": "22986635-8c53-4d9c-897d-3491344f0e89",
+        "state": "ready",
+        "submission": null,
+        "task": "T078"
+      }
     }
   ],
   "intake": {
@@ -91843,6 +91862,18 @@
         },
         "op": "228238dd-20fb-4f74-99d2-cdb4fdc74ad4",
         "task": "_intake"
+      }
+    },
+    "22986635-8c53-4d9c-897d-3491344f0e89": {
+      "fingerprint": "51a168bd03dcfa36c4663bbbc1010da6001188b5d878ce00e6b04417ce2f47c9",
+      "result": {
+        "action": "enable",
+        "epoch": 0,
+        "lease": null,
+        "op": "22986635-8c53-4d9c-897d-3491344f0e89",
+        "state": "ready",
+        "submission": null,
+        "task": "T078"
       }
     },
     "22b30476-f75a-4060-b115-a9bcad8367cd": {
@@ -142591,7 +142622,7 @@
         "T092"
       ],
       "epoch": 0,
-      "gate": "Approved C/D shards and inclusive budget",
+      "gate": null,
       "human_owner": "Christopher",
       "id": "T078",
       "issue": null,
