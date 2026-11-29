@@ -28,6 +28,7 @@ from scripts.slurm.pilot import (
     verify_checkpoint as verify_native_checkpoint,
 )
 
+from . import one_block_pilot
 from .adapter import Backend, BackendOutput, GenerationInput, authorize, read_record, run_shard, write_once
 from .manifest import CONDITIONS, canonical, keys, sha
 from .primary_successor import CD_EXPIRY, CD_PREDECESSORS, CD_RUN_ID
@@ -188,11 +189,18 @@ def admitted_runtime(
         "evaluation runtime",
     )
     route = runtime["route"]
-    if route not in {"primary", "secondary", "second-model"}:
+    if route not in {"primary", "secondary", "second-model", one_block_pilot.ROUTE}:
         raise ValueError("unsupported evaluation route")
     if metadata_only and route == "secondary":
-        raise ValueError("reservation metadata check is limited to primary and second-model routes")
-    manifest, authority = authorize_secondary(root) if route == "secondary" else authorize(root, "evaluation")
+        raise ValueError(
+            "reservation metadata check is limited to primary and second-model routes and the standalone one-block pilot"
+        )
+    if route == one_block_pilot.ROUTE:
+        manifest, authority = one_block_pilot.authorize_once(root)
+    elif route == "secondary":
+        manifest, authority = authorize_secondary(root)
+    else:
+        manifest, authority = authorize(root, "evaluation")
     if {"path": RUNTIME, "sha256": runtime_sha} not in authority["evidence"]:
         raise ValueError("T013 generation authorization must bind this runtime")
     if (
@@ -233,7 +241,24 @@ def admitted_runtime(
             or root != checkout
         ):
             raise ValueError("C/D requires the exact approved version-2 checkout, cap and expiry")
-    if manifest["run_id"] in {SUCCESSOR_RUN_ID, CD_RUN_ID}:
+    if route == one_block_pilot.ROUTE:
+        checkout = COURSE / "checkouts" / f"evaluation-{one_block_pilot.RUN_ID}"
+        if (
+            root != checkout
+            or runtime["version"] != 2
+            or runtime["shards"] != [0]
+            or runtime["job"].get("seconds") != 3600
+            or runtime["budget"] != authority["pilot_budget"]
+            or runtime["expires_at"] != authority["pilot_expiry"]
+            or authority["pilot_runtime"] != {"path": RUNTIME, "sha256": runtime_sha}
+            or not authority["pilot_checked_at"] <= time.time()
+            or (
+                metadata_only
+                and time.time() - authority["pilot_checked_at"] > one_block_pilot.PREFLIGHT_SECONDS
+            )
+        ):
+            raise ValueError("Mbpp/135 pilot requires its distinct approved one-shot allocation")
+    elif manifest["run_id"] in {SUCCESSOR_RUN_ID, CD_RUN_ID}:
         if route != "primary" or shards != [0] or runtime["version"] != 2:
             raise ValueError("Mbpp/56 successor requires its exact version-2 primary allocation")
     elif route != "secondary":
@@ -270,6 +295,8 @@ def admitted_runtime(
             ):
                 raise ValueError("unsupported evaluation budget version")
             successor = value["version"] == 2
+            if route == one_block_pilot.ROUTE and not successor:
+                raise ValueError("Mbpp/135 pilot requires inclusive predecessor accounting")
             keys(
                 value,
                 {
@@ -301,6 +328,8 @@ def admitted_runtime(
             )
             if successor and not receipts:
                 raise ValueError("successor budget requires predecessor accounting")
+            if route == one_block_pilot.ROUTE:
+                one_block_pilot.verify_budget(root, authority, value, receipts)
             if cd_budget is not None:
                 _verify_cd_budget(root, authority, value, receipts)
         elif (
@@ -576,7 +605,10 @@ def execute(
             ordinary(root / BINDING, COURSE)
             if (root / BINDING).exists():
                 raise ValueError("startup job already bound; never restart or rebind this checkout")
-            gate = "config/freeze/secondary" if runtime["route"] == "secondary" else "config/freeze"
+            gate = {
+                "secondary": "config/freeze/secondary",
+                one_block_pilot.ROUTE: one_block_pilot.GATE,
+            }.get(runtime["route"], "config/freeze")
             _, authority_sha = read_record(root, f"{gate}/generation-authorization.json")
             binding = {
                 "version": 1,
@@ -646,7 +678,10 @@ def execute(
             return backend
 
         receipts = []
-        runner = run_secondary_shard if runtime["route"] == "secondary" else None
+        runner = {
+            "secondary": run_secondary_shard,
+            one_block_pilot.ROUTE: one_block_pilot.run_shard,
+        }.get(runtime["route"])
         for shard in runtime["shards"]:
             check()
             result = (

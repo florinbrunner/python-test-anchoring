@@ -1,0 +1,67 @@
+# Standalone Mbpp/135 preparation
+
+T095 prepares one exploratory, prospective Mbpp/135 version 1 route. Its
+fixed manifest contains twelve fresh requests across A, B1, U1 and N1, at
+seeds 11, 22 and 33. It does not reuse outputs or affect the registered primary,
+matched-panel, or C/D routes. No activation, assessment, or research result
+is present in this checkout.
+
+## Activation and accounting
+
+Use the existing evaluation runtime with route `mbpp135-one-block`, one
+startup-bound A100 reservation capped at 3,600 GPU-seconds, and exactly
+shard zero. The checkout must be
+`checkouts/evaluation-team18-mbpp135-one-block-feasibility-20261128`
+under the course root. The separate generation gate is
+`config/freeze/mbpp135-one-block/`. It binds the exact manifest, the
+November 29 pilot-only material-review amendment with T067 qualification,
+the frozen response policy, and the conditional budget envelope. A substantive
+material concern stops this version for an independent second review.
+The budget envelope does not grant launch authority.
+
+The lead verifies authorship and exact scope of the owner's future native
+launch decision, independently reviews the source head and staged file hashes,
+and checks the authenticated PACE course queue and accounting capture. Publish
+those separate digest-bound records only after these steps. The binding records
+name the exact run, proposed inclusive cap, runtime, budget, one-A100 allocation,
+and expiry. Engineering acceptance binds the same proposal and exact staged
+code inventory. Before submission, verify the published checkout and the live
+queue in the authenticated PACE shell, then use the existing read-only
+reservation check. A stale preflight, pending C/D job, unresolved scheduler
+record, already-bound checkout, or budget mismatch blocks admission. The shared
+reservation lock and runtime's startup binding apply again at job start.
+
+Reconcile the ten earlier reservations and all eight submitted C/D allocations
+first. The conditional 68,400 GPU-second combined ceiling assumes every C/D
+reservation was retained. Charge each actual reservation once. A terminal C/D
+allocation with verified no start and no reservation adds zero. The exact
+inclusive proposal is the reconciled retained reservations plus 3,600
+GPU-seconds. These checks verify the publisher's record links and fixed
+identities. Human authorship and PACE capture authenticity are established
+before publication in trusted course custody.
+
+## Release and assessment
+
+After terminal accounting, retain the published startup binding, exact
+reservation and terminal scheduler row. The separately reviewed generation
+release binds those records, the runtime result when published, and the
+immutable receipt locator or explicit missing disposition for each of the
+twelve request IDs. A successful terminal job requires its runtime result.
+Missing and infrastructure-failed slots remain unresolved.
+
+Prepare response admissions using the frozen response policy. Independently
+review the exact prepared snapshot and the separate evaluator activation that
+binds it, the release, and the qualified image and registry. The assessment
+entry point `src.test_anchoring.execution.one_block_pilot.execute` accepts
+the exact prepared and independently reviewed execution references. It uses
+the existing restricted boundary with the checked image and authority for
+each accepted suite body and the exact reference and B1 implementations.
+It writes an exclusive per-request/per-role receipt index and stops on an
+unresolved isolation failure. Do not rerun over a partial assessment.
+
+Use `src.test_anchoring.execution.one_block_pilot.replay` with the independently
+reviewed final snapshot reference. The replay rechecks original dispositions,
+response admissions, and the receipt index. Its counts retain all twelve
+planned cells, including missing, infrastructure failure, and unresolved
+attribution. Only explicitly reviewed evidence can attribute a failure to the
+designated defect. No candidate suite is run during replay.
