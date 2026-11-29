@@ -68742,6 +68742,31 @@
         "submission": null,
         "task": "T014"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795911661,
+      "command": {
+        "action": "claim",
+        "op": "0f85a210-f1cd-468b-b8f7-b703d8d47e02",
+        "session": "370f6138-2bd5-4020-8745-968440ff0e58",
+        "task": "T014"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795915261,
+          "progress": "claimed",
+          "session": "370f6138-2bd5-4020-8745-968440ff0e58",
+          "started_at": 1795911661
+        },
+        "op": "0f85a210-f1cd-468b-b8f7-b703d8d47e02",
+        "state": "leased",
+        "submission": null,
+        "task": "T014"
+      }
     }
   ],
   "intake": {
@@ -73719,6 +73744,24 @@
         "state": "ready",
         "submission": null,
         "task": "T012"
+      }
+    },
+    "0f85a210-f1cd-468b-b8f7-b703d8d47e02": {
+      "fingerprint": "b856f7a9f2be389dbf6d172a1d1e8563eb749faa8ce2d2936dcdcd112ba97fc4",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795915261,
+          "progress": "claimed",
+          "session": "370f6138-2bd5-4020-8745-968440ff0e58",
+          "started_at": 1795911661
+        },
+        "op": "0f85a210-f1cd-468b-b8f7-b703d8d47e02",
+        "state": "leased",
+        "submission": null,
+        "task": "T014"
       }
     },
     "0f887368-ac3f-4ee8-b1e0-a7b60dbfaeed": {
@@ -124503,19 +124546,25 @@
       "depends_on": [
         "T013"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T014",
       "issue": 14,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1795915261,
+        "progress": "claimed",
+        "session": "370f6138-2bd5-4020-8745-968440ff0e58",
+        "started_at": 1795911661
+      },
       "milestone": "M3",
       "priority": "P1",
       "resources": [
         "gpu:ice"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Run the first 600 held-out Llama A/B requests"
     },
