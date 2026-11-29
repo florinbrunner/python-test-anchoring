@@ -79198,6 +79198,50 @@
         "submission": null,
         "task": "T093"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795924136,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "12f68833-41f7-45f3-9ad2-9f376e7b51c8",
+          "base": "main",
+          "epoch": 1,
+          "head": "9bd01baeb5061a9858d0a079e74905716af900a0",
+          "merge_commit": null,
+          "merged": false,
+          "pr": 248,
+          "same_repository": true,
+          "state": "open",
+          "task": "T093"
+        },
+        "op": "0b8b5429-d690-41fe-b343-6d6cb72903a9",
+        "pr": 248,
+        "session": "12f68833-41f7-45f3-9ad2-9f376e7b51c8",
+        "task": "T093"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795927381,
+          "progress": "claimed",
+          "session": "12f68833-41f7-45f3-9ad2-9f376e7b51c8",
+          "started_at": 1795923781
+        },
+        "op": "0b8b5429-d690-41fe-b343-6d6cb72903a9",
+        "state": "review",
+        "submission": {
+          "head": "9bd01baeb5061a9858d0a079e74905716af900a0",
+          "pr": 248,
+          "submitted_at": 1795924136
+        },
+        "task": "T093"
+      }
     }
   ],
   "intake": {
@@ -83575,6 +83619,28 @@
         },
         "op": "0b88b7e9-f283-4fad-993f-95d546e40461",
         "task": "_intake"
+      }
+    },
+    "0b8b5429-d690-41fe-b343-6d6cb72903a9": {
+      "fingerprint": "f80bbe79e0d9adc190f9e0cb54a674ce89f17cb752b5a2a85d9b4a81cfa24e2e",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795927381,
+          "progress": "claimed",
+          "session": "12f68833-41f7-45f3-9ad2-9f376e7b51c8",
+          "started_at": 1795923781
+        },
+        "op": "0b8b5429-d690-41fe-b343-6d6cb72903a9",
+        "state": "review",
+        "submission": {
+          "head": "9bd01baeb5061a9858d0a079e74905716af900a0",
+          "pr": 248,
+          "submitted_at": 1795924136
+        },
+        "task": "T093"
       }
     },
     "0ba16411-ccdc-490b-abb9-1027e1ddd620": {
@@ -139492,8 +139558,12 @@
       "resources": [
         "data-contract"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "9bd01baeb5061a9858d0a079e74905716af900a0",
+        "pr": 248,
+        "submitted_at": 1795924136
+      },
       "title": "Reconcile the 20 development materials under approved flagged-case review"
     }
   }
