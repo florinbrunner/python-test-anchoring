@@ -86292,6 +86292,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795937323,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
+          "base": "main",
+          "epoch": 1,
+          "head": "81385cf6fca188538a4d4e7388de9ce9d57cb5c4",
+          "merge_commit": "f41896e4e2f90e0e2cc7a52808ebc2b9186b6d49",
+          "merged": true,
+          "pr": 253,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T095"
+        },
+        "op": "70d9f448-9217-44b8-bdf9-5900cc6f674a",
+        "pr": 253,
+        "task": "T095"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795939415,
+          "progress": "Local candidate and 46 inert tests passed; reviewing original PACE submission freshness and full staged source integrity before submission",
+          "session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
+          "started_at": 1795934896
+        },
+        "op": "70d9f448-9217-44b8-bdf9-5900cc6f674a",
+        "state": "done",
+        "submission": {
+          "head": "81385cf6fca188538a4d4e7388de9ce9d57cb5c4",
+          "pr": 253,
+          "submitted_at": 1795936432
+        },
+        "task": "T095"
+      }
     }
   ],
   "intake": {
@@ -113269,6 +113311,28 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "70d9f448-9217-44b8-bdf9-5900cc6f674a": {
+      "fingerprint": "61bfbaaa22177926c38542d55ee724c7be4ef1ca7a3316a16667caf15fdea07c",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1795939415,
+          "progress": "Local candidate and 46 inert tests passed; reviewing original PACE submission freshness and full staged source integrity before submission",
+          "session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
+          "started_at": 1795934896
+        },
+        "op": "70d9f448-9217-44b8-bdf9-5900cc6f674a",
+        "state": "done",
+        "submission": {
+          "head": "81385cf6fca188538a4d4e7388de9ce9d57cb5c4",
+          "pr": 253,
+          "submitted_at": 1795936432
+        },
+        "task": "T095"
       }
     },
     "711b6810-37b5-4053-802d-bbbb166619d6": {
@@ -147336,10 +147400,11 @@
         "session": "c7eb4ce1-e25b-48c7-a229-5b14f233947f",
         "started_at": 1795934896
       },
+      "merge_commit": "f41896e4e2f90e0e2cc7a52808ebc2b9186b6d49",
       "milestone": "M3",
       "priority": "P0",
       "resources": [],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "81385cf6fca188538a4d4e7388de9ce9d57cb5c4",
         "pr": 253,
