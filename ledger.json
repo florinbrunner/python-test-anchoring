@@ -71887,6 +71887,50 @@
         },
         "task": "T014"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795912493,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "370f6138-2bd5-4020-8745-968440ff0e58",
+          "base": "main",
+          "epoch": 1,
+          "head": "b436eff772dfb1885d2d6bc77c3fbc7c92085d9f",
+          "merge_commit": "dd435fc40fbe73b2ec262e84fd52bcb23c8ebb90",
+          "merged": false,
+          "pr": 243,
+          "same_repository": true,
+          "state": "open",
+          "task": "T014"
+        },
+        "head": "b436eff772dfb1885d2d6bc77c3fbc7c92085d9f",
+        "note": "Independent strict-base refresh review verified both exact parents and compared the full patch to the previously accepted head byte for byte. The sole records-only T014 run record and all verified historical A/B accounting and replay evidence are unchanged.",
+        "op": "59d6fa05-bab0-4217-a035-2057946bd635",
+        "pr": 243,
+        "session": "e288f9f2-6b00-494b-b9ec-c0a58ce828d1",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "59d6fa05-bab0-4217-a035-2057946bd635",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795912493,
+          "fix_rounds": 0,
+          "head": "b436eff772dfb1885d2d6bc77c3fbc7c92085d9f",
+          "note": "Independent strict-base refresh review verified both exact parents and compared the full patch to the previously accepted head byte for byte. The sole records-only T014 run record and all verified historical A/B accounting and replay evidence are unchanged.",
+          "pr": 243,
+          "recoveries": 0,
+          "session": "e288f9f2-6b00-494b-b9ec-c0a58ce828d1",
+          "task": "T014",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -92912,6 +92956,26 @@
           "recoveries": 0,
           "session": "05f8d868-9d04-44f7-995a-ef931f7318ca",
           "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
+    "59d6fa05-bab0-4217-a035-2057946bd635": {
+      "fingerprint": "27f9903d9eb831ea9d329857ffda0f77296fb0025275058c97cb059f61671fd2",
+      "result": {
+        "action": "review",
+        "op": "59d6fa05-bab0-4217-a035-2057946bd635",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795912493,
+          "fix_rounds": 0,
+          "head": "b436eff772dfb1885d2d6bc77c3fbc7c92085d9f",
+          "note": "Independent strict-base refresh review verified both exact parents and compared the full patch to the previously accepted head byte for byte. The sole records-only T014 run record and all verified historical A/B accounting and replay evidence are unchanged.",
+          "pr": 243,
+          "recoveries": 0,
+          "session": "e288f9f2-6b00-494b-b9ec-c0a58ce828d1",
+          "task": "T014",
           "verdict": "accept"
         },
         "task": "_review"
@@ -126597,13 +126661,13 @@
     },
     "243": {
       "actor": "florinbrunner",
-      "at": 1795912061,
+      "at": 1795912493,
       "fix_rounds": 0,
-      "head": "8d302e9b0cf116e14ffe81f5a841f1e5fd8c8a13",
-      "note": "Independent exact-head review verified the only allowed record, eight original job and release identities, 594 plus six mapped and released A/B requests, both canonical manifest digests, 600-slot campaign and result hashes, and separate elapsed and inclusive reserved GPU evidence. T078 controls remain in force. Merge requires current required CI and repository checks.",
+      "head": "b436eff772dfb1885d2d6bc77c3fbc7c92085d9f",
+      "note": "Independent strict-base refresh review verified both exact parents and compared the full patch to the previously accepted head byte for byte. The sole records-only T014 run record and all verified historical A/B accounting and replay evidence are unchanged.",
       "pr": 243,
       "recoveries": 0,
-      "session": "6ba8edc9-aeaf-45b0-8b2c-399b841d1d20",
+      "session": "e288f9f2-6b00-494b-b9ec-c0a58ce828d1",
       "task": "T014",
       "verdict": "accept"
     },
