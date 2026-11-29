@@ -71799,6 +71799,50 @@
         "task": "_catalog",
         "task_count": 91
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1795912441,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "0432db50-10af-47f0-8f9a-1144a744ad56",
+          "base": "main",
+          "epoch": 0,
+          "head": "57c830351984b6d61a8400499f817d499e5286b3",
+          "merge_commit": "a82e5a45af109a4d5d15fb8092c6b9831ec078de",
+          "merged": false,
+          "pr": 244,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "57c830351984b6d61a8400499f817d499e5286b3",
+        "note": "Independent exact-head review verified the native C/D approval and scope, exact 594 plus six coverage and conditional cap. Catalog changes only unstarted T078 and adds T092. Both contract checks and 86 targeted tests pass. Recheck T078 is ready at epoch zero before catalog sync. No generation or assessment activation.",
+        "op": "47bf4a74-4c7f-44ba-b47e-76e8cf3916a4",
+        "pr": 244,
+        "session": "88354447-9f6e-487d-a790-9cd500fdfe65",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "47bf4a74-4c7f-44ba-b47e-76e8cf3916a4",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795912441,
+          "fix_rounds": 0,
+          "head": "57c830351984b6d61a8400499f817d499e5286b3",
+          "note": "Independent exact-head review verified the native C/D approval and scope, exact 594 plus six coverage and conditional cap. Catalog changes only unstarted T078 and adds T092. Both contract checks and 86 targeted tests pass. Recheck T078 is ready at epoch zero before catalog sync. No generation or assessment activation.",
+          "pr": 244,
+          "recoveries": 0,
+          "session": "88354447-9f6e-487d-a790-9cd500fdfe65",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -88774,6 +88818,26 @@
         },
         "op": "47bbcecb-a632-456f-b7f6-e48f6975f4fe",
         "task": "_intake"
+      }
+    },
+    "47bf4a74-4c7f-44ba-b47e-76e8cf3916a4": {
+      "fingerprint": "d9f248db8e61cbf4252c418fe9fa002c9c7bce6a7b0d33fdd9349c70870d3152",
+      "result": {
+        "action": "review",
+        "op": "47bf4a74-4c7f-44ba-b47e-76e8cf3916a4",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1795912441,
+          "fix_rounds": 0,
+          "head": "57c830351984b6d61a8400499f817d499e5286b3",
+          "note": "Independent exact-head review verified the native C/D approval and scope, exact 594 plus six coverage and conditional cap. Catalog changes only unstarted T078 and adds T092. Both contract checks and 86 targeted tests pass. Recheck T078 is ready at epoch zero before catalog sync. No generation or assessment activation.",
+          "pr": 244,
+          "recoveries": 0,
+          "session": "88354447-9f6e-487d-a790-9cd500fdfe65",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "47c86916-3fe6-442e-ad62-9872bef7824a": {
@@ -126475,6 +126539,18 @@
       "recoveries": 0,
       "session": "6ba8edc9-aeaf-45b0-8b2c-399b841d1d20",
       "task": "T014",
+      "verdict": "accept"
+    },
+    "244": {
+      "actor": "florinbrunner",
+      "at": 1795912441,
+      "fix_rounds": 0,
+      "head": "57c830351984b6d61a8400499f817d499e5286b3",
+      "note": "Independent exact-head review verified the native C/D approval and scope, exact 594 plus six coverage and conditional cap. Catalog changes only unstarted T078 and adds T092. Both contract checks and 86 targeted tests pass. Recheck T078 is ready at epoch zero before catalog sync. No generation or assessment activation.",
+      "pr": 244,
+      "recoveries": 0,
+      "session": "88354447-9f6e-487d-a790-9cd500fdfe65",
+      "task": "ADMIN",
       "verdict": "accept"
     },
     "32": {
