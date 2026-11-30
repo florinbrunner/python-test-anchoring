@@ -28,9 +28,10 @@ from scripts.slurm.pilot import (
     verify_checkpoint as verify_native_checkpoint,
 )
 
-from . import one_block_pilot
+from . import mistral_replication, native_mistral_checkpoint, one_block_pilot
 from .adapter import Backend, BackendOutput, GenerationInput, authorize, read_record, run_shard, write_once
 from .manifest import CONDITIONS, canonical, keys, sha
+from .native_mistral_backend import construct_native_mistral
 from .primary_successor import CD_EXPIRY, CD_PREDECESSORS, CD_RUN_ID
 from .primary_successor import RUN_ID as SUCCESSOR_RUN_ID
 from .secondary import authorize_secondary, run_secondary_shard
@@ -192,7 +193,13 @@ def admitted_runtime(
         "evaluation runtime",
     )
     route = runtime["route"]
-    if route not in {"primary", "secondary", "second-model", one_block_pilot.ROUTE}:
+    if route not in {
+        "primary",
+        "secondary",
+        "second-model",
+        one_block_pilot.ROUTE,
+        mistral_replication.ROUTE,
+    }:
         raise ValueError("unsupported evaluation route")
     if metadata_only and route == "secondary":
         raise ValueError(
@@ -202,6 +209,8 @@ def admitted_runtime(
         manifest, authority = one_block_pilot.authorize_once(root, verify_staging=verify_pilot_staging)
     elif route == "secondary":
         manifest, authority = authorize_secondary(root)
+    elif route == mistral_replication.ROUTE:
+        manifest, authority = mistral_replication.authorize(root)
     else:
         manifest, authority = authorize(root, "evaluation")
     if {"path": RUNTIME, "sha256": runtime_sha} not in authority["evidence"]:
@@ -228,8 +237,9 @@ def admitted_runtime(
         raise ValueError("reviewed shard subset must be nonempty, unique and in the frozen schedule")
     research, _ = read_record(root, "config/research.json")
     model = manifest["model"]
-    expected = research["secondary_model"] if route == "second-model" else research["primary"]["model"]
-    if model["id"] != expected or model["id"] != (MISTRAL if route == "second-model" else LLAMA):
+    mistral = route in {"second-model", mistral_replication.ROUTE}
+    expected = research["secondary_model"] if mistral else research["primary"]["model"]
+    if model["id"] != expected or model["id"] != (MISTRAL if mistral else LLAMA):
         raise ValueError("model family differs from the explicit evaluation route")
     cd_budget = authority.get("cd_budget")
     if cd_budget is not None:
@@ -264,6 +274,17 @@ def admitted_runtime(
     elif manifest["run_id"] in {SUCCESSOR_RUN_ID, CD_RUN_ID}:
         if route != "primary" or shards != [0] or runtime["version"] != 2:
             raise ValueError("Mbpp/56 successor requires its exact version-2 primary allocation")
+    elif route == mistral_replication.ROUTE:
+        batch = mistral_replication.ALLOCATIONS.index(shards) + 1
+        checkout = COURSE / "checkouts" / f"evaluation-{mistral_replication.RUN_ID}-{batch:02d}"
+        if (
+            runtime["version"] != 2
+            or runtime["job"].get("seconds") != 3600
+            or runtime["expires_at"] != mistral_replication.INCLUSION
+            or runtime["checkpoint"].get("format") != native_mistral_checkpoint.FORMAT
+            or root != checkout
+        ):
+            raise ValueError("Mistral requires its exact native startup allocation and inclusion cutoff")
     elif route != "secondary":
         tasks = {r["task_id"] for r in manifest["requests"]}
         # The research conditions name the headline contrast. Generation covers all four conditions.
@@ -273,6 +294,8 @@ def admitted_runtime(
         }:
             raise ValueError("runtime requires the entire frozen evaluation population")
     checkpoint = runtime["checkpoint"]
+    if checkpoint.get("format") == native_mistral_checkpoint.FORMAT and route != mistral_replication.ROUTE:
+        raise ValueError("native Mistral checkpoint is limited to the distinct replication route")
     checkpoint_layout(checkpoint, model)
     job = runtime["job"]
     if runtime["version"] == 2:
@@ -335,6 +358,13 @@ def admitted_runtime(
                 one_block_pilot.verify_budget(root, authority, value, receipts)
             if cd_budget is not None:
                 _verify_cd_budget(root, authority, value, receipts)
+            if route == mistral_replication.ROUTE and (
+                not successor
+                or value["total_gpu_seconds"] != 135015
+                or value["prior_gpu_seconds"] + sum(row["reserved_gpu_seconds"] for row in receipts.values())
+                != 73815
+            ):
+                raise ValueError("Mistral requires the exact verified predecessor and inclusive GPU scope")
         elif (
             type(value) is not dict
             or type(value.get("version")) is not int
@@ -362,7 +392,10 @@ def file_identity(value: os.stat_result) -> tuple[int, ...]:
 
 
 def checkpoint_layout(checkpoint: dict[str, Any], model: dict[str, Any]) -> None:
-    """Only the observed pinned Llama native layout or the retained flat export."""
+    """Only the pinned native layouts or the retained flat export."""
+    if checkpoint.get("format") == native_mistral_checkpoint.FORMAT:
+        native_mistral_checkpoint.checkpoint_layout(checkpoint, model)
+        return
     native = checkpoint.get("format") == NATIVE
     keys(
         checkpoint,
@@ -389,6 +422,8 @@ def checkpoint_layout(checkpoint: dict[str, Any], model: dict[str, Any]) -> None
 def verify_checkpoint(checkpoint: dict[str, Any], model: dict[str, Any]) -> Path:
     """Reuse the proven read-only native verifier; retain full flat export checks."""
     checkpoint_layout(checkpoint, model)
+    if checkpoint["format"] == native_mistral_checkpoint.FORMAT:
+        return native_mistral_checkpoint.verify_checkpoint(checkpoint, model)
     if checkpoint["format"] == NATIVE:
         return verify_native_checkpoint({k: v for k, v in checkpoint.items() if k != "format"}, model)
     snapshot = ordinary(Path(checkpoint["snapshot"]), COURSE)
@@ -480,8 +515,10 @@ def construct_backend(snapshot: Path, model: dict[str, Any]) -> Backend:
         or not torch.cuda.is_bf16_supported()
     ):
         raise ValueError("actual hardware differs from the reviewed A100/BF16 profile")
-    transformers = importlib.import_module("transformers")
     vllm = importlib.import_module("vllm")
+    if snapshot == native_mistral_checkpoint.SNAPSHOT:
+        return construct_native_mistral(snapshot, model, vllm)
+    transformers = importlib.import_module("transformers")
     tokenizer = transformers.AutoTokenizer.from_pretrained(
         str(snapshot), local_files_only=True, trust_remote_code=False
     )
@@ -611,6 +648,7 @@ def execute(
             gate = {
                 "secondary": "config/freeze/secondary",
                 one_block_pilot.ROUTE: one_block_pilot.GATE,
+                mistral_replication.ROUTE: mistral_replication.GATE,
             }.get(runtime["route"], "config/freeze")
             _, authority_sha = read_record(root, f"{gate}/generation-authorization.json")
             binding = {
@@ -684,6 +722,7 @@ def execute(
         runner = {
             "secondary": run_secondary_shard,
             one_block_pilot.ROUTE: one_block_pilot.run_shard,
+            mistral_replication.ROUTE: mistral_replication.run_shard,
         }.get(runtime["route"])
         for shard in runtime["shards"]:
             check()
