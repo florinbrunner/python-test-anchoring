@@ -47,14 +47,23 @@ window, after the independent check and before the owner expiry. Valid queue
 dwell does not reopen or shorten that submission window. The normal runtime
 expiry still limits generation, and an unresolved startup is never retried.
 
-Reconcile the ten earlier reservations and all eight submitted C/D allocations
-first. The conditional 68,400 GPU-second combined ceiling assumes every C/D
-reservation was retained. Charge each actual reservation once. A terminal C/D
-allocation with verified no start and no reservation adds zero. The exact
-inclusive proposal is the reconciled retained reservations plus 3,600
-GPU-seconds. These checks verify the publisher's record links and fixed
-identities. Human authorship and PACE capture authenticity are established
-before publication in trusted course custody.
+Reconcile the ten earlier successful allocations, all eight original C/D job
+rows, and the exact replacement job, `7414761`. The original job `7408961`
+held one A100 for 3,615 Slurm seconds before timing out, with 36 never-attempted
+requests and no retained course reservation or generation result. Retain its
+actual terminal row. Bind the previously verified timeout inventory and the
+authenticated one-shot replacement journal. Count the replacement's exact
+retained reservation alongside the seven original successful C/D reservations.
+
+The owner approved counting the full 3,615 Slurm allocated GPU-seconds
+against this project's budget and set the exact inclusive cap at 72,015.
+Bind the native decision from November 30 and the audited scheduler row.
+The 18 retained reservations contribute 64,800 GPU-seconds, and the pilot
+would reserve another 3,600. Record the timeout separately from those
+reservations. The project counts allocated time for this timeout. Verify
+the live queue and reservation roster before submission. Require a separate
+exact owner launch decision for the 12 requests, and recheck the budget
+under the shared lock at startup.
 
 ## Release and assessment
 
