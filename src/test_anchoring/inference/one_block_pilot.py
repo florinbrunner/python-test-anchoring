@@ -50,7 +50,31 @@ STAGED_ENTRYPOINTS = {
 }
 SUBMISSION_RECORD = f"{GATE}/submission-time.json"
 UUID = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
-CD_JOBS = {str(job) for job in range(7408961, 7408969)}
+CD_TIMEOUT = "7408961"
+CD_REPLACEMENT = "7414761"
+CD_SUCCESSFUL_RESERVATIONS = {
+    "7408962": "07f4b17984a876d6144eb95b6ca79d69c36929677d1feee447a6f05661094000",  # pragma: allowlist secret
+    "7408963": "cbd5204b1170e98c377dfd8976d2393350e9357b80259d895fe6555226a42c28",  # pragma: allowlist secret
+    "7408964": "1e3f376d4317832b20c74356f1495e2d276620418b2e6f81e883e6d15b21ade2",  # pragma: allowlist secret
+    "7408965": "54bca120d3b476dc31c7f595eedf885b3a4b8c0bb029be1073c8a6b2fcf11c8b",  # pragma: allowlist secret
+    "7408966": "ed62109d951dd97c2e24e4b1982c9dd58cb54087cfacfa8bcfb0ca1ce0e4e939",  # pragma: allowlist secret
+    "7408967": "9ebe9784ac6ea48808ab123aea410d78adce600cd2445e8ed3e4d5d1d8f2d1d1",  # pragma: allowlist secret
+    "7408968": "efd2bfe6737d3eabffb17f3bd490b661b334292eaf76aa85cc4e92c0630eac55",  # pragma: allowlist secret
+    "7414761": "701fa4702a1b5d7385fdcaabf4da274291ad830b3f0dd7aada81864e9498ad0a",  # pragma: allowlist secret
+}
+CD_TIMEOUT_ROW = {
+    "state": "TIMEOUT",
+    "exit_code": "0:0",
+    "elapsed_seconds": 3615,
+    "started": True,
+    "reservation_sha256": None,
+}
+CD_TIMEOUT_INVENTORY_SHA256 = (
+    "f1dd4c51177f88b4dd1ec81f50d66211c970f3b624ae4b6369ef074f30cd3835"  # pragma: allowlist secret
+)
+CD_REPLACEMENT_JOURNAL_SHA256 = (
+    "ffb960a9c1d53406e55f57bf94135c41d6823bc7e0e54d253bd8458d1ac86fd8"  # pragma: allowlist secret
+)
 WALL_SECONDS = 3600
 TOTAL_GPU_SECONDS = 68400
 PREFLIGHT_SECONDS = 15 * 60
@@ -258,11 +282,13 @@ def _launch(root: Path, evidence: list[dict[str, str]], *, verify_staging: bool)
     )
     keys(
         pace,
-        {"version", "kind", "observed_at", "proposal_sha256", "queue", "jobs", "raw_capture"},
+        {"version", "kind", "observed_at", "proposal_sha256", "queue", "jobs", "cd_recovery", "raw_capture"},
         "authenticated PACE accounting",
     )
     binding = digest(proposal)
     raw = reviewed("pace-readonly-capture", pace["raw_capture"])
+    charge = reviewed("cd-timeout-charge", _timeout_charge_reference(pace))
+    reviewed("pace-timeout-charge-source", charge["source"])
     if (
         type(preflight["version"]) is not int
         or preflight["version"] != 1
@@ -284,7 +310,7 @@ def _launch(root: Path, evidence: list[dict[str, str]], *, verify_staging: bool)
         or pace["version"] != 1
         or pace["kind"] != "verified_course_queue_and_accounting"
         or pace["proposal_sha256"] != binding
-        or raw != {k: pace[k] for k in ("observed_at", "queue", "jobs")}
+        or raw != {k: pace[k] for k in ("observed_at", "queue", "jobs", "cd_recovery")}
         or pace["queue"] != []
         or proposal["run_id"] != RUN_ID
         or proposal["manifest_sha256"] != MANIFEST_SHA256
@@ -332,40 +358,82 @@ def _launch(root: Path, evidence: list[dict[str, str]], *, verify_staging: bool)
     }
 
 
+def _timeout_charge_reference(pace: dict[str, Any]) -> dict[str, str]:
+    recovery = pace["cd_recovery"]
+    keys(
+        recovery,
+        {"timeout_inventory_sha256", "replacement_journal_sha256", "timeout_charge"},
+        "authenticated C/D timeout and replacement evidence",
+    )
+    if (
+        recovery["timeout_inventory_sha256"] != CD_TIMEOUT_INVENTORY_SHA256
+        or recovery["replacement_journal_sha256"] != CD_REPLACEMENT_JOURNAL_SHA256
+    ):
+        raise ValueError("Exact timed-out C/D inventory and replacement journal required")
+    reference = recovery["timeout_charge"]
+    if not isinstance(reference, dict) or reference.get("path") != f"{GATE}/cd-timeout-charge.json":
+        raise ValueError("Verified PACE charge disposition for the C/D timeout required")
+    return reference
+
+
 def verify_budget(
     root: Path, authority: dict[str, Any], budget: dict[str, Any], receipts: dict[str, dict[str, Any]]
 ) -> None:
-    """Require C/D terminal reconciliation and count only retained reservations."""
-    from .evaluation_runtime import TERMINAL_STATES
+    """Reconcile the original timeout separately from the replacement reservation."""
     from .response_envelope import pinned
 
-    jobs = pinned(root, authority["pilot_pace"])["jobs"]
-    if type(jobs) is not dict or set(jobs) != set(CD_PREDECESSORS) | CD_JOBS:
-        raise ValueError("Retain the ten earlier and eight C/D allocations")
-    if budget["version"] != 2 or budget["total_gpu_seconds"] != authority["pilot_total_gpu_seconds"]:
-        raise ValueError("Exact inclusive pilot budget required")
-    reserved = set()
-    for job_id, row in jobs.items():
+    pace = pinned(root, authority["pilot_pace"])
+    jobs = pace["jobs"]
+    pins = CD_PREDECESSORS | CD_SUCCESSFUL_RESERVATIONS
+    reserved_jobs = set(pins)
+    if type(jobs) is not dict or set(jobs) != reserved_jobs | {CD_TIMEOUT}:
+        raise ValueError("Retain all ten earlier jobs, the eight originals and the C/D replacement")
+    if (
+        jobs[CD_TIMEOUT] != CD_TIMEOUT_ROW
+        or type(jobs[CD_TIMEOUT]["started"]) is not bool
+        or type(jobs[CD_TIMEOUT]["elapsed_seconds"]) is not int
+    ):
+        raise ValueError("Original C/D TIMEOUT, allocated elapsed seconds and absent reservation required")
+
+    charge = pinned(root, _timeout_charge_reference(pace))
+    keys(charge, {"version", "kind", "job_id", "gpu_seconds", "source"}, "verified PACE timeout charge")
+    usage = pinned(root, charge["source"])
+    keys(usage, {"job_id", "charged_gpu_seconds", "provider_record"}, "authoritative PACE charge source")
+    extra = charge["gpu_seconds"]
+    if (
+        type(charge["version"]) is not int
+        or charge["version"] != 1
+        or charge["kind"] != "verified_pace_job_usage_charge"
+        or charge["job_id"] != CD_TIMEOUT
+        or usage["job_id"] != CD_TIMEOUT
+        or type(extra) is not int
+        or extra < 0
+        or type(usage["charged_gpu_seconds"]) is not int
+        or usage["charged_gpu_seconds"] != extra
+        or type(usage["provider_record"]) is not str
+        or not usage["provider_record"].strip()
+    ):
+        raise ValueError("Verified PACE charge disposition for the C/D timeout required")
+    if set(receipts) != reserved_jobs:
+        raise ValueError("All exact prior reservations must be accounted for once")
+    used_digests = set()
+    for job_id in reserved_jobs:
+        row = jobs[job_id]
         keys(row, {"state", "exit_code", "elapsed_seconds", "started", "reservation_sha256"}, "PACE job")
-        reservation = row["reservation_sha256"]
         if (
-            row["state"] not in TERMINAL_STATES
-            or type(row["exit_code"]) is not str
-            or not re.fullmatch(r"[0-9]+:[0-9]+", row["exit_code"])
+            row["state"] != "COMPLETED"
+            or row["exit_code"] != "0:0"
             or type(row["elapsed_seconds"]) is not int
-            or not 0 <= row["elapsed_seconds"] <= WALL_SECONDS
-            or type(row["started"]) is not bool
+            or not 0 < row["elapsed_seconds"] <= WALL_SECONDS
+            or row["started"] is not True
         ):
             raise ValueError("Pending or unresolved C/D work still blocks the pilot")
-        if reservation is None and job_id in CD_JOBS and row["started"] is False:
-            if row["state"] == "COMPLETED" or row["elapsed_seconds"] != 0:
-                raise ValueError("Absent C/D reservation requires terminal proof of no start")
-            continue
-        receipt = receipts.get(job_id, {})
+        reservation = row["reservation_sha256"]
+        sha(reservation)
+        receipt = receipts[job_id]
         if (
-            reservation is None
-            or row["started"] is not True
-            or reservation != CD_PREDECESSORS.get(job_id, reservation)
+            reservation in used_digests
+            or reservation != pins[job_id]
             or receipt.get("reservation_sha256") != reservation
             or receipt.get("terminal_state") != row["state"]
             or receipt.get("exit_code") != row["exit_code"]
@@ -374,13 +442,19 @@ def verify_budget(
             or receipt.get("reserved_gpu_seconds") != WALL_SECONDS
         ):
             raise ValueError("Exact prior scheduler and reservation charge required")
-        reserved.add(job_id)
+        used_digests.add(reservation)
+    total = (len(reserved_jobs) + 1) * WALL_SECONDS + extra
+    if total > TOTAL_GPU_SECONDS:
+        raise ValueError(
+            f"C/D timeout charge would require {total} GPU-seconds above the {TOTAL_GPU_SECONDS} ceiling"
+        )
     if (
-        set(receipts) != reserved
-        or budget["prior_gpu_seconds"] != 0
-        or budget["total_gpu_seconds"] != (len(reserved) + 1) * WALL_SECONDS
+        budget["version"] != 2
+        or budget["prior_gpu_seconds"] != extra
+        or budget["total_gpu_seconds"] != total
+        or authority["pilot_total_gpu_seconds"] != total
     ):
-        raise ValueError("All prior charges must be counted exactly once")
+        raise ValueError("Exact inclusive pilot budget must count each prior charge once")
 
 
 def authorize_once(root: Path, *, verify_staging: bool = False) -> tuple[dict[str, Any], dict[str, Any]]:

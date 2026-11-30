@@ -5,6 +5,7 @@ import unittest
 from copy import deepcopy
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 
 from src.test_anchoring.inference import evaluation_runtime as runtime
@@ -59,23 +60,15 @@ class PilotFixture:
         self.test.settings["version"] = 2
         self.test.settings["job"]["id"] = runtime.STARTUP
         self.test.settings["expires_at"] = int(time.time()) + 600
-        old, reservations, jobs = {}, [], {}
-        never_started = max(pilot.CD_JOBS)
-        for job_id in sorted(set(pilot.CD_PREDECESSORS) | pilot.CD_JOBS):
-            if job_id == never_started:
-                jobs[job_id] = {
-                    "state": "PENDING" if pending else "CANCELLED",
-                    "exit_code": "0:0",
-                    "elapsed_seconds": 0,
-                    "started": False,
-                    "reservation_sha256": None,
-                }
-                continue
+        old, cd, reservations, jobs = {}, {}, [], {pilot.CD_TIMEOUT: pilot.CD_TIMEOUT_ROW.copy()}
+        for job_id in sorted(set(pilot.CD_PREDECESSORS) | set(pilot.CD_SUCCESSFUL_RESERVATIONS)):
             _, receipt = self.test.retain_predecessor(job_id=job_id)
-            if job_id not in pilot.CD_JOBS:
+            if job_id in pilot.CD_PREDECESSORS:
                 old[job_id] = receipt["reservation_sha256"]
+            else:
+                cd[job_id] = receipt["reservation_sha256"]
             row = {
-                "state": "COMPLETED",
+                "state": "PENDING" if pending and job_id == pilot.CD_REPLACEMENT else "COMPLETED",
                 "exit_code": "0:0",
                 "elapsed_seconds": receipt["elapsed_seconds"],
                 "started": True,
@@ -84,6 +77,9 @@ class PilotFixture:
             jobs[job_id] = row
             reservations.append(receipt | {"scheduler_accounting_sha256": digest(row)})
         case.enterContext(patch.object(pilot, "CD_PREDECESSORS", old))
+        case.enterContext(patch.object(pilot, "CD_SUCCESSFUL_RESERVATIONS", cd))
+        self.jobs = jobs
+        self.reservations = dict(zip(sorted(set(old) | set(cd)), reservations, strict=True))
         self.test.successor_budget(reservations, cap=(len(reservations) + 1) * pilot.WALL_SECONDS)
         self.retained = len(reservations)
         base, _ = read_record(self.root, "config/freeze/generation-authorization.json")
@@ -179,7 +175,35 @@ class PilotFixture:
                 return_value=(self.test.job_observation() + f" SubmitTime={self.submitted_utc}"),
             )
         )
-        rows = {"observed_at": observed, "queue": [], "jobs": jobs}
+        self.charge_source = self.record(
+            f"{pilot.GATE}/pace-timeout-charge-source.json",
+            {
+                "job_id": pilot.CD_TIMEOUT,
+                "charged_gpu_seconds": 0,
+                "provider_record": "inert accounting fixture",
+            },
+        )
+        self.charge = self.record(
+            f"{pilot.GATE}/cd-timeout-charge.json",
+            {
+                "version": 1,
+                "kind": "verified_pace_job_usage_charge",
+                "job_id": pilot.CD_TIMEOUT,
+                "gpu_seconds": 0,
+                "source": self.charge_source,
+            },
+        )
+        rows: dict[str, Any] = {
+            "observed_at": observed,
+            "queue": [],
+            "jobs": jobs,
+            "cd_recovery": {
+                "timeout_inventory_sha256": pilot.CD_TIMEOUT_INVENTORY_SHA256,
+                "replacement_journal_sha256": pilot.CD_REPLACEMENT_JOURNAL_SHA256,
+                "timeout_charge": self.charge,
+            },
+        }
+        self.pace_rows = rows
         capture = self.record(f"{pilot.GATE}/pace-readonly-capture.json", rows)
         pace = self.record(
             f"{pilot.GATE}/pace-accounting.json",
@@ -221,6 +245,8 @@ class PilotFixture:
                         inventory,
                         owner,
                         engineering,
+                        self.charge,
+                        self.charge_source,
                         capture,
                         pace,
                         preflight,
@@ -243,7 +269,7 @@ class PilotFixture:
 class PilotRuntimeTests(unittest.TestCase):
     def test_exact_budget_startup_and_response_scope(self):
         fixture = PilotFixture(self)
-        self.assertEqual(runtime.check_reservations(fixture.root)["retained_gpu_seconds"], 17 * 3600)
+        self.assertEqual(runtime.check_reservations(fixture.root)["retained_gpu_seconds"], 18 * 3600)
         self.assertEqual(_context(fixture.root, fixture.context)[0], fixture.manifest)
         with self.assertRaises(ValueError):
             pilot.run_shard(fixture.root, shard=0, backend_factory=lambda _: self.fail("unbound call"))
@@ -259,6 +285,80 @@ class PilotRuntimeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Pending or unresolved C/D"):
             fixture.run()
         self.assertEqual(fixture.test.backend.calls, [])
+
+    def test_timeout_with_charge_exceeds_existing_cap(self):
+        fixture = PilotFixture(self)
+        usage = fixture.record(
+            f"{pilot.GATE}/charged-test.json",
+            {
+                "job_id": pilot.CD_TIMEOUT,
+                "charged_gpu_seconds": 3615,
+                "provider_record": "inert charged fixture",
+            },
+        )
+        charge = fixture.root / fixture.charge["path"]
+        charge.unlink()
+        charge_ref = fixture.record(
+            fixture.charge["path"],
+            {
+                "version": 1,
+                "kind": "verified_pace_job_usage_charge",
+                "job_id": pilot.CD_TIMEOUT,
+                "gpu_seconds": 3615,
+                "source": usage,
+            },
+        )
+        rows = fixture.pace_rows | {
+            "cd_recovery": fixture.pace_rows["cd_recovery"] | {"timeout_charge": charge_ref}
+        }
+        ref = fixture.record(f"{pilot.GATE}/charged-rows-test.json", rows)
+        with self.assertRaisesRegex(ValueError, "72015 GPU-seconds above the 68400 ceiling"):
+            pilot.verify_budget(
+                fixture.root, {"pilot_pace": ref, "pilot_total_gpu_seconds": 68400}, {}, fixture.reservations
+            )
+
+    def test_cannot_hide_timeout_or_supply_an_extra_reservation(self):
+        fixture = PilotFixture(self)
+        replacements = (
+            (
+                fixture.jobs | {pilot.CD_TIMEOUT: pilot.CD_TIMEOUT_ROW | {"elapsed_seconds": 0}},
+                fixture.reservations,
+            ),
+            (fixture.jobs | {"999999": pilot.CD_TIMEOUT_ROW}, fixture.reservations),
+            (fixture.jobs, fixture.reservations | {pilot.CD_TIMEOUT: {}}),
+        )
+        for i, (jobs, receipts) in enumerate(replacements):
+            ref = fixture.record(f"{pilot.GATE}/invalid-rows-{i}.json", fixture.pace_rows | {"jobs": jobs})
+            with self.subTest(i=i), self.assertRaises(ValueError):
+                pilot.verify_budget(
+                    fixture.root, {"pilot_pace": ref, "pilot_total_gpu_seconds": 68400}, {}, receipts
+                )
+        ref = fixture.record(
+            f"{pilot.GATE}/missing-charge-test.json",
+            fixture.pace_rows | {"cd_recovery": fixture.pace_rows["cd_recovery"] | {"timeout_charge": None}},
+        )
+        with self.assertRaisesRegex(ValueError, "Verified PACE charge disposition"):
+            pilot.verify_budget(
+                fixture.root, {"pilot_pace": ref, "pilot_total_gpu_seconds": 68400}, {}, fixture.reservations
+            )
+
+    def test_self_consistent_substituted_cd_reservation_is_refused(self):
+        fixture = PilotFixture(self)
+        job = "7408962"
+        reservation = "1" * 64
+        row = fixture.jobs[job] | {"reservation_sha256": reservation}
+        receipts = fixture.reservations | {
+            job: fixture.reservations[job]
+            | {"reservation_sha256": reservation, "scheduler_accounting_sha256": digest(row)},
+        }
+        ref = fixture.record(
+            f"{pilot.GATE}/substituted-test.json",
+            fixture.pace_rows | {"jobs": fixture.jobs | {job: row}},
+        )
+        with self.assertRaisesRegex(ValueError, "Exact prior scheduler and reservation charge"):
+            pilot.verify_budget(
+                fixture.root, {"pilot_pace": ref, "pilot_total_gpu_seconds": 68400}, {}, receipts
+            )
 
     def test_stale_preflight_and_modified_staged_code_refused(self):
         fixture = PilotFixture(self, stale=True)

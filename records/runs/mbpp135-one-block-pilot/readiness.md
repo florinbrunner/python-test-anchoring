@@ -47,14 +47,23 @@ window, after the independent check and before the owner expiry. Valid queue
 dwell does not reopen or shorten that submission window. The normal runtime
 expiry still limits generation, and an unresolved startup is never retried.
 
-Reconcile the ten earlier reservations and all eight submitted C/D allocations
-first. The conditional 68,400 GPU-second combined ceiling assumes every C/D
-reservation was retained. Charge each actual reservation once. A terminal C/D
-allocation with verified no start and no reservation adds zero. The exact
-inclusive proposal is the reconciled retained reservations plus 3,600
-GPU-seconds. These checks verify the publisher's record links and fixed
-identities. Human authorship and PACE capture authenticity are established
-before publication in trusted course custody.
+Reconcile the ten earlier successful allocations, all eight original C/D job
+rows, and the exact replacement job, `7414761`. The original job `7408961`
+held one A100 for 3,615 Slurm seconds before timing out, with 36 never-attempted
+requests and no retained course reservation or generation result. Retain its
+actual terminal row. Bind the previously verified timeout inventory and the
+authenticated one-shot replacement journal. Count the replacement's exact
+retained reservation alongside the seven original successful C/D reservations.
+
+The eighteen retained reservations total 64,800 GPU-seconds. An authoritative
+job-level charge record for the timeout supplies the separate prior amount.
+Require the reviewed raw charge source and its verified normalization. The
+absence of a project reservation alone leaves that amount unresolved. The
+inclusive proposal adds that amount and the pilot's 3,600 GPU-seconds to the
+retained total. A positive additional charge exceeds the existing 68,400
+GPU-second ceiling and blocks admission under this approval. The runtime uses
+the shared lock and rechecks retained reservations against the exact approved
+budget. Require exact pilot approval and separately verified release.
 
 ## Release and assessment
 
