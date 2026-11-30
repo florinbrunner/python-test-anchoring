@@ -96,6 +96,31 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796074381,
+      "command": {
+        "action": "claim",
+        "op": "e0d55ef5-e2e1-4467-9a2a-4e4cd8f58695",
+        "session": "e8cb1f01-980f-4f3f-bd16-acaa25eed1c9",
+        "task": "T097"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796077981,
+          "progress": "claimed",
+          "session": "e8cb1f01-980f-4f3f-bd16-acaa25eed1c9",
+          "started_at": 1796074381
+        },
+        "op": "e0d55ef5-e2e1-4467-9a2a-4e4cd8f58695",
+        "state": "leased",
+        "submission": null,
+        "task": "T097"
+      }
     }
   ],
   "intake": {
@@ -48969,6 +48994,24 @@
         "task": "_review"
       }
     },
+    "e0d55ef5-e2e1-4467-9a2a-4e4cd8f58695": {
+      "fingerprint": "1e42ea0580cfadbeb6cd3d134b4bbeb4fa93ebc7d6f2eac961135fab9bc81512",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796077981,
+          "progress": "claimed",
+          "session": "e8cb1f01-980f-4f3f-bd16-acaa25eed1c9",
+          "started_at": 1796074381
+        },
+        "op": "e0d55ef5-e2e1-4467-9a2a-4e4cd8f58695",
+        "state": "leased",
+        "submission": null,
+        "task": "T097"
+      }
+    },
     "e0e50c97-9f62-4120-85a6-d2e5a3c923db": {
       "fingerprint": "daaa91d7c3a3a7151a9af295e451458d9264330757d4b474453766a264fdc0ae",
       "result": {
@@ -62720,17 +62763,23 @@
         "T014",
         "T042"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T097",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796077981,
+        "progress": "claimed",
+        "session": "e8cb1f01-980f-4f3f-bd16-acaa25eed1c9",
+        "started_at": 1796074381
+      },
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare the native Mistral held-out A/B replication"
     },
