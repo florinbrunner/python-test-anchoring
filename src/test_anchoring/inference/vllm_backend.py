@@ -34,15 +34,30 @@ class VllmBackend:
     This adapter does not download models, select devices or create GPU jobs.
     """
 
-    def __init__(self, engine: Any, tokenizer: ChatTokenizer, sampling_params: Callable[..., Any]) -> None:
+    def __init__(
+        self,
+        engine: Any,
+        tokenizer: ChatTokenizer | None,
+        sampling_params: Callable[..., Any],
+        *,
+        prepare_prompt: Callable[[list[dict[str, str]]], tuple[str, list[int]]] | None = None,
+    ) -> None:
+        if (tokenizer is None) == (prepare_prompt is None):
+            raise ValueError("exactly one prompt tokenizer is required")
+        self.prepare_prompt = prepare_prompt
         self.engine = engine
         self.tokenizer = tokenizer
         self.sampling_params = sampling_params
 
     def generate(self, request: GenerationInput) -> BackendOutput:
         messages = [{"role": role, "content": content} for role, content in request.messages]
-        rendered = self.tokenizer.render(messages)
-        if rendered != request.prompt or tuple(self.tokenizer.encode(rendered)) != request.prompt_token_ids:
+        if self.prepare_prompt is not None:
+            rendered, token_ids = self.prepare_prompt(messages)
+        else:
+            assert self.tokenizer is not None
+            rendered = self.tokenizer.render(messages)
+            token_ids = self.tokenizer.encode(rendered)
+        if rendered != request.prompt or tuple(token_ids) != request.prompt_token_ids:
             raise ValueError("live tokenizer differs from frozen rendered prompt or token IDs")
         params = self.sampling_params(
             n=1,
