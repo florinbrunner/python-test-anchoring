@@ -90182,6 +90182,50 @@
         "submission": null,
         "task": "T096"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796015387,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e6a05563-9740-454a-b47a-cf75f0cbe328",
+          "base": "main",
+          "epoch": null,
+          "head": "cf106db2bfac2ba852d30d883d771fcb77f070f9",
+          "merge_commit": "dd0c61eeab9babb0dfe1e7962af4fff536799d7e",
+          "merged": false,
+          "pr": 255,
+          "same_repository": true,
+          "state": "open",
+          "task": "T096"
+        },
+        "op": "32777f02-b47b-45bb-a9ff-671b088ddfec",
+        "pr": 255,
+        "session": "e6a05563-9740-454a-b47a-cf75f0cbe328",
+        "task": "T096"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796018911,
+          "progress": "claimed",
+          "session": "e6a05563-9740-454a-b47a-cf75f0cbe328",
+          "started_at": 1796015311
+        },
+        "op": "32777f02-b47b-45bb-a9ff-671b088ddfec",
+        "state": "review",
+        "submission": {
+          "head": "cf106db2bfac2ba852d30d883d771fcb77f070f9",
+          "pr": 255,
+          "submitted_at": 1796015387
+        },
+        "task": "T096"
+      }
     }
   ],
   "intake": {
@@ -103524,6 +103568,28 @@
         },
         "op": "327388f6-5746-4412-96d8-d11087ea5644",
         "task": "_intake"
+      }
+    },
+    "32777f02-b47b-45bb-a9ff-671b088ddfec": {
+      "fingerprint": "24b80cd9bb6d2b871ffdce1524431e9bf2c603af513ab33d064dc038d2e3b747",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796018911,
+          "progress": "claimed",
+          "session": "e6a05563-9740-454a-b47a-cf75f0cbe328",
+          "started_at": 1796015311
+        },
+        "op": "32777f02-b47b-45bb-a9ff-671b088ddfec",
+        "state": "review",
+        "submission": {
+          "head": "cf106db2bfac2ba852d30d883d771fcb77f070f9",
+          "pr": 255,
+          "submitted_at": 1796015387
+        },
+        "task": "T096"
       }
     },
     "334a92a6-e040-48b3-a05d-0e762606e6e2": {
@@ -151822,8 +151888,12 @@
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "cf106db2bfac2ba852d30d883d771fcb77f070f9",
+        "pr": 255,
+        "submitted_at": 1796015387
+      },
       "title": "Reconcile the exact C/D replacement in Mbpp/135 pilot admission"
     }
   }
