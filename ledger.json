@@ -90676,6 +90676,27 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796018357,
+      "command": {
+        "action": "release",
+        "epoch": 13,
+        "note": "Updated the private recording handoff with the verified 9:56 Table 3 rehearsal MP4 and exact cue table.",
+        "op": "76c1f1a1-0a60-4547-9fbf-29d87268f2b9",
+        "session": "1744bed1-97e8-4c44-97f4-9141eee472b5",
+        "task": "T079"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 13,
+        "lease": null,
+        "op": "76c1f1a1-0a60-4547-9fbf-29d87268f2b9",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
     }
   ],
   "intake": {
@@ -119254,6 +119275,18 @@
         },
         "op": "76ad2b98-2516-432d-80b8-07dd897cbbf7",
         "task": "_intake"
+      }
+    },
+    "76c1f1a1-0a60-4547-9fbf-29d87268f2b9": {
+      "fingerprint": "dd7fce02fbd840e40c98be2683b60ab4da25b787f41c3a7c4c7a140d36254866",
+      "result": {
+        "action": "release",
+        "epoch": 13,
+        "lease": null,
+        "op": "76c1f1a1-0a60-4547-9fbf-29d87268f2b9",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
       }
     },
     "76e5ed57-c281-4139-a0e1-6143d09a807a": {
@@ -151879,19 +151912,13 @@
       "id": "T079",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1796021489,
-        "progress": "claimed",
-        "session": "1744bed1-97e8-4c44-97f4-9141eee472b5",
-        "started_at": 1796017889
-      },
+      "lease": null,
       "milestone": "M4",
       "priority": "P0",
       "resources": [
         "deadline-evidence-package"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare the December 3 evidence package at the approved cutoff"
     },
