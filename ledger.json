@@ -3565,6 +3565,50 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796079691,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e8cb1f01-980f-4f3f-bd16-acaa25eed1c9",
+          "base": "main",
+          "epoch": 1,
+          "head": "b41d45cbb2cb528034e849a791dba6db37041fc8",
+          "merge_commit": "4718ec48c5bb13dc99169b5b8fab4a1e1742ab8c",
+          "merged": false,
+          "pr": 259,
+          "same_repository": true,
+          "state": "open",
+          "task": "T097"
+        },
+        "op": "eca39e04-d627-447b-aff5-412cee26f0eb",
+        "pr": 259,
+        "session": "e8cb1f01-980f-4f3f-bd16-acaa25eed1c9",
+        "task": "T097"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796082335,
+          "progress": "Local d65c008 adds exact terminal release, split evaluator admission, and fixed 600-cell replay. Readback rejects five altered scopes; both real archived image/material preflights and 36 existing tests passed. Separate complete inert replay and independent source review underway. No activation.",
+          "session": "e8cb1f01-980f-4f3f-bd16-acaa25eed1c9",
+          "started_at": 1796074381
+        },
+        "op": "eca39e04-d627-447b-aff5-412cee26f0eb",
+        "state": "review",
+        "submission": {
+          "head": "b41d45cbb2cb528034e849a791dba6db37041fc8",
+          "pr": 259,
+          "submitted_at": 1796079691
+        },
+        "task": "T097"
+      }
     }
   ],
   "intake": {
@@ -55607,6 +55651,28 @@
         "task": "T088"
       }
     },
+    "eca39e04-d627-447b-aff5-412cee26f0eb": {
+      "fingerprint": "2c8ead84030fedb67d92ed2f3296194d77ce269fb32270fc7fc406ad431a8bb7",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796082335,
+          "progress": "Local d65c008 adds exact terminal release, split evaluator admission, and fixed 600-cell replay. Readback rejects five altered scopes; both real archived image/material preflights and 36 existing tests passed. Separate complete inert replay and independent source review underway. No activation.",
+          "session": "e8cb1f01-980f-4f3f-bd16-acaa25eed1c9",
+          "started_at": 1796074381
+        },
+        "op": "eca39e04-d627-447b-aff5-412cee26f0eb",
+        "state": "review",
+        "submission": {
+          "head": "b41d45cbb2cb528034e849a791dba6db37041fc8",
+          "pr": 259,
+          "submitted_at": 1796079691
+        },
+        "task": "T097"
+      }
+    },
     "ed02b5bc-ee5c-4ed9-8b07-c9153d19e314": {
       "fingerprint": "22c19b6192eb173657cb6a3cddea27fb28b8c1699b3eac0632ef00a92668aa98",
       "result": {
@@ -66441,7 +66507,7 @@
       "submission": {
         "head": "b41d45cbb2cb528034e849a791dba6db37041fc8",
         "pr": 259,
-        "submitted_at": 1796079553
+        "submitted_at": 1796079691
       },
       "title": "Prepare the native Mistral held-out A/B replication"
     },
