@@ -210,7 +210,7 @@ def admitted_runtime(
     elif route == "secondary":
         manifest, authority = authorize_secondary(root)
     elif route == mistral_replication.ROUTE:
-        manifest, authority = mistral_replication.authorize(root)
+        manifest, authority = mistral_replication.authorize(root, live=True)
     else:
         manifest, authority = authorize(root, "evaluation")
     if {"path": RUNTIME, "sha256": runtime_sha} not in authority["evidence"]:
@@ -358,13 +358,8 @@ def admitted_runtime(
                 one_block_pilot.verify_budget(root, authority, value, receipts)
             if cd_budget is not None:
                 _verify_cd_budget(root, authority, value, receipts)
-            if route == mistral_replication.ROUTE and (
-                not successor
-                or value["total_gpu_seconds"] != 135015
-                or value["prior_gpu_seconds"] + sum(row["reserved_gpu_seconds"] for row in receipts.values())
-                != 73815
-            ):
-                raise ValueError("Mistral requires the exact verified predecessor and inclusive GPU scope")
+            if route == mistral_replication.ROUTE:
+                mistral_replication.verify_launch_budget(root, authority, runtime, value, receipts)
         elif (
             type(value) is not dict
             or type(value.get("version")) is not int

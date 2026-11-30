@@ -8,6 +8,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from src.test_anchoring.inference import adapter, response_envelope
+from src.test_anchoring.inference import mistral_replication as mistral
 from src.test_anchoring.inference import native_mistral_checkpoint as native
 
 
@@ -76,3 +78,49 @@ class NativeCheckpointTests(unittest.TestCase):
                 weight_target.write_bytes(b"X" * len(content["consolidated.safetensors"]))
                 with self.assertRaisesRegex(ValueError, "cached bytes differ"):
                     native.verify_checkpoint(checkpoint, model)
+
+
+class MistralPreflightTests(unittest.TestCase):
+    def test_only_exact_affirmative_preflight_can_authorize_live_generation(self) -> None:
+        manifest_ref = {"path": mistral.MANIFEST, "sha256": "a" * 64}
+        preflight = {
+            "evidence_type": "compute_preflight",
+            "launch_authorized": True,
+            "task": "T098",
+            "owner_approval_sha256": mistral.OWNER_SHA256,
+            "manifest": manifest_ref,
+            "scope_complete_by": mistral.INCLUSION,
+            "approved_go_at": mistral.GO_NO_GO,
+            "readiness_verified": True,
+        }
+        evidence = [
+            {"path": path, "sha256": mistral.OWNER_SHA256 if path == mistral.OWNER else "b" * 64}
+            for path in (
+                mistral.OWNER,
+                mistral.PREFLIGHT,
+                mistral.RELEASE,
+                mistral.RUNTIME,
+                mistral.POLICY,
+                mistral.NATIVE_REVIEW,
+                mistral.COMPARATOR,
+                "records/other-preflight.json",
+            )
+        ]
+        authority = {"manifest_file_sha256": manifest_ref["sha256"], "evidence": evidence}
+        owner = {"status": "conditional_owner_approval_pending_production_readiness"}
+        with patch.object(adapter, "_authorize_records", return_value=({}, authority)):
+            for changed in (
+                {"evidence_type": "unrelated_readiness"},
+                {"launch_authorized": False},
+            ):
+                with (
+                    patch.object(response_envelope, "pinned", side_effect=(owner, preflight | changed)),
+                    self.assertRaisesRegex(ValueError, "production readiness and timing approval required"),
+                ):
+                    mistral.authorize(Path.cwd(), live=True)
+            with (
+                patch.object(response_envelope, "pinned", side_effect=(owner, preflight)),
+                patch.object(mistral.time, "time", return_value=mistral.GO_NO_GO - 1),
+                self.assertRaisesRegex(ValueError, "production approval is not yet effective"),
+            ):
+                mistral.authorize(Path.cwd(), live=True)

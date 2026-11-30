@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -52,7 +52,7 @@ def assessment_materials(
     return implementations, value["scopes"][scope]
 
 
-def _terminal(row: dict[str, Any], job: dict[str, Any]) -> None:
+def _terminal(row: dict[str, Any], job: dict[str, Any], go: int) -> tuple[float, float]:
     keys(
         row,
         {
@@ -90,18 +90,20 @@ def _terminal(row: dict[str, Any], job: dict[str, Any]) -> None:
     if allocation != sorted(("billing=8", "cpu=8", "gres/gpu:a100=1", "gres/gpu=1", "mem=32G", "node=1")):
         raise ValueError("Mistral release allocation resources differ")
     submit, start, end = (
-        datetime.strptime(row[field], "%Y-%m-%dT%H:%M:%S") for field in ("Submit", "Start", "End")
+        datetime.strptime(row[field], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=UTC).timestamp()
+        for field in ("Submit", "Start", "End")
     )
     elapsed = row["ElapsedRaw"]
     if (
         not elapsed.isascii()
         or not elapsed.isdecimal()
         or not 0 < int(elapsed) <= job["seconds"]
-        or not submit <= start <= end
+        or not go <= submit <= start <= end <= mistral.INCLUSION
     ):
         raise ValueError("Mistral release requires terminal UTC accounting within the allocation cap")
-    if abs((end - start).total_seconds() - int(elapsed)) > 1:
+    if abs(end - start - int(elapsed)) > 1:
         raise ValueError("Mistral release elapsed time differs from the terminal accounting")
+    return start, end
 
 
 def verify(
@@ -137,7 +139,8 @@ def verify(
         or release["binding"]["path"] != BINDING
     ):
         raise ValueError("Mistral release does not bind one authorized allocation")
-    runtime_ref = next(ref for ref in authority["evidence"] if ref["path"] == mistral.RUNTIME)
+    refs = {ref["path"]: ref for ref in authority["evidence"]}
+    runtime_ref = refs[mistral.RUNTIME]
     runtime, runtime_sha = pinned(root, runtime_ref)
     binding, _ = pinned(root, release["binding"])
     job = binding["job"]
@@ -168,7 +171,8 @@ def verify(
     }:
         raise ValueError("Mistral release does not bind its immutable reservation")
     accounting, _ = pinned(root, release["accounting"])
-    _terminal(accounting, job)
+    preflight, _ = pinned(root, refs[mistral.PREFLIGHT])
+    start, end = _terminal(accounting, job, preflight["approved_go_at"])
 
     selected = [r for r in manifest["requests"] if r["shard"] in release["allocation"]]
     rows = release["generations"]
@@ -187,8 +191,13 @@ def verify(
         if row["request_id"] != request_id or row["directory"] != directory:
             raise ValueError("Mistral release contains a missing, repeated, or foreign request")
         attempt, _ = pinned(root, {"path": f"{directory}/attempt.json", "sha256": row["attempt_sha256"]})
-        if attempt["authority"] != authority:
-            raise ValueError("Mistral retained attempt differs from original generation authority")
+        started = attempt.get("started_at_unix")
+        if (
+            attempt["authority"] != authority
+            or type(started) not in {float, int}
+            or not start <= started < end + 1
+        ):
+            raise ValueError("Mistral retained attempt differs from original allocation authority or timing")
         for name in ("receipt.json", "backend-output.json", "suite.py"):
             if ordinary(root, f"{directory}/{name}").stat().st_size > 1024 * 1024:
                 raise ValueError("Mistral retained generation exceeds the artifact limit")

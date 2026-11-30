@@ -5,7 +5,9 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import time
 from collections.abc import Callable, Iterable
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +37,9 @@ RELEASE = f"{GATE}/material-release.json"
 ENVIRONMENT = "records/freeze/environment.json"
 NATIVE_FILES = f"{GATE}/native-files-receipt.json"
 GPU_SMOKE = f"{GATE}/gpu-smoke-receipt.json"
+PACE_ACCOUNTING = f"{GATE}/pace-accounting.json"
+PREDECESSORS = f"{GATE}/predecessor-inventory.json"
+FORECAST = f"{GATE}/reviewed-end-to-end-forecast.json"
 # Pinned approved nonsecret evidence and the complete exact preflight scope.
 OWNER_SHA256 = "3ae4eedf9ffb220ab82866f7be12438fcd533d1e861c07409f7b112286909595"  # pragma: allowlist secret
 ENVIRONMENT_SHA256 = (
@@ -45,6 +50,15 @@ NATIVE_FILES_SHA256 = (
 )
 GPU_SMOKE_SHA256 = (
     "4880be180a5207b1847f7dcfe4f5420e01e10a85890a14c6664e79eff6812854"  # pragma: allowlist secret
+)
+PREDECESSORS_SHA256 = (
+    "1f0b3f12bd9322bcec94dc375d110ee50b4f82afff33c6d996e25b35bad263f1"  # pragma: allowlist secret
+)
+ACCOUNTING_PROGRAM_SHA256 = (
+    "0b070a78cfb7c0c52ef1a64cb315acd2429943d7210b30776d5a3b6ab673c3a3"  # pragma: allowlist secret
+)
+PILOT_RESERVATION_SHA256 = (
+    "240a119efcae73e3038a875e3d9becbbdf87873fe98837412b1edcbf23ed67af"  # pragma: allowlist secret
 )
 COMPARATOR_SHA256 = (
     "f6eaf75119f468394a16c8af1b13ebd2a16e4d5c2ab15ef30f70a2c3c5dd8c98"  # pragma: allowlist secret
@@ -165,7 +179,7 @@ def verify_native_qualification(
         raise ValueError("Mistral locked package versions differ from the GPU smoke test")
 
 
-def authorize(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+def authorize(root: Path, *, live: bool = False) -> tuple[dict[str, Any], dict[str, Any]]:
     """Require the separately frozen Mistral approval before either inference or intake."""
     from .adapter import MANIFEST_LIMIT, _authorize_records
     from .response_envelope import _validate_policy, ordinary, pinned
@@ -185,7 +199,9 @@ def authorize(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     preflight = pinned(root, references[PREFLIGHT])
     manifest_ref = {"path": MANIFEST, "sha256": authority["manifest_file_sha256"]}
     if (
-        preflight.get("task") != "T098"
+        preflight.get("evidence_type") != "compute_preflight"
+        or preflight.get("launch_authorized") is not True
+        or preflight.get("task") != "T098"
         or preflight.get("owner_approval_sha256") != OWNER_SHA256
         or preflight.get("manifest") != manifest_ref
         or preflight.get("scope_complete_by") != INCLUSION
@@ -194,6 +210,8 @@ def authorize(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
         or preflight.get("readiness_verified") is not True
     ):
         raise ValueError("Mistral production readiness and timing approval required")
+    if live and preflight["approved_go_at"] > time.time():
+        raise ValueError("Mistral production approval is not yet effective")
     _validate_policy(pinned(root, references[POLICY]), manifest_ref)
 
     release = pinned(root, references[RELEASE])
@@ -234,6 +252,107 @@ def authorize(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     return manifest, authority
 
 
+def verify_launch_budget(
+    root: Path,
+    authority: dict[str, Any],
+    runtime: dict[str, Any],
+    budget: dict[str, Any],
+    reservations: dict[str, dict[str, Any]],
+) -> None:
+    """Charge the exact predecessor roster, the timeout, and the A100 smoke once."""
+    from .response_envelope import pinned
+
+    refs = {row["path"]: row for row in authority["evidence"]}
+    predecessor_ref = {"path": PREDECESSORS, "sha256": PREDECESSORS_SHA256}
+    if (
+        refs.get(PREDECESSORS) != predecessor_ref
+        or not {PREFLIGHT, PACE_ACCOUNTING, FORECAST} <= refs.keys()
+        or budget["version"] != 2
+        or budget["total_gpu_seconds"] != 135015
+        or budget["prior_gpu_seconds"] != 5415
+    ):
+        raise ValueError(
+            "Mistral budget requires the approved timeout, smoke and exact predecessor inventory"
+        )
+    prior = pinned(root, predecessor_ref)
+    expected = prior["reservations"] | {"7421713": PILOT_RESERVATION_SHA256}
+    if set(reservations) != set(expected) or any(
+        entry["reservation_sha256"] != expected[job] or entry["reserved_gpu_seconds"] != 3600
+        for job, entry in reservations.items()
+    ):
+        raise ValueError("Mistral predecessor reservation identities or charges changed")
+    preflight = pinned(root, refs[PREFLIGHT])
+    if (
+        preflight.get("pace_accounting") != refs[PACE_ACCOUNTING]
+        or preflight.get("forecast") != refs[FORECAST]
+        or preflight.get("budget") != runtime["budget"]
+        or preflight.get("shards") != runtime["shards"]
+        or preflight.get("attempts_per_allocation") != 1
+    ):
+        raise ValueError(
+            "Mistral affirmative preflight must bind the exact reviewed budget, schedule and allocation"
+        )
+
+    captured = pinned(root, refs[PACE_ACCOUNTING])
+    snapshot = captured["snapshot"]
+    observed = datetime.fromisoformat(snapshot["observed_utc"])
+    go = preflight["approved_go_at"]
+    if (
+        captured.get("accounting_program_sha256") != ACCOUNTING_PROGRAM_SHA256
+        or captured.get("predecessors_sha256") != PREDECESSORS_SHA256
+        or captured.get("remote_snapshot_sha256") != digest(snapshot)
+        or observed.tzinfo is None
+        or not 0 <= go - observed.timestamp() <= 300
+        or snapshot["status"] != "ACCOUNTING_VERIFIED_QUEUE_CLEAR"
+        or snapshot["active_course_gpu_jobs"] != []
+        or snapshot["inclusive_prior_gpu_seconds"] != 73815
+        or snapshot["additional_approved_gpu_seconds"] != 61200
+        or snapshot["inclusive_gpu_limit"] != 135015
+    ):
+        raise ValueError(
+            "Mistral requires fresh authenticated queue and baseline evidence at the go decision"
+        )
+    jobs = snapshot["course_jobs"]
+    known = prior["jobs"] | {"7421713": ["COMPLETED", "0:0", 120, "2026-11-30T06:40:24"]}
+    if set(jobs) != set(known) | {"7422344"}:
+        raise ValueError("Mistral accounting includes an unknown job or lacks an approved predecessor")
+    for job, (state, error, seconds, submitted) in known.items():
+        if jobs[job] != {
+            "name": "team18-evaluation",
+            "state": state,
+            "elapsed_seconds": seconds,
+            "submit_utc": submitted,
+            "wall_limit_seconds": 3600,
+        }:
+            raise ValueError("Mistral historical scheduler row changed")
+        if job in reservations and (
+            reservations[job]["terminal_state"],
+            reservations[job]["exit_code"],
+            reservations[job]["elapsed_seconds"],
+        ) != (state, error, seconds):
+            raise ValueError("Mistral predecessor charge does not match terminal accounting")
+    smoke = jobs["7422344"]
+    if (
+        smoke["name"] != "team18-mistral-gpu-preflight"
+        or smoke["state"] != "COMPLETED"
+        or smoke["wall_limit_seconds"] != 1800
+        or not 0 < smoke["elapsed_seconds"] <= 1800
+    ):
+        raise ValueError("Mistral account must include the exact completed A100 smoke within its limit")
+    forecast = pinned(root, refs[FORECAST])
+    finish = forecast.get("verified_complete_by")
+    if (
+        forecast.get("status") != "independently_verified_ready"
+        or forecast.get("manifest") != preflight["manifest"]
+        or forecast.get("pace_accounting") != refs[PACE_ACCOUNTING]
+        or forecast.get("serial_shards") != ALLOCATIONS
+        or forecast.get("includes") != ["generation", "release", "scoring", "independent replay"]
+        or type(finish) is not int
+        or not go < finish <= INCLUSION
+    ):
+        raise ValueError("Mistral launch requires the bound end-to-end forecast through verified replay")
+
+
 def run_shard(
     root: Path, *, shard: int, backend_factory: Callable[[dict[str, Any]], Backend]
 ) -> list[dict[str, Any]]:
@@ -241,7 +360,7 @@ def run_shard(
     from .evaluation_runtime import BINDING, COURSE, validate_job
 
     def admit() -> tuple[dict[str, Any], dict[str, Any], dict[int, dict[str, Any]]]:
-        manifest, authority = authorize(root)
+        manifest, authority = authorize(root, live=True)
         runtime, runtime_sha = read_record(root, RUNTIME)
         job = runtime["job"] | {"id": os.environ.get("SLURM_JOB_ID")}
         validate_job(job)
