@@ -90630,6 +90630,27 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796017796,
+      "command": {
+        "action": "release",
+        "epoch": 12,
+        "note": "Updated the private recording deck, timed outline and handoff for Table 3. Preserved the earlier rehearsal trio.",
+        "op": "e35258a3-0052-4dc7-83b2-11ff879eaa8a",
+        "session": "8e966f25-a740-4b1c-b87d-def351b1af36",
+        "task": "T079"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 12,
+        "lease": null,
+        "op": "e35258a3-0052-4dc7-83b2-11ff879eaa8a",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
     }
   ],
   "intake": {
@@ -139546,6 +139567,18 @@
         "task": "T024"
       }
     },
+    "e35258a3-0052-4dc7-83b2-11ff879eaa8a": {
+      "fingerprint": "e83e668734752e657ec40095ef1382399c2153fb02b62c519233c5834d6ad9f1",
+      "result": {
+        "action": "release",
+        "epoch": 12,
+        "lease": null,
+        "op": "e35258a3-0052-4dc7-83b2-11ff879eaa8a",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
+    },
     "e3535152-746e-48e9-ae77-952af6ac8e37": {
       "fingerprint": "6e1b023570ed543eb025a901741f37dcb8d38396c8964d2abcfe5fccbd14b946",
       "result": {
@@ -151803,19 +151836,13 @@
       "id": "T079",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1796021057,
-        "progress": "claimed",
-        "session": "8e966f25-a740-4b1c-b87d-def351b1af36",
-        "started_at": 1796017457
-      },
+      "lease": null,
       "milestone": "M4",
       "priority": "P0",
       "resources": [
         "deadline-evidence-package"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare the December 3 evidence package at the approved cutoff"
     },
