@@ -192,6 +192,69 @@
         "submission": null,
         "task": "T097"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796076067,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 20,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "aa3cf218f6ec92b8be3f9b762d55b841fdf25ca27da67440ec6b30bd4a9c266e",
+              "id": "issue:20",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "4d14913f57182df8a22d0f134972c762a383907a053c93b11ec1b675eb222924",
+              "id": 7292447468,
+              "updated_at": "2026-11-30T21:28:02Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20#issuecomment-7292447468"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20",
+          "version": "818097c3e90fdabd434b29cdf82feb04ad4740b10042971ad07d663802a118b1"
+        },
+        "issue": 20,
+        "op": "ea4b7af6-2023-4dd8-b99e-80ae556d6f28",
+        "session": "68f2af36-2d59-4e10-8ff4-f0a543e51cba",
+        "task": "_intake",
+        "version": "818097c3e90fdabd434b29cdf82feb04ad4740b10042971ad07d663802a118b1"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1796076967,
+            "session": "68f2af36-2d59-4e10-8ff4-f0a543e51cba",
+            "version": "818097c3e90fdabd434b29cdf82feb04ad4740b10042971ad07d663802a118b1"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794005690,
+            "disposition": "handled",
+            "issue": 20,
+            "note": "Managed title/acceptance view updated to the reviewed catalog in PR #44/T024; no owner comments present, task scope/settings unchanged. Prior deadline and onboarding decisions reflected where applicable.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "aa3cf218f6ec92b8be3f9b762d55b841fdf25ca27da67440ec6b30bd4a9c266e",
+                "id": "issue:20",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20",
+            "version": "cda904aafb8ccea5eef7afcafc5601083b3fbd10fe5fe23e71a7ccb50f7b8e22"
+          }
+        },
+        "op": "ea4b7af6-2023-4dd8-b99e-80ae556d6f28",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -1134,8 +1197,13 @@
       }
     },
     "20": {
-      "epoch": 1,
-      "lease": null,
+      "epoch": 2,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796076967,
+        "session": "68f2af36-2d59-4e10-8ff4-f0a543e51cba",
+        "version": "818097c3e90fdabd434b29cdf82feb04ad4740b10042971ad07d663802a118b1"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1794005690,
@@ -51683,6 +51751,40 @@
         "op": "e9877a8e-78f4-44ab-8ffb-267b3d90cce8",
         "task": "_catalog",
         "task_count": 54
+      }
+    },
+    "ea4b7af6-2023-4dd8-b99e-80ae556d6f28": {
+      "fingerprint": "10ad9776d50ffd3ff3f5f9fa15e6a95de2c9eef14ed0e2ea25cd2ce143a20082",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 2,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1796076967,
+            "session": "68f2af36-2d59-4e10-8ff4-f0a543e51cba",
+            "version": "818097c3e90fdabd434b29cdf82feb04ad4740b10042971ad07d663802a118b1"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1794005690,
+            "disposition": "handled",
+            "issue": 20,
+            "note": "Managed title/acceptance view updated to the reviewed catalog in PR #44/T024; no owner comments present, task scope/settings unchanged. Prior deadline and onboarding decisions reflected where applicable.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "aa3cf218f6ec92b8be3f9b762d55b841fdf25ca27da67440ec6b30bd4a9c266e",
+                "id": "issue:20",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20",
+            "version": "cda904aafb8ccea5eef7afcafc5601083b3fbd10fe5fe23e71a7ccb50f7b8e22"
+          }
+        },
+        "op": "ea4b7af6-2023-4dd8-b99e-80ae556d6f28",
+        "task": "_intake"
       }
     },
     "ea5af217-6cd1-4695-89c8-43fde3c26bef": {
