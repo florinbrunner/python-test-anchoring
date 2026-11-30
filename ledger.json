@@ -121,6 +121,50 @@
         "submission": null,
         "task": "T097"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796074759,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "d5c42d7d-013c-4794-a2e9-87aaf50d88d4",
+          "base": "main",
+          "epoch": null,
+          "head": "96352579d25c00457a7c7419974667846fb9b5ab",
+          "merge_commit": "591118be0c988b7ecdb1238c24bfcae88c9cb52d",
+          "merged": false,
+          "pr": 258,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "96352579d25c00457a7c7419974667846fb9b5ab",
+        "note": "Independent acceptance of revised net T098-only scope. Tested the catalog transition against live leased T097 epoch 1: assignment and all other rows are exact and T098 remains pending. Native approval and conditional budget match. All 81 independent focused checks passed.",
+        "op": "160be1df-d282-4599-8cb8-3074a9a55b6e",
+        "pr": 258,
+        "session": "c596eb4b-985f-45ae-be60-f59001cc9d92",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "160be1df-d282-4599-8cb8-3074a9a55b6e",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796074759,
+          "fix_rounds": 0,
+          "head": "96352579d25c00457a7c7419974667846fb9b5ab",
+          "note": "Independent acceptance of revised net T098-only scope. Tested the catalog transition against live leased T097 epoch 1: assignment and all other rows are exact and T098 remains pending. Native approval and conditional budget match. All 81 independent focused checks passed.",
+          "pr": 258,
+          "recoveries": 0,
+          "session": "c596eb4b-985f-45ae-be60-f59001cc9d92",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -6305,6 +6349,26 @@
         "op": "1606ae1b-0763-41d2-9608-4e43abdb959d",
         "task": "_catalog",
         "task_count": 84
+      }
+    },
+    "160be1df-d282-4599-8cb8-3074a9a55b6e": {
+      "fingerprint": "a79947cfd6ae95fbc961adb1cb5577bd98722b538effe7dfec8da8012f39f508",
+      "result": {
+        "action": "review",
+        "op": "160be1df-d282-4599-8cb8-3074a9a55b6e",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796074759,
+          "fix_rounds": 0,
+          "head": "96352579d25c00457a7c7419974667846fb9b5ab",
+          "note": "Independent acceptance of revised net T098-only scope. Tested the catalog transition against live leased T097 epoch 1: assignment and all other rows are exact and T098 remains pending. Native approval and conditional budget match. All 81 independent focused checks passed.",
+          "pr": 258,
+          "recoveries": 0,
+          "session": "c596eb4b-985f-45ae-be60-f59001cc9d92",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "1679505b-55f8-4116-8098-c38a0dd8b939": {
@@ -57804,13 +57868,13 @@
     },
     "258": {
       "actor": "florinbrunner",
-      "at": 1796074309,
+      "at": 1796074759,
       "fix_rounds": 0,
-      "head": "66b68083ec34c31a96009ec00be760449b7efa3d",
-      "note": "Independent acceptance verifies Florin native conditional receipt, exact 600-cell scope, Dec 1 noon go/no-go and Dec 2 noon Mistral-only inclusion, 17 serial A100 hours and conditional 135015 inclusive ceiling, with T098 still gated. Only T097/T098 criteria change. Exact catalog transition and 81 reviewer tests passed.",
+      "head": "96352579d25c00457a7c7419974667846fb9b5ab",
+      "note": "Independent acceptance of revised net T098-only scope. Tested the catalog transition against live leased T097 epoch 1: assignment and all other rows are exact and T098 remains pending. Native approval and conditional budget match. All 81 independent focused checks passed.",
       "pr": 258,
       "recoveries": 0,
-      "session": "f72aa6d0-444f-4615-aeb9-a7c319f9d839",
+      "session": "c596eb4b-985f-45ae-be60-f59001cc9d92",
       "task": "ADMIN",
       "verdict": "accept"
     },
