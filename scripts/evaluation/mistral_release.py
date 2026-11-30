@@ -35,7 +35,7 @@ def assessment_materials(
         raise ValueError("Mistral assessment material inventory belongs to another run")
     if scope not in {"standard", "mbpp56-v2"}:
         raise ValueError("Mistral assessment requires one independently qualified evaluator image")
-    fields = (
+    request_fields = (
         "request_id",
         "bundle_sha256",
         "condition",
@@ -44,11 +44,15 @@ def assessment_materials(
         "seed",
         "task_id",
     )
-    expected = [{k: row[k] for k in fields} | {"scope": image_scope(row)} for row in manifest["requests"]]
+    expected = [
+        {k: row[k] for k in request_fields} | {"scope": image_scope(row)} for row in manifest["requests"]
+    ]
     if value["requests"] != expected:
         raise ValueError("Mistral material inventory differs from the 600 exact requests")
-    fields = ("task_id", "material_sha256", "reference_sha256", "defect_sha256")
-    implementations = [{k: v[k] for k in fields} for _, v in sorted(value["implementations"].items())]
+    implementation_fields = ("task_id", "material_sha256", "reference_sha256", "defect_sha256")
+    implementations = [
+        {k: v[k] for k in implementation_fields} for _, v in sorted(value["implementations"].items())
+    ]
     return implementations, value["scopes"][scope]
 
 

@@ -302,7 +302,7 @@ def collect(
         verified, mistral_authority = _context(root, plan["response_context"])
         if verified != manifest:
             raise ValueError("Mistral response context differs from its scoring manifest")
-        mistral_job, released = mistral_release.verify(
+        mistral_job, released_generations = mistral_release.verify(
             root, scope["output_release"], manifest, mistral_authority
         )
         expected, scope_image = mistral_release.assessment_materials(
@@ -312,7 +312,7 @@ def collect(
             raise ValueError("Mistral scoring implementation plan no longer matches the reviewed material")
         scoped = {
             k: value
-            for k, value in released.items()
+            for k, value in released_generations.items()
             if mistral_release.image_scope(requests[k]) == scope["image_scope"]
         }
         if (
