@@ -90425,6 +90425,27 @@
         },
         "task": "T096"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796017163,
+      "command": {
+        "action": "release",
+        "epoch": 10,
+        "note": "Updated the private report review copy with an exploratory reference-complexity table and verified its CPU replay from the unchanged saved A/B archive.",
+        "op": "874cd5a2-d962-4c10-b673-dcb8d28a4a49",
+        "session": "77f84c17-9481-4c91-a53b-fbf3aede3544",
+        "task": "T079"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 10,
+        "lease": null,
+        "op": "874cd5a2-d962-4c10-b673-dcb8d28a4a49",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
     }
   ],
   "intake": {
@@ -121910,6 +121931,18 @@
         "task_count": 51
       }
     },
+    "874cd5a2-d962-4c10-b673-dcb8d28a4a49": {
+      "fingerprint": "af9dc5ca7f02d85dff460d172b7b2747aabf780eeb39832f533079ecc9c4797b",
+      "result": {
+        "action": "release",
+        "epoch": 10,
+        "lease": null,
+        "op": "874cd5a2-d962-4c10-b673-dcb8d28a4a49",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
+    },
     "8752eb83-a419-46b3-b759-42f3120bcd42": {
       "fingerprint": "91851c0ec4df012490a401ad693ae70a7ea32de0bd5aa76c4d256f92fc87cc2d",
       "result": {
@@ -151456,19 +151489,13 @@
       "id": "T079",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1796020671,
-        "progress": "claimed",
-        "session": "77f84c17-9481-4c91-a53b-fbf3aede3544",
-        "started_at": 1796017071
-      },
+      "lease": null,
       "milestone": "M4",
       "priority": "P0",
       "resources": [
         "deadline-evidence-package"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare the December 3 evidence package at the approved cutoff"
     },
