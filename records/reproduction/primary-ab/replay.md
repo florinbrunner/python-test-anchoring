@@ -74,13 +74,18 @@ The [aggregate estimate](../../analysis/primary-ab/estimate.json) is the
 `estimate` object from that registered output. Full snapshots, generated
 source and raw receipts remain in the approved private packet.
 
-Use the [private replay handoff](https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7247707451)
-for the exact packet. To check A/B separately, use the verified inner primary
-ZIP wrapper with `--only primary` and `--checkout` pointed at a fresh checkout
-of the source commit above. The [second agent's replay receipt](https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037)
-reports the same registered result hash. T072's independent human verification
-is still pending. This record supplies engineering replay evidence for T019 and
-T021 and leaves their remaining checks in scope.
+Christopher Linder personally replayed the primary A/B checks with Python 3.12.3
+on macOS 14.6 (23G80), arm64. His recorded outer packet SHA-256 is
+`d6250094c0652239b034b2c24ece5f6e817f82a6eed3a47c2cc342e824d9bf78`.
+The inner primary ZIP and primary result hashes match the identities above.
+[Christopher's personal replay receipt](https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7289363096)
+
+Use the [current private replay handoff](https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7289156294)
+to locate the exact packet. To check A/B separately, use the verified inner
+primary ZIP wrapper with `--only primary` and `--checkout` pointed at a fresh
+checkout of the source commit above. The [second agent's replay receipt](https://github.com/florinbrunner/python-test-anchoring/issues/21#issuecomment-7249389037)
+reports the same registered result hash. Whole-package verification and
+grader-role access remain tracked through T021 and T079.
 
 Codex ran the retained-evidence replay, reconstructed the scores and documented
 the receipt. The work involved no model call, GPU launch, T010 audit, release
