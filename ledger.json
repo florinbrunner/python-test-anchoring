@@ -90157,6 +90157,31 @@
         "task": "_catalog",
         "task_count": 96
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796015311,
+      "command": {
+        "action": "claim",
+        "op": "96c717c0-e114-44ea-8428-7c03edb98bc5",
+        "session": "e6a05563-9740-454a-b47a-cf75f0cbe328",
+        "task": "T096"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796018911,
+          "progress": "claimed",
+          "session": "e6a05563-9740-454a-b47a-cf75f0cbe328",
+          "started_at": 1796015311
+        },
+        "op": "96c717c0-e114-44ea-8428-7c03edb98bc5",
+        "state": "leased",
+        "submission": null,
+        "task": "T096"
+      }
     }
   ],
   "intake": {
@@ -124877,6 +124902,24 @@
         "task": "_review"
       }
     },
+    "96c717c0-e114-44ea-8428-7c03edb98bc5": {
+      "fingerprint": "fdf4bbccbf605bd63b201131ab9e8cb6f7766c283984ebbebb4f18676b697c76",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796018911,
+          "progress": "claimed",
+          "session": "e6a05563-9740-454a-b47a-cf75f0cbe328",
+          "started_at": 1796015311
+        },
+        "op": "96c717c0-e114-44ea-8428-7c03edb98bc5",
+        "state": "leased",
+        "submission": null,
+        "task": "T096"
+      }
+    },
     "970b4519-0dfa-4c72-b449-9f390ec47591": {
       "fingerprint": "a2f4609ca6ad06b910ce353902a34497168ddb8d2f9003a3548e672551674a8d",
       "result": {
@@ -151763,17 +151806,23 @@
       "depends_on": [
         "T095"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T096",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796018911,
+        "progress": "claimed",
+        "session": "e6a05563-9740-454a-b47a-cf75f0cbe328",
+        "started_at": 1796015311
+      },
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Reconcile the exact C/D replacement in Mbpp/135 pilot admission"
     }
