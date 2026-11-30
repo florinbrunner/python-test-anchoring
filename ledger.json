@@ -86906,6 +86906,31 @@
         "submission": null,
         "task": "T078"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796012968,
+      "command": {
+        "action": "claim",
+        "op": "a1b726a4-d648-4964-b08a-5d33213fa46e",
+        "session": "89d7f5f3-607b-4764-a059-e5af2dc003c8",
+        "task": "T078"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 3,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796016568,
+          "progress": "claimed",
+          "session": "89d7f5f3-607b-4764-a059-e5af2dc003c8",
+          "started_at": 1796012968
+        },
+        "op": "a1b726a4-d648-4964-b08a-5d33213fa46e",
+        "state": "leased",
+        "submission": null,
+        "task": "T078"
+      }
     }
   ],
   "intake": {
@@ -123875,6 +123900,24 @@
         "task": "T092"
       }
     },
+    "a1b726a4-d648-4964-b08a-5d33213fa46e": {
+      "fingerprint": "bf7476601dd872a745d7b7a4df3ef7cb8807f5da52a050b101306417b07490ca",
+      "result": {
+        "action": "claim",
+        "epoch": 3,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796016568,
+          "progress": "claimed",
+          "session": "89d7f5f3-607b-4764-a059-e5af2dc003c8",
+          "started_at": 1796012968
+        },
+        "op": "a1b726a4-d648-4964-b08a-5d33213fa46e",
+        "state": "leased",
+        "submission": null,
+        "task": "T078"
+      }
+    },
     "a1c874ee-fd98-4e86-81c1-ab04d3d521d8": {
       "fingerprint": "b1bff254d68006098c3b2f6ddbc6ee51bc57c280c5a3f4882830b011a20b012b",
       "result": {
@@ -147598,7 +147641,7 @@
         "T014",
         "T092"
       ],
-      "epoch": 2,
+      "epoch": 3,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T078",
@@ -147606,10 +147649,10 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796000136,
-        "progress": "Official snapshot completed for allocation 07 after independent verification of all 156 role receipts and all 78 admitted requests. Staging exact case evidence for independent attribution and the fixed-denominator replay. No authenticated new PACE release has arrived since the 23:20Z collector poll.",
-        "session": "39e4d1e0-33a3-4f47-a52d-4ffce5e696a9",
-        "started_at": 1795978536
+        "expires_at": 1796016568,
+        "progress": "claimed",
+        "session": "89d7f5f3-607b-4764-a059-e5af2dc003c8",
+        "started_at": 1796012968
       },
       "milestone": "M3",
       "priority": "P1",
