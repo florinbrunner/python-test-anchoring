@@ -187,19 +187,27 @@ def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
         or context["manifest"]["path"] != f"{gate}/generation-manifest.json"
     ):
         raise ValueError("original generation gate required")
-    # Verify every original evidence byte and refuse all symlink components before
-    # invoking the existing complete authorization/settings/model validator.
+    from . import mistral_replication, one_block_pilot
+
+    mistral = manifest["run_id"] == mistral_replication.RUN_ID
+    if mistral != (gate == mistral_replication.GATE):
+        raise ValueError("Mistral response must use its distinct generation authorization")
+    # Only the two exact native evidence inputs may exceed the ordinary bound.
     for ref in approval["evidence"]:
-        pinned(root, ref)
+        large_native = mistral and ref["path"] in {
+            mistral_replication.COMPARATOR,
+            mistral_replication.NATIVE_REVIEW,
+        }
+        pinned(root, ref, limit=MANIFEST_LIMIT if large_native else LIMIT)
     for name in ("config/research.json", "config/models.json"):
         ordinary(root, name)
-    from . import one_block_pilot
-
     one_block = manifest["run_id"] == one_block_pilot.RUN_ID
     if one_block != (gate == one_block_pilot.GATE):
         raise ValueError("Mbpp/135 response must use its distinct generation authorization")
     if one_block:
         verified, authority = one_block_pilot.authorize_once(root)
+    elif mistral:
+        verified, authority = mistral_replication.authorize(root)
     else:
         identify = secondary_manifest_digest if "method_id" in manifest else manifest_digest
         verified, authority = _authorize_records(root, manifest["purpose"], gate, identify)
@@ -211,6 +219,12 @@ def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
         )
         if context["policy"] != cd_policy:
             raise ValueError("C/D response context must bind the canonical allocation policy")
+    if mistral:
+        policy = next(
+            (ref for ref in approval["evidence"] if ref["path"] == mistral_replication.POLICY), None
+        )
+        if context["policy"] != policy:
+            raise ValueError("Mistral response context must bind the original allocation policy")
     if context["policy"] not in approval["evidence"]:
         if manifest["run_id"] != PARENT_RUN_ID or gate != "config/freeze" or "method_id" in manifest:
             raise ValueError("policy absent from original generation authorization")
@@ -242,8 +256,10 @@ def _derive(
     if request_id not in requests:
         raise ValueError("foreign logical request")
     request = requests[request_id]
-    if "cd_budget" in authority and request["shard"] not in authority["review_timing"]["shards"]:
-        raise ValueError("response request is outside the reviewed C/D allocation")
+    if ("cd_budget" in authority or "mistral_owner" in authority) and (
+        request["shard"] not in authority["review_timing"]["shards"]
+    ):
+        raise ValueError("response request is outside the reviewed allocation")
     source = request
     original_context = context
     if request.get("reuse") is not None:

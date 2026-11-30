@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from scripts.evaluation import mistral_release
 from scripts.evaluation.prepare_assessment import ADOPTION, BINDINGS, REGISTRY
 from scripts.evaluation.prepare_assessment import prepare as prepare_image
 from scripts.pilot.assess_amended import isolated, record
@@ -62,6 +63,7 @@ class Scope:
     live_state: dict[str, str]
     successor: bool
     cd: bool = False
+    mistral: dict[str, Any] | None = None
 
 
 def _root(path: Path) -> Path:
@@ -89,7 +91,12 @@ def _present(root: Path, path: str) -> bool:
 
 
 def _runtime(
-    root: Path, evidence: Any, manifest: dict[str, Any], requests: dict[str, dict[str, Any]]
+    root: Path,
+    evidence: Any,
+    manifest: dict[str, Any],
+    requests: dict[str, dict[str, Any]],
+    *,
+    mistral_standard: bool = False,
 ) -> tuple[list[dict[str, str]], dict[str, dict[str, bytes]], str, str]:
     if manifest["run_id"] in {SUCCESSOR_RUN_ID, CD_RUN_ID}:
         return _successor_runtime(root, evidence, requests)
@@ -140,6 +147,12 @@ def _runtime(
     expected = {r["task_id"]: r["material_sha256"] for r in manifest["requests"]}
     if len(expected) != 100 or set(pairs) != set(expected):
         raise ValueError("assessment requires the full 100-task implementation plan")
+    if mistral_standard:
+        # The standard registry keeps v1 as historical evidence. All v2 requests
+        # are assessed in a separate checkout under the successor registry.
+        if any(r["task_id"] == SUCCESSOR_TASK for r in requests.values()):
+            raise ValueError("Mbpp/56 v2 cannot enter the standard evaluator scope")
+        expected[SUCCESSOR_TASK] = pairs[SUCCESSOR_TASK]["material_sha256"]
     adopted = _index(adoption["materials"], "task_id", set(expected))
     if set(adopted) != set(expected):
         raise ValueError("assessment task roster differs from T076")
@@ -267,6 +280,8 @@ def prepare_successor_image(root: Path, destination: Path) -> dict[str, Any]:
 
 def _preflight(root: Path, reference: dict[str, str]) -> Scope:
     selection, _ = pinned(root, reference)
+    if type(selection.get("version")) is int and selection["version"] == 2:
+        return _mistral_preflight(root, selection)
     keys(
         selection,
         {"version", "response_context", "review_timing", "shards", "generations", "runtime"},
@@ -343,16 +358,69 @@ def _preflight(root: Path, reference: dict[str, str]) -> Scope:
     )
 
 
+def _mistral_preflight(root: Path, selection: dict[str, Any]) -> Scope:
+    keys(selection, {"version", "response_context", "mistral", "runtime"}, "Mistral assessment selection")
+    manifest, authority = envelope._context(root, selection["response_context"])
+    scope = selection["mistral"]
+    keys(scope, {"image_scope", "output_release", "materials"}, "Mistral assessment scope")
+    _, generations = mistral_release.verify(root, scope["output_release"], manifest, authority)
+    requests = {
+        r["request_id"]: r
+        for r in manifest["requests"]
+        if r["request_id"] in generations and mistral_release.image_scope(r) == scope["image_scope"]
+    }
+    if not requests:
+        raise ValueError("Mistral assessment scope is empty for this allocation")
+    implementations, image = mistral_release.assessment_materials(
+        root, scope["materials"], manifest, scope["image_scope"]
+    )
+    evidence = selection["runtime"]
+    if evidence["image"] != image["image"] or evidence["qualification"] != image["qualification"]:
+        raise ValueError("Mistral assessment requires the exact qualified image for these materials")
+    if scope["image_scope"] == "mbpp56-v2":
+        selected, sources, registry, image_id = _successor_runtime(root, evidence, requests)
+    else:
+        selected, sources, registry, image_id = _runtime(
+            root, evidence, manifest, requests, mistral_standard=True
+        )
+    by_task = {row["task_id"]: row for row in selected}
+    selected_tasks = {row["task_id"] for row in requests.values()}
+    if (
+        image_id != image["image_id"]
+        or registry != image["registry"]["sha256"]
+        or any(
+            row != by_task.get(row["task_id"]) for row in implementations if row["task_id"] in selected_tasks
+        )
+    ):
+        raise ValueError("Mistral assessment materials do not match the qualified listings and image")
+    return Scope(
+        selection=selection | {"shards": authority["review_timing"]["shards"]},
+        requests=requests,
+        generations={request_id: generations[request_id] for request_id in requests},
+        statuses=dict.fromkeys(requests, "completed"),
+        implementations=implementations,
+        sources=sources,
+        registry_sha256=registry,
+        image_id=image_id,
+        live_state=scope["output_release"],
+        successor=False,
+        mistral=scope,
+    )
+
+
 def _plan(scope: Scope) -> dict[str, Any]:
     return {
-        "version": 3,
+        "version": 4 if scope.mistral is not None else 3,
         "evidence_kind": "heldout",
         "manifest": scope.selection["response_context"]["manifest"],
         "response_context": scope.selection["response_context"],
         "primary_response_context": None,
-        "review_timing": scope.selection["review_timing"],
         "implementations": scope.implementations,
-    }
+    } | (
+        {"mistral": scope.mistral}
+        if scope.mistral is not None
+        else {"review_timing": scope.selection["review_timing"]}
+    )
 
 
 def _schedule(scope: Scope) -> dict[str, Any]:
@@ -659,7 +727,7 @@ def snapshot(
             prepared["plan"]["sha256"],
             reference["path"],
             reference["sha256"],
-            primary_ab_only=not scope.cd,
+            primary_ab_only=not scope.cd and scope.mistral is None,
             primary_successor=scope.successor,
             primary_cd_only=scope.cd,
             execution_bindings=binding,

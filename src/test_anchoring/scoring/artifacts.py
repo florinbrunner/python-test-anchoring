@@ -104,12 +104,17 @@ def _execution(
     suite: str,
     implementation: str,
     expected_authority: dict[str, str] | None = None,
+    expected_image: str | None = None,
 ) -> ExecutionEvidence | None:
     if reference is None:
         return None
     receipt, identity = pinned(root, reference)
     if type(receipt) is not dict or type(receipt.get("outcome")) is not dict:
         raise ValueError("retained outer receipt required")
+    if expected_image is not None and (
+        receipt.get("image_id") != expected_image or expected_authority is None
+    ):
+        raise ValueError("Mistral execution must bind its exact independently qualified image and authority")
     if expected_authority is not None:
         authority = receipt.get("authorization")
         if not isinstance(authority, dict):
@@ -174,23 +179,32 @@ def collect(
     """
     plan, _ = pinned(root, {"path": plan_path, "sha256": plan_sha256})
     version = plan.get("version") if type(plan) is dict else None
+    mediated = version in {2, 3, 4}
     fields = {"version", "evidence_kind", "manifest", "implementations"}
-    if version in {2, 3}:
+    if mediated:
         fields |= {"response_context", "primary_response_context"}
     if version == 3:
         fields.add("review_timing")
+    if version == 4:
+        fields.add("mistral")
     keys(plan, fields, "scoring plan")
-    if type(version) is not int or version not in {1, 2, 3}:
+    if type(version) is not int or version not in {1, 2, 3, 4}:
         raise ValueError("unsupported scoring plan version")
     if plan["evidence_kind"] not in {"fixture", "development", "heldout"}:
         raise ValueError("unrecognized evidence kind")
     manifest, _ = pinned(root, plan["manifest"], limit=MANIFEST_LIMIT)
     from ..data.review_timing import AUTOMATED_RUN_PREFIX
+    from ..inference import mistral_replication
     from ..inference.primary_successor import CD_ARMS, CD_RUN_ID, assessment_material
     from ..inference.primary_successor import RUN_ID as SUCCESSOR_RUN_ID
     from ..inference.primary_successor import TASK_ID as SUCCESSOR_TASK
 
     run_id = manifest.get("run_id") if type(manifest) is dict else None
+    mistral = run_id == mistral_replication.RUN_ID
+    if mistral != (version == 4) or (
+        mistral and (plan["evidence_kind"] != "heldout" or plan["primary_response_context"] is not None)
+    ):
+        raise ValueError("Mistral requires its own version-4 held-out scoring plan")
     successor = run_id in {SUCCESSOR_RUN_ID, CD_RUN_ID}
     automated_run = successor or str(run_id).startswith(AUTOMATED_RUN_PREFIX)
     if primary_ab_only and primary_cd_only:
@@ -230,7 +244,7 @@ def collect(
         (plan["evidence_kind"] == "development") != (manifest["purpose"] == "pilot")
     ):
         raise ValueError("evidence label differs from manifest purpose")
-    if version in {2, 3} and plan["response_context"]["manifest"] != plan["manifest"]:
+    if mediated and plan["response_context"]["manifest"] != plan["manifest"]:
         raise ValueError("response policy differs from scoring manifest")
     manifest_sha = digest(manifest)
     requests = {r["request_id"]: r for r in manifest["requests"]}
@@ -276,6 +290,43 @@ def collect(
             automated_batches_for_run = automated_batches(freeze, manifest, root=root)
     generations = _index(snapshot["generations"], "request_id", set(requests))
     assessments = _index(snapshot["assessments"], "request_id", set(requests))
+    expected_image = None
+    mistral_shards = None
+    mistral_authority = None
+    mistral_job = None
+    if mistral:
+        from scripts.evaluation import mistral_release
+
+        scope = plan["mistral"]
+        keys(scope, {"image_scope", "output_release", "materials"}, "Mistral assessment plan")
+        verified, mistral_authority = _context(root, plan["response_context"])
+        if verified != manifest:
+            raise ValueError("Mistral response context differs from its scoring manifest")
+        mistral_job, released_generations = mistral_release.verify(
+            root, scope["output_release"], manifest, mistral_authority
+        )
+        expected, scope_image = mistral_release.assessment_materials(
+            root, scope["materials"], manifest, scope["image_scope"]
+        )
+        if plan["implementations"] != expected:
+            raise ValueError("Mistral scoring implementation plan no longer matches the reviewed material")
+        scoped = {
+            k: value
+            for k, value in released_generations.items()
+            if mistral_release.image_scope(requests[k]) == scope["image_scope"]
+        }
+        if (
+            not scoped
+            or {k: {f: v for f, v in r.items() if f != "admission"} for k, r in generations.items()} != scoped
+        ):
+            raise ValueError("Mistral scoring snapshot lacks the complete released image scope")
+        mistral_shards = mistral_authority["review_timing"]["shards"]
+        expected_image = scope_image["image_id"]
+        if (
+            execution_bindings is not None
+            and execution_bindings.get("registry_sha256") != scope_image["registry"]["sha256"]
+        ):
+            raise ValueError("Mistral execution registry differs from the exact image scope")
     if primary_cd_only:
         verified, authority = _context(root, plan["response_context"])
         if verified != manifest or "cd_budget" not in authority:
@@ -316,7 +367,7 @@ def collect(
         attempted_cells += 1
         row = generations[request_id]
         generation_fields = {"request_id", "directory", "receipt_sha256"}
-        if version in {2, 3}:
+        if mediated:
             generation_fields |= {"attempt_sha256", "admission"}
         keys(row, generation_fields, "generation artifact")
         source_request, source_manifest_sha = request, manifest_sha
@@ -329,7 +380,7 @@ def collect(
             raise ValueError("generation artifact size bound")
         attempt, _ = (
             pinned(root, {"path": f"{row['directory']}/attempt.json", "sha256": row["attempt_sha256"]})
-            if version in {2, 3}
+            if mediated
             else (json.loads(attempt_path.read_text()), "")
         )
         attempt_authority = attempt.get("authority", {})
@@ -339,8 +390,10 @@ def collect(
         if (
             version == 3
             and (type(timing) is not dict or timing.get("freeze") != plan["review_timing"]["freeze"])
-        ) or (version != 3 and timing is not None):
+        ) or (version in {1, 2} and timing is not None):
             raise ValueError("prospective timing must bind original attempt and scoring plan")
+        if mistral and attempt_authority != mistral_authority:
+            raise ValueError("Mistral scoring must retain original allocation authority")
         if automated_batches_for_run:
             from ..inference.review_timing import released_batch
 
@@ -393,7 +446,7 @@ def collect(
             continue
         suite = receipt["suite_sha256"]
         admission = None
-        if version in {2, 3}:
+        if mediated:
             cell.update(
                 raw_suite_sha256=suite,
                 response_context=plan["response_context"],
@@ -462,14 +515,16 @@ def collect(
                 "defect",
                 "attribution",
             }
-            if version in {2, 3}:
+            if mediated:
                 assessment_fields.add("admission")
             keys(assessment, assessment_fields, "assessment")
-            if version in {2, 3} and assessment["admission"] != row["admission"]:
+            if mediated and assessment["admission"] != row["admission"]:
                 raise ValueError("assessment admission mismatch")
+            if mistral and (assessment["reference"] is None or assessment["defect"] is None):
+                raise ValueError("an admitted Mistral suite requires both isolated role receipts")
             if (
                 type(assessment["version"]) is not int
-                or assessment["version"] != (2 if version == 3 else version)
+                or assessment["version"] != (2 if mediated else 1)
                 or assessment["request_id"] != request_id
                 or assessment["manifest_sha256"] != manifest_sha
                 or assessment["suite_sha256"] != suite
@@ -507,10 +562,20 @@ def collect(
                 permitted=assessment["permitted"],
                 invalid_reason=assessment["invalid_reason"],
                 reference=_execution(
-                    root, assessment["reference"], suite, impl["reference_sha256"], expected_authority
+                    root,
+                    assessment["reference"],
+                    suite,
+                    impl["reference_sha256"],
+                    expected_authority,
+                    expected_image,
                 ),
                 defect=_execution(
-                    root, assessment["defect"], suite, impl["defect_sha256"], expected_authority
+                    root,
+                    assessment["defect"],
+                    suite,
+                    impl["defect_sha256"],
+                    expected_authority,
+                    expected_image,
                 ),
                 attribution=attribution,
                 attribution_evidence=attribution_path,
@@ -543,6 +608,13 @@ def collect(
         result.update(scoring_scope="primary_ab", manifest_expected_cells=len(requests))
     elif primary_cd_only:
         result.update(scoring_scope="primary_cd", manifest_expected_cells=len(requests))
+    elif mistral:
+        result.update(
+            scoring_scope="mistral_ab",
+            allocation=mistral_shards,
+            job_id=mistral_job,
+            image_scope=plan["mistral"]["image_scope"],
+        )
     return result
 
 
