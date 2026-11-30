@@ -90471,6 +90471,27 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796017288,
+      "command": {
+        "action": "release",
+        "epoch": 11,
+        "note": "Cleaned up the bundled replay script formatting and verified that its results remain byte-identical.",
+        "op": "36b6d7b1-554f-45e6-8e0e-dba487f557ee",
+        "session": "77f84c17-9481-4c91-a53b-fbf3aede3544",
+        "task": "T079"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 11,
+        "lease": null,
+        "op": "36b6d7b1-554f-45e6-8e0e-dba487f557ee",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
     }
   ],
   "intake": {
@@ -104682,6 +104703,18 @@
         },
         "op": "368ced23-ee0a-48bf-a70f-c41fa3f8f385",
         "task": "_intake"
+      }
+    },
+    "36b6d7b1-554f-45e6-8e0e-dba487f557ee": {
+      "fingerprint": "003e012fc411fdfd57633ba17a2d8674e6ac1c637f7089267aca987bcf6986b5",
+      "result": {
+        "action": "release",
+        "epoch": 11,
+        "lease": null,
+        "op": "36b6d7b1-554f-45e6-8e0e-dba487f557ee",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
       }
     },
     "36be673c-a47a-4307-8236-236f93e9f4f1": {
@@ -151532,19 +151565,13 @@
       "id": "T079",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1796020843,
-        "progress": "claimed",
-        "session": "77f84c17-9481-4c91-a53b-fbf3aede3544",
-        "started_at": 1796017243
-      },
+      "lease": null,
       "milestone": "M4",
       "priority": "P0",
       "resources": [
         "deadline-evidence-package"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare the December 3 evidence package at the approved cutoff"
     },
