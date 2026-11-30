@@ -90887,6 +90887,60 @@
         "op": "82f27a22-a448-4927-bead-df5a11e07326",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796026126,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "ignored",
+        "epoch": 6,
+        "evidence": {
+          "issue": 194,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "5b81c84f3f3aa72408d7f5d00236106af2e949cb1230bc86b073cbef67d2c394",
+              "id": "issue:194",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+          "version": "2c8c677122ea9f9788e8dcf70a1876d4d72100bc1147b168a59d477af82d95b7"
+        },
+        "issue": 194,
+        "note": "Closed Issue #194 now contains the earlier agent-authored qualification handoff. No new human decision or request. T068 and T060 remain done, and #191 is closed. No owner action is pending.",
+        "op": "39cd868b-fd23-4538-9e91-2d024b9ed18a",
+        "session": "fc8c3781-1423-4be8-970a-bfe3c78551e0",
+        "task": "_intake",
+        "version": "2c8c677122ea9f9788e8dcf70a1876d4d72100bc1147b168a59d477af82d95b7"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 6,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1796026126,
+            "disposition": "ignored",
+            "issue": 194,
+            "note": "Closed Issue #194 now contains the earlier agent-authored qualification handoff. No new human decision or request. T068 and T060 remain done, and #191 is closed. No owner action is pending.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5b81c84f3f3aa72408d7f5d00236106af2e949cb1230bc86b073cbef67d2c394",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "2c8c677122ea9f9788e8dcf70a1876d4d72100bc1147b168a59d477af82d95b7"
+          }
+        },
+        "op": "39cd868b-fd23-4538-9e91-2d024b9ed18a",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -91711,28 +91765,23 @@
     },
     "194": {
       "epoch": 6,
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1796026983,
-        "session": "fc8c3781-1423-4be8-970a-bfe3c78551e0",
-        "version": "2c8c677122ea9f9788e8dcf70a1876d4d72100bc1147b168a59d477af82d95b7"
-      },
+      "lease": null,
       "receipt": {
         "actor": "florinbrunner",
-        "at": 1795242035,
-        "disposition": "handled",
+        "at": 1796026126,
+        "disposition": "ignored",
         "issue": 194,
-        "note": "Lead independently reconciled the successful replacement-image probe and all 13 exact serial results. Shared services unchanged and both gates restored. Lead owns evidence integration under #191 and dependent engineering resumes through the task ledger. No owner action is pending here.",
+        "note": "Closed Issue #194 now contains the earlier agent-authored qualification handoff. No new human decision or request. T068 and T060 remain done, and #191 is closed. No owner action is pending.",
         "sources": [
           {
             "author": "florinbrunner",
-            "hash": "f5811956629366c2307e9b8cbf7c74dff310527dedf53076ac643cd8b05c26f6",
+            "hash": "5b81c84f3f3aa72408d7f5d00236106af2e949cb1230bc86b073cbef67d2c394",
             "id": "issue:194",
             "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
           }
         ],
         "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
-        "version": "ab56db9fa1f49a0d7e5a5891f5012c802718319ceb9c59569dbf42a2c5ebe7be"
+        "version": "2c8c677122ea9f9788e8dcf70a1876d4d72100bc1147b168a59d477af82d95b7"
       }
     },
     "195": {
@@ -105598,6 +105647,35 @@
           "submitted_at": 1794010118
         },
         "task": "T020"
+      }
+    },
+    "39cd868b-fd23-4538-9e91-2d024b9ed18a": {
+      "fingerprint": "32843f022fde3fd1a9d5e7b5d5ed54e86c4bae1329df13ecece39daf84739c83",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 6,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1796026126,
+            "disposition": "ignored",
+            "issue": 194,
+            "note": "Closed Issue #194 now contains the earlier agent-authored qualification handoff. No new human decision or request. T068 and T060 remain done, and #191 is closed. No owner action is pending.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "5b81c84f3f3aa72408d7f5d00236106af2e949cb1230bc86b073cbef67d2c394",
+                "id": "issue:194",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/194",
+            "version": "2c8c677122ea9f9788e8dcf70a1876d4d72100bc1147b168a59d477af82d95b7"
+          }
+        },
+        "op": "39cd868b-fd23-4538-9e91-2d024b9ed18a",
+        "task": "_intake"
       }
     },
     "39f6458b-c4d4-4c65-a29b-5188e89ee980": {
