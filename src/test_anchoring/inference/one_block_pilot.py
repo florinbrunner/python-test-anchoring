@@ -32,6 +32,10 @@ BUDGET_ENVELOPE = {
     "path": f"{GATE}/conditional-budget-approval.json",
     "sha256": "b33d3cc4e7562ed0f3bbfd5485cd2f2581cf4b5696c523f3fac9dde63e80dc1b",  # pragma: allowlist secret
 }
+TIMEOUT_BUDGET_AMENDMENT = {
+    "path": f"{GATE}/cd-timeout-budget-amendment.json",
+    "sha256": "cfd82a4bb80c76aa680e89761d027c9eb3345dbd26f0a321d072311d5603b070",  # pragma: allowlist secret
+}
 BATCH = "scripts/evaluation/evaluation.sbatch"
 BASE_BATCH_SHA256 = (
     "2c0b5fc82519f15a3c0fb7000f2960d3c03356b67271c1cd9200bf9a47674beb"  # pragma: allowlist secret
@@ -62,10 +66,11 @@ CD_SUCCESSFUL_RESERVATIONS = {
     "7408968": "efd2bfe6737d3eabffb17f3bd490b661b334292eaf76aa85cc4e92c0630eac55",  # pragma: allowlist secret
     "7414761": "701fa4702a1b5d7385fdcaabf4da274291ad830b3f0dd7aada81864e9498ad0a",  # pragma: allowlist secret
 }
+CD_TIMEOUT_GPU_SECONDS = 3615
 CD_TIMEOUT_ROW = {
     "state": "TIMEOUT",
     "exit_code": "0:0",
-    "elapsed_seconds": 3615,
+    "elapsed_seconds": CD_TIMEOUT_GPU_SECONDS,
     "started": True,
     "reservation_sha256": None,
 }
@@ -76,7 +81,7 @@ CD_REPLACEMENT_JOURNAL_SHA256 = (
     "ffb960a9c1d53406e55f57bf94135c41d6823bc7e0e54d253bd8458d1ac86fd8"  # pragma: allowlist secret
 )
 WALL_SECONDS = 3600
-TOTAL_GPU_SECONDS = 68400
+TOTAL_GPU_SECONDS = 72015
 PREFLIGHT_SECONDS = 15 * 60
 SCHEDULE = {"allocations": 1, "gpu_type": "a100", "gpus": 1, "seconds": WALL_SECONDS}
 
@@ -287,8 +292,7 @@ def _launch(root: Path, evidence: list[dict[str, str]], *, verify_staging: bool)
     )
     binding = digest(proposal)
     raw = reviewed("pace-readonly-capture", pace["raw_capture"])
-    charge = reviewed("cd-timeout-charge", _timeout_charge_reference(pace))
-    reviewed("pace-timeout-charge-source", charge["source"])
+    _check_timeout_recovery(pace)
     if (
         type(preflight["version"]) is not int
         or preflight["version"] != 1
@@ -318,7 +322,7 @@ def _launch(root: Path, evidence: list[dict[str, str]], *, verify_staging: bool)
         or proposal["request_count"] != 12
         or proposal["allocation"] != SCHEDULE
         or type(proposal["total_gpu_seconds"]) is not int
-        or not WALL_SECONDS <= proposal["total_gpu_seconds"] <= TOTAL_GPU_SECONDS
+        or proposal["total_gpu_seconds"] != TOTAL_GPU_SECONDS
         or proposal["source_head"] != engineering["source_head"]
         or type(proposal["source_head"]) is not str
         or not re.fullmatch(r"[0-9a-f]{40}", proposal["source_head"])
@@ -358,22 +362,22 @@ def _launch(root: Path, evidence: list[dict[str, str]], *, verify_staging: bool)
     }
 
 
-def _timeout_charge_reference(pace: dict[str, Any]) -> dict[str, str]:
+def _check_timeout_recovery(pace: dict[str, Any]) -> None:
     recovery = pace["cd_recovery"]
     keys(
         recovery,
-        {"timeout_inventory_sha256", "replacement_journal_sha256", "timeout_charge"},
+        {"timeout_inventory_sha256", "replacement_journal_sha256", "timeout_gpu_seconds"},
         "authenticated C/D timeout and replacement evidence",
     )
     if (
         recovery["timeout_inventory_sha256"] != CD_TIMEOUT_INVENTORY_SHA256
         or recovery["replacement_journal_sha256"] != CD_REPLACEMENT_JOURNAL_SHA256
+        or type(recovery["timeout_gpu_seconds"]) is not int
+        or recovery["timeout_gpu_seconds"] != CD_TIMEOUT_GPU_SECONDS
     ):
-        raise ValueError("Exact timed-out C/D inventory and replacement journal required")
-    reference = recovery["timeout_charge"]
-    if not isinstance(reference, dict) or reference.get("path") != f"{GATE}/cd-timeout-charge.json":
-        raise ValueError("Verified PACE charge disposition for the C/D timeout required")
-    return reference
+        raise ValueError(
+            "Exact approved scheduler charge, timeout inventory and replacement journal required"
+        )
 
 
 def verify_budget(
@@ -395,25 +399,7 @@ def verify_budget(
     ):
         raise ValueError("Original C/D TIMEOUT, allocated elapsed seconds and absent reservation required")
 
-    charge = pinned(root, _timeout_charge_reference(pace))
-    keys(charge, {"version", "kind", "job_id", "gpu_seconds", "source"}, "verified PACE timeout charge")
-    usage = pinned(root, charge["source"])
-    keys(usage, {"job_id", "charged_gpu_seconds", "provider_record"}, "authoritative PACE charge source")
-    extra = charge["gpu_seconds"]
-    if (
-        type(charge["version"]) is not int
-        or charge["version"] != 1
-        or charge["kind"] != "verified_pace_job_usage_charge"
-        or charge["job_id"] != CD_TIMEOUT
-        or usage["job_id"] != CD_TIMEOUT
-        or type(extra) is not int
-        or extra < 0
-        or type(usage["charged_gpu_seconds"]) is not int
-        or usage["charged_gpu_seconds"] != extra
-        or type(usage["provider_record"]) is not str
-        or not usage["provider_record"].strip()
-    ):
-        raise ValueError("Verified PACE charge disposition for the C/D timeout required")
+    _check_timeout_recovery(pace)
     if set(receipts) != reserved_jobs:
         raise ValueError("All exact prior reservations must be accounted for once")
     used_digests = set()
@@ -443,14 +429,11 @@ def verify_budget(
         ):
             raise ValueError("Exact prior scheduler and reservation charge required")
         used_digests.add(reservation)
-    total = (len(reserved_jobs) + 1) * WALL_SECONDS + extra
-    if total > TOTAL_GPU_SECONDS:
-        raise ValueError(
-            f"C/D timeout charge would require {total} GPU-seconds above the {TOTAL_GPU_SECONDS} ceiling"
-        )
+    total = (len(reserved_jobs) + 1) * WALL_SECONDS + CD_TIMEOUT_GPU_SECONDS
     if (
-        budget["version"] != 2
-        or budget["prior_gpu_seconds"] != extra
+        total != TOTAL_GPU_SECONDS
+        or budget["version"] != 2
+        or budget["prior_gpu_seconds"] != CD_TIMEOUT_GPU_SECONDS
         or budget["total_gpu_seconds"] != total
         or authority["pilot_total_gpu_seconds"] != total
     ):
@@ -491,6 +474,8 @@ def authorize_once(root: Path, *, verify_staging: bool = False) -> tuple[dict[st
         or budget_envelope["exact_package_owner_approval_pending"] is not True
     ):
         raise ValueError("Budget envelope cannot confer launch authority")
+    if TIMEOUT_BUDGET_AMENDMENT not in evidence:
+        raise ValueError("Exact owner-approved timeout accounting and inclusive budget amendment required")
     for ref in evidence:
         pinned(root, ref)
     return manifest, authority | _launch(root, evidence, verify_staging=verify_staging)

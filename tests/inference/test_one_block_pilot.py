@@ -80,8 +80,9 @@ class PilotFixture:
         case.enterContext(patch.object(pilot, "CD_SUCCESSFUL_RESERVATIONS", cd))
         self.jobs = jobs
         self.reservations = dict(zip(sorted(set(old) | set(cd)), reservations, strict=True))
-        self.test.successor_budget(reservations, cap=(len(reservations) + 1) * pilot.WALL_SECONDS)
-        self.retained = len(reservations)
+        self.test.successor_budget(
+            reservations, prior=pilot.CD_TIMEOUT_GPU_SECONDS, cap=pilot.TOTAL_GPU_SECONDS
+        )
         base, _ = read_record(self.root, "config/freeze/generation-authorization.json")
         refs = [ref for ref in base["evidence"] if ref["path"] != "records/compute/fixture.json"]
         (self.runtime,) = (ref for ref in refs if ref["path"] == runtime.RUNTIME)
@@ -107,6 +108,11 @@ class PilotFixture:
             },
         )
         case.enterContext(patch.object(pilot, "BUDGET_ENVELOPE", conditional))
+        timeout_amendment = self.record(
+            pilot.TIMEOUT_BUDGET_AMENDMENT["path"],
+            {"inert_fixture": True, "timeout_gpu_seconds": pilot.CD_TIMEOUT_GPU_SECONDS},
+        )
+        case.enterContext(patch.object(pilot, "TIMEOUT_BUDGET_AMENDMENT", timeout_amendment))
         policy = self.record(
             f"{pilot.GATE}/response-policy.json",
             {
@@ -125,7 +131,9 @@ class PilotFixture:
         (self.root / pilot.BATCH).write_bytes(
             original_launcher.replace(pilot.BATCH_EXEC.replace(b" -B ", b" "), pilot.BATCH_EXEC, 1)
         )
-        code = pilot.staged_files(self.root, refs + [material, conditional, policy, manifest_ref])
+        code = pilot.staged_files(
+            self.root, refs + [material, conditional, timeout_amendment, policy, manifest_ref]
+        )
         inventory = self.record(f"{pilot.GATE}/staged-inventory.json", {"source_head": HEAD, "files": code})
         proposal = {
             "run_id": pilot.RUN_ID,
@@ -137,7 +145,7 @@ class PilotFixture:
             "runtime": self.runtime,
             "budget": self.budget,
             "allocation": pilot.SCHEDULE,
-            "total_gpu_seconds": (self.retained + 1) * pilot.WALL_SECONDS,
+            "total_gpu_seconds": pilot.TOTAL_GPU_SECONDS,
         }
         checked = int(time.time()) - (pilot.PREFLIGHT_SECONDS + 5 if stale else 400 if late else 2)
         owner = self.record(
@@ -175,24 +183,6 @@ class PilotFixture:
                 return_value=(self.test.job_observation() + f" SubmitTime={self.submitted_utc}"),
             )
         )
-        self.charge_source = self.record(
-            f"{pilot.GATE}/pace-timeout-charge-source.json",
-            {
-                "job_id": pilot.CD_TIMEOUT,
-                "charged_gpu_seconds": 0,
-                "provider_record": "inert accounting fixture",
-            },
-        )
-        self.charge = self.record(
-            f"{pilot.GATE}/cd-timeout-charge.json",
-            {
-                "version": 1,
-                "kind": "verified_pace_job_usage_charge",
-                "job_id": pilot.CD_TIMEOUT,
-                "gpu_seconds": 0,
-                "source": self.charge_source,
-            },
-        )
         rows: dict[str, Any] = {
             "observed_at": observed,
             "queue": [],
@@ -200,7 +190,7 @@ class PilotFixture:
             "cd_recovery": {
                 "timeout_inventory_sha256": pilot.CD_TIMEOUT_INVENTORY_SHA256,
                 "replacement_journal_sha256": pilot.CD_REPLACEMENT_JOURNAL_SHA256,
-                "timeout_charge": self.charge,
+                "timeout_gpu_seconds": pilot.CD_TIMEOUT_GPU_SECONDS,
             },
         }
         self.pace_rows = rows
@@ -245,8 +235,7 @@ class PilotFixture:
                         inventory,
                         owner,
                         engineering,
-                        self.charge,
-                        self.charge_source,
+                        timeout_amendment,
                         capture,
                         pace,
                         preflight,
@@ -269,7 +258,10 @@ class PilotFixture:
 class PilotRuntimeTests(unittest.TestCase):
     def test_exact_budget_startup_and_response_scope(self):
         fixture = PilotFixture(self)
-        self.assertEqual(runtime.check_reservations(fixture.root)["retained_gpu_seconds"], 18 * 3600)
+        checked = runtime.check_reservations(fixture.root)
+        self.assertEqual(checked["retained_gpu_seconds"], 64800)
+        self.assertEqual(checked["prior_gpu_seconds"], 3615)
+        self.assertEqual(checked["total_gpu_seconds"], 72015)
         self.assertEqual(_context(fixture.root, fixture.context)[0], fixture.manifest)
         with self.assertRaises(ValueError):
             pilot.run_shard(fixture.root, shard=0, backend_factory=lambda _: self.fail("unbound call"))
@@ -280,42 +272,30 @@ class PilotRuntimeTests(unittest.TestCase):
             fixture.run()
         self.assertEqual(len(fixture.test.backend.calls), 12)
 
+    def test_native_timeout_budget_amendment_must_be_bound(self):
+        fixture = PilotFixture(self)
+        path = fixture.context["authorization"]["path"]
+        authority, _ = read_record(fixture.root, path)
+        authority["evidence"].remove(pilot.TIMEOUT_BUDGET_AMENDMENT)
+        fixture.record(path, authority)
+        with self.assertRaisesRegex(ValueError, "Exact owner-approved timeout accounting"):
+            pilot.authorize_once(fixture.root)
+
     def test_pending_cd_prevents_start(self):
         fixture = PilotFixture(self, pending=True)
         with self.assertRaisesRegex(ValueError, "Pending or unresolved C/D"):
             fixture.run()
         self.assertEqual(fixture.test.backend.calls, [])
 
-    def test_timeout_with_charge_exceeds_existing_cap(self):
+    def test_budget_requires_full_timeout_and_exact_revised_ceiling(self):
         fixture = PilotFixture(self)
-        usage = fixture.record(
-            f"{pilot.GATE}/charged-test.json",
-            {
-                "job_id": pilot.CD_TIMEOUT,
-                "charged_gpu_seconds": 3615,
-                "provider_record": "inert charged fixture",
-            },
-        )
-        charge = fixture.root / fixture.charge["path"]
-        charge.unlink()
-        charge_ref = fixture.record(
-            fixture.charge["path"],
-            {
-                "version": 1,
-                "kind": "verified_pace_job_usage_charge",
-                "job_id": pilot.CD_TIMEOUT,
-                "gpu_seconds": 3615,
-                "source": usage,
-            },
-        )
-        rows = fixture.pace_rows | {
-            "cd_recovery": fixture.pace_rows["cd_recovery"] | {"timeout_charge": charge_ref}
-        }
-        ref = fixture.record(f"{pilot.GATE}/charged-rows-test.json", rows)
-        with self.assertRaisesRegex(ValueError, "72015 GPU-seconds above the 68400 ceiling"):
-            pilot.verify_budget(
-                fixture.root, {"pilot_pace": ref, "pilot_total_gpu_seconds": 68400}, {}, fixture.reservations
-            )
+        ref = fixture.record(f"{pilot.GATE}/test-pace-rows.json", fixture.pace_rows)
+        authority = {"pilot_pace": ref, "pilot_total_gpu_seconds": pilot.TOTAL_GPU_SECONDS}
+        exact = {"version": 2, "prior_gpu_seconds": 3615, "total_gpu_seconds": 72015}
+        pilot.verify_budget(fixture.root, authority, exact, fixture.reservations)
+        for bad in ({"prior_gpu_seconds": 0}, {"total_gpu_seconds": 68400}, {"total_gpu_seconds": 100000}):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "Exact inclusive pilot budget"):
+                pilot.verify_budget(fixture.root, authority, exact | bad, fixture.reservations)
 
     def test_cannot_hide_timeout_or_supply_an_extra_reservation(self):
         fixture = PilotFixture(self)
@@ -331,15 +311,22 @@ class PilotRuntimeTests(unittest.TestCase):
             ref = fixture.record(f"{pilot.GATE}/invalid-rows-{i}.json", fixture.pace_rows | {"jobs": jobs})
             with self.subTest(i=i), self.assertRaises(ValueError):
                 pilot.verify_budget(
-                    fixture.root, {"pilot_pace": ref, "pilot_total_gpu_seconds": 68400}, {}, receipts
+                    fixture.root,
+                    {"pilot_pace": ref, "pilot_total_gpu_seconds": pilot.TOTAL_GPU_SECONDS},
+                    {},
+                    receipts,
                 )
         ref = fixture.record(
             f"{pilot.GATE}/missing-charge-test.json",
-            fixture.pace_rows | {"cd_recovery": fixture.pace_rows["cd_recovery"] | {"timeout_charge": None}},
+            fixture.pace_rows
+            | {"cd_recovery": fixture.pace_rows["cd_recovery"] | {"timeout_gpu_seconds": 0}},
         )
-        with self.assertRaisesRegex(ValueError, "Verified PACE charge disposition"):
+        with self.assertRaisesRegex(ValueError, "Exact approved scheduler charge"):
             pilot.verify_budget(
-                fixture.root, {"pilot_pace": ref, "pilot_total_gpu_seconds": 68400}, {}, fixture.reservations
+                fixture.root,
+                {"pilot_pace": ref, "pilot_total_gpu_seconds": pilot.TOTAL_GPU_SECONDS},
+                {},
+                fixture.reservations,
             )
 
     def test_self_consistent_substituted_cd_reservation_is_refused(self):
@@ -357,7 +344,10 @@ class PilotRuntimeTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "Exact prior scheduler and reservation charge"):
             pilot.verify_budget(
-                fixture.root, {"pilot_pace": ref, "pilot_total_gpu_seconds": 68400}, {}, receipts
+                fixture.root,
+                {"pilot_pace": ref, "pilot_total_gpu_seconds": pilot.TOTAL_GPU_SECONDS},
+                {},
+                receipts,
             )
 
     def test_stale_preflight_and_modified_staged_code_refused(self):

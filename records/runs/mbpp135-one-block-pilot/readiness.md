@@ -55,15 +55,15 @@ actual terminal row. Bind the previously verified timeout inventory and the
 authenticated one-shot replacement journal. Count the replacement's exact
 retained reservation alongside the seven original successful C/D reservations.
 
-The eighteen retained reservations total 64,800 GPU-seconds. An authoritative
-job-level charge record for the timeout supplies the separate prior amount.
-Require the reviewed raw charge source and its verified normalization. The
-absence of a project reservation alone leaves that amount unresolved. The
-inclusive proposal adds that amount and the pilot's 3,600 GPU-seconds to the
-retained total. A positive additional charge exceeds the existing 68,400
-GPU-second ceiling and blocks admission under this approval. The runtime uses
-the shared lock and rechecks retained reservations against the exact approved
-budget. Require exact pilot approval and separately verified release.
+The owner approved counting the full 3,615 Slurm allocated GPU-seconds
+against this project's budget and set the exact inclusive cap at 72,015.
+Bind the native decision from November 30 and the audited scheduler row.
+The 18 retained reservations contribute 64,800 GPU-seconds, and the pilot
+would reserve another 3,600. Record the timeout separately from those
+reservations. The project counts allocated time for this timeout. Verify
+the live queue and reservation roster before submission. Require a separate
+exact owner launch decision for the 12 requests, and recheck the budget
+under the shared lock at startup.
 
 ## Release and assessment
 
