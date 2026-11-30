@@ -94687,6 +94687,50 @@
         "op": "9a06d956-03fb-4788-a2b8-5d67c7774633",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796067472,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "f80aede2-c676-4618-9ff6-c3eb91c1dd0b",
+          "base": "main",
+          "epoch": 1,
+          "head": "190bd79d7649deb45f896548637ead3bc233b89c",
+          "merge_commit": "2e44209b699aad070537540e43dab21674728b09",
+          "merged": false,
+          "pr": 251,
+          "same_repository": true,
+          "state": "open",
+          "task": "T072"
+        },
+        "head": "190bd79d7649deb45f896548637ead3bc233b89c",
+        "note": "Independent review checked the two allowed provenance paths, exact sealed 600-cell estimate, current outer and inner inventories, campaign and 46 source blobs, wrapper flags, and Christopher Linder personal Issue 21 reply 7289363096 with exact hashes and environment. Primary human replay is verified. Whole-packet follow-ups and actual grader-role download stay with T021/T079. No findings.",
+        "op": "782778aa-181e-44ba-92a3-575c9b6ff69f",
+        "pr": 251,
+        "session": "a7db9b59-c929-464b-b5b4-24c61384fbed",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "782778aa-181e-44ba-92a3-575c9b6ff69f",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796067472,
+          "fix_rounds": 0,
+          "head": "190bd79d7649deb45f896548637ead3bc233b89c",
+          "note": "Independent review checked the two allowed provenance paths, exact sealed 600-cell estimate, current outer and inner inventories, campaign and 46 source blobs, wrapper flags, and Christopher Linder personal Issue 21 reply 7289363096 with exact hashes and environment. Primary human replay is verified. Whole-packet follow-ups and actual grader-role download stay with T021/T079. No findings.",
+          "pr": 251,
+          "recoveries": 0,
+          "session": "a7db9b59-c929-464b-b5b4-24c61384fbed",
+          "task": "T072",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -123720,6 +123764,26 @@
         "task": "T072"
       }
     },
+    "782778aa-181e-44ba-92a3-575c9b6ff69f": {
+      "fingerprint": "dce2cf7124bd06f1fe38cbef13c20e46de1a4265df97439bd2831d9fd4639371",
+      "result": {
+        "action": "review",
+        "op": "782778aa-181e-44ba-92a3-575c9b6ff69f",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796067472,
+          "fix_rounds": 0,
+          "head": "190bd79d7649deb45f896548637ead3bc233b89c",
+          "note": "Independent review checked the two allowed provenance paths, exact sealed 600-cell estimate, current outer and inner inventories, campaign and 46 source blobs, wrapper flags, and Christopher Linder personal Issue 21 reply 7289363096 with exact hashes and environment. Primary human replay is verified. Whole-packet follow-ups and actual grader-role download stay with T021/T079. No findings.",
+          "pr": 251,
+          "recoveries": 0,
+          "session": "a7db9b59-c929-464b-b5b4-24c61384fbed",
+          "task": "T072",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "782a2386-5061-4532-9803-108fbc272b93": {
       "fingerprint": "76ff8d18a368ae8b34f0159aca198b1bbf84d510be73d10692dd03fb482d5c6e",
       "result": {
@@ -152185,6 +152249,18 @@
       "task": "T094",
       "verdict": "accept"
     },
+    "251": {
+      "actor": "florinbrunner",
+      "at": 1796067472,
+      "fix_rounds": 0,
+      "head": "190bd79d7649deb45f896548637ead3bc233b89c",
+      "note": "Independent review checked the two allowed provenance paths, exact sealed 600-cell estimate, current outer and inner inventories, campaign and 46 source blobs, wrapper flags, and Christopher Linder personal Issue 21 reply 7289363096 with exact hashes and environment. Primary human replay is verified. Whole-packet follow-ups and actual grader-role download stay with T021/T079. No findings.",
+      "pr": 251,
+      "recoveries": 0,
+      "session": "a7db9b59-c929-464b-b5b4-24c61384fbed",
+      "task": "T072",
+      "verdict": "accept"
+    },
     "252": {
       "actor": "florinbrunner",
       "at": 1795933334,
@@ -156143,7 +156219,7 @@
       ],
       "state": "review",
       "submission": {
-        "head": "f14e3014cb885dcd0eefd273851fedf32318969d",
+        "head": "190bd79d7649deb45f896548637ead3bc233b89c",
         "pr": 251,
         "submitted_at": 1795928402
       },
