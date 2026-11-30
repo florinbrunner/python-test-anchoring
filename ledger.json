@@ -87050,6 +87050,27 @@
         "submission": null,
         "task": "T078"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796014067,
+      "command": {
+        "action": "release",
+        "epoch": 3,
+        "note": "All 600 released C/D scores independently reconciled across eight scopes. Private score handoff 59e1cbf83755d79264753ded01098d8d1a7059b9bacb2667d1aba9d4d06b1937; campaign fa31a72a15e6843d2c44d9e62cc2449cbe8acfb7d99a7a1a80578f3d57c90bb8. Ready for the lead to record final sanitized provenance and separately registered interaction analysis.",
+        "op": "3e4a0c57-390d-45ca-b61f-43aa58ac6d3e",
+        "session": "89d7f5f3-607b-4764-a059-e5af2dc003c8",
+        "task": "T078"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 3,
+        "lease": null,
+        "op": "3e4a0c57-390d-45ca-b61f-43aa58ac6d3e",
+        "state": "ready",
+        "submission": null,
+        "task": "T078"
+      }
     }
   ],
   "intake": {
@@ -102913,6 +102934,18 @@
         },
         "op": "3de4dd35-0b54-4867-99c0-bd5a92a4b8d0",
         "task": "_intake"
+      }
+    },
+    "3e4a0c57-390d-45ca-b61f-43aa58ac6d3e": {
+      "fingerprint": "7c4e992ef038b46bdad3f838a1b4b9f568e6fba16de81a8803d4ec7fef1f0d56",
+      "result": {
+        "action": "release",
+        "epoch": 3,
+        "lease": null,
+        "op": "3e4a0c57-390d-45ca-b61f-43aa58ac6d3e",
+        "state": "ready",
+        "submission": null,
+        "task": "T078"
       }
     },
     "3e5779b8-88d9-4b2c-861e-33b4deb9d4da": {
@@ -147844,19 +147877,13 @@
       "id": "T078",
       "issue": null,
       "lane": "inference",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1796017403,
-        "progress": "Verified release of all 42 outstanding rows, completed and independently checked all 84 isolated implementation receipts, finalized Mbpp/56 v2 six scores, and accepted five exact replacement fault attributions. Official replacement replay and 600-slot evidence join are running.",
-        "session": "89d7f5f3-607b-4764-a059-e5af2dc003c8",
-        "started_at": 1796012968
-      },
+      "lease": null,
       "milestone": "M3",
       "priority": "P1",
       "resources": [
         "gpu:ice"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Run the deferred Llama C/D shards after primary A/B"
     },
