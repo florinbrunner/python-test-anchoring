@@ -90492,6 +90492,31 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796017444,
+      "command": {
+        "action": "claim",
+        "op": "d971c76c-f7f7-45a2-944a-0716a297ebcd",
+        "session": "4fb743b7-7980-449f-bdbf-e058a1c96d5f",
+        "task": "T078"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 4,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796021044,
+          "progress": "claimed",
+          "session": "4fb743b7-7980-449f-bdbf-e058a1c96d5f",
+          "started_at": 1796017444
+        },
+        "op": "d971c76c-f7f7-45a2-944a-0716a297ebcd",
+        "state": "leased",
+        "submission": null,
+        "task": "T078"
+      }
     }
   ],
   "intake": {
@@ -137125,6 +137150,24 @@
         "task": "_intake"
       }
     },
+    "d971c76c-f7f7-45a2-944a-0716a297ebcd": {
+      "fingerprint": "28c5263b394591baee95f5f35bd631b2e84a3d3dffd48dbea2fca17c8ffe4d3a",
+      "result": {
+        "action": "claim",
+        "epoch": 4,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796021044,
+          "progress": "claimed",
+          "session": "4fb743b7-7980-449f-bdbf-e058a1c96d5f",
+          "started_at": 1796017444
+        },
+        "op": "d971c76c-f7f7-45a2-944a-0716a297ebcd",
+        "state": "leased",
+        "submission": null,
+        "task": "T078"
+      }
+    },
     "d99ab463-3485-49ff-9675-3e7e692cb766": {
       "fingerprint": "678900d0cd8513f373056634eac07d783fd2b58a1c7a8f39ba620cfdc4ca993e",
       "result": {
@@ -151529,19 +151572,25 @@
         "T014",
         "T092"
       ],
-      "epoch": 3,
+      "epoch": 4,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T078",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796021044,
+        "progress": "claimed",
+        "session": "4fb743b7-7980-449f-bdbf-e058a1c96d5f",
+        "started_at": 1796017444
+      },
       "milestone": "M3",
       "priority": "P1",
       "resources": [
         "gpu:ice"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Run the deferred Llama C/D shards after primary A/B"
     },
