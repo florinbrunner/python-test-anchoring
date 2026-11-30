@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from collections.abc import Iterable
 from typing import Any
 
+from .adapter import unique_object
 from .manifest import SEEDS, digest, sha, validate_manifest
 from .native_mistral_backend import MODEL, REVISION, TOKENIZER_VERSION
 
@@ -12,6 +15,10 @@ RUN_ID = "team18-mistral-mbpp-ab-20261130"
 ARMS = ("A", "B")
 EXPECTED_TASKS = 100
 ROWS_PER_TASK = len(ARMS) * len(SEEDS)
+# Exact native tokenizer readback approved with the distinct production scope.
+NATIVE_REVIEW_SHA256 = (
+    "f51dd63616fbdbd956e470ae5f4c5331feb0c516234f232e39b8f65813be8f6c"  # pragma: allowlist secret
+)
 
 
 def native_prompt_contract(tokenizer_sha256: str) -> str:
@@ -69,3 +76,20 @@ def verify_comparator(manifest: dict[str, Any], released_ab_rows: Iterable[dict[
     }
     if actual != expected:
         raise ValueError("Mistral inputs differ from the released exact Llama comparator scope")
+
+
+def verify_rendered_candidate(
+    manifest: dict[str, Any], candidate_raw: bytes, *, tokenizer_sha256: str, environment_sha256: str
+) -> None:
+    """Only the renderer protocol and environment identities complete the reviewed rows."""
+    sha(environment_sha256)
+    if hashlib.sha256(candidate_raw).hexdigest() != NATIVE_REVIEW_SHA256:
+        raise ValueError("Mistral native review candidate bytes changed")
+    candidate = json.loads(candidate_raw, object_pairs_hook=unique_object)
+    candidate["model"] = candidate["model"] | {
+        "chat_template_sha256": native_prompt_contract(tokenizer_sha256),
+        "environment_sha256": environment_sha256,
+    }
+    verify_manifest(manifest)
+    if manifest != candidate:
+        raise ValueError("Mistral production manifest differs from the reviewed native render")
