@@ -96,6 +96,9 @@ def _authorize_records(
     references = approval["evidence"]
     if type(references) is not list or len(references) < 2:
         raise ValueError("reviewed preflight and human/run evidence required")
+    from .mistral_replication import COMPARATOR, NATIVE_REVIEW
+    from .mistral_replication import GATE as MISTRAL_GATE
+
     seen = set()
     preflights = []
     timing = []
@@ -106,7 +109,10 @@ def _authorize_records(
         if ref["path"] in seen:
             raise ValueError("duplicate evidence reference")
         seen.add(ref["path"])
-        evidence, evidence_sha = read_record(root, ref["path"])
+        large_review = gate == MISTRAL_GATE and ref["path"] in {COMPARATOR, NATIVE_REVIEW}
+        evidence, evidence_sha = read_record(
+            root, ref["path"], limit=MANIFEST_LIMIT if large_review else LIMIT
+        )
         if evidence_sha != ref["sha256"]:
             raise ValueError("reviewed evidence changed")
         if type(evidence) is dict and evidence.get("evidence_type") == "compute_preflight":
