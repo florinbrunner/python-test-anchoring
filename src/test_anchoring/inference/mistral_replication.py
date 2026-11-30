@@ -32,8 +32,20 @@ OWNER = f"{GATE}/owner-approval.json"
 PREFLIGHT = f"{GATE}/compute-preflight.json"
 POLICY = f"{GATE}/response-policy.json"
 RELEASE = f"{GATE}/material-release.json"
+ENVIRONMENT = "records/freeze/environment.json"
+NATIVE_FILES = f"{GATE}/native-files-receipt.json"
+GPU_SMOKE = f"{GATE}/gpu-smoke-receipt.json"
 # Pinned approved nonsecret evidence and the complete exact preflight scope.
 OWNER_SHA256 = "3ae4eedf9ffb220ab82866f7be12438fcd533d1e861c07409f7b112286909595"  # pragma: allowlist secret
+ENVIRONMENT_SHA256 = (
+    "91a3f0018cd061107711bf5a1e96d3a5af31554e0c78ab5e91c140cc044dafd0"  # pragma: allowlist secret
+)
+NATIVE_FILES_SHA256 = (
+    "8178d2af97bbbdc74c5ad4b76d6786eeb0d0d7f00761199a9be8cdaca189691a"  # pragma: allowlist secret
+)
+GPU_SMOKE_SHA256 = (
+    "4880be180a5207b1847f7dcfe4f5420e01e10a85890a14c6664e79eff6812854"  # pragma: allowlist secret
+)
 COMPARATOR_SHA256 = (
     "f6eaf75119f468394a16c8af1b13ebd2a16e4d5c2ab15ef30f70a2c3c5dd8c98"  # pragma: allowlist secret
 )
@@ -116,6 +128,43 @@ def verify_rendered_candidate(
         raise ValueError("Mistral production manifest differs from the reviewed native render")
 
 
+def verify_native_qualification(
+    root: Path, references: dict[str, dict[str, str]], runtime: dict[str, Any], model: dict[str, Any]
+) -> None:
+    """Tie the native runtime to the measured file inventory and A100 capability receipt."""
+    from .native_mistral_checkpoint import checkpoint_layout
+    from .response_envelope import pinned
+
+    expected = {
+        ENVIRONMENT: ENVIRONMENT_SHA256,
+        NATIVE_FILES: NATIVE_FILES_SHA256,
+        GPU_SMOKE: GPU_SMOKE_SHA256,
+    }
+    for path, sha256 in expected.items():
+        if references.get(path) != {"path": path, "sha256": sha256}:
+            raise ValueError("Mistral runtime requires the exact environment and qualification evidence")
+    if runtime["environment"] != references[ENVIRONMENT]:
+        raise ValueError("Mistral runtime environment differs from the measured course environment")
+    environment = pinned(root, references[ENVIRONMENT])
+    inventory = pinned(root, references[NATIVE_FILES])
+    smoke = pinned(root, references[GPU_SMOKE])["receipt"]
+    checkpoint = runtime["checkpoint"]
+    checkpoint_layout(checkpoint, model)
+    files = {
+        name: {
+            "bytes": entry["bytes"],
+            "sha256": entry["sha256"],
+            "kind": "lfs" if entry["upstream_algorithm"] == "sha256" else "git",
+            "upstream_oid": entry["upstream_digest"],
+        }
+        for name, entry in inventory["files"].items()
+    }
+    if checkpoint["files"] != files or checkpoint["weights_target"] != inventory["resolved_weights_target"]:
+        raise ValueError("Mistral checkpoint differs from the measured native inventory")
+    if any(environment["packages"].get(package) != version for package, version in smoke["runtime"].items()):
+        raise ValueError("Mistral locked package versions differ from the GPU smoke test")
+
+
 def authorize(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     """Require the separately frozen Mistral approval before either inference or intake."""
     from .adapter import MANIFEST_LIMIT, _authorize_records
@@ -163,6 +212,7 @@ def authorize(root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     verify_comparator(manifest, comparator["requests"])
 
     runtime = pinned(root, references[RUNTIME])
+    verify_native_qualification(root, references, runtime, manifest["model"])
     checkpoint = runtime["checkpoint"]
     review_ref = references[NATIVE_REVIEW]
     if review_ref["sha256"] != NATIVE_REVIEW_SHA256:
