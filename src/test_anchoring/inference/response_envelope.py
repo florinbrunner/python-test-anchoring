@@ -193,8 +193,16 @@ def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
         pinned(root, ref)
     for name in ("config/research.json", "config/models.json"):
         ordinary(root, name)
-    identify = secondary_manifest_digest if "method_id" in manifest else manifest_digest
-    verified, authority = _authorize_records(root, manifest["purpose"], gate, identify)
+    from . import one_block_pilot
+
+    one_block = manifest["run_id"] == one_block_pilot.RUN_ID
+    if one_block != (gate == one_block_pilot.GATE):
+        raise ValueError("Mbpp/135 response must use its distinct generation authorization")
+    if one_block:
+        verified, authority = one_block_pilot.authorize_once(root)
+    else:
+        identify = secondary_manifest_digest if "method_id" in manifest else manifest_digest
+        verified, authority = _authorize_records(root, manifest["purpose"], gate, identify)
     if verified != manifest or authority["authorization_sha256"] != context["authorization"]["sha256"]:
         raise ValueError("original authorization changed")
     if "cd_budget" in authority:
@@ -207,7 +215,7 @@ def _context(root: Path, context: Any) -> tuple[dict[str, Any], dict[str, Any]]:
         if manifest["run_id"] != PARENT_RUN_ID or gate != "config/freeze" or "method_id" in manifest:
             raise ValueError("policy absent from original generation authorization")
         _verify_original_campaign_policy(root, context, approval["evidence"])
-    if "method_id" in manifest:
+    if "method_id" in manifest and not one_block:
         if manifest["version"] == 2:
             if gate != GATE:
                 raise ValueError("fresh panel response must use its separate generation gate")
