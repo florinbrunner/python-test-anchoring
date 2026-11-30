@@ -2997,5 +2997,29 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T096",
+    "title": "Reconcile the exact C/D replacement in Mbpp/135 pilot admission",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T095"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/one_block_pilot.py",
+      "tests/inference/test_one_block_pilot.py",
+      "records/runs/mbpp135-one-block-pilot/readiness.md"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Bind the original C/D job 7408961 terminal timeout and 36 never-attempted slots to the approved one-shot replacement 7414761 through exact prior decision, journal, scheduler and retained reservation evidence. Preserve the real allocated elapsed time, and require independently authenticated charge disposition for the timeout even if its project reservation is absent.",
+      "Require original and replacement rows, count ten earlier and eight successful C/D reservations once, fail closed on missing, substituted, unexplained or excess work, and retain C/D priority. Keep the existing conditional inclusive ceiling and reject a charge that would exceed it. Do not expand compute, retries, or authority.",
+      "Verify exact positive and negative paths using inert metadata. Keep the twelve fixed fresh requests, exact materials, isolated scorer and all submission artifacts as-is. This preparation supplies neither a launch approval nor a job submission."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
