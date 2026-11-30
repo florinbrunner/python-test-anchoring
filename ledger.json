@@ -90966,6 +90966,27 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796029103,
+      "command": {
+        "action": "release",
+        "epoch": 16,
+        "note": "Set the current private report to the integrated results copy with completed C/D and the saved A/B breakdowns, verified replays and layout, and updated the handoff.",
+        "op": "a38fc6c4-c76d-4a75-ba4f-96dec7cef386",
+        "session": "0669734f-8bd0-4f1c-8283-ba171e8c8bb8",
+        "task": "T079"
+      },
+      "result": {
+        "action": "release",
+        "epoch": 16,
+        "lease": null,
+        "op": "a38fc6c4-c76d-4a75-ba4f-96dec7cef386",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
     }
   ],
   "intake": {
@@ -128631,6 +128652,18 @@
         "task": "_review"
       }
     },
+    "a38fc6c4-c76d-4a75-ba4f-96dec7cef386": {
+      "fingerprint": "8d1ef725a8e5efb5fb7dbe7999d0c42ed14bf90b402a378b97695657c85e76d6",
+      "result": {
+        "action": "release",
+        "epoch": 16,
+        "lease": null,
+        "op": "a38fc6c4-c76d-4a75-ba4f-96dec7cef386",
+        "state": "ready",
+        "submission": null,
+        "task": "T079"
+      }
+    },
     "a3c5ed04-c10f-40a3-9f51-d30d0614fd15": {
       "fingerprint": "e68ecf136f8e0cf5d66fbf04808addd8ec97abd2b334e0c5467bc368265d2e97",
       "result": {
@@ -152345,19 +152378,13 @@
       "id": "T079",
       "issue": null,
       "lane": "integration",
-      "lease": {
-        "actor": "florinbrunner",
-        "expires_at": 1796032367,
-        "progress": "claimed",
-        "session": "0669734f-8bd0-4f1c-8283-ba171e8c8bb8",
-        "started_at": 1796028767
-      },
+      "lease": null,
       "milestone": "M4",
       "priority": "P0",
       "resources": [
         "deadline-evidence-package"
       ],
-      "state": "leased",
+      "state": "ready",
       "submission": null,
       "title": "Prepare the December 3 evidence package at the approved cutoff"
     },
