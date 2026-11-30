@@ -90739,6 +90739,31 @@
         },
         "task": "T078"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796021157,
+      "command": {
+        "action": "claim",
+        "op": "96f78e2a-e47d-43f2-b87e-cc10216fa815",
+        "session": "7ea3918c-27a3-46d5-be55-2112cc0ba5cc",
+        "task": "T079"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 14,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796024757,
+          "progress": "claimed",
+          "session": "7ea3918c-27a3-46d5-be55-2112cc0ba5cc",
+          "started_at": 1796021157
+        },
+        "op": "96f78e2a-e47d-43f2-b87e-cc10216fa815",
+        "state": "leased",
+        "submission": null,
+        "task": "T079"
+      }
     }
   ],
   "intake": {
@@ -125617,6 +125642,24 @@
         "task": "T096"
       }
     },
+    "96f78e2a-e47d-43f2-b87e-cc10216fa815": {
+      "fingerprint": "d7f8719ccaef64601354894f1b912140dc03d607e2e9fb570786090aa12be469",
+      "result": {
+        "action": "claim",
+        "epoch": 14,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796024757,
+          "progress": "claimed",
+          "session": "7ea3918c-27a3-46d5-be55-2112cc0ba5cc",
+          "started_at": 1796021157
+        },
+        "op": "96f78e2a-e47d-43f2-b87e-cc10216fa815",
+        "state": "leased",
+        "submission": null,
+        "task": "T079"
+      }
+    },
     "970b4519-0dfa-4c72-b449-9f390ec47591": {
       "fingerprint": "a2f4609ca6ad06b910ce353902a34497168ddb8d2f9003a3548e672551674a8d",
       "result": {
@@ -151971,19 +152014,25 @@
         "T042",
         "T075"
       ],
-      "epoch": 13,
+      "epoch": 14,
       "gate": null,
       "human_owner": "Florin",
       "id": "T079",
       "issue": null,
       "lane": "integration",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796024757,
+        "progress": "claimed",
+        "session": "7ea3918c-27a3-46d5-be55-2112cc0ba5cc",
+        "started_at": 1796021157
+      },
       "milestone": "M4",
       "priority": "P0",
       "resources": [
         "deadline-evidence-package"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare the December 3 evidence package at the approved cutoff"
     },
