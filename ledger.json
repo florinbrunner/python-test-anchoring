@@ -3697,6 +3697,48 @@
         },
         "task": "_review"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796080364,
+      "command": {
+        "action": "complete",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e8cb1f01-980f-4f3f-bd16-acaa25eed1c9",
+          "base": "main",
+          "epoch": 1,
+          "head": "0736c9658b15e66ac2182271843dd8a47dbabaf2",
+          "merge_commit": "7ac5d6d5fc816eb4471fbeab4180155393b25768",
+          "merged": true,
+          "pr": 259,
+          "same_repository": true,
+          "state": "closed",
+          "task": "T097"
+        },
+        "op": "6f775307-3d68-4731-844d-ca80cfb4abf9",
+        "pr": 259,
+        "task": "T097"
+      },
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796082335,
+          "progress": "Local d65c008 adds exact terminal release, split evaluator admission, and fixed 600-cell replay. Readback rejects five altered scopes; both real archived image/material preflights and 36 existing tests passed. Separate complete inert replay and independent source review underway. No activation.",
+          "session": "e8cb1f01-980f-4f3f-bd16-acaa25eed1c9",
+          "started_at": 1796074381
+        },
+        "op": "6f775307-3d68-4731-844d-ca80cfb4abf9",
+        "state": "done",
+        "submission": {
+          "head": "0736c9658b15e66ac2182271843dd8a47dbabaf2",
+          "pr": 259,
+          "submitted_at": 1796079735
+        },
+        "task": "T097"
+      }
     }
   ],
   "intake": {
@@ -30810,6 +30852,28 @@
         "state": "leased",
         "submission": null,
         "task": "T078"
+      }
+    },
+    "6f775307-3d68-4731-844d-ca80cfb4abf9": {
+      "fingerprint": "c42f8870ea0ff97ef2266192ad5078728c2d2c45d3ca0953b1af724a710992e4",
+      "result": {
+        "action": "complete",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796082335,
+          "progress": "Local d65c008 adds exact terminal release, split evaluator admission, and fixed 600-cell replay. Readback rejects five altered scopes; both real archived image/material preflights and 36 existing tests passed. Separate complete inert replay and independent source review underway. No activation.",
+          "session": "e8cb1f01-980f-4f3f-bd16-acaa25eed1c9",
+          "started_at": 1796074381
+        },
+        "op": "6f775307-3d68-4731-844d-ca80cfb4abf9",
+        "state": "done",
+        "submission": {
+          "head": "0736c9658b15e66ac2182271843dd8a47dbabaf2",
+          "pr": 259,
+          "submitted_at": 1796079735
+        },
+        "task": "T097"
       }
     },
     "6faa90d6-81ac-4b5f-a718-8cdb21bdcf3c": {
@@ -66630,10 +66694,11 @@
         "session": "e8cb1f01-980f-4f3f-bd16-acaa25eed1c9",
         "started_at": 1796074381
       },
+      "merge_commit": "7ac5d6d5fc816eb4471fbeab4180155393b25768",
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "review",
+      "state": "done",
       "submission": {
         "head": "0736c9658b15e66ac2182271843dd8a47dbabaf2",
         "pr": 259,
