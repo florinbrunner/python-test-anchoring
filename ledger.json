@@ -90542,6 +90542,50 @@
         "submission": null,
         "task": "T079"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796017607,
+      "command": {
+        "action": "submit",
+        "epoch": 4,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "4fb743b7-7980-449f-bdbf-e058a1c96d5f",
+          "base": "main",
+          "epoch": 4,
+          "head": "3b5b19228d09b2121f62b4e9dc8e605addc6aca6",
+          "merge_commit": "837a524c91c3bc753c42743060d2d1d47afe4f08",
+          "merged": false,
+          "pr": 256,
+          "same_repository": true,
+          "state": "open",
+          "task": "T078"
+        },
+        "op": "1fc70074-3d6a-4763-b71b-3d5710f8de42",
+        "pr": 256,
+        "session": "4fb743b7-7980-449f-bdbf-e058a1c96d5f",
+        "task": "T078"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 4,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796021044,
+          "progress": "claimed",
+          "session": "4fb743b7-7980-449f-bdbf-e058a1c96d5f",
+          "started_at": 1796017444
+        },
+        "op": "1fc70074-3d6a-4763-b71b-3d5710f8de42",
+        "state": "review",
+        "submission": {
+          "head": "3b5b19228d09b2121f62b4e9dc8e605addc6aca6",
+          "pr": 256,
+          "submitted_at": 1796017607
+        },
+        "task": "T078"
+      }
     }
   ],
   "intake": {
@@ -99100,6 +99144,28 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "1fc70074-3d6a-4763-b71b-3d5710f8de42": {
+      "fingerprint": "17db3a3a5107e59789042a57458b32e746cc79dc4d79fdb720335275ce85d0c4",
+      "result": {
+        "action": "submit",
+        "epoch": 4,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796021044,
+          "progress": "claimed",
+          "session": "4fb743b7-7980-449f-bdbf-e058a1c96d5f",
+          "started_at": 1796017444
+        },
+        "op": "1fc70074-3d6a-4763-b71b-3d5710f8de42",
+        "state": "review",
+        "submission": {
+          "head": "3b5b19228d09b2121f62b4e9dc8e605addc6aca6",
+          "pr": 256,
+          "submitted_at": 1796017607
+        },
+        "task": "T078"
       }
     },
     "1ff29d9c-25b5-44b5-bf6b-4c39fa849e17": {
@@ -151633,8 +151699,12 @@
       "resources": [
         "gpu:ice"
       ],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "3b5b19228d09b2121f62b4e9dc8e605addc6aca6",
+        "pr": 256,
+        "submitted_at": 1796017607
+      },
       "title": "Run the deferred Llama C/D shards after primary A/B"
     },
     "T079": {
