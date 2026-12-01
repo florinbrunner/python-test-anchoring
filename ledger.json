@@ -6930,6 +6930,50 @@
         "submission": null,
         "task": "T099"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796088976,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "21b110b4-bfdc-4436-bb55-d0116f1e0586",
+          "base": "main",
+          "epoch": null,
+          "head": "f3a80df05ec49b901c72b26ac158a3cd11f95eab",
+          "merge_commit": null,
+          "merged": false,
+          "pr": 261,
+          "same_repository": true,
+          "state": "open",
+          "task": "T099"
+        },
+        "op": "a4446bc5-9806-4c28-ba0c-5d09b3ff8503",
+        "pr": 261,
+        "session": "21b110b4-bfdc-4436-bb55-d0116f1e0586",
+        "task": "T099"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796092540,
+          "progress": "claimed",
+          "session": "21b110b4-bfdc-4436-bb55-d0116f1e0586",
+          "started_at": 1796088940
+        },
+        "op": "a4446bc5-9806-4c28-ba0c-5d09b3ff8503",
+        "state": "review",
+        "submission": {
+          "head": "f3a80df05ec49b901c72b26ac158a3cd11f95eab",
+          "pr": 261,
+          "submitted_at": 1796088976
+        },
+        "task": "T099"
+      }
     }
   ],
   "intake": {
@@ -45358,6 +45402,28 @@
         "task": "T030"
       }
     },
+    "a4446bc5-9806-4c28-ba0c-5d09b3ff8503": {
+      "fingerprint": "092df70a5ee135ef62d0302b77ff8311ee4d4607bd714c49ee486f553aab97b3",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796092540,
+          "progress": "claimed",
+          "session": "21b110b4-bfdc-4436-bb55-d0116f1e0586",
+          "started_at": 1796088940
+        },
+        "op": "a4446bc5-9806-4c28-ba0c-5d09b3ff8503",
+        "state": "review",
+        "submission": {
+          "head": "f3a80df05ec49b901c72b26ac158a3cd11f95eab",
+          "pr": 261,
+          "submitted_at": 1796088976
+        },
+        "task": "T099"
+      }
+    },
     "a4522f7c-6875-4e46-8878-b3d27bb5c601": {
       "fingerprint": "42d03edb8f7e8b9c846082f40fd2730be04e905d3d07acde9294bd4e7b32b697",
       "result": {
@@ -70012,8 +70078,12 @@
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "f3a80df05ec49b901c72b26ac158a3cd11f95eab",
+        "pr": 261,
+        "submitted_at": 1796088976
+      },
       "title": "Bind the approved Mistral launch-timing amendment"
     }
   }
