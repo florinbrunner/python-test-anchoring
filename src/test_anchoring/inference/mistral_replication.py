@@ -40,6 +40,10 @@ GPU_SMOKE = f"{GATE}/gpu-smoke-receipt.json"
 PACE_ACCOUNTING = f"{GATE}/pace-accounting.json"
 PREDECESSORS = f"{GATE}/predecessor-inventory.json"
 FORECAST = f"{GATE}/reviewed-end-to-end-forecast.json"
+OWNER_TIMING = f"{GATE}/owner-launch-timing-decision.json"
+OWNER_TIMING_SHA256 = (
+    "3d9b3f621327666f8f5b4209fb0f878c5fb0925458088011bcfe5b6c064a6c91"  # pragma: allowlist secret
+)
 # Pinned approved nonsecret evidence and the complete exact preflight scope.
 OWNER_SHA256 = "3ae4eedf9ffb220ab82866f7be12438fcd533d1e861c07409f7b112286909595"  # pragma: allowlist secret
 ENVIRONMENT_SHA256 = (
@@ -266,7 +270,7 @@ def verify_launch_budget(
     predecessor_ref = {"path": PREDECESSORS, "sha256": PREDECESSORS_SHA256}
     if (
         refs.get(PREDECESSORS) != predecessor_ref
-        or not {PREFLIGHT, PACE_ACCOUNTING, FORECAST} <= refs.keys()
+        or not {PREFLIGHT, PACE_ACCOUNTING} <= refs.keys()
         or budget["version"] != 2
         or budget["total_gpu_seconds"] != 135015
         or budget["prior_gpu_seconds"] != 5415
@@ -284,7 +288,6 @@ def verify_launch_budget(
     preflight = pinned(root, refs[PREFLIGHT])
     if (
         preflight.get("pace_accounting") != refs[PACE_ACCOUNTING]
-        or preflight.get("forecast") != refs[FORECAST]
         or preflight.get("budget") != runtime["budget"]
         or preflight.get("shards") != runtime["shards"]
         or preflight.get("attempts_per_allocation") != 1
@@ -339,6 +342,36 @@ def verify_launch_budget(
         or not 0 < smoke["elapsed_seconds"] <= 1800
     ):
         raise ValueError("Mistral account must include the exact completed A100 smoke within its limit")
+    verify_launch_timing(root, refs, preflight, go)
+
+
+def verify_launch_timing(root: Path, refs: dict[str, Any], preflight: dict[str, Any], go: int) -> None:
+    """Accept a reviewed forecast or the exact owner amendment for this run."""
+    from .response_envelope import pinned
+
+    if OWNER_TIMING in refs or "owner_launch_timing" in preflight:
+        expected = {"path": OWNER_TIMING, "sha256": OWNER_TIMING_SHA256}
+        if (
+            refs.get(OWNER_TIMING) != expected
+            or preflight.get("owner_launch_timing") != expected
+            or FORECAST in refs
+            or "forecast" in preflight
+            or "verified_complete_by" in preflight
+        ):
+            raise ValueError("Mistral revised launch timing requires the exact owner amendment alone")
+        decision = pinned(root, expected)
+        if (
+            decision["run_id"] != RUN_ID
+            or decision["decision"] != "launch_without_verified_completion_forecast"
+            or decision["manifest_sha256"] != preflight["manifest"]["sha256"]
+            or decision["prior_owner_approval_sha256"] != preflight["owner_approval_sha256"]
+            or decision["inclusion_cutoff"] != preflight["scope_complete_by"]
+            or decision["inclusion_cutoff"] != INCLUSION
+        ):
+            raise ValueError("Mistral owner timing amendment does not bind this launch")
+        return
+    if FORECAST not in refs or preflight.get("forecast") != refs[FORECAST]:
+        raise ValueError("Mistral launch requires exact timing evidence")
     forecast = pinned(root, refs[FORECAST])
     finish = forecast.get("verified_complete_by")
     if (

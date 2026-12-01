@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -124,3 +125,48 @@ class MistralPreflightTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "production approval is not yet effective"),
             ):
                 mistral.authorize(Path.cwd(), live=True)
+
+    def test_revised_owner_timing_binds_the_manifest_and_rejects_stale_or_mixed_evidence(self) -> None:
+        manifest = {"path": mistral.MANIFEST, "sha256": "a" * 64}
+        decision = {
+            "run_id": mistral.RUN_ID,
+            "decision": "launch_without_verified_completion_forecast",
+            "manifest_sha256": manifest["sha256"],
+            "prior_owner_approval_sha256": mistral.OWNER_SHA256,
+            "inclusion_cutoff": mistral.INCLUSION,
+        }
+        raw = json.dumps(decision).encode()
+        reference = {"path": mistral.OWNER_TIMING, "sha256": hashlib.sha256(raw).hexdigest()}
+        preflight = {
+            "owner_launch_timing": reference,
+            "manifest": manifest,
+            "owner_approval_sha256": mistral.OWNER_SHA256,
+            "scope_complete_by": mistral.INCLUSION,
+        }
+        refs = {mistral.OWNER_TIMING: reference}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            timing = root / mistral.OWNER_TIMING
+            timing.parent.mkdir(parents=True)
+            timing.write_bytes(raw)
+            with patch.object(mistral, "OWNER_TIMING_SHA256", reference["sha256"]):
+                mistral.verify_launch_timing(root, refs, preflight, mistral.GO_NO_GO)
+                for evidence, fields, error in (
+                    ({}, preflight, "requires the exact owner amendment"),
+                    (refs, preflight | {"forecast": {}}, "requires the exact owner amendment"),
+                    (
+                        refs | {mistral.FORECAST: {}},
+                        preflight,
+                        "requires the exact owner amendment",
+                    ),
+                    (
+                        refs,
+                        preflight | {"scope_complete_by": mistral.INCLUSION + 1},
+                        "does not bind this launch",
+                    ),
+                ):
+                    with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                        mistral.verify_launch_timing(root, evidence, fields, mistral.GO_NO_GO)
+                timing.write_bytes(raw + b"\n")
+                with self.assertRaisesRegex(ValueError, "size/hash mismatch"):
+                    mistral.verify_launch_timing(root, refs, preflight, mistral.GO_NO_GO)
