@@ -8533,6 +8533,31 @@
         "op": "b31ea01d-6688-4ae3-8a93-43068e7d92bd",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796132247,
+      "command": {
+        "action": "claim",
+        "op": "5032b2d5-0a75-440c-8617-06f82e1a4114",
+        "session": "782c42fe-4b6d-4d2f-a59f-251b4ceeef57",
+        "task": "T098"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796135847,
+          "progress": "claimed",
+          "session": "782c42fe-4b6d-4d2f-a59f-251b4ceeef57",
+          "started_at": 1796132247
+        },
+        "op": "5032b2d5-0a75-440c-8617-06f82e1a4114",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -28475,6 +28500,24 @@
         "op": "50256aa8-c9ca-4c86-9854-0eaca153af7e",
         "task": "_catalog",
         "task_count": 23
+      }
+    },
+    "5032b2d5-0a75-440c-8617-06f82e1a4114": {
+      "fingerprint": "5f27ea37427bce9d582cfbc2111d33a5dbd949c3371c58a13a009c3772639e43",
+      "result": {
+        "action": "claim",
+        "epoch": 2,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796135847,
+          "progress": "claimed",
+          "session": "782c42fe-4b6d-4d2f-a59f-251b4ceeef57",
+          "started_at": 1796132247
+        },
+        "op": "5032b2d5-0a75-440c-8617-06f82e1a4114",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
       }
     },
     "503ff54b-45a0-464e-9860-d9a7a6a14051": {
@@ -72483,7 +72526,7 @@
         "T097",
         "T099"
       ],
-      "epoch": 1,
+      "epoch": 2,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T098",
@@ -72491,10 +72534,10 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796115282,
-        "progress": "Read-only PACE watch is current through December 1 08:13:30 UTC. Exactly 36 original requests retain the completed independently reviewed snapshot. No further terminal receipt or release is available; ready local verifier and assessment are unchanged.",
-        "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
-        "started_at": 1796093682
+        "expires_at": 1796135847,
+        "progress": "claimed",
+        "session": "782c42fe-4b6d-4d2f-a59f-251b4ceeef57",
+        "started_at": 1796132247
       },
       "milestone": "M3",
       "priority": "P2",
