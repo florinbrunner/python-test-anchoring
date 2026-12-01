@@ -8689,6 +8689,31 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796157215,
+      "command": {
+        "action": "claim",
+        "op": "a39abf23-128d-4d70-8c58-367fa2d50e2f",
+        "session": "3f558f20-c0ff-4935-ab6b-ddaff9c690fb",
+        "task": "T098"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 5,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796160815,
+          "progress": "claimed",
+          "session": "3f558f20-c0ff-4935-ab6b-ddaff9c690fb",
+          "started_at": 1796157215
+        },
+        "op": "a39abf23-128d-4d70-8c58-367fa2d50e2f",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -47451,6 +47476,24 @@
         "task": "T079"
       }
     },
+    "a39abf23-128d-4d70-8c58-367fa2d50e2f": {
+      "fingerprint": "9b9130e60b3ed0b974cf22dd256d65088baec1480866bf8400de988036654692",
+      "result": {
+        "action": "claim",
+        "epoch": 5,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796160815,
+          "progress": "claimed",
+          "session": "3f558f20-c0ff-4935-ab6b-ddaff9c690fb",
+          "started_at": 1796157215
+        },
+        "op": "a39abf23-128d-4d70-8c58-367fa2d50e2f",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
+    },
     "a3c5ed04-c10f-40a3-9f51-d30d0614fd15": {
       "fingerprint": "e68ecf136f8e0cf5d66fbf04808addd8ec97abd2b334e0c5467bc368265d2e97",
       "result": {
@@ -72747,7 +72790,7 @@
         "T097",
         "T099"
       ],
-      "epoch": 4,
+      "epoch": 5,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T098",
@@ -72755,10 +72798,10 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796154346,
-        "progress": "Original allocation 7446358 completed exit 0 in 625 seconds. Independently verified all 36 original releases and exact no-execution assessment; official snapshot e0d5dc414b56e7186bc9d691f50e85f4bf20a42d5ec454b142c1087dd0638d15 retained in scored/04-standard. Next checkout clean; no new generation.",
-        "session": "3e80af34-eca5-417e-98b3-84bfdb90302d",
-        "started_at": 1796149929
+        "expires_at": 1796160815,
+        "progress": "claimed",
+        "session": "3f558f20-c0ff-4935-ab6b-ddaff9c690fb",
+        "started_at": 1796157215
       },
       "milestone": "M3",
       "priority": "P2",
