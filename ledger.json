@@ -8585,6 +8585,31 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796137397,
+      "command": {
+        "action": "claim",
+        "op": "136b9038-963e-4ced-8a8a-e79f6a5c9e94",
+        "session": "ba2eebf1-df1d-49b7-bdc7-a7adb247a4df",
+        "task": "T098"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 3,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796140997,
+          "progress": "claimed",
+          "session": "ba2eebf1-df1d-49b7-bdc7-a7adb247a4df",
+          "started_at": 1796137397
+        },
+        "op": "136b9038-963e-4ced-8a8a-e79f6a5c9e94",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -14442,6 +14467,24 @@
         },
         "op": "133d7507-11c4-4184-84ee-5ccfab581232",
         "task": "_intake"
+      }
+    },
+    "136b9038-963e-4ced-8a8a-e79f6a5c9e94": {
+      "fingerprint": "89354574fed88051634e7655e6ad96d339d47b3bfb3a6d196482993b259af40c",
+      "result": {
+        "action": "claim",
+        "epoch": 3,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796140997,
+          "progress": "claimed",
+          "session": "ba2eebf1-df1d-49b7-bdc7-a7adb247a4df",
+          "started_at": 1796137397
+        },
+        "op": "136b9038-963e-4ced-8a8a-e79f6a5c9e94",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
       }
     },
     "1381302e-dab1-4d98-8063-946e7987c339": {
@@ -72571,7 +72614,7 @@
         "T097",
         "T099"
       ],
-      "epoch": 2,
+      "epoch": 3,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T098",
@@ -72579,10 +72622,10 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796136403,
-        "progress": "Original allocation 7446356 completed exit 0 in 481 seconds. All 36 originals independently released, assessed and replayed; exact snapshot 868b43567166792ba9a0f798b70690cd1815a92eee5171c79c6fbdee5df05be4 retained under scored/02-standard. Verified 72 of the 600 cells are now in retained official snapshots. Clean next assessment checkout and one read-only watcher remain.",
-        "session": "782c42fe-4b6d-4d2f-a59f-251b4ceeef57",
-        "started_at": 1796132247
+        "expires_at": 1796140997,
+        "progress": "claimed",
+        "session": "ba2eebf1-df1d-49b7-bdc7-a7adb247a4df",
+        "started_at": 1796137397
       },
       "milestone": "M3",
       "priority": "P2",
