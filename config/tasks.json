@@ -3063,7 +3063,8 @@
     "human_owner": "Christopher",
     "priority": "P2",
     "depends_on": [
-      "T097"
+      "T097",
+      "T099"
     ],
     "allowed_paths": [
       "records/runs/mistral-held-out-ab/**",
@@ -3073,10 +3074,31 @@
       "gpu:ice"
     ],
     "acceptance": [
-      "At the December 1 noon ET go/no-go, require independent exact T097 review, the sealed 600-cell production manifest and runtime, fresh PACE accounting, and a credible completion forecast for generation, isolated scoring, independent verification and replay by December 2 noon ET. Bind the November 30 conditional owner approval to the exact production scope. Allow up to 17 serial one-hour A100 allocations with 8 CPUs and 32 GiB, one attempt each, 61,200 additional GPU-seconds and a 135,015 inclusive cap only if fresh accounting verifies the 73,815 GPU-second baseline. If any condition fails, defer Mistral. The December 1 noon ET Llama evidence cutoff and December 3 delivery remain independent.",
+      "By December 1 noon ET, require exact reviewed production scope, the sealed 600-cell manifest and runtime, fresh PACE accounting, and the bound November 30 owner approvals. Florin's November 30 launch-timing amendment allows starting without a verified completion forecast. Allow up to 17 serial one-hour A100 allocations with 8 CPUs and 32 GiB, one attempt each, 61,200 additional GPU-seconds and a 135,015 inclusive cap only if fresh accounting verifies the 73,815 GPU-second baseline. Include the Mistral result only if all 600 cells are released, scored and independently replayed by December 2 noon ET. The December 1 noon ET Llama cutoff and December 3 delivery remain independent.",
       "Retain exactly all 600 distinct expected Mistral A/B cells under the frozen task versions, native token IDs, settings, scoring and attribution. Preserve raw results, release and isolation, all allocated charges, and missing or unresolved cells. Independently verify scoring and clean replay before reporting a separate Mistral estimate. Preserve the broader T016 plan and never duplicate a completed exact cell."
     ],
-    "gate": "Exact Mistral approval and December 1 noon ET go/no-go for completion by December 2 noon ET",
+    "gate": "Exact Mistral launch authority and fresh PACE accounting by December 1 noon ET",
+    "milestone": "M3",
+    "issue": null
+  },
+  {
+    "id": "T099",
+    "title": "Bind the approved Mistral launch-timing amendment",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T097"
+    ],
+    "allowed_paths": [
+      "src/test_anchoring/inference/mistral_replication.py",
+      "tests/inference/test_native_mistral_checkpoint.py"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Bind the November 30 owner timing amendment to the exact T098 run, original approval and December 2 noon ET inclusion cutoff, allowing launch without a verified completion forecast. Preserve the existing exact scope, resource limits, launch window, expiry, admission and release checks. Independently review the bound evidence and verify rejection of missing or changed approval with inert tests. This task grants no separate allocation authority."
+    ],
+    "gate": null,
     "milestone": "M3",
     "issue": null
   }
