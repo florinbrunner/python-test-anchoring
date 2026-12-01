@@ -8766,6 +8766,83 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796169311,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 20,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "aa3cf218f6ec92b8be3f9b762d55b841fdf25ca27da67440ec6b30bd4a9c266e",
+              "id": "issue:20",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "992dbe246137f4e54e7c548d67c23fc40e29e120888bf9fba58312c2ba406272",
+              "id": 7292447468,
+              "updated_at": "2026-12-01T02:00:29Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20#issuecomment-7292447468"
+            },
+            {
+              "author": "florinbrunner",
+              "hash": "1b4acc29f998295bec067bbfb9788a741112f0b109f2ff77ddf6b7ff2c4463d7",
+              "id": 7329884717,
+              "updated_at": "2026-12-01T23:53:00Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20#issuecomment-7329884717"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20",
+          "version": "fad4569cd1977b6e90c0307b5ea26551d31a728a6fc2899fccfdfc792d6477da"
+        },
+        "issue": 20,
+        "op": "2b2a17a1-5806-4bbe-a9df-4384f7e65eaa",
+        "session": "3bf6bceb-3898-4964-a17d-16d0f28dec85",
+        "task": "_intake",
+        "version": "fad4569cd1977b6e90c0307b5ea26551d31a728a6fc2899fccfdfc792d6477da"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1796170211,
+            "session": "3bf6bceb-3898-4964-a17d-16d0f28dec85",
+            "version": "fad4569cd1977b6e90c0307b5ea26551d31a728a6fc2899fccfdfc792d6477da"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1796090566,
+            "disposition": "waiting",
+            "issue": 20,
+            "note": "Verified the three authorized private draft uploads and their links in the existing agent handoff, comment 7292447468. Byte-verification receipt SHA b3f775c7021a3cb4621875a378f3cc692b8ceafe316863d54ac0299d633fbfa1. Await direct teammate Appendix B confirmations, recording, and a playback-tested URL.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "aa3cf218f6ec92b8be3f9b762d55b841fdf25ca27da67440ec6b30bd4a9c266e",
+                "id": "issue:20",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "992dbe246137f4e54e7c548d67c23fc40e29e120888bf9fba58312c2ba406272",
+                "id": 7292447468,
+                "updated_at": "2026-12-01T02:00:29Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20#issuecomment-7292447468"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20",
+            "version": "65572c482d0bae17165ede87a7ddea33de443d66bc827c572ca26893129190ba"
+          }
+        },
+        "op": "2b2a17a1-5806-4bbe-a9df-4384f7e65eaa",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -9715,8 +9792,13 @@
       }
     },
     "20": {
-      "epoch": 3,
-      "lease": null,
+      "epoch": 4,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796170211,
+        "session": "3bf6bceb-3898-4964-a17d-16d0f28dec85",
+        "version": "fad4569cd1977b6e90c0307b5ea26551d31a728a6fc2899fccfdfc792d6477da"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1796090566,
@@ -21334,6 +21416,47 @@
         "state": "leased",
         "submission": null,
         "task": "T011"
+      }
+    },
+    "2b2a17a1-5806-4bbe-a9df-4384f7e65eaa": {
+      "fingerprint": "7c3032baa9ab975fa12d87935696c7dc93f63a71ad29b5e9e9cbb3e60083ec9f",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 4,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1796170211,
+            "session": "3bf6bceb-3898-4964-a17d-16d0f28dec85",
+            "version": "fad4569cd1977b6e90c0307b5ea26551d31a728a6fc2899fccfdfc792d6477da"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1796090566,
+            "disposition": "waiting",
+            "issue": 20,
+            "note": "Verified the three authorized private draft uploads and their links in the existing agent handoff, comment 7292447468. Byte-verification receipt SHA b3f775c7021a3cb4621875a378f3cc692b8ceafe316863d54ac0299d633fbfa1. Await direct teammate Appendix B confirmations, recording, and a playback-tested URL.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "aa3cf218f6ec92b8be3f9b762d55b841fdf25ca27da67440ec6b30bd4a9c266e",
+                "id": "issue:20",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20"
+              },
+              {
+                "author": "florinbrunner",
+                "hash": "992dbe246137f4e54e7c548d67c23fc40e29e120888bf9fba58312c2ba406272",
+                "id": 7292447468,
+                "updated_at": "2026-12-01T02:00:29Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20#issuecomment-7292447468"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/20",
+            "version": "65572c482d0bae17165ede87a7ddea33de443d66bc827c572ca26893129190ba"
+          }
+        },
+        "op": "2b2a17a1-5806-4bbe-a9df-4384f7e65eaa",
+        "task": "_intake"
       }
     },
     "2b3407c6-1b53-41c9-bccc-6356089bc29b": {
