@@ -7684,6 +7684,33 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796101313,
+      "command": {
+        "action": "renew",
+        "epoch": 1,
+        "note": "Authenticated watcher recovered. Independently checked intake verifier SHA 22ce2988 retry and isolation from a separate invalid archive with inert fixtures. Release verifier continues waiting for exact job receipts. No scoring starts before genuine reviewed release.",
+        "op": "69ccc0ec-28ca-4a9e-9001-814731ebdba0",
+        "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+        "task": "T098"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796104913,
+          "progress": "Authenticated watcher recovered. Independently checked intake verifier SHA 22ce2988 retry and isolation from a separate invalid archive with inert fixtures. Release verifier continues waiting for exact job receipts. No scoring starts before genuine reviewed release.",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "69ccc0ec-28ca-4a9e-9001-814731ebdba0",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -33777,6 +33804,24 @@
           "submitted_at": 1794340979
         },
         "task": "T039"
+      }
+    },
+    "69ccc0ec-28ca-4a9e-9001-814731ebdba0": {
+      "fingerprint": "cecac82e8842215a1b0ed11876cd667354385ced5317566a667f48cde1ce9ccf",
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796104913,
+          "progress": "Authenticated watcher recovered. Independently checked intake verifier SHA 22ce2988 retry and isolation from a separate invalid archive with inert fixtures. Release verifier continues waiting for exact job receipts. No scoring starts before genuine reviewed release.",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "69ccc0ec-28ca-4a9e-9001-814731ebdba0",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
       }
     },
     "6a0d1859-9d54-48de-b9e0-75b3ff489e3b": {
@@ -71161,8 +71206,8 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796103132,
-        "progress": "Exact standard and Mbpp/56 v2 assessor preparation passed in isolation-free inert fixtures. Verified the unexpected local ENOSPC interruption occurred before any batch transfer. Independently tested recovered status writes and partial terminal archive pairing; single reconnect is with the owner in the readiness lane. Await fresh terminal evidence.",
+        "expires_at": 1796104913,
+        "progress": "Authenticated watcher recovered. Independently checked intake verifier SHA 22ce2988 retry and isolation from a separate invalid archive with inert fixtures. Release verifier continues waiting for exact job receipts. No scoring starts before genuine reviewed release.",
         "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
         "started_at": 1796093682
       },
