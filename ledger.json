@@ -7738,6 +7738,33 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796105746,
+      "command": {
+        "action": "renew",
+        "epoch": 1,
+        "note": "Fresh authenticated December 1 06:14:55 UTC readback: all 17 original allocations pending; first QOSGrpGRES then dependencies. Intake empty. Reviewed local release verification and bounded assessment preparation await the first completed eligible allocation.",
+        "op": "1bd21cd9-a9a6-4f37-a2f1-40627156d145",
+        "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+        "task": "T098"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796109346,
+          "progress": "Fresh authenticated December 1 06:14:55 UTC readback: all 17 original allocations pending; first QOSGrpGRES then dependencies. Intake empty. Reviewed local release verification and bounded assessment preparation await the first completed eligible allocation.",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "1bd21cd9-a9a6-4f37-a2f1-40627156d145",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -15406,6 +15433,24 @@
           "submitted_at": 1794024648
         },
         "task": "T002"
+      }
+    },
+    "1bd21cd9-a9a6-4f37-a2f1-40627156d145": {
+      "fingerprint": "b24f8e1b1269a4a511aacbb2ee9ad194db5f196da5c37b7c4760a57094bdedb6",
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796109346,
+          "progress": "Fresh authenticated December 1 06:14:55 UTC readback: all 17 original allocations pending; first QOSGrpGRES then dependencies. Intake empty. Reviewed local release verification and bounded assessment preparation await the first completed eligible allocation.",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "1bd21cd9-a9a6-4f37-a2f1-40627156d145",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
       }
     },
     "1c190168-4848-4da9-9c0a-066cdc8fcdd5": {
@@ -71251,8 +71296,8 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796108281,
-        "progress": "Rearmed the independently pinned first-release verifier and checked the single authenticated watch through Dec 1 05:56 UTC. All 17 remain pending, no terminal archive or evaluation activity. Parent authority preserved for the original job IDs only.",
+        "expires_at": 1796109346,
+        "progress": "Fresh authenticated December 1 06:14:55 UTC readback: all 17 original allocations pending; first QOSGrpGRES then dependencies. Intake empty. Reviewed local release verification and bounded assessment preparation await the first completed eligible allocation.",
         "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
         "started_at": 1796093682
       },
