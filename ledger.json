@@ -7900,6 +7900,33 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796112077,
+      "command": {
+        "action": "renew",
+        "epoch": 1,
+        "note": "Existing authenticated PACE watcher has fresh consecutive samples through 07:59:59 UTC. 7446355 completed and independently scored; later originals pending. Exact release intake continues with no new activation.",
+        "op": "7e04ebc0-62f3-4d83-8a1b-58e8c911197c",
+        "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+        "task": "T098"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796115282,
+          "progress": "Existing authenticated PACE watcher has fresh consecutive samples through 07:59:59 UTC. 7446355 completed and independently scored; later originals pending. Exact release intake continues with no new activation.",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "7e04ebc0-62f3-4d83-8a1b-58e8c911197c",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -38588,6 +38615,24 @@
         "state": "ready",
         "submission": null,
         "task": "T068"
+      }
+    },
+    "7e04ebc0-62f3-4d83-8a1b-58e8c911197c": {
+      "fingerprint": "122d1dcd998e49a12f5d3f58a1d6c461efc1040e3d64ba55968234351541d5d5",
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796115282,
+          "progress": "Existing authenticated PACE watcher has fresh consecutive samples through 07:59:59 UTC. 7446355 completed and independently scored; later originals pending. Exact release intake continues with no new activation.",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "7e04ebc0-62f3-4d83-8a1b-58e8c911197c",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
       }
     },
     "7e0e7096-8dba-4fac-b3d8-54592038eff8": {
@@ -71521,8 +71566,8 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796114754,
-        "progress": "Authenticated watcher remains live at 07:43:29 UTC. Independently scored original 7446355 retained. Sixteen later originals awaiting PACE dispatch and no new receipt custody yet. Ready intake and scorer do not resubmit.",
+        "expires_at": 1796115282,
+        "progress": "Existing authenticated PACE watcher has fresh consecutive samples through 07:59:59 UTC. 7446355 completed and independently scored; later originals pending. Exact release intake continues with no new activation.",
         "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
         "started_at": 1796093682
       },
