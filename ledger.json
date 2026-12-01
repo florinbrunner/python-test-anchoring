@@ -6905,6 +6905,31 @@
         "task": "_catalog",
         "task_count": 99
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796088940,
+      "command": {
+        "action": "claim",
+        "op": "3550d48f-3b64-4111-922d-48a3f9aa2326",
+        "session": "21b110b4-bfdc-4436-bb55-d0116f1e0586",
+        "task": "T099"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796092540,
+          "progress": "claimed",
+          "session": "21b110b4-bfdc-4436-bb55-d0116f1e0586",
+          "started_at": 1796088940
+        },
+        "op": "3550d48f-3b64-4111-922d-48a3f9aa2326",
+        "state": "leased",
+        "submission": null,
+        "task": "T099"
+      }
     }
   ],
   "intake": {
@@ -21113,6 +21138,24 @@
         },
         "op": "35418577-f26d-4354-9062-6fa263cdb393",
         "task": "_intake"
+      }
+    },
+    "3550d48f-3b64-4111-922d-48a3f9aa2326": {
+      "fingerprint": "5d9f94e6fa23e96af09929eec1ce4d3e3ae0479b5a1cd39af1f6e2b2ad382892",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796092540,
+          "progress": "claimed",
+          "session": "21b110b4-bfdc-4436-bb55-d0116f1e0586",
+          "started_at": 1796088940
+        },
+        "op": "3550d48f-3b64-4111-922d-48a3f9aa2326",
+        "state": "leased",
+        "submission": null,
+        "task": "T099"
       }
     },
     "35b34359-b52f-46b0-b0af-df0458194c57": {
@@ -69953,17 +69996,23 @@
       "depends_on": [
         "T097"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T099",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796092540,
+        "progress": "claimed",
+        "session": "21b110b4-bfdc-4436-bb55-d0116f1e0586",
+        "started_at": 1796088940
+      },
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Bind the approved Mistral launch-timing amendment"
     }
