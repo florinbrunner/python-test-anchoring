@@ -7551,6 +7551,31 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796093682,
+      "command": {
+        "action": "claim",
+        "op": "695018fe-de8c-4158-a553-3840937ca160",
+        "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+        "task": "T098"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796097282,
+          "progress": "claimed",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "695018fe-de8c-4158-a553-3840937ca160",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -33568,6 +33593,24 @@
         "state": "leased",
         "submission": null,
         "task": "T012"
+      }
+    },
+    "695018fe-de8c-4158-a553-3840937ca160": {
+      "fingerprint": "26d42c08c9d92373c8a20c992ea98e27347451c653fd5281cecfd42320f506e1",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796097282,
+          "progress": "claimed",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "695018fe-de8c-4158-a553-3840937ca160",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
       }
     },
     "6982DE40-AD37-457B-8D3A-E428E23F2E1D": {
@@ -70930,19 +70973,25 @@
         "T097",
         "T099"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T098",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796097282,
+        "progress": "claimed",
+        "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+        "started_at": 1796093682
+      },
       "milestone": "M3",
       "priority": "P2",
       "resources": [
         "gpu:ice"
       ],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Run and verify the separately approved Mistral A/B stage"
     },
