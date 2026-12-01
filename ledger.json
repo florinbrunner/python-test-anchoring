@@ -8741,6 +8741,31 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796168535,
+      "command": {
+        "action": "claim",
+        "op": "ddbd2e42-a127-4778-aede-6df7ae8f71bf",
+        "session": "213527ab-c425-489a-9639-c557af2112be",
+        "task": "T098"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 6,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796172135,
+          "progress": "claimed",
+          "session": "213527ab-c425-489a-9639-c557af2112be",
+          "started_at": 1796168535
+        },
+        "op": "ddbd2e42-a127-4778-aede-6df7ae8f71bf",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -58072,6 +58097,24 @@
         "task": "T068"
       }
     },
+    "ddbd2e42-a127-4778-aede-6df7ae8f71bf": {
+      "fingerprint": "80a9a2f162de4a3f22be88b1d951bda3c86ada556663f0c9ba91a30b9756cf40",
+      "result": {
+        "action": "claim",
+        "epoch": 6,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796172135,
+          "progress": "claimed",
+          "session": "213527ab-c425-489a-9639-c557af2112be",
+          "started_at": 1796168535
+        },
+        "op": "ddbd2e42-a127-4778-aede-6df7ae8f71bf",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
+    },
     "ddc58a5d-d4e6-4e14-a182-2767ed18c32c": {
       "fingerprint": "abaf5c036394849bb827b66bca17e9cca3a702174514bcd777ad1c49a0c76a25",
       "result": {
@@ -72835,7 +72878,7 @@
         "T097",
         "T099"
       ],
-      "epoch": 5,
+      "epoch": 6,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T098",
@@ -72843,10 +72886,10 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796161140,
-        "progress": "Original allocation 7446359 completed exit 0 in 599 seconds. Verified 36 original releases and independent no-execution assessment, retained official snapshot d935bd780c210994462ca662e24ee2ac0d3493c942d6792a01abac2f126cecbe in scored/05-standard. Watcher restored and next checkout clean. No new generation.",
-        "session": "3f558f20-c0ff-4935-ab6b-ddaff9c690fb",
-        "started_at": 1796157215
+        "expires_at": 1796172135,
+        "progress": "claimed",
+        "session": "213527ab-c425-489a-9639-c557af2112be",
+        "started_at": 1796168535
       },
       "milestone": "M3",
       "priority": "P2",
