@@ -8925,6 +8925,33 @@
         "op": "b8935672-eabf-43b5-b329-439f2b3d4f52",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796169437,
+      "command": {
+        "action": "renew",
+        "epoch": 6,
+        "note": "Rebuilt independently reviewed 7446355/7446356 snapshots and verified both durable archives. Scope 03 stopped on local ENOSPC before any new assessment. Preserved all original inputs, removed only failed reproducible scratch and resumed watcher monitoring. Continue scopes 03\u201305 after disk headroom.",
+        "op": "bee5572c-4f09-43de-b2e0-63904adacd76",
+        "session": "213527ab-c425-489a-9639-c557af2112be",
+        "task": "T098"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 6,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796173037,
+          "progress": "Rebuilt independently reviewed 7446355/7446356 snapshots and verified both durable archives. Scope 03 stopped on local ENOSPC before any new assessment. Preserved all original inputs, removed only failed reproducible scratch and resumed watcher monitoring. Continue scopes 03\u201305 after disk headroom.",
+          "session": "213527ab-c425-489a-9639-c557af2112be",
+          "started_at": 1796168535
+        },
+        "op": "bee5572c-4f09-43de-b2e0-63904adacd76",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -52966,6 +52993,24 @@
         "task": "T087"
       }
     },
+    "bee5572c-4f09-43de-b2e0-63904adacd76": {
+      "fingerprint": "751372fa60a1043448647591dae14e04558e3bda4a7cf6e2d659e42110034838",
+      "result": {
+        "action": "renew",
+        "epoch": 6,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796173037,
+          "progress": "Rebuilt independently reviewed 7446355/7446356 snapshots and verified both durable archives. Scope 03 stopped on local ENOSPC before any new assessment. Preserved all original inputs, removed only failed reproducible scratch and resumed watcher monitoring. Continue scopes 03\u201305 after disk headroom.",
+          "session": "213527ab-c425-489a-9639-c557af2112be",
+          "started_at": 1796168535
+        },
+        "op": "bee5572c-4f09-43de-b2e0-63904adacd76",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
+    },
     "bf11ea68-8a42-4fbc-800d-449df2605066": {
       "fingerprint": "b7b92bdc628f9af00979cf817387d6d15fde215450bc78bdc840e1ac7d9bb38e",
       "result": {
@@ -73136,8 +73181,8 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796172135,
-        "progress": "claimed",
+        "expires_at": 1796173037,
+        "progress": "Rebuilt independently reviewed 7446355/7446356 snapshots and verified both durable archives. Scope 03 stopped on local ENOSPC before any new assessment. Preserved all original inputs, removed only failed reproducible scratch and resumed watcher monitoring. Continue scopes 03\u201305 after disk headroom.",
         "session": "213527ab-c425-489a-9639-c557af2112be",
         "started_at": 1796168535
       },
