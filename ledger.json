@@ -6974,6 +6974,50 @@
         },
         "task": "T099"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796089146,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "21b110b4-bfdc-4436-bb55-d0116f1e0586",
+          "base": "main",
+          "epoch": 1,
+          "head": "f3a80df05ec49b901c72b26ac158a3cd11f95eab",
+          "merge_commit": "0c8289f77583ceec4e2d35cc9e7913c5beaf3f27",
+          "merged": false,
+          "pr": 261,
+          "same_repository": true,
+          "state": "open",
+          "task": "T099"
+        },
+        "head": "f3a80df05ec49b901c72b26ac158a3cd11f95eab",
+        "note": "Independent exact-head review: only previously reviewed timing gate and scoped regression test. Both timing paths passed; ten bad evidence and budget cases rejected with saved accounting used only in an inert fixture; nine standalone launcher clock checks passed. Clean protected-source reconstruction passed 58 runtime and scoring tests. The exact timing amendment keeps the original cap, freshness, scope, release and inclusion requirements.",
+        "op": "a6ced12c-022b-4ef5-b710-35d3a4ff6199",
+        "pr": 261,
+        "session": "115a5500-9c35-457e-bc02-428adb91ecdb",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "a6ced12c-022b-4ef5-b710-35d3a4ff6199",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796089146,
+          "fix_rounds": 0,
+          "head": "f3a80df05ec49b901c72b26ac158a3cd11f95eab",
+          "note": "Independent exact-head review: only previously reviewed timing gate and scoped regression test. Both timing paths passed; ten bad evidence and budget cases rejected with saved accounting used only in an inert fixture; nine standalone launcher clock checks passed. Clean protected-source reconstruction passed 58 runtime and scoring tests. The exact timing amendment keeps the original cap, freshness, scope, release and inclusion requirements.",
+          "pr": 261,
+          "recoveries": 0,
+          "session": "115a5500-9c35-457e-bc02-428adb91ecdb",
+          "task": "T099",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -45806,6 +45850,26 @@
         "task": "T030"
       }
     },
+    "a6ced12c-022b-4ef5-b710-35d3a4ff6199": {
+      "fingerprint": "71a30cf16dad54c983068c49c251b54615e3fdfcb57f82bc7ec171c42128ab26",
+      "result": {
+        "action": "review",
+        "op": "a6ced12c-022b-4ef5-b710-35d3a4ff6199",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796089146,
+          "fix_rounds": 0,
+          "head": "f3a80df05ec49b901c72b26ac158a3cd11f95eab",
+          "note": "Independent exact-head review: only previously reviewed timing gate and scoped regression test. Both timing paths passed; ten bad evidence and budget cases rejected with saved accounting used only in an inert fixture; nine standalone launcher clock checks passed. Clean protected-source reconstruction passed 58 runtime and scoring tests. The exact timing amendment keeps the original cap, freshness, scope, release and inclusion requirements.",
+          "pr": 261,
+          "recoveries": 0,
+          "session": "115a5500-9c35-457e-bc02-428adb91ecdb",
+          "task": "T099",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "a6e045eb-9928-4429-822e-f7e77ad9c3d7": {
       "fingerprint": "e57f4acf6958728f758a54bb4f63d13602c47484dc9e01b2e08700c2e10e5197",
       "result": {
@@ -65046,6 +65110,18 @@
       "recoveries": 0,
       "session": "647ce57d-dcdf-4987-90d6-3fdd405c0c6c",
       "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "261": {
+      "actor": "florinbrunner",
+      "at": 1796089146,
+      "fix_rounds": 0,
+      "head": "f3a80df05ec49b901c72b26ac158a3cd11f95eab",
+      "note": "Independent exact-head review: only previously reviewed timing gate and scoped regression test. Both timing paths passed; ten bad evidence and budget cases rejected with saved accounting used only in an inert fixture; nine standalone launcher clock checks passed. Clean protected-source reconstruction passed 58 runtime and scoring tests. The exact timing amendment keeps the original cap, freshness, scope, release and inclusion requirements.",
+      "pr": 261,
+      "recoveries": 0,
+      "session": "115a5500-9c35-457e-bc02-428adb91ecdb",
+      "task": "T099",
       "verdict": "accept"
     },
     "32": {
