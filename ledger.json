@@ -7603,6 +7603,33 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796095826,
+      "command": {
+        "action": "renew",
+        "epoch": 1,
+        "note": "Verified the submitted job-to-request batches against the pinned 600-request manifest. Special evaluator split is allocation 9 (7446363), with 30 standard and six Mbpp/56 v2 requests. Allocations 16\u201317 carry 30 each. Await authenticated scheduler and release evidence.",
+        "op": "68a57c09-5e42-4119-84e4-d7f62319f25d",
+        "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+        "task": "T098"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796099426,
+          "progress": "Verified the submitted job-to-request batches against the pinned 600-request manifest. Special evaluator split is allocation 9 (7446363), with 30 standard and six Mbpp/56 v2 requests. Allocations 16\u201317 carry 30 each. Await authenticated scheduler and release evidence.",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "68a57c09-5e42-4119-84e4-d7f62319f25d",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -33562,6 +33589,24 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "68a57c09-5e42-4119-84e4-d7f62319f25d": {
+      "fingerprint": "00dba277e75c355b46f17090f2d470e430c354f74cd2d1621f9fa4519ad5f8bd",
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796099426,
+          "progress": "Verified the submitted job-to-request batches against the pinned 600-request manifest. Special evaluator split is allocation 9 (7446363), with 30 standard and six Mbpp/56 v2 requests. Allocations 16\u201317 carry 30 each. Await authenticated scheduler and release evidence.",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "68a57c09-5e42-4119-84e4-d7f62319f25d",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
       }
     },
     "690c060f-d629-4519-9c79-239a8d3abbae": {
@@ -71026,8 +71071,8 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796097475,
-        "progress": "Verified authenticated terminal journal 5d47dc3cd5060281b9c396c9aed2d3b6a34132c4adfbe2fb433009102f8c01ff with 17 accepted allocations 7446355-7446371. Fresh queue clear, 73,815 prior GPU-seconds, 61,200 maximum new. Confirmation SHA 0e9ff295f62be1ce269acc414d088dd51a0252296f3f82359e25c19ea82d4820. Scheduler acceptance only; awaiting terminal release evidence.",
+        "expires_at": 1796099426,
+        "progress": "Verified the submitted job-to-request batches against the pinned 600-request manifest. Special evaluator split is allocation 9 (7446363), with 30 standard and six Mbpp/56 v2 requests. Allocations 16\u201317 carry 30 each. Await authenticated scheduler and release evidence.",
         "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
         "started_at": 1796093682
       },
