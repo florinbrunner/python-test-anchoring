@@ -7846,6 +7846,33 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796110220,
+      "command": {
+        "action": "renew",
+        "epoch": 1,
+        "note": "Florin restored the single authenticated read-only watcher. Fresh December 1 07:29:39 UTC status verifies job 7446355 completed and the other 16 originals pending. The 36-cell official assessment snapshot remains retained and the checksum-pinned intake is ready for the next release.",
+        "op": "39d638ac-80f8-4e0c-9b6c-a9ccf39b09fb",
+        "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+        "task": "T098"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796113820,
+          "progress": "Florin restored the single authenticated read-only watcher. Fresh December 1 07:29:39 UTC status verifies job 7446355 completed and the other 16 originals pending. The 36-cell official assessment snapshot remains retained and the checksum-pinned intake is ready for the next release.",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "39d638ac-80f8-4e0c-9b6c-a9ccf39b09fb",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -22893,6 +22920,24 @@
         },
         "op": "39cd868b-fd23-4538-9e91-2d024b9ed18a",
         "task": "_intake"
+      }
+    },
+    "39d638ac-80f8-4e0c-9b6c-a9ccf39b09fb": {
+      "fingerprint": "c7b1fe560fa81f4eae4a04008355a135f943fe093a4c7311b0ce36065e7f3464",
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796113820,
+          "progress": "Florin restored the single authenticated read-only watcher. Fresh December 1 07:29:39 UTC status verifies job 7446355 completed and the other 16 originals pending. The 36-cell official assessment snapshot remains retained and the checksum-pinned intake is ready for the next release.",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "39d638ac-80f8-4e0c-9b6c-a9ccf39b09fb",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
       }
     },
     "39f6458b-c4d4-4c65-a29b-5188e89ee980": {
@@ -71431,8 +71476,8 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796112165,
-        "progress": "December 1 07:01 UTC authenticated PACE status has 7446355 completed and exact 36-cell score snapshot retained; 16 later originals are waiting. Watcher and verified-intake consumer remain active. No requeue, duplicate or output use before release.",
+        "expires_at": 1796113820,
+        "progress": "Florin restored the single authenticated read-only watcher. Fresh December 1 07:29:39 UTC status verifies job 7446355 completed and the other 16 originals pending. The 36-cell official assessment snapshot remains retained and the checksum-pinned intake is ready for the next release.",
         "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
         "started_at": 1796093682
       },
