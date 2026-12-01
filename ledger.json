@@ -7927,6 +7927,33 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796112973,
+      "command": {
+        "action": "renew",
+        "epoch": 1,
+        "note": "Read-only PACE watch is current through December 1 08:13:30 UTC. Exactly 36 original requests retain the completed independently reviewed snapshot. No further terminal receipt or release is available; ready local verifier and assessment are unchanged.",
+        "op": "fd772179-ddc3-4420-93b1-ac38676abf42",
+        "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+        "task": "T098"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796115282,
+          "progress": "Read-only PACE watch is current through December 1 08:13:30 UTC. Exactly 36 original requests retain the completed independently reviewed snapshot. No further terminal receipt or release is available; ready local verifier and assessment are unchanged.",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "fd772179-ddc3-4420-93b1-ac38676abf42",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -64471,6 +64498,24 @@
         "task": "_review"
       }
     },
+    "fd772179-ddc3-4420-93b1-ac38676abf42": {
+      "fingerprint": "15f242304096c2f2037fcca6dbeacbebca8b69c92eb643a1be5896dc0c797edb",
+      "result": {
+        "action": "renew",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796115282,
+          "progress": "Read-only PACE watch is current through December 1 08:13:30 UTC. Exactly 36 original requests retain the completed independently reviewed snapshot. No further terminal receipt or release is available; ready local verifier and assessment are unchanged.",
+          "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
+          "started_at": 1796093682
+        },
+        "op": "fd772179-ddc3-4420-93b1-ac38676abf42",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
+    },
     "fd9f4407-41f5-40a5-bfd1-c5db039e92a2": {
       "fingerprint": "4893d74315293c1c9e75c73970173a94ea58d2df90850e0e5429f0ebb2d7475e",
       "result": {
@@ -71567,7 +71612,7 @@
       "lease": {
         "actor": "florinbrunner",
         "expires_at": 1796115282,
-        "progress": "Existing authenticated PACE watcher has fresh consecutive samples through 07:59:59 UTC. 7446355 completed and independently scored; later originals pending. Exact release intake continues with no new activation.",
+        "progress": "Read-only PACE watch is current through December 1 08:13:30 UTC. Exactly 36 original requests retain the completed independently reviewed snapshot. No further terminal receipt or release is available; ready local verifier and assessment are unchanged.",
         "session": "e4ea2bc5-3ecf-45a3-8569-b20a12fd9d7f",
         "started_at": 1796093682
       },
