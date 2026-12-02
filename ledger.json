@@ -13927,6 +13927,50 @@
         "submission": null,
         "task": "T100"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796182775,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "ddbb7ee5-cdd6-48d6-a0e2-dd002173bd95",
+          "base": "main",
+          "epoch": 1,
+          "head": "4e947af477a136274098313dbc358771e3222a51",
+          "merge_commit": "0d8fe36f3032eae337ef4f6187a7318a88f4b8d8",
+          "merged": false,
+          "pr": 265,
+          "same_repository": true,
+          "state": "open",
+          "task": "T100"
+        },
+        "op": "03d504d0-581a-4c4f-af78-c7fdc9330216",
+        "pr": 265,
+        "session": "ddbb7ee5-cdd6-48d6-a0e2-dd002173bd95",
+        "task": "T100"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796185310,
+          "progress": "claimed",
+          "session": "ddbb7ee5-cdd6-48d6-a0e2-dd002173bd95",
+          "started_at": 1796181710
+        },
+        "op": "03d504d0-581a-4c4f-af78-c7fdc9330216",
+        "state": "review",
+        "submission": {
+          "head": "4e947af477a136274098313dbc358771e3222a51",
+          "pr": 265,
+          "submitted_at": 1796182775
+        },
+        "task": "T100"
+      }
     }
   ],
   "intake": {
@@ -17413,6 +17457,28 @@
         "state": "leased",
         "submission": null,
         "task": "T065"
+      }
+    },
+    "03d504d0-581a-4c4f-af78-c7fdc9330216": {
+      "fingerprint": "31b04d04da6fb43740005f1ab0949067ad366b4f516ecb0690d1e68393f93fb6",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796185310,
+          "progress": "claimed",
+          "session": "ddbb7ee5-cdd6-48d6-a0e2-dd002173bd95",
+          "started_at": 1796181710
+        },
+        "op": "03d504d0-581a-4c4f-af78-c7fdc9330216",
+        "state": "review",
+        "submission": {
+          "head": "4e947af477a136274098313dbc358771e3222a51",
+          "pr": 265,
+          "submitted_at": 1796182775
+        },
+        "task": "T100"
       }
     },
     "03eb996a-6114-4bf8-83a2-b41e36f0e348": {
@@ -79236,8 +79302,12 @@
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "4e947af477a136274098313dbc358771e3222a51",
+        "pr": 265,
+        "submitted_at": 1796182775
+      },
       "title": "Prepare a four-hour standby for the frozen Mistral A/B run"
     }
   }
