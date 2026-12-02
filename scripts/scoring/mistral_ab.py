@@ -23,20 +23,36 @@ from src.test_anchoring.scoring.records import EvaluationRecord
 
 
 def replay(root: Path, campaign_ref: dict[str, str]) -> dict[str, Any]:
+    from src.test_anchoring.inference import mistral_standby
+
     campaign, campaign_sha = pinned(root, campaign_ref)
-    keys(campaign, {"version", "run_id", "manifest", "allocations"}, "reviewed Mistral allocation index")
+    standby = campaign.get("version") == 2
+    fields = {"version", "run_id", "manifest", "allocations"}
+    keys(campaign, fields | ({"standby_shards"} if standby else set()), "reviewed Mistral allocation index")
     if (
         type(campaign["version"]) is not int
-        or campaign["version"] != 1
+        or campaign["version"] not in {1, 2}
         or campaign["run_id"] != mistral.RUN_ID
     ):
         raise ValueError("Mistral replay requires a separately reviewed campaign index")
     manifest, manifest_sha = pinned(root, campaign["manifest"], limit=MANIFEST_LIMIT)
     identity = mistral.verify_manifest(manifest)
     requests = {r["request_id"]: r for r in manifest["requests"]}
+    allocations = mistral.ALLOCATIONS
+    standby_shards = None
+    if standby:
+        standby_shards = campaign["standby_shards"]
+        prefixes = [
+            i
+            for i in range(5, len(mistral.ALLOCATIONS))
+            if standby_shards == [s for group in mistral.ALLOCATIONS[i:] for s in group]
+        ]
+        if len(prefixes) != 1:
+            raise ValueError("standby campaign must use one exact original allocation suffix")
+        allocations = mistral.ALLOCATIONS[: prefixes[0]] + [standby_shards]
     expected = {
         (tuple(shards), scope)
-        for shards in mistral.ALLOCATIONS
+        for shards in allocations
         for scope in {mistral_release.image_scope(r) for r in requests.values() if r["shard"] in shards}
     }
     seen: set[tuple[tuple[int, ...], str]] = set()
@@ -108,7 +124,14 @@ def replay(root: Path, campaign_ref: dict[str, str]) -> dict[str, Any]:
         if outcome["manifest_sha256"] != identity or outcome["allocation"] != row["shards"]:
             raise ValueError("Mistral replay outcome belongs to a foreign allocation")
         job_id = outcome["job_id"]
-        release_sha = evidence["output_release"]["sha256"]
+        release, release_sha = pinned(checkout, evidence["output_release"])
+        is_standby = release["evidence_type"] == "reviewed_mistral_standby_allocation_output_release"
+        if is_standby != (row["shards"] == standby_shards):
+            raise ValueError("Mistral campaign must separate the actual standby and original releases")
+        if standby and not is_standby:
+            original_job = mistral_standby.ORIGINAL_JOBS[mistral.ALLOCATIONS.index(row["shards"])]
+            if job_id != original_job:
+                raise ValueError("Mistral standby replay differs from the original submitted jobs")
         if (
             job_by_shards.setdefault(scope[0], (job_id, release_sha)) != (job_id, release_sha)
             or shards_by_job.setdefault(job_id, scope[0]) != scope[0]

@@ -185,6 +185,7 @@ def verify_native_qualification(
 
 def authorize(root: Path, *, live: bool = False) -> tuple[dict[str, Any], dict[str, Any]]:
     """Require the separately frozen Mistral approval before either inference or intake."""
+    from . import mistral_standby
     from .adapter import MANIFEST_LIMIT, _authorize_records
     from .response_envelope import _validate_policy, ordinary, pinned
 
@@ -202,7 +203,8 @@ def authorize(root: Path, *, live: bool = False) -> tuple[dict[str, Any], dict[s
         raise ValueError("Mistral owner approval has the wrong scope")
     preflight = pinned(root, references[PREFLIGHT])
     manifest_ref = {"path": MANIFEST, "sha256": authority["manifest_file_sha256"]}
-    if (
+    standby = mistral_standby.OWNER in references or mistral_standby.CUTOVER in references
+    if not standby and (
         preflight.get("evidence_type") != "compute_preflight"
         or preflight.get("launch_authorized") is not True
         or preflight.get("task") != "T098"
@@ -214,7 +216,7 @@ def authorize(root: Path, *, live: bool = False) -> tuple[dict[str, Any], dict[s
         or preflight.get("readiness_verified") is not True
     ):
         raise ValueError("Mistral production readiness and timing approval required")
-    if live and preflight["approved_go_at"] > time.time():
+    if not standby and live and preflight["approved_go_at"] > time.time():
         raise ValueError("Mistral production approval is not yet effective")
     _validate_policy(pinned(root, references[POLICY]), manifest_ref)
 
@@ -234,6 +236,12 @@ def authorize(root: Path, *, live: bool = False) -> tuple[dict[str, Any], dict[s
     verify_comparator(manifest, comparator["requests"])
 
     runtime = pinned(root, references[RUNTIME])
+    if standby:
+        authority["mistral_standby"] = mistral_standby.admit(
+            root, manifest, manifest_ref, references, runtime, preflight
+        )
+        if live and preflight["approved_go_at"] > time.time():
+            raise ValueError("Mistral standby approval is not yet effective")
     verify_native_qualification(root, references, runtime, manifest["model"])
     checkpoint = runtime["checkpoint"]
     review_ref = references[NATIVE_REVIEW]
@@ -248,7 +256,7 @@ def authorize(root: Path, *, live: bool = False) -> tuple[dict[str, Any], dict[s
         environment_sha256=runtime["environment"]["sha256"],
     )
     shards = runtime.get("shards")
-    if runtime.get("route") != ROUTE or shards not in ALLOCATIONS:
+    if not standby and (runtime.get("route") != ROUTE or shards not in ALLOCATIONS):
         raise ValueError("Mistral replication requires one of the 17 exact serial allocations")
     authority["review_timing"] = {"shards": shards}
     authority["mistral_release"] = references[RELEASE]
@@ -389,6 +397,7 @@ def verify_launch_timing(root: Path, refs: dict[str, Any], preflight: dict[str, 
 def run_shard(
     root: Path, *, shard: int, backend_factory: Callable[[dict[str, Any]], Backend]
 ) -> list[dict[str, Any]]:
+    from . import mistral_standby
     from .adapter import _run_shard, read_record
     from .evaluation_runtime import BINDING, COURSE, validate_job
 
@@ -396,9 +405,16 @@ def run_shard(
         manifest, authority = authorize(root, live=True)
         runtime, runtime_sha = read_record(root, RUNTIME)
         job = runtime["job"] | {"id": os.environ.get("SLURM_JOB_ID")}
-        validate_job(job)
+        if runtime["route"] == mistral_standby.ROUTE:
+            mistral_standby.validate_job(job)
+            if runtime["job"] != job:
+                raise ValueError("standby allocation differs from the one-shot activation")
+            reservation_name = mistral_standby.reservation_name(job["id"])
+        else:
+            validate_job(job)
+            reservation_name = f"evaluation-job-{job['id']}.json"
         binding, _ = read_record(root, BINDING)
-        reservation, _ = read_record(COURSE / "state", f"evaluation-job-{job['id']}.json")
+        reservation, _ = read_record(COURSE / "state", reservation_name)
         if (
             os.environ.get("SLURM_CLUSTER_NAME") != job["cluster"]
             or os.environ.get("SLURM_JOB_USER") != job["principal"]
