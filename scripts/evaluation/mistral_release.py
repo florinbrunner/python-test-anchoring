@@ -56,7 +56,9 @@ def assessment_materials(
     return implementations, value["scopes"][scope]
 
 
-def _terminal(row: dict[str, Any], job: dict[str, Any], go: int) -> tuple[float, float]:
+def _terminal(
+    row: dict[str, Any], job: dict[str, Any], go: int, *, expires_at: int = mistral.INCLUSION
+) -> tuple[float, float]:
     keys(
         row,
         {
@@ -102,7 +104,7 @@ def _terminal(row: dict[str, Any], job: dict[str, Any], go: int) -> tuple[float,
         not elapsed.isascii()
         or not elapsed.isdecimal()
         or not 0 < int(elapsed) <= job["seconds"]
-        or not go <= submit <= start <= end <= mistral.INCLUSION
+        or not go <= submit <= start <= end <= expires_at
     ):
         raise ValueError("Mistral release requires terminal UTC accounting within the allocation cap")
     if abs(end - start - int(elapsed)) > 1:
@@ -190,7 +192,11 @@ def verify(
         raise ValueError("Mistral release does not bind its immutable reservation")
     accounting, _ = pinned(root, release["accounting"])
     preflight, _ = pinned(root, refs[mistral.PREFLIGHT])
-    start, end = _terminal(accounting, job, preflight["approved_go_at"])
+    amendment = mistral.deadline_amendment(root, job["id"], authority["manifest_file_sha256"])
+    if amendment != authority.get("mistral_deadline_amendment"):
+        raise ValueError("Mistral terminal accounting must use the original allocation deadline authority")
+    expires_at = mistral.INCLUSION if amendment is None else amendment["expires_at"]
+    start, end = _terminal(accounting, job, preflight["approved_go_at"], expires_at=expires_at)
 
     selected = [r for r in manifest["requests"] if r["shard"] in release["allocation"]]
     rows = release["generations"]
@@ -214,6 +220,7 @@ def verify(
             attempt["authority"] != authority
             or type(started) not in {float, int}
             or not start <= started < end + 1
+            or (amendment is not None and started >= expires_at)
         ):
             raise ValueError("Mistral retained attempt differs from original allocation authority or timing")
         for name in ("receipt.json", "backend-output.json", "suite.py"):

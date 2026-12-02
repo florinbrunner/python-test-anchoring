@@ -1,0 +1,335 @@
+"""Install the reviewed deadline extension on the exact existing pending allocations."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import fcntl
+import json
+import os
+import pwd
+import shlex
+import socket
+import time
+from hashlib import sha256
+from pathlib import Path
+from subprocess import SubprocessError
+from tempfile import NamedTemporaryFile
+from typing import Any
+
+from scripts.evaluation.run_mistral_standby import STAGE, accounting, original_jobs, slurm
+from scripts.slurm.pilot import COURSE, check_job, observe_job, ordinary
+from src.test_anchoring.inference import mistral_replication as original
+from src.test_anchoring.inference import mistral_standby as standby
+from src.test_anchoring.inference.adapter import read_record, write_once
+from src.test_anchoring.inference.evaluation_runtime import BINDING, reservation_lock
+from src.test_anchoring.inference.manifest import canonical, keys, sha
+
+# The operator runs before installing the new modules, using the reviewed original checkout.
+STANDBY_ID = "7476758"
+JOBS = (*standby.ORIGINAL_JOBS[9:], STANDBY_ID)
+EXTENDED_INCLUSION = 1796266800
+DEADLINE_EXTENSION = f"{original.GATE}/owner-deadline-extension-20261202.json"
+DEADLINE_EXTENSION_SHA256 = (
+    "1463b4810168344cc4cbfc5bc3472324c9bc246709be99b212c14c269bf28933"  # pragma: allowlist secret
+)
+STANDBY_SUBMIT = "2026-12-02T08:48:50"
+STANDARD_FILES = {
+    "src/test_anchoring/inference/evaluation_runtime.py",
+    "src/test_anchoring/inference/mistral_replication.py",
+    "src/test_anchoring/inference/mistral_standby.py",
+}
+STANDBY_FILES = STANDARD_FILES | {
+    "scripts/evaluation/mistral_release.py",
+    "scripts/evaluation/read_mistral_standby.py",
+    "scripts/evaluation/run_mistral_standby.py",
+}
+TIMEZONE_ENV = {"TZ": "UTC", "LC_ALL": "C", "SLURM_TIME_FORMAT": "standard"}
+
+
+def digest(data: bytes) -> str:
+    return sha256(data).hexdigest()
+
+
+def checkout(job_id: str) -> Path:
+    suffix = "standby" if job_id == STANDBY_ID else f"{standby.ORIGINAL_JOBS.index(job_id) + 1:02d}"
+    return ordinary(COURSE / "checkouts" / f"evaluation-{original.RUN_ID}-{suffix}", COURSE)
+
+
+def load_plan(raw: bytes, reviewed_sha256: str) -> tuple[dict[str, Any], bytes]:
+    sha(reviewed_sha256)
+    if len(raw) > 1024 * 1024 or digest(raw) != reviewed_sha256:
+        raise ValueError("migration plan does not match the reviewed package")
+    plan = json.loads(raw)
+    keys(plan, {"version", "source", "amendment", "original", "standby"}, "deadline migration plan")
+    if type(plan["version"]) is not int or plan["version"] != 1 or len(plan["source"]) != 40:
+        raise ValueError("unexpected deadline migration plan source")
+    int(plan["source"], 16)
+    approved = base64.b64decode(plan["amendment"], validate=True)
+    if digest(approved) != DEADLINE_EXTENSION_SHA256:
+        raise ValueError("owner deadline amendment has changed")
+    for lane, expected in (("original", STANDARD_FILES), ("standby", STANDBY_FILES)):
+        if plan[lane].keys() != expected:
+            raise ValueError(f"unexpected deployment scope for {lane}")
+        for entry in plan[lane].values():
+            keys(entry, {"old_sha256", "new_sha256", "bytes"}, "reviewed source replacement")
+            if entry["old_sha256"] is not None:
+                sha(entry["old_sha256"])
+            payload = base64.b64decode(entry["bytes"], validate=True)
+            sha(entry["new_sha256"])
+            if digest(payload) != entry["new_sha256"]:
+                raise ValueError("replacement code bytes differ")
+    return plan, approved
+
+
+def path_bytes(path: Path) -> bytes | None:
+    checked = ordinary(path, COURSE)
+    if not os.path.lexists(checked):
+        return None
+    if not checked.is_file() or checked.stat().st_uid != os.getuid() or checked.stat().st_size > 1024 * 1024:
+        raise ValueError(f"unexpected existing source file {checked}")
+    return checked.read_bytes()
+
+
+def ensure_unstarted(job_id: str, root: Path, state: Path) -> None:
+    _, manifest_sha = read_record(root, original.MANIFEST, limit=32 * 1024 * 1024)
+    if manifest_sha != standby.MANIFEST_SHA256:
+        raise ValueError("deployed checkout differs from the frozen manifest")
+    markers = [
+        root / BINDING,
+        root / DEADLINE_EXTENSION,
+        root / "records/runs" / original.COLLECTION,
+    ]
+    if job_id == STANDBY_ID:
+        markers.extend(
+            [
+                root / original.RUNTIME,
+                root / standby.CUTOVER,
+                root / original.GATE / "generation-authorization.json",
+                state / "mistral-standby-takeover",
+                state / standby.reservation_name(job_id),
+                state / f"mistral-standby-result-{job_id}.json",
+            ]
+        )
+    else:
+        runtime, _ = read_record(root, original.RUNTIME)
+        if runtime["checkout"] != str(root):
+            raise ValueError("original runtime does not bind the job checkout")
+        original.authorize(root)
+        markers.extend([state / f"evaluation-job-{job_id}.json", state / f"evaluation-result-{job_id}.json"])
+    if any(os.path.lexists(ordinary(path, COURSE)) for path in markers):
+        raise ValueError(f"existing attempt or activation marker for {job_id}")
+
+
+def pending(job: dict[str, Any], root: Path, row: dict[str, str], *, held: bool) -> dict[str, str]:
+    job_id = job["id"]
+    submitted = STANDBY_SUBMIT if job_id == STANDBY_ID else standby.ORIGINAL_SUBMIT
+    batch = "mistral_standby.sbatch" if job_id == STANDBY_ID else "evaluation.sbatch"
+    required = {
+        "JobIDRaw": job_id,
+        "JobName": job["name"],
+        "Account": job["account"],
+        "Cluster": job["cluster"],
+        "User": job["principal"],
+        "Partition": job["partition"],
+        "TimelimitRaw": str(job["seconds"] // 60),
+        "State": "PENDING",
+        "Submit": submitted,
+        "Start": "Unknown",
+        "End": "Unknown",
+        "ExitCode": "0:0",
+        "ElapsedRaw": "0",
+    }
+    if any(row.get(key) != value for key, value in required.items()) or row.get("AllocTRES") not in {
+        "",
+        "(null)",
+    }:
+        raise ValueError(f"Slurm accounting does not confirm first pending attempt {job_id}")
+    raw = observe_job(job)
+    pairs = [part.split("=", 1) for part in shlex.split(raw) if "=" in part]
+    fields = dict(pairs)
+    received = {
+        "JobState": "PENDING",
+        "RunTime": "00:00:00",
+        "SubmitTime": submitted,
+        "Command": str(root / "scripts/evaluation" / batch),
+    }
+    if job_id == STANDBY_ID:
+        received["WorkDir"] = str(root)
+    if len(fields) != len(pairs) or any(fields.get(k) != v for k, v in received.items()):
+        raise ValueError(f"Slurm control does not bind the reviewed pending checkout {job_id}")
+    has_hold = fields.get("Priority") == "0" and fields.get("Reason") == "JobHeldUser"
+    if has_hold != held or (not held and fields.get("Reason") in {"JobHeldUser", "JobHeldAdmin"}):
+        raise ValueError(f"existing hold state differs for {job_id}")
+    check_job(job, raw, running=False)
+    return {name: fields[name] for name in (*received, "WorkDir", "Reason", "Priority")}
+
+
+def release_confirmed_hold(job: dict[str, Any], root: Path, journal: Path) -> None:
+    job_id = job["id"]
+    pending(job, root, accounting((job_id,))[job_id], held=True)
+    slurm("scontrol", "release", job_id)
+    raw = observe_job(job)
+    pairs = [part.split("=", 1) for part in shlex.split(raw) if "=" in part]
+    fields = dict(pairs)
+    if (
+        len(fields) != len(pairs)
+        or fields.get("JobId") != job_id
+        or fields.get("JobState") is None
+        or fields.get("Reason") in {"JobHeldUser", "JobHeldAdmin"}
+    ):
+        raise ValueError("release readback does not confirm the migration hold is gone")
+    write_once(
+        journal / f"{job_id}.released.json",
+        canonical({"job_id": job_id, "state": fields["JobState"], "reason": fields.get("Reason")}),
+    )
+
+
+def atomic_replace(path: Path, data: bytes) -> None:
+    with NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}-", delete=False) as handle:
+        temporary = Path(handle.name)
+        try:
+            os.fchmod(handle.fileno(), 0o600)
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+            handle.close()
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def migrate(plan: dict[str, Any], approved: bytes, *, apply: bool) -> dict[str, Any]:
+    if not original.INCLUSION < time.time() < EXTENDED_INCLUSION:
+        raise ValueError("outside the reviewed continuation window")
+    state, lock = reservation_lock()
+    roots = {job_id: checkout(job_id) for job_id in JOBS}
+    jobs = {job_id: job for job_id, job in original_jobs().items() if job_id in JOBS}
+    stage, _ = read_record(roots[STANDBY_ID], STAGE)
+    jobs[STANDBY_ID] = stage["job"]
+    standby.validate_job(jobs[STANDBY_ID])
+    standby.verify_owner(roots[STANDBY_ID], stage["approval"])
+    standby.verify_launch_accounting(roots[STANDBY_ID], stage["reviewed_accounting"], stage["approved_go_at"])
+    if jobs[STANDBY_ID] != standby.job_profile(STANDBY_ID):
+        raise ValueError("exact standby job differs")
+    with lock.open("rb") as guard:
+        fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        rows = accounting(JOBS)
+        replacements = {}
+        for job_id, root in roots.items():
+            pending(jobs[job_id], root, rows[job_id], held=False)
+            ensure_unstarted(job_id, root, state)
+            for name, entry in plan["standby" if job_id == STANDBY_ID else "original"].items():
+                path = root / name
+                previous = path_bytes(path)
+                if (None if previous is None else digest(previous)) != entry["old_sha256"]:
+                    raise ValueError(f"unexpected old source for {job_id}: {name}")
+                replacements[path] = (previous, base64.b64decode(entry["bytes"], validate=True))
+        if not apply:
+            return {
+                "status": "preflight_pending_first_attempts",
+                "source": plan["source"],
+                "jobs": list(JOBS),
+            }
+
+        journal = ordinary(state / "mistral-deadline-migration-20261202", COURSE)
+        journal.mkdir(mode=0o700)
+        migration = {
+            "rows": rows,
+            "source": plan["source"],
+            "amendment_sha256": digest(approved),
+            "files": {
+                str(path.relative_to(COURSE)): {
+                    "old_sha256": None if previous is None else digest(previous),
+                    "new_sha256": digest(payload),
+                }
+                for path, (previous, payload) in replacements.items()
+            },
+        }
+        write_once(journal / "before.json", canonical(migration))
+        held = []
+        uncertain_holds = []
+        modified: dict[Path, tuple[bytes | None, bytes]] = {}
+        installed = False
+        try:
+            # Prevent a standby start while the temporary original holds are being acquired.
+            for job_id in (STANDBY_ID, *JOBS[:-1]):
+                pending(jobs[job_id], roots[job_id], accounting((job_id,))[job_id], held=False)
+                write_once(journal / f"{job_id}.hold-intent.json", canonical({"job_id": job_id}))
+                try:
+                    slurm("scontrol", "hold", job_id)
+                    proof = pending(jobs[job_id], roots[job_id], accounting((job_id,))[job_id], held=True)
+                except (ValueError, OSError, RuntimeError, SubprocessError) as error:
+                    uncertain_holds.append(job_id)
+                    write_once(
+                        journal / f"{job_id}.hold-uncertain.json",
+                        canonical({"job_id": job_id, "error": type(error).__name__}),
+                    )
+                    raise
+                held.append(job_id)
+                write_once(journal / f"{job_id}.held.json", canonical(proof))
+
+            rows = accounting(JOBS)
+            for job_id, root in roots.items():
+                pending(jobs[job_id], root, rows[job_id], held=True)
+                ensure_unstarted(job_id, root, state)
+            for path, (previous, payload) in replacements.items():
+                if path_bytes(path) != previous:
+                    raise ValueError("source changed under the migration hold")
+                atomic_replace(path, payload)
+                modified[path] = (previous, payload)
+            for root in roots.values():
+                path = root / DEADLINE_EXTENSION
+                write_once(path, approved)
+                modified[path] = (None, approved)
+            if not all(path_bytes(path) == expected for path, (_, expected) in modified.items()):
+                raise ValueError("exact installed file readback failed")
+            write_once(journal / "installed.json", canonical({"source": plan["source"], "jobs": list(JOBS)}))
+            installed = True
+        finally:
+            if not installed:
+                for path, (previous, payload) in reversed(list(modified.items())):
+                    if path_bytes(path) != payload:
+                        raise ValueError("unequal partial apply; confirmed holds remain for reconciliation")
+                    if previous is None:
+                        path.unlink()
+                    else:
+                        atomic_replace(path, previous)
+            unresolved = list(uncertain_holds)
+            for job_id in reversed(held):
+                if job_id == STANDBY_ID and unresolved:
+                    unresolved.append(job_id)
+                    continue
+                try:
+                    release_confirmed_hold(jobs[job_id], roots[job_id], journal)
+                except (ValueError, OSError, RuntimeError, SubprocessError) as error:
+                    unresolved.append(job_id)
+                    write_once(
+                        journal / f"{job_id}.release-uncertain.json",
+                        canonical({"job_id": job_id, "error": type(error).__name__}),
+                    )
+            if unresolved:
+                raise ValueError(f"reconcile migration holds before standby can start: {unresolved}")
+        return {"status": "deadline_installed", "source": plan["source"], "jobs": list(JOBS)}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("reviewed_plan_sha256")
+    parser.add_argument("--apply", action="store_true")
+    args = parser.parse_args()
+    if (
+        os.uname().sysname != "Linux"
+        or pwd.getpwuid(os.getuid()).pw_name != "fbrunner3"
+        or not socket.gethostname().startswith("login-ice-")
+        or "SLURM_JOB_ID" in os.environ
+    ):
+        raise ValueError("migration must run under the ordinary PACE course owner login")
+    os.environ.update(TIMEZONE_ENV)
+    plan, approved = load_plan(args.plan.read_bytes(), args.reviewed_plan_sha256)
+    print(json.dumps(migrate(plan, approved, apply=args.apply), sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

@@ -130,7 +130,6 @@ def confirm_launch(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[str
         or os.environ.get("SLURM_JOB_USER") != job["principal"]
         or root != COURSE / "checkouts" / f"evaluation-{original.RUN_ID}-standby"
         or not original.GO_NO_GO < stage["approved_go_at"] < original.INCLUSION
-        or time.time() >= original.INCLUSION
     ):
         raise ValueError("standby startup does not match the exact accepted allocation and approval")
     standby.verify_launch_accounting(root, stage["reviewed_accounting"], stage["approved_go_at"])
@@ -152,6 +151,10 @@ def confirm_launch(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[str
     original.verify_manifest(manifest)
     if file_sha != standby.MANIFEST_SHA256:
         raise ValueError("standby checkout has another generation manifest")
+    amendment = original.deadline_amendment(root, job["id"], file_sha)
+    expires_at = original.INCLUSION if amendment is None else amendment["expires_at"]
+    if time.time() >= expires_at:
+        raise ValueError("Mistral standby deadline reached before startup admission")
     return stage, manifest, row
 
 
@@ -161,10 +164,12 @@ def cutover(
     standby_row: dict[str, str],
     journal: Path,
     owned: list[str],
+    *,
+    expires_at: int = original.INCLUSION,
 ) -> dict[str, Any]:
     jobs = original_jobs()
     start = datetime.strptime(standby_row["Start"], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=UTC)
-    deadline = min(start.timestamp() + standby.SECONDS - 60, original.INCLUSION)
+    deadline = min(start.timestamp() + standby.SECONDS - 60, expires_at)
     while time.time() < deadline:
         rows = accounting(standby.ORIGINAL_JOBS)
         if any(row["State"] not in ACTIVE | {"PENDING", "COMPLETED"} for row in rows.values()):
@@ -207,7 +212,9 @@ def cutover(
             },
             "held": {job: {"priority": 0, "reason": "JobHeldUser", "original_attempts": []} for job in owned},
         }
-        standby.verify_cutover(candidate, manifest, stage["job"]["id"], stage["approved_go_at"])
+        standby.verify_cutover(
+            candidate, manifest, stage["job"]["id"], stage["approved_go_at"], expires_at=expires_at
+        )
         return candidate
     raise TimeoutError("standby stopped before the original writer drained")
 
@@ -215,7 +222,11 @@ def cutover(
 def publish_activation(
     root: Path, stage: dict[str, Any], manifest: dict[str, Any], proof: dict[str, Any]
 ) -> None:
-    shards = standby.verify_cutover(proof, manifest, stage["job"]["id"], stage["approved_go_at"])
+    amendment = original.deadline_amendment(root, stage["job"]["id"], standby.MANIFEST_SHA256)
+    expires_at = original.INCLUSION if amendment is None else amendment["expires_at"]
+    shards = standby.verify_cutover(
+        proof, manifest, stage["job"]["id"], stage["approved_go_at"], expires_at=expires_at
+    )
     runtime = stage["runtime"] | {"job": stage["job"], "shards": shards}
     for name, value in ((standby.CUTOVER, proof), (original.RUNTIME, runtime)):
         write_once(root / name, canonical(value))
@@ -281,7 +292,9 @@ def main() -> None:
     write_once(journal / "accepted-allocation.json", canonical(row))
     owned: list[str] = []
     try:
-        proof = cutover(stage, manifest, row, journal, owned)
+        amendment = original.deadline_amendment(root, stage["job"]["id"], standby.MANIFEST_SHA256)
+        expires_at = original.INCLUSION if amendment is None else amendment["expires_at"]
+        proof = cutover(stage, manifest, row, journal, owned, expires_at=expires_at)
         publish_activation(root, stage, manifest, proof)
         result = execute(root)
         if result["missing_selected_cells"] or result["infrastructure_errors"]:

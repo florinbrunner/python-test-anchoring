@@ -88,6 +88,8 @@ def verify_cutover(
     manifest: dict[str, Any],
     job_id: str,
     submitted_at: int,
+    *,
+    expires_at: int = original.INCLUSION,
 ) -> list[int]:
     """Verify the exact completed prefix and positively held, unattempted tail."""
     keys(
@@ -117,7 +119,7 @@ def verify_cutover(
         or job_id in ORIGINAL_JOBS
         or job_id != proof["standby_job_id"]
         or not re.fullmatch(r"[1-9][0-9]*", job_id)
-        or not submitted_at <= started <= observed < original.INCLUSION
+        or not submitted_at <= started <= observed < expires_at
     ):
         raise ValueError("standby cutover does not bind the running allocation and frozen campaign")
     rows = proof["original_rows"]
@@ -199,7 +201,9 @@ def admit(
         raise ValueError("standby preflight does not bind the exact owner, allocation and timing")
     verify_launch_accounting(root, references[LAUNCH_ACCOUNTING], go)
     proof = pinned(root, references[CUTOVER])
-    shards = verify_cutover(proof, manifest, job["id"], go)
+    amendment = original.deadline_amendment(root, job["id"], manifest_ref["sha256"])
+    expires_at = original.INCLUSION if amendment is None else amendment["expires_at"]
+    shards = verify_cutover(proof, manifest, job["id"], go, expires_at=expires_at)
     if runtime.get("shards") != shards or preflight.get("shards") != shards:
         raise ValueError("standby runtime does not match the positively held original request groups")
     return {"cutover": references[CUTOVER], "owner": references[OWNER], "job_id": job["id"]}
@@ -302,7 +306,11 @@ def verify_originals(
             ):
                 raise ValueError(f"original startup or reservation differs for {job_id}")
             old_preflight, _ = read_record(path, original.PREFLIGHT)
-            started, ended = _terminal(proof["original_rows"][job_id], job, old_preflight["approved_go_at"])
+            amendment = old_authority.get("mistral_deadline_amendment")
+            expires_at = original.INCLUSION if amendment is None else amendment["expires_at"]
+            started, ended = _terminal(
+                proof["original_rows"][job_id], job, old_preflight["approved_go_at"], expires_at=expires_at
+            )
             receipts = []
             for request in manifest["requests"]:
                 if request["shard"] not in shards:

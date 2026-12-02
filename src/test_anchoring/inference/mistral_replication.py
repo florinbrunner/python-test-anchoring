@@ -68,8 +68,31 @@ COMPARATOR_SHA256 = (
     "f6eaf75119f468394a16c8af1b13ebd2a16e4d5c2ab15ef30f70a2c3c5dd8c98"  # pragma: allowlist secret
 )
 GO_NO_GO = 1796144400  # December 1 noon ET
-INCLUSION = 1796230800  # December 2 noon ET
+INCLUSION = 1796230800  # December 2 noon ET; historical approval and preflight
+EXTENDED_INCLUSION = 1796266800  # December 2 10 p.m. ET
+DEADLINE_EXTENSION = f"{GATE}/owner-deadline-extension-20261202.json"
+DEADLINE_EXTENSION_SHA256 = (
+    "1463b4810168344cc4cbfc5bc3472324c9bc246709be99b212c14c269bf28933"  # pragma: allowlist secret
+)
+EXTENDED_ORIGINAL_JOBS = frozenset(str(job) for job in range(7446364, 7446372))
+EXTENDED_STANDBY_JOB = "7476758"
 ALLOCATIONS = [list(range(i, i + 6)) for i in range(0, 90, 6)] + [list(range(90, 95)), list(range(95, 100))]
+
+
+def deadline_amendment(root: Path, job_id: str, manifest_sha256: str) -> dict[str, Any] | None:
+    """Read the reviewed extension only for an exact remaining first allocation."""
+    from .mistral_standby import MANIFEST_SHA256
+    from .response_envelope import pinned
+
+    if not os.path.lexists(root / DEADLINE_EXTENSION):
+        return None
+    if job_id not in EXTENDED_ORIGINAL_JOBS | {EXTENDED_STANDBY_JOB} or manifest_sha256 != MANIFEST_SHA256:
+        raise ValueError(
+            "Mistral deadline amendment applies only to the existing unfinished allocation roster"
+        )
+    reference = {"path": DEADLINE_EXTENSION, "sha256": DEADLINE_EXTENSION_SHA256}
+    pinned(root, reference)
+    return {"approval": reference, "job_id": job_id, "expires_at": EXTENDED_INCLUSION}
 
 
 def native_prompt_contract(tokenizer_sha256: str) -> str:
@@ -258,6 +281,12 @@ def authorize(root: Path, *, live: bool = False) -> tuple[dict[str, Any], dict[s
     shards = runtime.get("shards")
     if not standby and (runtime.get("route") != ROUTE or shards not in ALLOCATIONS):
         raise ValueError("Mistral replication requires one of the 17 exact serial allocations")
+    job_id = runtime["job"]["id"] if standby else str(7446355 + ALLOCATIONS.index(shards))
+    amendment = deadline_amendment(root, job_id, manifest_ref["sha256"])
+    if amendment is not None:
+        if live and (os.environ.get("SLURM_JOB_ID") != job_id or time.time() >= amendment["expires_at"]):
+            raise ValueError("Mistral deadline amendment is expired or differs from the running allocation")
+        authority["mistral_deadline_amendment"] = amendment
     authority["review_timing"] = {"shards": shards}
     authority["mistral_release"] = references[RELEASE]
     authority["mistral_owner"] = owner_ref
