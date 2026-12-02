@@ -28,7 +28,7 @@ from scripts.slurm.pilot import (
     verify_checkpoint as verify_native_checkpoint,
 )
 
-from . import mistral_replication, native_mistral_checkpoint, one_block_pilot
+from . import mistral_replication, mistral_standby, native_mistral_checkpoint, one_block_pilot
 from .adapter import Backend, BackendOutput, GenerationInput, authorize, read_record, run_shard, write_once
 from .manifest import CONDITIONS, canonical, keys, sha
 from .native_mistral_backend import construct_native_mistral
@@ -199,6 +199,7 @@ def admitted_runtime(
         "second-model",
         one_block_pilot.ROUTE,
         mistral_replication.ROUTE,
+        mistral_standby.ROUTE,
     }:
         raise ValueError("unsupported evaluation route")
     if metadata_only and route == "secondary":
@@ -209,7 +210,7 @@ def admitted_runtime(
         manifest, authority = one_block_pilot.authorize_once(root, verify_staging=verify_pilot_staging)
     elif route == "secondary":
         manifest, authority = authorize_secondary(root)
-    elif route == mistral_replication.ROUTE:
+    elif route in {mistral_replication.ROUTE, mistral_standby.ROUTE}:
         manifest, authority = mistral_replication.authorize(root, live=True)
     else:
         manifest, authority = authorize(root, "evaluation")
@@ -237,7 +238,7 @@ def admitted_runtime(
         raise ValueError("reviewed shard subset must be nonempty, unique and in the frozen schedule")
     research, _ = read_record(root, "config/research.json")
     model = manifest["model"]
-    mistral = route in {"second-model", mistral_replication.ROUTE}
+    mistral = route in {"second-model", mistral_replication.ROUTE, mistral_standby.ROUTE}
     expected = research["secondary_model"] if mistral else research["primary"]["model"]
     if model["id"] != expected or model["id"] != (MISTRAL if mistral else LLAMA):
         raise ValueError("model family differs from the explicit evaluation route")
@@ -285,6 +286,10 @@ def admitted_runtime(
             or root != checkout
         ):
             raise ValueError("Mistral requires its exact native startup allocation and inclusion cutoff")
+    elif route == mistral_standby.ROUTE:
+        checkout = COURSE / "checkouts" / f"evaluation-{mistral_replication.RUN_ID}-standby"
+        if root != checkout or runtime["checkpoint"].get("format") != native_mistral_checkpoint.FORMAT:
+            raise ValueError("Mistral standby requires its exact distinct course checkout and checkpoint")
     elif route != "secondary":
         tasks = {r["task_id"] for r in manifest["requests"]}
         # The research conditions name the headline contrast. Generation covers all four conditions.
@@ -294,7 +299,10 @@ def admitted_runtime(
         }:
             raise ValueError("runtime requires the entire frozen evaluation population")
     checkpoint = runtime["checkpoint"]
-    if checkpoint.get("format") == native_mistral_checkpoint.FORMAT and route != mistral_replication.ROUTE:
+    if checkpoint.get("format") == native_mistral_checkpoint.FORMAT and route not in {
+        mistral_replication.ROUTE,
+        mistral_standby.ROUTE,
+    }:
         raise ValueError("native Mistral checkpoint is limited to the distinct replication route")
     checkpoint_layout(checkpoint, model)
     job = runtime["job"]
@@ -302,6 +310,8 @@ def admitted_runtime(
         if job.get("id") != STARTUP:
             raise ValueError("version 2 requires explicit startup job binding")
         validate_job(job | {"id": "1"})
+    elif route == mistral_standby.ROUTE:
+        mistral_standby.validate_job(job)
     else:
         validate_job(job)
     # Both records must be separate, explicitly reviewed and bound at the T013 gate.
@@ -360,6 +370,8 @@ def admitted_runtime(
                 _verify_cd_budget(root, authority, value, receipts)
             if route == mistral_replication.ROUTE:
                 mistral_replication.verify_launch_budget(root, authority, runtime, value, receipts)
+            if route == mistral_standby.ROUTE:
+                mistral_standby.verify_budget(root, authority, value, receipts)
         elif (
             type(value) is not dict
             or type(value.get("version")) is not int
@@ -620,8 +632,9 @@ def execute(
     """One bounded allocation; a failed job is charged and never silently relaunched."""
     runtime, manifest, runtime_sha = admitted_runtime(root)
     job = runtime["job"]
-    startup = runtime["version"] == 2
-    if startup:
+    standby = runtime["route"] == mistral_standby.ROUTE
+    startup = runtime["version"] == 2 or standby
+    if startup and not standby:
         job = job | {"id": os.environ.get("SLURM_JOB_ID")}
         validate_job(job)
     if (
@@ -644,6 +657,7 @@ def execute(
                 "secondary": "config/freeze/secondary",
                 one_block_pilot.ROUTE: one_block_pilot.GATE,
                 mistral_replication.ROUTE: mistral_replication.GATE,
+                mistral_standby.ROUTE: mistral_replication.GATE,
             }.get(runtime["route"], "config/freeze")
             _, authority_sha = read_record(root, f"{gate}/generation-authorization.json")
             binding = {
@@ -653,10 +667,15 @@ def execute(
                 "manifest_sha256": hashlib.sha256(canonical(manifest)).hexdigest(),
                 "job": job,
             }
-        reservation_usage(root, runtime, runtime_sha, state)
+        if standby:
+            mistral_standby.verify_originals(root, state, manifest, runtime)
+            reservation_name = mistral_standby.reservation_name(job["id"])
+        else:
+            reservation_usage(root, runtime, runtime_sha, state)
+            reservation_name = f"evaluation-job-{job['id']}.json"
         # Exclusive publication forbids a second invocation of this allocation,
         # including startup failure. Full reserved time includes every failure.
-        reservation = ordinary(state / f"evaluation-job-{job['id']}.json", COURSE)
+        reservation = ordinary(state / reservation_name, COURSE)
         write_once(
             reservation,
             canonical(
@@ -718,6 +737,7 @@ def execute(
             "secondary": run_secondary_shard,
             one_block_pilot.ROUTE: one_block_pilot.run_shard,
             mistral_replication.ROUTE: mistral_replication.run_shard,
+            mistral_standby.ROUTE: mistral_replication.run_shard,
         }.get(runtime["route"])
         for shard in runtime["shards"]:
             check()
@@ -745,5 +765,6 @@ def execute(
             "receipts": receipts,
         }
         report["missing_selected_cells"] = report["selected_cells"] - report["returned_cells"]
-        write_once(state / f"evaluation-result-{job['id']}.json", canonical(report))
+        prefix = "mistral-standby-result" if standby else "evaluation-result"
+        write_once(state / f"{prefix}-{job['id']}.json", canonical(report))
         return report

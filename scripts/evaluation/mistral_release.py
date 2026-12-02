@@ -118,7 +118,15 @@ def verify(
     The caller receives the release digest from independent review. The JSON and
     hashes do not independently authenticate Slurm or grant evaluator execution.
     """
+    from src.test_anchoring.inference import mistral_standby
+
     release, _ = pinned(root, release_ref)
+    standby = authority.get("mistral_standby")
+    release_kind = (
+        "reviewed_mistral_standby_allocation_output_release"
+        if standby
+        else "reviewed_mistral_allocation_output_release"
+    )
     keys(
         release,
         {
@@ -136,10 +144,10 @@ def verify(
     if (
         type(release["version"]) is not int
         or release["version"] != 1
-        or release["evidence_type"] != "reviewed_mistral_allocation_output_release"
+        or release["evidence_type"] != release_kind
         or manifest["run_id"] != mistral.RUN_ID
         or authority["review_timing"] != {"shards": release["allocation"]}
-        or release["allocation"] not in mistral.ALLOCATIONS
+        or (not standby and release["allocation"] not in mistral.ALLOCATIONS)
         or release["binding"]["path"] != BINDING
     ):
         raise ValueError("Mistral release does not bind one authorized allocation")
@@ -148,13 +156,19 @@ def verify(
     runtime, runtime_sha = pinned(root, runtime_ref)
     binding, _ = pinned(root, release["binding"])
     job = binding["job"]
-    validate_job(job)
+    if standby:
+        mistral_standby.validate_job(job)
+        if runtime["job"] != job or standby["job_id"] != job["id"]:
+            raise ValueError("standby release does not bind its exact one-shot job")
+    else:
+        validate_job(job)
+        if runtime["job"]["id"] != STARTUP or job["seconds"] != 3600:
+            raise ValueError("original Mistral release needs its exact one-hour startup profile")
+    route = mistral_standby.ROUTE if standby else mistral.ROUTE
     if (
-        runtime["route"] != mistral.ROUTE
+        runtime["route"] != route
         or runtime["shards"] != release["allocation"]
-        or runtime["job"]["id"] != STARTUP
         or runtime["job"] | {"id": job["id"]} != job
-        or job["seconds"] != 3600
         or authority["manifest_sha256"] != digest(manifest)
         or binding
         != {
@@ -216,7 +230,7 @@ def verify(
     if result != {
         "version": 1,
         "runtime_sha256": runtime_sha,
-        "route": mistral.ROUTE,
+        "route": route,
         "job": job,
         "charged_gpu_seconds": job["seconds"],
         "expected_cells": len(manifest["requests"]),
