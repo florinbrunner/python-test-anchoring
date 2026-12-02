@@ -11,10 +11,12 @@ import pwd
 import shlex
 import socket
 import time
+from collections.abc import Callable
 from hashlib import sha256
 from pathlib import Path
 from subprocess import SubprocessError
 from tempfile import NamedTemporaryFile
+from types import ModuleType
 from typing import Any
 
 from scripts.evaluation.run_mistral_standby import STAGE, accounting, original_jobs, slurm
@@ -199,12 +201,33 @@ def atomic_replace(path: Path, data: bytes) -> None:
             temporary.unlink(missing_ok=True)
 
 
-def migrate(plan: dict[str, Any], approved: bytes, *, apply: bool) -> dict[str, Any]:
+def reviewed_expiry_witness(
+    plan: dict[str, Any],
+) -> Callable[[str, Path, dict[str, Any], float], str]:
+    """Load the checksum-bound helper without writing to the old checkout."""
+    path = "src/test_anchoring/inference/mistral_standby.py"
+    entry = plan["standby"][path]
+    payload = base64.b64decode(entry["bytes"], validate=True)
+    if digest(payload) != entry["new_sha256"]:
+        raise ValueError("reviewed expiry helper does not match the deployment plan")
+    module = ModuleType(f"{standby.__package__}._standby_reviewed_recovery")
+    module.__package__ = standby.__package__
+    exec(compile(payload, path, "exec"), module.__dict__)
+    witness: Callable[[str, Path, dict[str, Any], float], str] = module.expired_witness
+    return witness
+
+
+def migrate(
+    plan: dict[str, Any], approved: bytes, *, apply: bool, recover_standby: bool = False
+) -> dict[str, Any]:
     if not original.INCLUSION < time.time() < EXTENDED_INCLUSION:
         raise ValueError("outside the reviewed continuation window")
     state, lock = reservation_lock()
-    roots = {job_id: checkout(job_id) for job_id in JOBS}
-    jobs = {job_id: job for job_id, job in original_jobs().items() if job_id in JOBS}
+    selected = (STANDBY_ID,) if recover_standby else JOBS
+    roots = {job_id: checkout(job_id) for job_id in selected}
+    jobs = (
+        {} if recover_standby else {job_id: job for job_id, job in original_jobs().items() if job_id in JOBS}
+    )
     stage, _ = read_record(roots[STANDBY_ID], STAGE)
     jobs[STANDBY_ID] = stage["job"]
     standby.validate_job(jobs[STANDBY_ID])
@@ -215,6 +238,12 @@ def migrate(plan: dict[str, Any], approved: bytes, *, apply: bool) -> dict[str, 
     with lock.open("rb") as guard:
         fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
         rows = accounting(JOBS)
+        expired = {}
+        expiry_witness = reviewed_expiry_witness(plan) if recover_standby else None
+        if expiry_witness is not None:
+            expired = {
+                job_id: expiry_witness(job_id, state, rows[job_id], time.time()) for job_id in JOBS[:-1]
+            }
         replacements = {}
         for job_id, root in roots.items():
             pending(jobs[job_id], root, rows[job_id], held=False)
@@ -229,7 +258,7 @@ def migrate(plan: dict[str, Any], approved: bytes, *, apply: bool) -> dict[str, 
             return {
                 "status": "preflight_pending_first_attempts",
                 "source": plan["source"],
-                "jobs": list(JOBS),
+                "jobs": list(selected),
             }
 
         journal = ordinary(state / "mistral-deadline-migration-20261202", COURSE)
@@ -246,6 +275,8 @@ def migrate(plan: dict[str, Any], approved: bytes, *, apply: bool) -> dict[str, 
                 for path, (previous, payload) in replacements.items()
             },
         }
+        if expired:
+            migration["expired_original_log_sha256"] = expired
         write_once(journal / "before.json", canonical(migration))
         held = []
         uncertain_holds = []
@@ -253,7 +284,7 @@ def migrate(plan: dict[str, Any], approved: bytes, *, apply: bool) -> dict[str, 
         installed = False
         try:
             # Prevent a standby start while the temporary original holds are being acquired.
-            for job_id in (STANDBY_ID, *JOBS[:-1]):
+            for job_id in (STANDBY_ID, *(job for job in selected if job != STANDBY_ID)):
                 pending(jobs[job_id], roots[job_id], accounting((job_id,))[job_id], held=False)
                 write_once(journal / f"{job_id}.hold-intent.json", canonical({"job_id": job_id}))
                 try:
@@ -270,6 +301,10 @@ def migrate(plan: dict[str, Any], approved: bytes, *, apply: bool) -> dict[str, 
                 write_once(journal / f"{job_id}.held.json", canonical(proof))
 
             rows = accounting(JOBS)
+            if expiry_witness is not None:
+                for job_id, log_sha256 in expired.items():
+                    if expiry_witness(job_id, state, rows[job_id], time.time()) != log_sha256:
+                        raise ValueError(f"expired original changed during standby migration: {job_id}")
             for job_id, root in roots.items():
                 pending(jobs[job_id], root, rows[job_id], held=True)
                 ensure_unstarted(job_id, root, state)
@@ -284,7 +319,9 @@ def migrate(plan: dict[str, Any], approved: bytes, *, apply: bool) -> dict[str, 
                 modified[path] = (None, approved)
             if not all(path_bytes(path) == expected for path, (_, expected) in modified.items()):
                 raise ValueError("exact installed file readback failed")
-            write_once(journal / "installed.json", canonical({"source": plan["source"], "jobs": list(JOBS)}))
+            write_once(
+                journal / "installed.json", canonical({"source": plan["source"], "jobs": list(selected)})
+            )
             installed = True
         finally:
             if not installed:
@@ -310,7 +347,7 @@ def migrate(plan: dict[str, Any], approved: bytes, *, apply: bool) -> dict[str, 
                     )
             if unresolved:
                 raise ValueError(f"reconcile migration holds before standby can start: {unresolved}")
-        return {"status": "deadline_installed", "source": plan["source"], "jobs": list(JOBS)}
+        return {"status": "deadline_installed", "source": plan["source"], "jobs": list(selected)}
 
 
 def main() -> None:
@@ -318,6 +355,7 @@ def main() -> None:
     parser.add_argument("plan", type=Path)
     parser.add_argument("reviewed_plan_sha256")
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--standby-after-expired-originals", action="store_true")
     args = parser.parse_args()
     if (
         os.uname().sysname != "Linux"
@@ -328,7 +366,12 @@ def main() -> None:
         raise ValueError("migration must run under the ordinary PACE course owner login")
     os.environ.update(TIMEZONE_ENV)
     plan, approved = load_plan(args.plan.read_bytes(), args.reviewed_plan_sha256)
-    print(json.dumps(migrate(plan, approved, apply=args.apply), sort_keys=True))
+    print(
+        json.dumps(
+            migrate(plan, approved, apply=args.apply, recover_standby=args.standby_after_expired_originals),
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":
