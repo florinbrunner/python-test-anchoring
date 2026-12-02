@@ -21578,6 +21578,50 @@
         },
         "task": "T102"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796202706,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "b2f56e3f-aed4-45c4-a8fb-5d498558f6b7",
+          "base": "main",
+          "epoch": 1,
+          "head": "9631c1a3323ba6e55255fd7d3998c9f2401bfb65",
+          "merge_commit": "737675bfaba5a7c2ea6dad5fc00e1764767aac91",
+          "merged": false,
+          "pr": 269,
+          "same_repository": true,
+          "state": "open",
+          "task": "T102"
+        },
+        "head": "9631c1a3323ba6e55255fd7d3998c9f2401bfb65",
+        "note": "Reviewed the exact shared Slurm parser and focused regression, including both held-original consumers. Independently ran 44 tests and replayed the authentic held profile plus wrong identity, range, node, CPU, GPU, time and running negatives. The fix preserves one-shot existing-job recovery and all strict resource and budget checks.",
+        "op": "38bf5dff-7cda-4eff-a799-0af9189f957c",
+        "pr": 269,
+        "session": "f66bc7ba-3eff-47b2-913e-af4fcbdea86c",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "38bf5dff-7cda-4eff-a799-0af9189f957c",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796202706,
+          "fix_rounds": 0,
+          "head": "9631c1a3323ba6e55255fd7d3998c9f2401bfb65",
+          "note": "Reviewed the exact shared Slurm parser and focused regression, including both held-original consumers. Independently ran 44 tests and replayed the authentic held profile plus wrong identity, range, node, CPU, GPU, time and running negatives. The fix preserves one-shot existing-job recovery and all strict resource and budget checks.",
+          "pr": 269,
+          "recoveries": 0,
+          "session": "f66bc7ba-3eff-47b2-913e-af4fcbdea86c",
+          "task": "T102",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -36871,6 +36915,26 @@
           "recoveries": 0,
           "session": "85384759-cf6a-4233-be03-556b362851a8",
           "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
+    "38bf5dff-7cda-4eff-a799-0af9189f957c": {
+      "fingerprint": "0d1f484d32110c5cd9c7dbec93c1aab25b7e6390312a4f08ae1afa2e078ad356",
+      "result": {
+        "action": "review",
+        "op": "38bf5dff-7cda-4eff-a799-0af9189f957c",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796202706,
+          "fix_rounds": 0,
+          "head": "9631c1a3323ba6e55255fd7d3998c9f2401bfb65",
+          "note": "Reviewed the exact shared Slurm parser and focused regression, including both held-original consumers. Independently ran 44 tests and replayed the authentic held profile plus wrong identity, range, node, CPU, GPU, time and running negatives. The fix preserves one-shot existing-job recovery and all strict resource and budget checks.",
+          "pr": 269,
+          "recoveries": 0,
+          "session": "f66bc7ba-3eff-47b2-913e-af4fcbdea86c",
+          "task": "T102",
           "verdict": "accept"
         },
         "task": "_review"
@@ -82556,6 +82620,18 @@
       "recoveries": 0,
       "session": "f66bc7ba-3eff-47b2-913e-af4fcbdea86c",
       "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "269": {
+      "actor": "florinbrunner",
+      "at": 1796202706,
+      "fix_rounds": 0,
+      "head": "9631c1a3323ba6e55255fd7d3998c9f2401bfb65",
+      "note": "Reviewed the exact shared Slurm parser and focused regression, including both held-original consumers. Independently ran 44 tests and replayed the authentic held profile plus wrong identity, range, node, CPU, GPU, time and running negatives. The fix preserves one-shot existing-job recovery and all strict resource and budget checks.",
+      "pr": 269,
+      "recoveries": 0,
+      "session": "f66bc7ba-3eff-47b2-913e-af4fcbdea86c",
+      "task": "T102",
       "verdict": "accept"
     },
     "32": {
