@@ -134,6 +134,48 @@ class StandbyCutoverTests(unittest.TestCase):
                 proof, self.manifest, self.job_id, self.go, expires_at=original.EXTENDED_INCLUSION
             )
 
+    def test_recover_only_exact_expired_original_suffix(self) -> None:
+        proof = self.proof_for_prefix(9)
+        proof["standby_job_id"] = standby.RECOVERY_JOB
+        proof["standby_started_utc"] = "2026-12-02T21:00:00+00:00"
+        proof["observed_utc"] = "2026-12-02T21:01:00+00:00"
+        proof["held"] = {}
+        proof["expired"] = standby.EXPIRED_LOG_SHA256.copy()
+        for job, (start, end, elapsed) in zip(standby.EXPIRED_ORIGINALS, standby.EXPIRED_TIMES, strict=True):
+            proof["original_rows"][job].update(
+                State="FAILED",
+                ExitCode="1:0",
+                Start=f"2026-12-02T{start}",
+                End=f"2026-12-02T{end}",
+                ElapsedRaw=elapsed,
+                AllocTRES=standby.EXPIRED_ALLOC_TRES,
+            )
+        shards = standby.verify_cutover(
+            proof, self.manifest, standby.RECOVERY_JOB, self.go, expires_at=original.EXTENDED_INCLUSION
+        )
+        self.assertEqual(len(shards) * 6, 276)
+        with self.assertRaises(ValueError):
+            standby.verify_cutover(proof, self.manifest, standby.RECOVERY_JOB, self.go)
+        for altered in (
+            proof | {"standby_job_id": self.job_id},
+            proof | {"expired": {}},
+            proof | {"held": {"7446364": {}}},
+            proof | {"expired": proof["expired"] | {"7446364": "unknown"}},
+            proof
+            | {
+                "original_rows": proof["original_rows"]
+                | {"7446364": proof["original_rows"]["7446364"] | {"ElapsedRaw": "5"}}
+            },
+        ):
+            with self.assertRaises(ValueError):
+                standby.verify_cutover(
+                    altered,
+                    self.manifest,
+                    altered["standby_job_id"],
+                    self.go,
+                    expires_at=original.EXTENDED_INCLUSION,
+                )
+
     def test_extended_terminal_receipt_preserves_historical_and_wall_limits(self) -> None:
         proof = self.proof_for_prefix(9)
         job = {
@@ -313,6 +355,33 @@ class MigrationTests(unittest.TestCase):
         for root in self.roots.values():
             self.assertEqual((root / self.old_file).read_bytes(), b"amended-runner")
             self.assertEqual((root / migration.DEADLINE_EXTENSION).read_bytes(), b"owner")
+
+    def test_expiry_recovery_touches_only_existing_standby(self):
+        witness = mock.Mock(return_value="a" * 64)
+        with mock.patch.object(migration, "reviewed_expiry_witness", return_value=witness):
+            self.assertEqual(
+                migration.migrate(self.plan, b"owner", apply=True, recover_standby=True)["jobs"],
+                [self.standby],
+            )
+        self.assertEqual(witness.call_count, 16)
+        self.assertEqual(self.actions, [("hold", self.standby), ("release", self.standby)])
+        for job, root in self.roots.items():
+            self.assertEqual((root / migration.DEADLINE_EXTENSION).exists(), job == self.standby)
+            expected = b"amended-runner" if job == self.standby else b"prior-runner"
+            self.assertEqual((root / self.old_file).read_bytes(), expected)
+
+    def test_expiry_recovery_refuses_unproven_original_without_scheduler_action(self):
+        with (
+            mock.patch.object(
+                migration,
+                "reviewed_expiry_witness",
+                return_value=mock.Mock(side_effect=ValueError("uncertain")),
+            ),
+            self.assertRaisesRegex(ValueError, "uncertain"),
+        ):
+            migration.migrate(self.plan, b"owner", apply=True, recover_standby=True)
+        self.assertEqual(self.actions, [])
+        self.assertFalse((self.state / "mistral-deadline-migration-20261202").exists())
 
     def test_failed_original_release_preserves_standby_and_releases_others(self):
         self.release_error = migration.JOBS[4]

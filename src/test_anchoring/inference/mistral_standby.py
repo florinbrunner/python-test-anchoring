@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from datetime import UTC, datetime
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +26,45 @@ ORIGINAL_JOURNAL_SHA256 = (
 ORIGINAL_JOBS = tuple(str(job) for job in range(7446355, 7446372))
 ORIGINAL_SUBMIT = "2026-12-01T02:55:39"
 CUTOVER = f"{original.GATE}/standby-cutover.json"
+RECOVERY_JOB = "7476758"
+EXPIRED_ORIGINALS = ORIGINAL_JOBS[9:]
+EXPIRED_TIMES = (
+    ("19:34:45", "19:34:49", "4"),
+    ("20:27:15", "20:27:18", "3"),
+    ("20:27:46", "20:27:48", "2"),
+    ("20:28:16", "20:28:19", "3"),
+    ("20:28:47", "20:28:49", "2"),
+    ("20:29:17", "20:29:20", "3"),
+    ("20:29:48", "20:29:51", "3"),
+    ("20:30:18", "20:30:21", "3"),
+)
+EXPIRED_ALLOC_TRES = "billing=8,cpu=8,gres/gpu:a100=1,gres/gpu=1,mem=32G,node=1"
+EXPIRED_LOG_SHA256 = {
+    "7446364": (
+        "c27a87099e31bef3fc3d936a0823c9bb588785680d0546100e441500cd6897c7"  # pragma: allowlist secret
+    ),
+    "7446365": (
+        "42b3c3237861deee4703c355e2169a7b5a76d829bd6b74e26b68455dd2a444ff"  # pragma: allowlist secret
+    ),
+    "7446366": (
+        "6ba6de7f0b5b78f410ec01a17e373cb2d6d70eeb628ab53e28418cf6ad7d3a25"  # pragma: allowlist secret
+    ),
+    "7446367": (
+        "88c090af6657d57a4e94a9ca712fa1aeb3bce73bb0aaa6218c65c1b8880693c9"  # pragma: allowlist secret
+    ),
+    "7446368": (
+        "e80aab57e67d63f3af05ec0cedda707cc3c2f56d39abd50bbbf678860e49113c"  # pragma: allowlist secret
+    ),
+    "7446369": (
+        "8f0ffa2d565eecaff7a01ae5573e4f299161a593a48a8d475587f753c9c5e004"  # pragma: allowlist secret
+    ),
+    "7446370": (
+        "1af7c41e3e034c2babb5795f3705752b459eabf86bd0ff19acc95bbe48275a84"  # pragma: allowlist secret
+    ),
+    "7446371": (
+        "76a1cad4831dde11223373a7c79bc55385f6c9c23e1f74afa236cd34cc880149"  # pragma: allowlist secret
+    ),
+}
 
 
 def job_profile(identity: str) -> dict[str, Any]:
@@ -83,6 +123,79 @@ def verify_owner(root: Path, ref: dict[str, str]) -> dict[str, Any]:
     return owner
 
 
+def verify_expired_row(job_id: str, row: dict[str, Any], before: float) -> None:
+    """Recognize only the eight observed original allocations that exited at startup."""
+    if job_id not in EXPIRED_ORIGINALS:
+        raise ValueError("job is outside the exact expired original suffix")
+    start, end, elapsed = EXPIRED_TIMES[EXPIRED_ORIGINALS.index(job_id)]
+    expected = {
+        "JobIDRaw": job_id,
+        "Cluster": "ice-slurm",
+        "User": "fbrunner3",
+        "Account": "coc",
+        "JobName": "team18-evaluation",
+        "Partition": "coc-gpu",
+        "TimelimitRaw": "60",
+        "Submit": ORIGINAL_SUBMIT,
+        "State": "FAILED",
+        "ExitCode": "1:0",
+        "Start": f"2026-12-02T{start}",
+        "End": f"2026-12-02T{end}",
+        "ElapsedRaw": elapsed,
+        "AllocTRES": EXPIRED_ALLOC_TRES,
+    }
+    if row != expected or not original.INCLUSION < _utc(row["End"] + "+00:00") <= before:
+        raise ValueError(f"original job {job_id} does not match its exact startup failure")
+
+
+def expired_witness(job_id: str, state: Path, row: dict[str, Any], before: float) -> str:
+    """Check original runtime, absent generation/reservation evidence and the expiry traceback."""
+    import os
+
+    from scripts.slurm.pilot import COURSE, ordinary
+
+    from .adapter import read_record
+    from .evaluation_runtime import BINDING
+
+    verify_expired_row(job_id, row, before)
+    index = ORIGINAL_JOBS.index(job_id)
+    root = ordinary(COURSE / "checkouts" / f"evaluation-{original.RUN_ID}-{index + 1:02d}", COURSE)
+    deployment, _ = read_record(root, original.RUNTIME)
+    _, authority = original.authorize(root)
+    if (
+        deployment["checkout"] != str(root)
+        or deployment["shards"] != original.ALLOCATIONS[index]
+        or deployment["expires_at"] != original.INCLUSION
+        or authority["manifest_sha256"] != MANIFEST_SHA256
+        or "mistral_deadline_amendment" in authority
+    ):
+        raise ValueError(f"expired original runtime differs for {job_id}")
+    for path in (
+        root / BINDING,
+        root / "records/runs" / original.COLLECTION,
+        state / f"evaluation-job-{job_id}.json",
+        state / f"evaluation-result-{job_id}.json",
+    ):
+        if os.path.lexists(ordinary(path, COURSE)):
+            raise ValueError(f"original job {job_id} has generation or reservation evidence")
+    log = ordinary(COURSE / "logs" / f"evaluation-{job_id}.err", COURSE)
+    if not log.is_file() or log.stat().st_uid != os.getuid() or log.stat().st_size > 16_384:
+        raise ValueError(f"missing or unexpected expiry log for {job_id}")
+    payload = log.read_bytes()
+    exact = sha256(payload).hexdigest()
+    if exact != EXPIRED_LOG_SHA256[job_id]:
+        raise ValueError(f"original job {job_id} expiry log differs from authenticated evidence")
+    lines = payload.decode("utf-8").splitlines()
+    expected = (
+        f'  File "{root}/src/test_anchoring/inference/evaluation_runtime.py", line 227, in admitted_runtime',
+        '    raise ValueError("unapproved, expired or mismatched evaluation runtime")',
+        "ValueError: unapproved, expired or mismatched evaluation runtime",
+    )
+    if not set(expected) <= set(lines):
+        raise ValueError(f"original job {job_id} lacks the pinned admission failure")
+    return exact
+
+
 def verify_cutover(
     proof: dict[str, Any],
     manifest: dict[str, Any],
@@ -91,7 +204,8 @@ def verify_cutover(
     *,
     expires_at: int = original.INCLUSION,
 ) -> list[int]:
-    """Verify the exact completed prefix and positively held, unattempted tail."""
+    """Verify the exact completed prefix and the never-attempted remainder."""
+    expiry_recovery = "expired" in proof
     keys(
         proof,
         {
@@ -105,7 +219,8 @@ def verify_cutover(
             "original_rows",
             "released",
             "held",
-        },
+        }
+        | ({"expired"} if expiry_recovery else set()),
         "standby cutover",
     )
     started = _utc(proof["standby_started_utc"])
@@ -128,10 +243,27 @@ def verify_cutover(
     completed = tuple(job for job in ORIGINAL_JOBS if rows[job]["State"] == "COMPLETED")
     if not 5 <= len(completed) < len(ORIGINAL_JOBS) or completed != ORIGINAL_JOBS[: len(completed)]:
         raise ValueError("cutover requires a nonempty held suffix after the verified original prefix")
-    held = ORIGINAL_JOBS[len(completed) :]
-    if set(proof["released"]) != set(completed) or set(proof["held"]) != set(held):
+    remaining = ORIGINAL_JOBS[len(completed) :]
+    if set(proof["released"]) != set(completed):
+        raise ValueError("cutover original release coverage differs")
+    if expiry_recovery:
+        if (
+            job_id != RECOVERY_JOB
+            or expires_at != original.EXTENDED_INCLUSION
+            or remaining != EXPIRED_ORIGINALS
+            or proof["held"] != {}
+            or set(proof["expired"]) != set(EXPIRED_ORIGINALS)
+        ):
+            raise ValueError("cutover does not match the exact post-noon standby recovery")
+        if proof["expired"] != EXPIRED_LOG_SHA256:
+            raise ValueError("cutover expiry logs differ from the authenticated original receipts")
+        for expired_id in remaining:
+            verify_expired_row(expired_id, rows[expired_id], started)
+    elif set(proof["held"]) != set(remaining):
         raise ValueError("cutover does not partition all original jobs into exact release and hold evidence")
     for job, shards in zip(ORIGINAL_JOBS, original.ALLOCATIONS, strict=True):
+        if expiry_recovery and job in remaining:
+            continue
         row = rows[job]
         expected = {
             "JobIDRaw": job,
@@ -266,6 +398,18 @@ def verify_originals(
 
     prior = predecessor_accounting(root, budget["predecessor_accounting"])
     completed_jobs = set(proof["released"])
+    expired = proof.get("expired", {})
+    if expired:
+        from scripts.evaluation.run_mistral_standby import accounting
+
+        fresh_rows = accounting(EXPIRED_ORIGINALS)
+        for job_id in EXPIRED_ORIGINALS:
+            if (
+                fresh_rows[job_id] != proof["original_rows"][job_id]
+                or expired_witness(job_id, state, fresh_rows[job_id], _utc(proof["standby_started_utc"]))
+                != expired[job_id]
+            ):
+                raise ValueError(f"expired original {job_id} changed before standby admission")
     paths = list(state.glob("evaluation-job-*.json"))
     expected = {f"evaluation-job-{job}.json" for job in set(prior) | completed_jobs}
     if {path.name for path in paths} != expected or list(state.glob("mistral-standby-job-*.json")):
@@ -336,7 +480,7 @@ def verify_originals(
                 or report["reused_cells"] != 0
             ):
                 raise ValueError(f"original allocation report differs for {job_id}")
-        else:
+        elif job_id not in expired:
             output = observe_job(job)
             check_job(job, output, running=False)
             fields = dict(part.split("=", 1) for part in shlex.split(output) if "=" in part)

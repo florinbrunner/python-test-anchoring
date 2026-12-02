@@ -172,7 +172,22 @@ def cutover(
     deadline = min(start.timestamp() + standby.SECONDS - 60, expires_at)
     while time.time() < deadline:
         rows = accounting(standby.ORIGINAL_JOBS)
-        if any(row["State"] not in ACTIVE | {"PENDING", "COMPLETED"} for row in rows.values()):
+        expired: dict[str, str] = {}
+        if (
+            stage["job"]["id"] == standby.RECOVERY_JOB
+            and expires_at == original.EXTENDED_INCLUSION
+            and tuple(job_id for job_id in standby.ORIGINAL_JOBS if rows[job_id]["State"] == "FAILED")
+            == standby.EXPIRED_ORIGINALS
+            and all(rows[job_id]["State"] == "COMPLETED" for job_id in standby.ORIGINAL_JOBS[:9])
+            and not owned
+        ):
+            expired = {
+                job_id: standby.expired_witness(job_id, journal.parent, rows[job_id], start.timestamp())
+                for job_id in standby.EXPIRED_ORIGINALS
+            }
+        if not expired and any(
+            row["State"] not in ACTIVE | {"PENDING", "COMPLETED"} for row in rows.values()
+        ):
             raise ValueError("an original allocation failed or is no longer safely held")
         pending = [key for key, row in rows.items() if row["State"] == "PENDING"]
         for job_id in pending:
@@ -212,6 +227,8 @@ def cutover(
             },
             "held": {job: {"priority": 0, "reason": "JobHeldUser", "original_attempts": []} for job in owned},
         }
+        if expired:
+            candidate["expired"] = expired
         standby.verify_cutover(
             candidate, manifest, stage["job"]["id"], stage["approved_go_at"], expires_at=expires_at
         )
