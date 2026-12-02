@@ -32098,6 +32098,50 @@
         },
         "task": "T105"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796252661,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "61cd5351-a3cc-4863-af24-1709b7672f74",
+          "base": "main",
+          "epoch": 1,
+          "head": "4863503367f1a49a3ecdae72a3203386d88931fa",
+          "merge_commit": "0394e842b632d41e9c61116744400cb711631eb5",
+          "merged": false,
+          "pr": 275,
+          "same_repository": true,
+          "state": "open",
+          "task": "T105"
+        },
+        "head": "4863503367f1a49a3ecdae72a3203386d88931fa",
+        "note": "Independent review of exact successor to def6a9d. Single-line scanner annotation on the existing literal prior protected #273 commit, verified from Git. Python AST is identical and the prior 47 focused tests and negative checks still cover the whole scope. No broader scanner exception, runtime or PACE change.",
+        "op": "8466f9a1-201b-4624-9c51-9fc35692d58c",
+        "pr": 275,
+        "session": "579a361e-dac0-4259-a2b9-80be39926306",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "8466f9a1-201b-4624-9c51-9fc35692d58c",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796252661,
+          "fix_rounds": 0,
+          "head": "4863503367f1a49a3ecdae72a3203386d88931fa",
+          "note": "Independent review of exact successor to def6a9d. Single-line scanner annotation on the existing literal prior protected #273 commit, verified from Git. Python AST is identical and the prior 47 focused tests and negative checks still cover the whole scope. No broader scanner exception, runtime or PACE change.",
+          "pr": 275,
+          "recoveries": 0,
+          "session": "579a361e-dac0-4259-a2b9-80be39926306",
+          "task": "T105",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -65006,6 +65050,26 @@
         "task": "T088"
       }
     },
+    "8466f9a1-201b-4624-9c51-9fc35692d58c": {
+      "fingerprint": "1b0bb03f712e3be49f24f07aed2c1138cff03fa9dde7bc55cf20813eaf9c5a53",
+      "result": {
+        "action": "review",
+        "op": "8466f9a1-201b-4624-9c51-9fc35692d58c",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796252661,
+          "fix_rounds": 0,
+          "head": "4863503367f1a49a3ecdae72a3203386d88931fa",
+          "note": "Independent review of exact successor to def6a9d. Single-line scanner annotation on the existing literal prior protected #273 commit, verified from Git. Python AST is identical and the prior 47 focused tests and negative checks still cover the whole scope. No broader scanner exception, runtime or PACE change.",
+          "pr": 275,
+          "recoveries": 0,
+          "session": "579a361e-dac0-4259-a2b9-80be39926306",
+          "task": "T105",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "84ab227f-0c9e-47dc-b030-7df04b46ab40": {
       "fingerprint": "970ea8fa4a9f93ee5b23cd593dce75af114853aed347b3b38f042eb18ffbbe0d",
       "result": {
@@ -93595,10 +93659,10 @@
     },
     "275": {
       "actor": "florinbrunner",
-      "at": 1796252150,
+      "at": 1796252661,
       "fix_rounds": 0,
-      "head": "def6a9d9cc37a8265f94492f394b27ad0f5b898d",
-      "note": "Independent exact-head review of the five scoped paths. The pinned 05:00Z cutoff requires the historical 03:00Z marker and prior verified installation, then refuses any started or spent attempt. The verified scope is standby 7476758 only. Forty-seven focused tests and inert terminal boundaries, four-hour cap, prior journal, and no-attempt negative checks passed. Existing budget, historical releases and original allocations are preserved. No PACE action or scientific result in this review.",
+      "head": "4863503367f1a49a3ecdae72a3203386d88931fa",
+      "note": "Independent review of exact successor to def6a9d. Single-line scanner annotation on the existing literal prior protected #273 commit, verified from Git. Python AST is identical and the prior 47 focused tests and negative checks still cover the whole scope. No broader scanner exception, runtime or PACE change.",
       "pr": 275,
       "recoveries": 0,
       "session": "579a361e-dac0-4259-a2b9-80be39926306",
