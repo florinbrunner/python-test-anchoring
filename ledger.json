@@ -18113,6 +18113,31 @@
         "task": "_catalog",
         "task_count": 101
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796199320,
+      "command": {
+        "action": "claim",
+        "op": "0cede6ad-d129-469c-825c-4ab38ddde8f8",
+        "session": "89bcf2ff-58b5-4c6e-9ac0-b2b2c4d97b7f",
+        "task": "T101"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796202920,
+          "progress": "claimed",
+          "session": "89bcf2ff-58b5-4c6e-9ac0-b2b2c4d97b7f",
+          "started_at": 1796199320
+        },
+        "op": "0cede6ad-d129-469c-825c-4ab38ddde8f8",
+        "state": "leased",
+        "submission": null,
+        "task": "T101"
+      }
     }
   ],
   "intake": {
@@ -22967,6 +22992,24 @@
         },
         "op": "0ce06d0e-c760-4a1e-ae6e-aab7e6a00efc",
         "task": "_intake"
+      }
+    },
+    "0cede6ad-d129-469c-825c-4ab38ddde8f8": {
+      "fingerprint": "af69f16a05f7054026591256cb76de251011067eae092ec725fb9f943271987c",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796202920,
+          "progress": "claimed",
+          "session": "89bcf2ff-58b5-4c6e-9ac0-b2b2c4d97b7f",
+          "started_at": 1796199320
+        },
+        "op": "0cede6ad-d129-469c-825c-4ab38ddde8f8",
+        "state": "leased",
+        "submission": null,
+        "task": "T101"
       }
     },
     "0cf31ccd-e425-4893-a254-b7a2d185569e": {
@@ -84021,17 +84064,23 @@
       "depends_on": [
         "T100"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T101",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796202920,
+        "progress": "claimed",
+        "session": "89bcf2ff-58b5-4c6e-9ac0-b2b2c4d97b7f",
+        "started_at": 1796199320
+      },
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Reconcile dependent jobs in Mistral standby accounting"
     }
