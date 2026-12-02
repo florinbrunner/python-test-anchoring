@@ -116,6 +116,37 @@ class StandbyCutoverTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     original.deadline_amendment(root, "7446364", standby.MANIFEST_SHA256)
 
+    def test_midnight_amendment_requires_previous_pin_and_exact_standby(self) -> None:
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            prior = root / original.DEADLINE_EXTENSION
+            later = root / original.STANDBY_MIDNIGHT_EXTENSION
+            prior.parent.mkdir(parents=True)
+            later.write_bytes(b'{"new":"midnight"}')
+            manifest = standby.MANIFEST_SHA256
+            job = standby.RECOVERY_JOB
+            with (
+                patch.object(original, "DEADLINE_EXTENSION_SHA256", hashlib.sha256(b"{}").hexdigest()),
+                patch.object(
+                    original, "STANDBY_MIDNIGHT_SHA256", hashlib.sha256(later.read_bytes()).hexdigest()
+                ),
+            ):
+                with self.assertRaisesRegex(ValueError, "prior 10 p.m."):
+                    original.deadline_amendment(root, job, manifest)
+                prior.write_bytes(b"{}")
+                amendment = original.deadline_amendment(root, job, manifest)
+                assert amendment is not None
+                self.assertEqual(amendment["expires_at"], 1796274000)
+                self.assertEqual(amendment["approval"]["path"], original.STANDBY_MIDNIGHT_EXTENSION)
+                self.assertEqual(amendment["previous_approval"]["path"], original.DEADLINE_EXTENSION)
+                with self.assertRaises(ValueError):
+                    original.deadline_amendment(root, "7446364", manifest)
+                with self.assertRaises(ValueError):
+                    original.deadline_amendment(root, job, "0" * 64)
+                later.write_bytes(b"{}")
+                with self.assertRaises(ValueError):
+                    original.deadline_amendment(root, job, manifest)
+
     def test_late_standby_cutover_still_refuses_attempted_tail(self) -> None:
         proof = self.proof_for_prefix(9)
         proof["standby_started_utc"] = "2026-12-02T18:00:00+00:00"
@@ -156,6 +187,20 @@ class StandbyCutoverTests(unittest.TestCase):
         self.assertEqual(len(shards) * 6, 276)
         with self.assertRaises(ValueError):
             standby.verify_cutover(proof, self.manifest, standby.RECOVERY_JOB, self.go)
+        late = proof | {
+            "standby_started_utc": "2026-12-03T04:00:00+00:00",
+            "observed_utc": "2026-12-03T04:01:00+00:00",
+        }
+        with self.assertRaises(ValueError):
+            standby.verify_cutover(
+                late, self.manifest, standby.RECOVERY_JOB, self.go, expires_at=original.EXTENDED_INCLUSION
+            )
+        self.assertEqual(
+            standby.verify_cutover(
+                late, self.manifest, standby.RECOVERY_JOB, self.go, expires_at=original.STANDBY_MIDNIGHT
+            ),
+            shards,
+        )
         for altered in (
             proof | {"standby_job_id": self.job_id},
             proof | {"expired": {}},
@@ -369,6 +414,22 @@ class MigrationTests(unittest.TestCase):
             self.assertEqual((root / migration.DEADLINE_EXTENSION).exists(), job == self.standby)
             expected = b"amended-runner" if job == self.standby else b"prior-runner"
             self.assertEqual((root / self.old_file).read_bytes(), expected)
+
+    def test_midnight_recovery_preserves_previous_marker_and_changes_only_standby(self):
+        root = self.roots[self.standby]
+        prior = root / migration.DEADLINE_EXTENSION
+        prior.write_bytes(b"previous-owner")
+        with mock.patch.object(
+            migration, "reviewed_expiry_witness", return_value=mock.Mock(return_value="a" * 64)
+        ):
+            self.assertEqual(
+                migration.migrate(self.plan, b"new-owner", apply=True, midnight=True)["jobs"], [self.standby]
+            )
+        self.assertEqual(prior.read_bytes(), b"previous-owner")
+        self.assertEqual((root / migration.MIDNIGHT_EXTENSION).read_bytes(), b"new-owner")
+        self.assertEqual(self.actions, [("hold", self.standby), ("release", self.standby)])
+        self.assertTrue((self.state / "mistral-standby-midnight-20261202" / "installed.json").exists())
+        self.assertFalse((self.state / "mistral-deadline-migration-20261202").exists())
 
     def test_expiry_recovery_refuses_unproven_original_without_scheduler_action(self):
         with (
