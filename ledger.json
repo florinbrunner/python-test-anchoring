@@ -25062,6 +25062,31 @@
         "task": "_catalog",
         "task_count": 103
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796243324,
+      "command": {
+        "action": "claim",
+        "op": "b4cd8bf6-9d38-4bd4-9b5b-b8f6598ccb7a",
+        "session": "8d40eac9-993c-414a-9859-3abb008aa86d",
+        "task": "T103"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796246924,
+          "progress": "claimed",
+          "session": "8d40eac9-993c-414a-9859-3abb008aa86d",
+          "started_at": 1796243324
+        },
+        "op": "b4cd8bf6-9d38-4bd4-9b5b-b8f6598ccb7a",
+        "state": "leased",
+        "submission": null,
+        "task": "T103"
+      }
     }
   ],
   "intake": {
@@ -68360,6 +68385,24 @@
         "task": "_review"
       }
     },
+    "b4cd8bf6-9d38-4bd4-9b5b-b8f6598ccb7a": {
+      "fingerprint": "248487c683d26672d477c4403d34470fabf8b39ada780ef6400019cae93091f9",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796246924,
+          "progress": "claimed",
+          "session": "8d40eac9-993c-414a-9859-3abb008aa86d",
+          "started_at": 1796243324
+        },
+        "op": "b4cd8bf6-9d38-4bd4-9b5b-b8f6598ccb7a",
+        "state": "leased",
+        "submission": null,
+        "task": "T103"
+      }
+    },
     "b55dc3ad-94ac-468f-a7a4-b3c6d223538f": {
       "fingerprint": "3309d1107f1fbe53bf7ead4f97ad7f6a01cabdf620e82d2888f2c230bd50ece9",
       "result": {
@@ -91410,17 +91453,23 @@
       "depends_on": [
         "T102"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T103",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796246924,
+        "progress": "claimed",
+        "session": "8d40eac9-993c-414a-9859-3abb008aa86d",
+        "started_at": 1796243324
+      },
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Apply the approved Mistral deadline extension to the existing first attempts"
     }
