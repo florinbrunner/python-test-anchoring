@@ -1,7 +1,9 @@
 import unittest
 from copy import deepcopy
 from datetime import UTC, datetime
+from unittest.mock import patch
 
+from scripts.evaluation import launch_mistral_standby as launcher
 from scripts.evaluation.run_mistral_standby import FIELDS, parse_rows
 from src.test_anchoring.inference import mistral_replication as original
 from src.test_anchoring.inference import mistral_standby as standby
@@ -95,3 +97,42 @@ class StandbyCutoverTests(unittest.TestCase):
         self.assertEqual(result[self.job_id]["Partition"], "value")
         with self.assertRaises(ValueError):
             parse_rows(f"{line}\n{line}\n")
+
+    def test_launch_accounting_queries_only_missing_originals(self) -> None:
+        missing = standby.ORIGINAL_JOBS[-10:]
+        originals = self.proof["original_rows"]
+        retained = "7337954"
+        retained_row = originals[standby.ORIGINAL_JOBS[0]] | {"JobIDRaw": retained}
+        discovered = [retained_row, *(row for job, row in originals.items() if job not in missing)]
+
+        def render(rows: list[dict[str, str]]) -> str:
+            names = [field.split("%")[0] for field in FIELDS]
+            return "CLUSTER: ice-slurm\n" + "\n".join("|".join(row[name] for name in names) for row in rows)
+
+        active = sorted(self.proof["held"])
+        queue = "\n".join(f"{job}|team18-evaluation|coc-gpu|gpu:a100:1" for job in active)
+        broad = render(discovered)
+        targeted = [originals[job] for job in missing]
+        with (
+            patch.object(launcher, "slurm", side_effect=(broad, queue)) as discovery,
+            patch("scripts.evaluation.run_mistral_standby.slurm", return_value=render(targeted)) as query,
+        ):
+            snapshot = launcher.live_budget()
+
+        self.assertEqual(snapshot["rows"], originals | {retained: retained_row})
+        self.assertEqual(snapshot["active"], active)
+        self.assertEqual(discovery.call_count, 2)
+        query.assert_called_once_with(
+            "sacct",
+            "--allocations",
+            "--noheader",
+            "--parsable2",
+            "--jobs=" + ",".join(missing),
+            "--format=" + ",".join(FIELDS),
+        )
+        with (
+            patch.object(launcher, "slurm", return_value=broad),
+            patch("scripts.evaluation.run_mistral_standby.slurm", return_value=render(targeted[:-1])),
+            self.assertRaisesRegex(ValueError, "accounting does not match the requested allocations"),
+        ):
+            launcher.live_budget()

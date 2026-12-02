@@ -13,7 +13,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
-from scripts.evaluation.run_mistral_standby import FIELDS, STAGE, flags, parse_rows, slurm
+from scripts.evaluation.run_mistral_standby import FIELDS, STAGE, accounting, flags, parse_rows, slurm
 from scripts.slurm.pilot import COURSE, ordinary
 from src.test_anchoring.inference import mistral_replication as original
 from src.test_anchoring.inference import mistral_standby as standby
@@ -38,6 +38,11 @@ def live_budget() -> dict[str, Any]:
         "--format=" + ",".join(FIELDS),
     )
     rows = {job: row for job, row in parse_rows(raw).items() if row["JobName"].startswith("team18-")}
+    # Dependent jobs can lack EligibleTime and be omitted by the broad accounting query.
+    # Query any missing original IDs directly, retaining every row from the broad query.
+    missing_originals = tuple(job for job in standby.ORIGINAL_JOBS if job not in rows)
+    if missing_originals:
+        rows.update(accounting(missing_originals))
     raw_queue = slurm("squeue", "--user=fbrunner3", "--account=coc", "--noheader", "--format=%i|%j|%P|%b")
     active = []
     for line in raw_queue.splitlines():
