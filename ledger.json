@@ -18138,6 +18138,50 @@
         "submission": null,
         "task": "T101"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796199501,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "89bcf2ff-58b5-4c6e-9ac0-b2b2c4d97b7f",
+          "base": "main",
+          "epoch": 1,
+          "head": "e723c747c2c9776447003c66777bc725f33c8753",
+          "merge_commit": "b4925c00ddd0d555748febd207606a8da9d82538",
+          "merged": false,
+          "pr": 267,
+          "same_repository": true,
+          "state": "open",
+          "task": "T101"
+        },
+        "op": "a02635ec-fed4-415c-b07b-5638ce07adeb",
+        "pr": 267,
+        "session": "89bcf2ff-58b5-4c6e-9ac0-b2b2c4d97b7f",
+        "task": "T101"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796202920,
+          "progress": "claimed",
+          "session": "89bcf2ff-58b5-4c6e-9ac0-b2b2c4d97b7f",
+          "started_at": 1796199320
+        },
+        "op": "a02635ec-fed4-415c-b07b-5638ce07adeb",
+        "state": "review",
+        "submission": {
+          "head": "e723c747c2c9776447003c66777bc725f33c8753",
+          "pr": 267,
+          "submitted_at": 1796199501
+        },
+        "task": "T101"
+      }
     }
   ],
   "intake": {
@@ -57186,6 +57230,28 @@
         "task": "T023"
       }
     },
+    "a02635ec-fed4-415c-b07b-5638ce07adeb": {
+      "fingerprint": "9d0a12d996cb9cb5e37a6c0fc7ce8ba4bc876709720fe87ef9211f473966c7c4",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796202920,
+          "progress": "claimed",
+          "session": "89bcf2ff-58b5-4c6e-9ac0-b2b2c4d97b7f",
+          "started_at": 1796199320
+        },
+        "op": "a02635ec-fed4-415c-b07b-5638ce07adeb",
+        "state": "review",
+        "submission": {
+          "head": "e723c747c2c9776447003c66777bc725f33c8753",
+          "pr": 267,
+          "submitted_at": 1796199501
+        },
+        "task": "T101"
+      }
+    },
     "a03c4baa-84d1-4b8c-8dbe-07f473995d9a": {
       "fingerprint": "fd0f0bb7a06d47842f21849016aa28e0ea079d417cf78c836b20be4cdc658691",
       "result": {
@@ -84080,8 +84146,12 @@
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "e723c747c2c9776447003c66777bc725f33c8753",
+        "pr": 267,
+        "submitted_at": 1796199501
+      },
       "title": "Reconcile dependent jobs in Mistral standby accounting"
     }
   }
