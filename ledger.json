@@ -31941,6 +31941,31 @@
         "task": "_catalog",
         "task_count": 105
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796252085,
+      "command": {
+        "action": "claim",
+        "op": "d6ef6ff5-9656-490a-ae11-3f51310a2ea6",
+        "session": "61cd5351-a3cc-4863-af24-1709b7672f74",
+        "task": "T105"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796255685,
+          "progress": "claimed",
+          "session": "61cd5351-a3cc-4863-af24-1709b7672f74",
+          "started_at": 1796252085
+        },
+        "op": "d6ef6ff5-9656-490a-ae11-3f51310a2ea6",
+        "state": "leased",
+        "submission": null,
+        "task": "T105"
+      }
     }
   ],
   "intake": {
@@ -81852,6 +81877,24 @@
         "task": "_review"
       }
     },
+    "d6ef6ff5-9656-490a-ae11-3f51310a2ea6": {
+      "fingerprint": "d3098e870d3360f8520ccb6665725232faee0e94eca66f2d8e1560fe19a2a83c",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796255685,
+          "progress": "claimed",
+          "session": "61cd5351-a3cc-4863-af24-1709b7672f74",
+          "started_at": 1796252085
+        },
+        "op": "d6ef6ff5-9656-490a-ae11-3f51310a2ea6",
+        "state": "leased",
+        "submission": null,
+        "task": "T105"
+      }
+    },
     "d715b6fc-1150-48e2-b269-e7b991627701": {
       "fingerprint": "1f5589ff23f27774b2831963ba18370b233a31c19e971d882a989b9769cc4478",
       "result": {
@@ -98615,17 +98658,23 @@
       "depends_on": [
         "T104"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T105",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796255685,
+        "progress": "claimed",
+        "session": "61cd5351-a3cc-4863-af24-1709b7672f74",
+        "started_at": 1796252085
+      },
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Extend the existing Mistral standby runtime to midnight ET"
     }
