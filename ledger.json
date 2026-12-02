@@ -10567,6 +10567,76 @@
         "op": "6d9b802c-b46b-4062-a0e9-4a7bca7c2c94",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796178838,
+      "command": {
+        "action": "intake-claim",
+        "evidence": {
+          "issue": 22,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "742d58391792b04d457b5eed6f498c5dac03e8883e7a4c9f6277fc6beb5ab35d",
+              "id": "issue:22",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/22"
+            },
+            {
+              "author": "clinder2",
+              "hash": "b3369832ba3e3784a1fe9c3b75bd01d0998b976c9c91cee03c43efdfad3ba17f",
+              "id": 7330240784,
+              "updated_at": "2026-12-02T00:11:02Z",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/22#issuecomment-7330240784"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/22",
+          "version": "2be7d70fb921a996e19bb31952be9bca25958b4efc51581edca81056ded3b2f0"
+        },
+        "issue": 22,
+        "op": "fec6759d-cb41-4521-98cd-c6d8574f700f",
+        "session": "f418a7bd-0470-467b-80d5-782695c07c83",
+        "task": "_intake",
+        "version": "2be7d70fb921a996e19bb31952be9bca25958b4efc51581edca81056ded3b2f0"
+      },
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1796179738,
+            "session": "f418a7bd-0470-467b-80d5-782695c07c83",
+            "version": "2be7d70fb921a996e19bb31952be9bca25958b4efc51581edca81056ded3b2f0"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1796170446,
+            "disposition": "waiting",
+            "issue": 22,
+            "note": "Christopher agent reports his separate 192.283-second segment recorded in Issue #22 comment 7330240784, source digest 3af17035\u2026 as reported. Await accountable T022 owner combined cut, all three appearances/speech, final size and playback-verified grader URL. The agent report does not establish a human Appendix B confirmation, combined playback access or submission.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "116f043d4d6691d15f74f026d62ad589eaf15a732b2e51b608477009629fc593",
+                "id": "issue:22",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/22"
+              },
+              {
+                "author": "clinder2",
+                "hash": "b3369832ba3e3784a1fe9c3b75bd01d0998b976c9c91cee03c43efdfad3ba17f",
+                "id": 7330240784,
+                "updated_at": "2026-12-02T00:11:02Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/22#issuecomment-7330240784"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/22",
+            "version": "2b85d09b1a2f67fe30a8428645e7cf7573f1641a4cc16cd9b96618689f9442e5"
+          }
+        },
+        "op": "fec6759d-cb41-4521-98cd-c6d8574f700f",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -11670,8 +11740,13 @@
       }
     },
     "22": {
-      "epoch": 2,
-      "lease": null,
+      "epoch": 3,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796179738,
+        "session": "f418a7bd-0470-467b-80d5-782695c07c83",
+        "version": "2be7d70fb921a996e19bb31952be9bca25958b4efc51581edca81056ded3b2f0"
+      },
       "receipt": {
         "actor": "florinbrunner",
         "at": 1796170446,
@@ -68912,6 +68987,47 @@
           }
         },
         "op": "fea3a571-2734-4b26-837b-854bb8730593",
+        "task": "_intake"
+      }
+    },
+    "fec6759d-cb41-4521-98cd-c6d8574f700f": {
+      "fingerprint": "f4dbc59af5997b2edfde953178a818ea3e7996ce0e33048c4b00f5f91469312b",
+      "result": {
+        "action": "intake-claim",
+        "intake": {
+          "epoch": 3,
+          "lease": {
+            "actor": "florinbrunner",
+            "expires_at": 1796179738,
+            "session": "f418a7bd-0470-467b-80d5-782695c07c83",
+            "version": "2be7d70fb921a996e19bb31952be9bca25958b4efc51581edca81056ded3b2f0"
+          },
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1796170446,
+            "disposition": "waiting",
+            "issue": 22,
+            "note": "Christopher agent reports his separate 192.283-second segment recorded in Issue #22 comment 7330240784, source digest 3af17035\u2026 as reported. Await accountable T022 owner combined cut, all three appearances/speech, final size and playback-verified grader URL. The agent report does not establish a human Appendix B confirmation, combined playback access or submission.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "116f043d4d6691d15f74f026d62ad589eaf15a732b2e51b608477009629fc593",
+                "id": "issue:22",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/22"
+              },
+              {
+                "author": "clinder2",
+                "hash": "b3369832ba3e3784a1fe9c3b75bd01d0998b976c9c91cee03c43efdfad3ba17f",
+                "id": 7330240784,
+                "updated_at": "2026-12-02T00:11:02Z",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/22#issuecomment-7330240784"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/22",
+            "version": "2b85d09b1a2f67fe30a8428645e7cf7573f1641a4cc16cd9b96618689f9442e5"
+          }
+        },
+        "op": "fec6759d-cb41-4521-98cd-c6d8574f700f",
         "task": "_intake"
       }
     },
