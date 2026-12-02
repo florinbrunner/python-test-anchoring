@@ -187,7 +187,18 @@ def check_job(job: dict[str, Any], output: str, *, running: bool = True) -> int:
     rows = output.strip().splitlines()
     if len(rows) != 1:
         raise ValueError("ambiguous scheduler job result")
-    fields = dict(part.split("=", 1) for part in shlex.split(rows[0]) if "=" in part)
+    pairs = [part.split("=", 1) for part in shlex.split(rows[0]) if "=" in part]
+    fields = dict(pairs)
+    if (
+        not running
+        and fields.get("JobState") == "PENDING"
+        and fields.get("NumNodes") == "1-1"
+        and len(fields) == len(pairs)
+        and [entry for entry in fields.get("ReqTRES", "").split(",") if entry.startswith("node=")]
+        == ["node=1"]
+    ):
+        # PACE reports a pending node range separately from the exact TRES request.
+        fields["NumNodes"] = "1"
     expected = {
         "JobId": job["id"],
         "JobName": job["name"],
