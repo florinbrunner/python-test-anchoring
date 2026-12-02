@@ -223,8 +223,19 @@ def admitted_runtime(
         or runtime["course_root"] != str(COURSE)
         or runtime["checkout"] != str(root)
         or type(runtime["expires_at"]) is not int
-        or time.time() >= runtime["expires_at"]
     ):
+        raise ValueError("unapproved, expired or mismatched evaluation runtime")
+    amendment = (
+        authority.get("mistral_deadline_amendment")
+        if route
+        in {
+            mistral_replication.ROUTE,
+            mistral_standby.ROUTE,
+        }
+        else None
+    )
+    expires_at = runtime["expires_at"] if amendment is None else amendment["expires_at"]
+    if time.time() >= expires_at:
         raise ValueError("unapproved, expired or mismatched evaluation runtime")
     ordinary(root, COURSE)
     shards = runtime["shards"]
@@ -644,6 +655,12 @@ def execute(
         or os.environ.get("SLURM_JOB_NAME") != job["name"]
     ):
         raise ValueError("not in the bound one-GPU course batch job")
+    expires_at = runtime["expires_at"]
+    if runtime["route"] in {mistral_replication.ROUTE, mistral_standby.ROUTE}:
+        _, manifest_file_sha = read_record(root, mistral_replication.MANIFEST)
+        amendment = mistral_replication.deadline_amendment(root, job["id"], manifest_file_sha)
+        if amendment is not None:
+            expires_at = amendment["expires_at"]
     state, lock_path = reservation_lock()
     with lock_path.open("a+b") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -694,7 +711,7 @@ def execute(
         # observation or startup failure leaves the full allocation charge intact.
         observed_at = time.monotonic()
         remaining = check_job(job, observe_job(job))
-        deadline = min(observed_at + remaining, time.monotonic() + runtime["expires_at"] - time.time())
+        deadline = min(observed_at + remaining, time.monotonic() + expires_at - time.time())
         backend: Backend | None = None
 
         def check() -> None:

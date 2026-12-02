@@ -1,9 +1,18 @@
+import base64
+import hashlib
 import unittest
+from contextlib import ExitStack
 from copy import deepcopy
 from datetime import UTC, datetime
+from pathlib import Path
+from subprocess import CalledProcessError
+from tempfile import TemporaryDirectory
+from unittest import mock
 from unittest.mock import patch
 
 from scripts.evaluation import launch_mistral_standby as launcher
+from scripts.evaluation import migrate_mistral_deadline as migration
+from scripts.evaluation.mistral_release import _terminal
 from scripts.evaluation.run_mistral_standby import FIELDS, parse_rows
 from src.test_anchoring.inference import mistral_replication as original
 from src.test_anchoring.inference import mistral_standby as standby
@@ -81,6 +90,80 @@ class StandbyCutoverTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     standby.verify_cutover(bad, self.manifest, self.job_id, self.go)
 
+    def test_deadline_amendment_is_bound_to_remaining_first_allocations(self) -> None:
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / original.DEADLINE_EXTENSION
+            self.assertIsNone(original.deadline_amendment(root, "7446364", standby.MANIFEST_SHA256))
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b'{"reviewed_test_amendment":true}')
+            with patch.object(
+                original, "DEADLINE_EXTENSION_SHA256", hashlib.sha256(path.read_bytes()).hexdigest()
+            ):
+                for job_id in ("7446364", "7446371", "7476758"):
+                    amendment = original.deadline_amendment(root, job_id, standby.MANIFEST_SHA256)
+                    self.assertIsNotNone(amendment)
+                    assert amendment is not None
+                    self.assertEqual((amendment["job_id"], amendment["expires_at"]), (job_id, 1796266800))
+                for job_id, manifest in (
+                    ("7446363", standby.MANIFEST_SHA256),
+                    ("7476759", standby.MANIFEST_SHA256),
+                    ("7446364", "0" * 64),
+                ):
+                    with self.assertRaises(ValueError):
+                        original.deadline_amendment(root, job_id, manifest)
+                path.write_bytes(b"{}")
+                with self.assertRaises(ValueError):
+                    original.deadline_amendment(root, "7446364", standby.MANIFEST_SHA256)
+
+    def test_late_standby_cutover_still_refuses_attempted_tail(self) -> None:
+        proof = self.proof_for_prefix(9)
+        proof["standby_started_utc"] = "2026-12-02T18:00:00+00:00"
+        proof["observed_utc"] = "2026-12-02T18:01:00+00:00"
+        with self.assertRaises(ValueError):
+            standby.verify_cutover(proof, self.manifest, self.job_id, self.go)
+        self.assertEqual(
+            standby.verify_cutover(
+                proof, self.manifest, self.job_id, self.go, expires_at=original.EXTENDED_INCLUSION
+            ),
+            [shard for group in original.ALLOCATIONS[9:] for shard in group],
+        )
+        proof["held"]["7446364"]["original_attempts"] = ["prior"]
+        with self.assertRaises(ValueError):
+            standby.verify_cutover(
+                proof, self.manifest, self.job_id, self.go, expires_at=original.EXTENDED_INCLUSION
+            )
+
+    def test_extended_terminal_receipt_preserves_historical_and_wall_limits(self) -> None:
+        proof = self.proof_for_prefix(9)
+        job = {
+            "id": "7446364",
+            "name": "team18-evaluation",
+            "principal": "fbrunner3",
+            "account": "coc",
+            "partition": "coc-gpu",
+            "cluster": "ice-slurm",
+            "seconds": 3600,
+        }
+        row = proof["original_rows"]["7446364"] | {
+            "AllocTRES": "billing=8,cpu=8,gres/gpu:a100=1,gres/gpu=1,mem=32G,node=1",
+            "Start": "2026-12-03T02:50:00",
+            "State": "COMPLETED",
+            "ElapsedRaw": "600",
+            "End": "2026-12-03T03:00:00",
+        }
+        go = original.GO_NO_GO - 86400
+        with self.assertRaises(ValueError):
+            _terminal(row, job, go)
+        self.assertEqual(_terminal(row, job, go, expires_at=original.EXTENDED_INCLUSION)[1], 1796266800)
+        with self.assertRaises(ValueError):
+            _terminal(
+                row | {"End": "2026-12-03T03:00:01", "ElapsedRaw": "601"},
+                job,
+                go,
+                expires_at=original.EXTENDED_INCLUSION,
+            )
+
     def test_standby_profile_cannot_activate_original_runner(self) -> None:
         job = standby.job_profile(self.job_id)
         standby.validate_job(job)
@@ -136,3 +219,139 @@ class StandbyCutoverTests(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "accounting does not match the requested allocations"),
         ):
             launcher.live_budget()
+
+
+class MigrationTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name).resolve()
+        self.state = self.root / "state"
+        self.state.mkdir()
+        self.lock = self.state / "evaluation.lock"
+        self.lock.touch()
+        self.roots = {job: self.root / job for job in migration.JOBS}
+        self.active = dict.fromkeys(migration.JOBS, False)
+        self.actions = []
+        self.jobs = {job: {"id": job} for job in migration.JOBS}
+        self.standby = migration.STANDBY_ID
+        self.release_error = None
+        self.hold_error = None
+        self.old_file = "runner.py"
+        for root in self.roots.values():
+            root.mkdir()
+            (root / self.old_file).write_bytes(b"prior-runner")
+            (root / migration.DEADLINE_EXTENSION).parent.mkdir(parents=True)
+        payload = {
+            self.old_file: {
+                "old_sha256": hashlib.sha256(b"prior-runner").hexdigest(),
+                "new_sha256": hashlib.sha256(b"amended-runner").hexdigest(),
+                "bytes": base64.b64encode(b"amended-runner").decode(),
+            }
+        }
+        self.plan = {"source": "a" * 40, "original": payload, "standby": payload}
+        patch = mock.patch
+        stack = ExitStack()
+        self.addCleanup(stack.close)
+        for name, value in {
+            "COURSE": self.root,
+            "reservation_lock": lambda: (self.state, self.lock),
+            "checkout": self.roots.__getitem__,
+            "original_jobs": lambda: self.jobs,
+            "read_record": lambda *args, **kwargs: (
+                {
+                    "job": self.jobs[self.standby],
+                    "approval": {},
+                    "reviewed_accounting": {},
+                    "approved_go_at": 1,
+                },
+                "a" * 64,
+            ),
+            "accounting": lambda ids: {job: {"job": job} for job in ids},
+            "ensure_unstarted": mock.Mock(),
+            "pending": self.require_pending,
+            "slurm": self.control,
+            "observe_job": self.observe,
+        }.items():
+            stack.enter_context(patch.object(migration, name, value))
+        stack.enter_context(
+            patch.object(migration.time, "time", return_value=migration.original.INCLUSION + 1)
+        )
+        for name in ("validate_job", "verify_owner", "verify_launch_accounting"):
+            stack.enter_context(patch.object(migration.standby, name))
+        stack.enter_context(patch.object(migration.standby, "job_profile", side_effect=self.jobs.__getitem__))
+
+    def control(self, command, action, job):
+        self.assertEqual(command, "scontrol")
+        self.actions.append((action, job))
+        if (action == "release" and self.release_error == job) or (
+            action == "hold" and self.hold_error == job
+        ):
+            raise CalledProcessError(2, command)
+        self.active[job] = action == "hold"
+        return ""
+
+    def require_pending(self, job, root, row, *, held):
+        if self.active[job["id"]] != held:
+            raise ValueError("wrong hold state")
+        return row
+
+    def observe(self, job):
+        job = job["id"]
+        reason = "JobHeldUser" if self.active[job] else "Priority"
+        return f"JobId={job} JobState=PENDING Reason={reason}"
+
+    def test_inert_preflight_and_ordered_release(self):
+        self.assertEqual(
+            migration.migrate(self.plan, b"owner", apply=False)["status"], "preflight_pending_first_attempts"
+        )
+        self.assertEqual(self.actions, [])
+        self.assertEqual(migration.migrate(self.plan, b"owner", apply=True)["status"], "deadline_installed")
+        self.assertEqual(self.actions[0], ("hold", self.standby))
+        self.assertEqual(self.actions[-1], ("release", self.standby))
+        self.assertFalse(any(self.active.values()))
+        for root in self.roots.values():
+            self.assertEqual((root / self.old_file).read_bytes(), b"amended-runner")
+            self.assertEqual((root / migration.DEADLINE_EXTENSION).read_bytes(), b"owner")
+
+    def test_failed_original_release_preserves_standby_and_releases_others(self):
+        self.release_error = migration.JOBS[4]
+        with self.assertRaisesRegex(ValueError, "reconcile migration holds"):
+            migration.migrate(self.plan, b"owner", apply=True)
+        self.assertEqual({job for job in self.active if self.active[job]}, {self.standby, self.release_error})
+        self.assertNotIn(("release", self.standby), self.actions)
+
+    def test_uncertain_original_hold_preserves_standby_and_old_bytes(self):
+        self.hold_error = migration.JOBS[3]
+        with self.assertRaisesRegex(ValueError, "reconcile migration holds"):
+            migration.migrate(self.plan, b"owner", apply=True)
+        self.assertTrue(
+            (
+                self.state / "mistral-deadline-migration-20261202" / f"{self.hold_error}.hold-uncertain.json"
+            ).is_file()
+        )
+        self.assertTrue(self.active[self.standby])
+        for root in self.roots.values():
+            self.assertEqual((root / self.old_file).read_bytes(), b"prior-runner")
+            self.assertFalse((root / migration.DEADLINE_EXTENSION).exists())
+
+    def test_partial_install_restores_old_bytes_before_release(self):
+        write = migration.atomic_replace
+        failed = False
+        failure_path = self.roots[migration.JOBS[4]] / self.old_file
+
+        def fail_once(path, data):
+            nonlocal failed
+            if path == failure_path and data == b"amended-runner" and not failed:
+                failed = True
+                raise OSError("mocked write failure")
+            write(path, data)
+
+        with mock.patch.object(migration, "atomic_replace", side_effect=fail_once):
+            with self.assertRaisesRegex(OSError, "mocked write"):
+                migration.migrate(self.plan, b"owner", apply=True)
+        self.assertFalse(any(self.active.values()))
+        self.assertEqual(self.actions[-1], ("release", self.standby))
+        for root in self.roots.values():
+            self.assertEqual((root / self.old_file).read_bytes(), b"prior-runner")
+            self.assertFalse((root / migration.DEADLINE_EXTENSION).exists())

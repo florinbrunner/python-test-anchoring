@@ -39,10 +39,12 @@ def candidate(root: Path) -> dict[str, str]:
     job = stage["job"]
     standby.validate_job(job)
     row = accounting((job["id"],))[job["id"]]
-    mistral_release._terminal(row, job, stage["approved_go_at"])
     manifest, authority = original.authorize(root)
     if authority.get("mistral_standby", {}).get("job_id") != job["id"]:
         raise ValueError("terminal job differs from the cutover authorization")
+    amendment = authority.get("mistral_deadline_amendment")
+    expires_at = original.INCLUSION if amendment is None else amendment["expires_at"]
+    mistral_release._terminal(row, job, stage["approved_go_at"], expires_at=expires_at)
     directory = ordinary(root / READBACK, COURSE)
     directory.mkdir(parents=True, mode=0o700, exist_ok=True)
     state = ordinary(COURSE / "state", COURSE)
