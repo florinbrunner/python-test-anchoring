@@ -28468,6 +28468,31 @@
         "task": "_catalog",
         "task_count": 104
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796247938,
+      "command": {
+        "action": "claim",
+        "op": "4a01d6bc-8a62-48f1-af19-aca1d7b7af67",
+        "session": "e0d7292d-133d-4c3c-b6ab-faf908538a03",
+        "task": "T104"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796251538,
+          "progress": "claimed",
+          "session": "e0d7292d-133d-4c3c-b6ab-faf908538a03",
+          "started_at": 1796247938
+        },
+        "op": "4a01d6bc-8a62-48f1-af19-aca1d7b7af67",
+        "state": "leased",
+        "submission": null,
+        "task": "T104"
+      }
     }
   ],
   "intake": {
@@ -47922,6 +47947,24 @@
         "state": "leased",
         "submission": null,
         "task": "T068"
+      }
+    },
+    "4a01d6bc-8a62-48f1-af19-aca1d7b7af67": {
+      "fingerprint": "aeb7a28a6a62513842b7ff29f1cadbd7ff3501bc16101deebe5ec0db20c3876f",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796251538,
+          "progress": "claimed",
+          "session": "e0d7292d-133d-4c3c-b6ab-faf908538a03",
+          "started_at": 1796247938
+        },
+        "op": "4a01d6bc-8a62-48f1-af19-aca1d7b7af67",
+        "state": "leased",
+        "submission": null,
+        "task": "T104"
       }
     },
     "4a0fa574-8085-4851-8566-27b8058e2276": {
@@ -94967,17 +95010,23 @@
       "depends_on": [
         "T102"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T104",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796251538,
+        "progress": "claimed",
+        "session": "e0d7292d-133d-4c3c-b6ab-faf908538a03",
+        "started_at": 1796247938
+      },
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Recover the existing Mistral standby after the original startup expirations"
     }
