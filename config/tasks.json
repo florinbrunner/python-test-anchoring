@@ -3176,5 +3176,33 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T103",
+    "title": "Apply the approved Mistral deadline extension to the existing first attempts",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T102"
+    ],
+    "allowed_paths": [
+      "scripts/evaluation/mistral_release.py",
+      "scripts/evaluation/read_mistral_standby.py",
+      "scripts/evaluation/run_mistral_standby.py",
+      "scripts/evaluation/migrate_mistral_deadline.py",
+      "src/test_anchoring/inference/evaluation_runtime.py",
+      "src/test_anchoring/inference/mistral_replication.py",
+      "src/test_anchoring/inference/mistral_standby.py",
+      "tests/inference/test_mistral_standby.py"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Bind the December 2 10 p.m. ET owner-authorized runtime extension to the frozen Mistral manifest and the first attempts of precisely originals 7446364 through 7446371 and standby 7476758. Keep historical approvals, nine completed batches, resource profiles, the 149415 inclusive GPU-second ceiling, one attempt per allocation, terminal evidence and independent replay intact. The extension grants zero additional allocations.",
+      "Independently verify the revised admission and terminal paths and the exact PACE migration. Use fresh authenticated scheduler and on-disk no-start or attempt evidence immediately before changing each checkout. Preserve every prior attempt. Refuse unexpected state, partial or uncertain authority, duplicate generation, and report inclusion without the existing separate evidence decision. No automatic resubmission or scheduler mutation without the exact approved operator scope."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
