@@ -3132,5 +3132,27 @@
     "gate": null,
     "milestone": "M3",
     "issue": 263
+  },
+  {
+    "id": "T101",
+    "title": "Reconcile dependent jobs in Mistral standby accounting",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T100"
+    ],
+    "allowed_paths": [
+      "scripts/evaluation/launch_mistral_standby.py",
+      "tests/inference/test_mistral_standby.py"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Preserve broad discovery of Team 18 allocations and query only the exact missing original job IDs when dependency-pending jobs are omitted. Retain strict verification of the original and historical roster, the active queue, all charges and exact scope before standby submission.",
+      "Independently review the runtime fix against the authenticated omission of ten pending originals and exercise rejection of foreign jobs and missing or mismatched historical records. Preserve the completed T100, frozen T098 manifest, original eligibility, one standby attempt, 149,415 GPU-second inclusive limit, and December 2 noon ET evidence inclusion checkpoint. This repair grants no additional scheduler authority."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
