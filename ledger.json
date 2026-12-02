@@ -21664,6 +21664,31 @@
         },
         "task": "T102"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796207544,
+      "command": {
+        "action": "claim",
+        "op": "6ba3a5c8-e903-4699-9be7-471d7a427744",
+        "session": "38d23b98-5586-49a7-8c2b-957176442aeb",
+        "task": "T098"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 8,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796211144,
+          "progress": "claimed",
+          "session": "38d23b98-5586-49a7-8c2b-957176442aeb",
+          "started_at": 1796207544
+        },
+        "op": "6ba3a5c8-e903-4699-9be7-471d7a427744",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -49120,6 +49145,24 @@
         },
         "op": "6ba0d34b-f6a2-4e52-83be-7ecf0e804ac7",
         "task": "_intake"
+      }
+    },
+    "6ba3a5c8-e903-4699-9be7-471d7a427744": {
+      "fingerprint": "874cfa64e3f2ad6fc967ee3df4fd6f20bccbcd623ec6fe8f2f2bdc0db497a843",
+      "result": {
+        "action": "claim",
+        "epoch": 8,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796211144,
+          "progress": "claimed",
+          "session": "38d23b98-5586-49a7-8c2b-957176442aeb",
+          "started_at": 1796207544
+        },
+        "op": "6ba3a5c8-e903-4699-9be7-471d7a427744",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
       }
     },
     "6bcfac68-25b0-4340-be39-8fd7f218a740": {
@@ -87685,7 +87728,7 @@
         "T097",
         "T099"
       ],
-      "epoch": 7,
+      "epoch": 8,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T098",
@@ -87693,10 +87736,10 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796187564,
-        "progress": "Official and independent A06 archive replay matched 36 released cells. Retained durable archive and prepared a clean checkout for next verified original intake.",
-        "session": "935dd10f-8687-44e2-8d3e-0eaf46dc508b",
-        "started_at": 1796183030
+        "expires_at": 1796211144,
+        "progress": "claimed",
+        "session": "38d23b98-5586-49a7-8c2b-957176442aeb",
+        "started_at": 1796207544
       },
       "milestone": "M3",
       "priority": "P2",
