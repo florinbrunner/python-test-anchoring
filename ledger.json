@@ -10705,6 +10705,50 @@
         "op": "5cf45361-5329-439f-9d67-a3f5cc5264c5",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796181230,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "1b96b39c-ab09-4c5a-93fb-5af8dfaf567d",
+          "base": "main",
+          "epoch": null,
+          "head": "8100d2fd56da5e0ec908b89a8493102ef29e35a4",
+          "merge_commit": "c354052e23952e6109d45ecb355b2e9d66857d70",
+          "merged": false,
+          "pr": 264,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "8100d2fd56da5e0ec908b89a8493102ef29e35a4",
+        "note": "Independently verified the catalog-only append against decision 263, exact approved 149415-second cap, immutable 600-request coverage, original-queue eligibility, takeover rollback, and release and replay scope.",
+        "op": "79ff04ce-aefc-44d4-8d22-a69f2946ad98",
+        "pr": 264,
+        "session": "d16c97ac-39b3-4679-a553-96228a54148e",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "79ff04ce-aefc-44d4-8d22-a69f2946ad98",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796181230,
+          "fix_rounds": 0,
+          "head": "8100d2fd56da5e0ec908b89a8493102ef29e35a4",
+          "note": "Independently verified the catalog-only append against decision 263, exact approved 149415-second cap, immutable 600-request coverage, original-queue eligibility, takeover rollback, and release and replay scope.",
+          "pr": 264,
+          "recoveries": 0,
+          "session": "d16c97ac-39b3-4679-a553-96228a54148e",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -41084,6 +41128,26 @@
         "task": "T002"
       }
     },
+    "79ff04ce-aefc-44d4-8d22-a69f2946ad98": {
+      "fingerprint": "2e593029428d2ac479c69dee2662d90dd26e0b14827303611bb79311f8999679",
+      "result": {
+        "action": "review",
+        "op": "79ff04ce-aefc-44d4-8d22-a69f2946ad98",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796181230,
+          "fix_rounds": 0,
+          "head": "8100d2fd56da5e0ec908b89a8493102ef29e35a4",
+          "note": "Independently verified the catalog-only append against decision 263, exact approved 149415-second cap, immutable 600-request coverage, original-queue eligibility, takeover rollback, and release and replay scope.",
+          "pr": 264,
+          "recoveries": 0,
+          "session": "d16c97ac-39b3-4679-a553-96228a54148e",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "7a6c4c5a-a88f-4a6e-a3f5-550c67907348": {
       "fingerprint": "594e4ee7d60ffd6335e7b3f315e5fd44d8bcab47ca66a023c274054f4b4e2a5d",
       "result": {
@@ -70871,6 +70935,18 @@
       "recoveries": 0,
       "session": "115a5500-9c35-457e-bc02-428adb91ecdb",
       "task": "T099",
+      "verdict": "accept"
+    },
+    "264": {
+      "actor": "florinbrunner",
+      "at": 1796181230,
+      "fix_rounds": 0,
+      "head": "8100d2fd56da5e0ec908b89a8493102ef29e35a4",
+      "note": "Independently verified the catalog-only append against decision 263, exact approved 149415-second cap, immutable 600-request coverage, original-queue eligibility, takeover rollback, and release and replay scope.",
+      "pr": 264,
+      "recoveries": 0,
+      "session": "d16c97ac-39b3-4679-a553-96228a54148e",
+      "task": "ADMIN",
       "verdict": "accept"
     },
     "32": {
