@@ -28623,6 +28623,50 @@
         },
         "task": "T104"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796251931,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "f478d454-b237-46a9-8b42-2be2aa286f2c",
+          "base": "main",
+          "epoch": null,
+          "head": "718e5ae981bded467ae8d1a6576591eadf50acb7",
+          "merge_commit": "9795395bd448622da88c93c902387b836e9baf9f",
+          "merged": false,
+          "pr": 274,
+          "same_repository": true,
+          "state": "open",
+          "task": "ADMIN"
+        },
+        "head": "718e5ae981bded467ae8d1a6576591eadf50acb7",
+        "note": "Independent exact catalog review. Only T105 is appended after completed T104. The recorded owner text and pinned original and midnight times match; scope is existing standby 7476758, 4 hours, 149415 GPU-seconds inclusive, no additional attempts, original evidence preserved. No runtime, report inclusion, or PACE action in this catalog change.",
+        "op": "8166cbf2-38db-49f4-a8a8-33693c6ac343",
+        "pr": 274,
+        "session": "579a361e-dac0-4259-a2b9-80be39926306",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "8166cbf2-38db-49f4-a8a8-33693c6ac343",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796251931,
+          "fix_rounds": 0,
+          "head": "718e5ae981bded467ae8d1a6576591eadf50acb7",
+          "note": "Independent exact catalog review. Only T105 is appended after completed T104. The recorded owner text and pinned original and midnight times match; scope is existing standby 7476758, 4 hours, 149415 GPU-seconds inclusive, no additional attempts, original evidence preserved. No runtime, report inclusion, or PACE action in this catalog change.",
+          "pr": 274,
+          "recoveries": 0,
+          "session": "579a361e-dac0-4259-a2b9-80be39926306",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -61090,6 +61134,26 @@
         "task": "_intake"
       }
     },
+    "8166cbf2-38db-49f4-a8a8-33693c6ac343": {
+      "fingerprint": "5851d6f69f43a9418bc0c2f562fe9e422eeffbbee358ccc8cc54249a802055f2",
+      "result": {
+        "action": "review",
+        "op": "8166cbf2-38db-49f4-a8a8-33693c6ac343",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796251931,
+          "fix_rounds": 0,
+          "head": "718e5ae981bded467ae8d1a6576591eadf50acb7",
+          "note": "Independent exact catalog review. Only T105 is appended after completed T104. The recorded owner text and pinned original and midnight times match; scope is existing standby 7476758, 4 hours, 149415 GPU-seconds inclusive, no additional attempts, original evidence preserved. No runtime, report inclusion, or PACE action in this catalog change.",
+          "pr": 274,
+          "recoveries": 0,
+          "session": "579a361e-dac0-4259-a2b9-80be39926306",
+          "task": "ADMIN",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
+    },
     "8174d31e-cece-4337-98e6-38aa5ab388d6": {
       "fingerprint": "0c0c77cd5366ff8f053ca83a67cde7436862d80aa30b2e265854ae836e03c020",
       "result": {
@@ -89993,6 +90057,18 @@
       "recoveries": 0,
       "session": "f66bc7ba-3eff-47b2-913e-af4fcbdea86c",
       "task": "T104",
+      "verdict": "accept"
+    },
+    "274": {
+      "actor": "florinbrunner",
+      "at": 1796251931,
+      "fix_rounds": 0,
+      "head": "718e5ae981bded467ae8d1a6576591eadf50acb7",
+      "note": "Independent exact catalog review. Only T105 is appended after completed T104. The recorded owner text and pinned original and midnight times match; scope is existing standby 7476758, 4 hours, 149415 GPU-seconds inclusive, no additional attempts, original evidence preserved. No runtime, report inclusion, or PACE action in this catalog change.",
+      "pr": 274,
+      "recoveries": 0,
+      "session": "579a361e-dac0-4259-a2b9-80be39926306",
+      "task": "ADMIN",
       "verdict": "accept"
     },
     "32": {
