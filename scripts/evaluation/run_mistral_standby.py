@@ -175,7 +175,7 @@ def cutover(
         expired: dict[str, str] = {}
         if (
             stage["job"]["id"] == standby.RECOVERY_JOB
-            and expires_at == original.EXTENDED_INCLUSION
+            and expires_at in {original.EXTENDED_INCLUSION, original.STANDBY_MIDNIGHT}
             and tuple(job_id for job_id in standby.ORIGINAL_JOBS if rows[job_id]["State"] == "FAILED")
             == standby.EXPIRED_ORIGINALS
             and all(rows[job_id]["State"] == "COMPLETED" for job_id in standby.ORIGINAL_JOBS[:9])
