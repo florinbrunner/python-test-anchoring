@@ -3204,5 +3204,29 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T104",
+    "title": "Recover the existing Mistral standby after the original startup expirations",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T102"
+    ],
+    "allowed_paths": [
+      "scripts/evaluation/migrate_mistral_deadline.py",
+      "scripts/evaluation/run_mistral_standby.py",
+      "src/test_anchoring/inference/mistral_standby.py",
+      "tests/inference/test_mistral_standby.py"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Keep nine authenticated completed originals and permit the already approved standby 7476758 to cover exactly the remaining 276 frozen requests by the approved December 2 10 p.m. ET runtime deadline only if all eight corresponding original allocations are proved terminal and unattempted. Require their exact accounting rows, frozen original stages, admission-expiry logs, and verified absence of startup binding, reservation, result or generation evidence. Preserve all original charges, the 149415 GPU-second inclusive cap, four-hour standby limit and one attempt per allocation.",
+      "Independently review a standby-only migration from the pinned existing stage. Require current owner-bound accounting and unstarted standby proof. Only the existing standby may be temporarily held and released for installation. Refuse changed or uncertain evidence, any overlapping attempt or new submission, and preserve the approved prompt manifest, release and 600-cell replay rules."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
