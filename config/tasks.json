@@ -3154,5 +3154,27 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T102",
+    "title": "Reconcile the exact held Mistral standby node range",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T101"
+    ],
+    "allowed_paths": [
+      "scripts/evaluation/run_mistral_standby.py",
+      "tests/inference/test_mistral_standby.py"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Handle the authenticated PENDING NumNodes=1-1 representation in the standby and original cutover checks only when the same unambiguous ReqTRES record independently gives node=1. Preserve strict running identity, resources, requeue, hold and budget checks. Verify exact singleton, wider range, conflicting TRES and RUNNING cases.",
+      "Independently review the exact runtime patch and the recovery operator for already accepted and held job 7476758 on ice-slurm. Reconcile its immutable launch stage, one-shot intent, exact submission time and current hold before upgrading its staged runner or releasing this same job. Preserve the original jobs, previous evidence, frozen manifest, approvals, and inclusive GPU limit. This task grants no new allocation or retry authority."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
