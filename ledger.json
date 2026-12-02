@@ -25087,6 +25087,50 @@
         "submission": null,
         "task": "T103"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796243396,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "8d40eac9-993c-414a-9859-3abb008aa86d",
+          "base": "main",
+          "epoch": 1,
+          "head": "467c021d26db231e9d2fabcce4030f2375256120",
+          "merge_commit": "2417184514771b6a8876ef8106cf7abc480e4415",
+          "merged": false,
+          "pr": 271,
+          "same_repository": true,
+          "state": "open",
+          "task": "T103"
+        },
+        "op": "75adf774-0598-4b5d-8e25-6688ec367169",
+        "pr": 271,
+        "session": "8d40eac9-993c-414a-9859-3abb008aa86d",
+        "task": "T103"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796246924,
+          "progress": "claimed",
+          "session": "8d40eac9-993c-414a-9859-3abb008aa86d",
+          "started_at": 1796243324
+        },
+        "op": "75adf774-0598-4b5d-8e25-6688ec367169",
+        "state": "review",
+        "submission": {
+          "head": "467c021d26db231e9d2fabcce4030f2375256120",
+          "pr": 271,
+          "submitted_at": 1796243396
+        },
+        "task": "T103"
+      }
     }
   ],
   "intake": {
@@ -55271,6 +55315,28 @@
           "submitted_at": 1794457607
         },
         "task": "T043"
+      }
+    },
+    "75adf774-0598-4b5d-8e25-6688ec367169": {
+      "fingerprint": "b45d0ba3469f06d0117442c6d7e05134ce9bac375284132ecf459a24713d933b",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796246924,
+          "progress": "claimed",
+          "session": "8d40eac9-993c-414a-9859-3abb008aa86d",
+          "started_at": 1796243324
+        },
+        "op": "75adf774-0598-4b5d-8e25-6688ec367169",
+        "state": "review",
+        "submission": {
+          "head": "467c021d26db231e9d2fabcce4030f2375256120",
+          "pr": 271,
+          "submitted_at": 1796243396
+        },
+        "task": "T103"
       }
     },
     "75d241cd-9a80-41b5-a42b-f738c70e39c6": {
@@ -91469,8 +91535,12 @@
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "467c021d26db231e9d2fabcce4030f2375256120",
+        "pr": 271,
+        "submitted_at": 1796243396
+      },
       "title": "Apply the approved Mistral deadline extension to the existing first attempts"
     }
   }
