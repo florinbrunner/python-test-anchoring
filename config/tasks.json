@@ -3228,5 +3228,30 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T105",
+    "title": "Extend the existing Mistral standby runtime to midnight ET",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T104"
+    ],
+    "allowed_paths": [
+      "scripts/evaluation/migrate_mistral_deadline.py",
+      "scripts/evaluation/run_mistral_standby.py",
+      "src/test_anchoring/inference/mistral_replication.py",
+      "src/test_anchoring/inference/mistral_standby.py",
+      "tests/inference/test_mistral_standby.py"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Bind the exact owner request to a second runtime-only deadline amendment for already approved standby 7476758 on ice-slurm. Preserve the original review evidence and 10 p.m. amendment, the existing 4-hour allocation and 149415 GPU-second inclusive ceiling, the single attempt, all 324 independently verified original scores, all 276 remaining frozen requests, and independent release and replay.",
+      "Install only on the authenticated unstarted standby after exact preflight, prior-install readback, temporary hold, and review. Refuse an active or spent attempt and preserve terminal and attempt evidence. No original-job alteration, new submission, allocation, requeue, or retry."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
