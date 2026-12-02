@@ -13971,6 +13971,31 @@
         },
         "task": "T100"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796183030,
+      "command": {
+        "action": "claim",
+        "op": "805fc1f6-0f46-4ad1-9f18-3f27c2ecf216",
+        "session": "935dd10f-8687-44e2-8d3e-0eaf46dc508b",
+        "task": "T098"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 7,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796186630,
+          "progress": "claimed",
+          "session": "935dd10f-8687-44e2-8d3e-0eaf46dc508b",
+          "started_at": 1796183030
+        },
+        "op": "805fc1f6-0f46-4ad1-9f18-3f27c2ecf216",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -45691,6 +45716,24 @@
         },
         "op": "8005d766-0fbd-460c-8e37-bde9dccdd2e6",
         "task": "_intake"
+      }
+    },
+    "805fc1f6-0f46-4ad1-9f18-3f27c2ecf216": {
+      "fingerprint": "50f2490110b611a7eea3414c37435ad95fac619f40407c87162b2e991ac0968c",
+      "result": {
+        "action": "claim",
+        "epoch": 7,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796186630,
+          "progress": "claimed",
+          "session": "935dd10f-8687-44e2-8d3e-0eaf46dc508b",
+          "started_at": 1796183030
+        },
+        "op": "805fc1f6-0f46-4ad1-9f18-3f27c2ecf216",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
       }
     },
     "8070ca86-eb9a-4a22-8d5c-2b8207d447fc": {
@@ -79207,7 +79250,7 @@
         "T097",
         "T099"
       ],
-      "epoch": 6,
+      "epoch": 7,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T098",
@@ -79215,10 +79258,10 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796173720,
-        "progress": "Storage recovered and official reconstruction is complete for all five originally scored scopes. Verified durable archives and exact snapshot identities for 180 distinct cells. A03\u201305 match prior official snapshot bytes with no execution. Clean owned checkout ready for the next verified release.",
-        "session": "213527ab-c425-489a-9639-c557af2112be",
-        "started_at": 1796168535
+        "expires_at": 1796186630,
+        "progress": "claimed",
+        "session": "935dd10f-8687-44e2-8d3e-0eaf46dc508b",
+        "started_at": 1796183030
       },
       "milestone": "M3",
       "priority": "P2",
