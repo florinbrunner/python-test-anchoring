@@ -21534,6 +21534,50 @@
         "submission": null,
         "task": "T102"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796202658,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "b2f56e3f-aed4-45c4-a8fb-5d498558f6b7",
+          "base": "main",
+          "epoch": 1,
+          "head": "9631c1a3323ba6e55255fd7d3998c9f2401bfb65",
+          "merge_commit": "737675bfaba5a7c2ea6dad5fc00e1764767aac91",
+          "merged": false,
+          "pr": 269,
+          "same_repository": true,
+          "state": "open",
+          "task": "T102"
+        },
+        "op": "e7b829a5-2bd3-493e-b83b-fe43438e0c8d",
+        "pr": 269,
+        "session": "b2f56e3f-aed4-45c4-a8fb-5d498558f6b7",
+        "task": "T102"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796206099,
+          "progress": "claimed",
+          "session": "b2f56e3f-aed4-45c4-a8fb-5d498558f6b7",
+          "started_at": 1796202499
+        },
+        "op": "e7b829a5-2bd3-493e-b83b-fe43438e0c8d",
+        "state": "review",
+        "submission": {
+          "head": "9631c1a3323ba6e55255fd7d3998c9f2401bfb65",
+          "pr": 269,
+          "submitted_at": 1796202658
+        },
+        "task": "T102"
+      }
     }
   ],
   "intake": {
@@ -75352,6 +75396,28 @@
         "task": "T030"
       }
     },
+    "e7b829a5-2bd3-493e-b83b-fe43438e0c8d": {
+      "fingerprint": "a391fc80adfb768cc6087987044e9c1397835510cf55361911614d0feaa12d11",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796206099,
+          "progress": "claimed",
+          "session": "b2f56e3f-aed4-45c4-a8fb-5d498558f6b7",
+          "started_at": 1796202499
+        },
+        "op": "e7b829a5-2bd3-493e-b83b-fe43438e0c8d",
+        "state": "review",
+        "submission": {
+          "head": "9631c1a3323ba6e55255fd7d3998c9f2401bfb65",
+          "pr": 269,
+          "submitted_at": 1796202658
+        },
+        "task": "T102"
+      }
+    },
     "e7b94890-9418-4508-bf10-37d9d98697cd": {
       "fingerprint": "601de0676ee1acd0ec1f4bdc34373158eafdfddf6e6880404854f49aed2a286e",
       "result": {
@@ -87648,8 +87714,12 @@
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "9631c1a3323ba6e55255fd7d3998c9f2401bfb65",
+        "pr": 269,
+        "submitted_at": 1796202658
+      },
       "title": "Reconcile the exact held Mistral standby node range"
     }
   }
