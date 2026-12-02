@@ -21509,6 +21509,31 @@
         "task": "_catalog",
         "task_count": 102
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796202499,
+      "command": {
+        "action": "claim",
+        "op": "fe2ca6d1-d2f8-4fae-be95-9603f448ea2d",
+        "session": "b2f56e3f-aed4-45c4-a8fb-5d498558f6b7",
+        "task": "T102"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796206099,
+          "progress": "claimed",
+          "session": "b2f56e3f-aed4-45c4-a8fb-5d498558f6b7",
+          "started_at": 1796202499
+        },
+        "op": "fe2ca6d1-d2f8-4fae-be95-9603f448ea2d",
+        "state": "leased",
+        "submission": null,
+        "task": "T102"
+      }
     }
   ],
   "intake": {
@@ -80380,6 +80405,24 @@
         "task_count": 24
       }
     },
+    "fe2ca6d1-d2f8-4fae-be95-9603f448ea2d": {
+      "fingerprint": "7db17744a67cd3bd8299b098cf97704387ee71d1ba56f1e25ab65b4c75b38d91",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796206099,
+          "progress": "claimed",
+          "session": "b2f56e3f-aed4-45c4-a8fb-5d498558f6b7",
+          "started_at": 1796202499
+        },
+        "op": "fe2ca6d1-d2f8-4fae-be95-9603f448ea2d",
+        "state": "leased",
+        "submission": null,
+        "task": "T102"
+      }
+    },
     "fe32dac5-6bbe-4aa6-8414-334f77f8483b": {
       "fingerprint": "b3e47e48542f27b5590450fea0bcd7238f68cb21acd21b14ba259f639d047ca4",
       "result": {
@@ -87589,17 +87632,23 @@
       "depends_on": [
         "T101"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T102",
       "issue": null,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796206099,
+        "progress": "claimed",
+        "session": "b2f56e3f-aed4-45c4-a8fb-5d498558f6b7",
+        "started_at": 1796202499
+      },
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Reconcile the exact held Mistral standby node range"
     }
