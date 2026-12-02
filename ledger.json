@@ -14149,6 +14149,60 @@
         "op": "7eafb3fa-6271-4933-9aa7-335f7d03c48b",
         "task": "_intake"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796184197,
+      "command": {
+        "action": "intake-ack",
+        "disposition": "handled",
+        "epoch": 1,
+        "evidence": {
+          "issue": 263,
+          "sources": [
+            {
+              "author": "florinbrunner",
+              "hash": "2312c83f2ab18104cde036796e020943e4746cff324ab60da71e2caaa6de471d",
+              "id": "issue:263",
+              "url": "https://github.com/florinbrunner/python-test-anchoring/issues/263"
+            }
+          ],
+          "url": "https://github.com/florinbrunner/python-test-anchoring/issues/263",
+          "version": "772ecabdb9ae48571fe74947170a69b20e629190d7df2f5822d5aa9414a67f3e"
+        },
+        "issue": 263,
+        "note": "Agent decision mirror reconciled with native owner approval. T100 engineering independently reviewed and completed through #264 and #265; sealed one-attempt operator handoff supplied. Await authentic PACE acceptance or first error under T098 monitoring.",
+        "op": "22397272-5845-44ae-81ba-ebf996cb0ab3",
+        "session": "86efdc02-ccbc-44f9-b60b-edaa1dcbf2c4",
+        "task": "_intake",
+        "version": "772ecabdb9ae48571fe74947170a69b20e629190d7df2f5822d5aa9414a67f3e"
+      },
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1796184197,
+            "disposition": "handled",
+            "issue": 263,
+            "note": "Agent decision mirror reconciled with native owner approval. T100 engineering independently reviewed and completed through #264 and #265; sealed one-attempt operator handoff supplied. Await authentic PACE acceptance or first error under T098 monitoring.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "2312c83f2ab18104cde036796e020943e4746cff324ab60da71e2caaa6de471d",
+                "id": "issue:263",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/263"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/263",
+            "version": "772ecabdb9ae48571fe74947170a69b20e629190d7df2f5822d5aa9414a67f3e"
+          }
+        },
+        "op": "22397272-5845-44ae-81ba-ebf996cb0ab3",
+        "task": "_intake"
+      }
     }
   ],
   "intake": {
@@ -15449,13 +15503,24 @@
     },
     "263": {
       "epoch": 1,
-      "lease": {
+      "lease": null,
+      "receipt": {
         "actor": "florinbrunner",
-        "expires_at": 1796185053,
-        "session": "86efdc02-ccbc-44f9-b60b-edaa1dcbf2c4",
+        "at": 1796184197,
+        "disposition": "handled",
+        "issue": 263,
+        "note": "Agent decision mirror reconciled with native owner approval. T100 engineering independently reviewed and completed through #264 and #265; sealed one-attempt operator handoff supplied. Await authentic PACE acceptance or first error under T098 monitoring.",
+        "sources": [
+          {
+            "author": "florinbrunner",
+            "hash": "2312c83f2ab18104cde036796e020943e4746cff324ab60da71e2caaa6de471d",
+            "id": "issue:263",
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/263"
+          }
+        ],
+        "url": "https://github.com/florinbrunner/python-test-anchoring/issues/263",
         "version": "772ecabdb9ae48571fe74947170a69b20e629190d7df2f5822d5aa9414a67f3e"
-      },
-      "receipt": null
+      }
     },
     "27": {
       "epoch": 4,
@@ -23607,6 +23672,35 @@
           "submitted_at": 1794096092
         },
         "task": "T034"
+      }
+    },
+    "22397272-5845-44ae-81ba-ebf996cb0ab3": {
+      "fingerprint": "f9b3119fe52ead5eca7b11e9c31b6d0cb8e6866ae43b6cf2c211c58e811efc22",
+      "result": {
+        "action": "intake-ack",
+        "intake": {
+          "epoch": 1,
+          "lease": null,
+          "receipt": {
+            "actor": "florinbrunner",
+            "at": 1796184197,
+            "disposition": "handled",
+            "issue": 263,
+            "note": "Agent decision mirror reconciled with native owner approval. T100 engineering independently reviewed and completed through #264 and #265; sealed one-attempt operator handoff supplied. Await authentic PACE acceptance or first error under T098 monitoring.",
+            "sources": [
+              {
+                "author": "florinbrunner",
+                "hash": "2312c83f2ab18104cde036796e020943e4746cff324ab60da71e2caaa6de471d",
+                "id": "issue:263",
+                "url": "https://github.com/florinbrunner/python-test-anchoring/issues/263"
+              }
+            ],
+            "url": "https://github.com/florinbrunner/python-test-anchoring/issues/263",
+            "version": "772ecabdb9ae48571fe74947170a69b20e629190d7df2f5822d5aa9414a67f3e"
+          }
+        },
+        "op": "22397272-5845-44ae-81ba-ebf996cb0ab3",
+        "task": "_intake"
       }
     },
     "223fd907-a014-4608-83d4-f4fdb0129e1a": {
