@@ -13902,6 +13902,31 @@
         "task": "_catalog",
         "task_count": 100
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796181710,
+      "command": {
+        "action": "claim",
+        "op": "faac71b6-48b8-4d48-9029-2822b786e88f",
+        "session": "ddbb7ee5-cdd6-48d6-a0e2-dd002173bd95",
+        "task": "T100"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796185310,
+          "progress": "claimed",
+          "session": "ddbb7ee5-cdd6-48d6-a0e2-dd002173bd95",
+          "started_at": 1796181710
+        },
+        "op": "faac71b6-48b8-4d48-9029-2822b786e88f",
+        "state": "leased",
+        "submission": null,
+        "task": "T100"
+      }
     }
   ],
   "intake": {
@@ -71538,6 +71563,24 @@
         "task": "T078"
       }
     },
+    "faac71b6-48b8-4d48-9029-2822b786e88f": {
+      "fingerprint": "cd2db4eecf88830eb34cd6044aa9e85750a9b92e9ed813d8d682577709441e99",
+      "result": {
+        "action": "claim",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796185310,
+          "progress": "claimed",
+          "session": "ddbb7ee5-cdd6-48d6-a0e2-dd002173bd95",
+          "started_at": 1796181710
+        },
+        "op": "faac71b6-48b8-4d48-9029-2822b786e88f",
+        "state": "leased",
+        "submission": null,
+        "task": "T100"
+      }
+    },
     "fac488a9-7871-4376-becd-f9845538bc96": {
       "fingerprint": "7cb1831abf53661668f0733536f04fa1c11b058979f5b78d84dc62252e75d2d6",
       "result": {
@@ -79177,17 +79220,23 @@
         "T097",
         "T099"
       ],
-      "epoch": 0,
+      "epoch": 1,
       "gate": null,
       "human_owner": "Florin",
       "id": "T100",
       "issue": 263,
       "lane": "inference",
-      "lease": null,
+      "lease": {
+        "actor": "florinbrunner",
+        "expires_at": 1796185310,
+        "progress": "claimed",
+        "session": "ddbb7ee5-cdd6-48d6-a0e2-dd002173bd95",
+        "started_at": 1796181710
+      },
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "ready",
+      "state": "leased",
       "submission": null,
       "title": "Prepare a four-hour standby for the frozen Mistral A/B run"
     }
