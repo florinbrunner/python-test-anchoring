@@ -28537,6 +28537,50 @@
         },
         "task": "T104"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796248014,
+      "command": {
+        "action": "review",
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e0d7292d-133d-4c3c-b6ab-faf908538a03",
+          "base": "main",
+          "epoch": 1,
+          "head": "b9f33d7c48acdb9e6d08dea2dcc8fd17fe63489e",
+          "merge_commit": "533774e2e79ed60b9cc8624e427943c8a3ffd7af",
+          "merged": false,
+          "pr": 273,
+          "same_repository": true,
+          "state": "open",
+          "task": "T104"
+        },
+        "head": "b9f33d7c48acdb9e6d08dea2dcc8fd17fe63489e",
+        "note": "Exact four-path standby-only recovery verified. Fifteen focused tests, clean pre-update bootstrap, all eight authentic rows and unique log pins, no-attempt guards, existing-job-only hold/release, and a synthetic 276-cell terminal release and archive passed. No scoped scheduler change or scientific result during review.",
+        "op": "0bd7f5a4-a916-4b45-ad92-1ec581449360",
+        "pr": 273,
+        "session": "f66bc7ba-3eff-47b2-913e-af4fcbdea86c",
+        "task": "_review",
+        "verdict": "accept"
+      },
+      "result": {
+        "action": "review",
+        "op": "0bd7f5a4-a916-4b45-ad92-1ec581449360",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796248014,
+          "fix_rounds": 0,
+          "head": "b9f33d7c48acdb9e6d08dea2dcc8fd17fe63489e",
+          "note": "Exact four-path standby-only recovery verified. Fifteen focused tests, clean pre-update bootstrap, all eight authentic rows and unique log pins, no-attempt guards, existing-job-only hold/release, and a synthetic 276-cell terminal release and archive passed. No scoped scheduler change or scientific result during review.",
+          "pr": 273,
+          "recoveries": 0,
+          "session": "f66bc7ba-3eff-47b2-913e-af4fcbdea86c",
+          "task": "T104",
+          "verdict": "accept"
+        },
+        "task": "_review"
+      }
     }
   ],
   "intake": {
@@ -33226,6 +33270,26 @@
           "submitted_at": 1794019212
         },
         "task": "T002"
+      }
+    },
+    "0bd7f5a4-a916-4b45-ad92-1ec581449360": {
+      "fingerprint": "78297bb9b67025d562947c3db2b108f4ce03916db7990ddd8aec5c32881be4af",
+      "result": {
+        "action": "review",
+        "op": "0bd7f5a4-a916-4b45-ad92-1ec581449360",
+        "review": {
+          "actor": "florinbrunner",
+          "at": 1796248014,
+          "fix_rounds": 0,
+          "head": "b9f33d7c48acdb9e6d08dea2dcc8fd17fe63489e",
+          "note": "Exact four-path standby-only recovery verified. Fifteen focused tests, clean pre-update bootstrap, all eight authentic rows and unique log pins, no-attempt guards, existing-job-only hold/release, and a synthetic 276-cell terminal release and archive passed. No scoped scheduler change or scientific result during review.",
+          "pr": 273,
+          "recoveries": 0,
+          "session": "f66bc7ba-3eff-47b2-913e-af4fcbdea86c",
+          "task": "T104",
+          "verdict": "accept"
+        },
+        "task": "_review"
       }
     },
     "0be10073-9363-47a1-913f-193a8ec04689": {
@@ -89853,6 +89917,18 @@
       "recoveries": 0,
       "session": "f66bc7ba-3eff-47b2-913e-af4fcbdea86c",
       "task": "ADMIN",
+      "verdict": "accept"
+    },
+    "273": {
+      "actor": "florinbrunner",
+      "at": 1796248014,
+      "fix_rounds": 0,
+      "head": "b9f33d7c48acdb9e6d08dea2dcc8fd17fe63489e",
+      "note": "Exact four-path standby-only recovery verified. Fifteen focused tests, clean pre-update bootstrap, all eight authentic rows and unique log pins, no-attempt guards, existing-job-only hold/release, and a synthetic 276-cell terminal release and archive passed. No scoped scheduler change or scientific result during review.",
+      "pr": 273,
+      "recoveries": 0,
+      "session": "f66bc7ba-3eff-47b2-913e-af4fcbdea86c",
+      "task": "T104",
       "verdict": "accept"
     },
     "32": {
