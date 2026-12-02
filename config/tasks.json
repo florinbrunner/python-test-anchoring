@@ -3253,5 +3253,30 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T106",
+    "title": "Extend the existing Mistral standby to December 3 noon ET",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T104"
+    ],
+    "allowed_paths": [
+      "scripts/evaluation/migrate_mistral_deadline.py",
+      "scripts/evaluation/run_mistral_standby.py",
+      "src/test_anchoring/inference/mistral_replication.py",
+      "src/test_anchoring/inference/mistral_standby.py",
+      "tests/inference/test_mistral_standby.py"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Bind the exact newer owner decision to the next-day noon ET runtime for existing standby 7476758. Preserve the exact four-hour allocation, 149415 GPU-second inclusive ceiling, single attempt, nine completed original allocations, 276 untouched requests and complete release and replay rules.",
+      "Independently review an exact predecessor-aware migration for a still-pending first standby attempt. Handle the verified 10 p.m. stage and the midnight stage only if it was fully installed. Preserve all existing owner and accounting records. Refuse partial installation, uncertainty or any started, spent or foreign allocation. Do not change original jobs or submit, requeue or repeat any work."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": null
   }
 ]
