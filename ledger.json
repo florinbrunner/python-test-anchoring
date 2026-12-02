@@ -28493,6 +28493,50 @@
         "submission": null,
         "task": "T104"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796247955,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "e0d7292d-133d-4c3c-b6ab-faf908538a03",
+          "base": "main",
+          "epoch": 1,
+          "head": "b9f33d7c48acdb9e6d08dea2dcc8fd17fe63489e",
+          "merge_commit": null,
+          "merged": false,
+          "pr": 273,
+          "same_repository": true,
+          "state": "open",
+          "task": "T104"
+        },
+        "op": "7725fec1-1a57-4c19-a14c-80a6434aaf22",
+        "pr": 273,
+        "session": "e0d7292d-133d-4c3c-b6ab-faf908538a03",
+        "task": "T104"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796251538,
+          "progress": "claimed",
+          "session": "e0d7292d-133d-4c3c-b6ab-faf908538a03",
+          "started_at": 1796247938
+        },
+        "op": "7725fec1-1a57-4c19-a14c-80a6434aaf22",
+        "state": "review",
+        "submission": {
+          "head": "b9f33d7c48acdb9e6d08dea2dcc8fd17fe63489e",
+          "pr": 273,
+          "submitted_at": 1796247955
+        },
+        "task": "T104"
+      }
     }
   ],
   "intake": {
@@ -59078,6 +59122,28 @@
           "verdict": "accept"
         },
         "task": "_review"
+      }
+    },
+    "7725fec1-1a57-4c19-a14c-80a6434aaf22": {
+      "fingerprint": "3119bda10246fdaa68df9ac3b667f669dcc92fd4a2f26cfbc8555f563ef94779",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796251538,
+          "progress": "claimed",
+          "session": "e0d7292d-133d-4c3c-b6ab-faf908538a03",
+          "started_at": 1796247938
+        },
+        "op": "7725fec1-1a57-4c19-a14c-80a6434aaf22",
+        "state": "review",
+        "submission": {
+          "head": "b9f33d7c48acdb9e6d08dea2dcc8fd17fe63489e",
+          "pr": 273,
+          "submitted_at": 1796247955
+        },
+        "task": "T104"
       }
     },
     "773eada9-3c03-4a66-b201-1952d0461817": {
@@ -95026,8 +95092,12 @@
       "milestone": "M3",
       "priority": "P1",
       "resources": [],
-      "state": "leased",
-      "submission": null,
+      "state": "review",
+      "submission": {
+        "head": "b9f33d7c48acdb9e6d08dea2dcc8fd17fe63489e",
+        "pr": 273,
+        "submitted_at": 1796247955
+      },
       "title": "Recover the existing Mistral standby after the original startup expirations"
     }
   }
