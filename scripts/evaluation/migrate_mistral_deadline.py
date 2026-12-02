@@ -41,7 +41,7 @@ MIDNIGHT_EXTENSION = f"{original.GATE}/owner-standby-midnight-extension-20261202
 MIDNIGHT_SHA256 = (
     "5a60c101b35ee2022be2ebe465ae6117b8962a493179d5278edf6a5760f95afd"  # pragma: allowlist secret
 )
-PRIOR_STANDBY_INSTALL = "7815f44e7396c8a70b6dc798569e8d2a482492a7"
+PRIOR_STANDBY_INSTALL = "7815f44e7396c8a70b6dc798569e8d2a482492a7"  # pragma: allowlist secret
 MIDNIGHT_FILES = {
     "src/test_anchoring/inference/mistral_replication.py",
     "src/test_anchoring/inference/mistral_standby.py",
