@@ -21716,6 +21716,31 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796214669,
+      "command": {
+        "action": "claim",
+        "op": "9c98aa1f-be5d-4b30-b382-5aace3a70024",
+        "session": "cb2f2053-d050-4d5c-b790-ff237035124f",
+        "task": "T098"
+      },
+      "result": {
+        "action": "claim",
+        "epoch": 9,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796218269,
+          "progress": "claimed",
+          "session": "cb2f2053-d050-4d5c-b790-ff237035124f",
+          "started_at": 1796214669
+        },
+        "op": "9c98aa1f-be5d-4b30-b382-5aace3a70024",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -60014,6 +60039,24 @@
         "task": "T090"
       }
     },
+    "9c98aa1f-be5d-4b30-b382-5aace3a70024": {
+      "fingerprint": "2137e125d46a688ca151f70828e73abee6336c461f7212a57ca55cff27ca6bcd",
+      "result": {
+        "action": "claim",
+        "epoch": 9,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796218269,
+          "progress": "claimed",
+          "session": "cb2f2053-d050-4d5c-b790-ff237035124f",
+          "started_at": 1796214669
+        },
+        "op": "9c98aa1f-be5d-4b30-b382-5aace3a70024",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
+    },
     "9cc1b056-75bd-4cbe-a05b-4bd43a35dbb6": {
       "fingerprint": "37e79e8b033a8ee28708c0f138c11b4536b2d44af091262ab70dc629cc8f3688",
       "result": {
@@ -87773,7 +87816,7 @@
         "T097",
         "T099"
       ],
-      "epoch": 8,
+      "epoch": 9,
       "gate": null,
       "human_owner": "Christopher",
       "id": "T098",
@@ -87781,10 +87824,10 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796211338,
-        "progress": "Independently verified release of 36 original A07 cells for 7446361 and ran pinned assessment prepare. One admitted BODY awaits independent restricted execution review; exact prepared b2711a45 and inert execution candidate 424da6f3 retained. No execution activated.",
-        "session": "38d23b98-5586-49a7-8c2b-957176442aeb",
-        "started_at": 1796207544
+        "expires_at": 1796218269,
+        "progress": "claimed",
+        "session": "cb2f2053-d050-4d5c-b790-ff237035124f",
+        "started_at": 1796214669
       },
       "milestone": "M3",
       "priority": "P2",
