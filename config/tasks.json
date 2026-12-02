@@ -3101,5 +3101,36 @@
     "gate": null,
     "milestone": "M3",
     "issue": null
+  },
+  {
+    "id": "T100",
+    "title": "Prepare a four-hour standby for the frozen Mistral A/B run",
+    "lane": "inference",
+    "human_owner": "Florin",
+    "priority": "P1",
+    "depends_on": [
+      "T097",
+      "T099"
+    ],
+    "allowed_paths": [
+      "records/runs/mistral-held-out-ab/**",
+      "src/test_anchoring/inference/**",
+      "src/test_anchoring/scoring/artifacts.py",
+      "scripts/evaluation/**",
+      "scripts/scoring/mistral_ab.py",
+      "tests/inference/**",
+      "tests/scoring/test_artifacts.py",
+      "tests/reproduction/**"
+    ],
+    "resources": [],
+    "acceptance": [
+      "Implement a separate standby route for the frozen T098 Mistral manifest and the exact 17 original job IDs in the authenticated submission. Bind the December 1 owner decision, fresh PACE accounting, one A100, 8 CPUs, 32 GiB, one attempt, up to 14,400 new GPU-seconds, and the 149,415 inclusive ceiling. Charge the standby separately and preserve all original reservations and records. This engineering task does not itself authorize a scheduler action.",
+      "Leave the original jobs eligible while the standby waits. After it starts, fence and drain the exact original roster before generating. Accept only verified completed original groups followed by positively held, never-attempted groups. Bind immutable terminal, hold, directory, and request evidence. Before any standby attempt, restore only holds proven to belong to this standby if it cannot take over. After an attempt, retain overlapping holds until reconciliation. Reject missing, partial, racing, foreign, or unverified inputs without repeating a request.",
+      "Release and score the real standby allocation with separate standard and Mbpp/56 v2 image scopes as applicable. Replay all 600 exact cells across verified originals and the standby with the existing scorer, attribution, paired estimator and denominator. Reject overlap, absent cells, a forged scheduler identity and incomplete outcomes. Keep the December 2 noon ET evidence inclusion and December 3 submission schedule separate.",
+      "Independently review the exact implementation and an inert generation, release and replay fixture, including a queued original that starts during cutover and rollback before and after the first attempt. Keep the original route, attempt rules, and tested release evidence intact."
+    ],
+    "gate": null,
+    "milestone": "M3",
+    "issue": 263
   }
 ]
