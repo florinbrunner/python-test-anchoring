@@ -8952,6 +8952,33 @@
         "submission": null,
         "task": "T098"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796170120,
+      "command": {
+        "action": "renew",
+        "epoch": 6,
+        "note": "Storage recovered and official reconstruction is complete for all five originally scored scopes. Verified durable archives and exact snapshot identities for 180 distinct cells. A03\u201305 match prior official snapshot bytes with no execution. Clean owned checkout ready for the next verified release.",
+        "op": "7b19a6fa-0911-434d-b486-999cc06f5d2b",
+        "session": "213527ab-c425-489a-9639-c557af2112be",
+        "task": "T098"
+      },
+      "result": {
+        "action": "renew",
+        "epoch": 6,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796173720,
+          "progress": "Storage recovered and official reconstruction is complete for all five originally scored scopes. Verified durable archives and exact snapshot identities for 180 distinct cells. A03\u201305 match prior official snapshot bytes with no execution. Clean owned checkout ready for the next verified release.",
+          "session": "213527ab-c425-489a-9639-c557af2112be",
+          "started_at": 1796168535
+        },
+        "op": "7b19a6fa-0911-434d-b486-999cc06f5d2b",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
+      }
     }
   ],
   "intake": {
@@ -39038,6 +39065,24 @@
           "submitted_at": 1795313670
         },
         "task": "T071"
+      }
+    },
+    "7b19a6fa-0911-434d-b486-999cc06f5d2b": {
+      "fingerprint": "34aa6562dce0e42ad9d8cd29bfdfec2edb33de2e3bd1da6030be3d5c4eeb4a26",
+      "result": {
+        "action": "renew",
+        "epoch": 6,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796173720,
+          "progress": "Storage recovered and official reconstruction is complete for all five originally scored scopes. Verified durable archives and exact snapshot identities for 180 distinct cells. A03\u201305 match prior official snapshot bytes with no execution. Clean owned checkout ready for the next verified release.",
+          "session": "213527ab-c425-489a-9639-c557af2112be",
+          "started_at": 1796168535
+        },
+        "op": "7b19a6fa-0911-434d-b486-999cc06f5d2b",
+        "state": "leased",
+        "submission": null,
+        "task": "T098"
       }
     },
     "7b4648a6-abf6-4e59-a26a-8a8965f72113": {
@@ -73181,8 +73226,8 @@
       "lane": "inference",
       "lease": {
         "actor": "florinbrunner",
-        "expires_at": 1796173037,
-        "progress": "Rebuilt independently reviewed 7446355/7446356 snapshots and verified both durable archives. Scope 03 stopped on local ENOSPC before any new assessment. Preserved all original inputs, removed only failed reproducible scratch and resumed watcher monitoring. Continue scopes 03\u201305 after disk headroom.",
+        "expires_at": 1796173720,
+        "progress": "Storage recovered and official reconstruction is complete for all five originally scored scopes. Verified durable archives and exact snapshot identities for 180 distinct cells. A03\u201305 match prior official snapshot bytes with no execution. Clean owned checkout ready for the next verified release.",
         "session": "213527ab-c425-489a-9639-c557af2112be",
         "started_at": 1796168535
       },
