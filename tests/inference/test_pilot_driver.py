@@ -124,6 +124,46 @@ class PilotDriverTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pilot.check_job(job(), scheduler() + "\n" + scheduler())
 
+    def test_pending_singleton_node_range_requires_exact_tres(self):
+        for profile, running in (
+            (job(), scheduler()),
+            (
+                job() | {"name": "team18-mistral-standby", "seconds": 14400},
+                scheduler()
+                .replace("team18-pilot-0123456789ab", "team18-mistral-standby")
+                .replace("TimeLimit=01:00:00", "TimeLimit=04:00:00"),
+            ),
+        ):
+            pending = (
+                running.replace("JobState=RUNNING", "JobState=PENDING")
+                .replace("NumNodes=1", "NumNodes=1-1")
+                .replace("RunTime=00:01:00", "RunTime=00:00:00")
+                .replace("AllocTRES=", "ReqTRES=")
+            )
+            pending += " Priority=0 Reason=JobHeldUser AllocTRES=(null)"
+            self.assertEqual(pilot.check_job(profile, pending, running=False), profile["seconds"] - 30)
+            self.assertEqual(
+                pilot.check_job(profile, pending.replace("NumNodes=1-1", "NumNodes=1"), running=False),
+                profile["seconds"] - 30,
+            )
+            for bad in (
+                pending.replace("NumNodes=1-1", "NumNodes=1-2"),
+                pending.replace(",node=1", ""),
+                pending.replace("node=1", "node=2"),
+                pending.replace("node=1", "node=2,node=1"),
+                pending + " NumNodes=1-1",
+                pending + "\n" + pending,
+                pending.replace("NumCPUs=8", "NumCPUs=16"),
+                pending.replace("gres/gpu:a100=1", "gres/gpu:h100=1"),
+            ):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    pilot.check_job(profile, bad, running=False)
+            for must_be_running in (True, False):
+                with self.subTest(must_be_running=must_be_running), self.assertRaises(ValueError):
+                    pilot.check_job(
+                        profile, running.replace("NumNodes=1", "NumNodes=1-1"), running=must_be_running
+                    )
+
     def test_allocation_replay_same_identity_only_and_partial_record_is_not_retry(self):
         pilot.reserve_allocation(self.runtime, "a" * 64)
         pilot.reserve_allocation(self.runtime, "a" * 64)
