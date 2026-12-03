@@ -42,6 +42,10 @@ MIDNIGHT_SHA256 = (
     "5a60c101b35ee2022be2ebe465ae6117b8962a493179d5278edf6a5760f95afd"  # pragma: allowlist secret
 )
 PRIOR_STANDBY_INSTALL = "7815f44e7396c8a70b6dc798569e8d2a482492a7"  # pragma: allowlist secret
+STANDBY_NEXT_NOON = 1796317200
+NOON_EXTENSION = f"{original.GATE}/owner-standby-next-noon-extension-20261202.json"
+NOON_SHA256 = "bdd852c54a6476f90a861c71ab74b40a74e769a2bd4e0671c1f4cd17062632e9"  # pragma: allowlist secret
+MIDNIGHT_STANDBY_INSTALL = "44b9c70cd63a5448d9cbd91719f416cb202e50fb"  # pragma: allowlist secret
 MIDNIGHT_FILES = {
     "src/test_anchoring/inference/mistral_replication.py",
     "src/test_anchoring/inference/mistral_standby.py",
@@ -69,7 +73,9 @@ def checkout(job_id: str) -> Path:
     return ordinary(COURSE / "checkouts" / f"evaluation-{original.RUN_ID}-{suffix}", COURSE)
 
 
-def load_plan(raw: bytes, reviewed_sha256: str, *, midnight: bool = False) -> tuple[dict[str, Any], bytes]:
+def load_plan(
+    raw: bytes, reviewed_sha256: str, *, midnight: bool = False, noon: bool = False
+) -> tuple[dict[str, Any], bytes]:
     sha(reviewed_sha256)
     if len(raw) > 1024 * 1024 or digest(raw) != reviewed_sha256:
         raise ValueError("migration plan does not match the reviewed package")
@@ -79,16 +85,21 @@ def load_plan(raw: bytes, reviewed_sha256: str, *, midnight: bool = False) -> tu
         raise ValueError("unexpected deadline migration plan source")
     int(plan["source"], 16)
     approved = base64.b64decode(plan["amendment"], validate=True)
-    if digest(approved) != (MIDNIGHT_SHA256 if midnight else DEADLINE_EXTENSION_SHA256):
+    expected_sha = NOON_SHA256 if noon else MIDNIGHT_SHA256 if midnight else DEADLINE_EXTENSION_SHA256
+    if digest(approved) != expected_sha:
         raise ValueError("owner deadline amendment has changed")
-    originals = set() if midnight else STANDARD_FILES
-    standby_files = MIDNIGHT_FILES if midnight else STANDBY_FILES
+    originals = set() if (midnight or noon) else STANDARD_FILES
+    standby_files = MIDNIGHT_FILES if (midnight or noon) else STANDBY_FILES
     for lane, expected in (("original", originals), ("standby", standby_files)):
         if plan[lane].keys() != expected:
             raise ValueError(f"unexpected deployment scope for {lane}")
         for entry in plan[lane].values():
             keys(entry, {"old_sha256", "new_sha256", "bytes"}, "reviewed source replacement")
-            if entry["old_sha256"] is not None:
+            if noon:
+                keys(entry["old_sha256"], {"2200", "midnight"}, "noon predecessor source pins")
+                for pin in entry["old_sha256"].values():
+                    sha(pin)
+            elif entry["old_sha256"] is not None:
                 sha(entry["old_sha256"])
             payload = base64.b64decode(entry["bytes"], validate=True)
             sha(entry["new_sha256"])
@@ -106,30 +117,53 @@ def path_bytes(path: Path) -> bytes | None:
     return checked.read_bytes()
 
 
-def ensure_unstarted(job_id: str, root: Path, state: Path, *, midnight: bool = False) -> None:
+def verify_installation(state: Path, name: str, source: str) -> None:
+    journal = ordinary(state / name, COURSE)
+    installed, _ = read_record(journal, "installed.json")
+    release, _ = read_record(journal, f"{STANDBY_ID}.released.json")
+    keys(release, {"job_id", "state", "reason"}, "prior standby release receipt")
+    if (
+        installed != {"source": source, "jobs": [STANDBY_ID]}
+        or release["job_id"] != STANDBY_ID
+        or release["state"] != "PENDING"
+        or (release["reason"] is not None and not isinstance(release["reason"], str))
+        or release["reason"] in {"JobHeldUser", "JobHeldAdmin"}
+    ):
+        raise ValueError("prior standby installation or release evidence differs")
+
+
+def ensure_unstarted(
+    job_id: str, root: Path, state: Path, *, midnight: bool = False, noon: bool = False
+) -> str | None:
     _, manifest_sha = read_record(root, original.MANIFEST, limit=32 * 1024 * 1024)
     if manifest_sha != standby.MANIFEST_SHA256:
         raise ValueError("deployed checkout differs from the frozen manifest")
     markers = [
         root / BINDING,
-        root / MIDNIGHT_EXTENSION,
+        root / NOON_EXTENSION,
         root / "records/runs" / original.COLLECTION,
     ]
-    if midnight:
+    predecessor = None
+    if midnight or noon:
+        if job_id != STANDBY_ID or os.path.lexists(ordinary(root / NOON_EXTENSION, COURSE)):
+            raise ValueError("later deadline requires an unmodified standby scope")
+        verify_installation(state, "mistral-deadline-migration-20261202", PRIOR_STANDBY_INSTALL)
         prior = original.deadline_amendment(root, job_id, manifest_sha)
-        journal = state / "mistral-deadline-migration-20261202"
-        installed, _ = read_record(journal, "installed.json")
-        release, _ = read_record(journal, f"{STANDBY_ID}.released.json")
-        if (
-            job_id != STANDBY_ID
-            or prior is None
-            or prior["expires_at"] != EXTENDED_INCLUSION
-            or installed != {"source": PRIOR_STANDBY_INSTALL, "jobs": [STANDBY_ID]}
-            or release.get("job_id") != STANDBY_ID
-        ):
-            raise ValueError("midnight extension requires the exact installed and released 10 p.m. standby")
+        predecessor = "2200"
+        midnight_journal = state / "mistral-standby-midnight-20261202"
+        has_midnight = os.path.lexists(ordinary(root / MIDNIGHT_EXTENSION, COURSE))
+        if noon and has_midnight:
+            verify_installation(state, midnight_journal.name, MIDNIGHT_STANDBY_INSTALL)
+            predecessor = "midnight"
+        elif os.path.lexists(ordinary(midnight_journal, COURSE)):
+            raise ValueError("reconcile an incomplete midnight migration before installing another cutoff")
+        expected = STANDBY_MIDNIGHT if predecessor == "midnight" else EXTENDED_INCLUSION
+        if prior is None or prior["expires_at"] != expected:
+            raise ValueError("prior standby deadline marker differs from its verified stage")
     else:
         markers.append(root / DEADLINE_EXTENSION)
+    if predecessor != "midnight":
+        markers.append(root / MIDNIGHT_EXTENSION)
     if job_id == STANDBY_ID:
         markers.extend(
             [
@@ -149,6 +183,7 @@ def ensure_unstarted(job_id: str, root: Path, state: Path, *, midnight: bool = F
         markers.extend([state / f"evaluation-job-{job_id}.json", state / f"evaluation-result-{job_id}.json"])
     if any(os.path.lexists(ordinary(path, COURSE)) for path in markers):
         raise ValueError(f"existing attempt or activation marker for {job_id}")
+    return predecessor
 
 
 def pending(job: dict[str, Any], root: Path, row: dict[str, str], *, held: bool) -> dict[str, str]:
@@ -252,12 +287,13 @@ def migrate(
     apply: bool,
     recover_standby: bool = False,
     midnight: bool = False,
+    noon: bool = False,
 ) -> dict[str, Any]:
-    cutoff = STANDBY_MIDNIGHT if midnight else EXTENDED_INCLUSION
+    cutoff = STANDBY_NEXT_NOON if noon else STANDBY_MIDNIGHT if midnight else EXTENDED_INCLUSION
     if not original.INCLUSION < time.time() < cutoff:
         raise ValueError("outside the reviewed continuation window")
     state, lock = reservation_lock()
-    standby_only = recover_standby or midnight
+    standby_only = recover_standby or midnight or noon
     selected = (STANDBY_ID,) if standby_only else JOBS
     roots = {job_id: checkout(job_id) for job_id in selected}
     jobs = {} if standby_only else {job_id: job for job_id, job in original_jobs().items() if job_id in JOBS}
@@ -278,13 +314,16 @@ def migrate(
                 job_id: expiry_witness(job_id, state, rows[job_id], time.time()) for job_id in JOBS[:-1]
             }
         replacements = {}
+        predecessors = {}
         for job_id, root in roots.items():
             pending(jobs[job_id], root, rows[job_id], held=False)
-            ensure_unstarted(job_id, root, state, midnight=midnight)
+            predecessor = ensure_unstarted(job_id, root, state, midnight=midnight, noon=noon)
+            predecessors[job_id] = predecessor
             for name, entry in plan["standby" if job_id == STANDBY_ID else "original"].items():
                 path = root / name
                 previous = path_bytes(path)
-                if (None if previous is None else digest(previous)) != entry["old_sha256"]:
+                expected = entry["old_sha256"][predecessor] if noon else entry["old_sha256"]
+                if (None if previous is None else digest(previous)) != expected:
                     raise ValueError(f"unexpected old source for {job_id}: {name}")
                 replacements[path] = (previous, base64.b64decode(entry["bytes"], validate=True))
         if not apply:
@@ -294,7 +333,11 @@ def migrate(
                 "jobs": list(selected),
             }
 
-        name = "mistral-standby-midnight-20261202" if midnight else "mistral-deadline-migration-20261202"
+        name = (
+            "mistral-standby-next-noon-20261202"
+            if noon
+            else ("mistral-standby-midnight-20261202" if midnight else "mistral-deadline-migration-20261202")
+        )
         journal = ordinary(state / name, COURSE)
         journal.mkdir(mode=0o700)
         migration = {
@@ -341,14 +384,20 @@ def migrate(
                         raise ValueError(f"expired original changed during standby migration: {job_id}")
             for job_id, root in roots.items():
                 pending(jobs[job_id], root, rows[job_id], held=True)
-                ensure_unstarted(job_id, root, state, midnight=midnight)
+                if (
+                    ensure_unstarted(job_id, root, state, midnight=midnight, noon=noon)
+                    != predecessors[job_id]
+                ):
+                    raise ValueError("prior standby deadline changed during the migration")
             for path, (previous, payload) in replacements.items():
                 if path_bytes(path) != previous:
                     raise ValueError("source changed under the migration hold")
                 atomic_replace(path, payload)
                 modified[path] = (previous, payload)
             for root in roots.values():
-                path = root / (MIDNIGHT_EXTENSION if midnight else DEADLINE_EXTENSION)
+                path = root / (
+                    NOON_EXTENSION if noon else MIDNIGHT_EXTENSION if midnight else DEADLINE_EXTENSION
+                )
                 write_once(path, approved)
                 modified[path] = (None, approved)
             if not all(path_bytes(path) == expected for path, (_, expected) in modified.items()):
@@ -392,6 +441,7 @@ def main() -> None:
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--standby-after-expired-originals", action="store_true")
     scope.add_argument("--standby-midnight", action="store_true")
+    scope.add_argument("--standby-next-noon", action="store_true")
     args = parser.parse_args()
     if (
         os.uname().sysname != "Linux"
@@ -402,7 +452,10 @@ def main() -> None:
         raise ValueError("migration must run under the ordinary PACE course owner login")
     os.environ.update(TIMEZONE_ENV)
     plan, approved = load_plan(
-        args.plan.read_bytes(), args.reviewed_plan_sha256, midnight=args.standby_midnight
+        args.plan.read_bytes(),
+        args.reviewed_plan_sha256,
+        midnight=args.standby_midnight,
+        noon=args.standby_next_noon,
     )
     print(
         json.dumps(
@@ -412,6 +465,7 @@ def main() -> None:
                 apply=args.apply,
                 recover_standby=args.standby_after_expired_originals,
                 midnight=args.standby_midnight,
+                noon=args.standby_next_noon,
             ),
             sort_keys=True,
         )
