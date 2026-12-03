@@ -3,8 +3,8 @@
 ## Offline replay for graders
 
 Extract the submitted `Team-18-Reproduction.zip` and open `START-HERE.md`.
-Both evidence archives and the replay driver are bundled. From the extracted
-folder, run this command with Python 3.12.
+The four evidence archives and the replay driver are bundled. From the
+extracted folder, run this command with Python 3.12.
 
 ```sh
 python3.12 replay.py
@@ -12,8 +12,10 @@ python3.12 replay.py
 
 The quick run checks the archive hashes and recalculates the report statistics
 from saved evidence. Open `replay/replay-summary.json` for the completed checks
-and `replay/results/` for the results. To also run the original registered Llama
-A/B scorer, use a fresh output directory and allow more time.
+and `replay/results/` for the results. `hosted-nemotron.json` checks the
+600-response A/B study. `hosted-nemotron-context-panel.json` checks the
+252-response Appendix C panel. To also run the original registered Llama A/B
+scorer, use a fresh output directory and allow more time.
 
 ```sh
 python3.12 replay.py --full --output-dir full-replay
@@ -26,8 +28,8 @@ workflow.
 
 The [archived grader runner](grader-replay.py.txt) preserves the exact bytes of
 `replay.py` from the grader ZIP. To rebuild a package, copy it as
-`replay.py` next to the package's `archives/` directory. Both evidence
-archives are bundled in the submitted `Team-18-Reproduction.zip`.
+`replay.py` next to the four evidence archives in the package's `archives/`
+directory. Use the submitted `Team-18-Reproduction.zip` for grader replay.
 
 ### Trace a saved Llama response
 
@@ -65,6 +67,49 @@ For the full evaluation roster, see the [dataset index](../research/dataset.md).
 The [Mbpp/56 v2 repair record](../../records/curation/evaluation-v1/mbpp-56-repair/README.md)
 and [replay accounting](../../records/reproduction/primary-ab/replay.md)
 explain how six successor requests joined the 594 original requests.
+
+### Trace a saved Nemotron response
+
+After the quick or full replay, run this from the extracted grader ZIP folder
+to find `Mbpp/612`, condition `A`, seed `33` in the hosted A/B study. For the
+Appendix C panel, use `hosted-nemotron-context-panel Mbpp/268 U1 11` in place
+of those four arguments. Change `Path("replay")` if you used another output
+directory.
+
+```sh
+python3.12 - hosted-nemotron Mbpp/612 A 33 <<'PYTHON'
+from hashlib import sha256
+from pathlib import Path
+import json
+import sys
+
+study, task, condition, seed = sys.argv[1:]
+seed = int(seed)
+root = Path("replay") / study
+requests = json.loads((root / "prepared-plan.json").read_text())["requests"]
+matches = [
+    (index, row["request_id"])
+    for index, row in enumerate(requests)
+    if (row["task_id"], row["condition"], row["seed"]) == (task, condition, seed)
+]
+if len(matches) != 1:
+    raise SystemExit(f"Expected one saved request, found {len(matches)}")
+index, request_id = matches[0]
+cell = root / "nvidia-responses" / f"{index:04d}"
+response = cell.with_suffix(".response.json")
+receipt = cell.with_suffix(".receipt.json")
+record = json.loads(receipt.read_text())
+if record["request_id"] != request_id:
+    raise SystemExit(f"Receipt has a different request ID: {receipt}")
+if sha256(response.read_bytes()).hexdigest() != record["response_sha256"]:
+    raise SystemExit(f"Response checksum differs from receipt: {response}")
+print(request_id, response, receipt, sep="\n")
+PYTHON
+```
+
+Open the response JSON as text and read `choices[0].message.content` for the
+provider's original completion. The adjacent receipt identifies the request
+and records the returned model, usage, and finish reason.
 
 ## Replay from a source checkout
 
