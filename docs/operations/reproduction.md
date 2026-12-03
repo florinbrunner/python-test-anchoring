@@ -29,6 +29,43 @@ The [archived grader runner](grader-replay.py.txt) preserves the exact bytes of
 `replay.py` next to the package's `archives/` directory. Both evidence
 archives are bundled in the submitted `Team-18-Reproduction.zip`.
 
+### Trace a saved Llama response
+
+After the replay, run this from the same folder to find the backend response
+and its receipt for task `Mbpp/56`, condition `A`, seed `11`. Set `root` to
+your replay output folder if you used a different name. Change `suffix` to
+look up another task, condition, and seed.
+
+```sh
+python3.12 - <<'PY'
+from hashlib import sha256
+from pathlib import Path
+import json
+
+root = Path("replay/evidence/primary/evidence")
+suffix = "/Mbpp/56/A/11"
+for response in root.rglob("backend-output.json"):
+    receipt = response.with_name("receipt.json")
+    record = json.loads(receipt.read_text())
+    if record["request_id"].endswith(suffix):
+        if sha256(response.read_bytes()).hexdigest() != record["backend_output_sha256"]:
+            raise SystemExit(f"Response checksum differs from receipt: {response}")
+        print(record["request_id"], response, receipt, sep="\n")
+        break
+else:
+    raise SystemExit(f"No saved Llama response for {suffix}")
+PY
+```
+
+Open the response JSON as text and look at its `text` field to see the original
+model response. The last parts of the receipt's `request_id` identify the task,
+condition, and seed.
+
+For the full evaluation roster, see the [dataset index](../research/dataset.md).
+The [Mbpp/56 v2 repair record](../../records/curation/evaluation-v1/mbpp-56-repair/README.md)
+and [replay accounting](../../records/reproduction/primary-ab/replay.md)
+explain how six successor requests joined the 594 original requests.
+
 ## Replay from a source checkout
 
 The inexpensive path reads retained JSON and raw suite bytes; it never executes
