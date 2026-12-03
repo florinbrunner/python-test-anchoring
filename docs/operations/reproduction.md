@@ -26,10 +26,9 @@ retained evidence from the original model generation and isolated assessment.
 The checkout commands below cover the underlying scorer and development
 workflow.
 
-The [archived grader runner](grader-replay.py.txt) preserves the exact bytes of
-`replay.py` from the grader ZIP. To rebuild a package, copy it as
-`replay.py` next to the four evidence archives in the package's `archives/`
-directory. Use the submitted `Team-18-Reproduction.zip` for grader replay.
+`Team-18-Reproduction.zip` includes the current `replay.py` and all four
+evidence archives. The [archived runner](grader-replay.py.txt) records the
+earlier two-archive package.
 
 ### Trace a saved Llama response
 
