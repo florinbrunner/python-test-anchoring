@@ -10,7 +10,7 @@ import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 from unittest.mock import patch
 from zipfile import ZipFile, ZipInfo
 
@@ -2398,6 +2398,7 @@ class GraderReplayArchiveTests(unittest.TestCase):
     """Protect the exact grader runner and its offline archive boundaries."""
 
     runner_path = Path(__file__).resolve().parents[1] / "docs/operations/grader-replay.py.txt"
+    runner: ClassVar[dict[str, Any]]
 
     @classmethod
     def setUpClass(cls) -> None:
