@@ -137,9 +137,7 @@ opening outcomes; replay does not complete the outstanding human reviews.
 ## Develop the software
 
 ```sh
-make bootstrap
-make check
-make audit
+python3.12 replay.py
 ```
 
 These are development checks, not experiment reproduction. See
