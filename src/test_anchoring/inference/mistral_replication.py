@@ -81,6 +81,11 @@ STANDBY_MIDNIGHT_EXTENSION = f"{GATE}/owner-standby-midnight-extension-20261202.
 STANDBY_MIDNIGHT_SHA256 = (
     "5a60c101b35ee2022be2ebe465ae6117b8962a493179d5278edf6a5760f95afd"  # pragma: allowlist secret
 )
+STANDBY_NEXT_NOON = 1796317200  # December 3 noon ET
+STANDBY_NOON_EXTENSION = f"{GATE}/owner-standby-next-noon-extension-20261202.json"
+STANDBY_NOON_SHA256 = (
+    "bdd852c54a6476f90a861c71ab74b40a74e769a2bd4e0671c1f4cd17062632e9"  # pragma: allowlist secret
+)
 ALLOCATIONS = [list(range(i, i + 6)) for i in range(0, 90, 6)] + [list(range(90, 95)), list(range(95, 100))]
 
 
@@ -90,9 +95,10 @@ def deadline_amendment(root: Path, job_id: str, manifest_sha256: str) -> dict[st
     from .response_envelope import pinned
 
     midnight = os.path.lexists(root / STANDBY_MIDNIGHT_EXTENSION)
+    noon = os.path.lexists(root / STANDBY_NOON_EXTENSION)
     if not os.path.lexists(root / DEADLINE_EXTENSION):
-        if midnight:
-            raise ValueError("midnight standby requires the prior 10 p.m. amendment")
+        if midnight or noon:
+            raise ValueError("extended standby requires the prior 10 p.m. amendment")
         return None
     if job_id not in EXTENDED_ORIGINAL_JOBS | {EXTENDED_STANDBY_JOB} or manifest_sha256 != MANIFEST_SHA256:
         raise ValueError(
@@ -100,18 +106,24 @@ def deadline_amendment(root: Path, job_id: str, manifest_sha256: str) -> dict[st
         )
     reference = {"path": DEADLINE_EXTENSION, "sha256": DEADLINE_EXTENSION_SHA256}
     pinned(root, reference)
+    if (midnight or noon) and job_id != EXTENDED_STANDBY_JOB:
+        raise ValueError("later deadlines apply only to the existing standby")
+    result: dict[str, Any] = {"approval": reference, "job_id": job_id, "expires_at": EXTENDED_INCLUSION}
     if midnight:
-        if job_id != EXTENDED_STANDBY_JOB:
-            raise ValueError("midnight extension applies only to the existing standby")
         later = {"path": STANDBY_MIDNIGHT_EXTENSION, "sha256": STANDBY_MIDNIGHT_SHA256}
         pinned(root, later)
-        return {
-            "approval": later,
-            "previous_approval": reference,
-            "job_id": job_id,
-            "expires_at": STANDBY_MIDNIGHT,
+        result = result | {"approval": later, "previous_approval": reference, "expires_at": STANDBY_MIDNIGHT}
+    if noon:
+        latest = {"path": STANDBY_NOON_EXTENSION, "sha256": STANDBY_NOON_SHA256}
+        pinned(root, latest)
+        if midnight:
+            result["initial_approval"] = reference
+        result = result | {
+            "approval": latest,
+            "previous_approval": result["approval"],
+            "expires_at": STANDBY_NEXT_NOON,
         }
-    return {"approval": reference, "job_id": job_id, "expires_at": EXTENDED_INCLUSION}
+    return result
 
 
 def native_prompt_contract(tokenizer_sha256: str) -> str:

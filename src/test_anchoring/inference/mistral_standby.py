@@ -249,7 +249,8 @@ def verify_cutover(
     if expiry_recovery:
         if (
             job_id != RECOVERY_JOB
-            or expires_at not in {original.EXTENDED_INCLUSION, original.STANDBY_MIDNIGHT}
+            or expires_at
+            not in {original.EXTENDED_INCLUSION, original.STANDBY_MIDNIGHT, original.STANDBY_NEXT_NOON}
             or remaining != EXPIRED_ORIGINALS
             or proof["held"] != {}
             or set(proof["expired"]) != set(EXPIRED_ORIGINALS)
