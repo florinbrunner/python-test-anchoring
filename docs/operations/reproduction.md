@@ -26,8 +26,8 @@ workflow.
 
 The [archived grader runner](grader-replay.py.txt) preserves the exact bytes of
 `replay.py` from the grader ZIP. To rebuild a package, copy it as
-`replay.py` next to the package's `archives/` directory. The evidence archives
-are delivered separately through the course submission.
+`replay.py` next to the package's `archives/` directory. Both evidence
+archives are bundled in the submitted `Team-18-Reproduction.zip`.
 
 ## Replay from a source checkout
 
