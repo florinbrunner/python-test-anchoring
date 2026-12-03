@@ -1,5 +1,31 @@
 # Reproduction from retained artifacts
 
+## Offline replay for graders
+
+Extract the submitted `Team-18-Reproduction.zip` and open `START-HERE.md`.
+Both evidence archives and the replay driver are bundled. From the extracted
+folder, run this command with Python 3.12.
+
+```sh
+python3.12 replay.py
+```
+
+The quick run checks the archive hashes and recalculates the report statistics
+from saved evidence. Open `replay/replay-summary.json` for the completed checks
+and `replay/results/` for the results. To also run the original registered Llama
+A/B scorer, use a fresh output directory and allow more time.
+
+```sh
+python3.12 replay.py --full --output-dir full-replay
+```
+
+Both modes use Python's standard library and work offline. Their scope is the
+retained evidence from the original model generation and isolated assessment.
+The checkout commands below cover the underlying scorer and development
+workflow.
+
+## Replay from a source checkout
+
 The inexpensive path reads retained JSON and raw suite bytes; it never executes
 research code or calls a model. Follow the external review prerequisite in
 [artifact scoring](artifact-scoring.md). For one fully resolved primary manifest:

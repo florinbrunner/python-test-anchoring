@@ -7,42 +7,43 @@ is the primary model; Mistral 7B-v0.3 is the planned second model family.
 
 ## Start here
 
-- **[Open the dataset](docs/research/dataset.md)** — direct links to the 20 development problems, 100 evaluation problems and 12 provisional secondary-panel targets.
-- **[See actual results](docs/research/pilot.md)** — completed development pilots and their limitations.
-- **[Understand the experiment](docs/research/protocol.md)** — conditions, scoring and the primary comparison; [secondary controls](docs/research/feedback-design.md) are separate.
+- [Dataset and frozen evaluation materials](docs/research/dataset.md)
+- [Study protocol and scoring rule](docs/research/protocol.md)
+- [Reproduction instructions](docs/operations/reproduction.md)
+- [Development pilots](docs/research/pilot.md)
 
-## What has been done
+## Results in the report
 
-As of November 23, 2026, the repository contains development materials, the generation
-and isolated scoring pipeline, and retained evidence from three one-problem
-Mbpp/4 development runs. Each run generated six suites: A/B at three seeds.
-All three runs scored **A: 0/3, B: 0/3**; the initial two rejected all suites
-under their frozen grammar, and the third produced no suite that passed the reference.
-These pilots establish an exercised pipeline, not an anchoring finding.
-The [initial run](docs/research/pilot.md#actual-result-and-limits),
-[amended run](docs/research/pilot.md#verified-isolated-assessment-and-independent-replay),
-and [prospective-envelope run](docs/research/pilot.md#prospective-envelope-follow-up-job-7122602)
-retain their separate evidence and response policies.
+In the registered Llama 3.1-8B-Instruct comparison, tests detected the designated
+bug in 59 of 300 suites with the specification alone and 37 of 300 suites with
+buggy implementation context. The difference was 7.33 percentage points
+(95% task-paired interval 2.33–12.33).
 
-The 100-problem evaluation packet is prepared in **[PR #207](https://github.com/florinbrunner/python-test-anchoring/pull/207)**
-and is not yet on `main`. Prepared materials are not a completed evaluation:
-material acceptance, the final freeze, held-out generation and scoring remain separate.
-There is no held-out headline result reported here.
+The report also gives a separate exploratory hosted Nemotron comparison. The
+original run had 139 detections among 299 resolved specification-only requests
+and 103 among 300 buggy-context requests. One specification-only request timed
+out. Across the planned 300 requests per arm, the missing outcome bounds the
+gap at 12.00–12.33 percentage points. A separate retry sensitivity gives a
+12.00-point gap. These comparisons measure detection. The proposed mechanism
+requires separate evidence.
 
 ## Run and reproduce
 
-For local development, use Python 3.12:
+Extract the submitted `Team-18-Reproduction.zip`, open the extracted folder in
+a terminal and run the command below with Python 3.12.
 
 ```sh
-make bootstrap
-make check
-make audit
+python3.12 replay.py
 ```
 
-These commands check the software; they do not run the research experiment.
-[Reproduction instructions](docs/operations/reproduction.md) cover scoring retained
-artifacts and a labelled fixture rehearsal. Real runs need the frozen inputs,
-private artifacts, approved compute and verified isolation.
+The archive includes the evidence and the replay driver, so this route works
+offline. Open `replay/replay-summary.json` for the checks and
+`replay/results/` for the results. The
+[reproduction instructions](docs/operations/reproduction.md#offline-replay-for-graders)
+explain the quick replay and the full registered scorer option.
+
+For local development, use Python 3.12 and run `make bootstrap`, `make check`
+and `make audit`.
 
 ## Working on this project
 
