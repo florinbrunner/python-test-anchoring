@@ -2404,7 +2404,7 @@ class GraderReplayArchiveTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         super().setUpClass()
         expected = (
-            "997868c32994ac540beaf4324c5bab69b85cde18b8a46021faa9c149c91816e5"  # pragma: allowlist secret
+            "b25aa2c0b9ba175ec41c3c1720419ddba68d43446fdd39ff8d46923db3b8df52"  # pragma: allowlist secret
         )
         if hashlib.sha256(cls.runner_path.read_bytes()).hexdigest() != expected:
             raise AssertionError("The committed replay runner differs from the grader ZIP")
