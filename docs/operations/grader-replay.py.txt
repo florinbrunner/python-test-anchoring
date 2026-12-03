@@ -1,0 +1,231 @@
+"""Replay Team 18's report from saved evidence."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import time
+from pathlib import Path
+from zipfile import ZipFile
+
+# Exact SHA-256 values of the two evidence archives shipped with this script.
+EVIDENCE = (
+    "team18-reproduction-packet.zip",
+    "e37baae7a514a0ed4700884fc8033ccd623e7338a4e37a7083c8bd15fce20ae6",  # pragma: allowlist secret
+)
+REFERENCE_COMPLEXITY = (
+    "reference-complexity.zip",
+    "1d8c67a90890e7669d271e3671375dd7d5be15c389206addb6cd0c956d20cbdc",  # pragma: allowlist secret
+)
+
+
+def verified_archive(path: Path, expected: str) -> None:
+    """Refuse changed archives before opening or executing trusted replay tools."""
+    if not path.is_file() or path.is_symlink():
+        raise ValueError(f"Missing regular archive: {path}")
+    with path.open("rb") as stream:
+        actual = hashlib.file_digest(stream, "sha256").hexdigest()
+    if actual != expected:
+        raise ValueError(f"Wrong SHA-256 for {path.name}: {actual}")
+
+
+def extract_archive(path: Path, target: Path) -> None:
+    """Reject traversal, duplicate paths, symlinks and oversized ZIPs."""
+    with ZipFile(path) as archive:
+        seen: set[str] = set()
+        total = 0
+        for member in archive.infolist():
+            relative = Path(member.filename)
+            if (
+                relative.is_absolute()
+                or ".." in relative.parts
+                or "\\" in member.filename
+                or member.filename in seen
+                or stat.S_ISLNK(member.external_attr >> 16)
+            ):
+                raise ValueError(f"Unsafe ZIP member: {member.filename}")
+            seen.add(member.filename)
+            total += member.file_size
+        if total > 1_000_000_000:
+            raise ValueError("Archive exceeds the 1 GB extraction bound")
+        target.mkdir(parents=True, exist_ok=False)
+        archive.extractall(target)
+
+
+def run_step(name: str, cwd: Path, args: list[str], logs: Path, timeout: int) -> Path:
+    """Run only pinned, trusted replay code, retaining output and failures."""
+    output = logs / f"{name}.json"
+    print(f"Running {name} ...", flush=True)
+    with output.open("wb") as stdout, (logs / f"{name}.stderr.txt").open("wb") as stderr:
+        with subprocess.Popen(
+            [sys.executable, "-I", "-B", "-S", *args],
+            cwd=cwd,
+            stdout=stdout,
+            stderr=stderr,
+            start_new_session=True,
+        ) as process:
+            try:
+                code = process.wait(timeout=timeout)
+            except (subprocess.TimeoutExpired, KeyboardInterrupt):
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait()
+                raise
+            if code:
+                raise subprocess.CalledProcessError(code, process.args)
+    return output
+
+
+def same_bytes(actual: Path, expected: Path) -> None:
+    if actual.read_bytes() != expected.read_bytes():
+        raise ValueError(f"Replay differs from expected result: {actual}")
+
+
+def replay_report(root: Path, logs: Path, timeout: int, analyses_only: bool) -> list[str]:
+    """Reproduce A/B, C/D, cap sensitivity and packaged exploratory analyses."""
+    primary_zip = root / "team18-held-out-reproduction.zip"
+    extract_archive(primary_zip, root / "primary")
+    extract_archive(root / "team18-cap12-sensitivity.zip", root / "cap12")
+    primary_name = "llama-audit-only" if analyses_only else "llama-primary-and-audit"
+    primary_args = ["replay.py", "--only", "audit"] if analyses_only else ["replay.py"]
+    run_step(primary_name, root / "primary", primary_args, logs, timeout)
+    steps = [primary_name]
+    jobs: list[tuple[str, Path, list[str], Path]] = [
+        (
+            "llama-cap12",
+            root / "cap12",
+            ["replay.py", "--primary-zip", str(primary_zip)],
+            root / "cap12/expected-sensitivity.json",
+        ),
+        (
+            "llama-critical",
+            root / "cd",
+            ["paired-critical-instruction.py", str(primary_zip), "cd-scoring.json"],
+            root / "cd/paired-critical-instruction.json",
+        ),
+        (
+            "llama-four-arms",
+            root,
+            [
+                "cd/four-arm-outcomes.py",
+                str(primary_zip),
+                str(root.parent / EVIDENCE[0]),
+                "cd/exploratory-failure-modes.py",
+            ],
+            root / "cd/four-arm-outcomes.json",
+        ),
+        (
+            "llama-failure-modes",
+            root / "primary",
+            ["figure2/exploratory-failure-modes.py", str(primary_zip)],
+            root / "primary/figure2/exploratory-failure-modes.json",
+        ),
+        (
+            "llama-exception-and-omissions",
+            root,
+            ["replay-followups.py", "--primary-zip", str(primary_zip)],
+            root / "expected-followups.json",
+        ),
+        (
+            "llama-category-and-output-length",
+            root / "ab-breakdowns",
+            ["exploratory-ab-breakdowns.py", str(primary_zip)],
+            root / "ab-breakdowns/exploratory-ab-breakdowns.json",
+        ),
+        (
+            "llama-input-length",
+            root,
+            [
+                "ab-breakdowns/exploratory-input-length.py",
+                str(primary_zip),
+                "ab-breakdowns/exploratory-failure-modes.py",
+            ],
+            root / "ab-breakdowns/exploratory-input-length.json",
+        ),
+        ("llama-one-task-context-pilot", root, ["mbpp135/replay.py"], root / "mbpp135/expected-result.json"),
+        ("hosted-nemotron", root, ["nemotron/replay.py"], root / "nemotron/expected-result.json"),
+        (
+            "hosted-nemotron-retry",
+            root,
+            ["nemotron/retry/replay.py"],
+            root / "nemotron/retry/expected-result.json",
+        ),
+    ]
+    for name, cwd, command, expected in jobs:
+        same_bytes(run_step(name, cwd, command, logs, timeout), expected)
+        steps.append(name)
+    source = root.parent / "reference-complexity"
+    same_bytes(
+        run_step(
+            "llama-reference-complexity",
+            source,
+            ["exploratory-reference-complexity.py", str(primary_zip)],
+            logs,
+            timeout,
+        ),
+        source / "exploratory-reference-complexity.json",
+    )
+    steps.append("llama-reference-complexity")
+    return steps
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--archives-dir", type=Path, default=Path(__file__).resolve().parent / "archives"
+    )
+    parser.add_argument("--output-dir", type=Path, default=Path("replay"), help="A new directory")
+    parser.add_argument("--timeout", type=int, default=3600, help="Maximum seconds per replay command")
+    parser.add_argument(
+        "--full", action="store_true", help="Also run the original registered A/B scorer"
+    )
+    args = parser.parse_args()
+    if sys.version_info[:2] != (3, 12):
+        parser.error("Use Python 3.12. The replay uses the standard library.")
+    if args.timeout <= 0:
+        parser.error("--timeout must be positive")
+    archives_dir = args.archives_dir.resolve()
+    evidence_name, evidence_pin = EVIDENCE
+    complexity_name, complexity_pin = REFERENCE_COMPLEXITY
+    verified_archive(archives_dir / evidence_name, evidence_pin)
+    verified_archive(archives_dir / complexity_name, complexity_pin)
+    root = args.output_dir.resolve()
+    root.mkdir(parents=True, exist_ok=False)
+    logs = root / "results"
+    logs.mkdir()
+    started = time.monotonic()
+    steps: list[str] = []
+    report: dict[str, object] = {
+        "status": "running",
+        "completed_steps": steps,
+        "generated_code_executed": False,
+        "new_model_responses": 0,
+        "primary_scorer_included": args.full,
+    }
+    try:
+        extract_archive(archives_dir / complexity_name, root / "reference-complexity")
+        evidence = root / evidence_name
+        shutil.copyfile(archives_dir / evidence_name, evidence)
+        verified_archive(evidence, evidence_pin)
+        target = root / "evidence"
+        extract_archive(evidence, target)
+        steps.extend(replay_report(target, logs, args.timeout, not args.full))
+        report["status"] = "pass"
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        report["status"] = "failed"
+        report["error"] = str(exc)
+        raise
+    finally:
+        report["elapsed_seconds"] = round(time.monotonic() - started, 2)
+        (root / "replay-summary.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(f"All selected checks passed. Results: {root / 'replay-summary.json'}")
+
+
+if __name__ == "__main__":
+    main()

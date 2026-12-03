@@ -3,6 +3,8 @@ import hashlib
 import io
 import itertools
 import json
+import runpy
+import stat
 import subprocess
 import tempfile
 import unittest
@@ -10,6 +12,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
+from zipfile import ZipFile, ZipInfo
 
 from scripts.quality import (
     CURATION_TYPE_FIXTURES,
@@ -2389,3 +2392,62 @@ class EvaluationPacketScannerTests(unittest.TestCase):
         ):
             self.assertEqual(reads[base + name], 1)
         self.assertEqual(reads["records/curation/development-small-batch-01-validation/image.json"], 1)
+
+
+class GraderReplayArchiveTests(unittest.TestCase):
+    """Protect the exact grader runner and its offline archive boundaries."""
+
+    runner_path = Path(__file__).resolve().parents[1] / "docs/operations/grader-replay.py.txt"
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        super().setUpClass()
+        expected = (
+            "b25aa2c0b9ba175ec41c3c1720419ddba68d43446fdd39ff8d46923db3b8df52"  # pragma: allowlist secret
+        )
+        if hashlib.sha256(cls.runner_path.read_bytes()).hexdigest() != expected:
+            raise AssertionError("The committed replay runner differs from the grader ZIP")
+        cls.runner = runpy.run_path(str(cls.runner_path))
+
+    def test_changed_archive_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "evidence.zip"
+            path.write_bytes(b"original evidence")
+            expected = hashlib.sha256(path.read_bytes()).hexdigest()
+            self.runner["verified_archive"](path, expected)
+            path.write_bytes(b"changed evidence")
+            with self.assertRaisesRegex(ValueError, "Wrong SHA-256"):
+                self.runner["verified_archive"](path, expected)
+
+    def test_unsafe_members_are_rejected_before_extraction(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for index, name in enumerate(("../escaped", "/absolute", "directory\\escaped", "link")):
+                with self.subTest(name=name):
+                    archive = root / f"{index}.zip"
+                    member = ZipInfo(name)
+                    if name == "link":
+                        member.external_attr = (stat.S_IFLNK | 0o777) << 16
+                    with ZipFile(archive, "w") as bundle:
+                        bundle.writestr(member, b"inert evidence")
+                    target = root / f"output-{index}"
+                    with self.assertRaisesRegex(ValueError, "Unsafe ZIP member"):
+                        self.runner["extract_archive"](archive, target)
+                    self.assertFalse(target.exists())
+            self.assertFalse((root / "escaped").exists())
+
+    def test_extracts_inert_bytes_and_refuses_to_overwrite(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            archive = root / "evidence.zip"
+            raw = b"raise RuntimeError('must never execute')\n"
+            with ZipFile(archive, "w") as bundle:
+                bundle.writestr("suite.py.txt", raw)
+            target = root / "extracted"
+            self.runner["extract_archive"](archive, target)
+            self.assertEqual((target / "suite.py.txt").read_bytes(), raw)
+
+            (target / "suite.py.txt").write_bytes(b"existing evidence")
+            with self.assertRaises(FileExistsError):
+                self.runner["extract_archive"](archive, target)
+            self.assertEqual((target / "suite.py.txt").read_bytes(), b"existing evidence")

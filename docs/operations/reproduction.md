@@ -24,6 +24,11 @@ retained evidence from the original model generation and isolated assessment.
 The checkout commands below cover the underlying scorer and development
 workflow.
 
+The [archived grader runner](grader-replay.py.txt) preserves the exact bytes of
+`replay.py` from the grader ZIP. To rebuild a package, copy it as
+`replay.py` next to the package's `archives/` directory. The evidence archives
+are delivered separately through the course submission.
+
 ## Replay from a source checkout
 
 The inexpensive path reads retained JSON and raw suite bytes; it never executes
