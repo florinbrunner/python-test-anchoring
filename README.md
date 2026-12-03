@@ -19,13 +19,15 @@ bug in 59 of 300 suites with the specification alone and 37 of 300 suites with
 buggy implementation context. The difference was 7.33 percentage points
 (95% task-paired interval 2.33–12.33).
 
-The report also gives a separate exploratory hosted Nemotron comparison. The
-original run had 139 detections among 299 resolved specification-only requests
-and 103 among 300 buggy-context requests. One specification-only request timed
-out. Across the planned 300 requests per arm, the missing outcome bounds the
-gap at 12.00–12.33 percentage points. A separate retry sensitivity gives a
-12.00-point gap. These comparisons measure detection. The proposed mechanism
-requires separate evidence.
+The report also gives a separate exploratory hosted Nemotron comparison using
+a shorter system prompt. Tests detected the designated bug in 171 of 300
+specification-only suites and 134 of 300 buggy-context suites. The difference
+was 12.33 percentage points (95% task-paired interval 4.67–20.33). Appendix C
+reports a separate 252-response context-control panel. The Mistral replication
+was incomplete at the cutoff, with 324 of 600 requests scored.
+
+These comparisons measure detection. The proposed mechanism requires separate
+evidence.
 
 ## Run and reproduce
 
