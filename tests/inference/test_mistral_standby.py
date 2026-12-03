@@ -467,8 +467,15 @@ class MigrationTests(unittest.TestCase):
         root = self.roots[self.standby]
         prior = root / migration.DEADLINE_EXTENSION
         prior.write_bytes(b"previous-owner")
-        entry = self.plan["standby"][self.old_file]
-        entry["old_sha256"] = {"2200": entry["old_sha256"], "midnight": hashlib.sha256(b"other").hexdigest()}
+        entry = {
+            "old_sha256": {
+                "2200": hashlib.sha256(b"prior-runner").hexdigest(),
+                "midnight": hashlib.sha256(b"other").hexdigest(),
+            },
+            "new_sha256": hashlib.sha256(b"amended-runner").hexdigest(),
+            "bytes": base64.b64encode(b"amended-runner").decode(),
+        }
+        plan = self.plan | {"standby": {self.old_file: entry}}
         with (
             mock.patch.object(
                 migration, "reviewed_expiry_witness", return_value=mock.Mock(return_value="a" * 64)
@@ -476,7 +483,7 @@ class MigrationTests(unittest.TestCase):
             mock.patch.object(migration, "ensure_unstarted", return_value="2200") as unstarted,
         ):
             self.assertEqual(
-                migration.migrate(self.plan, b"new-owner", apply=True, noon=True)["jobs"], [self.standby]
+                migration.migrate(plan, b"new-owner", apply=True, noon=True)["jobs"], [self.standby]
             )
             self.assertEqual(unstarted.call_count, 2)
         self.assertEqual(prior.read_bytes(), b"previous-owner")
