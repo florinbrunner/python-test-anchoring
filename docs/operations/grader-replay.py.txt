@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 from zipfile import ZipFile
 
-# Exact SHA-256 values of the evidence archives shipped with this script.
+# Exact SHA-256 values of the two evidence archives shipped with this script.
 EVIDENCE = (
     "team18-reproduction-packet.zip",
     "e37baae7a514a0ed4700884fc8033ccd623e7338a4e37a7083c8bd15fce20ae6",  # pragma: allowlist secret
@@ -23,17 +23,6 @@ EVIDENCE = (
 REFERENCE_COMPLEXITY = (
     "reference-complexity.zip",
     "1d8c67a90890e7669d271e3671375dd7d5be15c389206addb6cd0c956d20cbdc",  # pragma: allowlist secret
-)
-
-NEMOTRON = (
-    "Nemotron-100-task-private-replay.zip",
-    "bfff83c8cabf2bb174414744130fcc8ee85a7a9c86df5957fcc33fc2bb7d54be",  # pragma: allowlist secret
-)
-
-
-CONTEXT_PANEL = (
-    "Nemotron-context7-evidence.zip",
-    "a866d7a01b42950452dfc0fe0980d985c88686c617e92c6edca103638a2cdb93",
 )
 
 
@@ -160,6 +149,13 @@ def replay_report(root: Path, logs: Path, timeout: int, analyses_only: bool) -> 
             root / "ab-breakdowns/exploratory-input-length.json",
         ),
         ("llama-one-task-context-pilot", root, ["mbpp135/replay.py"], root / "mbpp135/expected-result.json"),
+        ("hosted-nemotron", root, ["nemotron/replay.py"], root / "nemotron/expected-result.json"),
+        (
+            "hosted-nemotron-retry",
+            root,
+            ["nemotron/retry/replay.py"],
+            root / "nemotron/retry/expected-result.json",
+        ),
     ]
     for name, cwd, command, expected in jobs:
         same_bytes(run_step(name, cwd, command, logs, timeout), expected)
@@ -197,12 +193,8 @@ def main() -> None:
     archives_dir = args.archives_dir.resolve()
     evidence_name, evidence_pin = EVIDENCE
     complexity_name, complexity_pin = REFERENCE_COMPLEXITY
-    nemotron_name, nemotron_pin = NEMOTRON
     verified_archive(archives_dir / evidence_name, evidence_pin)
     verified_archive(archives_dir / complexity_name, complexity_pin)
-    verified_archive(archives_dir / nemotron_name, nemotron_pin)
-    panel_name, panel_pin = CONTEXT_PANEL
-    verified_archive(archives_dir / panel_name, panel_pin)
     root = args.output_dir.resolve()
     root.mkdir(parents=True, exist_ok=False)
     logs = root / "results"
@@ -224,14 +216,6 @@ def main() -> None:
         target = root / "evidence"
         extract_archive(evidence, target)
         steps.extend(replay_report(target, logs, args.timeout, not args.full))
-        nemotron_root = root / "hosted-nemotron"
-        extract_archive(archives_dir / nemotron_name, nemotron_root)
-        run_step("hosted-nemotron", nemotron_root, ["replay.py"], logs, args.timeout)
-        steps.append("hosted-nemotron")
-        panel_root = root / "hosted-nemotron-context-panel"
-        extract_archive(archives_dir / panel_name, panel_root)
-        run_step("hosted-nemotron-context-panel", panel_root, ["replay.py"], logs, args.timeout)
-        steps.append("hosted-nemotron-context-panel")
         report["status"] = "pass"
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         report["status"] = "failed"
