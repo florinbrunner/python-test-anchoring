@@ -35642,6 +35642,50 @@
         },
         "task": "T106"
       }
+    },
+    {
+      "actor": "florinbrunner",
+      "at": 1796256388,
+      "command": {
+        "action": "submit",
+        "epoch": 1,
+        "evidence": {
+          "author": "florinbrunner",
+          "author_session": "2baadc6e-cea3-49b6-8c90-1744c3445e82",
+          "base": "main",
+          "epoch": 1,
+          "head": "191697ac048779d8c995f3fdf72066522db2707d",
+          "merge_commit": "4f627ab625fe7bae30f3f11b7de920fec92573c8",
+          "merged": false,
+          "pr": 277,
+          "same_repository": true,
+          "state": "open",
+          "task": "T106"
+        },
+        "op": "e42f734e-22bc-4a3b-90fd-d993d913d433",
+        "pr": 277,
+        "session": "2baadc6e-cea3-49b6-8c90-1744c3445e82",
+        "task": "T106"
+      },
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796259758,
+          "progress": "claimed",
+          "session": "2baadc6e-cea3-49b6-8c90-1744c3445e82",
+          "started_at": 1796256158
+        },
+        "op": "e42f734e-22bc-4a3b-90fd-d993d913d433",
+        "state": "review",
+        "submission": {
+          "head": "191697ac048779d8c995f3fdf72066522db2707d",
+          "pr": 277,
+          "submitted_at": 1796256388
+        },
+        "task": "T106"
+      }
     }
   ],
   "intake": {
@@ -88922,6 +88966,28 @@
         "task": "T005"
       }
     },
+    "e42f734e-22bc-4a3b-90fd-d993d913d433": {
+      "fingerprint": "9af422ef1faf08c2083a30e059025a3713b475ff87d912ccf360715084315346",
+      "result": {
+        "action": "submit",
+        "epoch": 1,
+        "lease": {
+          "actor": "florinbrunner",
+          "expires_at": 1796259758,
+          "progress": "claimed",
+          "session": "2baadc6e-cea3-49b6-8c90-1744c3445e82",
+          "started_at": 1796256158
+        },
+        "op": "e42f734e-22bc-4a3b-90fd-d993d913d433",
+        "state": "review",
+        "submission": {
+          "head": "191697ac048779d8c995f3fdf72066522db2707d",
+          "pr": 277,
+          "submitted_at": 1796256388
+        },
+        "task": "T106"
+      }
+    },
     "e43e841f-b199-4b9b-bd42-fb56d1acfffd": {
       "fingerprint": "395c4ed3fb92ece77e4395dfea814a277e759fb8c6d5ac6c4b375ebb5a16b4d3",
       "result": {
@@ -102622,9 +102688,9 @@
       "resources": [],
       "state": "review",
       "submission": {
-        "head": "83543409ba7e2bba6d1ed6be3338b732b560fd46",
+        "head": "191697ac048779d8c995f3fdf72066522db2707d",
         "pr": 277,
-        "submitted_at": 1796256362
+        "submitted_at": 1796256388
       },
       "title": "Extend the existing Mistral standby to December 3 noon ET"
     }
