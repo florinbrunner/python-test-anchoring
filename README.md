@@ -1,37 +1,65 @@
 # Buggy Implementation Context in Python LLM Test Generation
 
 Does showing an LLM buggy Python code make its generated tests less effective?
-We compare tests generated from a specification alone (A) with tests generated
-from the same specification plus a buggy implementation (B). Llama 3.1-8B-Instruct
-is the primary model; Mistral 7B-v0.3 is the planned second model family.
+We compare specification-only prompts with prompts that also contain a buggy
+implementation. A successful suite must pass on the correct implementation and
+expose the designated defect on a valid input.
 
-## Start here
+## Results
 
-- **[Open the dataset](docs/research/dataset.md)** — direct links to the 20 development problems, 100 evaluation problems and 12 provisional secondary-panel targets.
-- **[See actual results](docs/research/pilot.md)** — completed development pilots and their limitations.
-- **[Understand the experiment](docs/research/protocol.md)** — conditions, scoring and the primary comparison; [secondary controls](docs/research/feedback-design.md) are separate.
+| Experiment | Responses | Detection rates | Conclusion |
+| --- | ---: | --- | --- |
+| Llama 3.1-8B A/B, registered | 600 | Specification: 19.67%; buggy context: 12.33% | A minus B: 7.33 percentage points, 95% CI [2.33, 12.33] |
+| Llama critical-instruction controls | 600 | C: 15.00%; D: 14.33% | Gap: 0.67 points, 95% CI [-4.67, 6.00] |
+| Llama twelve-test-cap sensitivity | Same 600 saved responses | A: 21.00%; B: 15.00% | Gap: 6.00 points, 95% CI [1.00, 11.00] |
+| Nemotron A/B, fresh exploratory collection | 600 | Specification: 57.00%; buggy context: 44.67% | Gap: 12.33 points, 95% CI [4.67, 20.33] |
+| Nemotron seven-condition exploratory panel | 252 | Mean detection across target defects: 47.22%–61.11% | All planned contrast intervals include zero |
 
-## What has been done
+Buggy context reduced detection in the two larger A/B settings. The small
+context-control panel did not establish why. Detection loss alone does not prove
+anchoring. The models, experimental runs and analysis denominators remain separate.
+The seven-condition panel is preliminary: its required independent material
+reviews remain incomplete. It uses a documented exploratory full-prompt-length
+matching amendment, rather than completing the stricter registered panel.
 
-As of November 23, 2026, the repository contains development materials, the generation
-and isolated scoring pipeline, and retained evidence from three one-problem
-Mbpp/4 development runs. Each run generated six suites: A/B at three seeds.
-All three runs scored **A: 0/3, B: 0/3**; the initial two rejected all suites
-under their frozen grammar, and the third produced no suite that passed the reference.
-These pilots establish an exercised pipeline, not an anchoring finding.
-The [initial run](docs/research/pilot.md#actual-result-and-limits),
-[amended run](docs/research/pilot.md#verified-isolated-assessment-and-independent-replay),
-and [prospective-envelope run](docs/research/pilot.md#prospective-envelope-follow-up-job-7122602)
-retain their separate evidence and response policies.
+## Reproduce the results
 
-The 100-problem evaluation packet is prepared in **[PR #207](https://github.com/florinbrunner/python-test-anchoring/pull/207)**
-and is not yet on `main`. Prepared materials are not a completed evaluation:
-material acceptance, the final freeze, held-out generation and scoring remain separate.
-There is no held-out headline result reported here.
+You need **Python 3.12** and the four private ZIP files listed in the
+[reproduction guide](docs/operations/reproduction.md#download-the-evidence).
+Replaying saved results needs **no GPU, API key, Docker or paid service**.
 
-## Run and reproduce
+Put the ZIPs in `artifacts/downloads`, then run from this repository:
 
-For local development, use Python 3.12:
+```sh
+python3.12 scripts/reproduce/saved.py \
+  --archives-dir artifacts/downloads \
+  --output-dir artifacts/replay --analyses-only
+```
+
+The script verifies archive checksums, extracts into a new directory, invokes the
+pinned replay tools, and checks their expected outputs. This statistical replay took about one minute on the project Mac. It recomputes
+the A/B headline as part of the paired four-arm analysis, while skipping the
+slow original registered scorer. The guide also gives the deeper 20–40 minute
+registered-scorer check.
+Success produces `artifacts/replay/replay-summary.json` with `"status": "pass"`.
+Use a new output directory when repeating a run. Results and error logs remain
+under that directory if a check fails.
+
+**[Exact downloads, per-experiment commands and expected outputs](docs/operations/reproduction.md)**
+
+This recomputes results from saved outputs and execution evidence. It does not
+produce new model responses or rerun generated tests. The guide explains those
+separate paths and the evidence available for each experiment.
+
+## Read the study
+
+- [Report, slides and private evidence](https://github.com/florinbrunner/python-test-anchoring/releases/tag/untagged-fd17cd83a68412898a6e). The release is a private draft; see the guide if you cannot download its assets.
+- [Dataset: 20 development and 100 evaluation tasks](docs/research/dataset.md).
+- [Experiment protocol](docs/research/protocol.md) and [secondary-control design](docs/research/feedback-design.md).
+- [Original development pilots](docs/research/pilot.md), separate from the held-out results above.
+- [AI attribution](records/ai-use.md) and [third-party licenses](docs/research/licenses.md).
+
+## Develop the software
 
 ```sh
 make bootstrap
@@ -39,19 +67,10 @@ make check
 make audit
 ```
 
-These commands check the software; they do not run the research experiment.
-[Reproduction instructions](docs/operations/reproduction.md) cover scoring retained
-artifacts and a labelled fixture rehearsal. Real runs need the frozen inputs,
-private artifacts, approved compute and verified isolation.
-
-## Working on this project
-
-See [contributing](CONTRIBUTING.md) for development and PR instructions,
-[open work](https://github.com/florinbrunner/python-test-anchoring/issues) for assignments,
-and the [owner register](docs/operations/owners.md) for responsibilities.
-Research records live under `records/`; operating instructions live under `docs/operations/`.
+These are development checks, not experiment reproduction. See
+[contributing](CONTRIBUTING.md) for the collaboration process and
+[replay internals](docs/operations/reproduction-internals.md) for the lower-level
+campaign commands.
 
 Private Georgia Tech CSE 8803 project, Team 18: Aarnav Parikshat Sawant,
 Christopher Blanchard Linder Jr., and Florin Dominik Brunner.
-[Requirements and deliverables](docs/research/requirements.md) · [AI attribution](records/ai-use.md).
-Supplied course files remain private and unchanged; third-party materials retain their original terms.

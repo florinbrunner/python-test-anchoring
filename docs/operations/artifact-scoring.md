@@ -295,7 +295,7 @@ The scoped output includes `scoring_scope: primary_ab` and
 `manifest_expected_cells: 1200`. Its `expected_cells`, `attempted_cells`,
 `scored_cells` and `complete` describe the 600 A/B cells. The current reviewed
 batch disposition controls release. Missing or unresolved A/B cells stay in
-the denominator and block [headline replay](reproduction.md#held-out-primary-ab-headline).
+the denominator and block [headline replay](reproduction-internals.md#held-out-primary-ab-headline).
 The frozen C/D workload, assertion audit, secondary analyses and final delivery
 remain separately required. Use the default command to inspect all manifest cells.
 
@@ -406,7 +406,7 @@ python -m scripts.evaluation.assess snapshot "$PREPARED_SHA256" "$REVIEW_PATH" "
 ```
 
 Use the returned shard, plan, snapshot and execution references in the
-allocation entry of the [primary campaign replay](reproduction.md#held-out-primary-ab-headline).
+allocation entry of the [primary campaign replay](reproduction-internals.md#held-out-primary-ab-headline).
 Set `checkout` relative to the privately retained campaign root. The handoff
 preserves missing cells for the fixed 600-cell estimate.
 

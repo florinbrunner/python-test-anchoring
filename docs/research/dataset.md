@@ -5,6 +5,15 @@ and a separate 100-problem evaluation set from EvalPlus MBPP+.
 The 12 provisional secondary-panel targets are a subset of those 100, not another dataset.
 A problem being present here does not mean its scientific acceptance is complete.
 
+## Results and reproduction
+
+The registered Llama A/B comparison and its critical-instruction follow-up are
+complete. The [reproduction guide](../operations/reproduction.md) covers their
+saved-result replay and the separate exploratory Nemotron studies.
+The original registered secondary-panel inventory below is distinct from the
+later seven-condition Nemotron adaptation; its incomplete approval status is
+not a claim that no exploratory panel was run.
+
 ## Evaluation: 100 problems
 
 The [primary adoption index](../../records/curation/evaluation-v1/primary-adoption-v1.json)
@@ -15,6 +24,10 @@ lists all 100 current problems in frozen order and binds their technical evidenc
 - **[Open the current Mbpp/116 v2 record](../../records/curation/evaluation-v1/mbpp-116-repair/primary-v2.json)**.
   The [repair explanation](../../records/curation/evaluation-v1/mbpp-116-repair/README.md)
   gives the lineage. The ordered index uses this replacement at the original position.
+- [Mbpp/56 v2 successor](../../records/curation/evaluation-v1/mbpp-56-repair/README.md):
+  six held primary A/B slots were replaced under a separate freeze. The
+  [registered replay accounting](../../records/reproduction/primary-ab/replay.md)
+  gives the exact 594-original-plus-six-successor lineage.
 - [Open the 12 provisional secondary-panel targets](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/secondary-panel/evaluation-v1/panel-v1.json)
   and the [separate Mbpp/116 v2 panel record](https://github.com/florinbrunner/python-test-anchoring/blob/ae3411575d760fbba8334c30c9c114acc27b1eb4/records/curation/evaluation-v1/mbpp-116-repair/panel-v2.json).
 

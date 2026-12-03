@@ -1,0 +1,147 @@
+# Replay internals and historical command contracts
+
+For the short reader-facing guide and one-command replay, start with
+[Reproduce the experiments](reproduction.md). The lower-level contracts below
+remain available for engineering and historical evidence review.
+
+The inexpensive path reads retained JSON and raw suite bytes; it never executes
+research code or calls a model. Follow the external review prerequisite in
+[artifact scoring](artifact-scoring.md). For one fully resolved primary manifest:
+
+```sh
+python -m scripts.reproduce --root "$ARTIFACT_ROOT" \
+  --plan plan.json --reviewed-plan-sha256 "$PLAN_SHA" \
+  --snapshot snapshot.json --reviewed-snapshot-sha256 "$SNAPSHOT_SHA" \
+  > primary-estimate.json
+```
+
+The command delegates to the existing paired task-cluster bootstrap and registered
+A minus B decision rule. It refuses all missing/unresolved cells in the selected
+manifest, including C/D cells when present. It refuses secondary-panel manifests;
+their eventual analyses belong to T019. Held-out primary estimates require the
+registered primary model, 100 tasks and all three seeds. A separate Mistral run
+is not relabelled the primary estimate. Repeating the command on the same reviewed
+bytes produces the same output and does not modify artifacts.
+
+## Held-out primary A/B headline
+
+Add `--primary-ab-only` to the replay command to report the registered A/B
+estimate while C/D scoring or secondary analyses are pending. This mode requires
+the original prospective version-3 held-out Llama plan with all 1,200 frozen
+cells, current batch release and current two-human material acceptance on all
+120 frozen tasks, including development. All 600 A/B cells must resolve. The
+output records the full manifest identity and denominator alongside the scoped
+headline. The existing metric, seed pairing, bootstrap and interpretation rule
+apply. T072 covers independent A/B replay. Assertion audit, C/D and secondary
+analyses, the final package and sign-off have their own requirements.
+
+For the specifically registered November 27 prospective Llama A/B run, use a
+version-3 scoring plan with the version-2 review timing freeze and current
+version-2 disposition snapshot. The snapshot identifies the same frozen
+automated qualification or exact blinded flag resolution used for generation.
+The collector checks the entire frozen allocation before accessing backend
+output or suites. An eligible allocation must replay against its own original
+generation authorization from its retained checkout. Keep other allocations'
+artifacts outside that snapshot. A partial replay cannot produce the 600-cell
+headline.
+
+To replay a complete November 27 prospective campaign retained in separate
+allocation checkouts, use the independently reviewed campaign index.
+
+```sh
+python -m scripts.reproduce --root "$CAMPAIGN_ROOT" \
+  --campaign campaign.json --reviewed-campaign-sha256 "$CAMPAIGN_SHA256"
+```
+
+The campaign root contains the index and its distinct, nonnested allocation
+directories. A version-1 campaign index has these fields.
+
+- `version` is 1. `manifest_sha256` is the canonical SHA-256 of the full
+  1,200-request prospective manifest.
+- `review_timing` contains the exact `freeze` and current `state` file references
+  shared by the scoring plans in all listed checkouts.
+- `allocations` lists the retained checkouts in frozen batch order. Each entry
+  has a campaign-relative `checkout`, its exact `shards` list, and `plan` and
+  `snapshot` references relative to that checkout. `execution` is null when
+  the snapshot has no assessments. Otherwise it contains the original
+  `authorization` and `inputs` file references for evaluation execution.
+
+All file references contain `path` and `sha256`. Verify original custody and
+publication authority before accepting the index. The reader checks every
+selected checkout, release, shard group and attempt before opening outcomes.
+The execution schedule must bind the frozen reference and defect. Every indexed
+input must match the selected response admission and suite digest, and execution
+receipts must match that checkout's authorization and input index. Omitting a
+held or missing allocation still leaves its cells
+in the fixed denominator and blocks the headline. The replay cannot execute
+suites or activate research. The reported result binds the campaign and
+manifest digests and uses the existing paired estimator.
+
+### Mbpp/56 successor replay
+
+Use the same command with a reviewed version-2 campaign index for the approved
+Mbpp/56 repair. The top-level `manifest_sha256` and `review_timing` pin the
+original campaign. `allocations` lists the seven released original scopes in
+frozen order and omits the held Mbpp/56 v1 shard. The `successor` object holds
+its own `manifest_sha256`, `review_timing` and a single `allocation` in the
+same format as the original entries. Its checkout retains the separately
+frozen six-cell Mbpp/56 v2 run with its exact qualification, disposition,
+generation and assessment evidence.
+
+Replay requires 594 original A/B cells and the six corresponding successor
+cells. Every other original task, including development, must meet its
+original release requirement. The successor must meet its own release
+requirement. The replay returns the two source manifest and allocation
+identities and the six request and material replacements alongside the same
+600-cell primary estimate. A missing or unresolved cell blocks the estimate.
+
+## Inert fixture rehearsal
+
+Use the pinned development environment described in
+[repository standards](repository-standards.md). These commands create a **new**
+directory with synthetic receipts and deliberately non-executable suite text.
+The helper reuses regression fixtures; it does not simulate a real PACE run, human
+review or trusted execution. Only for this labelled fixture may the helper's hashes
+stand in for the reviewed index:
+
+```sh
+REHEARSAL=$(mktemp -d)
+python -m scripts.reproduce.fixture --directory "$REHEARSAL/artifacts" \
+  > "$REHEARSAL/identities.json"
+PLAN_SHA=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["plan_sha256"])' "$REHEARSAL/identities.json")
+SNAPSHOT_SHA=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["snapshot_sha256"])' "$REHEARSAL/identities.json")
+python -m scripts.scoring --root "$REHEARSAL/artifacts" \
+  --plan plan.json --reviewed-plan-sha256 "$PLAN_SHA" \
+  --snapshot snapshot.json --reviewed-snapshot-sha256 "$SNAPSHOT_SHA" \
+  > "$REHEARSAL/cells.json"
+python -m scripts.reproduce --root "$REHEARSAL/artifacts" \
+  --plan plan.json --reviewed-plan-sha256 "$PLAN_SHA" \
+  --snapshot snapshot.json --reviewed-snapshot-sha256 "$SNAPSHOT_SHA" \
+  > "$REHEARSAL/estimate.json"
+python -m unittest tests.scoring.test_artifacts tests.reproduction.test_cli -v
+```
+
+Expect six scored fixture cells, one completed invalid zero and three observations
+per condition. The estimate remains explicitly labelled fixture evidence. The
+regressions also cover partial sets, attribution gaps, changed inputs, foreign and
+duplicate IDs, execution identity, secondary reuse and repeatable output.
+
+For a clean temporary checkout, clone the exact reviewed implementation commit into
+another new temporary directory, check out that commit detached, and repeat these
+commands there using the existing pinned environment. Record the actual commit,
+commands and outcome in the task PR. Do not describe this engineering rehearsal as
+the T021 headline reproduction or independent human verification.
+
+## Research handoff still required
+
+T021 later requires a fresh checkout, retained real evidence and checksummed private
+artifact access for graders, verified by a human other than the original implementer.
+Keep actual reproduction receipts under that task's ownership. T018/T019 must first
+resolve the full planned workload and analyses; passing this fixture does not complete
+those tasks or replace the November 19 readiness / November 26 recovery decisions.
+
+Generation reproduction is a separate, expensive path through the frozen generation
+manifest, exact model/tokenizer/environment revisions, approved licenses and compute
+budget, with authorized isolated evaluation. Neither command above grants permission
+for downloads, GPUs, retries, new execution, review waivers or source repair. Preserve
+raw artifacts, failed attempts and the original denominators throughout.
