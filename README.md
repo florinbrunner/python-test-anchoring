@@ -24,15 +24,15 @@ matching amendment, rather than completing the stricter registered panel.
 
 ## Reproduce the results
 
-You need **Python 3.12** and the four private ZIP files listed in the
-[reproduction guide](docs/operations/reproduction.md#download-the-evidence).
+You need **Python 3.12**. The four pinned evidence ZIPs are included in this
+checkout under [saved evidence](records/reproduction/saved-evidence/README.md).
 Replaying saved results needs **no GPU, API key, Docker or paid service**.
 
-Put the ZIPs in `artifacts/downloads`, then run from this repository:
+From the repository root, run:
 
 ```sh
 python3.12 scripts/reproduce/saved.py \
-  --archives-dir artifacts/downloads \
+  --archives-dir records/reproduction/saved-evidence \
   --output-dir artifacts/replay --analyses-only
 ```
 
@@ -45,7 +45,7 @@ Success produces `artifacts/replay/replay-summary.json` with `"status": "pass"`.
 Use a new output directory when repeating a run. Results and error logs remain
 under that directory if a check fails.
 
-**[Exact downloads, per-experiment commands and expected outputs](docs/operations/reproduction.md)**
+**[Evidence files, per-experiment commands and expected outputs](docs/operations/reproduction.md)**
 
 This recomputes results from saved outputs and execution evidence. It does not
 produce new model responses or rerun generated tests. The guide explains those

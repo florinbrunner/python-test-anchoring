@@ -66,6 +66,11 @@ hygiene, quality, dependencies and governance. Dependency alerts are enabled whe
 GitHub supports them. The lead adopts dependency fixes into an owned PR; bots do not
 receive maintainer status or bypass review. Update Action pins deliberately and verify
 upstream releases. CI logs use bounded retention; do not upload bulk run artifacts.
+The four immutable ZIPs under `records/reproduction/saved-evidence` are a narrow,
+user-requested exception for private course reproducibility. Repository checks
+verify their exact replay-script SHA-256 pins; the default 5 MB limit still
+applies to every other file. Do not replace these archives or add new bulk
+artifacts under this exception.
 
 Monitor actual CI cost during normal lead passes. If hosted CI becomes expensive,
 follow the [shared Hetzner migration gate](infrastructure.md#ci-cost-and-shared-hetzner-fallback):

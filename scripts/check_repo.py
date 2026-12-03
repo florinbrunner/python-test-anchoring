@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from coordination.core import initial
+from scripts.reproduce.saved import ARCHIVES, SOURCE_ARCHIVE, verified_archive
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -42,7 +43,16 @@ def check() -> None:
             f"Private path tracked: {name}"
         )
         assert not p.name.startswith(".env"), f"Environment file tracked: {name}"
-        assert p.stat().st_size < 5_000_000, f"Large artifact should be external: {name}"
+        # User-requested, immutable reproduction evidence; all other artifacts
+        # retain the default size limit. Changed bytes cannot inherit the exception.
+        archives = {
+            f"records/reproduction/saved-evidence/{filename}": digest
+            for filename, digest in [*ARCHIVES.values(), SOURCE_ARCHIVE]
+        }
+        if name in archives:
+            verified_archive(p, archives[name])
+        else:
+            assert p.stat().st_size < 5_000_000, f"Large artifact should be external: {name}"
         if p.suffix not in {".pdf", ".rtf"}:
             content = p.read_bytes()
             assert not any(re.search(pattern, content) for pattern in patterns), (

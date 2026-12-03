@@ -9,10 +9,13 @@ This guide covers the final paper's completed experiments and packaged analyses.
 Historical runs remain separate; running a replay does not supply missing human
 validation or authorize a new experiment.
 
-## Download the evidence
+## Evidence included in the checkout
 
-Use the [existing private draft release](https://github.com/florinbrunner/python-test-anchoring/releases/tag/untagged-fd17cd83a68412898a6e).
-Download these **exact filenames** to `artifacts/downloads`:
+The four exact ZIPs are tracked in
+[saved evidence](../../records/reproduction/saved-evidence/README.md).
+A normal clone includes them; no separate release download or API credentials
+are needed. Keep repository access private. Graders need read access to the
+repository or a team-provided private copy of the checkout.
 
 | ZIP file | Contents |
 | --- | --- |
@@ -21,24 +24,9 @@ Download these **exact filenames** to `artifacts/downloads`:
 | `Nemotron-context7-private-quarantined-replay.zip` | Exploratory 252-response panel, 756 execution receipts and 21 endpoint/contrast summaries |
 | `Team-18-report-source-Nemotron-context7-v3.zip` | Paper source and the reference-complexity analysis used by the Llama replay |
 
-A draft release may be unavailable to graders even if they can read the repository.
-If a download fails, ask the team to provide these exact ZIPs through the approved
-private course handoff. Do not substitute an older similarly named archive.
-The team must verify grader access before submission. Do not publish private task
-materials or change repository permissions just to make a download work.
-
-If your GitHub account already has access, the following downloads the files:
-
-```sh
-mkdir -p artifacts/downloads
-gh release download untagged-fd17cd83a68412898a6e \
-  --repo florinbrunner/python-test-anchoring \
-  --pattern team18-reproduction-packet-e37baae7.zip \
-  --pattern Nemotron-100-task-private-replay.zip \
-  --pattern Nemotron-context7-private-quarantined-replay.zip \
-  --pattern Team-18-report-source-Nemotron-context7-v3.zip \
-  --dir artifacts/downloads
-```
+The [private draft release](https://github.com/florinbrunner/python-test-anchoring/releases/tag/untagged-fd17cd83a68412898a6e)
+retains identical backup copies. Use the checked-in ZIPs for the commands below.
+Do not substitute older similarly named archives.
 
 The [replay script](../../scripts/reproduce/saved.py) pins each ZIP's SHA-256 and
 checks all required ZIPs before running bundled code. A checksum mismatch stops
@@ -57,7 +45,7 @@ From the repository root:
 
 ```sh
 python3.12 scripts/reproduce/saved.py \
-  --archives-dir artifacts/downloads \
+  --archives-dir records/reproduction/saved-evidence \
   --output-dir artifacts/replay --analyses-only
 ```
 
@@ -73,7 +61,7 @@ choose a new output directory:
 
 ```sh
 python3.12 scripts/reproduce/saved.py \
-  --archives-dir artifacts/downloads --output-dir artifacts/full-replay
+  --archives-dir records/reproduction/saved-evidence --output-dir artifacts/full-replay
 ```
 
 Allow roughly 20–40 minutes. Each child command has a 30-minute limit. On a
@@ -92,17 +80,17 @@ Use the same script with `--experiment`:
 ```sh
 # Llama A/B, critical prompting, sensitivity and supporting analyses.
 python3.12 scripts/reproduce/saved.py \
-  --archives-dir artifacts/downloads --output-dir artifacts/llama \
+  --archives-dir records/reproduction/saved-evidence --output-dir artifacts/llama \
   --experiment llama
 
 # The fresh 600-response Nemotron A/B study used in the updated paper.
 python3.12 scripts/reproduce/saved.py \
-  --archives-dir artifacts/downloads --output-dir artifacts/nemotron \
+  --archives-dir records/reproduction/saved-evidence --output-dir artifacts/nemotron \
   --experiment nemotron
 
 # The 252-response, seven-condition exploratory panel.
 python3.12 scripts/reproduce/saved.py \
-  --archives-dir artifacts/downloads --output-dir artifacts/context7 \
+  --archives-dir records/reproduction/saved-evidence --output-dir artifacts/context7 \
   --experiment context7
 ```
 
@@ -183,7 +171,7 @@ additional hidden-mutant studies are not presented here as completed results.
 ## Troubleshooting and further detail
 
 - **Python version error:** use Python 3.12, rather than changing the archived tools.
-- **Missing archive / HTTP 404:** confirm private access and the exact filenames.
+- **Missing archive:** confirm that your checkout includes `records/reproduction/saved-evidence` and the exact filenames.
 - **Checksum mismatch:** obtain the pinned original ZIP; do not edit the expected hash.
 - **Existing output directory:** select a new directory; do not overwrite prior evidence.
 - **Replay failure:** inspect `results/<step>.stderr.txt`. Preserve the failed output
