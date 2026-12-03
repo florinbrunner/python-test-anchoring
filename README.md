@@ -51,6 +51,81 @@ This recomputes results from saved outputs and execution evidence. It does not
 produce new model responses or rerun generated tests. The guide explains those
 separate paths and the evidence available for each experiment.
 
+### View the metrics
+
+`replay-summary.json` reports which checks passed; the numerical results are
+in the files below. These commands use `artifacts/replay`, matching the command
+above. If you chose another `--output-dir`, replace that prefix in every path.
+
+```sh
+# Llama A/B and critical-instruction counts, contrasts and confidence intervals.
+python3.12 -m json.tool artifacts/replay/results/llama-critical.json
+
+# Fresh 600-response Nemotron A/B counts and paired estimate.
+python3.12 -m json.tool artifacts/replay/results/nemotron.json
+
+# Seven-condition panel rates and planned contrasts.
+python3.12 -m json.tool artifacts/replay/context7/quarantined-scores/summary.json
+
+# List the supporting analysis outputs and their error logs.
+ls artifacts/replay/results/
+```
+
+Expected headline detections: **Llama A 59/300, B 37/300; Nemotron A 171/300,
+B 134/300**. The panel has 36 suites per condition; all planned contrast
+intervals include zero. `results/context7.json` is a replay log containing
+multiple JSON records; use the panel's `summary.json` above for its metrics.
+
+### Inspect the original responses (TA / grader)
+
+The replay extracts the original evidence without modifying it. Open these files
+as text; **do not run the generated Python suites**. Only the trusted replay
+scripts should execute on your computer.
+
+| Study | Raw evidence under `artifacts/replay/` | How to identify a response |
+| --- | --- | --- |
+| Llama A/B, 600 responses | `llama/primary/evidence/**/backend-output.json` | The `text` field is the original backend response. The adjacent `receipt.json` has a `request_id` ending in task/condition/seed. Adjacent `suite.py` is the extracted suite, not the original response envelope. |
+| Fresh Nemotron A/B, 600 responses | `nemotron/nvidia-responses/NNNN.response.json` | The original API envelope contains `choices[0].message.content`. The matching `NNNN.intent.json` identifies task/condition/seed through `request_id`; `prepared-plan.json` retains the request messages. |
+| Nemotron seven-condition panel, 252 responses | `context7/nvidia-responses/NNNN.response.json` and `context7/collected-outputs.jsonl` | Original API envelopes are retained. Each JSONL row also records `request_id`, `task_id`, `condition`, `seed`, `content` and provenance hashes. |
+
+`NNNN` denotes the zero-padded request index; `**` denotes nested directories.
+For a quick read-only preview of one original response from each study:
+
+```sh
+python3.12 - <<'PY'
+import json
+from pathlib import Path
+
+root = Path("artifacts/replay")  # Change this if you chose another output directory.
+index = 0  # Change to 1, 2, ... to inspect other responses in each study.
+
+llama = sorted((root / "llama/primary/evidence").rglob("backend-output.json"))[index]
+receipt = json.loads(llama.with_name("receipt.json").read_text())
+print("\nLLAMA:", receipt["request_id"], "\nFile:", llama)
+print(json.loads(llama.read_text())["text"])
+
+for study in ("nemotron", "context7"):
+    folder = root / study / "nvidia-responses"
+    response = sorted(folder.glob("*.response.json"))[index]
+    intent = response.with_name(response.name.replace(".response.json", ".intent.json"))
+    print("\n" + study.upper() + ":", json.loads(intent.read_text())["request_id"])
+    print("File:", response)
+    print(json.loads(response.read_text())["choices"][0]["message"]["content"])
+PY
+```
+
+These previews read saved responses; they do not call a model or execute test code.
+For scored Nemotron outcomes by request, inspect
+`artifacts/replay/nemotron/standalone-scores/scores.csv`. Raw responses and
+scoring outcomes are separate evidence. The additional Nemotron run under
+`llama/nemotron` is historical, not the fresh 171/134 study above.
+
+The C/D and one-task pilot analyses in this packet use scored dispositions or
+projected receipt fields; their complete raw execution archives remain in private
+team custody. See the [evidence-depth explanation](docs/operations/reproduction.md#what-a-replay-establishes).
+For blinded panel material review, use the materials-only review package before
+opening outcomes; replay does not complete the outstanding human reviews.
+
 ## Read the study
 
 - [Report, slides and private evidence](https://github.com/florinbrunner/python-test-anchoring/releases/tag/untagged-fd17cd83a68412898a6e). The release is a private draft; see the guide if you cannot download its assets.
