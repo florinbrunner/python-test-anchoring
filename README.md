@@ -2,8 +2,8 @@
 
 Does showing an LLM buggy Python code make its generated tests less effective?
 We compare tests generated from a specification alone (A) with tests generated
-from the same specification plus a buggy implementation (B). Llama 3.1-8B-Instruct
-is the primary model; Mistral 7B-v0.3 is the planned second model family.
+from the same specification plus a buggy implementation (B). Llama 3.1-8B-Instruct is the registered primary
+model. This repository is the source snapshot for Team 18's course submission.
 
 ## Start here
 
@@ -31,30 +31,29 @@ evidence.
 
 ## Run and reproduce
 
-Extract the submitted `Team-18-Reproduction.zip`, open the extracted folder in
-a terminal and run the command below with Python 3.12.
+Extract the course-provided `Team-18-Reproduction.zip` and run this command
+from the extracted folder on macOS, Linux, or Windows Subsystem for Linux.
 
 ```sh
-python3.12 replay.py
+sh run-replay.sh
 ```
 
-The archive includes the evidence and the replay driver, so this route works
-offline. Open `replay/replay-summary.json` for the checks and
+The launcher sets up Python 3.12 if needed and starts the full CPU replay.
+Runtime setup may need internet access. The replay uses the four bundled
+evidence archives and runs offline. For a quicker check of the saved scores
+and statistics, run `sh run-replay.sh --quick`.
+
+Open `replay/replay-summary.json` for the completed checks and
 `replay/results/` for the results. The
-[reproduction instructions](docs/operations/reproduction.md#offline-replay-for-graders)
-explain the quick replay and the full registered scorer option.
+[reproduction guide](docs/operations/reproduction.md#offline-replay-for-graders)
+describes the outputs and shows how to trace individual saved responses.
 
-For local development, use Python 3.12 and run `make bootstrap`, `make check`
-and `make audit`.
+## Source and provenance
 
-## Working on this project
+Research records live under `records/`. The [contribution and checkout
+instructions](CONTRIBUTING.md) describe the repository checks.
 
-See [contributing](CONTRIBUTING.md) for development and PR instructions,
-[open work](https://github.com/florinbrunner/python-test-anchoring/issues) for assignments,
-and the [owner register](docs/operations/owners.md) for responsibilities.
-Research records live under `records/`; operating instructions live under `docs/operations/`.
-
-Private Georgia Tech CSE 8803 project, Team 18: Aarnav Parikshat Sawant,
-Christopher Blanchard Linder Jr., and Florin Dominik Brunner.
+Georgia Tech CSE 8803, Team 18: Aarnav Parikshat Sawant, Christopher Blanchard
+Linder Jr., and Florin Dominik Brunner.
 [Requirements and deliverables](docs/research/requirements.md) · [AI attribution](records/ai-use.md).
 Supplied course files remain private and unchanged; third-party materials retain their original terms.
