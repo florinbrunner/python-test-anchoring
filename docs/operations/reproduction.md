@@ -2,33 +2,29 @@
 
 ## Offline replay for graders
 
-Extract the submitted `Team-18-Reproduction.zip` and open `START-HERE.md`.
-The four evidence archives and the replay driver are bundled. From the
-extracted folder, run this command with Python 3.12.
+Extract the course-provided `Team-18-Reproduction.zip` and open `START-HERE.md`.
+From the extracted folder, use the launcher on macOS, Linux, or Windows
+Subsystem for Linux.
 
 ```sh
-python3.12 replay.py
+sh run-replay.sh
 ```
 
-The quick run checks the archive hashes and recalculates the report statistics
-from saved evidence. Open `replay/replay-summary.json` for the completed checks
-and `replay/results/` for the results. `hosted-nemotron.json` checks the
+The launcher finds Python 3.12 or installs it for your user account. Setup may
+need internet access. The replay runs offline from the four bundled archives.
+The full run checks the retained evidence, reruns the registered Llama A/B
+scorer, and verifies the accompanying analyses. For the shorter check using
+saved scores and receipts, run `sh run-replay.sh --quick`.
+
+Open `replay/replay-summary.json` for the completed checks and
+`replay/results/` for the results. `hosted-nemotron.json` checks the
 600-response A/B study. `hosted-nemotron-context-panel.json` checks the
-252-response Appendix C panel. To also run the original registered Llama A/B
-scorer, use a fresh output directory and allow more time.
+252-response Appendix C panel. To replay again, use a fresh output directory,
+for example `sh run-replay.sh --output-dir second-replay`.
 
-```sh
-python3.12 replay.py --full --output-dir full-replay
-```
-
-Both modes use Python's standard library and work offline. Their scope is the
-retained evidence from the original model generation and isolated assessment.
-The checkout commands below cover the underlying scorer and development
-workflow.
-
-`Team-18-Reproduction.zip` includes the current `replay.py` and all four
-evidence archives. The [archived runner](grader-replay.py.txt) records the
-earlier two-archive package.
+The course ZIP contains the current `replay.py` alongside the launcher.
+The [archived runner](grader-replay.py.txt) records the earlier two-archive
+package. The optional response lookups below use a Python 3.12 executable.
 
 ### Trace a saved Llama response
 
@@ -134,7 +130,7 @@ bytes produces the same output and does not modify artifacts.
 ## Held-out primary A/B headline
 
 Add `--primary-ab-only` to the replay command to report the registered A/B
-estimate while C/D scoring or secondary analyses are pending. This mode requires
+estimate separately from the C/D and secondary analyses. This mode requires
 the original prospective version-3 held-out Llama plan with all 1,200 frozen
 cells, current batch release and current two-human material acceptance on all
 120 frozen tasks, including development. All 600 A/B cells must resolve. The
@@ -234,22 +230,17 @@ per condition. The estimate remains explicitly labelled fixture evidence. The
 regressions also cover partial sets, attribution gaps, changed inputs, foreign and
 duplicate IDs, execution identity, secondary reuse and repeatable output.
 
-For a clean temporary checkout, clone the exact reviewed implementation commit into
-another new temporary directory, check out that commit detached, and repeat these
-commands there using the existing pinned environment. Record the actual commit,
-commands and outcome in the task PR. Do not describe this engineering rehearsal as
-the T021 headline reproduction or independent human verification.
+For a clean temporary checkout, use the exact reviewed implementation commit
+and the pinned environment. The fixture checks the implementation separately
+from replaying the submission evidence.
 
-## Research handoff still required
+## Saved evidence and fresh generation
 
-T021 later requires a fresh checkout, retained real evidence and checksummed private
-artifact access for graders, verified by a human other than the original implementer.
-Keep actual reproduction receipts under that task's ownership. T018/T019 must first
-resolve the full planned workload and analyses; passing this fixture does not complete
-those tasks or replace the November 19 readiness / November 26 recovery decisions.
+The report and course ZIP document the completed analyses and retained evidence.
+The fixture above checks implementation behavior on a small example. The
+grader replay checks the saved research outputs, including the registered
+A/B result and the exploratory comparisons.
 
-Generation reproduction is a separate, expensive path through the frozen generation
-manifest, exact model/tokenizer/environment revisions, approved licenses and compute
-budget, with authorized isolated evaluation. Neither command above grants permission
-for downloads, GPUs, retries, new execution, review waivers or source repair. Preserve
-raw artifacts, failed attempts and the original denominators throughout.
+A fresh generation run uses the frozen inputs, model and tokenizer revisions,
+runtime, and isolated evaluation procedure described in the
+[study protocol](../research/protocol.md) and [artifact scoring guide](artifact-scoring.md).
